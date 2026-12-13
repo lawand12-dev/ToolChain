@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "26.4", lts: null, tracked_majors: [{major: "14", status: "unknown", released_at: "2014-09-05"}, {major: "15", status: "unknown", released_at: "2015-01-03"}, {major: "16", status: "unknown", released_at: "2016-01-19"}, {major: "17", status: "unknown", released_at: "2018-02-28"}, {major: "18", status: "unknown", released_at: "2018-09-26"}, {major: "19", status: "unknown", released_at: "2019-01-20"}, {major: "20", status: "unknown", released_at: "2020-01-06"}, {major: "21", status: "unknown", released_at: "2021-07-03"}, {major: "22", status: "unknown", released_at: "2022-12-07"}, {major: "23", status: "unknown", released_at: "2023-01-08"}, {major: "24", status: "unknown", released_at: "2024-03-10"}, {major: "25", status: "unknown", released_at: "2025-04-19"}, {major: "26", status: "current", released_at: "2026-01-21"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Core utilities for PyPA projects: versions, requirements, specifiers and markers."
@@ -45,6 +45,18 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 2,116,655,977 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/packaging", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:python documented: Packaging provides reusable core utilities implementing Python packaging interoperability specifications such as PEP 440.", "source_url": "https://packaging.pypa.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"PyPI registry confirms packaging module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/packaging/json","source_tier":"tier2_registry_advisory","version_scope":"26.4","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:packaging: versions.tracked_majors (source: https://pypi.org/pypi/packaging/json).'
+    source_url: https://pypi.org/pypi/packaging/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:packaging: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pypa/packaging).'
+    source_url: https://github.com/pypa/packaging
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +64,10 @@ spec:
   package_name: "packaging"
   install_command: "pip install packaging"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: pypa
+  type: company
+  url: https://github.com/pypa
 ---
 
 # packaging

@@ -18,7 +18,7 @@ external_ids:
 links:
   official_site: "https://www.rust-lang.org"
   documentation: "https://doc.rust-lang.org/book/ch11-01-running-tests.html"
-  repository: null
+  repository: https://github.com/rust-lang/cargo
   changelog: null
   pricing: null
   security_advisories: null
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:cargo-test: links.repository (source: https://github.com/rust-lang/cargo).'
+    source_url: https://github.com/rust-lang/cargo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Rust/Cargo version was not pinned in this entry; check rustup release channels before pinning."
   - "Nextest and other external runners evolve separately from cargo test and were not evaluated here."

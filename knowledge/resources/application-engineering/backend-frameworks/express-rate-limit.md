@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.7.6 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "8.7.6", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "8.7.6", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2014-12-11"}, {major: "2", status: "unknown", released_at: "2015-09-29"}, {major: "3", status: "unknown", released_at: "2018-08-21"}, {major: "4", status: "unknown", released_at: "2019-05-21"}, {major: "5", status: "unknown", released_at: "2019-06-08"}, {major: "6", status: "unknown", released_at: "2021-12-24"}, {major: "7", status: "unknown", released_at: "2023-09-12"}, {major: "8", status: "current", released_at: "2025-07-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Basic rate-limiting middleware for Express APIs to throttle excessive requests."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 108,267,034 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/express-rate-limit", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:express documented: express-rate-limit is basic rate-limiting middleware for Express APIs to limit repeated requests to public endpoints.", "source_url": "https://github.com/express-rate-limit/express-rate-limit", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms express-rate-limit module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/express-rate-limit","source_tier":"tier2_registry_advisory","version_scope":"8.7.6","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:express-rate-limit: maintainer.name, maintainer.type (source: https://registry.npmjs.org/express-rate-limit).'
+    source_url: https://registry.npmjs.org/express-rate-limit
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "express-rate-limit"
   install_command: "npm install express-rate-limit"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: nfriedly
+  type: unknown
 ---
 
 # express-rate-limit

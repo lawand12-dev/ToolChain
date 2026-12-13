@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 20.4.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "20.4.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "20.4.4", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-12-04"}, {major: "1", status: "unknown", released_at: "2014-07-03"}, {major: "2", status: "unknown", released_at: "2017-03-28"}, {major: "3", status: "unknown", released_at: "2018-09-24"}, {major: "4", status: "unknown", released_at: "2018-10-26"}, {major: "5", status: "unknown", released_at: "2019-01-16"}, {major: "6", status: "unknown", released_at: "2019-02-09"}, {major: "7", status: "unknown", released_at: "2020-01-02"}, {major: "8", status: "unknown", released_at: "2020-01-02"}, {major: "9", status: "unknown", released_at: "2020-06-23"}, {major: "10", status: "unknown", released_at: "2021-01-13"}, {major: "11", status: "unknown", released_at: "2021-01-13"}, {major: "12", status: "unknown", released_at: "2021-08-15"}, {major: "13", status: "unknown", released_at: "2021-09-12"}, {major: "14", status: "unknown", released_at: "2021-10-08"}, {major: "15", status: "unknown", released_at: "2022-07-11"}, {major: "16", status: "unknown", released_at: "2023-04-07"}, {major: "17", status: "unknown", released_at: "2024-02-11"}, {major: "18", status: "unknown", released_at: "2024-02-28"}, {major: "19", status: "unknown", released_at: "2024-08-22"}, {major: "20", status: "current", released_at: "2026-06-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A TDS driver, for connecting to MS SQLServer databases."
@@ -37,12 +37,38 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:azure-identity
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:types-node
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists tedious version 20.4.4 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/tedious", "source_tier": "tier2_registry_advisory", "version_scope": "20.4.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 9,622,262 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/tedious", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms tedious module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/tedious","source_tier":"tier2_registry_advisory","version_scope":"20.4.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tedious: maintainer.name, maintainer.type (source: https://registry.npmjs.org/tedious).'
+    source_url: https://registry.npmjs.org/tedious
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:azure-identity for tech:tedious: npm registry dependencies of tedious@20.4.4: ^4.14.1 (source: https://registry.npmjs.org/tedious).'
+    source_url: https://registry.npmjs.org/tedious
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:types-node for tech:tedious: npm registry dependencies of tedious@20.4.4: >=22 (source: https://registry.npmjs.org/tedious).'
+    source_url: https://registry.npmjs.org/tedious
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +76,9 @@ spec:
   package_name: "tedious"
   install_command: "npm install tedious"
   module_formats: ["cjs"]
+maintainer:
+  name: pekim
+  type: unknown
 ---
 
 # Tedious (SQL Server)

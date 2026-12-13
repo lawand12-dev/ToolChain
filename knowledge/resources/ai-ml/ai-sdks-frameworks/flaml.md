@@ -47,7 +47,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.8.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-12-04"
+    - major: '1'
+      status: unknown
+      released_at: "2022-03-31"
+    - major: '2'
+      status: current
+      released_at: "2023-08-15"
 fit:
   use_when:
     - {"statement": "You need cost-effective AutoML/hyperparameter search with a time budget over sklearn/XGBoost/LightGBM-style models.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +79,12 @@ evidence:
   - {"id": "ev-001", "claim": "The microsoft/FLAML repository is MIT licensed and presents FLAML as a lightweight AutoML library for cost-effective model tuning.", "source_url": "https://github.com/microsoft/FLAML", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "FLAML documentation covers AutoMLTask/AutoML usage, estimator lists, metrics, and time-budgeted search.", "source_url": "https://microsoft.github.io/FLAML/docs/Introduction", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms flaml latest stable version 2.8.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flaml/json","source_tier":"tier2_registry_advisory","version_scope":"2.8.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:flaml: versions.tracked_majors (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported estimators, tasks, and optional extras vary by release; pin flaml with backend libraries and confirm the estimator zoo for your task."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

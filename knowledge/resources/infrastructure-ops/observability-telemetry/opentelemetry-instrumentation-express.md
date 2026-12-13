@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@opentelemetry/instrumentation-express", github_repo: "open-telemetry/opentelemetry-js-contrib"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/open-telemetry/opentelemetry-js-contrib/tree/main/packages/instrumentation-express#readme
   repository: "https://github.com/open-telemetry/opentelemetry-js-contrib"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 0.74.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.74.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.74.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2021-03-05"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: OpenTelemetry instrumentation for `express` http web application framework."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 27,634,187 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@opentelemetry%2Finstrumentation-express", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:opentelemetry documented: OpenTelemetry Express Instrumentation automatically collects trace data and exports it to a backend of choice for observability.", "source_url": "https://www.npmjs.com/package/@opentelemetry/instrumentation-express", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @opentelemetry/instrumentation-express module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40opentelemetry%2Finstrumentation-express","source_tier":"tier2_registry_advisory","version_scope":"0.74.1","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:opentelemetry-instrumentation-express: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40opentelemetry%2Finstrumentation-express).'
+    source_url: https://registry.npmjs.org/%40opentelemetry%2Finstrumentation-express
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +59,9 @@ spec:
   package_name: "@opentelemetry/instrumentation-express"
   install_command: "npm install @opentelemetry/instrumentation-express"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: dyladan
+  type: unknown
 ---
 
 # @opentelemetry/instrumentation-express

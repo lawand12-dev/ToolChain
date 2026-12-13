@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.15.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2012-06-19"
 fit:
   use_when:
     - {"statement": "You need publishable statistical estimates with standard errors, tests, and diagnostics (OLS, GLM, time-series models).", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +74,12 @@ evidence:
   - {"id": "ev-001", "claim": "The statsmodels/statsmodels repository is BSD-3-Clause licensed and presents statsmodels for statistical modelling in Python.", "source_url": "https://github.com/statsmodels/statsmodels", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "statsmodels documentation covers regression, GLM, time-series models, diagnostics, and the formula API.", "source_url": "https://www.statsmodels.org/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms statsmodels latest stable version 0.15.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/statsmodels/json","source_tier":"tier2_registry_advisory","version_scope":"0.15.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:statsmodels: versions.tracked_majors (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Model classes and result APIs evolve across majors; pin statsmodels with NumPy/SciPy/pandas and snapshot expected summary outputs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

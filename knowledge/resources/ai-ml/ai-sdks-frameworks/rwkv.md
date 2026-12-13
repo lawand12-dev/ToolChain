@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.8.32"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-03-01"
 fit:
   use_when:
     - {"statement": "You want RNN-speed inference with Transformer-style training for an open-weight LLM you run yourself.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +73,12 @@ evidence:
   - {"id": "ev-001", "claim": "The BlinkDL/RWKV-LM repository is MIT licensed and presents the RWKV language model implementation.", "source_url": "https://github.com/BlinkDL/RWKV-LM", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The RWKV README documents training and inference workflows for RWKV models.", "source_url": "https://github.com/BlinkDL/RWKV-LM#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms rwkv latest stable version 0.8.32 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rwkv/json","source_tier":"tier2_registry_advisory","version_scope":"0.8.32","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:rwkv: versions.tracked_majors (source: https://pypi.org/pypi/rwkv/json).'
+    source_url: https://pypi.org/pypi/rwkv/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Checkpoint generation (RWKV-4/5/6), kernel, and CUDA pairings vary by release; pin rwkv code with the checkpoint."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

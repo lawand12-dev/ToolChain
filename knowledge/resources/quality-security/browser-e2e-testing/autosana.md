@@ -15,7 +15,7 @@ maintainer:
   url: "https://autosana.ai"
 links:
   official_site: "https://autosana.ai"
-  documentation: null
+  documentation: https://docs.autosana.ai/introduction
   repository: null
   changelog: null
   pricing: "https://autosana.ai/pricing"
@@ -99,6 +99,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:autosana: links.documentation (source: https://docs.autosana.ai/introduction).'
+    source_url: https://docs.autosana.ai/introduction
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Proprietary service license terms were not pinned here."
 spec:

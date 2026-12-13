@@ -13,7 +13,7 @@ external_ids: {npm_package: "react-intl", github_repo: "formatjs/formatjs"}
 links:
   official_site: "https://formatjs.github.io/docs/react-intl"
   documentation: null
-  repository: null
+  repository: https://github.com/formatjs/formatjs
   changelog: null
   pricing: null
   security_advisories: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 12.2.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "12.2.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "12.2.3", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2014-10-07"}, {major: "2", status: "unknown", released_at: "2016-04-06"}, {major: "3", status: "unknown", released_at: "2019-08-06"}, {major: "4", status: "unknown", released_at: "2020-03-05"}, {major: "5", status: "unknown", released_at: "2020-07-03"}, {major: "6", status: "unknown", released_at: "2022-05-19"}, {major: "7", status: "unknown", released_at: "2024-11-18"}, {major: "8", status: "unknown", released_at: "2025-12-15"}, {major: "9", status: "unknown", released_at: "2026-03-16"}, {major: "10", status: "unknown", released_at: "2026-03-16"}, {major: "11", status: "unknown", released_at: "2026-09-15"}, {major: "12", status: "current", released_at: "2026-09-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React Intl internationalization components via FormatJS."
@@ -37,12 +37,34 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:formatjs-intl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists react-intl version 12.2.3 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-intl", "source_tier": "tier2_registry_advisory", "version_scope": "12.2.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 5,738,018 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-intl", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms react-intl module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-intl","source_tier":"tier2_registry_advisory","version_scope":"12.2.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:react-intl: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-intl).'
+    source_url: https://registry.npmjs.org/react-intl
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-intl: links.repository (source: https://github.com/formatjs/formatjs).'
+    source_url: https://github.com/formatjs/formatjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:formatjs-intl for tech:react-intl: npm registry dependencies of react-intl@12.2.3: 6.2.1 (source: https://registry.npmjs.org/react-intl).'
+    source_url: https://registry.npmjs.org/react-intl
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +72,9 @@ spec:
   package_name: "react-intl"
   install_command: "npm install react-intl"
   module_formats: ["esm"]
+maintainer:
+  name: longlho
+  type: unknown
 ---
 
 # React Intl

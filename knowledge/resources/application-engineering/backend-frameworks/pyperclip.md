@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.11.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.11.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.11.0", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2013-12-28"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A cross-platform clipboard module for Python."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pyperclip version 1.11.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyperclip/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.11.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 119,444,890 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pyperclip", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms pyperclip module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyperclip/json","source_tier":"tier2_registry_advisory","version_scope":"1.11.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pyperclip: versions.tracked_majors (source: https://pypi.org/pypi/pyperclip/json).'
+    source_url: https://pypi.org/pypi/pyperclip/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:pyperclip: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/asweigart/pyperclip).'
+    source_url: https://github.com/asweigart/pyperclip
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "pyperclip"
   install_command: "pip install pyperclip"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: asweigart
+  type: unknown
+  url: https://github.com/asweigart
 ---
 
 # pyperclip

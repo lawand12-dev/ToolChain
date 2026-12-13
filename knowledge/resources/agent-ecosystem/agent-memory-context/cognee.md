@@ -47,7 +47,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.6.12"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-03-13"
+    - major: '1'
+      status: current
+      released_at: "2026-04-11"
 fit:
   use_when:
     - {"statement": "You want agent memory built from documents as a queryable knowledge graph plus vectors, without hand-wiring a RAG pipeline.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +76,12 @@ evidence:
   - {"id": "ev-001", "claim": "Cognee repository is Apache-2.0 licensed and describes an open-source AI memory layer building knowledge graphs from data.", "source_url": "https://github.com/topoteretes/cognee", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cognee documentation describes adding data, cognifying into a knowledge graph, and searching the resulting memory.", "source_url": "https://docs.cognee.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms cognee latest stable version 1.6.12 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cognee/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.12","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cognee: versions.tracked_majors (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Default graph/vector backends, embedding/LLM provider defaults, and search APIs evolve across releases; pin versions and check docs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "1.4.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2013-04-18"
+    - major: '1'
+      status: current
+      released_at: "2018-09-27"
+    - major: '2'
+      status: unknown
+      released_at: "2020-10-25"
 fit:
   use_when:
     - {statement: "You maintain a Ractive app built on its templates, components, and two-way binding model.", evidence_ids: ["ev-002"]}
@@ -58,6 +67,12 @@ evidence:
   - {id: "ev-001", claim: "The ractivejs/ractive repository distributes Ractive under the MIT License.", source_url: "https://github.com/ractivejs/ractive", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Ractive site presents Ractive.js for building reusable JavaScript components with templates and data binding.", source_url: "https://ractivejs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms ractive latest stable version 1.4.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ractive","source_tier":"tier2_registry_advisory","version_scope":"1.4.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ractive: versions.tracked_majors (source: https://registry.npmjs.org/ractive).'
+    source_url: https://registry.npmjs.org/ractive
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable ractive version was not pinned in this revision; check official Ractive releases."
   - "Exact current release activity level was not pinned beyond maintenance status here."

@@ -35,7 +35,28 @@ versions:
   scheme: "semver"
   latest_stable: "7.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2015-06-30"
+    - major: '2'
+      status: unknown
+      released_at: "2015-08-08"
+    - major: '3'
+      status: unknown
+      released_at: "2015-08-17"
+    - major: '4'
+      status: unknown
+      released_at: "2015-10-14"
+    - major: '5'
+      status: unknown
+      released_at: "2015-10-19"
+    - major: '6'
+      status: unknown
+      released_at: "2015-12-21"
+    - major: '7'
+      status: current
+      released_at: "2016-06-27"
 fit:
   use_when:
     - {statement: "You want a functional reactive architecture where inputs and outputs are explicit streams managed by drivers.", evidence_ids: ["ev-002"]}
@@ -58,6 +79,12 @@ evidence:
   - {id: "ev-001", claim: "Cycle.js is distributed under the MIT License in the cyclejs/cyclejs repository on GitHub.", source_url: "https://github.com/cyclejs/cyclejs/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Cycle.js documentation describes main/sources, drivers, run(), and building applications as streams.", source_url: "https://cyclejs.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @cycle/core latest stable version 7.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@cycle%2fcore","source_tier":"tier2_registry_advisory","version_scope":"7.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cyclejs: versions.tracked_majors (source: https://registry.npmjs.org/%40cycle%2Fcore).'
+    source_url: https://registry.npmjs.org/%40cycle%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Cycle.js releases."
   - "Current release cadence and maintainer activity level were not pinned in this revision."

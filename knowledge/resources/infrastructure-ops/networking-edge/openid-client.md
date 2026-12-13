@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.9.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.9.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.9.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-07-08"}, {major: "1", status: "unknown", released_at: "2016-11-17"}, {major: "2", status: "unknown", released_at: "2018-04-12"}, {major: "3", status: "unknown", released_at: "2019-05-11"}, {major: "4", status: "unknown", released_at: "2020-09-09"}, {major: "5", status: "unknown", released_at: "2021-10-27"}, {major: "6", status: "current", released_at: "2024-10-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: OAuth 2 / OpenID Connect Client API for JavaScript Runtimes."
@@ -37,12 +37,38 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:jose
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:oauth4webapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists openid-client version 6.9.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/openid-client", "source_tier": "tier2_registry_advisory", "version_scope": "6.9.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 28,980,698 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/openid-client", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms openid-client module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/openid-client","source_tier":"tier2_registry_advisory","version_scope":"6.9.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openid-client: maintainer.name, maintainer.type (source: https://registry.npmjs.org/openid-client).'
+    source_url: https://registry.npmjs.org/openid-client
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:jose for tech:openid-client: npm registry dependencies of openid-client@6.9.1: ^6.2.18 (source: https://registry.npmjs.org/openid-client).'
+    source_url: https://registry.npmjs.org/openid-client
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:oauth4webapi for tech:openid-client: npm registry dependencies of openid-client@6.9.1: ^3.8.9 (source: https://registry.npmjs.org/openid-client).'
+    source_url: https://registry.npmjs.org/openid-client
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +76,9 @@ spec:
   package_name: "openid-client"
   install_command: "npm install openid-client"
   module_formats: ["esm"]
+maintainer:
+  name: panva
+  type: unknown
 ---
 
 # openid-client

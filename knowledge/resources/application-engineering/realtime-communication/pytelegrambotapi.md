@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.38.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.38.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.38.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-06-26"}, {major: "1", status: "unknown", released_at: "2015-10-26"}, {major: "2", status: "unknown", released_at: "2016-04-18"}, {major: "3", status: "unknown", released_at: "2017-05-25"}, {major: "4", status: "current", released_at: "2021-08-30"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python Telegram bot API."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pyTelegramBotAPI version 4.38.0 under license GNU General Public License v2 (GPLv2) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyTelegramBotAPI/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.38.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 774,370 PyPI downloads last month (pypistats.org); bot-framework territory surfaced via Context.dev web-search (python-telegram-bot PyPI/docs).", "source_url": "https://pypistats.org/packages/pytelegrambotapi", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms pyTelegramBotAPI module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyTelegramBotAPI/json","source_tier":"tier2_registry_advisory","version_scope":"4.38.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pytelegrambotapi: versions.tracked_majors (source: https://pypi.org/pypi/pyTelegramBotAPI/json).'
+    source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:pytelegrambotapi: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/eternnoir/pyTelegramBotAPI).'
+    source_url: https://github.com/eternnoir/pyTelegramBotAPI
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "pyTelegramBotAPI"
   install_command: "pip install pyTelegramBotAPI"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: eternnoir
+  type: unknown
+  url: https://github.com/eternnoir
 ---
 
 # pyTelegramBotAPI

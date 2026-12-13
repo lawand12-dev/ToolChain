@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.1.7 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.1.7", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "10.1.7", lts: null, tracked_majors: [{major: "5", status: "unknown", released_at: "2019-07-16"}, {major: "6", status: "unknown", released_at: "2019-09-11"}, {major: "7", status: "unknown", released_at: "2020-01-18"}, {major: "8", status: "unknown", released_at: "2020-08-03"}, {major: "9", status: "unknown", released_at: "2021-01-10"}, {major: "10", status: "current", released_at: "2025-07-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Vis.js network graph visualization library."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists vis-network version 10.1.7 under license (Apache-2.0 OR MIT) (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/vis-network", "source_tier": "tier2_registry_advisory", "version_scope": "10.1.7", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,326,116 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/vis-network", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms vis-network module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/vis-network","source_tier":"tier2_registry_advisory","version_scope":"10.1.7","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:vis-network: maintainer.name, maintainer.type (source: https://registry.npmjs.org/vis-network).'
+    source_url: https://registry.npmjs.org/vis-network
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "vis-network"
   install_command: "npm install vis-network"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: mojoaxel
+  type: unknown
 ---
 
 # Vis Network

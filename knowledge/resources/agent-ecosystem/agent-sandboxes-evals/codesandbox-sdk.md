@@ -24,7 +24,7 @@ external_ids:
 links:
   official_site: https://codesandbox.io
   documentation: https://codesandbox.io/docs/sdk
-  repository: null
+  repository: https://github.com/codesandbox/codesandbox-sdk
   changelog: null
   pricing: null
   security_advisories: null

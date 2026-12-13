@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "marked", github_repo: "markedjs/marked"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://marked.js.org/
   repository: "https://github.com/markedjs/marked"
   changelog: null
   pricing: null
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "works_with tie to tech:dompurify documented: Marked documentation recommends DOMPurify among filtering options to sanitize marked output HTML against XSS when processing unsafe strings.", "source_url": "https://marked.js.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (18) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/marked", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms marked module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/marked","source_tier":"tier2_registry_advisory","version_scope":"18.4.1","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:marked: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/marked).'
+    source_url: https://registry.npmjs.org/marked
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "marked"
   install_command: "npm install marked"
   module_formats: ["esm"]
+maintainer:
+  name: chjj
+  type: unknown
 ---
 
 # marked

@@ -90,6 +90,78 @@ relationships:
     conditions: "Components are React components installed into a React application."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:babel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:modelcontextprotocol-server
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:dedent
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:deepmerge
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:execa
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:fast-glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:kleur
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:open
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:ora
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:postcss
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:prompts
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:recast
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:stringify-object
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:undici
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:validate-npm-package-name
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -121,6 +193,114 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:babel for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^7.28.0 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-server for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^2.3.1 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^14.0.0 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:dedent for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^1.6.0 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:deepmerge for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^4.3.1 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:execa for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^9.6.0 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:fast-glob for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^3.3.3 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^11.3.1 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:kleur for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^4.1.5 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:open for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^11.0.4 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:ora for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^8.2.0 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:postcss for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^8.5.23 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:prompts for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^2.4.2 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:recast for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^0.23.11 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:stringify-object for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^5.0.0 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:undici for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^7.30.1 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:validate-npm-package-name for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^7.0.1 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:zod for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^4.2.0 (source: https://registry.npmjs.org/shadcn).'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Per-component upstream changes between CLI releases are delivered as new copied source; diffing strategy is up to the consuming team."
 spec:

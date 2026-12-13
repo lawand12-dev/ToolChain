@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.3.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.3.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.3.3", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2016-10-21"}, {major: "2", status: "unknown", released_at: "2018-06-14"}, {major: "3", status: "unknown", released_at: "2020-06-06"}, {major: "4", status: "unknown", released_at: "2021-08-12"}, {major: "5", status: "unknown", released_at: "2023-11-01"}, {major: "6", status: "unknown", released_at: "2024-07-04"}, {major: "7", status: "current", released_at: "2025-08-14"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Run multiple promise-returning & async functions with limited concurrency."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 489,464,873 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/p-limit", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:p-queue documented: P-limit runs multiple promise-returning and async functions with limited concurrency, while p-queue is a promise queue with concurrency control.", "source_url": "https://github.com/sindresorhus/p-limit", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms p-limit module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/p-limit","source_tier":"tier2_registry_advisory","version_scope":"7.3.3","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:p-limit: maintainer.name, maintainer.type (source: https://registry.npmjs.org/p-limit).'
+    source_url: https://registry.npmjs.org/p-limit
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "p-limit"
   install_command: "npm install p-limit"
   module_formats: ["esm"]
+maintainer:
+  name: sindresorhus
+  type: unknown
 ---
 
 # p-limit

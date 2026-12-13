@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 1.6.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.6.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.6.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-02-09"}, {major: "1", status: "current", released_at: "2015-04-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: An evented streaming XML parser in JavaScript."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists sax version 1.6.1 under license BlueOak-1.0.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/sax", "source_tier": "tier2_registry_advisory", "version_scope": "1.6.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 144,713,104 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/sax", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms sax module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/sax","source_tier":"tier2_registry_advisory","version_scope":"1.6.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sax: maintainer.name, maintainer.type (source: https://registry.npmjs.org/sax).'
+    source_url: https://registry.npmjs.org/sax
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "sax"
   install_command: "npm install sax"
   module_formats: ["cjs"]
+maintainer:
+  name: isaacs
+  type: unknown
 ---
 
 # sax

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@tweenjs/tween.js", github_repo: "tweenjs/tween"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/tweenjs/tween.js
   repository: "https://github.com/tweenjs/tween"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 25.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "25.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "25.0.0", lts: null, tracked_majors: [{major: "16", status: "unknown", released_at: "2017-06-11"}, {major: "17", status: "unknown", released_at: "2017-07-27"}, {major: "18", status: "unknown", released_at: "2019-09-01"}, {major: "19", status: "unknown", released_at: "2023-04-02"}, {major: "20", status: "unknown", released_at: "2023-04-23"}, {major: "21", status: "unknown", released_at: "2023-06-23"}, {major: "22", status: "unknown", released_at: "2024-01-15"}, {major: "23", status: "unknown", released_at: "2024-01-15"}, {major: "24", status: "unknown", released_at: "2024-07-26"}, {major: "25", status: "current", released_at: "2024-07-26"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Tweening engine for JavaScript animations and 3D scene motion."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @tweenjs/tween.js version 25.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@tweenjs%2ftween.js", "source_tier": "tier2_registry_advisory", "version_scope": "25.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 28,271,433 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@tweenjs/tween.js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @tweenjs/tween.js module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40tweenjs%2Ftween.js","source_tier":"tier2_registry_advisory","version_scope":"25.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tweenjs-tween-js: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40tweenjs%2Ftween.js).'
+    source_url: https://registry.npmjs.org/%40tweenjs%2Ftween.js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "@tweenjs/tween.js"
   install_command: "npm install @tweenjs/tween.js"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: tweenjsadmin
+  type: unknown
 ---
 
 # Tween.js

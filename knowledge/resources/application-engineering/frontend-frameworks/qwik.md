@@ -46,7 +46,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.20.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-06-01"
+    - major: '1'
+      status: current
+      released_at: "2023-05-02"
 fit:
   use_when:
     - {statement: "You are building content-heavy or edge-rendered sites where instant interactivity with resumability beats hydration cost.", evidence_ids: ["ev-002"]}
@@ -59,6 +65,10 @@ fit:
     - {statement: "The ecosystem and long-term maintenance cadence are smaller than mainstream application frameworks.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "alternative_to", status: "verified", conditions: "JSX-based alternative chosen when resumability and instant startup outweigh React ecosystem size.", evidence_ids: ["ev-002"]}
+  - target_id: tech:rollup
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -69,6 +79,18 @@ evidence:
   - {id: "ev-001", claim: "Qwik is distributed under the MIT License in the QwikDev/qwik repository on GitHub.", source_url: "https://github.com/QwikDev/qwik/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Qwik describes its purpose, installation, and core APIs at the official site.", source_url: "https://qwik.dev/docs/getting-started/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @builder.io/qwik latest stable version 1.20.5 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@builder.io%2fqwik","source_tier":"tier2_registry_advisory","version_scope":"1.20.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:qwik: versions.tracked_majors (source: https://registry.npmjs.org/%40builder.io%2Fqwik).'
+    source_url: https://registry.npmjs.org/%40builder.io%2Fqwik
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:rollup for tech:qwik: npm registry dependencies of @builder.io/qwik@1.20.5: ^4.61.0 (source: https://registry.npmjs.org/%40builder.io%2Fqwik).'
+    source_url: https://registry.npmjs.org/%40builder.io%2Fqwik
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version and current maintenance cadence at review time."
 spec:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 25.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "25.7.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "25.7.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2009-08-21"}, {major: "1", status: "unknown", released_at: "2012-11-30"}, {major: "2", status: "unknown", released_at: "2013-08-18"}, {major: "3", status: "unknown", released_at: "2013-09-02"}, {major: "4", status: "unknown", released_at: "2014-07-31"}, {major: "5", status: "unknown", released_at: "2015-02-04"}, {major: "6", status: "unknown", released_at: "2016-01-05"}, {major: "7", status: "unknown", released_at: "2016-01-09"}, {major: "8", status: "unknown", released_at: "2016-01-22"}, {major: "9", status: "unknown", released_at: "2016-04-10"}, {major: "10", status: "unknown", released_at: "2016-10-20"}, {major: "11", status: "unknown", released_at: "2018-01-29"}, {major: "12", status: "unknown", released_at: "2018-03-19"}, {major: "13", status: "unknown", released_at: "2018-06-17"}, {major: "15", status: "unknown", released_at: "2018-09-07"}, {major: "16", status: "unknown", released_at: "2018-10-28"}, {major: "17", status: "unknown", released_at: "2018-11-30"}, {major: "18", status: "unknown", released_at: "2019-02-13"}, {major: "19", status: "unknown", released_at: "2019-03-22"}, {major: "20", status: "unknown", released_at: "2019-12-08"}, {major: "21", status: "unknown", released_at: "2019-12-24"}, {major: "22", status: "unknown", released_at: "2021-01-24"}, {major: "23", status: "unknown", released_at: "2021-03-06"}, {major: "24", status: "unknown", released_at: "2023-06-20"}, {major: "25", status: "current", released_at: "2024-03-23"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Store and access your passwords safely."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists keyring version 25.7.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/keyring/json", "source_tier": "tier2_registry_advisory", "version_scope": "25.7.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 182,253,333 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/keyring", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms keyring module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/keyring/json","source_tier":"tier2_registry_advisory","version_scope":"25.7.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:keyring: versions.tracked_majors (source: https://pypi.org/pypi/keyring/json).'
+    source_url: https://pypi.org/pypi/keyring/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:keyring: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/jaraco/keyring).'
+    source_url: https://github.com/jaraco/keyring
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "keyring"
   install_command: "pip install keyring"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: jaraco
+  type: unknown
+  url: https://github.com/jaraco
 ---
 
 # keyring

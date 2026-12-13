@@ -47,6 +47,10 @@ fit:
     - {statement: "PrimeNG breadth speeds enterprise Angular UI delivery, but licence terms vary by edition/version and must be verified.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:angular", relation: "requires", status: "verified", conditions: "PrimeNG components are Angular components consumed in Angular applications.", evidence_ids: ["ev-002"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -60,6 +64,12 @@ evidence:
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/primefaces/primeng/HEAD/LICENSE.md", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (22) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/primeng", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-006", "claim": "Official pricing page states: LICENSE.md grants Community Versions free of charge and separately describes a commercial, royalty-free license; no price stated in highlights. (accessed 2026-12-12).", "source_url": "https://github.com/primefaces/primeng/blob/master/LICENSE.md", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:primeng: npm registry dependencies of primeng@22.1.6: ^2.3.0 (source: https://registry.npmjs.org/primeng).'
+    source_url: https://registry.npmjs.org/primeng
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact licence terms applicable to a given PrimeNG major/version (community versus LTS) were not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check official PrimeNG releases."

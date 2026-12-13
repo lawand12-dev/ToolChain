@@ -61,6 +61,14 @@ fit:
     - {statement: "Its design language is distinctive, so heavy customization needs disciplined token overrides.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "requires", status: "verified", conditions: "Ant Design components are React components consumed inside React applications.", evidence_ids: ["ev-002"]}
+  - target_id: tech:clsx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:dayjs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -73,6 +81,18 @@ evidence:
   - {"id":"ev-003","claim":"npm registry confirms antd latest stable version 6.7.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/antd","source_tier":"tier2_registry_advisory","version_scope":"6.7.3","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/antd", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/antd", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:ant-design: npm registry dependencies of antd@6.7.3: ^2.1.1 (source: https://registry.npmjs.org/antd).'
+    source_url: https://registry.npmjs.org/antd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:dayjs for tech:ant-design: npm registry dependencies of antd@6.7.3: ^1.11.11 (source: https://registry.npmjs.org/antd).'
+    source_url: https://registry.npmjs.org/antd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

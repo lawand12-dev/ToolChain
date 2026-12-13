@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 18.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "18.0.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "18.0.3", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-12-12"}, {major: "1", status: "unknown", released_at: "2016-02-23"}, {major: "2", status: "unknown", released_at: "2017-01-09"}, {major: "3", status: "unknown", released_at: "2017-04-10"}, {major: "4", status: "unknown", released_at: "2017-05-11"}, {major: "5", status: "unknown", released_at: "2017-08-18"}, {major: "6", status: "unknown", released_at: "2017-09-26"}, {major: "7", status: "unknown", released_at: "2017-11-23"}, {major: "8", status: "unknown", released_at: "2018-09-30"}, {major: "9", status: "unknown", released_at: "2018-12-31"}, {major: "10", status: "unknown", released_at: "2019-02-06"}, {major: "11", status: "unknown", released_at: "2019-10-24"}, {major: "12", status: "unknown", released_at: "2022-10-20"}, {major: "13", status: "unknown", released_at: "2023-06-15"}, {major: "14", status: "unknown", released_at: "2023-12-21"}, {major: "15", status: "unknown", released_at: "2024-07-17"}, {major: "16", status: "unknown", released_at: "2025-09-26"}, {major: "17", status: "unknown", released_at: "2026-03-27"}, {major: "18", status: "current", released_at: "2026-11-07"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React bindings for i18next translations."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists react-i18next version 18.0.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-i18next", "source_tier": "tier2_registry_advisory", "version_scope": "18.0.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 29,749,026 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-i18next", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms react-i18next module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-i18next","source_tier":"tier2_registry_advisory","version_scope":"18.0.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:react-i18next: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-i18next).'
+    source_url: https://registry.npmjs.org/react-i18next
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "react-i18next"
   install_command: "npm install react-i18next"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: adrai
+  type: unknown
 ---
 
 # React I18next

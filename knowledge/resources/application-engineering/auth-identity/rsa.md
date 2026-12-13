@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.9.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.9.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.9.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2008-04-23"}, {major: "2", status: "unknown", released_at: "2011-01-09"}, {major: "3", status: "unknown", released_at: "2011-08-05"}, {major: "4", status: "current", released_at: "2018-09-16"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Pure-Python RSA implementation."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists rsa version 4.9.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/rsa/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.9.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 186,662,588 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/rsa", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms rsa module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rsa/json","source_tier":"tier2_registry_advisory","version_scope":"4.9.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:rsa: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/rsa/json).'
+    source_url: https://pypi.org/pypi/rsa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "rsa"
   install_command: "pip install rsa"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Sybren A. Stüvel
+  type: unknown
 ---
 
 # rsa

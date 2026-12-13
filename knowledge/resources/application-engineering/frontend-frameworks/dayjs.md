@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.11.23"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2018-04-10"
+    - major: '2'
+      status: unknown
+      released_at: "2022-04-29"
 fit:
   use_when:
     - {statement: "You want a Moment-compatible chainable date API at roughly 2 KB, with immutable objects and a plugin system.", evidence_ids: ["ev-002"]}
@@ -57,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "Day.js is distributed under the MIT License in the iamkun/dayjs repository on GitHub.", source_url: "https://github.com/iamkun/dayjs/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Day.js documentation describes a fast, lightweight date library with a Moment-compatible API, plugins, and installation guides.", source_url: "https://day.js.org/docs/en/installation", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms dayjs latest stable version 1.11.23 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/dayjs","source_tier":"tier2_registry_advisory","version_scope":"1.11.23","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dayjs: versions.tracked_majors (source: https://registry.npmjs.org/dayjs).'
+    source_url: https://registry.npmjs.org/dayjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Day.js releases."
   - "Individual plugin maturity and version alignment were not pinned in this revision."

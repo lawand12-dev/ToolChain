@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.8.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.8.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.8.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2019-06-03"}, {major: "2", status: "unknown", released_at: "2019-12-05"}, {major: "3", status: "current", released_at: "2021-10-01"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python helpers to limit the number of threads used by threadpool-backed native libraries for scientific computing and data science, such as BLAS and OpenMP."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists threadpoolctl version 3.8.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/threadpoolctl/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.8.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 254,396,188 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/threadpoolctl", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms threadpoolctl module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/threadpoolctl/json","source_tier":"tier2_registry_advisory","version_scope":"3.8.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:threadpoolctl: versions.tracked_majors (source: https://pypi.org/pypi/threadpoolctl/json).'
+    source_url: https://pypi.org/pypi/threadpoolctl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:threadpoolctl: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/joblib/threadpoolctl).'
+    source_url: https://github.com/joblib/threadpoolctl
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "threadpoolctl"
   install_command: "pip install threadpoolctl"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: joblib
+  type: company
+  url: https://github.com/joblib
 ---
 
 # threadpoolctl

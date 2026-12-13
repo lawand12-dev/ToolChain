@@ -35,7 +35,37 @@ versions:
   scheme: "semver"
   latest_stable: "9.4.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-12-10"
+    - major: '1'
+      status: unknown
+      released_at: "2015-02-11"
+    - major: '2'
+      status: unknown
+      released_at: "2017-12-03"
+    - major: '3'
+      status: unknown
+      released_at: "2018-07-05"
+    - major: '4'
+      status: unknown
+      released_at: "2019-02-07"
+    - major: '5'
+      status: unknown
+      released_at: "2019-10-07"
+    - major: '6'
+      status: unknown
+      released_at: "2020-12-31"
+    - major: '7'
+      status: unknown
+      released_at: "2022-04-15"
+    - major: '8'
+      status: unknown
+      released_at: "2023-04-03"
+    - major: '9'
+      status: current
+      released_at: "2025-11-25"
 fit:
   use_when:
     - {statement: "You build a hybrid iOS/Android WebView app and want native-looking Framework7 components from HTML, CSS, and JavaScript.", evidence_ids: ["ev-002"]}
@@ -49,6 +79,10 @@ relationships:
   - {target_id: "tech:ionic-framework", relation: "alternative_to", status: "conditional", conditions: "Ionic targets hybrid apps with Angular, React, or Vue; Framework7 provides its own mobile component set.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:flutter", relation: "alternative_to", status: "conditional", conditions: "Flutter renders its own UI from Dart; Framework7 builds mobile interfaces in a WebView from web technologies.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:capacitor", relation: "works_with", status: "conditional", conditions: "Framework7 apps are commonly packaged for devices with Capacitor or Cordova.", evidence_ids: ["ev-002"]}
+  - target_id: tech:path-to-regexp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +93,18 @@ evidence:
   - {id: "ev-001", claim: "The framework7io/framework7 repository distributes Framework7 under the MIT License.", source_url: "https://github.com/framework7io/framework7", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Framework7 documentation covers building iOS and Android apps with HTML, CSS, and JavaScript components.", source_url: "https://framework7.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms framework7 latest stable version 9.4.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/framework7","source_tier":"tier2_registry_advisory","version_scope":"9.4.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:framework7: versions.tracked_majors (source: https://registry.npmjs.org/framework7).'
+    source_url: https://registry.npmjs.org/framework7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:path-to-regexp for tech:framework7: npm registry dependencies of framework7@9.4.0: ^6.3.0 (source: https://registry.npmjs.org/framework7).'
+    source_url: https://registry.npmjs.org/framework7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable framework7 version was not pinned in this revision; check official Framework7 releases."
   - "Exact wrapper package versions for React, Vue, or Svelte were not pinned in this revision."

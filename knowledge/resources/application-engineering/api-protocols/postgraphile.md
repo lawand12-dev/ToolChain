@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "5.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: unknown
+      released_at: "2018-10-02"
+    - major: '5'
+      status: current
+      released_at: "2026-03-24"
 fit:
   use_when:
     - {statement: "You have a PostgreSQL schema and want an instant GraphQL API with Relay-style connections and mutations.", evidence_ids: ["ev-002"]}
@@ -48,6 +54,26 @@ fit:
 relationships:
   - {target_id: "tech:postgresql", relation: "requires", status: "verified", conditions: "PostGraphile requires a PostgreSQL database whose schema it introspects.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:graphql", relation: "works_with", status: "verified", conditions: "PostGraphile serves the GraphQL type system and query language over the database schema.", evidence_ids: ["ev-002"]}
+  - target_id: tech:types-node
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:jsonwebtoken
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:ws
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -58,6 +84,42 @@ evidence:
   - {id: "ev-001", claim: "PostGraphile is distributed under the MIT License in the graphile/postgraphile repository on GitHub.", source_url: "https://github.com/graphile/postgraphile/blob/main/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PostGraphile (Graphile) documentation covers running it against PostgreSQL, schemas, plugins, and GraphQL API generation.", source_url: "https://www.graphile.org/postgraphile/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms postgraphile latest stable version 5.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/postgraphile","source_tier":"tier2_registry_advisory","version_scope":"5.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:postgraphile: versions.tracked_majors (source: https://registry.npmjs.org/postgraphile).'
+    source_url: https://registry.npmjs.org/postgraphile
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:types-node for tech:postgraphile: npm registry dependencies of postgraphile@5.3.0: 22.x || 24.x || 26.x (source: https://registry.npmjs.org/postgraphile).'
+    source_url: https://registry.npmjs.org/postgraphile
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:postgraphile: npm registry dependencies of postgraphile@5.3.0: ^4.4.3 (source: https://registry.npmjs.org/postgraphile).'
+    source_url: https://registry.npmjs.org/postgraphile
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:jsonwebtoken for tech:postgraphile: npm registry dependencies of postgraphile@5.3.0: ^9.0.2 (source: https://registry.npmjs.org/postgraphile).'
+    source_url: https://registry.npmjs.org/postgraphile
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:postgraphile: npm registry dependencies of postgraphile@5.3.0: ^2.8.1 (source: https://registry.npmjs.org/postgraphile).'
+    source_url: https://registry.npmjs.org/postgraphile
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:ws for tech:postgraphile: npm registry dependencies of postgraphile@5.3.0: ^8.22.1 (source: https://registry.npmjs.org/postgraphile).'
+    source_url: https://registry.npmjs.org/postgraphile
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch/major was not verified in this revision; confirm the current PostGraphile major API before coding against it."
 spec:

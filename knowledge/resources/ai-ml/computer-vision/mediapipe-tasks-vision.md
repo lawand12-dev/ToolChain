@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 1.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.4.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.4.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-05-10"}, {major: "1", status: "current", released_at: "2026-07-28"}, {major: "20230919", status: "unknown", released_at: "2023-09-19"}, {major: "20230920", status: "unknown", released_at: "2023-09-20"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: MediaPipe Tasks Vision for browser computer vision tasks."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @mediapipe/tasks-vision version 1.4.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@mediapipe%2ftasks-vision", "source_tier": "tier2_registry_advisory", "version_scope": "1.4.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 9,051,676 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@mediapipe/tasks-vision", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @mediapipe/tasks-vision module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40mediapipe%2Ftasks-vision","source_tier":"tier2_registry_advisory","version_scope":"1.4.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mediapipe-tasks-vision: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40mediapipe%2Ftasks-vision).'
+    source_url: https://registry.npmjs.org/%40mediapipe%2Ftasks-vision
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "@mediapipe/tasks-vision"
   install_command: "npm install @mediapipe/tasks-vision"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: mrschmidt
+  type: unknown
 ---
 
 # Tasks Vision

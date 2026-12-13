@@ -25,7 +25,7 @@ external_ids:
 links:
   official_site: https://opencode.ai/docs/plugins/
   documentation: null
-  repository: null
+  repository: https://github.com/anomalyco/opencode
   changelog: null
   pricing: null
   security_advisories: null

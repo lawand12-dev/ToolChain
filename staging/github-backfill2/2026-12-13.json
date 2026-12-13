@@ -1,0 +1,787 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "GitHub API (api.github.com)",
+  "generated_by": "scripts/draft-github-backfill.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 400,
+    "selected": 102,
+    "succeeded": 22,
+    "failed": 80,
+    "stopped_early_rate_limit": false,
+    "drafted": {
+      "license_spdx": 0,
+      "maintainer": 22
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 400,
+      "selected": 102,
+      "succeeded": 22,
+      "failed": 80,
+      "stopped_early_rate_limit": false,
+      "drafted": {
+        "license_spdx": 0,
+        "maintainer": 22
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:vitejs-plugin-react",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/vitejs/vite-plugin-react",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "vitejs",
+            "type": "company",
+            "url": "https://github.com/vitejs"
+          },
+          "evidence_note": "GitHub repository owner for vitejs/vite-plugin-react: vitejs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:vitejs-plugin-vue",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/vitejs/vite-plugin-vue",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "vitejs",
+            "type": "company",
+            "url": "https://github.com/vitejs"
+          },
+          "evidence_note": "GitHub repository owner for vitejs/vite-plugin-vue: vitejs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:vscode-vsce",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/microsoft/vscode-vsce",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "microsoft",
+            "type": "company",
+            "url": "https://github.com/microsoft"
+          },
+          "evidence_note": "GitHub repository owner for Microsoft/vsce: microsoft (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:w3lib",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/scrapy/w3lib",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "scrapy",
+            "type": "company",
+            "url": "https://github.com/scrapy"
+          },
+          "evidence_note": "GitHub repository owner for scrapy/w3lib: scrapy (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:wait-on",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jeffbski/wait-on",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jeffbski",
+            "type": "unknown",
+            "url": "https://github.com/jeffbski"
+          },
+          "evidence_note": "GitHub repository owner for jeffbski/wait-on: jeffbski (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:watchfiles",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/samuelcolvin/watchfiles",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "samuelcolvin",
+            "type": "unknown",
+            "url": "https://github.com/samuelcolvin"
+          },
+          "evidence_note": "GitHub repository owner for samuelcolvin/watchfiles: samuelcolvin (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:watchpack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/watchpack",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/watchpack: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:wcmatch",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/facelessuser/wcmatch",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "facelessuser",
+            "type": "unknown",
+            "url": "https://github.com/facelessuser"
+          },
+          "evidence_note": "GitHub repository owner for facelessuser/wcmatch: facelessuser (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:wcwidth",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jquast/wcwidth",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jquast",
+            "type": "unknown",
+            "url": "https://github.com/jquast"
+          },
+          "evidence_note": "GitHub repository owner for jquast/wcwidth: jquast (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:webpack-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/webpack-cli",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/webpack-cli: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:webpack-dev-server",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/webpack-dev-server",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/webpack-dev-server: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:webpack-merge",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/survivejs/webpack-merge",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "survivejs",
+            "type": "company",
+            "url": "https://github.com/survivejs"
+          },
+          "evidence_note": "GitHub repository owner for survivejs/webpack-merge: survivejs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:websockets",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-websockets/websockets",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-websockets",
+            "type": "company",
+            "url": "https://github.com/python-websockets"
+          },
+          "evidence_note": "GitHub repository owner for python-websockets/websockets: python-websockets (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:werkzeug",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pallets/werkzeug",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pallets",
+            "type": "company",
+            "url": "https://github.com/pallets"
+          },
+          "evidence_note": "GitHub repository owner for pallets/werkzeug: pallets (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:wheel",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pypa/wheel",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pypa",
+            "type": "company",
+            "url": "https://github.com/pypa"
+          },
+          "evidence_note": "GitHub repository owner for pypa/wheel: pypa (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:why-is-node-running",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mafintosh/why-is-node-running",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "mafintosh",
+            "type": "unknown",
+            "url": "https://github.com/mafintosh"
+          },
+          "evidence_note": "GitHub repository owner for mafintosh/why-is-node-running: mafintosh (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:wsproto",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-hyper/wsproto",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-hyper",
+            "type": "company",
+            "url": "https://github.com/python-hyper"
+          },
+          "evidence_note": "GitHub repository owner for python-hyper/wsproto: python-hyper (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:xarray",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pydata/xarray",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pydata",
+            "type": "company",
+            "url": "https://github.com/pydata"
+          },
+          "evidence_note": "GitHub repository owner for pydata/xarray: pydata (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:xlsxwriter",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jmcnamara/XlsxWriter",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jmcnamara",
+            "type": "unknown",
+            "url": "https://github.com/jmcnamara"
+          },
+          "evidence_note": "GitHub repository owner for jmcnamara/XlsxWriter: jmcnamara (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:yfinance",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ranaroussi/yfinance",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "ranaroussi",
+            "type": "unknown",
+            "url": "https://github.com/ranaroussi"
+          },
+          "evidence_note": "GitHub repository owner for ranaroussi/yfinance: ranaroussi (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:yo",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/yeoman/yo",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "yeoman",
+            "type": "company",
+            "url": "https://github.com/yeoman"
+          },
+          "evidence_note": "GitHub repository owner for yeoman/yo: yeoman (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:zstandard",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/indygreg/python-zstandard",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "indygreg",
+            "type": "unknown",
+            "url": "https://github.com/indygreg"
+          },
+          "evidence_note": "GitHub repository owner for indygreg/python-zstandard: indygreg (User)"
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "record_id": "resource:clickbench",
+      "source_url": "https://api.github.com/repos/ClickHouse/ClickBench",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:commit0",
+      "source_url": "https://api.github.com/repos/commit0/commit0",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:did-specification",
+      "source_url": "https://api.github.com/repos/w3c/did-core",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:glue",
+      "source_url": "https://api.github.com/repos/nyu-mll/glue-baselines",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:javascript-info",
+      "source_url": "https://api.github.com/repos/javascript-tutorial/en.javascript.info",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:javascript30",
+      "source_url": "https://api.github.com/repos/wesbos/JavaScript30",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:missing-semester",
+      "source_url": "https://api.github.com/repos/missing-semester/missing-semester",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:owasp-top-10",
+      "source_url": "https://api.github.com/repos/OWASP/Top10",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:roadmapsh",
+      "source_url": "https://api.github.com/repos/kamranahmedse/roadmap.sh",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:squad",
+      "source_url": "https://api.github.com/repos/rajpurkar/SQuAD",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:swe-smith",
+      "source_url": "https://api.github.com/repos/SWE-smith/SWE-smith",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:system-design-primer",
+      "source_url": "https://api.github.com/repos/donnemartin/system-design-primer",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:verifiable-credentials",
+      "source_url": "https://api.github.com/repos/w3c/vc-data-model",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:webassembly-specification",
+      "source_url": "https://api.github.com/repos/WebAssembly/spec",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:webauthn-specification",
+      "source_url": "https://api.github.com/repos/w3c/webauthn",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:you-dont-know-js",
+      "source_url": "https://api.github.com/repos/getify/You-Dont-Know-JS",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:awesome-claude-code",
+      "source_url": "https://api.github.com/repos/hesreallyhim/awesome-claude-code",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:composio-awesome-claude-skills",
+      "source_url": "https://api.github.com/repos/ComposioHQ/awesome-claude-skills",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:travisvn-awesome-claude-skills",
+      "source_url": "https://api.github.com/repos/travisvn/awesome-claude-skills",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:vercel-agent-skills",
+      "source_url": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:airbyte",
+      "source_url": "https://api.github.com/repos/airbytehq/airbyte",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:attrs",
+      "source_url": "https://api.github.com/repos/sponsors/hynek",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:autogpt",
+      "source_url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:awk",
+      "source_url": "https://api.github.com/repos/onetrueawk/awk",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:balena",
+      "source_url": "https://api.github.com/repos/balena-os/balenaos",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:c3",
+      "source_url": "https://api.github.com/repos/c3lang/c3",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:cockroachdb",
+      "source_url": "https://api.github.com/repos/cockroachdb/cockroach",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:codellama",
+      "source_url": "https://api.github.com/repos/meta-llama/codellama",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:codeql",
+      "source_url": "https://api.github.com/repos/github/codeql-cli-binaries",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:confluent",
+      "source_url": "https://api.github.com/repos/confluentinc/confluent-platform",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:couchbase",
+      "source_url": "https://api.github.com/repos/couchbase/couchbase",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:craft",
+      "source_url": "https://api.github.com/repos/craftcms/cms",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:defold",
+      "source_url": "https://api.github.com/repos/defold/defold",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:dependabot",
+      "source_url": "https://api.github.com/repos/github/dependabot-core",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:dify",
+      "source_url": "https://api.github.com/repos/langgenius/dify",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:directus",
+      "source_url": "https://api.github.com/repos/directus/directus",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:elasticsearch",
+      "source_url": "https://api.github.com/repos/elastic/elasticsearch",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:granian",
+      "source_url": "https://api.github.com/repos/sponsors/gi0baro",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:graylog",
+      "source_url": "https://api.github.com/repos/Graylog2/graylog",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:heaptrack",
+      "source_url": "https://api.github.com/repos/KDE/heaptrack",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:highcharts",
+      "source_url": "https://api.github.com/repos/highcharts/highcharts",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:intellij-idea",
+      "source_url": "https://api.github.com/repos/JetBrains/intellij-community",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:j",
+      "source_url": "https://api.github.com/repos/jsoftware/jsource",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:joserfc",
+      "source_url": "https://api.github.com/repos/sponsors/authlib",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:kate",
+      "source_url": "https://api.github.com/repos/KDE/kate",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:kibana",
+      "source_url": "https://api.github.com/repos/elastic/kibana",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:kirby",
+      "source_url": "https://api.github.com/repos/getkirby/kirby",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:lisp",
+      "source_url": "https://api.github.com/repos/sbcl/sbcl",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:lmdb",
+      "source_url": "https://api.github.com/repos/LMDB/lmdb",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:mediatr",
+      "source_url": "https://api.github.com/repos/LuckyPennySoftware/MediatR",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:mistune",
+      "source_url": "https://api.github.com/repos/sponsors/lepture",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:mongodb-compass",
+      "source_url": "https://api.github.com/repos/mongodb-js/compass",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:octobercms",
+      "source_url": "https://api.github.com/repos/octobercms/october",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:open-webui",
+      "source_url": "https://api.github.com/repos/open-webui/open-webui",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:openbmc",
+      "source_url": "https://api.github.com/repos/openbmc/openbmc",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:openssh",
+      "source_url": "https://api.github.com/repos/openssh/openssh-portable",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:paypal",
+      "source_url": "https://api.github.com/repos/paypal/CheckoutNodeJs",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:polardb",
+      "source_url": "https://api.github.com/repos/polardb/polardb-postgresql",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:pypdfium2",
+      "source_url": "https://api.github.com/repos/pypdfium2-team/pypdfium2",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:qt",
+      "source_url": "https://api.github.com/repos/qt/qtbase",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:redis-insight",
+      "source_url": "https://api.github.com/repos/redis/RedisInsight",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:restfox",
+      "source_url": "https://api.github.com/repos/restfox/restfox",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:rpm",
+      "source_url": "https://api.github.com/repos/rpm-software-management/rpm",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:rr",
+      "source_url": "https://api.github.com/repos/rr-debugger/rr",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:rstudio",
+      "source_url": "https://api.github.com/repos/rstudio/rstudio",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:ruby",
+      "source_url": "https://api.github.com/repos/ruby/ruby",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:sciter",
+      "source_url": "https://api.github.com/repos/c-smile/sciter-sdk",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:screenpipe",
+      "source_url": "https://api.github.com/repos/screenpipe/screenpipe",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:soapui",
+      "source_url": "https://api.github.com/repos/SmartBear/soapui",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:spdx-correct",
+      "source_url": "https://api.github.com/repos/jslicense/spdx-correct",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:spdx-expression-parse",
+      "source_url": "https://api.github.com/repos/jslicense/spdx-expression-parse",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:stable-diffusion",
+      "source_url": "https://api.github.com/repos/Stability-AI/stablediffusion",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:statamic",
+      "source_url": "https://api.github.com/repos/statamic/cms",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:strongswan",
+      "source_url": "https://api.github.com/repos/strongswan/strongswan",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:superglue",
+      "source_url": "https://api.github.com/repos/superglue-ai/superglue",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:tolmo",
+      "source_url": "https://api.github.com/repos/tolmohq/tolmo",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:truffleruby",
+      "source_url": "https://api.github.com/repos/oracle/truffleruby",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:ultralight",
+      "source_url": "https://api.github.com/repos/ultralight-ux/Ultralight",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:virtualenv",
+      "source_url": "https://api.github.com/repos/sponsors/gaborbernat",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:webrtc",
+      "source_url": "https://api.github.com/repos/w3c/webrtc-pc",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    }
+  ]
+}

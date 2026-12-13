@@ -12,8 +12,8 @@ tags: ["open-source"]
 external_ids: {npm_package: "@aws-sdk/s3-request-presigner", github_repo: "aws/aws-sdk-js-v3"}
 links:
   official_site: null
-  documentation: null
-  repository: null
+  documentation: https://github.com/aws/aws-sdk-js-v3/tree/main/packages/s3-request-presigner
+  repository: https://github.com/aws/aws-sdk-js-v3
   changelog: null
   pricing: null
   security_advisories: null
@@ -40,6 +40,10 @@ fit:
 relationships:
   - {"target_id": "tech:aws-sdk-client-s3", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The package README shows generating a presigned URL from an S3Client and command imported from @aws-sdk/client-s3.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:amazon-s3", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The package provides a signature V4 presigner that generates signed URLs for S3 operations.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @aws-sdk/s3-request-presigner version 3.1189.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@aws-sdk%2fs3-request-presigner", "source_tier": "tier2_registry_advisory", "version_scope": "3.1189.0", "observed_at": "2026-12-12"}
@@ -47,6 +51,24 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:aws-sdk-client-s3 documented: The package README shows generating a presigned URL from an S3Client and command imported from @aws-sdk/client-s3.", "source_url": "https://www.npmjs.com/package/@aws-sdk/s3-request-presigner", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms @aws-sdk/s3-request-presigner module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner","source_tier":"tier2_registry_advisory","version_scope":"3.1189.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:aws-sdk-s3-request-presigner: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner).'
+    source_url: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:aws-sdk-s3-request-presigner: links.repository (source: https://github.com/aws/aws-sdk-js-v3).'
+    source_url: https://github.com/aws/aws-sdk-js-v3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:aws-sdk-s3-request-presigner: npm registry dependencies of @aws-sdk/s3-request-presigner@3.1189.0: ^2.6.2 (source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner).'
+    source_url: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +76,9 @@ spec:
   package_name: "@aws-sdk/s3-request-presigner"
   install_command: "npm install @aws-sdk/s3-request-presigner"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: amzn-oss
+  type: unknown
 ---
 
 # @aws-sdk/s3-request-presigner

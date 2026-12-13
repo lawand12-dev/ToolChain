@@ -46,7 +46,10 @@ versions:
   scheme: "semver"
   latest_stable: "3.7.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2018-12-28"
 fit:
   use_when:
     - statement: "An existing TestCafe suite needs continued maintenance, or a team wants async/await browser tests without a WebDriver/grid setup."
@@ -97,6 +100,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.7.9"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:testcafe: versions.tracked_majors (source: https://registry.npmjs.org/%40testcafe%2Ftestcafe).'
+    source_url: https://registry.npmjs.org/%40testcafe%2Ftestcafe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable TestCafe version and current maintenance cadence were not pinned here; check GitHub releases before adopting."
   - "Browser/version support and cloud browser-provider terms change; verify for the pinned major."

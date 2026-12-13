@@ -55,6 +55,22 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "Knex targets PostgreSQL through the pg driver.", evidence_ids: ["ev-002"]}
   - {target_id: tech:sqlite, relation: works_with, status: conditional, conditions: "Knex targets SQLite through sqlite3 or better-sqlite3 drivers.", evidence_ids: ["ev-002"]}
+  - target_id: tech:colorette
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -70,6 +86,30 @@ evidence:
   - {"id":"ev-003","claim":"npm registry confirms knex latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/knex","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/knex", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/knex", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:colorette for tech:knex: npm registry dependencies of knex@3.3.0: 2.0.19 (source: https://registry.npmjs.org/knex).'
+    source_url: https://registry.npmjs.org/knex
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:knex: npm registry dependencies of knex@3.3.0: ^10.0.0 (source: https://registry.npmjs.org/knex).'
+    source_url: https://registry.npmjs.org/knex
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:knex: npm registry dependencies of knex@3.3.0: 4.3.4 (source: https://registry.npmjs.org/knex).'
+    source_url: https://registry.npmjs.org/knex
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:knex: npm registry dependencies of knex@3.3.0: ^4.18.1 (source: https://registry.npmjs.org/knex).'
+    source_url: https://registry.npmjs.org/knex
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Knex ESM support status and dialect edge cases were not verified in this record."

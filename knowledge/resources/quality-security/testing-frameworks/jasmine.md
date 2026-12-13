@@ -45,7 +45,25 @@ versions:
   scheme: "semver"
   latest_stable: "7.0.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2014-01-24"
+    - major: '3'
+      status: unknown
+      released_at: "2018-02-06"
+    - major: '4'
+      status: unknown
+      released_at: "2022-01-01"
+    - major: '5'
+      status: unknown
+      released_at: "2023-05-13"
+    - major: '6'
+      status: unknown
+      released_at: "2026-01-17"
+    - major: '7'
+      status: current
+      released_at: "2026-08-15"
 fit:
   use_when:
     - statement: "Existing AngularJS-era or framework-agnostic JS suites already written in Jasmine specs/spies."
@@ -96,6 +114,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "7.0.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:jasmine: versions.tracked_majors (source: https://registry.npmjs.org/jasmine-core).'
+    source_url: https://registry.npmjs.org/jasmine-core
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Jasmine version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "jasmine-core, jasmine (Node), and jasmine-browser-runner versions move independently; pin the matching trio."

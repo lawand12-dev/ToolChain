@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "mysql2", github_repo: "sidorares/node-mysql2"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://sidorares.github.io/node-mysql2/docs
   repository: "https://github.com/sidorares/node-mysql2"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.26.6 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.26.6", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.26.6", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-04-17"}, {major: "1", status: "unknown", released_at: "2016-09-16"}, {major: "2", status: "unknown", released_at: "2019-10-27"}, {major: "3", status: "current", released_at: "2023-01-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Fast MySQL/MariaDB driver for Node with promises, pooling and prepared statements."
@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists mysql2 version 3.26.6 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/mysql2", "source_tier": "tier2_registry_advisory", "version_scope": "3.26.6", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "integrates_with tie to tech:mysql documented: mysql2 is a MySQL client for Node.js that is mostly API-compatible with Node MySQL and supports MySQL server features such as prepared statements.", "source_url": "https://github.com/sidorares/node-mysql2", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms mysql2 module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mysql2","source_tier":"tier2_registry_advisory","version_scope":"3.26.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mysql2: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/mysql2).'
+    source_url: https://registry.npmjs.org/mysql2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +57,9 @@ spec:
   package_name: "mysql2"
   install_command: "npm install mysql2"
   module_formats: ["cjs"]
+maintainer:
+  name: sidorares
+  type: unknown
 ---
 
 # mysql2

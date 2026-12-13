@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.7.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.7.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-12-29"}, {major: "2", status: "unknown", released_at: "2016-12-10"}, {major: "3", status: "unknown", released_at: "2023-03-14"}, {major: "4", status: "current", released_at: "2023-05-12"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Run-time type checker for Python."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists typeguard version 4.7.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/typeguard/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.7.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 76,343,637 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/typeguard", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms typeguard module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/typeguard/json","source_tier":"tier2_registry_advisory","version_scope":"4.7.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:typeguard: versions.tracked_majors (source: https://pypi.org/pypi/typeguard/json).'
+    source_url: https://pypi.org/pypi/typeguard/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:typeguard: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/agronholm/typeguard).'
+    source_url: https://github.com/agronholm/typeguard
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "typeguard"
   install_command: "pip install typeguard"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: agronholm
+  type: unknown
+  url: https://github.com/agronholm
 ---
 
 # typeguard

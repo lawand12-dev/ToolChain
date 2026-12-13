@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "bignumber.js", github_repo: "MikeMcl/bignumber"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/MikeMcl/bignumber.js#readme
   repository: "https://github.com/MikeMcl/bignumber"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.1.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "11.1.5", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "11.1.5", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2012-11-26"}, {major: "2", status: "unknown", released_at: "2014-12-29"}, {major: "3", status: "unknown", released_at: "2016-11-09"}, {major: "4", status: "unknown", released_at: "2017-01-09"}, {major: "5", status: "unknown", released_at: "2017-11-27"}, {major: "6", status: "unknown", released_at: "2018-01-26"}, {major: "7", status: "unknown", released_at: "2018-04-26"}, {major: "8", status: "unknown", released_at: "2018-11-01"}, {major: "9", status: "unknown", released_at: "2019-05-27"}, {major: "10", status: "unknown", released_at: "2026-02-23"}, {major: "11", status: "current", released_at: "2026-04-14"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A library for arbitrary-precision decimal and non-decimal arithmetic."
@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists bignumber.js version 11.1.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/bignumber.js", "source_tier": "tier2_registry_advisory", "version_scope": "11.1.5", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 108,532,754 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/bignumber.js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms bignumber.js module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/bignumber.js","source_tier":"tier2_registry_advisory","version_scope":"11.1.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:bignumber-js: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/bignumber.js).'
+    source_url: https://registry.npmjs.org/bignumber.js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +57,9 @@ spec:
   package_name: "bignumber.js"
   install_command: "npm install bignumber.js"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: mikemcl
+  type: unknown
 ---
 
 # bignumber.js

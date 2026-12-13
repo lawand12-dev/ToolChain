@@ -46,7 +46,19 @@ versions:
   scheme: "semver"
   latest_stable: "4.14.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2015-06-10"
+    - major: '2'
+      status: unknown
+      released_at: "2016-07-11"
+    - major: '3'
+      status: unknown
+      released_at: "2018-03-19"
+    - major: '4'
+      status: current
+      released_at: "2020-08-03"
 fit:
   use_when:
     - statement: "A web team wants automated WCAG checks embedded in unit/E2E tests and CI against rendered pages/components."
@@ -104,6 +116,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.14.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:axe-core: versions.tracked_majors (source: https://registry.npmjs.org/axe-core).'
+    source_url: https://registry.npmjs.org/axe-core
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable axe-core version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Automated coverage percentage vs full WCAG conformance varies by page; manual testing still required."

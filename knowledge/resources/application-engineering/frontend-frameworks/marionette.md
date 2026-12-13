@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "4.1.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2013-03-24"
+    - major: '2'
+      status: unknown
+      released_at: "2014-06-18"
+    - major: '3'
+      status: unknown
+      released_at: "2016-08-23"
+    - major: '4'
+      status: current
+      released_at: "2018-08-06"
 fit:
   use_when:
     - {statement: "You maintain a Backbone single-page application and want explicit Regions, LayoutViews, and application lifecycle management.", evidence_ids: ["ev-002"]}
@@ -58,6 +70,12 @@ evidence:
   - {id: "ev-001", claim: "Marionette.js is distributed under the MIT License in the marionettejs/backbone.marionette repository.", source_url: "https://github.com/marionettejs/backbone.marionette/blob/master/license.txt", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Marionette.js documentation describes Application, Regions, LayoutViews, CompositeViews, Behaviors, and view lifecycles on Backbone.", source_url: "https://marionettejs.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms backbone.marionette latest stable version 4.1.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/backbone.marionette","source_tier":"tier2_registry_advisory","version_scope":"4.1.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:marionette: versions.tracked_majors (source: https://registry.npmjs.org/backbone.marionette).'
+    source_url: https://registry.npmjs.org/backbone.marionette
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the installed backbone.marionette package and official releases."
   - "Current upstream release cadence for backbone.marionette was not pinned in this revision."

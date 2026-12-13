@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.29.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-07-19"
 fit:
   use_when:
     - {statement: "You need a Python HTTP client with both sync and async APIs, HTTP/2 support, and Requests-compatible ergonomics.", evidence_ids: ["ev-002"]}
@@ -57,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "HTTPX is distributed under the BSD 3-Clause License in the encode/httpx repository on GitHub.", source_url: "https://github.com/encode/httpx/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official HTTPX documentation describes a fully featured Python HTTP client with sync and async APIs and HTTP/1.1 and HTTP/2 support.", source_url: "https://www.python-httpx.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms httpx latest stable version 0.29.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/httpx/json","source_tier":"tier2_registry_advisory","version_scope":"0.29.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:httpx: versions.tracked_majors (source: https://pypi.org/pypi/httpx/json).'
+    source_url: https://pypi.org/pypi/httpx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Distinct from tech:httpx-toolkit (the ProjectDiscovery Go httpx probing CLI at projectdiscovery/httpx); this record is the Python HTTPX client library (encode/httpx) and must not be conflated with that pentest tool."
   - "Exact latest stable patch version was not verified in this revision; check the official HTTPX releases."

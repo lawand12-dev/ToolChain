@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.3.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.3.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2007-08-31"}, {major: "3", status: "current", released_at: "2023-07-17"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: The Cython compiler for writing C extensions in the Python language."
@@ -50,9 +50,18 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 93,107,001 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/cython", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/cython/cython/HEAD/LICENSE.txt", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo states Apache-2.0; README says Cython itself is licensed under the permissive Apache License; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/cython/cython", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:cython: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/cython/json).'
+    source_url: https://pypi.org/pypi/cython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+maintainer:
+  name: Robert Bradshaw, Stefan Behnel, David Woods, Greg Ewing, et al.
+  type: unknown
 ---
 
 # Cython

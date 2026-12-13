@@ -35,7 +35,94 @@ versions:
   scheme: "semver"
   latest_stable: "28.2.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2013-07-16"
+    - major: '1'
+      status: unknown
+      released_at: "2018-09-09"
+    - major: '2'
+      status: unknown
+      released_at: "2018-09-11"
+    - major: '3'
+      status: unknown
+      released_at: "2018-10-10"
+    - major: '4'
+      status: unknown
+      released_at: "2018-10-23"
+    - major: '5'
+      status: unknown
+      released_at: "2018-11-13"
+    - major: '6'
+      status: unknown
+      released_at: "2018-12-03"
+    - major: '7'
+      status: unknown
+      released_at: "2018-12-10"
+    - major: '8'
+      status: unknown
+      released_at: "2018-12-25"
+    - major: '9'
+      status: unknown
+      released_at: "2018-12-28"
+    - major: '10'
+      status: unknown
+      released_at: "2019-01-04"
+    - major: '11'
+      status: unknown
+      released_at: "2019-01-12"
+    - major: '12'
+      status: unknown
+      released_at: "2019-01-15"
+    - major: '13'
+      status: unknown
+      released_at: "2019-01-21"
+    - major: '14'
+      status: unknown
+      released_at: "2019-01-27"
+    - major: '15'
+      status: unknown
+      released_at: "2019-01-28"
+    - major: '16'
+      status: unknown
+      released_at: "2019-02-15"
+    - major: '17'
+      status: unknown
+      released_at: "2019-03-06"
+    - major: '18'
+      status: unknown
+      released_at: "2019-06-04"
+    - major: '19'
+      status: unknown
+      released_at: "2019-07-03"
+    - major: '20'
+      status: unknown
+      released_at: "2019-10-10"
+    - major: '21'
+      status: unknown
+      released_at: "2019-12-18"
+    - major: '22'
+      status: unknown
+      released_at: "2020-01-31"
+    - major: '23'
+      status: unknown
+      released_at: "2020-03-01"
+    - major: '24'
+      status: unknown
+      released_at: "2020-06-08"
+    - major: '25'
+      status: unknown
+      released_at: "2020-08-06"
+    - major: '26'
+      status: unknown
+      released_at: "2020-10-25"
+    - major: '27'
+      status: unknown
+      released_at: "2021-01-23"
+    - major: '28'
+      status: current
+      released_at: "2021-06-24"
 fit:
   use_when:
     - {statement: "You model complex TypeScript application state centrally with derived values, actions, and effects.", evidence_ids: ["ev-002"]}
@@ -48,6 +135,10 @@ fit:
 relationships:
   - {target_id: "tech:zustand", relation: "alternative_to", status: "conditional", conditions: "Zustand is a minimal React hook store; Overmind models broader framework-agnostic application state.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:redux", relation: "alternative_to", status: "conditional", conditions: "Redux uses a single store with reducers; Overmind uses classes of state, computed values, and actions.", evidence_ids: ["ev-002"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -58,6 +149,18 @@ evidence:
   - {id: "ev-001", claim: "The overmindjs/overmind repository distributes Overmind under the MIT License.", source_url: "https://github.com/overmindjs/overmind", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Overmind site presents Overmind as a state management library for complex TypeScript applications.", source_url: "https://overmindjs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms overmind latest stable version 28.2.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/overmind","source_tier":"tier2_registry_advisory","version_scope":"28.2.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:overmind: versions.tracked_majors (source: https://registry.npmjs.org/overmind).'
+    source_url: https://registry.npmjs.org/overmind
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:overmind: npm registry dependencies of overmind@28.2.1: ^2.8.1 (source: https://registry.npmjs.org/overmind).'
+    source_url: https://registry.npmjs.org/overmind
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable overmind version was not pinned in this revision; check official Overmind releases."
   - "Exact framework binding package versions were not pinned; check the binding you install."

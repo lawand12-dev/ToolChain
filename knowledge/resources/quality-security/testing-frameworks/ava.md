@@ -72,6 +72,54 @@ relationships:
     conditions: "Compare AVA's minimal concurrent runner against Vitest's Vite-native transform pipeline."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: tech:acorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:acorn-walk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:ansi-styles
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:emittery
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:figures
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:globby
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:p-map
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:picomatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:write-file-atomic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -103,6 +151,78 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:acorn for tech:ava: npm registry dependencies of ava@8.6.0: ^8.19.0 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:acorn-walk for tech:ava: npm registry dependencies of ava@8.6.0: ^8.3.5 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:ansi-styles for tech:ava: npm registry dependencies of ava@8.6.0: ^7.0.0 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:ava: npm registry dependencies of ava@8.6.0: ^6.0.1 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:ava: npm registry dependencies of ava@8.6.0: ^4.4.3 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:emittery for tech:ava: npm registry dependencies of ava@8.6.0: ^2.2.0 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:figures for tech:ava: npm registry dependencies of ava@8.6.0: ^6.1.0 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:globby for tech:ava: npm registry dependencies of ava@8.6.0: ^16.2.4 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:p-map for tech:ava: npm registry dependencies of ava@8.6.0: ^7.1.1 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:ava: npm registry dependencies of ava@8.6.0: ^4.0.7 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:write-file-atomic for tech:ava: npm registry dependencies of ava@8.6.0: ^7.0.1 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:ava: npm registry dependencies of ava@8.6.0: ^18.2.0 (source: https://registry.npmjs.org/ava).'
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable AVA version was not pinned in this entry; check avajs.dev releases before pinning."
   - "Long-term feature parity expectations versus Jest/Vitest ecosystems need per-project evaluation."

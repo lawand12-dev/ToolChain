@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 2 docs: next targets ranks 17-24 from staging/context-research/2026-12-13-docs-report.md (tech:ardent, tech:assistant-ui, tech:autosana, tech:blacksmith, tech:cactus-compute, tech:cekura, tech:coval, tech:cubic), rechecked in generated/catalog.json — links.documentation still null and links.official_site present for all 8. One Context.dev web-search per target (responseMode=compact, numResults=3, query '<name> official documentation site:<official domain>'). Accept only https URLs on the official_site domain/subdomain (incl. docs.*) distinct from official_site/repository; confidence high only for direct official docs pages. Where search result #1 was a deep subpage, homepage dup, or agent/MCP endpoint, the canonical docs entry/introduction within the top 3 was drafted instead and the deviation is noted per draft. No web-scrapes spent on docs in this batch (scrape budget reserved for pricing verification). requests_used counts confirmed returned requests in this file (8 search).",
+  "requests_used": 8,
+  "drafts": [
+    {
+      "record_id": "tech:ardent",
+      "documentation_url_draft": "https://docs.tryardent.com/",
+      "source_url": "https://docs.tryardent.com/",
+      "confidence": "high",
+      "review_note": "Search result #1 on docs subdomain of tryardent.com; title 'Ardent: Production data for your agents'. Distinct from official_site https://www.tryardent.com. Request 7fe5ef22-3414-4ebd-aa5d-e0d6b5ecfc7d."
+    },
+    {
+      "record_id": "tech:assistant-ui",
+      "documentation_url_draft": "https://www.assistant-ui.com/docs",
+      "source_url": "https://www.assistant-ui.com/docs",
+      "confidence": "high",
+      "review_note": "Search result #1 on official domain assistant-ui.com under /docs; title 'Overview · assistant-ui'. Distinct from official_site https://www.assistant-ui.com and repository https://github.com/assistant-ui/assistant-ui. Request 8418f45c-2fbb-48f1-bef8-09e07d1619ab."
+    },
+    {
+      "record_id": "tech:autosana",
+      "documentation_url_draft": "https://docs.autosana.ai/introduction",
+      "source_url": "https://docs.autosana.ai/introduction",
+      "confidence": "high",
+      "review_note": "Search result #2 on docs subdomain of autosana.ai; 'Intro (doc)tion - Autosana' is the actual docs-site introduction. Result #1 (https://autosana.ai/documentation) was not drafted: its title/description read as the marketing homepage. Distinct from official_site https://autosana.ai. Request 2abaf1a9-f080-4f74-8f25-7fccbe328997."
+    },
+    {
+      "record_id": "tech:blacksmith",
+      "documentation_url_draft": "https://docs.blacksmith.sh/",
+      "source_url": "https://docs.blacksmith.sh/",
+      "confidence": "high",
+      "review_note": "Search result #2: docs-subdomain root titled 'Blacksmith Docs - Blacksmith', i.e. the canonical docs landing. Result #1 (https://docs.blacksmith.sh/blacksmith-cli/overview) is a deep CLI subpage, not drafted as the record-level docs link. Distinct from official_site https://blacksmith.sh. Request 0c136890-8d28-4388-8660-21333aa140a4."
+    },
+    {
+      "record_id": "tech:cactus-compute",
+      "documentation_url_draft": "https://docs.cactuscompute.com/v2.0/",
+      "source_url": "https://docs.cactuscompute.com/v2.0/",
+      "confidence": "medium",
+      "review_note": "Search result #1 on docs subdomain of cactuscompute.com; versioned docs landing titled 'Cactus - Cactus Docs'. Medium confidence: result #3 shows a newer v2.2.2 docs path exists, so reviewer confirm the latest-version docs root (vs this v2.0 landing) before applying. Distinct from official_site https://cactuscompute.com and repository https://github.com/cactus-compute/cactus. Request 12d74dfb-38be-4071-98e2-6e9066d35dba."
+    },
+    {
+      "record_id": "tech:cekura",
+      "documentation_url_draft": "https://docs.cekura.ai/documentation/introduction",
+      "source_url": "https://docs.cekura.ai/documentation/introduction",
+      "confidence": "high",
+      "review_note": "Search result #3 on docs subdomain of cekura.ai; title 'Introduction - Cekura'. Result #1 is the homepage (dup of official_site https://www.cekura.ai) and result #2 (https://www.cekura.ai/intro-guide) reads as a marketing intro guide; the docs-subdomain introduction was drafted instead. Request 2469c8e8-9c16-4f84-b295-c40c62205d52."
+    },
+    {
+      "record_id": "tech:cubic",
+      "documentation_url_draft": "https://docs.cubic.dev/ai-review/introduction",
+      "source_url": "https://docs.cubic.dev/ai-review/introduction",
+      "confidence": "high",
+      "review_note": "Search result #3 on docs subdomain of cubic.dev; 'Introduction - cubic documentation' is the human docs entry. Result #1 (https://docs.cubic.dev/mcp) is an agent/MCP endpoint page (title just 'docs.cubic.dev') and result #2 is the API reference overview; neither was drafted as the canonical docs link. Distinct from official_site https://cubic.dev. Request 3b8ef5be-f0e9-4ed9-9ea7-d2a32228202a."
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:coval",
+      "reason": "Top 3 site:coval.dev results are gated: https://docs.coval.dev/login?redirect=%2Fconcepts%2Fmonitoring%2Foverview.mdx and https://docs.coval.dev/login?redirect=%2Fconcepts%2Fevaluations%2Foverview (login redirects, titles just 'docs.coval.dev'), plus https://app.coval.dev/docs titled 'Sign in | Coval'. No clean public documentation URL in the returned results — rejected rather than drafting a login-redirect URL. Docs exist behind docs.coval.dev login (/concepts/...); reviewer may accept a gated docs link (cf. batch 1 Aqua medium draft) or retry when a public landing is findable. Request 4720f2a9-12b6-42c5-a696-6c77107894e5."
+    }
+  ]
+}

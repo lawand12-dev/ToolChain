@@ -39,6 +39,10 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "resource:json-schema-specification", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The repository describes parsing, resolving and dereferencing JSON Schema $ref pointers, which operates on documents defined by the JSON Schema specification.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: tech:js-yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @apidevtools/json-schema-ref-parser version 16.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@apidevtools%2fjson-schema-ref-parser", "source_tier": "tier2_registry_advisory", "version_scope": "16.1.1", "observed_at": "2026-12-12"}
@@ -46,6 +50,18 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (16) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40apidevtools%2Fjson-schema-ref-parser", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "integrates_with tie to resource:json-schema-specification documented: The repository describes parsing, resolving and dereferencing JSON Schema $ref pointers, which operates on documents defined by the JSON Schema specification.", "source_url": "https://github.com/APIDevTools/json-schema-ref-parser", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms @apidevtools/json-schema-ref-parser module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40apidevtools%2Fjson-schema-ref-parser","source_tier":"tier2_registry_advisory","version_scope":"16.1.1","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:apidevtools-json-schema-ref-parser: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40apidevtools%2Fjson-schema-ref-parser).'
+    source_url: https://registry.npmjs.org/%40apidevtools%2Fjson-schema-ref-parser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:apidevtools-json-schema-ref-parser: npm registry dependencies of @apidevtools/json-schema-ref-parser@16.1.1: ^5.5.0.'
+    source_url: https://registry.npmjs.org/%40apidevtools%2Fjson-schema-ref-parser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +69,9 @@ spec:
   package_name: "@apidevtools/json-schema-ref-parser"
   install_command: "npm install @apidevtools/json-schema-ref-parser"
   module_formats: ["esm"]
+maintainer:
+  name: jonluca
+  type: unknown
 ---
 
 # @apidevtools/json-schema-ref-parser

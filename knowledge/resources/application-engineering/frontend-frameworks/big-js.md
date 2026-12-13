@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "big.js", github_repo: "MikeMcl/big"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/MikeMcl/big.js#readme
   repository: "https://github.com/MikeMcl/big"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.0.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.0.1", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2013-05-13"}, {major: "3", status: "unknown", released_at: "2014-12-10"}, {major: "4", status: "unknown", released_at: "2017-09-27"}, {major: "5", status: "unknown", released_at: "2017-10-13"}, {major: "6", status: "unknown", released_at: "2020-09-25"}, {major: "7", status: "current", released_at: "2025-04-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Big.js small arbitrary precision decimal arithmetic library."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists big.js version 7.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/big.js", "source_tier": "tier2_registry_advisory", "version_scope": "7.0.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 45,786,817 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/big.js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms big.js module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/big.js","source_tier":"tier2_registry_advisory","version_scope":"7.0.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:big-js: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/big.js).'
+    source_url: https://registry.npmjs.org/big.js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "big.js"
   install_command: "npm install big.js"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: mikemcl
+  type: unknown
 ---
 
 # Big.js

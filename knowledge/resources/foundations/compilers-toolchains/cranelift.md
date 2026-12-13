@@ -14,7 +14,7 @@ external_ids: {"crates_crate": "cranelift-codegen"}
 links:
   official_site: null
   documentation: "https://github.com/bytecodealliance/wasmtime/blob/main/cranelift/docs/index.md"
-  repository: null
+  repository: https://github.com/bytecodealliance/wasmtime
   changelog: null
   pricing: null
   security_advisories: null
@@ -47,6 +47,12 @@ evidence:
   - {"id": "ev-001", "claim": "The bytecodealliance/wasmtime repository LICENSE states the project including Cranelift is distributed under the Apache License 2.0.", "source_url": "https://github.com/bytecodealliance/wasmtime/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cranelift documentation describes cranelift-codegen as the core code generator crate translating Cranelift IR into executable machine code.", "source_url": "https://github.com/bytecodealliance/wasmtime/blob/main/cranelift/docs/index.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.138.1 confirmed via crates.io cranelift-codegen crate (the record's crates_crate external_id): max_stable_version 0.138.1; 0.139.0-rc.1 is the max (unstable) version and was excluded. (accessed 2026-12-12).", "source_url": "https://crates.io/crates/cranelift-codegen", "source_tier": "tier1_official_primary", "version_scope": "0.138.1", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cranelift: links.repository (source: https://crates.io/api/v1/crates/cranelift-codegen).'
+    source_url: https://crates.io/api/v1/crates/cranelift-codegen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable cranelift-codegen minor was not recorded; pin cranelift crates together with the host runtime version."
   - "Cranelift shares the bytecodealliance/wasmtime repository with Wasmtime; repository link is null here to keep catalog repository URLs unique."

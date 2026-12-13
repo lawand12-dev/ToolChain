@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.31.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.31.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.31.1", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2020-11-09"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: The Bolt Framework for Python."
@@ -42,8 +42,17 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists slack-bolt version 1.31.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/slack-bolt/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.31.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 20,867,758 PyPI downloads last month (pypistats.org); bot-framework territory surfaced via Context.dev web-search (python-telegram-bot PyPI/docs).", "source_url": "https://pypistats.org/packages/slack-bolt", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:slack-bolt: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/slack-bolt/json).'
+    source_url: https://pypi.org/pypi/slack-bolt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: Slack Technologies, LLC
+  type: unknown
 ---
 
 # slack-bolt

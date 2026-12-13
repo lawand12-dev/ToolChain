@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.9.86 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.9.86", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.9.86", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2017-07-12"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python sync/async framework for Interactive Brokers API."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists ib-insync version 0.9.86 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ib-insync/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.9.86", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 406,149 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/ib-insync", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms ib-insync module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ib-insync/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.86","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ib-insync: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/ib-insync/json).'
+    source_url: https://pypi.org/pypi/ib-insync/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "ib-insync"
   install_command: "pip install ib-insync"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Ewald R. de Wit
+  type: unknown
 ---
 
 # ib-insync

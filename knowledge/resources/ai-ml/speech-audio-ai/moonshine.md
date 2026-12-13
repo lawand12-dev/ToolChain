@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.1.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2025-12-31"
 fit:
   use_when:
     - {"statement": "You need low-latency on-device speech-to-text for voice agents on constrained hardware.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +73,12 @@ evidence:
   - {"id": "ev-001", "claim": "The moonshine-ai/moonshine repository presents Moonshine Voice and states MIT licensing for code/default models.", "source_url": "https://github.com/moonshine-ai/moonshine", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "UsefulSensors publishes the original Moonshine speech models on Hugging Face.", "source_url": "https://huggingface.co/UsefulSensors/moonshine", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms moonshine-voice latest stable version 0.1.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/moonshine-voice/json","source_tier":"tier2_registry_advisory","version_scope":"0.1.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:moonshine: versions.tracked_majors (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Per-language model licences differ (legacy non-English models used a non-commercial community licence); confirm yours before shipping."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -83,6 +83,26 @@ relationships:
     conditions: "Both are self-hosted TypeScript auth libraries; Auth.js/NextAuth is Next.js-first, Better Auth is framework-agnostic with organizations and passkeys built in."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-003"]
+  - target_id: tech:jose
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:openid-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:preact
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:uuid
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -102,6 +122,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "docs current; stable release 4.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:authjs: npm registry dependencies of next-auth@4.24.15: ^0.7.0 (source: https://registry.npmjs.org/next-auth).'
+    source_url: https://registry.npmjs.org/next-auth
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:jose for tech:authjs: npm registry dependencies of next-auth@4.24.15: ^4.15.5 (source: https://registry.npmjs.org/next-auth).'
+    source_url: https://registry.npmjs.org/next-auth
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:openid-client for tech:authjs: npm registry dependencies of next-auth@4.24.15: ^5.4.0 (source: https://registry.npmjs.org/next-auth).'
+    source_url: https://registry.npmjs.org/next-auth
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:preact for tech:authjs: npm registry dependencies of next-auth@4.24.15: ^10.6.3 (source: https://registry.npmjs.org/next-auth).'
+    source_url: https://registry.npmjs.org/next-auth
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:uuid for tech:authjs: npm registry dependencies of next-auth@4.24.15: ^11.1.1 (source: https://registry.npmjs.org/next-auth).'
+    source_url: https://registry.npmjs.org/next-auth
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The Auth.js v5 line ships as prerelease/beta npm tags; its final stable version numbering and migration path from 4.24.x should be re-checked before upgrading."
 spec:

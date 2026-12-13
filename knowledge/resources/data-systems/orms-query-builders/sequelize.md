@@ -55,6 +55,30 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "Sequelize connects to PostgreSQL through the pg driver.", evidence_ids: ["ev-002"]}
   - {target_id: tech:sqlite, relation: works_with, status: conditional, conditions: "Sequelize supports SQLite for local development and embedded applications.", evidence_ids: ["ev-002"]}
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:moment
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:uuid
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:validator
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -69,6 +93,42 @@ evidence:
   - {id: ev-002, claim: "Official Sequelize documentation describes models, associations, transactions, and migrations for Node.js.", source_url: "https://sequelize.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms sequelize latest stable version 6.37.8 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/sequelize","source_tier":"tier2_registry_advisory","version_scope":"6.37.8","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/sequelize", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:sequelize: npm registry dependencies of sequelize@6.37.8: ^4.3.4 (source: https://registry.npmjs.org/sequelize).'
+    source_url: https://registry.npmjs.org/sequelize
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:sequelize: npm registry dependencies of sequelize@6.37.8: ^4.17.21 (source: https://registry.npmjs.org/sequelize).'
+    source_url: https://registry.npmjs.org/sequelize
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:moment for tech:sequelize: npm registry dependencies of sequelize@6.37.8: ^2.29.4 (source: https://registry.npmjs.org/sequelize).'
+    source_url: https://registry.npmjs.org/sequelize
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:sequelize: npm registry dependencies of sequelize@6.37.8: ^7.5.4 (source: https://registry.npmjs.org/sequelize).'
+    source_url: https://registry.npmjs.org/sequelize
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:uuid for tech:sequelize: npm registry dependencies of sequelize@6.37.8: ^8.3.2 (source: https://registry.npmjs.org/sequelize).'
+    source_url: https://registry.npmjs.org/sequelize
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:validator for tech:sequelize: npm registry dependencies of sequelize@6.37.8: ^13.9.0 (source: https://registry.npmjs.org/sequelize).'
+    source_url: https://registry.npmjs.org/sequelize
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Sequelize v7 release status and breaking changes were not verified in this record."

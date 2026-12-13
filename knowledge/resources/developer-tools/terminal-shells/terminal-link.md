@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.0.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2018-04-04"}, {major: "2", status: "unknown", released_at: "2019-09-01"}, {major: "3", status: "unknown", released_at: "2021-04-18"}, {major: "4", status: "unknown", released_at: "2025-03-25"}, {major: "5", status: "current", released_at: "2025-09-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Create clickable links in the terminal."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists terminal-link version 5.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/terminal-link", "source_tier": "tier2_registry_advisory", "version_scope": "5.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 34,633,739 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/terminal-link", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms terminal-link module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/terminal-link","source_tier":"tier2_registry_advisory","version_scope":"5.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:terminal-link: maintainer.name, maintainer.type (source: https://registry.npmjs.org/terminal-link).'
+    source_url: https://registry.npmjs.org/terminal-link
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "terminal-link"
   install_command: "npm install terminal-link"
   module_formats: ["esm"]
+maintainer:
+  name: sindresorhus
+  type: unknown
 ---
 
 # terminal-link

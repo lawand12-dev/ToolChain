@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 2 pricing: Context.dev web-answers (fast, official pricing page only via controls.sources) + web-scrape verification where flagged. Picks: records with pricing model paid/freemium/usage_based/enterprise and no pricing.tiers in generated/catalog.json, ranked by collections.json member count, excluding batch 1 drafts (tech:neon, tech:upstash, tech:cloudflare-pages, tech:anthropic-api). Count=2 candidates with an official pricing link were taken (tech:together-ai, tech:github-actions, tech:stripe-node); tech:trino (also count=2) was excluded — no links.pricing and its summary states managed Trino is billed by providers, so no official pricing page to draft from. tech:shopify (count=1, paid, links.pricing present, clean named plans) fills the fourth slot. Rate budget respected: 6 requests in this batch (4 web-answers + 2 web-scrape verifications; limit 30/min, batch cap 14 total across docs+pricing). Drafts only — apply after human review into pricing.tiers with evidence entry per record.",
+  "drafts": [
+    {
+      "record_id": "tech:together-ai",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.together.ai/pricing",
+      "context_request_id": "e137ac95-4428-4b28-badf-8cf45c218828",
+      "tiers_draft": [
+        { "name": "Pay as you go", "price_usd_month": null, "summary": "Per-model usage rates; official pricing page defines no named subscription tiers or fixed monthly fees" }
+      ],
+      "review_note": "web-answers (confidence high on the finding) returned an empty tiers list: the pricing page lists per-model usage rates but no named plans, so the single usage tier above is synthesized from that explanation — do not invent named plans or unit rates without a follow-up scrape of the rate table. Record summary scopes usage across serverless inference, dedicated endpoints, and fine-tuning; reviewer confirm scope."
+    },
+    {
+      "record_id": "tech:github-actions",
+      "pricing_model_current": "freemium",
+      "confidence": "low-incomplete",
+      "source_url": "https://docs.github.com/en/billing/managing-billing-for-products/about-billing-for-github-actions",
+      "context_request_id": "74b6467e-03ae-4a9d-aea6-0d4eb4576a40",
+      "verification_request_id": "e92cabed-3d7a-4975-85f2-6c46e1da9d27",
+      "tiers_draft": [
+        { "name": "Public repository – standard hosted runners", "price_usd_month": 0, "summary": "Free for public repositories; unlimited minutes at no charge." },
+        { "name": "Private repository – standard hosted runners", "price_usd_month": null, "summary": "Includes 2,000 free minutes per month. Overage: $0.008/min Linux, $0.015/min Windows, $0.03/min macOS (per web-answers snippets, unverified)." }
+      ],
+      "review_note": "Do not apply as-is. web-answers returned confidence low ('official docs page could not be retrieved'); the verification web-scrape of source_url (the record's current links.pricing) returned HTTP 404 (request e92cabed-3d7a-4975-85f2-6c46e1da9d27), so the URL has moved and rates are snippet-only. Included minutes also vary by GitHub plan, which the answer did not break out. Re-find the current official Actions billing page and re-verify before applying. Public-tier price_usd_month normalized to 0 from the answer's 'Free ... no charge' summary."
+    },
+    {
+      "record_id": "tech:stripe-node",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://stripe.com/pricing",
+      "context_request_id": "5ae8b8ba-b3bd-437a-bfed-411d7962ae8d",
+      "verification_request_id": "89a2fcdc-3961-490a-820d-901f125d4a24",
+      "tiers_draft": [
+        { "name": "Pay as you go", "price_usd_month": null, "summary": "2.9% + $0.30 per successful transaction for domestic cards (Payments)" },
+        { "name": "Subscription plan", "price_usd_month": null, "summary": "Select a subscription plan / pay monthly based on a volume tier; fixed fee not disclosed in scrape highlights" },
+        { "name": "Custom package", "price_usd_month": null, "summary": "Custom package / enterprise terms; contact sales" }
+      ],
+      "review_note": "DROPPED from web-answers draft: 'Pay as you go 0.7% per transaction' (not corroborated — official-page scrape highlights show 2.9% + $0.30 for domestic cards) and the 'Data warehouse or cloud storage sync' line (a product add-on, not a plan tier). Kept plan names follow the pricing-page hero ('Pay as you go, select a subscription plan, or design a custom package'). Scope flag: tiers are Stripe platform pricing, while this record is the Node SDK — reviewer confirm scope before applying, as with tech:upstash in batch 1."
+    },
+    {
+      "record_id": "tech:shopify",
+      "pricing_model_current": "paid",
+      "confidence": "high",
+      "source_url": "https://www.shopify.com/pricing",
+      "context_request_id": "4c91a7a0-ce67-4988-8fdb-e988bc2e33c0",
+      "tiers_draft": [
+        { "name": "Basic", "price_usd_month": 39, "summary": "Full-featured online store, unlimited products, 10 inventory locations, no additional staff accounts, 1% back on sales up to $5,000" },
+        { "name": "Grow", "price_usd_month": 105, "summary": "Full-featured online store, unlimited products, 10 inventory locations, 5 additional staff accounts, 1% back on sales up to $7,500" },
+        { "name": "Advanced", "price_usd_month": 399, "summary": "Full-featured online store, unlimited products, 10 inventory locations, 15 additional staff accounts, 1% back on sales up to $10,000" },
+        { "name": "Plus", "price_usd_month": 2300, "summary": "Full-featured online store, unlimited products, 200 inventory locations, unlimited staff accounts, unlimited catalogs, custom checkout and API limits" }
+      ],
+      "review_note": "All tiers/prices from the official Shopify pricing page per web-answers; prices are the billed-monthly amounts (annual billing is cheaper — reviewer confirm billing period shown on the page before applying)."
+    }
+  ]
+}

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.0.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.0.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2017-08-06"}, {major: "1", status: "unknown", released_at: "2017-10-22"}, {major: "2", status: "unknown", released_at: "2018-11-04"}, {major: "3", status: "unknown", released_at: "2020-03-26"}, {major: "4", status: "unknown", released_at: "2022-06-08"}, {major: "5", status: "unknown", released_at: "2023-09-12"}, {major: "6", status: "current", released_at: "2026-07-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Tiny, secure, URL-friendly unique string identifiers for IDs."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 424,964,039 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/nanoid", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:uuid documented: Nano ID's README highlights short IDs using a larger alphabet than UUID, reducing ID size from 36 to 21 symbols, as an alternative unique-ID generator.", "source_url": "https://github.com/ai/nanoid", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms nanoid module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/nanoid","source_tier":"tier2_registry_advisory","version_scope":"6.0.2","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:nanoid: maintainer.name, maintainer.type (source: https://registry.npmjs.org/nanoid).'
+    source_url: https://registry.npmjs.org/nanoid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "nanoid"
   install_command: "npm install nanoid"
   module_formats: ["esm"]
+maintainer:
+  name: ai
+  type: unknown
 ---
 
 # nanoid

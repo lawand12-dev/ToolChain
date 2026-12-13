@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.0.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.0.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-10-02"}, {major: "1", status: "unknown", released_at: "2017-07-16"}, {major: "2", status: "unknown", released_at: "2017-11-17"}, {major: "3", status: "unknown", released_at: "2018-01-19"}, {major: "4", status: "current", released_at: "2018-04-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Recursively (deep) clone JavaScript native types, like Object, Array, RegExp, Date as well as primitives."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists clone-deep version 4.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/clone-deep", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 34,174,622 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/clone-deep", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms clone-deep module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/clone-deep","source_tier":"tier2_registry_advisory","version_scope":"4.0.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:clone-deep: maintainer.name, maintainer.type (source: https://registry.npmjs.org/clone-deep).'
+    source_url: https://registry.npmjs.org/clone-deep
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "clone-deep"
   install_command: "npm install clone-deep"
   module_formats: ["cjs"]
+maintainer:
+  name: doowb
+  type: unknown
 ---
 
 # clone-deep

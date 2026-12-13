@@ -42,7 +42,25 @@ versions:
   scheme: semver
   latest_stable: "5.7.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2010-07-22"
+    - major: '1'
+      status: unknown
+      released_at: "2011-01-27"
+    - major: '2'
+      status: unknown
+      released_at: "2012-01-15"
+    - major: '3'
+      status: unknown
+      released_at: "2013-10-14"
+    - major: '4'
+      status: unknown
+      released_at: "2016-10-28"
+    - major: '5'
+      status: current
+      released_at: "2020-08-05"
 fit:
   use_when:
     - {statement: "Python messaging code needing one API across RabbitMQ, Redis, and cloud queue transports without broker lock-in.", evidence_ids: ["ev-002"]}
@@ -67,6 +85,12 @@ evidence:
   - {id: ev-001, claim: "Kombu GitHub repository publishes Kombu under the BSD 3-Clause License.", source_url: https://github.com/celery/kombu, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Kombu documentation covers transports, connections, producers, consumers, queues, and exchanges.", source_url: https://docs.celeryq.dev/projects/kombu/en/latest/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms celery/kombu latest stable version 5.7.0 (accessed 2026-12-12).","source_url":"https://github.com/celery/kombu/releases/tag/v5.7.0","source_tier":"tier2_registry_advisory","version_scope":"5.7.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:kombu: versions.tracked_majors (source: https://pypi.org/pypi/kombu/json).'
+    source_url: https://pypi.org/pypi/kombu/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Kombu transport feature parity across brokers was not verified in this record."

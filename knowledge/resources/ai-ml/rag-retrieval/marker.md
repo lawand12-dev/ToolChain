@@ -47,7 +47,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.2.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-12-19"
+    - major: '1'
+      status: unknown
+      released_at: "2024-11-27"
+    - major: '2'
+      status: current
+      released_at: "2026-07-20"
 fit:
   use_when:
     - {"statement": "You need PDFs converted to clean Markdown/JSON for RAG ingestion, preserving layout, tables, and reading order.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +79,12 @@ evidence:
   - {"id": "ev-001", "claim": "The datalab-to/marker repository is Apache-2.0 licensed and presents Marker for PDF-to-Markdown conversion.", "source_url": "https://github.com/datalab-to/marker", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Marker README documents converting PDFs to Markdown/JSON with its command-line tools.", "source_url": "https://github.com/datalab-to/marker#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms marker-pdf latest stable version 2.2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/marker-pdf/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:marker: versions.tracked_majors (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Underlying layout/OCR model revisions and licence details for bundled models vary by release; pin marker and its models together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

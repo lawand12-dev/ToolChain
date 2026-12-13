@@ -52,6 +52,12 @@ evidence:
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/pyca/bcrypt/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Repo About/Resources states Apache-2.0 license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/pyca/bcrypt", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-006","claim":"PyPI registry confirms bcrypt module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/bcrypt/json","source_tier":"tier2_registry_advisory","version_scope":"5.1.0","observed_at":"2026-12-12"}
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:bcrypt: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pyca/bcrypt).'
+    source_url: https://github.com/pyca/bcrypt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -60,6 +66,10 @@ spec:
   package_name: "bcrypt"
   install_command: "pip install bcrypt"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: pyca
+  type: company
+  url: https://github.com/pyca
 ---
 
 # bcrypt

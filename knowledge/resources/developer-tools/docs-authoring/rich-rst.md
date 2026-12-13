@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.2.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.2.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-09-06"}, {major: "1", status: "unknown", released_at: "2022-02-06"}, {major: "2", status: "current", released_at: "2026-05-16"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A beautiful reStructuredText renderer for rich."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists rich-rst version 2.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/rich-rst/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 120,464,558 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/rich-rst", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms rich-rst module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rich-rst/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:rich-rst: versions.tracked_majors (source: https://pypi.org/pypi/rich-rst/json).'
+    source_url: https://pypi.org/pypi/rich-rst/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:rich-rst: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/wasi-master/rich-rst).'
+    source_url: https://github.com/wasi-master/rich-rst
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "rich-rst"
   install_command: "pip install rich-rst"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: wasi-master
+  type: unknown
+  url: https://github.com/wasi-master
 ---
 
 # rich-rst

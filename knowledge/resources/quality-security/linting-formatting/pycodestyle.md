@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.15.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.15.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.15.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: null}, {major: "2", status: "current", released_at: "2016-06-01"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python style guide checker."
@@ -50,9 +50,18 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 58,452,125 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pycodestyle", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Official pricing page states: License page: library provided under the Expat license terms (permission granted free of charge); no price stated. (accessed 2026-12-12).", "source_url": "https://pycodestyle.pycqa.org/en/latest/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Registry metadata (PyPI) lists MIT for this package (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pycodestyle/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:pycodestyle: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pycodestyle/json).'
+    source_url: https://pypi.org/pypi/pycodestyle/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+maintainer:
+  name: Ian Lee
+  type: unknown
 ---
 
 # pycodestyle

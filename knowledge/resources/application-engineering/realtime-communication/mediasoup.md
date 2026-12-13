@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.34.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-02-20"
+    - major: '1'
+      status: unknown
+      released_at: "2017-04-21"
+    - major: '2'
+      status: unknown
+      released_at: "2017-11-06"
+    - major: '3'
+      status: current
+      released_at: "2019-05-06"
 fit:
   use_when:
     - {statement: "You build custom WebRTC multi-party apps on Node.js and want low-level SFU control over RTP parameters.", evidence_ids: ["ev-002"]}
@@ -47,6 +59,18 @@ fit:
     - {statement: "mediasoup exposes deep WebRTC routing control, at the cost of building signalling and client logic around the library.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:nodejs", relation: "requires", status: "verified", conditions: "mediasoup is a Node.js library whose worker process handles WebRTC media routing.", evidence_ids: ["ev-002"]}
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:node-fetch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:supports-color
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,6 +81,30 @@ evidence:
   - {id: "ev-001", claim: "mediasoup is distributed under the ISC License in the versatica/mediasoup repository on GitHub.", source_url: "https://github.com/versatica/mediasoup/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official mediasoup v3 documentation describes Workers, Routers, Transports, Producers, and Consumers for Node.js WebRTC applications.", source_url: "https://mediasoup.org/documentation/v3/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms mediasoup latest stable version 3.34.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mediasoup","source_tier":"tier2_registry_advisory","version_scope":"3.34.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mediasoup: versions.tracked_majors (source: https://registry.npmjs.org/mediasoup).'
+    source_url: https://registry.npmjs.org/mediasoup
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:mediasoup: npm registry dependencies of mediasoup@3.34.1: ^4.4.3 (source: https://registry.npmjs.org/mediasoup).'
+    source_url: https://registry.npmjs.org/mediasoup
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:node-fetch for tech:mediasoup: npm registry dependencies of mediasoup@3.34.1: ^3.3.2 (source: https://registry.npmjs.org/mediasoup).'
+    source_url: https://registry.npmjs.org/mediasoup
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:mediasoup: npm registry dependencies of mediasoup@3.34.1: ^11.0.0 (source: https://registry.npmjs.org/mediasoup).'
+    source_url: https://registry.npmjs.org/mediasoup
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official mediasoup releases."
   - "Client-side protoo/device library versions per deployment were not pinned in this revision."

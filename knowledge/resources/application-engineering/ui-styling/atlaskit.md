@@ -11,7 +11,7 @@ subcategory: "ui-styling"
 tags: ["javascript", "typescript", "react", "frontend", "components", "accessibility"]
 maintainer: {name: "Atlassian", type: "company", url: "https://atlaskit.atlassian.com"}
 external_ids: {npm_package: "@atlaskit/button", purl: "pkg:npm/%40atlaskit/button", github_repo: "atlassian/atlaskit"}
-links: {official_site: "https://atlaskit.atlassian.com", documentation: null, repository: "https://github.com/atlassian/atlaskit", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://atlaskit.atlassian.com", documentation: "https://atlassian.design/components/button/", repository: "https://github.com/atlassian/atlaskit", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "unknown"
@@ -59,6 +59,12 @@ evidence:
   - {id: "ev-002", claim: "The official Atlaskit site describes Atlaskit React components, tokens, and per-package installation for Atlassian-style interfaces.", source_url: "https://atlaskit.atlassian.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @atlaskit/button latest stable version 25.8.6 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@atlaskit%2fbutton","source_tier":"tier2_registry_advisory","version_scope":"25.8.6","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (25) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40atlaskit%2Fbutton", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:atlaskit: links.documentation (source: https://registry.npmjs.org/%40atlaskit%2Fbutton).'
+    source_url: https://registry.npmjs.org/%40atlaskit%2Fbutton
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact licence terms applicable to a given Atlaskit package and version were not pinned in this revision."
   - "Exact latest stable patch versions per package were not verified in this revision."

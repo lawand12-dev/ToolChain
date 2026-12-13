@@ -45,7 +45,25 @@ versions:
   scheme: "semver"
   latest_stable: "7.5.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2013-11-26"
+    - major: '3'
+      status: unknown
+      released_at: "2015-12-31"
+    - major: '4'
+      status: unknown
+      released_at: "2021-03-11"
+    - major: '5'
+      status: unknown
+      released_at: "2022-03-23"
+    - major: '6'
+      status: unknown
+      released_at: "2022-10-19"
+    - major: '7'
+      status: current
+      released_at: "2024-01-11"
 fit:
   use_when:
     - statement: "QA and engineering teams want readable keyword-driven acceptance/E2E tests decoupled from a single programming language."
@@ -96,6 +114,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "7.5.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:robotframework: versions.tracked_majors (source: https://pypi.org/pypi/robotframework/json).'
+    source_url: https://pypi.org/pypi/robotframework/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Robot Framework version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Individual library (SeleniumLibrary/Browser) versions are separate projects; pin them per suite."

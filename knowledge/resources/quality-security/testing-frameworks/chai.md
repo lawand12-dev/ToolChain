@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.3.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.3.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-12-07"}, {major: "1", status: "unknown", released_at: "2012-05-15"}, {major: "2", status: "unknown", released_at: "2015-02-11"}, {major: "3", status: "unknown", released_at: "2015-06-03"}, {major: "4", status: "unknown", released_at: "2017-05-26"}, {major: "5", status: "unknown", released_at: "2023-12-28"}, {major: "6", status: "current", released_at: "2025-08-22"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: BDD/TDD assertion library for node.js and the browser."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 235,672,257 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/chai", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Chai is a BDD and TDD assertion library for Node and the browser that can be paired with any JavaScript testing framework.", "source_url": "https://github.com/chaijs/chai", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms chai module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/chai","source_tier":"tier2_registry_advisory","version_scope":"6.3.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:chai: maintainer.name, maintainer.type (source: https://registry.npmjs.org/chai).'
+    source_url: https://registry.npmjs.org/chai
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "chai"
   install_command: "npm install chai"
   module_formats: ["esm"]
+maintainer:
+  name: chaijs
+  type: unknown
 ---
 
 # chai

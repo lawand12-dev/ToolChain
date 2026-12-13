@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.13.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.13.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.13.0", lts: null, tracked_majors: [{major: "5", status: "current", released_at: "2017-11-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Lottie animation parser and renderer for web apps."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists lottie-web version 5.13.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/lottie-web", "source_tier": "tier2_registry_advisory", "version_scope": "5.13.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 11,776,252 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/lottie-web", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms lottie-web module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lottie-web","source_tier":"tier2_registry_advisory","version_scope":"5.13.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lottie-web: maintainer.name, maintainer.type (source: https://registry.npmjs.org/lottie-web).'
+    source_url: https://registry.npmjs.org/lottie-web
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "lottie-web"
   install_command: "npm install lottie-web"
   module_formats: ["cjs"]
+maintainer:
+  name: airnan
+  type: unknown
 ---
 
 # Lottie Web

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 11.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "11.2.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "11.2.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2012-04-26"}, {major: "2", status: "unknown", released_at: "2012-07-26"}, {major: "3", status: "unknown", released_at: "2017-04-02"}, {major: "4", status: "unknown", released_at: "2017-12-02"}, {major: "5", status: "unknown", released_at: "2018-12-27"}, {major: "6", status: "unknown", released_at: "2019-02-12"}, {major: "7", status: "unknown", released_at: "2019-03-28"}, {major: "8", status: "unknown", released_at: "2019-11-29"}, {major: "9", status: "unknown", released_at: "2022-10-18"}, {major: "10", status: "unknown", released_at: "2023-07-24"}, {major: "11", status: "current", released_at: "2026-04-02"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: More routines for operating on iterables, beyond itertools."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists more-itertools version 11.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/more-itertools/json", "source_tier": "tier2_registry_advisory", "version_scope": "11.2.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 283,874,994 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/more-itertools", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms more-itertools module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/more-itertools/json","source_tier":"tier2_registry_advisory","version_scope":"11.2.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:more-itertools: versions.tracked_majors (source: https://pypi.org/pypi/more-itertools/json).'
+    source_url: https://pypi.org/pypi/more-itertools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:more-itertools: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/more-itertools/more-itertools).'
+    source_url: https://github.com/more-itertools/more-itertools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "more-itertools"
   install_command: "pip install more-itertools"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: more-itertools
+  type: company
+  url: https://github.com/more-itertools
 ---
 
 # more-itertools

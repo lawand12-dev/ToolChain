@@ -47,7 +47,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.13.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-08-28"
+    - major: '1'
+      status: current
+      released_at: "2022-04-22"
 fit:
   use_when:
     - {"statement": "You need Kubernetes-native MLOps pipelines transitioning from notebooks to deployed functions/models.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +76,12 @@ evidence:
   - {"id": "ev-001", "claim": "The mlrun/mlrun repository is Apache-2.0 licensed and presents MLRun MLOps orchestration.", "source_url": "https://github.com/mlrun/mlrun", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MLRun documentation covers projects, pipelines, functions, and deployment on Kubernetes.", "source_url": "https://docs.mlrun.org/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms mlrun latest stable version 1.13.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mlrun/json","source_tier":"tier2_registry_advisory","version_scope":"1.13.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mlrun: versions.tracked_majors (source: https://pypi.org/pypi/mlrun/json).'
+    source_url: https://pypi.org/pypi/mlrun/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Platform topology, server components, and SDK APIs evolve across releases; verify deployment requirements at install."
   - "Latest stable version is not asserted here; pin the version from the official releases page at adoption time."

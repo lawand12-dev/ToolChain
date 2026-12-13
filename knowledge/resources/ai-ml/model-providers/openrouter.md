@@ -29,6 +29,19 @@ pricing:
   summary: "Pay-per-token pricing set per model and provider endpoint, billed through OpenRouter credits."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: 25+ free models, 4 free providers, 5-workspace limit, 50 requests/day, community support; no platform fee
+    - name: Standard
+      price_usd_month: null
+      summary: 700+ models, 100+ providers, 5.5% platform fee on credits, email support; inference billed per-token at model rates
+    - name: Business
+      price_usd_month: null
+      summary: 700+ models, 100+ providers, 8% platform fee, 1,000-workspace limit, EU/US in-region routing, email support
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom workspace limits, SSO/SAML, contractual SLAs, dedicated support team, invoicing; fee discounts available, custom pricing
 platforms: ["cloud", "browser"]
 languages: ["Python", "TypeScript", "HTTP/JSON"]
 software_status:
@@ -65,6 +78,12 @@ evidence:
   - {"id": "ev-001", "claim": "OpenRouter offers a unified API to access models from multiple providers through one OpenAI-compatible interface.", "source_url": "https://openrouter.ai/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The OpenRouter Models API exposes model metadata including capabilities, context limits, pricing, and provider endpoints.", "source_url": "https://openrouter.ai/docs/api_reference/models", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "OpenRouter pricing is usage-based per model and provider endpoint and is listed on the official pricing page.", "source_url": "https://openrouter.ai/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openrouter: pricing.tiers (source: https://openrouter.ai/pricing).'
+    source_url: https://openrouter.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Exact per-model prices, context limits, and fallback behaviour change as providers deploy; check the Models API at adoption time.", "Data-retention options depend on the upstream provider selected for each request."]
 spec:
   service_model: "saas_api"

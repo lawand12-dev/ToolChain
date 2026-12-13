@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.12.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.12.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.12.3", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2016-02-24"}, {major: "3", status: "current", released_at: "2016-04-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: JsBarcode barcode generator for web applications."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists jsbarcode version 3.12.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/jsbarcode", "source_tier": "tier2_registry_advisory", "version_scope": "3.12.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 2,772,644 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/jsbarcode", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms jsbarcode module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/jsbarcode","source_tier":"tier2_registry_advisory","version_scope":"3.12.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:jsbarcode: maintainer.name, maintainer.type (source: https://registry.npmjs.org/jsbarcode).'
+    source_url: https://registry.npmjs.org/jsbarcode
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "jsbarcode"
   install_command: "npm install jsbarcode"
   module_formats: ["cjs"]
+maintainer:
+  name: lindell
+  type: unknown
 ---
 
 # Jsbarcode

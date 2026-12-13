@@ -47,7 +47,25 @@ versions:
   scheme: "semver"
   latest_stable: "5.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-07-07"
+    - major: '1'
+      status: unknown
+      released_at: "2024-11-15"
+    - major: '2'
+      status: unknown
+      released_at: "2026-01-31"
+    - major: '3'
+      status: unknown
+      released_at: "2026-07-18"
+    - major: '4'
+      status: unknown
+      released_at: "2026-10-09"
+    - major: '5'
+      status: current
+      released_at: "2026-12-05"
 fit:
   use_when:
     - {"statement": "You want one self-hosted control plane launching many model types on different inference engines.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +88,12 @@ evidence:
   - {"id": "ev-001", "claim": "The xinferenceio/xinference repository is Apache-2.0 licensed and presents Xinference for serving multiple models.", "source_url": "https://github.com/xinferenceio/xinference", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Xinference README documents launching the server and managing models with its CLI/API.", "source_url": "https://github.com/xinferenceio/xinference#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms xinference latest stable version 5.0.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/xinference/json","source_tier":"tier2_registry_advisory","version_scope":"5.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:xinference: versions.tracked_majors (source: https://pypi.org/pypi/xinference/json).'
+    source_url: https://pypi.org/pypi/xinference/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported models/engines and engine pairings vary by release; pin xinference with each engine build and model revision."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

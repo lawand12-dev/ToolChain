@@ -56,7 +56,10 @@ versions:
   scheme: semver
   latest_stable: "0.2.90"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-12-09"
 fit:
   use_when:
   - statement: Your agents must cooperate through structured role-play conversations with tools, memory, and environment feedback.

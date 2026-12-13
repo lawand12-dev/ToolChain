@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.5.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.5.5", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.5.5", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2020-09-03"}, {major: "2", status: "unknown", released_at: "2021-01-17"}, {major: "3", status: "current", released_at: "2021-05-24"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: ('Selenium.webdriver.Chrome replacement with compatiblity for Brave, and other Chromium based browsers.', 'Not triggered by CloudFlare/Imperva/hCaptcha and such.', 'NOTE: results may vary due to many factors."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists undetected-chromedriver version 3.5.5 under license GNU General Public License v3 (GPLv3) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/undetected-chromedriver/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.5.5", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 2,549,609 PyPI downloads last month (pypistats.org); named in 2026 web-scraping library roundups (pythonguides.com, webscraping.ai).", "source_url": "https://pypistats.org/packages/undetected-chromedriver", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms undetected-chromedriver module formats sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/undetected-chromedriver/json","source_tier":"tier2_registry_advisory","version_scope":"3.5.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:undetected-chromedriver: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/undetected-chromedriver/json).'
+    source_url: https://pypi.org/pypi/undetected-chromedriver/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "undetected-chromedriver"
   install_command: "pip install undetected-chromedriver"
   module_formats: ["sdist"]
+maintainer:
+  name: UltrafunkAmsterdam
+  type: unknown
 ---
 
 # undetected-chromedriver

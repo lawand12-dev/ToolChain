@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.3.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.3.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.3.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-08-25"}, {major: "1", status: "unknown", released_at: "2017-09-03"}, {major: "2", status: "current", released_at: "2025-03-01"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Cropper.js image cropping library for browsers."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists cropperjs version 2.3.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/cropperjs", "source_tier": "tier2_registry_advisory", "version_scope": "2.3.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 2,870,073 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cropperjs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms cropperjs module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/cropperjs","source_tier":"tier2_registry_advisory","version_scope":"2.3.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cropperjs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/cropperjs).'
+    source_url: https://registry.npmjs.org/cropperjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "cropperjs"
   install_command: "npm install cropperjs"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: chenfengyuan
+  type: unknown
 ---
 
 # Cropperjs

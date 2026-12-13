@@ -42,7 +42,10 @@ versions:
   scheme: semver
   latest_stable: "0.11.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2012-12-13"
 fit:
   use_when:
     - {statement: "Existing Sails applications whose models already use Waterline adapters and need continued model-layer support.", evidence_ids: ["ev-002"]}
@@ -68,6 +71,12 @@ evidence:
   - {id: ev-001, claim: "Waterline GitHub repository publishes Waterline under the MIT License.", source_url: https://github.com/balderdashy/waterline, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Sails documentation presents Waterline models, adapters, and criteria queries for Sails applications.", source_url: https://sailsjs.com/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms balderdashy/waterline latest stable version 0.11.6 (accessed 2026-12-12).","source_url":"https://github.com/balderdashy/waterline/releases/tag/v0.11.6","source_tier":"tier2_registry_advisory","version_scope":"0.11.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:waterline: versions.tracked_majors (source: https://registry.npmjs.org/waterline).'
+    source_url: https://registry.npmjs.org/waterline
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Waterline adapter maintenance status beyond the core package, including sails-postgresql and sails-mongo, was not verified in this record."

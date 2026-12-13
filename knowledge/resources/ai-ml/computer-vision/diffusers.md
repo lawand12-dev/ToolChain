@@ -48,7 +48,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.43.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2022-05-30"
 fit:
   use_when:
     - {"statement": "You need to run or fine-tune diffusion image/audio/video models locally with ready-made pipelines.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +74,12 @@ evidence:
   - {"id": "ev-001", "claim": "The huggingface/diffusers repository is Apache-2.0 licensed and presents Diffusers for diffusion models.", "source_url": "https://github.com/huggingface/diffusers", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Diffusers documentation covers pipelines, schedulers, and inference/training workflows.", "source_url": "https://huggingface.co/docs/diffusers/index", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms diffusers latest stable version 0.43.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/diffusers/json","source_tier":"tier2_registry_advisory","version_scope":"0.43.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:diffusers: versions.tracked_majors (source: https://pypi.org/pypi/diffusers/json).'
+    source_url: https://pypi.org/pypi/diffusers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Pipeline/scheduler APIs and checkpoint formats evolve across releases; pin diffusers with torch and the checkpoint revision."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.5.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-06-25"
+    - major: '1'
+      status: unknown
+      released_at: "2014-11-28"
+    - major: '2'
+      status: current
+      released_at: "2015-07-01"
 fit:
   use_when:
     - {statement: "You maintain an existing Semantic UI application whose markup and jQuery behaviours must stay intact.", evidence_ids: ["ev-002"]}
@@ -49,6 +58,10 @@ fit:
 relationships:
   - {target_id: "tech:bootstrap", relation: "alternative_to", status: "conditional", conditions: "Bootstrap is the actively developed CSS/JS alternative; Semantic UI offers distinct class-name syntax and behaviours.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mui", relation: "alternative_to", status: "conditional", conditions: "Semantic UI is framework-agnostic jQuery UI; MUI is a React component library implementing Material Design.", evidence_ids: ["ev-002"]}
+  - target_id: tech:mkdirp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +72,18 @@ evidence:
   - {id: "ev-001", claim: "Semantic UI is distributed under the MIT License in the Semantic-Org/Semantic-UI repository on GitHub.", source_url: "https://github.com/Semantic-Org/Semantic-UI/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Semantic UI documentation describes installation and components such as menus, forms, modals, and dropdowns.", source_url: "https://semantic-ui.com/introduction/getting-started.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms semantic-ui latest stable version 2.5.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/semantic-ui","source_tier":"tier2_registry_advisory","version_scope":"2.5.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:semantic-ui: versions.tracked_majors (source: https://registry.npmjs.org/semantic-ui).'
+    source_url: https://registry.npmjs.org/semantic-ui
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:mkdirp for tech:semantic-ui: npm registry dependencies of semantic-ui@2.5.0: ^1.0.4 (source: https://registry.npmjs.org/semantic-ui).'
+    source_url: https://registry.npmjs.org/semantic-ui
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Semantic UI releases."
   - "The Fomantic-UI community fork continues Semantic UI development; whether changes merge back upstream was not pinned here."

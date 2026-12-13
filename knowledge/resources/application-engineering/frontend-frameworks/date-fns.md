@@ -35,7 +35,25 @@ versions:
   scheme: "semver"
   latest_stable: "4.4.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-10-06"
+    - major: '1'
+      status: unknown
+      released_at: "2016-05-18"
+    - major: '2'
+      status: unknown
+      released_at: "2019-08-20"
+    - major: '3'
+      status: unknown
+      released_at: "2023-12-18"
+    - major: '4'
+      status: current
+      released_at: "2024-09-16"
+    - major: '5'
+      status: unknown
+      released_at: "2026-05-29"
 fit:
   use_when:
     - {statement: "You need immutable date arithmetic and formatting from small, named pure functions such as addDays, formatISO, and compareAsc.", evidence_ids: ["ev-002"]}
@@ -57,6 +75,12 @@ evidence:
   - {id: "ev-001", claim: "date-fns is distributed under the MIT License in the date-fns/date-fns repository on GitHub.", source_url: "https://github.com/date-fns/date-fns/blob/main/pkgs/core/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official date-fns documentation describes a modern date utility library of small functions for formatting, adding, and comparing dates.", source_url: "https://date-fns.org/docs/Getting-Started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms date-fns latest stable version 4.4.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/date-fns","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:date-fns: versions.tracked_majors (source: https://registry.npmjs.org/date-fns).'
+    source_url: https://registry.npmjs.org/date-fns
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official date-fns releases."
   - "Timezone-adjacent packages such as @date-fns/tz were not pinned in this revision."

@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2011-11-07"
+    - major: '1'
+      status: unknown
+      released_at: "2017-03-10"
+    - major: '2'
+      status: unknown
+      released_at: "2017-11-06"
+    - major: '3'
+      status: current
+      released_at: "2026-09-27"
 fit:
   use_when:
     - statement: "Maintaining existing jQuery/QUnit suites that must keep passing in place."
@@ -71,6 +83,10 @@ relationships:
     conditions: "Compare QUnit's bundled assertions/browser runner with Mocha plus an assertion library."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -96,6 +112,18 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.0.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:qunit: versions.tracked_majors (source: https://registry.npmjs.org/qunit).'
+    source_url: https://registry.npmjs.org/qunit
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:qunit: npm registry dependencies of qunit@3.0.0: 12.1.0 (source: https://registry.npmjs.org/qunit).'
+    source_url: https://registry.npmjs.org/qunit
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable QUnit version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Current maintenance cadence and Node/browser runner support were not pinned here; verify the pinned major."

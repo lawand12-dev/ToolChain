@@ -35,7 +35,58 @@ versions:
   scheme: "semver"
   latest_stable: "17.1.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2015-01-27"
+    - major: '2'
+      status: unknown
+      released_at: "2015-01-29"
+    - major: '3'
+      status: unknown
+      released_at: "2015-03-17"
+    - major: '4'
+      status: unknown
+      released_at: "2015-05-30"
+    - major: '5'
+      status: unknown
+      released_at: "2015-08-03"
+    - major: '6'
+      status: unknown
+      released_at: "2016-02-06"
+    - major: '7'
+      status: unknown
+      released_at: "2016-05-02"
+    - major: '8'
+      status: unknown
+      released_at: "2016-08-24"
+    - major: '9'
+      status: unknown
+      released_at: "2017-02-28"
+    - major: '10'
+      status: unknown
+      released_at: "2017-04-05"
+    - major: '11'
+      status: unknown
+      released_at: "2018-02-18"
+    - major: '12'
+      status: unknown
+      released_at: "2018-08-29"
+    - major: '13'
+      status: unknown
+      released_at: "2019-07-10"
+    - major: '14'
+      status: unknown
+      released_at: "2019-08-19"
+    - major: '15'
+      status: unknown
+      released_at: "2020-10-22"
+    - major: '16'
+      status: unknown
+      released_at: "2020-10-29"
+    - major: '17'
+      status: current
+      released_at: "2022-04-20"
 fit:
   use_when:
     - statement: "JavaScript projects wanting ESLint+Prettier-style hygiene with literally no configuration to maintain or argue over."
@@ -49,6 +100,22 @@ fit:
 relationships:
   - {"target_id": "tech:eslint", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare standard's fixed zero-config ruleset with ESLint's configurable rule/plugin system for JavaScript linting.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:biome", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare standard's JavaScript-only fixed style with Biome's configurable lint/format toolchain across web languages.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:eslint-plugin-import
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:eslint-plugin-n
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:eslint-plugin-promise
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:eslint-plugin-react
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +126,36 @@ evidence:
   - {"id": "ev-001", "claim": "standard is released on GitHub under the MIT license.", "source_url": "https://github.com/standard/standard", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official standard (StandardJS) site describes the zero-configuration style, CLI usage, and editor integration.", "source_url": "https://standardjs.com", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms standard/standard latest stable version 17.1.2 (accessed 2026-12-12).","source_url":"https://github.com/standard/standard/releases/tag/v17.1.2","source_tier":"tier2_registry_advisory","version_scope":"17.1.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:standard: versions.tracked_majors (source: https://registry.npmjs.org/standard).'
+    source_url: https://registry.npmjs.org/standard
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:eslint-plugin-import for tech:standard: npm registry dependencies of standard@17.1.2: ^2.27.5 (source: https://registry.npmjs.org/standard).'
+    source_url: https://registry.npmjs.org/standard
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:eslint-plugin-n for tech:standard: npm registry dependencies of standard@17.1.2: ^15.7.0 (source: https://registry.npmjs.org/standard).'
+    source_url: https://registry.npmjs.org/standard
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:eslint-plugin-promise for tech:standard: npm registry dependencies of standard@17.1.2: ^6.1.1 (source: https://registry.npmjs.org/standard).'
+    source_url: https://registry.npmjs.org/standard
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:eslint-plugin-react for tech:standard: npm registry dependencies of standard@17.1.2: ^7.36.1 (source: https://registry.npmjs.org/standard).'
+    source_url: https://registry.npmjs.org/standard
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable standard version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "TypeScript support relies on optional parsers/settings in the pinned version; verify coverage for your TS files."

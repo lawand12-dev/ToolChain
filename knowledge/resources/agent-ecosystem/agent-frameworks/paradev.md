@@ -23,7 +23,7 @@ links:
   pricing: "https://paradev.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: MIT
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -109,6 +109,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:paradev: license.spdx (source: https://github.com/ParadevAI/Paradev).'
+    source_url: https://github.com/ParadevAI/Paradev
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact open-source license identifier was not pinned here (record policy) despite open-source claims on the homepage; verify in the GitHub repo before redistribution."
   - "Windows desktop availability was listed as not yet available on the homepage; re-check before planning Windows fleets."

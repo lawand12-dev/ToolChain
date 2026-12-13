@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "2.1.15"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-07-21"
+    - major: '1'
+      status: unknown
+      released_at: "2023-05-15"
+    - major: '2'
+      status: current
+      released_at: "2023-10-02"
+    - major: '3'
+      status: unknown
+      released_at: "2024-05-21"
 fit:
   use_when:
     - {statement: "You need fast, fine-grained observable client state in TypeScript or React without re-rendering whole component trees.", evidence_ids: ["ev-002"]}
@@ -59,6 +71,12 @@ evidence:
   - {id: "ev-001", claim: "Legend-State is distributed under the MIT License in the LegendApp/legend-state repository on GitHub.", source_url: "https://github.com/LegendApp/legend-state", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LegendApp state documentation describes Legend-State as a fast observable state library for JavaScript and TypeScript with React and other integrations.", source_url: "https://legendapp.com/open-source/state/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @legendapp/state latest stable version 2.1.15 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@legendapp%2fstate","source_tier":"tier2_registry_advisory","version_scope":"2.1.15","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:legend-state: versions.tracked_majors (source: https://registry.npmjs.org/%40legendapp%2Fstate).'
+    source_url: https://registry.npmjs.org/%40legendapp%2Fstate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable @legendapp/state patch version was not verified in this revision; check official Legend-State releases."
   - "Exact v3 migration specifics and per-framework integration versions were not pinned in this revision."

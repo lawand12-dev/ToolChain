@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.5.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-10-27"
+    - major: '1'
+      status: current
+      released_at: "2019-07-02"
 fit:
   use_when:
     - statement: "Node teams wanting readable browser test scripts without WebDriver grid operations."
@@ -71,6 +77,26 @@ relationships:
     conditions: "Compare Taiko's Chromium-focused Node automation with Selenium's cross-browser WebDriver grids."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:devtools-protocol
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:recast
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -96,6 +122,42 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.5.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:taiko: versions.tracked_majors (source: https://registry.npmjs.org/taiko).'
+    source_url: https://registry.npmjs.org/taiko
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:taiko: npm registry dependencies of taiko@1.5.2: ^9.5.0 (source: https://registry.npmjs.org/taiko).'
+    source_url: https://registry.npmjs.org/taiko
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:taiko: npm registry dependencies of taiko@1.5.2: ^4.4.3 (source: https://registry.npmjs.org/taiko).'
+    source_url: https://registry.npmjs.org/taiko
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:devtools-protocol for tech:taiko: npm registry dependencies of taiko@1.5.2: 0.0.1082910 (source: https://registry.npmjs.org/taiko).'
+    source_url: https://registry.npmjs.org/taiko
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:taiko: npm registry dependencies of taiko@1.5.2: ^11.4.0 (source: https://registry.npmjs.org/taiko).'
+    source_url: https://registry.npmjs.org/taiko
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:recast for tech:taiko: npm registry dependencies of taiko@1.5.2: ^0.23.21 (source: https://registry.npmjs.org/taiko).'
+    source_url: https://registry.npmjs.org/taiko
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Taiko version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Supported browser versions and Gauge-runner integration terms change; verify for the pinned Taiko major."

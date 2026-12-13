@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.204.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.204.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.204.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2012-09-12"}, {major: "2", status: "current", released_at: "2021-03-03"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Google API Client Library for Python."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists google-api-python-client version 2.204.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/google-api-python-client/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.204.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 130,665,462 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/google-api-python-client", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms google-api-python-client module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/google-api-python-client/json","source_tier":"tier2_registry_advisory","version_scope":"2.204.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:google-api-python-client: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/google-api-python-client/json).'
+    source_url: https://pypi.org/pypi/google-api-python-client/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "google-api-python-client"
   install_command: "pip install google-api-python-client"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Google LLC
+  type: unknown
 ---
 
 # google-api-python-client

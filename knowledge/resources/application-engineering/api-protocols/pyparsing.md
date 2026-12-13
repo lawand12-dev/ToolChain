@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.3.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.3.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.3.3", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2007-06-30"}, {major: "2", status: "unknown", released_at: "2013-02-27"}, {major: "3", status: "current", released_at: "2021-10-23"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: pyparsing - Classes and methods to define and execute parsing grammars."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pyparsing version 3.3.3 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyparsing/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 433,165,988 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pyparsing", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms pyparsing module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyparsing/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pyparsing: versions.tracked_majors (source: https://pypi.org/pypi/pyparsing/json).'
+    source_url: https://pypi.org/pypi/pyparsing/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:pyparsing: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pyparsing/pyparsing).'
+    source_url: https://github.com/pyparsing/pyparsing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "pyparsing"
   install_command: "pip install pyparsing"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: pyparsing
+  type: company
+  url: https://github.com/pyparsing
 ---
 
 # pyparsing

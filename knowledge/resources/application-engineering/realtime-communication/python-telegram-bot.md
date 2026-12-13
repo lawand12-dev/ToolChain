@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 22.8 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "22.8", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "22.8", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-07-08"}, {major: "2", status: "unknown", released_at: "2015-07-20"}, {major: "3", status: "unknown", released_at: "2015-12-07"}, {major: "4", status: "unknown", released_at: "2016-04-26"}, {major: "5", status: "unknown", released_at: "2016-07-14"}, {major: "6", status: "unknown", released_at: "2017-05-19"}, {major: "7", status: "unknown", released_at: "2017-07-25"}, {major: "8", status: "unknown", released_at: "2017-09-01"}, {major: "9", status: "unknown", released_at: "2017-12-08"}, {major: "10", status: "unknown", released_at: "2018-03-02"}, {major: "11", status: "unknown", released_at: "2018-08-29"}, {major: "12", status: "unknown", released_at: "2019-08-29"}, {major: "13", status: "unknown", released_at: "2020-10-07"}, {major: "20", status: "unknown", released_at: "2023-01-01"}, {major: "21", status: "unknown", released_at: "2024-03-06"}, {major: "22", status: "current", released_at: "2025-03-15"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: We have made you a wrapper you can't refuse."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists python-telegram-bot version 22.8 under license LGPL-3.0-only (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/python-telegram-bot/json", "source_tier": "tier2_registry_advisory", "version_scope": "22.8", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 6,848,372 PyPI downloads last month (pypistats.org); bot-framework territory surfaced via Context.dev web-search (python-telegram-bot PyPI/docs).", "source_url": "https://pypistats.org/packages/python-telegram-bot", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms python-telegram-bot module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/python-telegram-bot/json","source_tier":"tier2_registry_advisory","version_scope":"22.8","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:python-telegram-bot: versions.tracked_majors (source: https://pypi.org/pypi/python-telegram-bot/json).'
+    source_url: https://pypi.org/pypi/python-telegram-bot/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:python-telegram-bot: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-telegram-bot/python-telegram-bot).'
+    source_url: https://github.com/python-telegram-bot/python-telegram-bot
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "python-telegram-bot"
   install_command: "pip install python-telegram-bot"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: python-telegram-bot
+  type: company
+  url: https://github.com/python-telegram-bot
 ---
 
 # python-telegram-bot

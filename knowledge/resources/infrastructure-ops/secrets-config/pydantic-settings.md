@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.16.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.16.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.16.4", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-06-03"}, {major: "1", status: "unknown", released_at: "2023-04-24"}, {major: "2", status: "current", released_at: "2023-06-30"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Settings management using Pydantic, loading configuration from environment, dotenv and secrets sources."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pydantic-settings version 2.16.4 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pydantic-settings/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.16.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 563,533,736 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/pydantic-settings", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms pydantic-settings module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pydantic-settings/json","source_tier":"tier2_registry_advisory","version_scope":"2.16.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pydantic-settings: versions.tracked_majors (source: https://pypi.org/pypi/pydantic-settings/json).'
+    source_url: https://pypi.org/pypi/pydantic-settings/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:pydantic-settings: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pydantic/pydantic-settings).'
+    source_url: https://github.com/pydantic/pydantic-settings
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "pydantic-settings"
   install_command: "pip install pydantic-settings"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: pydantic
+  type: company
+  url: https://github.com/pydantic
 ---
 
 # Pydantic Settings

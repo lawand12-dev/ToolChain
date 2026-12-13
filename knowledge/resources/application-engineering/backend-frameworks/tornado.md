@@ -35,7 +35,28 @@ versions:
   scheme: "semver"
   latest_stable: "6.6.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2010-05-18"
+    - major: '1'
+      status: unknown
+      released_at: "2010-07-23"
+    - major: '2'
+      status: unknown
+      released_at: "2012-06-01"
+    - major: '3'
+      status: unknown
+      released_at: "2013-03-29"
+    - major: '4'
+      status: unknown
+      released_at: "2014-07-15"
+    - major: '5'
+      status: unknown
+      released_at: "2018-03-05"
+    - major: '6'
+      status: current
+      released_at: "2019-03-01"
 fit:
   use_when:
     - {statement: "You build Python network services that must hold many concurrent connections, streams, or WebSockets.", evidence_ids: ["ev-002"]}
@@ -58,6 +79,12 @@ evidence:
   - {id: "ev-001", claim: "Tornado is distributed under the Apache License 2.0 in the tornadoweb/tornado repository.", source_url: "https://github.com/tornadoweb/tornado", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tornado documentation covers the HTTP server, RequestHandler handlers, routing, templates, streaming, and WebSockets.", source_url: "https://www.tornadoweb.org/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms tornado latest stable version 6.6.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tornado/json","source_tier":"tier2_registry_advisory","version_scope":"6.6.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tornado: versions.tracked_majors (source: https://pypi.org/pypi/tornado/json).'
+    source_url: https://pypi.org/pypi/tornado/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Tornado releases."
   - "Supported Python versions per Tornado release were not pinned in this revision."

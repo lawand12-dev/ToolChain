@@ -49,6 +49,14 @@ relationships:
   - {target_id: "tech:zod", relation: "alternative_to", status: "conditional", conditions: "Both validate runtime values; Ajv consumes standard JSON Schema documents, Zod declares TypeScript-first schemas with inferred types.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", status: "conditional", conditions: "TypeScript projects consume Ajv with its bundled types when compiling JSON Schema validators.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nodejs", relation: "works_with", status: "conditional", conditions: "Ajv is an npm library used in Node.js services and browsers to validate payloads against JSON Schema.", evidence_ids: ["ev-002"]}
+  - target_id: tech:fast-deep-equal
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:json-schema-traverse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -60,6 +68,18 @@ evidence:
   - {id: "ev-002", claim: "Official Ajv site describes compiling JSON Schemas into validation functions and documents supported JSON Schema drafts and options.", source_url: "https://ajv.js.org/json-schema.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms ajv latest stable version 8.20.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ajv","source_tier":"tier2_registry_advisory","version_scope":"8.20.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/ajv", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for tech:ajv: npm registry dependencies of ajv@8.20.0: ^3.1.3 (source: https://registry.npmjs.org/ajv).'
+    source_url: https://registry.npmjs.org/ajv
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:json-schema-traverse for tech:ajv: npm registry dependencies of ajv@8.20.0: ^1.0.0 (source: https://registry.npmjs.org/ajv).'
+    source_url: https://registry.npmjs.org/ajv
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Ajv releases."
   - "The adopted JSON Schema draft (6, 7, 2019-09, or 2020-12) and its entry point (ajv, ajv/dist/2019, ajv/dist/2020) must be pinned per project."

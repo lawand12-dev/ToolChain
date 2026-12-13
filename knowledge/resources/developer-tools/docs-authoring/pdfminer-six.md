@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 20260107 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "20260107", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "20260107", lts: null, tracked_majors: [{major: "20140915", status: "unknown", released_at: "2014-09-19"}, {major: "20151013", status: "unknown", released_at: "2015-10-13"}, {major: "20160202", status: "unknown", released_at: "2016-02-02"}, {major: "20160614", status: "unknown", released_at: "2016-06-14"}, {major: "20170418", status: "unknown", released_at: "2017-04-18"}, {major: "20170419", status: "unknown", released_at: "2017-04-20"}, {major: "20170720", status: "unknown", released_at: "2017-07-20"}, {major: "20181108", status: "unknown", released_at: "2018-11-08"}, {major: "20191020", status: "unknown", released_at: "2019-10-20"}, {major: "20191107", status: "unknown", released_at: "2019-11-07"}, {major: "20191110", status: "unknown", released_at: "2019-11-10"}, {major: "20200104", status: "unknown", released_at: "2020-01-04"}, {major: "20200121", status: "unknown", released_at: "2020-01-21"}, {major: "20200124", status: "unknown", released_at: "2020-01-24"}, {major: "20200401", status: "unknown", released_at: "2020-04-01"}, {major: "20200402", status: "unknown", released_at: "2020-04-01"}, {major: "20200517", status: "unknown", released_at: "2020-05-17"}, {major: "20200720", status: "unknown", released_at: "2020-07-20"}, {major: "20200726", status: "unknown", released_at: "2020-07-26"}, {major: "20201018", status: "unknown", released_at: "2020-10-18"}, {major: "20211012", status: "unknown", released_at: "2021-10-12"}, {major: "20220319", status: "unknown", released_at: "2022-03-19"}, {major: "20220506", status: "unknown", released_at: "2022-05-06"}, {major: "20220524", status: "unknown", released_at: "2022-05-24"}, {major: "20221105", status: "unknown", released_at: "2022-11-05"}, {major: "20231228", status: "unknown", released_at: "2023-12-28"}, {major: "20240706", status: "unknown", released_at: "2024-07-06"}, {major: "20250324", status: "unknown", released_at: "2025-03-24"}, {major: "20250327", status: "unknown", released_at: "2025-03-27"}, {major: "20250416", status: "unknown", released_at: "2025-04-16"}, {major: "20250506", status: "unknown", released_at: "2025-05-06"}, {major: "20251107", status: "unknown", released_at: "2025-11-07"}, {major: "20251227", status: "unknown", released_at: "2025-12-27"}, {major: "20251228", status: "unknown", released_at: "2025-12-28"}, {major: "20251229", status: "unknown", released_at: "2025-12-29"}, {major: "20251230", status: "unknown", released_at: "2025-12-30"}, {major: "20260107", status: "current", released_at: "2026-01-07"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: PDF parser and analyzer."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pdfminer-six version 20260107 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pdfminer-six/json", "source_tier": "tier2_registry_advisory", "version_scope": "20260107", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 84,113,814 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pdfminer-six", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms pdfminer-six module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pdfminer-six/json","source_tier":"tier2_registry_advisory","version_scope":"20260107","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pdfminer-six: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pdfminer-six/json).'
+    source_url: https://pypi.org/pypi/pdfminer-six/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "pdfminer-six"
   install_command: "pip install pdfminer-six"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Yusuke Shinyama, Pieter Marsman
+  type: unknown
 ---
 
 # pdfminer.six

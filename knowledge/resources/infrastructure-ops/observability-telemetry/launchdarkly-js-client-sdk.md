@@ -13,7 +13,7 @@ external_ids: {npm_package: "@launchdarkly/js-client-sdk", github_repo: "launchd
 links:
   official_site: "https://github.com/launchdarkly/js-core/tree/main/packages/sdk/browser"
   documentation: null
-  repository: null
+  repository: https://github.com/launchdarkly/js-core
   changelog: null
   pricing: null
   security_advisories: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.14.7 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.14.7", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.14.7", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2024-10-10"}, {major: "4", status: "current", released_at: "2026-02-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: LaunchDarkly JavaScript client SDK for browser feature flags."
@@ -57,6 +57,18 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @launchdarkly/js-client-sdk version 4.14.7 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@launchdarkly%2fjs-client-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "4.14.7", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 976,735 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@launchdarkly/js-client-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @launchdarkly/js-client-sdk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40launchdarkly%2Fjs-client-sdk","source_tier":"tier2_registry_advisory","version_scope":"4.14.7","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:launchdarkly-js-client-sdk: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40launchdarkly%2Fjs-client-sdk).'
+    source_url: https://registry.npmjs.org/%40launchdarkly%2Fjs-client-sdk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:launchdarkly-js-client-sdk: links.repository (source: https://github.com/launchdarkly/js-core).'
+    source_url: https://github.com/launchdarkly/js-core
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -64,6 +76,9 @@ spec:
   package_name: "@launchdarkly/js-client-sdk"
   install_command: "npm install @launchdarkly/js-client-sdk"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: launchdarkly
+  type: unknown
 ---
 
 # LaunchDarkly JS Client SDK

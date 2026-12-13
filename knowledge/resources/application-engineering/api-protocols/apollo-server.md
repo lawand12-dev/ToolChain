@@ -51,6 +51,18 @@ fit:
 relationships:
   - {target_id: "tech:typescript", relation: "works_with", conditions: "Apollo Server is consumed from TypeScript Node.js code with typed schema/resolver definitions.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nodejs", relation: "requires", conditions: "@apollo/server runs on Node.js (or Node-compatible runtimes) as an HTTP GraphQL server.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: tech:body-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:cors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:lru-cache
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -80,6 +92,24 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:body-parser for tech:apollo-server: npm registry dependencies of @apollo/server@6.0.0: ^2.2.2 (source: https://registry.npmjs.org/%40apollo%2Fserver).'
+    source_url: https://registry.npmjs.org/%40apollo%2Fserver
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:cors for tech:apollo-server: npm registry dependencies of @apollo/server@6.0.0: ^2.8.5 (source: https://registry.npmjs.org/%40apollo%2Fserver).'
+    source_url: https://registry.npmjs.org/%40apollo%2Fserver
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:apollo-server: npm registry dependencies of @apollo/server@6.0.0: ^11.1.0 (source: https://registry.npmjs.org/%40apollo%2Fserver).'
+    source_url: https://registry.npmjs.org/%40apollo%2Fserver
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Exact latest @apollo/server major/patch was not verified in this revision; check npm/releases for the current major."]
 spec:
   package_ecosystem: "npm"

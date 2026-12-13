@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "notes": [
+      "maintainer skipped in v1: the crates.io crate API document has no single maintainer field (owners are on a separate /owners endpoint); not drafted"
+    ]
+  },
+  "observed_at": "2026-12-13",
+  "source": "crates.io API (crates.io/api/v1/crates)",
+  "generated_by": "scripts/draft-crates-docs.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 50,
+    "selected": 2,
+    "succeeded": 2,
+    "failed": 0,
+    "drafted": {
+      "links_documentation": 2
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 50,
+      "selected": 2,
+      "succeeded": 2,
+      "failed": 0,
+      "drafted": {
+        "links_documentation": 2
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:mistral-rs",
+      "package_name": "mistralrs",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/mistralrs",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://docs.rs/mistralrs",
+          "evidence_note": "crates.io crate.documentation: https://docs.rs/mistralrs"
+        }
+      }
+    },
+    {
+      "record_id": "tech:wasm-bindgen",
+      "package_name": "wasm-bindgen",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/wasm-bindgen",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://docs.rs/wasm-bindgen",
+          "evidence_note": "crates.io crate.documentation: https://docs.rs/wasm-bindgen"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

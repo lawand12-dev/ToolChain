@@ -41,7 +41,19 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "3.0.10"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-11-18"
+    - major: '1'
+      status: unknown
+      released_at: "2023-01-25"
+    - major: '2'
+      status: unknown
+      released_at: "2023-10-23"
+    - major: '3'
+      status: current
+      released_at: "2026-09-28"
 fit:
   use_when:
     - {statement: "You unit/integration-test frontend code against deterministic mocked HTTP/GraphQL endpoints without a backend.", evidence_ids: ["ev-002"]}
@@ -53,6 +65,22 @@ fit:
     - {statement: "Mocks at the real network boundary your code already calls, traded against handler maintenance that must track API contracts.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:bruno", relation: "alternative_to", conditions: "Both test APIs from the developer side; MSW mocks endpoints inside app tests, Bruno sends real requests from a collection client.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: tech:cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:tough-cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:type-fest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   permissions_required: ["test_process_code", "network_interception_local"]
@@ -61,6 +89,36 @@ evidence:
   - {id: "ev-001", claim: "The official mswjs/msw repository publishes MSW under the MIT licence.", source_url: "https://github.com/mswjs/msw", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official MSW documentation covers request handlers, browser/Node setup (`msw init`), and testing integration.", source_url: "https://mswjs.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms mswjs/msw latest stable version 3.0.10 (accessed 2026-12-12).","source_url":"https://github.com/mswjs/msw/releases/tag/v3.0.10","source_tier":"tier2_registry_advisory","version_scope":"3.0.10","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:msw: versions.tracked_majors (source: https://registry.npmjs.org/msw).'
+    source_url: https://registry.npmjs.org/msw
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:msw: npm registry dependencies of msw@3.0.10: ^2.0.2 (source: https://registry.npmjs.org/msw).'
+    source_url: https://registry.npmjs.org/msw
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:tough-cookie for tech:msw: npm registry dependencies of msw@3.0.10: ^6.1.0 (source: https://registry.npmjs.org/msw).'
+    source_url: https://registry.npmjs.org/msw
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:type-fest for tech:msw: npm registry dependencies of msw@3.0.10: ^5.5.0 (source: https://registry.npmjs.org/msw).'
+    source_url: https://registry.npmjs.org/msw
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:msw: npm registry dependencies of msw@3.0.10: ^18.2.0 (source: https://registry.npmjs.org/msw).'
+    source_url: https://registry.npmjs.org/msw
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Exact handler API surface differs across MSW majors; pin the major your handlers were written against."

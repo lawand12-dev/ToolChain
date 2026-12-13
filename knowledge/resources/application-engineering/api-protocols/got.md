@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 16.3.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "16.3.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "16.3.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-03-27"}, {major: "1", status: "unknown", released_at: "2014-08-05"}, {major: "2", status: "unknown", released_at: "2014-11-23"}, {major: "3", status: "unknown", released_at: "2015-05-06"}, {major: "4", status: "unknown", released_at: "2015-07-25"}, {major: "5", status: "unknown", released_at: "2015-10-18"}, {major: "6", status: "unknown", released_at: "2016-01-07"}, {major: "7", status: "unknown", released_at: "2017-05-29"}, {major: "8", status: "unknown", released_at: "2017-11-16"}, {major: "9", status: "unknown", released_at: "2018-08-04"}, {major: "10", status: "unknown", released_at: "2019-12-01"}, {major: "11", status: "unknown", released_at: "2020-04-20"}, {major: "12", status: "unknown", released_at: "2021-12-10"}, {major: "13", status: "unknown", released_at: "2023-05-27"}, {major: "14", status: "unknown", released_at: "2023-11-29"}, {major: "15", status: "unknown", released_at: "2026-04-01"}, {major: "16", status: "current", released_at: "2026-08-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Human-friendly and powerful HTTP request library for Node.js."
@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists got version 16.3.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/got", "source_tier": "tier2_registry_advisory", "version_scope": "16.3.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 55,695,014 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/got", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms got module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/got","source_tier":"tier2_registry_advisory","version_scope":"16.3.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:got: maintainer.name, maintainer.type (source: https://registry.npmjs.org/got).'
+    source_url: https://registry.npmjs.org/got
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +57,9 @@ spec:
   package_name: "got"
   install_command: "npm install got"
   module_formats: ["esm"]
+maintainer:
+  name: sindresorhus
+  type: unknown
 ---
 
 # got

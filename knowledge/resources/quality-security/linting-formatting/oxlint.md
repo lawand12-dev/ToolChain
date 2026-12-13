@@ -18,7 +18,7 @@ external_ids:
 links:
   official_site: "https://oxc.rs"
   documentation: "https://oxc.rs/docs/guide/usage/linter/quickstart"
-  repository: null
+  repository: https://github.com/oxc-project/oxc
   changelog: null
   pricing: null
   security_advisories: null
@@ -102,6 +102,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "1.97.0"
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:oxlint: links.repository (source: https://github.com/oxc-project/oxc).'
+    source_url: https://github.com/oxc-project/oxc
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Oxlint version was not pinned in this entry; check oxc releases before pinning."
   - "Type-aware linting availability and rule parity with ESLint plugins change quickly and need per-version checks."

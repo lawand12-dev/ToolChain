@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.2.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.2.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.2.4", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-09-08"}, {major: "1", status: "current", released_at: "2023-02-24"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Read key-value pairs from .env files and set them as environment variables."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists python-dotenv version 1.2.4 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/python-dotenv/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.2.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: ~769M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms python-dotenv module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/python-dotenv/json","source_tier":"tier2_registry_advisory","version_scope":"1.2.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:python-dotenv: versions.tracked_majors (source: https://pypi.org/pypi/python-dotenv/json).'
+    source_url: https://pypi.org/pypi/python-dotenv/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:python-dotenv: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/theskumar/python-dotenv).'
+    source_url: https://github.com/theskumar/python-dotenv
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "python-dotenv"
   install_command: "pip install python-dotenv"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: theskumar
+  type: unknown
+  url: https://github.com/theskumar
 ---
 
 # python-dotenv

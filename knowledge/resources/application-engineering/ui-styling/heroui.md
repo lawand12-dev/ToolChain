@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "3.2.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2025-01-09"
+    - major: '2'
+      status: unknown
+      released_at: "2025-01-16"
+    - major: '3'
+      status: current
+      released_at: "2026-03-21"
 fit:
   use_when:
     - {statement: "Building React or Next.js applications that want styled, accessible components with Tailwind-based theming out of the box.", evidence_ids: ["ev-002"]}
@@ -59,6 +68,12 @@ evidence:
   - {id: "ev-001", claim: "HeroUI is distributed under the MIT License in the heroui-inc/heroui repository on GitHub.", source_url: "https://github.com/heroui-inc/heroui/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official HeroUI documentation covers installation, theming, Tailwind setup, accessibility foundations, and the component catalog.", source_url: "https://heroui.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @heroui/react latest stable version 3.2.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@heroui%2freact","source_tier":"tier2_registry_advisory","version_scope":"3.2.9","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:heroui: versions.tracked_majors (source: https://registry.npmjs.org/%40heroui%2Freact).'
+    source_url: https://registry.npmjs.org/%40heroui%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official HeroUI releases."
   - "HeroUI major-version alignment with React and Tailwind majors was not pinned here."

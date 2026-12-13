@@ -1,0 +1,160 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "npm/PyPI/crates.io registry repository fields (generated catalog selection)",
+  "generated_by": "scripts/draft-repo-links-registries.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 200,
+    "selected": 51,
+    "succeeded": 10,
+    "failed": 0,
+    "drafted": 10,
+    "skipped_no_repository": 32,
+    "skipped_dupes": 9,
+    "by_ecosystem": {
+      "npm": 5,
+      "pypi": 4,
+      "crates": 1
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 200,
+      "selected": 51,
+      "succeeded": 10,
+      "failed": 0,
+      "drafted": 10,
+      "skipped_no_repository": 32,
+      "skipped_dupes": 9,
+      "by_ecosystem": {
+        "npm": 5,
+        "pypi": 4,
+        "crates": 1
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "resource:create-remix",
+      "observed_at": "2026-12-13",
+      "source_url": "https://registry.npmjs.org/create-remix",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/remix-run/remix",
+          "evidence_note": "npm registry repository field for create-remix: \"git+https://github.com/remix-run/remix.git\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:codesandbox-sdk",
+      "observed_at": "2026-12-13",
+      "source_url": "https://registry.npmjs.org/%40codesandbox%2Fsdk",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/codesandbox/codesandbox-sdk",
+          "evidence_note": "npm registry repository field for @codesandbox/sdk: \"git+https://github.com/codesandbox/codesandbox-sdk.git\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:cranelift",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/cranelift-codegen",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/bytecodealliance/wasmtime",
+          "evidence_note": "crates registry repository field for cranelift-codegen: \"https://github.com/bytecodealliance/wasmtime\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:docutils",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/docutils/json",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://sourceforge.net/p/docutils/code",
+          "evidence_note": "pypi registry repository field for docutils: \"https://sourceforge.net/p/docutils/code/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:openpyxl",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/openpyxl/json",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://foss.heptapod.net/openpyxl/openpyxl",
+          "evidence_note": "pypi registry repository field for openpyxl: \"https://foss.heptapod.net/openpyxl/openpyxl\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:prosemirror-model",
+      "observed_at": "2026-12-13",
+      "source_url": "https://registry.npmjs.org/prosemirror-model",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://code.haverbeke.berlin/prosemirror/prosemirror-model",
+          "evidence_note": "npm registry repository field for prosemirror-model: \"git+https://code.haverbeke.berlin/prosemirror/prosemirror-model.git\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:prosemirror-view",
+      "observed_at": "2026-12-13",
+      "source_url": "https://registry.npmjs.org/prosemirror-view",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://code.haverbeke.berlin/prosemirror/prosemirror-view",
+          "evidence_note": "npm registry repository field for prosemirror-view: \"git+https://code.haverbeke.berlin/prosemirror/prosemirror-view.git\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-socketio",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/python-socketio/json",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://code.miguelgrinberg.com/miguelgrinberg/python-socketio",
+          "evidence_note": "pypi registry repository field for python-socketio: \"https://code.miguelgrinberg.com/miguelgrinberg/python-socketio\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:ruamel-yaml",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/ruamel-yaml/json",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree",
+          "evidence_note": "pypi registry repository field for ruamel-yaml: \"https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:typescript-compiler",
+      "observed_at": "2026-12-13",
+      "source_url": "https://registry.npmjs.org/typescript",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/microsoft/TypeScript",
+          "evidence_note": "npm registry repository field for typescript: \"git+https://github.com/microsoft/TypeScript.git\""
+        }
+      }
+    }
+  ],
+  "errors": []
+}

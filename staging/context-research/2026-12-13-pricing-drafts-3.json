@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 3 pricing: Context.dev web-answers (fast, official pricing page only via controls.sources) for tech:openrouter, tech:runpod, tech:openai-api — records with usage_based model and no pricing.tiers in generated/catalog.json, named as next candidates in the batch 2 report. OpenRouter tier names/fees verified against the official page with one web-scrape (highlights): Free / Standard 5.5% platform fee / Business 8% / Enterprise, correcting the answer's model/provider counts (700+ models, 100+ providers). Request budget: 4 requests in this batch file (3 web-answers + 1 web-scrape verification; batch 3 total across docs+pricing = 10, under the 14 cap and the 30/min account limit). Drafts only — leader applies selectively after review.",
+  "requests_used": 4,
+  "drafts": [
+    {
+      "record_id": "tech:openrouter",
+      "pricing_model_current": "usage_based",
+      "confidence": "high",
+      "source_url": "https://openrouter.ai/pricing",
+      "context_request_id": "00221c0c-41d2-474a-bad0-31142851e3be",
+      "verification_request_id": "dbeab7e3-101a-4c47-a3ab-4ab3ffd93a84",
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "25+ free models, 4 free providers, 5-workspace limit, 50 requests/day, community support; no platform fee"
+        },
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "700+ models, 100+ providers, 5.5% platform fee on credits, email support; inference billed per-token at model rates"
+        },
+        {
+          "name": "Business",
+          "price_usd_month": null,
+          "summary": "700+ models, 100+ providers, 8% platform fee, 1,000-workspace limit, EU/US in-region routing, email support"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom workspace limits, SSO/SAML, contractual SLAs, dedicated support team, invoicing; fee discounts available, custom pricing"
+        }
+      ],
+      "review_note": "Tier names and platform fees verified verbatim on the official pricing page via web-scrape highlights (Free N/A, Standard 5.5%, Business 8%, Enterprise 'Fee discounts available'). Paid tiers have no fixed monthly price — credits are consumed per-token — so price_usd_month is null except Free $0. Answer's model/provider counts (600+/80+) corrected to the page's 700+/100+ for paid tiers."
+    },
+    {
+      "record_id": "tech:runpod",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.runpod.io/pricing",
+      "context_request_id": "c9b068aa-5131-4dc5-8870-0f2383f47ac1",
+      "tiers_draft": [
+        {
+          "name": "Pods",
+          "price_usd_month": null,
+          "summary": "Dedicated GPU instances billed by the second with no fixed monthly fee"
+        },
+        {
+          "name": "Serverless",
+          "price_usd_month": null,
+          "summary": "Inference workers billed per token usage with no fixed monthly fee"
+        },
+        {
+          "name": "Clusters",
+          "price_usd_month": null,
+          "summary": "Multi-node workloads with reserved capacity, billed based on usage without a fixed monthly price"
+        }
+      ],
+      "review_note": "REVIEWER MAY SKIP: Pods/Serverless/Clusters are product lines, not named plans — same synthesized-tier problem as batch 2 tech:together-ai (skipped at apply). Drafted for completeness from the official page answer; no verification scrape spent. Recommend applying only if product-line tiers are wanted."
+    },
+    {
+      "record_id": "tech:openai-api",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://openai.com/api/pricing",
+      "context_request_id": "a9b72d74-f52e-435a-b451-8e440d8e8e8e",
+      "tiers_draft": [
+        {
+          "name": "Pay-as-you-go",
+          "price_usd_month": null,
+          "summary": "All OpenAI API usage billed per-token or per-second at per-model rates; no fixed monthly charge"
+        }
+      ],
+      "review_note": "REVIEWER MAY SKIP: single synthesized tier (the page defines no named plans, only per-model rates). The answer quoted example model rates ($8/1M input tokens etc.) which were dropped from the tier summary as unverified model-specific figures — same caution as batch 1 tech:anthropic-api (low-incomplete, not applied). Apply only if a placeholder usage tier is wanted."
+    }
+  ]
+}

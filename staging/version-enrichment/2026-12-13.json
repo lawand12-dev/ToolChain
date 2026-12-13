@@ -1,0 +1,2851 @@
+{
+  "drafts": [
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/ag-grid-community"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "ag-grid-community",
+      "record_id": "tech:ag-grid",
+      "source_url": "https://registry.npmjs.org/ag-grid-community",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "18.1.2",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "18",
+          "previous_major": null,
+          "publish_date": "2018-08-21",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "rmc.software"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "19.1.4",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 2,
+          "maintainer_names_at_latest": [
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "seanlandsman"
+          ],
+          "major": "19",
+          "previous_major": "18",
+          "publish_date": "2018-11-23",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "alberto.gutierrez"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "20.2.0",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 3,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "20",
+          "previous_major": "19",
+          "publish_date": "2019-03-22",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "ceolter"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "21.2.2",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "21",
+          "previous_major": "20",
+          "publish_date": "2019-09-27",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "22.1.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "22",
+          "previous_major": "21",
+          "publish_date": "2019-12-16",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "23.2.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "23",
+          "previous_major": "22",
+          "publish_date": "2020-06-18",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "24.1.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "24",
+          "previous_major": "23",
+          "publish_date": "2020-10-13",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "25.3.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "25",
+          "previous_major": "24",
+          "publish_date": "2021-05-27",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "26.2.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "26",
+          "previous_major": "25",
+          "publish_date": "2021-12-17",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "27.3.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "27",
+          "previous_major": "26",
+          "publish_date": "2022-05-17",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "28.2.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "28",
+          "previous_major": "27",
+          "publish_date": "2022-11-02",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "29.3.5",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "29",
+          "previous_major": "28",
+          "publish_date": "2023-05-15",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "30.2.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "30",
+          "previous_major": "29",
+          "publish_date": "2023-11-02",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "31.3.4",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "31",
+          "previous_major": "30",
+          "publish_date": "2024-07-16",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 31.3.4; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "32.3.9",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "32",
+          "previous_major": "31",
+          "publish_date": "2025-08-13",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 32.3.9; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "33.3.2",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "33",
+          "previous_major": "32",
+          "publish_date": "2025-06-04",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 33.3.2; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "34.3.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "34",
+          "previous_major": "33",
+          "publish_date": "2025-10-29",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 34.3.1; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "35.3.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "35",
+          "previous_major": "34",
+          "publish_date": "2026-06-02",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 35.3.1; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "36.3.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "36",
+          "previous_major": "35",
+          "publish_date": "2026-11-04",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 36.3.0; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "37.0.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "maintainer_names_previous_major": [
+            "alberto.gutierrez",
+            "ceolter",
+            "rmc.software",
+            "seanlandsman"
+          ],
+          "major": "37",
+          "previous_major": "36",
+          "publish_date": "2026-12-09",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 37.0.0; has_install_scripts unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/angular"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "angular",
+      "record_id": "tech:angularjs",
+      "source_url": "https://registry.npmjs.org/angular",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "0.0.4",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "edwardhotchkiss"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2012-12-11",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "angular"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "1.8.3",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "angular"
+          ],
+          "maintainer_names_previous_major": [
+            "edwardhotchkiss"
+          ],
+          "major": "1",
+          "previous_major": "0",
+          "publish_date": "2022-04-07",
+          "removed_maintainers": [
+            "edwardhotchkiss"
+          ],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/%40assistant-ui%2Freact"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "@assistant-ui/react",
+      "record_id": "tech:assistant-ui",
+      "source_url": "https://registry.npmjs.org/%40assistant-ui%2Freact",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "0.15.40",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 3,
+          "maintainer_names_at_latest": [
+            "agentbase-bot",
+            "okisdev",
+            "yonom"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2026-12-10",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/%40babylonjs%2Fcore"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "@babylonjs/core",
+      "record_id": "tech:babylonjs",
+      "source_url": "https://registry.npmjs.org/%40babylonjs%2Fcore",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "4.2.2",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "babylonjs"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "4",
+          "previous_major": null,
+          "publish_date": "2022-03-10",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 4.2.2; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "5.57.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "babylonjs"
+          ],
+          "maintainer_names_previous_major": [
+            "babylonjs"
+          ],
+          "major": "5",
+          "previous_major": "4",
+          "publish_date": "2023-04-19",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "6.49.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "babylonjs"
+          ],
+          "maintainer_names_previous_major": [
+            "babylonjs"
+          ],
+          "major": "6",
+          "previous_major": "5",
+          "publish_date": "2024-03-28",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "7.54.3",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "babylonjs"
+          ],
+          "maintainer_names_previous_major": [
+            "babylonjs"
+          ],
+          "major": "7",
+          "previous_major": "6",
+          "publish_date": "2025-03-26",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "8.56.2",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "babylonjs"
+          ],
+          "maintainer_names_previous_major": [
+            "babylonjs"
+          ],
+          "major": "8",
+          "previous_major": "7",
+          "publish_date": "2026-03-24",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "microsoft-oss-releases",
+            "microsoft1es",
+            "raananw",
+            "ryantrem",
+            "sebavan",
+            "vicentecartas"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "9.39.0",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 6,
+          "maintainer_names_at_latest": [
+            "microsoft-oss-releases",
+            "microsoft1es",
+            "raananw",
+            "ryantrem",
+            "sebavan",
+            "vicentecartas"
+          ],
+          "maintainer_names_previous_major": [
+            "babylonjs"
+          ],
+          "major": "9",
+          "previous_major": "8",
+          "publish_date": "2026-12-08",
+          "removed_maintainers": [
+            "babylonjs"
+          ],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/backbone"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "backbone",
+      "record_id": "tech:backbone",
+      "source_url": "https://registry.npmjs.org/backbone",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "0.9.10",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "jashkenas"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2013-01-15",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "braddunbar",
+            "jgonggrijp",
+            "jridgewell"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "1.6.1",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "braddunbar",
+            "jashkenas",
+            "jgonggrijp",
+            "jridgewell"
+          ],
+          "maintainer_names_previous_major": [
+            "jashkenas"
+          ],
+          "major": "1",
+          "previous_major": "0",
+          "publish_date": "2025-04-01",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/better-auth"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "better-auth",
+      "record_id": "tech:better-auth",
+      "source_url": "https://registry.npmjs.org/better-auth",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "0.8.8",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "bekacru"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2024-11-20",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "1.7.30",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "bekacru"
+          ],
+          "maintainer_names_previous_major": [
+            "bekacru"
+          ],
+          "major": "1",
+          "previous_major": "0",
+          "publish_date": "2026-12-07",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/chart.js"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "chart.js",
+      "record_id": "tech:chart-js",
+      "source_url": "https://registry.npmjs.org/chart.js",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "1.1.1",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 3,
+          "maintainer_names_at_latest": [
+            "etimberg",
+            "nnnick",
+            "tannerlinsley"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "1",
+          "previous_major": null,
+          "publish_date": "2016-04-05",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "chartjs-ci",
+            "simonbrunel"
+          ],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "2.9.4",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 5,
+          "maintainer_names_at_latest": [
+            "chartjs-ci",
+            "etimberg",
+            "nnnick",
+            "simonbrunel",
+            "tannerlinsley"
+          ],
+          "maintainer_names_previous_major": [
+            "etimberg",
+            "nnnick",
+            "tannerlinsley"
+          ],
+          "major": "2",
+          "previous_major": "1",
+          "publish_date": "2020-10-18",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 2.9.4; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "3.9.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 5,
+          "maintainer_names_at_latest": [
+            "chartjs-ci",
+            "etimberg",
+            "nnnick",
+            "simonbrunel",
+            "tannerlinsley"
+          ],
+          "maintainer_names_previous_major": [
+            "chartjs-ci",
+            "etimberg",
+            "nnnick",
+            "simonbrunel",
+            "tannerlinsley"
+          ],
+          "major": "3",
+          "previous_major": "2",
+          "publish_date": "2022-08-03",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "4.6.3",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 5,
+          "maintainer_names_at_latest": [
+            "chartjs-ci",
+            "etimberg",
+            "nnnick",
+            "simonbrunel",
+            "tannerlinsley"
+          ],
+          "maintainer_names_previous_major": [
+            "chartjs-ci",
+            "etimberg",
+            "nnnick",
+            "simonbrunel",
+            "tannerlinsley"
+          ],
+          "major": "4",
+          "previous_major": "3",
+          "publish_date": "2026-12-06",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/drizzle-orm"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "drizzle-orm",
+      "record_id": "tech:drizzle-orm",
+      "source_url": "https://registry.npmjs.org/drizzle-orm",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "0.45.4",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "alexblokh",
+            "dankochetov",
+            "kyrylo_usichenko",
+            "sheriman"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2026-10-08",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/echarts"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "echarts",
+      "record_id": "tech:echarts",
+      "source_url": "https://registry.npmjs.org/echarts",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "2.2.8",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "luqin"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "2",
+          "previous_major": null,
+          "publish_date": "2015-11-07",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "ecomfe"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "3.8.5",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "ecomfe"
+          ],
+          "maintainer_names_previous_major": [
+            "luqin"
+          ],
+          "major": "3",
+          "previous_major": "2",
+          "publish_date": "2017-11-14",
+          "removed_maintainers": [
+            "luqin"
+          ],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "100pah",
+            "errorrik",
+            "lang",
+            "ovilia",
+            "plainheart"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "4.9.0",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 5,
+          "maintainer_names_at_latest": [
+            "100pah",
+            "errorrik",
+            "lang",
+            "ovilia",
+            "plainheart"
+          ],
+          "maintainer_names_previous_major": [
+            "ecomfe"
+          ],
+          "major": "4",
+          "previous_major": "3",
+          "publish_date": "2020-08-28",
+          "removed_maintainers": [
+            "ecomfe"
+          ],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "apache-echarts",
+            "jiawulin",
+            "susiwen8",
+            "wfsheep"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "5.6.0",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 9,
+          "maintainer_names_at_latest": [
+            "100pah",
+            "apache-echarts",
+            "errorrik",
+            "jiawulin",
+            "lang",
+            "ovilia",
+            "plainheart",
+            "susiwen8",
+            "wfsheep"
+          ],
+          "maintainer_names_previous_major": [
+            "100pah",
+            "errorrik",
+            "lang",
+            "ovilia",
+            "plainheart"
+          ],
+          "major": "5",
+          "previous_major": "4",
+          "publish_date": "2024-12-28",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "6.1.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 9,
+          "maintainer_names_at_latest": [
+            "100pah",
+            "apache-echarts",
+            "errorrik",
+            "jiawulin",
+            "lang",
+            "ovilia",
+            "plainheart",
+            "susiwen8",
+            "wfsheep"
+          ],
+          "maintainer_names_previous_major": [
+            "100pah",
+            "apache-echarts",
+            "errorrik",
+            "jiawulin",
+            "lang",
+            "ovilia",
+            "plainheart",
+            "susiwen8",
+            "wfsheep"
+          ],
+          "major": "6",
+          "previous_major": "5",
+          "publish_date": "2026-05-19",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/highcharts"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "highcharts",
+      "record_id": "tech:highcharts",
+      "source_url": "https://registry.npmjs.org/highcharts",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "0.0.11",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "ashleybrener"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2015-11-19",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "highsoft"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "4.2.7",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "highsoft"
+          ],
+          "maintainer_names_previous_major": [
+            "ashleybrener"
+          ],
+          "major": "4",
+          "previous_major": "0",
+          "publish_date": "2016-09-21",
+          "removed_maintainers": [
+            "ashleybrener"
+          ],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "5.0.15",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "highsoft"
+          ],
+          "maintainer_names_previous_major": [
+            "highsoft"
+          ],
+          "major": "5",
+          "previous_major": "4",
+          "publish_date": "2018-04-11",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 5.0.15; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "6.2.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "highsoft"
+          ],
+          "maintainer_names_previous_major": [
+            "highsoft"
+          ],
+          "major": "6",
+          "previous_major": "5",
+          "publish_date": "2018-10-17",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 6.2.0; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [
+            "blacklabel",
+            "cvasseng",
+            "torsteinhonsi"
+          ],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "7.2.2",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 3,
+          "maintainer_names_at_latest": [
+            "blacklabel",
+            "cvasseng",
+            "torsteinhonsi"
+          ],
+          "maintainer_names_previous_major": [
+            "highsoft"
+          ],
+          "major": "7",
+          "previous_major": "6",
+          "publish_date": "2020-08-24",
+          "removed_maintainers": [
+            "highsoft"
+          ],
+          "unverified": [
+            "scripts missing for 7.2.2; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "8.2.2",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 3,
+          "maintainer_names_at_latest": [
+            "blacklabel",
+            "cvasseng",
+            "torsteinhonsi"
+          ],
+          "maintainer_names_previous_major": [
+            "blacklabel",
+            "cvasseng",
+            "torsteinhonsi"
+          ],
+          "major": "8",
+          "previous_major": "7",
+          "publish_date": "2020-10-22",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 8.2.2; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "9.3.3",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 3,
+          "maintainer_names_at_latest": [
+            "blacklabel",
+            "cvasseng",
+            "torsteinhonsi"
+          ],
+          "maintainer_names_previous_major": [
+            "blacklabel",
+            "cvasseng",
+            "torsteinhonsi"
+          ],
+          "major": "9",
+          "previous_major": "8",
+          "publish_date": "2022-02-01",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 9.3.3; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "10.3.3",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 3,
+          "maintainer_names_at_latest": [
+            "blacklabel",
+            "cvasseng",
+            "torsteinhonsi"
+          ],
+          "maintainer_names_previous_major": [
+            "blacklabel",
+            "cvasseng",
+            "torsteinhonsi"
+          ],
+          "major": "10",
+          "previous_major": "9",
+          "publish_date": "2023-01-20",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 10.3.3; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [
+            "askelj",
+            "bre1470",
+            "goransle",
+            "jszuminski",
+            "jtistel",
+            "khlieng",
+            "oysteinmoseng",
+            "skrulling"
+          ],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "11.4.9",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 10,
+          "maintainer_names_at_latest": [
+            "askelj",
+            "bre1470",
+            "cvasseng",
+            "goransle",
+            "jszuminski",
+            "jtistel",
+            "khlieng",
+            "oysteinmoseng",
+            "skrulling",
+            "torsteinhonsi"
+          ],
+          "maintainer_names_previous_major": [
+            "blacklabel",
+            "cvasseng",
+            "torsteinhonsi"
+          ],
+          "major": "11",
+          "previous_major": "10",
+          "publish_date": "2026-09-25",
+          "removed_maintainers": [
+            "blacklabel"
+          ],
+          "unverified": [
+            "scripts missing for 11.4.9; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "12.6.2",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 10,
+          "maintainer_names_at_latest": [
+            "askelj",
+            "bre1470",
+            "cvasseng",
+            "goransle",
+            "jszuminski",
+            "jtistel",
+            "khlieng",
+            "oysteinmoseng",
+            "skrulling",
+            "torsteinhonsi"
+          ],
+          "maintainer_names_previous_major": [
+            "askelj",
+            "bre1470",
+            "cvasseng",
+            "goransle",
+            "jszuminski",
+            "jtistel",
+            "khlieng",
+            "oysteinmoseng",
+            "skrulling",
+            "torsteinhonsi"
+          ],
+          "major": "12",
+          "previous_major": "11",
+          "publish_date": "2026-09-21",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 12.6.2; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "13.1.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 10,
+          "maintainer_names_at_latest": [
+            "askelj",
+            "bre1470",
+            "cvasseng",
+            "goransle",
+            "jszuminski",
+            "jtistel",
+            "khlieng",
+            "oysteinmoseng",
+            "skrulling",
+            "torsteinhonsi"
+          ],
+          "maintainer_names_previous_major": [
+            "askelj",
+            "bre1470",
+            "cvasseng",
+            "goransle",
+            "jszuminski",
+            "jtistel",
+            "khlieng",
+            "oysteinmoseng",
+            "skrulling",
+            "torsteinhonsi"
+          ],
+          "major": "13",
+          "previous_major": "12",
+          "publish_date": "2026-09-20",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 13.1.1; has_install_scripts unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/knockout"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "knockout",
+      "record_id": "tech:knockout",
+      "source_url": "https://registry.npmjs.org/knockout",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "2.3.0",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 3,
+          "maintainer_names_at_latest": [
+            "mbest",
+            "mtscout6",
+            "stevesanderson"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "2",
+          "previous_major": null,
+          "publish_date": "2013-07-08",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "3.5.3",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 2,
+          "maintainer_names_at_latest": [
+            "mbest",
+            "stevesanderson"
+          ],
+          "maintainer_names_previous_major": [
+            "mbest",
+            "mtscout6",
+            "stevesanderson"
+          ],
+          "major": "3",
+          "previous_major": "2",
+          "publish_date": "2026-03-25",
+          "removed_maintainers": [
+            "mtscout6"
+          ],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/leaflet"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "leaflet",
+      "record_id": "tech:leaflet",
+      "source_url": "https://registry.npmjs.org/leaflet",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "0.7.7",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "mourner"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2015-10-26",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "cherniavskii",
+            "ivansanchez",
+            "liedman",
+            "ybon"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "1.9.4",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 5,
+          "maintainer_names_at_latest": [
+            "cherniavskii",
+            "ivansanchez",
+            "liedman",
+            "mourner",
+            "ybon"
+          ],
+          "maintainer_names_previous_major": [
+            "mourner"
+          ],
+          "major": "1",
+          "previous_major": "0",
+          "publish_date": "2023-05-18",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/lexical"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "lexical",
+      "record_id": "tech:lexical",
+      "source_url": "https://registry.npmjs.org/lexical",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "0.54.0",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 6,
+          "maintainer_names_at_latest": [
+            "acywatson",
+            "etrepum",
+            "fantactuka",
+            "ipavlov001",
+            "trueadm",
+            "zurfyx"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2026-12-02",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 0.54.0; has_install_scripts unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/mediasoup"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "mediasoup",
+      "record_id": "tech:mediasoup",
+      "source_url": "https://registry.npmjs.org/mediasoup",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": true,
+          "install_script_names": [
+            "postinstall"
+          ],
+          "latest_version": "0.8.4",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "ibc"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2017-04-05",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": true,
+          "install_script_names": [
+            "postinstall"
+          ],
+          "latest_version": "1.2.8",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "ibc"
+          ],
+          "maintainer_names_previous_major": [
+            "ibc"
+          ],
+          "major": "1",
+          "previous_major": "0",
+          "publish_date": "2017-07-28",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "jmillan"
+          ],
+          "has_install_scripts": true,
+          "install_script_names": [
+            "postinstall"
+          ],
+          "latest_version": "2.6.19",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 2,
+          "maintainer_names_at_latest": [
+            "ibc",
+            "jmillan"
+          ],
+          "maintainer_names_previous_major": [
+            "ibc"
+          ],
+          "major": "2",
+          "previous_major": "1",
+          "publish_date": "2019-12-20",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": true,
+          "install_script_names": [
+            "postinstall"
+          ],
+          "latest_version": "3.34.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 2,
+          "maintainer_names_at_latest": [
+            "ibc",
+            "jmillan"
+          ],
+          "maintainer_names_previous_major": [
+            "ibc",
+            "jmillan"
+          ],
+          "major": "3",
+          "previous_major": "2",
+          "publish_date": "2026-12-07",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/phaser"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "phaser",
+      "record_id": "tech:phaser",
+      "source_url": "https://registry.npmjs.org/phaser",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "2.6.2",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "photonstorm"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "2",
+          "previous_major": null,
+          "publish_date": "2016-08-26",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "3.90.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "photonstorm"
+          ],
+          "maintainer_names_previous_major": [
+            "photonstorm"
+          ],
+          "major": "3",
+          "previous_major": "2",
+          "publish_date": "2025-05-23",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "4.3.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "photonstorm"
+          ],
+          "maintainer_names_previous_major": [
+            "photonstorm"
+          ],
+          "major": "4",
+          "previous_major": "3",
+          "publish_date": "2026-12-10",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/%40polymer%2Fpolymer"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "@polymer/polymer",
+      "record_id": "tech:polymer",
+      "source_url": "https://registry.npmjs.org/%40polymer%2Fpolymer",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "2.8.0",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 12,
+          "maintainer_names_at_latest": [
+            "aomarks",
+            "azakus",
+            "bicknellr",
+            "emarquez",
+            "justinfagnani",
+            "keanulee",
+            "notwaldorf",
+            "polymer-devs",
+            "samli",
+            "sorvell",
+            "tvanderlippe",
+            "usergenic"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "2",
+          "previous_major": null,
+          "publish_date": "2019-06-24",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "kevinpschaaf",
+            "rictic"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "3.5.2",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 10,
+          "maintainer_names_at_latest": [
+            "aomarks",
+            "azakus",
+            "bicknellr",
+            "emarquez",
+            "justinfagnani",
+            "kevinpschaaf",
+            "polymer-devs",
+            "rictic",
+            "sorvell",
+            "usergenic"
+          ],
+          "maintainer_names_previous_major": [
+            "aomarks",
+            "azakus",
+            "bicknellr",
+            "emarquez",
+            "justinfagnani",
+            "keanulee",
+            "notwaldorf",
+            "polymer-devs",
+            "samli",
+            "sorvell",
+            "tvanderlippe",
+            "usergenic"
+          ],
+          "major": "3",
+          "previous_major": "2",
+          "publish_date": "2024-10-07",
+          "removed_maintainers": [
+            "keanulee",
+            "notwaldorf",
+            "samli",
+            "tvanderlippe"
+          ],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/quill"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "quill",
+      "record_id": "tech:quill",
+      "source_url": "https://registry.npmjs.org/quill",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "0.20.1",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "jhchen"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2015-11-11",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "1.3.7",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "jhchen"
+          ],
+          "maintainer_names_previous_major": [
+            "jhchen"
+          ],
+          "major": "1",
+          "previous_major": "0",
+          "publish_date": "2019-09-09",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "luin"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "2.0.3",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 2,
+          "maintainer_names_at_latest": [
+            "jhchen",
+            "luin"
+          ],
+          "maintainer_names_previous_major": [
+            "jhchen"
+          ],
+          "major": "2",
+          "previous_major": "1",
+          "publish_date": "2024-11-30",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/react-hook-form"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "react-hook-form",
+      "record_id": "tech:react-hook-form",
+      "source_url": "https://registry.npmjs.org/react-hook-form",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "0.4.0",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "bluebill1049"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2019-03-27",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "1.1.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "bluebill1049"
+          ],
+          "maintainer_names_previous_major": [
+            "bluebill1049"
+          ],
+          "major": "1",
+          "previous_major": "0",
+          "publish_date": "2019-03-28",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "2.1.18",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "bluebill1049"
+          ],
+          "maintainer_names_previous_major": [
+            "bluebill1049"
+          ],
+          "major": "2",
+          "previous_major": "1",
+          "publish_date": "2019-04-20",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "3.29.4",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "bluebill1049"
+          ],
+          "maintainer_names_previous_major": [
+            "bluebill1049"
+          ],
+          "major": "3",
+          "previous_major": "2",
+          "publish_date": "2019-12-18",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "4.10.2",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "bluebill1049"
+          ],
+          "maintainer_names_previous_major": [
+            "bluebill1049"
+          ],
+          "major": "4",
+          "previous_major": "3",
+          "publish_date": "2020-03-06",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "5.7.2",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "bluebill1049"
+          ],
+          "maintainer_names_previous_major": [
+            "bluebill1049"
+          ],
+          "major": "5",
+          "previous_major": "4",
+          "publish_date": "2020-05-12",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "6.15.8",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "bluebill1049"
+          ],
+          "maintainer_names_previous_major": [
+            "bluebill1049"
+          ],
+          "major": "6",
+          "previous_major": "5",
+          "publish_date": "2021-06-08",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "7.93.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "bluebill1049"
+          ],
+          "maintainer_names_previous_major": [
+            "bluebill1049"
+          ],
+          "major": "7",
+          "previous_major": "6",
+          "publish_date": "2026-12-05",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/%40browserbasehq%2Fstagehand"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "@browserbasehq/stagehand",
+      "record_id": "tech:stagehand",
+      "source_url": "https://registry.npmjs.org/%40browserbasehq%2Fstagehand",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "1.14.0",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 3,
+          "maintainer_names_at_latest": [
+            "anirudhkamath",
+            "desaadi",
+            "paul-klein-browserbase"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "1",
+          "previous_major": null,
+          "publish_date": "2025-03-05",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "ajmcquilkin",
+            "browserz",
+            "kylejeong",
+            "miguel_g",
+            "nosaj",
+            "seanmcguire12",
+            "zerofool"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "2.5.9",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 8,
+          "maintainer_names_at_latest": [
+            "ajmcquilkin",
+            "browserz",
+            "desaadi",
+            "kylejeong",
+            "miguel_g",
+            "nosaj",
+            "seanmcguire12",
+            "zerofool"
+          ],
+          "maintainer_names_previous_major": [
+            "anirudhkamath",
+            "desaadi",
+            "paul-klein-browserbase"
+          ],
+          "major": "2",
+          "previous_major": "1",
+          "publish_date": "2026-06-11",
+          "removed_maintainers": [
+            "anirudhkamath",
+            "paul-klein-browserbase"
+          ],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "nsnx"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "3.7.5",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 8,
+          "maintainer_names_at_latest": [
+            "browserz",
+            "desaadi",
+            "kylejeong",
+            "miguel_g",
+            "nosaj",
+            "nsnx",
+            "seanmcguire12",
+            "zerofool"
+          ],
+          "maintainer_names_previous_major": [
+            "ajmcquilkin",
+            "browserz",
+            "desaadi",
+            "kylejeong",
+            "miguel_g",
+            "nosaj",
+            "seanmcguire12",
+            "zerofool"
+          ],
+          "major": "3",
+          "previous_major": "2",
+          "publish_date": "2026-12-11",
+          "removed_maintainers": [
+            "ajmcquilkin"
+          ],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "4.5.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 8,
+          "maintainer_names_at_latest": [
+            "browserz",
+            "desaadi",
+            "kylejeong",
+            "miguel_g",
+            "nosaj",
+            "nsnx",
+            "seanmcguire12",
+            "zerofool"
+          ],
+          "maintainer_names_previous_major": [
+            "browserz",
+            "desaadi",
+            "kylejeong",
+            "miguel_g",
+            "nosaj",
+            "nsnx",
+            "seanmcguire12",
+            "zerofool"
+          ],
+          "major": "4",
+          "previous_major": "3",
+          "publish_date": "2026-11-25",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "observed_at": "2026-12-13",
+        "source_url": "https://registry.npmjs.org/stripe"
+      },
+      "observed_at": "2026-12-13",
+      "package_name": "stripe",
+      "record_id": "tech:stripe-node",
+      "source_url": "https://registry.npmjs.org/stripe",
+      "versions_enrichment": [
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "0.0.5",
+          "maintainer_changed_vs_previous_major": null,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "ask"
+          ],
+          "maintainer_names_previous_major": null,
+          "major": "0",
+          "previous_major": null,
+          "publish_date": "2011-11-26",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 0.0.5; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": null,
+          "install_script_names": [],
+          "latest_version": "1.3.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "ask"
+          ],
+          "maintainer_names_previous_major": [
+            "ask"
+          ],
+          "major": "1",
+          "previous_major": "0",
+          "publish_date": "2013-01-30",
+          "removed_maintainers": [],
+          "unverified": [
+            "scripts missing for 1.3.0; has_install_scripts unknown"
+          ]
+        },
+        {
+          "added_maintainers": [
+            "kjc",
+            "michelle",
+            "padolsey",
+            "slexaxton",
+            "swan"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "2.9.0",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 6,
+          "maintainer_names_at_latest": [
+            "ask",
+            "kjc",
+            "michelle",
+            "padolsey",
+            "slexaxton",
+            "swan"
+          ],
+          "maintainer_names_previous_major": [
+            "ask"
+          ],
+          "major": "2",
+          "previous_major": "1",
+          "publish_date": "2014-11-12",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "bkrausz"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "3.9.0",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 4,
+          "maintainer_names_at_latest": [
+            "bkrausz",
+            "kjc",
+            "michelle",
+            "slexaxton"
+          ],
+          "maintainer_names_previous_major": [
+            "ask",
+            "kjc",
+            "michelle",
+            "padolsey",
+            "slexaxton",
+            "swan"
+          ],
+          "major": "3",
+          "previous_major": "2",
+          "publish_date": "2015-09-14",
+          "removed_maintainers": [
+            "ask",
+            "padolsey",
+            "swan"
+          ],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "brandur",
+            "grey-stripe",
+            "stripejs"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "4.25.0",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 7,
+          "maintainer_names_at_latest": [
+            "bkrausz",
+            "brandur",
+            "grey-stripe",
+            "kjc",
+            "michelle",
+            "slexaxton",
+            "stripejs"
+          ],
+          "maintainer_names_previous_major": [
+            "bkrausz",
+            "kjc",
+            "michelle",
+            "slexaxton"
+          ],
+          "major": "4",
+          "previous_major": "3",
+          "publish_date": "2017-09-05",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "ob-stripe"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "5.10.0",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 8,
+          "maintainer_names_at_latest": [
+            "bkrausz",
+            "brandur",
+            "grey-stripe",
+            "kjc",
+            "michelle",
+            "ob-stripe",
+            "slexaxton",
+            "stripejs"
+          ],
+          "maintainer_names_previous_major": [
+            "bkrausz",
+            "brandur",
+            "grey-stripe",
+            "kjc",
+            "michelle",
+            "slexaxton",
+            "stripejs"
+          ],
+          "major": "5",
+          "previous_major": "4",
+          "publish_date": "2018-05-14",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "enugent",
+            "rattrayalex-stripe",
+            "remi-stripe",
+            "tomer-stripe"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "6.36.0",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 11,
+          "maintainer_names_at_latest": [
+            "brandur",
+            "enugent",
+            "grey-stripe",
+            "kjc",
+            "michelle",
+            "ob-stripe",
+            "rattrayalex-stripe",
+            "remi-stripe",
+            "slexaxton",
+            "stripejs",
+            "tomer-stripe"
+          ],
+          "maintainer_names_previous_major": [
+            "bkrausz",
+            "brandur",
+            "grey-stripe",
+            "kjc",
+            "michelle",
+            "ob-stripe",
+            "slexaxton",
+            "stripejs"
+          ],
+          "major": "6",
+          "previous_major": "5",
+          "publish_date": "2019-05-14",
+          "removed_maintainers": [
+            "bkrausz"
+          ],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [
+            "richardm-stripe",
+            "stripe-bindings"
+          ],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "7.63.1",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 5,
+          "maintainer_names_at_latest": [
+            "ob-stripe",
+            "remi-stripe",
+            "richardm-stripe",
+            "stripe-bindings",
+            "tomer-stripe"
+          ],
+          "maintainer_names_previous_major": [
+            "brandur",
+            "enugent",
+            "grey-stripe",
+            "kjc",
+            "michelle",
+            "ob-stripe",
+            "rattrayalex-stripe",
+            "remi-stripe",
+            "slexaxton",
+            "stripejs",
+            "tomer-stripe"
+          ],
+          "major": "7",
+          "previous_major": "6",
+          "publish_date": "2020-11-18",
+          "removed_maintainers": [
+            "brandur",
+            "enugent",
+            "grey-stripe",
+            "kjc",
+            "michelle",
+            "rattrayalex-stripe",
+            "slexaxton",
+            "stripejs"
+          ],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "8.222.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 5,
+          "maintainer_names_at_latest": [
+            "ob-stripe",
+            "remi-stripe",
+            "richardm-stripe",
+            "stripe-bindings",
+            "tomer-stripe"
+          ],
+          "maintainer_names_previous_major": [
+            "ob-stripe",
+            "remi-stripe",
+            "richardm-stripe",
+            "stripe-bindings",
+            "tomer-stripe"
+          ],
+          "major": "8",
+          "previous_major": "7",
+          "publish_date": "2022-05-05",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "9.16.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 5,
+          "maintainer_names_at_latest": [
+            "ob-stripe",
+            "remi-stripe",
+            "richardm-stripe",
+            "stripe-bindings",
+            "tomer-stripe"
+          ],
+          "maintainer_names_previous_major": [
+            "ob-stripe",
+            "remi-stripe",
+            "richardm-stripe",
+            "stripe-bindings",
+            "tomer-stripe"
+          ],
+          "major": "9",
+          "previous_major": "8",
+          "publish_date": "2022-07-26",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "10.17.0",
+          "maintainer_changed_vs_previous_major": true,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "ob-stripe",
+            "remi-stripe",
+            "richardm-stripe",
+            "stripe-bindings",
+            "tomer-stripe"
+          ],
+          "major": "10",
+          "previous_major": "9",
+          "publish_date": "2022-11-08",
+          "removed_maintainers": [
+            "ob-stripe",
+            "remi-stripe",
+            "richardm-stripe",
+            "tomer-stripe"
+          ],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "11.18.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "11",
+          "previous_major": "10",
+          "publish_date": "2023-04-06",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "12.18.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "12",
+          "previous_major": "11",
+          "publish_date": "2023-08-11",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "13.11.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "13",
+          "previous_major": "12",
+          "publish_date": "2023-10-16",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "14.25.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "14",
+          "previous_major": "13",
+          "publish_date": "2024-04-09",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "15.12.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "15",
+          "previous_major": "14",
+          "publish_date": "2024-06-17",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "16.12.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "16",
+          "previous_major": "15",
+          "publish_date": "2024-09-18",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "17.7.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "17",
+          "previous_major": "16",
+          "publish_date": "2025-02-24",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "18.5.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "18",
+          "previous_major": "17",
+          "publish_date": "2025-08-27",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "19.3.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "19",
+          "previous_major": "18",
+          "publish_date": "2025-11-12",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "20.4.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "20",
+          "previous_major": "19",
+          "publish_date": "2026-03-06",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "21.0.1",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "21",
+          "previous_major": "20",
+          "publish_date": "2026-03-26",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "22.6.2",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "22",
+          "previous_major": "21",
+          "publish_date": "2026-09-09",
+          "removed_maintainers": [],
+          "unverified": []
+        },
+        {
+          "added_maintainers": [],
+          "has_install_scripts": false,
+          "install_script_names": [],
+          "latest_version": "23.3.0",
+          "maintainer_changed_vs_previous_major": false,
+          "maintainer_count_at_latest": 1,
+          "maintainer_names_at_latest": [
+            "stripe-bindings"
+          ],
+          "maintainer_names_previous_major": [
+            "stripe-bindings"
+          ],
+          "major": "23",
+          "previous_major": "22",
+          "publish_date": "2026-12-08",
+          "removed_maintainers": [],
+          "unverified": []
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "generated_by": "scripts/draft-version-enrichment.ts",
+  "observed_at": "2026-12-13",
+  "source": "npm registry (registry.npmjs.org)",
+  "summary": {
+    "failed": 0,
+    "limit": 20,
+    "majors_maintainer_changed": 27,
+    "majors_total": 107,
+    "majors_unverified": 21,
+    "majors_with_install_scripts": 4,
+    "observed_at": "2026-12-13",
+    "selected": 20,
+    "succeeded": 20
+  }
+}

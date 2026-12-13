@@ -45,8 +45,18 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists ignore version 7.0.17 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/ignore", "source_tier": "tier2_registry_advisory", "version_scope": "7.0.17", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 476,016,542 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/ignore", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:eslint documented: The node-ignore README states ignore is used by eslint as the manager and filter for .gitignore rules.", "source_url": "https://github.com/kaelzhang/node-ignore", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ignore: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/kaelzhang/node-ignore).'
+    source_url: https://github.com/kaelzhang/node-ignore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: kaelzhang
+  type: unknown
+  url: https://github.com/kaelzhang
 ---
 
 # ignore

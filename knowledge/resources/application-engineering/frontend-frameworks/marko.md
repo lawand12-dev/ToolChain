@@ -35,7 +35,25 @@ versions:
   scheme: "semver"
   latest_stable: "6.5.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2014-09-19"
+    - major: '2'
+      status: unknown
+      released_at: "2015-02-16"
+    - major: '3'
+      status: unknown
+      released_at: "2016-03-11"
+    - major: '4'
+      status: unknown
+      released_at: "2017-03-02"
+    - major: '5'
+      status: unknown
+      released_at: "2021-01-21"
+    - major: '6'
+      status: current
+      released_at: "2025-04-11"
 fit:
   use_when:
     - {statement: "You render HTML-heavy pages server-side and want a compile-to-JavaScript templating language with components.", evidence_ids: ["ev-002"]}
@@ -47,6 +65,10 @@ fit:
     - {statement: "Marko templates compile ahead of time for speed, but the custom syntax is a second language to learn and tool.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "alternative_to", status: "conditional", conditions: "Marko is a compile-time templating and component system; React uses JSX/runtime rendering in JavaScript.", evidence_ids: ["ev-002"]}
+  - target_id: tech:magic-string
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,6 +79,18 @@ evidence:
   - {id: "ev-001", claim: "Marko is distributed under the MIT License in the marko-js/marko repository on GitHub.", source_url: "https://github.com/marko-js/marko/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Marko documentation describes getting started, templates, components, and rendering.", source_url: "https://markojs.com/docs/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms marko latest stable version 6.5.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/marko","source_tier":"tier2_registry_advisory","version_scope":"6.5.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:marko: versions.tracked_majors (source: https://registry.npmjs.org/marko).'
+    source_url: https://registry.npmjs.org/marko
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:marko: npm registry dependencies of marko@6.5.6: ^1.4.5 (source: https://registry.npmjs.org/marko).'
+    source_url: https://registry.npmjs.org/marko
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Marko releases."
   - "Exact Marko major-line support windows were not pinned in this revision."

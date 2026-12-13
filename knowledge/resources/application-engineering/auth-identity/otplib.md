@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 13.6.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "13.6.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "13.6.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-04-14"}, {major: "1", status: "unknown", released_at: "2014-04-14"}, {major: "2", status: "unknown", released_at: "2015-08-21"}, {major: "3", status: "unknown", released_at: "2015-09-12"}, {major: "4", status: "unknown", released_at: "2017-04-15"}, {major: "5", status: "unknown", released_at: "2017-07-29"}, {major: "6", status: "unknown", released_at: "2017-09-02"}, {major: "7", status: "unknown", released_at: "2017-10-22"}, {major: "8", status: "unknown", released_at: "2018-03-27"}, {major: "9", status: "unknown", released_at: "2018-04-22"}, {major: "10", status: "unknown", released_at: "2018-06-17"}, {major: "11", status: "unknown", released_at: "2019-03-09"}, {major: "12", status: "unknown", released_at: "2019-12-30"}, {major: "13", status: "current", released_at: "2026-01-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: OTP library generating and verifying TOTP and HOTP codes."
@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists otplib version 13.6.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/otplib", "source_tier": "tier2_registry_advisory", "version_scope": "13.6.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 5,622,785 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/otplib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms otplib module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/otplib","source_tier":"tier2_registry_advisory","version_scope":"13.6.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:otplib: maintainer.name, maintainer.type (source: https://registry.npmjs.org/otplib).'
+    source_url: https://registry.npmjs.org/otplib
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +57,9 @@ spec:
   package_name: "otplib"
   install_command: "npm install otplib"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: geraldyeo
+  type: unknown
 ---
 
 # Otplib

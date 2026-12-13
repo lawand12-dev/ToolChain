@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "11.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "11.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-06-14"}, {major: "1", status: "unknown", released_at: "2014-08-13"}, {major: "2", status: "unknown", released_at: "2015-06-30"}, {major: "3", status: "unknown", released_at: "2015-07-15"}, {major: "4", status: "unknown", released_at: "2017-06-20"}, {major: "5", status: "unknown", released_at: "2017-10-18"}, {major: "6", status: "unknown", released_at: "2018-12-21"}, {major: "7", status: "unknown", released_at: "2019-06-11"}, {major: "8", status: "unknown", released_at: "2020-11-24"}, {major: "9", status: "unknown", released_at: "2021-04-16"}, {major: "10", status: "unknown", released_at: "2024-12-18"}, {major: "11", status: "current", released_at: "2026-07-26"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Detect whether a terminal supports color."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 708,185,717 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/supports-color", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Supports-color detects whether a terminal supports color in a package whose repository requires Node.js 22.", "source_url": "https://github.com/chalk/supports-color", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms supports-color module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/supports-color","source_tier":"tier2_registry_advisory","version_scope":"11.0.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:supports-color: maintainer.name, maintainer.type (source: https://registry.npmjs.org/supports-color).'
+    source_url: https://registry.npmjs.org/supports-color
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "supports-color"
   install_command: "npm install supports-color"
   module_formats: ["esm"]
+maintainer:
+  name: sindresorhus
+  type: unknown
 ---
 
 # supports-color

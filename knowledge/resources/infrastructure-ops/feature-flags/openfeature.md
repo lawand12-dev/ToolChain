@@ -43,9 +43,15 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.6.1
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-09-20"
+    - major: '1'
+      status: current
+      released_at: "2022-10-19"
 fit:
   use_when:
     - statement: "You use feature flags and want application code written once against a standard API, swapping providers (LaunchDarkly, Flagsmith, etc.) by config."
@@ -84,6 +90,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openfeature: versions.latest_stable (source: https://registry.npmjs.org/%40openfeature%2Fjs-sdk).'
+    source_url: https://registry.npmjs.org/%40openfeature%2Fjs-sdk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable @openfeature/js-sdk release number is not pinned in this entry; check open-feature/js-sdk releases before pinning."
 spec:

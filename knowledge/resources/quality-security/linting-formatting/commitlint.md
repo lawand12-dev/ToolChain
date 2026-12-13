@@ -45,7 +45,64 @@ versions:
   scheme: "semver"
   latest_stable: "21.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2017-07-10"
+    - major: '4'
+      status: unknown
+      released_at: "2017-10-04"
+    - major: '5'
+      status: unknown
+      released_at: "2017-11-18"
+    - major: '6'
+      status: unknown
+      released_at: "2018-01-09"
+    - major: '7'
+      status: unknown
+      released_at: "2018-06-02"
+    - major: '8'
+      status: unknown
+      released_at: "2019-05-24"
+    - major: '9'
+      status: unknown
+      released_at: "2020-05-21"
+    - major: '10'
+      status: unknown
+      released_at: "2020-08-16"
+    - major: '11'
+      status: unknown
+      released_at: "2020-09-05"
+    - major: '12'
+      status: unknown
+      released_at: "2021-01-18"
+    - major: '13'
+      status: unknown
+      released_at: "2021-05-24"
+    - major: '14'
+      status: unknown
+      released_at: "2021-10-26"
+    - major: '15'
+      status: unknown
+      released_at: "2021-11-17"
+    - major: '16'
+      status: unknown
+      released_at: "2021-12-26"
+    - major: '17'
+      status: unknown
+      released_at: "2022-05-16"
+    - major: '18'
+      status: unknown
+      released_at: "2023-10-20"
+    - major: '19'
+      status: unknown
+      released_at: "2024-02-27"
+    - major: '20'
+      status: unknown
+      released_at: "2025-09-25"
+    - major: '21'
+      status: current
+      released_at: "2026-05-08"
 fit:
   use_when:
     - statement: "A Git repo wants commit-msg hooks and CI checks enforcing Conventional Commits type/scope/subject rules."
@@ -71,6 +128,10 @@ relationships:
     conditions: "commitlint lints Git commit messages via commit-msg hooks or range checks."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -96,6 +157,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "21.3.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:commitlint: versions.tracked_majors (source: https://registry.npmjs.org/%40commitlint%2Fcli).'
+    source_url: https://registry.npmjs.org/%40commitlint%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:commitlint: npm registry dependencies of @commitlint/cli@21.3.0: ^18.0.0 (source: https://registry.npmjs.org/%40commitlint%2Fcli).'
+    source_url: https://registry.npmjs.org/%40commitlint%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable commitlint version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Hook runners (husky, lefthook, simple-git-hooks) are separate tools; verify the pinned integration per repo."

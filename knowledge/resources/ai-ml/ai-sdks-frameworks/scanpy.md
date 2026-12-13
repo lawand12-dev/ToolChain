@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.13.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.13.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.13.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2017-07-24"}, {major: "1", status: "current", released_at: "2018-03-29"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Single-Cell Analysis in Python."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists scanpy version 1.13.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/scanpy/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.13.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,289,813 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/scanpy", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms scanpy module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/scanpy/json","source_tier":"tier2_registry_advisory","version_scope":"1.13.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:scanpy: versions.tracked_majors (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:scanpy: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/scverse/scanpy).'
+    source_url: https://github.com/scverse/scanpy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "scanpy"
   install_command: "pip install scanpy"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: scverse
+  type: company
+  url: https://github.com/scverse
 ---
 
 # scanpy

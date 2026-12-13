@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Context.dev web-answers (fast, official pricing page only) + web-scrape verification where flagged. Rate budget respected: 5 requests in this batch (limit 30/min). Drafts only — apply after human review into pricing.tiers with evidence entry per record.",
+  "drafts": [
+    {
+      "record_id": "tech:neon",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://neon.tech/pricing",
+      "context_request_id": "d329abd3-ead4-4a75-b090-1c63ae46ee3d",
+      "tiers_draft": [
+        { "name": "Free", "price_usd_month": 0, "summary": "Free plan for prototypes, side projects, and small teams" },
+        { "name": "Launch", "price_usd_month": null, "summary": "Usage-based pricing for startups and growing teams" },
+        { "name": "Scale", "price_usd_month": null, "summary": "Usage-based pricing for production-grade workloads and larger companies" }
+      ],
+      "review_note": "Launch/Scale have no fixed monthly fee per observed_note; confirm compute/storage unit rates on pricing page before applying unit prices."
+    },
+    {
+      "record_id": "tech:upstash",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://upstash.com/pricing",
+      "context_request_id": "90c5a90c-1311-4477-badc-0620cfe3a5d7",
+      "tiers_draft": [
+        { "name": "Free", "price_usd_month": 0, "summary": "Free tier with 250 MB data, 10 GB bandwidth, 10,000 commands/sec" },
+        { "name": "Pay as You Go", "price_usd_month": null, "summary": "$0.20 per 100K commands, unlimited bandwidth, 10,000 commands/sec" },
+        { "name": "Fixed 250MB", "price_usd_month": 10, "summary": "$10/month (+$5/region), 250 MB data, 50 GB bandwidth" },
+        { "name": "Fixed 1GB", "price_usd_month": 20, "summary": "$20/month (+$10/region), 1 GB data, 100 GB bandwidth" },
+        { "name": "Fixed 5GB", "price_usd_month": 100, "summary": "$100/month (+$50/region), 5 GB data, 500 GB bandwidth" },
+        { "name": "Fixed 10GB", "price_usd_month": 200, "summary": "$200/month (+$100/region), 10 GB data, 1 TB bandwidth" },
+        { "name": "Fixed 50GB", "price_usd_month": 400, "summary": "$400/month (+$200/region), 50 GB data, 5 TB bandwidth" },
+        { "name": "Fixed 100GB", "price_usd_month": 800, "summary": "$800/month (+$400/region), 100 GB data, 10 TB bandwidth" },
+        { "name": "Fixed 500GB", "price_usd_month": 1500, "summary": "$1500/month (+$750/region), 500 GB data, 20 TB bandwidth" },
+        { "name": "Enterprise", "price_usd_month": null, "summary": "Custom pricing for 10 TB data, unlimited bandwidth" }
+      ],
+      "review_note": "Redis-oriented tiers observed; current record tech:upstash spans products — reviewer to confirm scope before applying all tiers to one record."
+    },
+    {
+      "record_id": "tech:cloudflare-pages",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://www.cloudflare.com/plans/",
+      "context_request_id": "8bcebc1b-cbf9-4e2e-ba72-bbeca673dd73",
+      "verification_request_id": "8c58ba46-d29a-40b6-b8cf-65deb5abd506",
+      "tiers_draft": [
+        { "name": "Free", "price_usd_month": 0, "summary": "Free tier with basic Pages features and limited usage limits." },
+        { "name": "Pro", "price_usd_month": 25, "summary": "Pro tier at $25 per month (billed monthly) offering enhanced Pages performance and higher limits." },
+        { "name": "Business", "price_usd_month": 250, "summary": "Business tier at $250 per month (billed monthly) providing enterprise-grade Pages capabilities and priority support." }
+      ],
+      "review_note": "DROPPED from web-answers draft: 'Pay-as-you-go $7/mo' tier — not corroborated by official page scrape highlights (Free $0, Pro $20/mo billed annually or $25/mo billed monthly, Business $250/mo billed monthly). Tiers are Cloudflare zone plans that include Pages."
+    },
+    {
+      "record_id": "tech:anthropic-api",
+      "pricing_model_current": "usage_based",
+      "confidence": "low-incomplete",
+      "source_url": "https://www.anthropic.com/pricing",
+      "context_request_id": "d3573490-a6db-493d-b65f-9a016c25bb9c",
+      "tiers_draft": [
+        { "name": "Claude Opus", "price_usd_month": null, "summary": "Standard $5 per MTok input, $25 per MTok output (global, up to 200K context window)" }
+      ],
+      "review_note": "web-answers returned Sonnet/Haiku tiers with null summaries — incomplete. Do not apply as-is; re-research with web-scrape highlights on official pricing page in next batch."
+    }
+  ]
+}

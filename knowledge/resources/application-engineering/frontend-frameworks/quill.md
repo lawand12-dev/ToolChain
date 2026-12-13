@@ -27,7 +27,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Delta-based document model (operations) serialises editor content independently of raw HTML."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.0.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.0.3", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2012-03-25"}, {major: "1", status: "unknown", released_at: "2016-09-06"}, {major: "2", status: "current", released_at: "2024-04-17"}]}
 fit:
   use_when:
     - {statement: "Classic WYSIWYG editing (comments, tickets, CMS bodies) where Delta operations are a convenient storage format.", evidence_ids: ["ev-002"]}
@@ -39,6 +39,10 @@ fit:
     - {statement: "Delta is Quill-specific: migrating content to another editor means converting operations.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "conditional", conditions: "Quill is used inside React via ref/effect wrappers that mount the editor and sync Delta content.", evidence_ids: ["ev-002"]}
+  - target_id: tech:eventemitter3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -49,6 +53,18 @@ evidence:
   - {id: "ev-001", claim: "The quilljs/quill repository distributes Quill under the BSD 3-clause licence as an open-source WYSIWYG editor.", source_url: "https://github.com/quilljs/quill/blob/develop/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Quill official docs cover the Editor API, Delta format, modules/themes/formats, and framework integration starting points.", source_url: "https://quilljs.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms quill latest stable version 2.0.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/quill","source_tier":"tier2_registry_advisory","version_scope":"2.0.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:quill: versions.tracked_majors (source: https://registry.npmjs.org/quill).'
+    source_url: https://registry.npmjs.org/quill
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:eventemitter3 for tech:quill: npm registry dependencies of quill@2.0.3: ^5.0.1 (source: https://registry.npmjs.org/quill).'
+    source_url: https://registry.npmjs.org/quill
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Maintenance cadence of the upstream Quill 2.x line vs community forks was not pinned in this revision."
   - "Exact latest stable patch version was not pinned; check quilljs/quill releases."

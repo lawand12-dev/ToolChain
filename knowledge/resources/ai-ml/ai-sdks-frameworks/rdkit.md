@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.9.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2026.9.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2026.9.3", lts: null, tracked_majors: [{major: "2022", status: "unknown", released_at: "2022-06-17"}, {major: "2023", status: "unknown", released_at: "2023-05-03"}, {major: "2024", status: "unknown", released_at: "2024-06-24"}, {major: "2025", status: "unknown", released_at: "2025-05-09"}, {major: "2026", status: "current", released_at: "2026-04-05"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A collection of chemoinformatics and machine-learning software written in C++ and Python."
@@ -51,6 +51,12 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/kuelumbus/rdkit-pypi/HEAD/LICENSE.md", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Linked rdkit-pypi repo (RDKit Python wheels) is listed under the MIT license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/kuelumbus/rdkit-pypi", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms rdkit module formats wheel (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rdkit/json","source_tier":"tier2_registry_advisory","version_scope":"2026.9.3","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:rdkit: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/rdkit/json).'
+    source_url: https://pypi.org/pypi/rdkit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +65,9 @@ spec:
   package_name: "rdkit"
   install_command: "pip install rdkit"
   module_formats: ["wheel"]
+maintainer:
+  name: Christopher Kuenneth
+  type: unknown
 ---
 
 # rdkit

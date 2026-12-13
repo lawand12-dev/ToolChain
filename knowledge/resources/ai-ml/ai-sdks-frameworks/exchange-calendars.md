@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "exchange_calendars", github_repo: "gerrymanoim/exchange_calendars"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/gerrymanoim/exchange_calendars/tree/master/docs
   repository: "https://github.com/gerrymanoim/exchange_calendars"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.13.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.13.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.13.4", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2021-02-02"}, {major: "4", status: "current", released_at: "2022-06-22"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Calendars for securities exchanges."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists exchange_calendars version 4.13.4 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/exchange_calendars/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.13.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 7,099,521 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/exchange-calendars", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms exchange_calendars module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/exchange_calendars/json","source_tier":"tier2_registry_advisory","version_scope":"4.13.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:exchange-calendars: links.documentation, maintainer.name, maintainer.type (source: https://pypi.org/pypi/exchange_calendars/json).'
+    source_url: https://pypi.org/pypi/exchange_calendars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "exchange_calendars"
   install_command: "pip install exchange_calendars"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Gerry Manoim
+  type: unknown
 ---
 
 # exchange_calendars

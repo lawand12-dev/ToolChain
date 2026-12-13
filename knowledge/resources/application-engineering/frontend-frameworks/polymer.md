@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "3.5.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2016-02-02"
+    - major: '2'
+      status: unknown
+      released_at: "2017-05-15"
+    - major: '3'
+      status: current
+      released_at: "2018-05-09"
 fit:
   use_when:
     - {statement: "You maintain an existing Polymer 3 application built on custom elements.", evidence_ids: ["ev-002"]}
@@ -58,6 +67,12 @@ evidence:
   - {id: "ev-001", claim: "The Polymer/polymer repository distributes Polymer under the BSD-3-Clause License.", source_url: "https://github.com/Polymer/polymer", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Polymer documentation covers Polymer 3 custom elements, properties, and data binding.", source_url: "https://www.polymer-project.org/3.0/docs/devguide/custom-elements", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @polymer/polymer latest stable version 3.5.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@polymer%2fpolymer","source_tier":"tier2_registry_advisory","version_scope":"3.5.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:polymer: versions.tracked_majors (source: https://registry.npmjs.org/%40polymer%2Fpolymer).'
+    source_url: https://registry.npmjs.org/%40polymer%2Fpolymer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Polymer version was not verified in this revision; check official Polymer releases."
   - "Exact final Polymer 3 patch versions were not pinned; check the Polymer releases before maintaining legacy apps."

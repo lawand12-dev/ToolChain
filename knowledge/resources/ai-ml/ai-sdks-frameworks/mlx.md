@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.32.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-12-05"
 fit:
   use_when:
     - {"statement": "You develop ML on Apple silicon and want NumPy-like arrays exploiting unified memory.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +73,12 @@ evidence:
   - {"id": "ev-001", "claim": "The ml-explore/mlx repository is MIT licensed and presents MLX as an array framework for Apple silicon.", "source_url": "https://github.com/ml-explore/mlx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MLX documentation covers arrays, operations, and neural-network modules on Apple silicon.", "source_url": "https://ml-explore.github.io/mlx/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms mlx latest stable version 0.32.5 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mlx/json","source_tier":"tier2_registry_advisory","version_scope":"0.32.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mlx: versions.tracked_majors (source: https://pypi.org/pypi/mlx/json).'
+    source_url: https://pypi.org/pypi/mlx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "MLX-LM and converter tooling are adjacent projects with separate releases; pin mlx with the exact converter/checkpoint."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

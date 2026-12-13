@@ -93,6 +93,10 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:mysql2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -124,6 +128,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "7.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:mysql2 for tech:prisma: npm registry dependencies of prisma@7.10.1: 3.24.4 (source: https://registry.npmjs.org/prisma).'
+    source_url: https://registry.npmjs.org/prisma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact cold-start delta between Prisma v7 driver adapters and Drizzle ORM depends on target runtime and schema size."
 spec:

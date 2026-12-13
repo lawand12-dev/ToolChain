@@ -58,7 +58,16 @@ versions:
   latest_stable: "2026.12.11"
   recommended_version: "2026.12.11"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-11-21"
+    - major: '2025'
+      status: unknown
+      released_at: "2025-01-14"
+    - major: '2026'
+      status: current
+      released_at: "2026-01-14"
 fit:
   use_when:
   - statement: An MCP client without shell access needs structured git status, diff, log, and branch tools.

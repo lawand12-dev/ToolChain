@@ -15,7 +15,7 @@ maintainer:
   url: "https://ellipsis.dev"
 links:
   official_site: "https://ellipsis.dev"
-  documentation: null
+  documentation: https://www.ellipsis.dev/docs
   repository: null
   changelog: null
   pricing: "https://ellipsis.dev/pricing"
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ellipsis: links.documentation (source: https://www.ellipsis.dev/docs).'
+    source_url: https://www.ellipsis.dev/docs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact usage rates and included allowances are not pinned here; check the official pricing page."
   - "Data retention, training use, and compliance certifications are not verified in this entry."

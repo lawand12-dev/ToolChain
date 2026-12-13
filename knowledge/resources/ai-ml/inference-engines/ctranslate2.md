@@ -47,7 +47,19 @@ versions:
   scheme: "semver"
   latest_stable: "4.9.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2021-04-29"
+    - major: '2'
+      status: unknown
+      released_at: "2022-05-09"
+    - major: '3'
+      status: unknown
+      released_at: "2022-11-07"
+    - major: '4'
+      status: current
+      released_at: "2024-02-15"
 fit:
   use_when:
     - {"statement": "You need fast CPU/GPU inference for a converted Transformer model, e.g. translation or Whisper variants.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +82,12 @@ evidence:
   - {"id": "ev-001", "claim": "The OpenNMT/CTranslate2 repository is MIT licensed and presents fast Transformer inference.", "source_url": "https://github.com/OpenNMT/CTranslate2", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "CTranslate2 documentation covers converting and running models with the runtime.", "source_url": "https://opennmt.net/ctranslate2/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms ctranslate2 latest stable version 4.9.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ctranslate2/json","source_tier":"tier2_registry_advisory","version_scope":"4.9.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ctranslate2: versions.tracked_majors (source: https://pypi.org/pypi/ctranslate2/json).'
+    source_url: https://pypi.org/pypi/ctranslate2/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported architectures, quantizations, and device backends vary by release; pin ctranslate2 with converted model and device build."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

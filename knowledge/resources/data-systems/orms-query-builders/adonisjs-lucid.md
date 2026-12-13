@@ -41,6 +41,26 @@ relationships:
   - {"target_id": "tech:adonisjs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The repository describes Lucid as the AdonisJS SQL ORM.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:postgresql", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The repository states that Lucid supports PostgreSQL, MySQL, MSSQL, Redshift, SQLite and many more databases.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:sqlite", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The repository states that Lucid supports PostgreSQL, MySQL, MSSQL, Redshift, SQLite and many more databases.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: tech:faker-js-faker
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:deepmerge
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:fast-deep-equal
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:kleur
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:knex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @adonisjs/lucid version 22.5.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@adonisjs%2flucid", "source_tier": "tier2_registry_advisory", "version_scope": "22.5.1", "observed_at": "2026-12-12"}
@@ -48,6 +68,42 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (22) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40adonisjs%2Flucid", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:adonisjs documented: The repository describes Lucid as the AdonisJS SQL ORM.", "source_url": "https://github.com/adonisjs/lucid", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms @adonisjs/lucid module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40adonisjs%2Flucid","source_tier":"tier2_registry_advisory","version_scope":"22.5.1","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:adonisjs-lucid: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
+    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:faker-js-faker for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^10.6.0 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
+    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:deepmerge for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^4.3.1 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
+    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^3.1.3 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
+    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:kleur for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^4.1.5 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
+    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:knex for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^3.3.0 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
+    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -55,6 +111,9 @@ spec:
   package_name: "@adonisjs/lucid"
   install_command: "npm install @adonisjs/lucid"
   module_formats: ["esm"]
+maintainer:
+  name: romainlanz
+  type: unknown
 ---
 
 # @adonisjs/lucid

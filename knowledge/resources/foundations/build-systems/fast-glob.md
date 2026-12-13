@@ -47,6 +47,12 @@ evidence:
   - {"id": "ev-003", "claim": "alternative_to tie to tech:glob documented: fast-glob's README includes a node-glob compatibility table mapping node-glob options to fast-glob options for the same glob-matching task.", "source_url": "https://github.com/mrmlnc/fast-glob", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/fast-glob", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms fast-glob module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/fast-glob","source_tier":"tier2_registry_advisory","version_scope":"3.3.3","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:fast-glob: maintainer.name, maintainer.type (source: https://registry.npmjs.org/fast-glob).'
+    source_url: https://registry.npmjs.org/fast-glob
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +60,9 @@ spec:
   package_name: "fast-glob"
   install_command: "npm install fast-glob"
   module_formats: ["cjs"]
+maintainer:
+  name: mrmlnc
+  type: unknown
 ---
 
 # fast-glob

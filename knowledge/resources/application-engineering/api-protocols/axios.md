@@ -11,7 +11,7 @@ subcategory: "api-protocols"
 tags: ["open-source", "javascript", "typescript", "api-client"]
 maintainer: {name: "Axios contributors", type: "community", url: "https://github.com/axios/axios"}
 external_ids: {context7_id: "/axios/axios", npm_package: "axios", purl: "pkg:npm/axios", github_repo: "axios/axios"}
-links: {official_site: null, documentation: null, repository: "https://github.com/axios/axios", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://axios-http.com/", repository: "https://github.com/axios/axios", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -59,6 +59,12 @@ evidence:
   - {id: "ev-002", claim: "Official axios/axios README documents a promise-based HTTP client with instances, request/response configuration, and interceptors.", source_url: "https://github.com/axios/axios#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms axios latest stable version 1.22.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/axios","source_tier":"tier2_registry_advisory","version_scope":"1.22.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/axios", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:axios: links.documentation (source: https://registry.npmjs.org/axios).'
+    source_url: https://registry.npmjs.org/axios
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Axios releases."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

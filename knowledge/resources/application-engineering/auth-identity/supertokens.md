@@ -37,6 +37,82 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "24.1.0"
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-01-29"
+    - major: '1'
+      status: unknown
+      released_at: "2020-02-24"
+    - major: '2'
+      status: unknown
+      released_at: "2020-05-04"
+    - major: '3'
+      status: unknown
+      released_at: "2020-11-20"
+    - major: '4'
+      status: unknown
+      released_at: "2021-02-18"
+    - major: '5'
+      status: unknown
+      released_at: "2021-05-03"
+    - major: '6'
+      status: unknown
+      released_at: "2021-06-17"
+    - major: '7'
+      status: unknown
+      released_at: "2021-09-08"
+    - major: '8'
+      status: unknown
+      released_at: "2021-10-22"
+    - major: '9'
+      status: unknown
+      released_at: "2022-02-22"
+    - major: '10'
+      status: unknown
+      released_at: "2022-06-25"
+    - major: '11'
+      status: unknown
+      released_at: "2022-07-05"
+    - major: '12'
+      status: unknown
+      released_at: "2022-09-20"
+    - major: '13'
+      status: unknown
+      released_at: "2023-02-07"
+    - major: '14'
+      status: unknown
+      released_at: "2023-05-09"
+    - major: '15'
+      status: unknown
+      released_at: "2023-07-21"
+    - major: '16'
+      status: unknown
+      released_at: "2023-09-25"
+    - major: '17'
+      status: unknown
+      released_at: "2024-03-18"
+    - major: '18'
+      status: unknown
+      released_at: "2024-05-28"
+    - major: '19'
+      status: unknown
+      released_at: "2024-07-16"
+    - major: '20'
+      status: unknown
+      released_at: "2024-07-25"
+    - major: '21'
+      status: unknown
+      released_at: "2024-10-31"
+    - major: '22'
+      status: unknown
+      released_at: "2025-03-21"
+    - major: '23'
+      status: unknown
+      released_at: "2025-07-23"
+    - major: '24'
+      status: current
+      released_at: "2025-12-03"
 fit:
   use_when:
     - {statement: "You want managed-from-library session/cookie auth with email-password, social, and third-party IdP recipes, self-hosted via a core service.", evidence_ids: ["ev-002"]}
@@ -51,6 +127,30 @@ relationships:
   - {target_id: "tech:postgresql", relation: "works_with", conditions: "SuperTokens core can store users/sessions in PostgreSQL via its supported database options.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:better-auth", relation: "alternative_to", conditions: "SuperTokens uses a core service plus SDKs; Better Auth embeds auth storage in your own database via one library.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:clerk", relation: "alternative_to", conditions: "SuperTokens is self-hostable open source; Clerk is a managed hosted identity SaaS.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: tech:cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:jose
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:libphonenumber-js
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:nodemailer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:set-cookie-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -74,6 +174,48 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "24.1.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:supertokens: versions.tracked_majors (source: https://registry.npmjs.org/supertokens-node).'
+    source_url: https://registry.npmjs.org/supertokens-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^0.7.2 (source: https://registry.npmjs.org/supertokens-node).'
+    source_url: https://registry.npmjs.org/supertokens-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^4.3.3 (source: https://registry.npmjs.org/supertokens-node).'
+    source_url: https://registry.npmjs.org/supertokens-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:jose for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^4.13.1 (source: https://registry.npmjs.org/supertokens-node).'
+    source_url: https://registry.npmjs.org/supertokens-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:libphonenumber-js for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^1.9.44 (source: https://registry.npmjs.org/supertokens-node).'
+    source_url: https://registry.npmjs.org/supertokens-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:nodemailer for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^10.1.7 (source: https://registry.npmjs.org/supertokens-node).'
+    source_url: https://registry.npmjs.org/supertokens-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:set-cookie-parser for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^2.7.1 (source: https://registry.npmjs.org/supertokens-node).'
+    source_url: https://registry.npmjs.org/supertokens-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Exact latest core and supertokens-node versions were not verified in this revision; check the SDK docs for your framework pairing."]
 spec:
   package_ecosystem: "npm"

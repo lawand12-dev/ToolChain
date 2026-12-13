@@ -47,7 +47,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.22.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-12-21"
+    - major: '1'
+      status: current
+      released_at: "2024-10-01"
 fit:
   use_when:
     - {"statement": "You need to visually curate image/video datasets, slice errors, and evaluate models interactively.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +77,12 @@ evidence:
   - {"id": "ev-001", "claim": "The voxel51/fiftyone repository is Apache-2.0 licensed and describes FiftyOne for dataset curation and model evaluation.", "source_url": "https://github.com/voxel51/fiftyone", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "FiftyOne documentation covers dataset construction, evaluation views, and launching the desktop app.", "source_url": "https://docs.voxel51.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms fiftyone latest stable version 1.22.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fiftyone/json","source_tier":"tier2_registry_advisory","version_scope":"1.22.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:fiftyone: versions.tracked_majors (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Dataset formats, zoo/model integrations, and app APIs evolve across releases; pin fiftyone with its database version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

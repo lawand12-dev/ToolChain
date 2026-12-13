@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.6.30"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-05-29"
 fit:
   use_when:
     - {"statement": "You want a CLI-first way to serve a popular open LLM behind an OpenAI-compatible API on your GPUs.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +73,12 @@ evidence:
   - {"id": "ev-001", "claim": "The bentoml/OpenLLM repository is Apache-2.0 licensed and presents OpenLLM for operating LLMs in production.", "source_url": "https://github.com/bentoml/OpenLLM", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The OpenLLM README documents installing OpenLLM and serving models with its CLI.", "source_url": "https://github.com/bentoml/OpenLLM#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms openllm latest stable version 0.6.30 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/openllm/json","source_tier":"tier2_registry_advisory","version_scope":"0.6.30","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openllm: versions.tracked_majors (source: https://pypi.org/pypi/openllm/json).'
+    source_url: https://pypi.org/pypi/openllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported models/backends and BentoML pairing vary by release; pin openllm, bentoml, and the engine build together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

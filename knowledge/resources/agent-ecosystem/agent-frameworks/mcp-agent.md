@@ -56,7 +56,10 @@ versions:
   scheme: semver
   latest_stable: "0.2.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-12-24"
 fit:
   use_when:
   - statement: You are building Python agents whose tools and context come from MCP servers.

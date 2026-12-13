@@ -41,7 +41,34 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "12.4.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-12-02"
+    - major: '6'
+      status: unknown
+      released_at: "2016-05-29"
+    - major: '7'
+      status: unknown
+      released_at: "2017-01-29"
+    - major: '8'
+      status: unknown
+      released_at: "2018-12-18"
+    - major: '9'
+      status: unknown
+      released_at: "2022-04-07"
+    - major: '10'
+      status: unknown
+      released_at: "2023-02-21"
+    - major: '11'
+      status: unknown
+      released_at: "2024-08-23"
+    - major: '12'
+      status: current
+      released_at: "2026-09-10"
+    - major: '13'
+      status: unknown
+      released_at: "2026-11-04"
 fit:
   use_when:
     - {statement: "You document architecture, sequences, or state machines as version-controlled text inside Markdown instead of binary images.", evidence_ids: ["ev-002"]}
@@ -54,6 +81,30 @@ fit:
 relationships:
   - {target_id: "tech:docusaurus", relation: "works_with", conditions: "Docusaurus renders Mermaid blocks via its Mermaid theme/plugin integration in Markdown/MDX docs.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mkdocs-material", relation: "works_with", conditions: "MkDocs Material renders Mermaid diagrams through its built-in superfences/highlighting integration.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: tech:cytoscape
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:d3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:dayjs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:dompurify
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:katex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:marked
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security:
   execution_model: "local_code"
   permissions_required: ["browser_script_execution", "static_build_pipeline"]
@@ -62,6 +113,48 @@ evidence:
   - {id: "ev-001", claim: "The official mermaid-js/mermaid repository publishes Mermaid under the MIT licence.", source_url: "https://github.com/mermaid-js/mermaid", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Mermaid documentation covers diagram syntax (flowchart, sequence, class, ER, state), configuration, and embedding.", source_url: "https://mermaid.js.org/intro/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 12.4.1 confirmed via npm registry dist-tag latest for mermaid = 12.4.1 (GitHub monorepo tag @mermaid-js/tiny@12.4.1 agrees). (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/mermaid/latest", "source_tier": "tier1_official_primary", "version_scope": "12.4.1", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mermaid: versions.tracked_majors (source: https://registry.npmjs.org/mermaid).'
+    source_url: https://registry.npmjs.org/mermaid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cytoscape for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^3.34.0 (source: https://registry.npmjs.org/mermaid).'
+    source_url: https://registry.npmjs.org/mermaid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:d3 for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^7.9.0 (source: https://registry.npmjs.org/mermaid).'
+    source_url: https://registry.npmjs.org/mermaid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:dayjs for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^1.11.21 (source: https://registry.npmjs.org/mermaid).'
+    source_url: https://registry.npmjs.org/mermaid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:dompurify for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^3.4.17 (source: https://registry.npmjs.org/mermaid).'
+    source_url: https://registry.npmjs.org/mermaid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:katex for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^0.18.0 (source: https://registry.npmjs.org/mermaid).'
+    source_url: https://registry.npmjs.org/mermaid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:marked for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^16.3.0 (source: https://registry.npmjs.org/mermaid).'
+    source_url: https://registry.npmjs.org/mermaid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

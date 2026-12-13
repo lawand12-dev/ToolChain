@@ -40,7 +40,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.28.20"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2014-05-24"
+    - major: '1'
+      status: unknown
+      released_at: "2020-08-31"
 fit:
   use_when:
     - {statement: "You publish a TypeScript library and want accurate API references generated from exported types and TSDoc comments.", evidence_ids: ["ev-002"]}
@@ -50,7 +56,23 @@ fit:
     - {statement: "Your codebase is untyped JavaScript with little JSDoc; extraction quality drops sharply.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Types-faithful API references that cannot drift from signatures, traded against TSDoc comment discipline across the codebase.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: tech:lunr
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:markdown-it
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   permissions_required: ["static_build_pipeline", "filesystem_read_write"]
@@ -59,6 +81,36 @@ evidence:
   - {id: "ev-001", claim: "The official TypeStrong/typedoc repository publishes TypeDoc under the Apache-2.0 licence.", source_url: "https://github.com/TypeStrong/typedoc", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official TypeDoc documentation covers entry points, options, themes, comment conventions, and plugin usage.", source_url: "https://typedoc.org/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms TypeStrong/typedoc latest stable version 0.28.20 (accessed 2026-12-12).","source_url":"https://github.com/TypeStrong/typedoc/releases/tag/v0.28.20","source_tier":"tier2_registry_advisory","version_scope":"0.28.20","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:typedoc: versions.tracked_majors (source: https://registry.npmjs.org/typedoc).'
+    source_url: https://registry.npmjs.org/typedoc
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:lunr for tech:typedoc: npm registry dependencies of typedoc@0.28.20: ^2.3.9 (source: https://registry.npmjs.org/typedoc).'
+    source_url: https://registry.npmjs.org/typedoc
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:markdown-it for tech:typedoc: npm registry dependencies of typedoc@0.28.20: ^14.3.0 (source: https://registry.npmjs.org/typedoc).'
+    source_url: https://registry.npmjs.org/typedoc
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:typedoc: npm registry dependencies of typedoc@0.28.20: ^10.2.5 (source: https://registry.npmjs.org/typedoc).'
+    source_url: https://registry.npmjs.org/typedoc
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:typedoc: npm registry dependencies of typedoc@0.28.20: ^2.9.0 (source: https://registry.npmjs.org/typedoc).'
+    source_url: https://registry.npmjs.org/typedoc
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

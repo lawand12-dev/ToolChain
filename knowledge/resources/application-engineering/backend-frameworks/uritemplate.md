@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: BSD 3-Clause OR Apache-2.0
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.2.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.2.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2012-05-11"}, {major: "2", status: "unknown", released_at: "2016-08-30"}, {major: "3", status: "unknown", released_at: "2016-08-30"}, {major: "4", status: "current", released_at: "2021-10-10"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Implementation of RFC 6570 URI Templates."
@@ -50,6 +50,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 139,883,161 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/uritemplate", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Official pricing page states: License section states Modified BSD license; repo also lists LICENSE.APACHE and LICENSE.BSD files; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/python-hyper/uritemplate", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"PyPI registry confirms uritemplate module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/uritemplate/json","source_tier":"tier2_registry_advisory","version_scope":"4.2.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:uritemplate: versions.tracked_majors, license.spdx, maintainer.name, maintainer.type (source: https://pypi.org/pypi/uritemplate/json).'
+    source_url: https://pypi.org/pypi/uritemplate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -58,6 +64,9 @@ spec:
   package_name: "uritemplate"
   install_command: "pip install uritemplate"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Ian Stapleton Cordasco
+  type: unknown
 ---
 
 # uritemplate

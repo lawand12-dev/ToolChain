@@ -35,7 +35,25 @@ versions:
   scheme: "semver"
   latest_stable: "4.45.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-07-06"
+    - major: '1'
+      status: unknown
+      released_at: "2019-06-01"
+    - major: '2'
+      status: unknown
+      released_at: "2020-08-31"
+    - major: '3'
+      status: unknown
+      released_at: "2023-01-25"
+    - major: '4'
+      status: current
+      released_at: "2023-06-26"
+    - major: '5'
+      status: unknown
+      released_at: "2026-02-28"
 fit:
   use_when:
     - {statement: "You publish a reusable component library that must work inside React, Angular, Vue, or plain HTML.", evidence_ids: ["ev-002"]}
@@ -58,6 +76,12 @@ evidence:
   - {id: "ev-001", claim: "Stencil is distributed under the MIT License in the stenciljs/core repository on GitHub.", source_url: "https://github.com/stenciljs/core/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Stencil documentation describes building Web Components, framework integrations, components, and distribution.", source_url: "https://stenciljs.com/docs/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @stencil/core latest stable version 4.45.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@stencil%2fcore","source_tier":"tier2_registry_advisory","version_scope":"4.45.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:stencil: versions.tracked_majors (source: https://registry.npmjs.org/%40stencil%2Fcore).'
+    source_url: https://registry.npmjs.org/%40stencil%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Stencil releases."
   - "Output-target and lazy-loading defaults per release were not pinned in this revision."

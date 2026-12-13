@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.2.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.2.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2017-07-07"}, {major: "1", status: "unknown", released_at: "2017-08-02"}, {major: "2", status: "unknown", released_at: "2017-08-11"}, {major: "3", status: "unknown", released_at: "2017-10-03"}, {major: "4", status: "unknown", released_at: "2019-11-16"}, {major: "5", status: "unknown", released_at: "2024-08-20"}, {major: "6", status: "current", released_at: "2026-10-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Simple key-value storage with support for multiple backends."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 243,281,455 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/keyv", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:redis documented: Keyv provides a consistent key-value storage interface and its installation lines include the @keyv/redis adapter.", "source_url": "https://github.com/jaredwray/keyv", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms keyv module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/keyv","source_tier":"tier2_registry_advisory","version_scope":"6.2.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:keyv: maintainer.name, maintainer.type (source: https://registry.npmjs.org/keyv).'
+    source_url: https://registry.npmjs.org/keyv
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +59,9 @@ spec:
   package_name: "keyv"
   install_command: "npm install keyv"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: lukechilds
+  type: unknown
 ---
 
 # keyv

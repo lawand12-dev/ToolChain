@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.45.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-02-25"
+    - major: '2'
+      status: current
+      released_at: "2021-06-04"
 fit:
   use_when:
     - {statement: "You are building a Vue 3 admin or web app and want a broad TypeScript component set with theme overrides.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "The TuSimple/naive-ui repository distributes Naive UI under the MIT License.", source_url: "https://github.com/TuSimple/naive-ui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Naive UI site documents a Vue 3 TypeScript component library with theming and installation via the naive-ui npm package.", source_url: "https://www.naiveui.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms naive-ui latest stable version 2.45.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/naive-ui","source_tier":"tier2_registry_advisory","version_scope":"2.45.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:naive-ui: versions.tracked_majors (source: https://registry.npmjs.org/naive-ui).'
+    source_url: https://registry.npmjs.org/naive-ui
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable naive-ui version was not verified in this revision; check official Naive UI releases."
   - "Exact SSR version caveats per Nuxt release were not pinned in this revision; check current Naive UI SSR guidance."

@@ -48,7 +48,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.12.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2018-12-07"
 fit:
   use_when:
     - {"statement": "You need high-performance numerical training/research on CPU/GPU/TPU with XLA compilation and explicit functional transforms.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +71,12 @@ evidence:
   - {"id": "ev-001", "claim": "JAX is Apache-2.0 licensed in the jax-ml/jax repository as a NumPy-interface ML framework with XLA acceleration.", "source_url": "https://github.com/jax-ml/jax/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official JAX documentation covers jit, grad, vmap, distributed arrays, and multi-device computation.", "source_url": "https://jax.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms jax latest stable version 0.12.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jax/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:jax: versions.tracked_majors (source: https://pypi.org/pypi/jax/json).'
+    source_url: https://pypi.org/pypi/jax/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["No exact latest-stable version is asserted here; pin jax/jaxlib wheels (cpu/cuda/tpu variants) from the official installation index.", "TPU-specific performance and sharding behaviour must be benchmarked on the target accelerator."]
 spec:
   package_ecosystem: "PyPI"

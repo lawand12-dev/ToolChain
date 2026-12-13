@@ -13,7 +13,7 @@ external_ids: {npm_package: "@deck.gl/layers", github_repo: "visgl/deck"}
 links:
   official_site: "https://deck.gl"
   documentation: null
-  repository: null
+  repository: https://github.com/visgl/deck
   changelog: null
   pricing: null
   security_advisories: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.4.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.4.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.4.2", lts: null, tracked_majors: [{major: "5", status: "unknown", released_at: "2018-06-01"}, {major: "6", status: "unknown", released_at: "2018-07-18"}, {major: "7", status: "unknown", released_at: "2019-04-19"}, {major: "8", status: "unknown", released_at: "2019-12-22"}, {major: "9", status: "current", released_at: "2024-03-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Deck.gl layers for geospatial and data visualization rendering."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @deck.gl/layers version 9.4.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@deck.gl%2flayers", "source_tier": "tier2_registry_advisory", "version_scope": "9.4.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,688,431 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@deck.gl/layers", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @deck.gl/layers module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40deck.gl%2Flayers","source_tier":"tier2_registry_advisory","version_scope":"9.4.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:deck-gl-layers: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40deck.gl%2Flayers).'
+    source_url: https://registry.npmjs.org/%40deck.gl%2Flayers
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:deck-gl-layers: links.repository (source: https://github.com/visgl/deck).'
+    source_url: https://github.com/visgl/deck
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,9 @@ spec:
   package_name: "@deck.gl/layers"
   install_command: "npm install @deck.gl/layers"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: pessimistress
+  type: unknown
 ---
 
 # deck.gl Layers

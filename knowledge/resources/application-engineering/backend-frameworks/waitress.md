@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.0.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.0.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-12-30"}, {major: "1", status: "unknown", released_at: "2016-09-01"}, {major: "2", status: "unknown", released_at: "2021-03-08"}, {major: "3", status: "current", released_at: "2024-02-04"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Waitress WSGI server."
@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists waitress version 3.0.2 under license Zope Public License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/waitress/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 8,139,170 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/waitress", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms waitress module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/waitress/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:waitress: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/waitress/json).'
+    source_url: https://pypi.org/pypi/waitress/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +57,9 @@ spec:
   package_name: "waitress"
   install_command: "pip install waitress"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Pylons Project
+  type: unknown
 ---
 
 # waitress

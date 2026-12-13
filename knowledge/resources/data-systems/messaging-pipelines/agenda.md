@@ -37,13 +37,49 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:cron-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:luxon
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists agenda version 6.2.9 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/agenda", "source_tier": "tier2_registry_advisory", "version_scope": "6.2.9", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 256,004 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/agenda", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/agenda", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms agenda module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/agenda","source_tier":"tier2_registry_advisory","version_scope":"6.2.9","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:agenda: maintainer.name, maintainer.type (source: https://registry.npmjs.org/agenda).'
+    source_url: https://registry.npmjs.org/agenda
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:cron-parser for tech:agenda: npm registry dependencies of agenda@6.2.9: ^5.5.0 (source: https://registry.npmjs.org/agenda).'
+    source_url: https://registry.npmjs.org/agenda
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:agenda: npm registry dependencies of agenda@6.2.9: ^4.4.3 (source: https://registry.npmjs.org/agenda).'
+    source_url: https://registry.npmjs.org/agenda
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:luxon for tech:agenda: npm registry dependencies of agenda@6.2.9: ^3.7.2 (source: https://registry.npmjs.org/agenda).'
+    source_url: https://registry.npmjs.org/agenda
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +87,9 @@ spec:
   package_name: "agenda"
   install_command: "npm install agenda"
   module_formats: ["esm"]
+maintainer:
+  name: rschmukler
+  type: unknown
 ---
 
 # agenda

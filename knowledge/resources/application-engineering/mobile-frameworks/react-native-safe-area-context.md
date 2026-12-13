@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.11.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.11.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.11.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-08-16"}, {major: "1", status: "unknown", released_at: "2020-05-09"}, {major: "2", status: "unknown", released_at: "2020-05-22"}, {major: "3", status: "unknown", released_at: "2020-05-28"}, {major: "4", status: "unknown", released_at: "2022-02-18"}, {major: "5", status: "current", released_at: "2024-12-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Safe area insets context provider for React Native screens."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists react-native-safe-area-context version 5.11.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-native-safe-area-context", "source_tier": "tier2_registry_advisory", "version_scope": "5.11.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 18,086,243 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-native-safe-area-context", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms react-native-safe-area-context module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-native-safe-area-context","source_tier":"tier2_registry_advisory","version_scope":"5.11.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:react-native-safe-area-context: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-native-safe-area-context).'
+    source_url: https://registry.npmjs.org/react-native-safe-area-context
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "react-native-safe-area-context"
   install_command: "npm install react-native-safe-area-context"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: janicduplessis
+  type: unknown
 ---
 
 # React Native Safe Area Context

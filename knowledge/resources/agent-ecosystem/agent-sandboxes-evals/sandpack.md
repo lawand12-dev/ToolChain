@@ -56,7 +56,16 @@ versions:
   scheme: semver
   latest_stable: "2.20.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-03-12"
+    - major: '1'
+      status: unknown
+      released_at: "2022-05-25"
+    - major: '2'
+      status: current
+      released_at: "2023-02-16"
 fit:
   use_when:
   - statement: You want editable, runnable code examples embedded in documentation, tutorials, or a playground.

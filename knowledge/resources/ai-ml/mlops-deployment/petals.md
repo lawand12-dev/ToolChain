@@ -47,7 +47,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.2.0.post1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-12-27"
+    - major: '1'
+      status: unknown
+      released_at: "2022-12-30"
+    - major: '2'
+      status: unknown
+      released_at: "2023-07-19"
 fit:
   use_when:
     - {"statement": "You want to run a 100B+ model without owning enough GPU memory by using the Petals swarm.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +79,12 @@ evidence:
   - {"id": "ev-001", "claim": "The bigscience-workshop/petals repository is MIT licensed and presents collaborative LLM inference.", "source_url": "https://github.com/bigscience-workshop/petals", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Petals presents running large models collaboratively over the internet on its official site.", "source_url": "https://petals.dev", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms petals latest stable version 2.2.0.post1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/petals/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.0.post1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:petals: versions.tracked_majors (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported models, swarm availability, and latency vary by peer population; benchmark your exact model before relying on it."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

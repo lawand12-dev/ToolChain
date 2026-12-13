@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.12.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-10-22"
+    - major: '1'
+      status: unknown
+      released_at: "2015-10-22"
+    - major: '2'
+      status: current
+      released_at: "2016-09-15"
 fit:
   use_when:
     - {statement: "You are building a hybrid mobile web app and want mobile-first components (navigation, tab bars, lists) as Web Components.", evidence_ids: ["ev-002"]}
@@ -58,6 +67,12 @@ evidence:
   - {id: "ev-001", claim: "Onsen UI is distributed under the Apache-2.0 License in the OnsenUI/OnsenUI repository on GitHub.", source_url: "https://github.com/OnsenUI/OnsenUI/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Onsen UI site describes its mobile components, framework bindings (React/Vue/Angular), and hybrid-app usage.", source_url: "https://onsen.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms onsenui latest stable version 2.12.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/onsenui","source_tier":"tier2_registry_advisory","version_scope":"2.12.9","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:onsen-ui: versions.tracked_majors (source: https://registry.npmjs.org/onsenui).'
+    source_url: https://registry.npmjs.org/onsenui
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Onsen UI releases."
   - "Which framework bindings are actively maintained for current React/Vue/Angular majors was not pinned here."

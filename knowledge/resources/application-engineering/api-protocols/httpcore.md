@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.0.9 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.0.9", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.0.9", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-04-04"}, {major: "1", status: "current", released_at: "2023-10-06"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A minimal low-level HTTP client."
@@ -47,6 +47,18 @@ evidence:
   - {"id": "ev-003", "claim": "works_with tie to tech:python documented: Httpcore is a minimal low-level HTTP client for Python supporting HTTP/1.1 and HTTP/2.", "source_url": "https://www.encode.io/httpcore/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:httpx documented: Encode reports HTTPX integrates against the httpcore package as its low-level HTTP transport.", "source_url": "https://www.encode.io/reports/november-2021", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms httpcore module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/httpcore/json","source_tier":"tier2_registry_advisory","version_scope":"1.0.9","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:httpcore: versions.tracked_majors (source: https://pypi.org/pypi/httpcore/json).'
+    source_url: https://pypi.org/pypi/httpcore/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:httpcore: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/encode/httpcore).'
+    source_url: https://github.com/encode/httpcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +66,10 @@ spec:
   package_name: "httpcore"
   install_command: "pip install httpcore"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: encode
+  type: company
+  url: https://github.com/encode
 ---
 
 # httpcore

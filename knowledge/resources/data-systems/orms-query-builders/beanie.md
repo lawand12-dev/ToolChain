@@ -42,7 +42,16 @@ versions:
   scheme: semver
   latest_stable: "2.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-02-23"
+    - major: '1'
+      status: unknown
+      released_at: "2021-05-10"
+    - major: '2'
+      status: current
+      released_at: "2025-07-20"
 fit:
   use_when:
     - {statement: "Async Python services store documents in MongoDB and want Pydantic models mapped to collections.", evidence_ids: ["ev-002"]}
@@ -67,6 +76,12 @@ evidence:
   - {id: ev-001, claim: "Beanie GitHub repository publishes Beanie under the Apache License 2.0.", source_url: "https://github.com/roman-right/beanie", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Beanie documentation covers Document models, initialization, queries, relations, and migrations.", source_url: "https://beanie-odm.dev", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms roman-right/beanie latest stable version 2.2.0 (accessed 2026-12-12).","source_url":"https://github.com/roman-right/beanie/releases/tag/2.2.0","source_tier":"tier2_registry_advisory","version_scope":"2.2.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:beanie: versions.tracked_majors (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Beanie v3 upgrade behaviour and migration compatibility across major versions were not verified in this record."

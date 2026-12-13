@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "inquirer", github_repo: "SBoudrias/Inquirer"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/SBoudrias/Inquirer.js/blob/HEAD/packages/inquirer/README.md
   repository: "https://github.com/SBoudrias/Inquirer"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "15.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-05-19"}, {major: "1", status: "unknown", released_at: "2016-04-08"}, {major: "2", status: "unknown", released_at: "2016-12-06"}, {major: "3", status: "unknown", released_at: "2017-01-23"}, {major: "4", status: "unknown", released_at: "2017-11-12"}, {major: "5", status: "unknown", released_at: "2018-01-08"}, {major: "6", status: "unknown", released_at: "2018-06-02"}, {major: "7", status: "unknown", released_at: "2019-08-23"}, {major: "8", status: "unknown", released_at: "2021-02-25"}, {major: "9", status: "unknown", released_at: "2022-06-18"}, {major: "10", status: "unknown", released_at: "2024-07-07"}, {major: "11", status: "unknown", released_at: "2024-09-15"}, {major: "12", status: "unknown", released_at: "2024-10-06"}, {major: "13", status: "unknown", released_at: "2025-11-16"}, {major: "14", status: "unknown", released_at: "2026-05-25"}, {major: "15", status: "current", released_at: "2026-12-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A collection of common interactive command line user interfaces."
@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists inquirer version 15.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/inquirer", "source_tier": "tier2_registry_advisory", "version_scope": "15.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 60,307,139 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/inquirer", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms inquirer module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/inquirer","source_tier":"tier2_registry_advisory","version_scope":"15.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:inquirer: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/inquirer).'
+    source_url: https://registry.npmjs.org/inquirer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +57,9 @@ spec:
   package_name: "inquirer"
   install_command: "npm install inquirer"
   module_formats: ["esm"]
+maintainer:
+  name: sboudrias
+  type: unknown
 ---
 
 # inquirer

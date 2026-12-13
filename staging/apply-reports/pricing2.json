@@ -1,0 +1,98 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/pricing2-filtered.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:stripe-node",
+      "path": "application-engineering/api-protocols/stripe-node.md",
+      "kind": "context",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Pay as you go",
+              "price_usd_month": null,
+              "summary": "2.9% + $0.30 per successful transaction for domestic cards (Payments)"
+            },
+            {
+              "name": "Subscription plan",
+              "price_usd_month": null,
+              "summary": "Select a subscription plan / pay monthly based on a volume tier; fixed fee not disclosed in scrape highlights"
+            },
+            {
+              "name": "Custom package",
+              "price_usd_month": null,
+              "summary": "Custom package / enterprise terms; contact sales"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://stripe.com/pricing",
+        "source_tier": "tier1_official_primary",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:shopify",
+      "path": "application-engineering/commerce-platforms/shopify.md",
+      "kind": "context",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Basic",
+              "price_usd_month": 39,
+              "summary": "Full-featured online store, unlimited products, 10 inventory locations, no additional staff accounts, 1% back on sales up to $5,000"
+            },
+            {
+              "name": "Grow",
+              "price_usd_month": 105,
+              "summary": "Full-featured online store, unlimited products, 10 inventory locations, 5 additional staff accounts, 1% back on sales up to $7,500"
+            },
+            {
+              "name": "Advanced",
+              "price_usd_month": 399,
+              "summary": "Full-featured online store, unlimited products, 10 inventory locations, 15 additional staff accounts, 1% back on sales up to $10,000"
+            },
+            {
+              "name": "Plus",
+              "price_usd_month": 2300,
+              "summary": "Full-featured online store, unlimited products, 200 inventory locations, unlimited staff accounts, unlimited catalogs, custom checkout and API limits"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://www.shopify.com/pricing",
+        "source_tier": "tier1_official_primary",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 2,
+    "applied_records": 2,
+    "applied_fields": 2,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 2
+  }
+}

@@ -46,7 +46,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.14.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-03-14"
+    - major: '1'
+      status: current
+      released_at: "2024-06-24"
 fit:
   use_when:
     - statement: "You want to prototype agentic/RAG flows visually with reusable components, then serve them via API or embed the runtime."
@@ -100,6 +106,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.14.0"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:langflow: versions.tracked_majors (source: https://pypi.org/pypi/langflow/json).'
+    source_url: https://pypi.org/pypi/langflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Hosted Langflow Cloud pricing/limits were not pinned here; this record covers the MIT OSS package."
 spec:

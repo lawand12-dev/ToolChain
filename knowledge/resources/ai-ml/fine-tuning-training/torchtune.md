@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.6.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-03-21"
 fit:
   use_when:
     - {"statement": "You fine-tune LLMs with PyTorch-native recipes for full fine-tuning, LoRA, or quantized setups on your own GPUs.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +74,12 @@ evidence:
   - {"id": "ev-001", "claim": "Torchtune repository is BSD-3-Clause licensed and presents PyTorch-official fine-tuning recipes for LLMs.", "source_url": "https://github.com/meta-pytorch/torchtune", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Torchtune documentation describes recipes for full fine-tuning, LoRA, and related training workflows.", "source_url": "https://pytorch.org/torchtune/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms torchtune latest stable version 0.6.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/torchtune/json","source_tier":"tier2_registry_advisory","version_scope":"0.6.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:torchtune: versions.tracked_majors (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Recipe names, config keys, and supported model lists change per release; pin torchtune, torch, and model artifacts as a tested set."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

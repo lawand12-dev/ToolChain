@@ -35,7 +35,28 @@ versions:
   scheme: "semver"
   latest_stable: "7.1.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2018-02-06"
+    - major: '2'
+      status: unknown
+      released_at: "2018-02-20"
+    - major: '3'
+      status: unknown
+      released_at: "2018-03-28"
+    - major: '4'
+      status: unknown
+      released_at: "2018-10-16"
+    - major: '5'
+      status: unknown
+      released_at: "2020-08-03"
+    - major: '6'
+      status: unknown
+      released_at: "2021-05-12"
+    - major: '7'
+      status: current
+      released_at: "2023-01-17"
 fit:
   use_when:
     - {statement: "You are building a React product interface and want Segment's accessible component set with theming primitives.", evidence_ids: ["ev-002"]}
@@ -59,6 +80,12 @@ evidence:
   - {id: "ev-001", claim: "Evergreen UI is distributed under the MIT License in the segmentio/evergreen repository on GitHub.", source_url: "https://github.com/segmentio/evergreen/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Evergreen site presents the component library, theming, and getting-started guidance for React apps.", source_url: "https://evergreen.segment.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms evergreen-ui latest stable version 7.1.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/evergreen-ui","source_tier":"tier2_registry_advisory","version_scope":"7.1.9","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:evergreen: versions.tracked_majors (source: https://registry.npmjs.org/evergreen-ui).'
+    source_url: https://registry.npmjs.org/evergreen-ui
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Evergreen releases."
   - "Documentation lives on the official site root, so links.documentation is intentionally null in this record."

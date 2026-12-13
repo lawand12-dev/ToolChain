@@ -1,0 +1,6298 @@
+{
+  "mode": "dry-run",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/dependency-edges2/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:adonisjs-auth",
+      "path": "application-engineering/auth-identity/adonisjs-auth.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:basic-auth",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40adonisjs%2Fauth",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:adonisjs-lucid",
+      "path": "data-systems/orms-query-builders/adonisjs-lucid.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:faker-js-faker",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:deepmerge",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:fast-deep-equal",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        },
+        {
+          "target_id": "tech:kleur",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-010"
+        },
+        {
+          "target_id": "tech:knex",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-011"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40adonisjs%2Flucid",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40adonisjs%2Flucid",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/%40adonisjs%2Flucid",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-010",
+          "source_url": "https://registry.npmjs.org/%40adonisjs%2Flucid",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-011",
+          "source_url": "https://registry.npmjs.org/%40adonisjs%2Flucid",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:amplitude-analytics-browser",
+      "path": "application-engineering/api-protocols/amplitude-analytics-browser.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40amplitude%2Fanalytics-browser",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:anthropic-ai-sdk",
+      "path": "ai-ml/model-providers/anthropic-ai-sdk.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:opentelemetry-api",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40anthropic-ai%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:apidevtools-json-schema-ref-parser",
+      "path": "data-systems/data-integration/apidevtools-json-schema-ref-parser.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:js-yaml",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40apidevtools%2Fjson-schema-ref-parser",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:argon2",
+      "path": "application-engineering/auth-identity/argon2.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:cross-env",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/argon2",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:auth0-nextjs-auth0",
+      "path": "application-engineering/auth-identity/auth0-nextjs-auth0.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:jose",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:oauth4webapi",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:openid-client",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        },
+        {
+          "target_id": "tech:swr",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-010"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40auth0%2Fnextjs-auth0",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40auth0%2Fnextjs-auth0",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/%40auth0%2Fnextjs-auth0",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-010",
+          "source_url": "https://registry.npmjs.org/%40auth0%2Fnextjs-auth0",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:authjs",
+      "path": "application-engineering/auth-identity/authjs.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:cookie",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-003"
+        },
+        {
+          "target_id": "tech:jose",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:openid-client",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:preact",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:uuid",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://registry.npmjs.org/next-auth",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/next-auth",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/next-auth",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/next-auth",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/next-auth",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:azure-functions",
+      "path": "infrastructure-ops/cloud-hosting/azure-functions.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:cookie",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40azure%2Ffunctions",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:body-parser",
+      "path": "application-engineering/backend-frameworks/body-parser.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:debug",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:qs",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/body-parser",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/body-parser",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:bookshelf",
+      "path": "data-systems/orms-query-builders/bookshelf.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:lodash",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/bookshelf",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:class-validator",
+      "path": "application-engineering/api-protocols/class-validator.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:libphonenumber-js",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:validator",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/class-validator",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/class-validator",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:class-variance-authority",
+      "path": "application-engineering/ui-styling/class-variance-authority.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:clsx",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/class-variance-authority",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:cliui",
+      "path": "application-engineering/frontend-frameworks/cliui.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:string-width",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:strip-ansi",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:wrap-ansi",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/cliui",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/cliui",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/cliui",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:codeceptjs",
+      "path": "quality-security/browser-e2e-testing/codeceptjs.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:modelcontextprotocol-sdk",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:acorn",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:vercel-ai-sdk",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:axios",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:chalk",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        },
+        {
+          "target_id": "tech:cheerio",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-010"
+        },
+        {
+          "target_id": "tech:chokidar",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-011"
+        },
+        {
+          "target_id": "tech:commander",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-012"
+        },
+        {
+          "target_id": "tech:cross-spawn",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-013"
+        },
+        {
+          "target_id": "tech:escape-string-regexp",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-014"
+        },
+        {
+          "target_id": "tech:figures",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-015"
+        },
+        {
+          "target_id": "tech:fs-extra",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-016"
+        },
+        {
+          "target_id": "tech:fuse-js",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-017"
+        },
+        {
+          "target_id": "tech:glob",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-018"
+        },
+        {
+          "target_id": "tech:inquirer",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-019"
+        },
+        {
+          "target_id": "tech:mkdirp",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-020"
+        },
+        {
+          "target_id": "tech:mocha",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-021"
+        },
+        {
+          "target_id": "tech:multer",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-022"
+        },
+        {
+          "target_id": "tech:parse5",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-023"
+        },
+        {
+          "target_id": "tech:uuid",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-024"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-010",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-011",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-012",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-013",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-014",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-015",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-016",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-017",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-018",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-019",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-020",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-021",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-022",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-023",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-024",
+          "source_url": "https://registry.npmjs.org/codeceptjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:commonmark",
+      "path": "application-engineering/frontend-frameworks/commonmark.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:entities",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:minimist",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/commonmark",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/commonmark",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:confluentinc-kafka-javascript",
+      "path": "data-systems/messaging-pipelines/confluentinc-kafka-javascript.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:js-yaml",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40confluentinc%2Fkafka-javascript",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:contentful-management",
+      "path": "application-engineering/cms-content-platforms/contentful-management.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:axios",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/contentful-management",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:coral-xyz-anchor",
+      "path": "application-engineering/api-protocols/coral-xyz-anchor.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:solana-web3-js",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:eventemitter3",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:superstruct",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40coral-xyz%2Fanchor",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40coral-xyz%2Fanchor",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40coral-xyz%2Fanchor",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:cosmiconfig",
+      "path": "foundations/build-systems/cosmiconfig.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:env-paths",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:js-yaml",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/cosmiconfig",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/cosmiconfig",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:cron",
+      "path": "application-engineering/backend-frameworks/cron.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:luxon",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/cron",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:cron-parser",
+      "path": "application-engineering/backend-frameworks/cron-parser.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:luxon",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/cron-parser",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:d3",
+      "path": "application-engineering/frontend-frameworks/d3.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:d3-dsv",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/d3",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:d3-dsv",
+      "path": "data-systems/data-integration/d3-dsv.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:commander",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/d3-dsv",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:daily-co-daily-js",
+      "path": "application-engineering/realtime-communication/daily-co-daily-js.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:sentry-browser",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40daily-co%2Fdaily-js",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:deepgram-sdk",
+      "path": "ai-ml/ai-sdks-frameworks/deepgram-sdk.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ws",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40deepgram%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:default-browser",
+      "path": "foundations/build-systems/default-browser.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:bundle-name",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/default-browser",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:deno-shim-deno",
+      "path": "foundations/runtimes/deno-shim-deno.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:which",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40deno%2Fshim-deno",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:dnd-kit-core",
+      "path": "application-engineering/frontend-frameworks/dnd-kit-core.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40dnd-kit%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:dnd-kit-sortable",
+      "path": "application-engineering/frontend-frameworks/dnd-kit-sortable.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40dnd-kit%2Fsortable",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:dockerode",
+      "path": "infrastructure-ops/containers-orchestration/dockerode.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:grpc-grpc-js",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:grpc-proto-loader",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:protobufjs",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/dockerode",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/dockerode",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/dockerode",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:docx",
+      "path": "application-engineering/frontend-frameworks/docx.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:types-node",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:nanoid",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/docx",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/docx",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:dot-prop",
+      "path": "foundations/build-systems/dot-prop.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:type-fest",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/dot-prop",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:echarts-for-react",
+      "path": "application-engineering/frontend-frameworks/echarts-for-react.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:fast-deep-equal",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/echarts-for-react",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/echarts-for-react",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:elastic-elasticsearch",
+      "path": "data-systems/search-engines/elastic-elasticsearch.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40elastic%2Felasticsearch",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:enquirer",
+      "path": "developer-tools/terminal-shells/enquirer.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:strip-ansi",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/enquirer",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:escodegen",
+      "path": "application-engineering/backend-frameworks/escodegen.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:esprima",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/escodegen",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ethers",
+      "path": "application-engineering/api-protocols/ethers.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:types-node",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ws",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/ethers",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/ethers",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/ethers",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:exceljs",
+      "path": "application-engineering/frontend-frameworks/exceljs.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:dayjs",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:fast-csv",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:uuid",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/exceljs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/exceljs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/exceljs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:express-validator",
+      "path": "application-engineering/api-protocols/express-validator.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:lodash",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:validator",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/express-validator",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/express-validator",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:firebase-admin",
+      "path": "infrastructure-ops/cloud-hosting/firebase-admin.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:fast-deep-equal",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:google-auth-library",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:jsonwebtoken",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/firebase-admin",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/firebase-admin",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/firebase-admin",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:flags",
+      "path": "infrastructure-ops/observability-telemetry/flags.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:jose",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/flags",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:formidable",
+      "path": "application-engineering/frontend-frameworks/formidable.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:paralleldrive-cuid2",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/formidable",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:fullcalendar-react",
+      "path": "application-engineering/frontend-frameworks/fullcalendar-react.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:fullcalendar-core",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40fullcalendar%2Freact",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:global-modules",
+      "path": "foundations/build-systems/global-modules.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:global-prefix",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/global-modules",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:global-prefix",
+      "path": "foundations/build-systems/global-prefix.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ini",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:which",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/global-prefix",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/global-prefix",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:globby",
+      "path": "application-engineering/backend-frameworks/globby.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:fast-glob",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:ignore",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:micromatch",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/globby",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/globby",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/globby",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:googleapis",
+      "path": "infrastructure-ops/cloud-hosting/googleapis.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:google-auth-library",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/googleapis",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:graphql-tag",
+      "path": "application-engineering/state-data-fetching/graphql-tag.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/graphql-tag",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:handlebars",
+      "path": "data-systems/lakehouse-formats/handlebars.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:minimist",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/handlebars",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:happy-dom",
+      "path": "quality-security/testing-frameworks/happy-dom.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:types-node",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:entities",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ws",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/happy-dom",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/happy-dom",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/happy-dom",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hosted-git-info",
+      "path": "foundations/package-managers/hosted-git-info.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:lru-cache",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/hosted-git-info",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:htmlparser2",
+      "path": "application-engineering/api-protocols/htmlparser2.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:entities",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/htmlparser2",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:http-proxy",
+      "path": "infrastructure-ops/networking-edge/http-proxy.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:eventemitter3",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/http-proxy",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:http-proxy-middleware",
+      "path": "infrastructure-ops/networking-edge/http-proxy-middleware.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:debug",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:micromatch",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/http-proxy-middleware",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/http-proxy-middleware",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:inngest",
+      "path": "data-systems/messaging-pipelines/inngest.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:bufbuild-protobuf",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:opentelemetry-api",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:opentelemetry-auto-instrumentations-node",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:debug",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:json-stringify-safe",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        },
+        {
+          "target_id": "tech:ulid",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-010"
+        },
+        {
+          "target_id": "tech:zod",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-011"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/inngest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/inngest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/inngest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/inngest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/inngest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-010",
+          "source_url": "https://registry.npmjs.org/inngest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-011",
+          "source_url": "https://registry.npmjs.org/inngest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:json2csv",
+      "path": "application-engineering/frontend-frameworks/json2csv.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:commander",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/json2csv",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:katex",
+      "path": "application-engineering/frontend-frameworks/katex.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:commander",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/katex",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:kubernetes-client-node",
+      "path": "infrastructure-ops/containers-orchestration/kubernetes-client-node.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:types-node",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:js-yaml",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:openid-client",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:undici",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:ws",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40kubernetes%2Fclient-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40kubernetes%2Fclient-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40kubernetes%2Fclient-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40kubernetes%2Fclient-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/%40kubernetes%2Fclient-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:langchain-core",
+      "path": "ai-ml/ai-sdks-frameworks/langchain-core.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:p-queue",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:zod",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40langchain%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40langchain%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:livekit-client",
+      "path": "application-engineering/realtime-communication/livekit-client.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:jose",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/livekit-client",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/livekit-client",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:livekit-components-react",
+      "path": "application-engineering/realtime-communication/livekit-components-react.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:clsx",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:jose",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40livekit%2Fcomponents-react",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40livekit%2Fcomponents-react",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:log-symbols",
+      "path": "developer-tools/terminal-shells/log-symbols.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:yoctocolors",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/log-symbols",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:log4js",
+      "path": "infrastructure-ops/observability-telemetry/log4js.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:debug",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:flatted",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:rfdc",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/log4js",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/log4js",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/log4js",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:maplibre-gl",
+      "path": "application-engineering/frontend-frameworks/maplibre-gl.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:zustand",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/maplibre-gl",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mdast-util-from-markdown",
+      "path": "application-engineering/backend-frameworks/mdast-util-from-markdown.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:micromark",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/mdast-util-from-markdown",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mdxeditor-editor",
+      "path": "application-engineering/frontend-frameworks/mdxeditor-editor.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:radix-ui",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:classnames",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:js-yaml",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:lexical",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:mdast-util-from-markdown",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        },
+        {
+          "target_id": "tech:react-hook-form",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-010"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40mdxeditor%2Feditor",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40mdxeditor%2Feditor",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40mdxeditor%2Feditor",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40mdxeditor%2Feditor",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/%40mdxeditor%2Feditor",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-010",
+          "source_url": "https://registry.npmjs.org/%40mdxeditor%2Feditor",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:micromark",
+      "path": "application-engineering/backend-frameworks/micromark.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:debug",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/micromark",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mistralai-mistralai",
+      "path": "ai-ml/ai-sdks-frameworks/mistralai-mistralai.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:modelcontextprotocol-sdk",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:ws",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:zod",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40mistralai%2Fmistralai",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40mistralai%2Fmistralai",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40mistralai%2Fmistralai",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:modelcontextprotocol-client",
+      "path": "agent-ecosystem/mcp-servers/modelcontextprotocol-client.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:opentelemetry-api",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:cross-spawn",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:jose",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:zod",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fclient",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fclient",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fclient",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fclient",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:modelcontextprotocol-sdk",
+      "path": "agent-ecosystem/mcp-servers/modelcontextprotocol-sdk.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:hono-node-server",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:ajv",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ajv-formats",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:cors",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:cross-spawn",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        },
+        {
+          "target_id": "tech:express",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-010"
+        },
+        {
+          "target_id": "tech:express-rate-limit",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-011"
+        },
+        {
+          "target_id": "tech:hono",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-012"
+        },
+        {
+          "target_id": "tech:jose",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-013"
+        },
+        {
+          "target_id": "tech:zod",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-014"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-010",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-011",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-012",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-013",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-014",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:modelcontextprotocol-server",
+      "path": "agent-ecosystem/mcp-servers/modelcontextprotocol-server.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:opentelemetry-api",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:zod",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fserver",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fserver",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mqtt-packet",
+      "path": "foundations/embedded-iot/mqtt-packet.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:debug",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/mqtt-packet",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mui-x-data-grid",
+      "path": "application-engineering/frontend-frameworks/mui-x-data-grid.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:clsx",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40mui%2Fx-data-grid",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mysten-sui",
+      "path": "application-engineering/api-protocols/mysten-sui.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:valibot",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40mysten%2Fsui",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:nativewind",
+      "path": "application-engineering/mobile-frameworks/nativewind.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:debug",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/nativewind",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:neo4j-driver",
+      "path": "data-systems/graph-databases/neo4j-driver.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:rxjs",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/neo4j-driver",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:next-intl",
+      "path": "application-engineering/frontend-frameworks/next-intl.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:swc",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/next-intl",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:nivo-bar",
+      "path": "application-engineering/frontend-frameworks/nivo-bar.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:nivo-core",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:react-spring-web",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:lodash",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40nivo%2Fbar",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40nivo%2Fbar",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40nivo%2Fbar",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:nivo-core",
+      "path": "application-engineering/frontend-frameworks/nivo-core.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:react-spring-web",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:lodash",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40nivo%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40nivo%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:nivo-line",
+      "path": "application-engineering/frontend-frameworks/nivo-line.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:nivo-core",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:react-spring-web",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40nivo%2Fline",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40nivo%2Fline",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:normalize-package-data",
+      "path": "foundations/package-managers/normalize-package-data.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:hosted-git-info",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:semver",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/normalize-package-data",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/normalize-package-data",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:npm-package-arg",
+      "path": "foundations/package-managers/npm-package-arg.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:hosted-git-info",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:semver",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:validate-npm-package-name",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/npm-package-arg",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/npm-package-arg",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/npm-package-arg",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:observablehq-plot",
+      "path": "application-engineering/frontend-frameworks/observablehq-plot.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:d3",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40observablehq%2Fplot",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:okta-okta-auth-js",
+      "path": "application-engineering/auth-identity/okta-okta-auth-js.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:js-cookie",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:node-cache",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40okta%2Fokta-auth-js",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40okta%2Fokta-auth-js",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:openapi-typescript",
+      "path": "application-engineering/api-protocols/openapi-typescript.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:supports-color",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/openapi-typescript",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:openid-client",
+      "path": "infrastructure-ops/networking-edge/openid-client.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:jose",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:oauth4webapi",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/openid-client",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/openid-client",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:opensearch-project-opensearch",
+      "path": "data-systems/search-engines/opensearch-project-opensearch.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:debug",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40opensearch-project%2Fopensearch",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ora",
+      "path": "developer-tools/terminal-shells/ora.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:chalk",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cli-spinners",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:log-symbols",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:string-width",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/ora",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/ora",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/ora",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/ora",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:orval",
+      "path": "application-engineering/api-protocols/orval.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:chokidar",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:commander",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:execa",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:js-yaml",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/orval",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/orval",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/orval",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/orval",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:passport-jwt",
+      "path": "application-engineering/auth-identity/passport-jwt.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:jsonwebtoken",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/passport-jwt",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:pdf-lib",
+      "path": "application-engineering/backend-frameworks/pdf-lib.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/pdf-lib",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:pino-pretty",
+      "path": "infrastructure-ops/observability-telemetry/pino-pretty.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:colorette",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:minimist",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/pino-pretty",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/pino-pretty",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:plotly-js",
+      "path": "application-engineering/frontend-frameworks/plotly-js.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:culori",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:maplibre-gl",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/plotly.js",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/plotly.js",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:portkey-ai",
+      "path": "ai-ml/ai-sdks-frameworks/portkey-ai.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:dotenv",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:ws",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/portkey-ai",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/portkey-ai",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:postcss-load-config",
+      "path": "application-engineering/backend-frameworks/postcss-load-config.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:lilconfig",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/postcss-load-config",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:pptxgenjs",
+      "path": "application-engineering/frontend-frameworks/pptxgenjs.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:types-node",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/pptxgenjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:preline",
+      "path": "application-engineering/ui-styling/preline.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:culori",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/preline",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:primeng",
+      "path": "application-engineering/ui-styling/primeng.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/primeng",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:prompts",
+      "path": "developer-tools/terminal-shells/prompts.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:kleur",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/prompts",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:prosemirror-state",
+      "path": "developer-tools/docs-authoring/prosemirror-state.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:prosemirror-model",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:prosemirror-view",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/prosemirror-state",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/prosemirror-state",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:prosemirror-view",
+      "path": "developer-tools/docs-authoring/prosemirror-view.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:prosemirror-model",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:prosemirror-state",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/prosemirror-view",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/prosemirror-view",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:qdrant-js-client-rest",
+      "path": "data-systems/vector-databases/qdrant-js-client-rest.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:undici",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40qdrant%2Fjs-client-rest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:razorpay",
+      "path": "application-engineering/commerce-platforms/razorpay.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:axios",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/razorpay",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-beautiful-dnd",
+      "path": "application-engineering/frontend-frameworks/react-beautiful-dnd.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:memoize-one",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:react-redux",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:redux",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/react-beautiful-dnd",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/react-beautiful-dnd",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/react-beautiful-dnd",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-google-maps-api",
+      "path": "application-engineering/frontend-frameworks/react-google-maps-api.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:googlemaps-js-api-loader",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40react-google-maps%2Fapi",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-intl",
+      "path": "application-engineering/frontend-frameworks/react-intl.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:formatjs-intl",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/react-intl",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-native-async-storage-async-storage",
+      "path": "application-engineering/mobile-frameworks/react-native-async-storage-async-storage.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:idb",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40react-native-async-storage%2Fasync-storage",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-native-calendars",
+      "path": "application-engineering/mobile-frameworks/react-native-calendars.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:lodash",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:memoize-one",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/react-native-calendars",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/react-native-calendars",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-native-reanimated",
+      "path": "application-engineering/mobile-frameworks/react-native-reanimated.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:semver",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/react-native-reanimated",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-native-webview",
+      "path": "application-engineering/mobile-frameworks/react-native-webview.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:escape-string-regexp",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/react-native-webview",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-native-worklets",
+      "path": "application-engineering/mobile-frameworks/react-native-worklets.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:semver",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/react-native-worklets",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-pdf",
+      "path": "application-engineering/frontend-frameworks/react-pdf.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:clsx",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:pdfjs-dist",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/react-pdf",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/react-pdf",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-spring-web",
+      "path": "application-engineering/frontend-frameworks/react-spring-web.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:react-spring-core",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40react-spring%2Fweb",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-three-drei",
+      "path": "application-engineering/game-development/react-three-drei.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:mediapipe-tasks-vision",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:camera-controls",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:cross-env",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:maath",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:three-mesh-bvh",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        },
+        {
+          "target_id": "tech:three-stdlib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-010"
+        },
+        {
+          "target_id": "tech:zustand",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-011"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40react-three%2Fdrei",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40react-three%2Fdrei",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40react-three%2Fdrei",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40react-three%2Fdrei",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/%40react-three%2Fdrei",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-010",
+          "source_url": "https://registry.npmjs.org/%40react-three%2Fdrei",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-011",
+          "source_url": "https://registry.npmjs.org/%40react-three%2Fdrei",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-three-postprocessing",
+      "path": "application-engineering/game-development/react-three-postprocessing.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:maath",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40react-three%2Fpostprocessing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-virtualized",
+      "path": "application-engineering/frontend-frameworks/react-virtualized.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:clsx",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/react-virtualized",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:read-pkg",
+      "path": "foundations/build-systems/read-pkg.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:normalize-package-data",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:type-fest",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/read-pkg",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/read-pkg",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:recast",
+      "path": "application-engineering/backend-frameworks/recast.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:esprima",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/recast",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/recast",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:recharts",
+      "path": "application-engineering/frontend-frameworks/recharts.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:redux-toolkit",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:eventemitter3",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:immer",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:react-redux",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/recharts",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/recharts",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/recharts",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/recharts",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:remark-gfm",
+      "path": "application-engineering/backend-frameworks/remark-gfm.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:remark-parse",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:unified",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/remark-gfm",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/remark-gfm",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:remark-parse",
+      "path": "application-engineering/backend-frameworks/remark-parse.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:mdast-util-from-markdown",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:unified",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/remark-parse",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/remark-parse",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sanity-client",
+      "path": "application-engineering/cms-content-platforms/sanity-client.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:rxjs",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40sanity%2Fclient",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:scalar-api-reference",
+      "path": "application-engineering/api-protocols/scalar-api-reference.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:fuse-js",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:nanoid",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:vue",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:yaml",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40scalar%2Fapi-reference",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40scalar%2Fapi-reference",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40scalar%2Fapi-reference",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40scalar%2Fapi-reference",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:segment-analytics-next",
+      "path": "application-engineering/api-protocols/segment-analytics-next.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:js-cookie",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:node-fetch",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40segment%2Fanalytics-next",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40segment%2Fanalytics-next",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40segment%2Fanalytics-next",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sentry-nextjs",
+      "path": "infrastructure-ops/observability-telemetry/sentry-nextjs.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:opentelemetry-api",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:rollup-plugin-commonjs",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:sentry",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:sentry-react",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:rollup",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40sentry%2Fnextjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40sentry%2Fnextjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40sentry%2Fnextjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40sentry%2Fnextjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/%40sentry%2Fnextjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sentry-react",
+      "path": "infrastructure-ops/observability-telemetry/sentry-react.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:sentry-browser",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40sentry%2Freact",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sharp",
+      "path": "ai-ml/computer-vision/sharp.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:semver",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/sharp",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:shopify-shopify-api",
+      "path": "application-engineering/commerce-platforms/shopify-shopify-api.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:compare-versions",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:jose",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40shopify%2Fshopify-api",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40shopify%2Fshopify-api",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40shopify%2Fshopify-api",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:showdown",
+      "path": "application-engineering/frontend-frameworks/showdown.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:commander",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/showdown",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sinon",
+      "path": "quality-security/testing-frameworks/sinon.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:sinonjs-fake-timers",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/sinon",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:slate-react",
+      "path": "application-engineering/frontend-frameworks/slate-react.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:lodash",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/slate-react",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:socket-io-client",
+      "path": "application-engineering/api-protocols/socket-io-client.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:debug",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/socket.io-client",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sockjs-client",
+      "path": "application-engineering/api-protocols/sockjs-client.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:debug",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/sockjs-client",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:solana-wallet-adapter-base",
+      "path": "application-engineering/api-protocols/solana-wallet-adapter-base.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:eventemitter3",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40solana%2Fwallet-adapter-base",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:stylelint",
+      "path": "quality-security/linting-formatting/stylelint.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:colord",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cosmiconfig",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ignore",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:import-meta-resolve",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:picomatch",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        },
+        {
+          "target_id": "tech:postcss",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-010"
+        },
+        {
+          "target_id": "tech:write-file-atomic",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-011"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/stylelint",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/stylelint",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/stylelint",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/stylelint",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/stylelint",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-010",
+          "source_url": "https://registry.npmjs.org/stylelint",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-011",
+          "source_url": "https://registry.npmjs.org/stylelint",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:supabase-ssr",
+      "path": "application-engineering/auth-identity/supabase-ssr.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:cookie",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40supabase%2Fssr",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:superagent",
+      "path": "application-engineering/api-protocols/superagent.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:debug",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:formidable",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:qs",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/superagent",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/superagent",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/superagent",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:supertest",
+      "path": "quality-security/testing-frameworks/supertest.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:superagent",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/supertest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tedious",
+      "path": "data-systems/relational-databases/tedious.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:azure-identity",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:types-node",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/tedious",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/tedious",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:temporalio-client",
+      "path": "data-systems/messaging-pipelines/temporalio-client.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:grpc-grpc-js",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:uuid",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40temporalio%2Fclient",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40temporalio%2Fclient",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:temporalio-worker",
+      "path": "data-systems/messaging-pipelines/temporalio-worker.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:grpc-grpc-js",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:swc",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:temporalio-client",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:rxjs",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        },
+        {
+          "target_id": "tech:supports-color",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-010"
+        },
+        {
+          "target_id": "tech:webpack",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-011"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40temporalio%2Fworker",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40temporalio%2Fworker",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40temporalio%2Fworker",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/%40temporalio%2Fworker",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-010",
+          "source_url": "https://registry.npmjs.org/%40temporalio%2Fworker",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-011",
+          "source_url": "https://registry.npmjs.org/%40temporalio%2Fworker",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-dom",
+      "path": "quality-security/testing-frameworks/testing-library-dom.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:picocolors",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40testing-library%2Fdom",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-jest-dom",
+      "path": "quality-security/testing-frameworks/testing-library-jest-dom.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:picocolors",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40testing-library%2Fjest-dom",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:three-stdlib",
+      "path": "application-engineering/game-development/three-stdlib.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:draco3d",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/three-stdlib",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:trigger-dev-sdk",
+      "path": "data-systems/messaging-pipelines/trigger-dev-sdk.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:opentelemetry-api",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40trigger.dev%2Fsdk",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ts-jest",
+      "path": "application-engineering/backend-frameworks/ts-jest.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:handlebars",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:semver",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:type-fest",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/ts-jest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/ts-jest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/ts-jest",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:turf-turf",
+      "path": "application-engineering/frontend-frameworks/turf-turf.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40turf%2Fturf",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:typedoc",
+      "path": "developer-tools/docs-authoring/typedoc.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:lunr",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:markdown-it",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:minimatch",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:yaml",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/typedoc",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/typedoc",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/typedoc",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/typedoc",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:typegoose-typegoose",
+      "path": "data-systems/orms-query-builders/typegoose-typegoose.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:lodash",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:semver",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40typegoose%2Ftypegoose",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40typegoose%2Ftypegoose",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40typegoose%2Ftypegoose",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:unenv",
+      "path": "application-engineering/api-protocols/unenv.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:consola",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/unenv",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:uppy-core",
+      "path": "application-engineering/frontend-frameworks/uppy-core.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:classnames",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:lodash",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:nanoid",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:p-queue",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:p-retry",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        },
+        {
+          "target_id": "tech:preact",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-010"
+        },
+        {
+          "target_id": "tech:type-fest",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-011"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40uppy%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40uppy%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40uppy%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40uppy%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/%40uppy%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-010",
+          "source_url": "https://registry.npmjs.org/%40uppy%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-011",
+          "source_url": "https://registry.npmjs.org/%40uppy%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vega-embed",
+      "path": "application-engineering/frontend-frameworks/vega-embed.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:semver",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/vega-embed",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/vega-embed",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vega-lite",
+      "path": "application-engineering/frontend-frameworks/vega-lite.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:tslib",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:yargs",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/vega-lite",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/vega-lite",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:viem",
+      "path": "application-engineering/api-protocols/viem.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ws",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/viem",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:visx-shape",
+      "path": "application-engineering/frontend-frameworks/visx-shape.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:visx-scale",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:classnames",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40visx%2Fshape",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40visx%2Fshape",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wagmi",
+      "path": "application-engineering/api-protocols/wagmi.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:wagmi-core",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/wagmi",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wagmi-core",
+      "path": "application-engineering/api-protocols/wagmi-core.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:eventemitter3",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:zustand",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40wagmi%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40wagmi%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wrap-ansi",
+      "path": "application-engineering/frontend-frameworks/wrap-ansi.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ansi-styles",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:string-width",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/wrap-ansi",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/wrap-ansi",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:xenova-transformers",
+      "path": "ai-ml/ai-sdks-frameworks/xenova-transformers.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:sharp",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40xenova%2Ftransformers",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:xml2js",
+      "path": "application-engineering/api-protocols/xml2js.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:sax",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/xml2js",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:xyflow-react",
+      "path": "application-engineering/frontend-frameworks/xyflow-react.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:zustand",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40xyflow%2Freact",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:yargs",
+      "path": "developer-tools/terminal-shells/yargs.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:cliui",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:string-width",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/yargs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/yargs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:zilliz-milvus2-sdk-node",
+      "path": "data-systems/vector-databases/zilliz-milvus2-sdk-node.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:grpc-grpc-js",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:grpc-proto-loader",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:opentelemetry-api",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:dayjs",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:lru-cache",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        },
+        {
+          "target_id": "tech:protobufjs",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-010"
+        },
+        {
+          "target_id": "tech:winston",
+          "relation": "requires",
+          "status": "unknown",
+          "evidence_id": "ev-011"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-010",
+          "source_url": "https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-011",
+          "source_url": "https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "record_id": "tech:stagehand",
+      "path": "agent-ecosystem/agent-browsers/stagehand.md",
+      "kind": "registry",
+      "field": "relationships",
+      "subfield": "tech:opentelemetry-api",
+      "reason": "unsupported structure: \"relationships\" block is not a sequence"
+    },
+    {
+      "record_id": "tech:stagehand",
+      "path": "agent-ecosystem/agent-browsers/stagehand.md",
+      "kind": "registry",
+      "field": "relationships",
+      "subfield": "tech:zod",
+      "reason": "unsupported structure: \"relationships\" block is not a sequence"
+    },
+    {
+      "record_id": "tech:stagehand",
+      "path": "agent-ecosystem/agent-browsers/stagehand.md",
+      "kind": "registry",
+      "reason": "no applicable fields (no relationship edges could be appended)"
+    }
+  ],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 165,
+    "applied_records": 164,
+    "applied_fields": 0,
+    "applied_edges": 342,
+    "skipped_edges": 2,
+    "skipped_entries": 3,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 0
+  }
+}

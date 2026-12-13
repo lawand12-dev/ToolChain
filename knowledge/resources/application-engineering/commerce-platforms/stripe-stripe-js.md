@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.5.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "10.5.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2020-02-19"}, {major: "2", status: "unknown", released_at: "2023-08-07"}, {major: "3", status: "unknown", released_at: "2024-02-12"}, {major: "4", status: "unknown", released_at: "2024-06-17"}, {major: "5", status: "unknown", released_at: "2024-11-18"}, {major: "6", status: "unknown", released_at: "2025-03-10"}, {major: "7", status: "unknown", released_at: "2025-04-01"}, {major: "8", status: "unknown", released_at: "2025-10-01"}, {major: "9", status: "unknown", released_at: "2026-03-26"}, {major: "10", status: "current", released_at: "2026-10-01"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Stripe.js loader for Stripe payment elements in the browser."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @stripe/stripe-js version 10.5.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@stripe%2fstripe-js", "source_tier": "tier2_registry_advisory", "version_scope": "10.5.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 22,077,585 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@stripe/stripe-js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @stripe/stripe-js module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40stripe%2Fstripe-js","source_tier":"tier2_registry_advisory","version_scope":"10.5.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:stripe-stripe-js: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40stripe%2Fstripe-js).'
+    source_url: https://registry.npmjs.org/%40stripe%2Fstripe-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "@stripe/stripe-js"
   install_command: "npm install @stripe/stripe-js"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: rado-stripe
+  type: unknown
 ---
 
 # Stripe.js

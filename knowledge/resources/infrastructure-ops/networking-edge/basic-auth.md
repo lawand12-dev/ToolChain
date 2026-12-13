@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 29,646,324 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/basic-auth", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/basic-auth", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms basic-auth module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/basic-auth","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:basic-auth: maintainer.name, maintainer.type (source: https://registry.npmjs.org/basic-auth).'
+    source_url: https://registry.npmjs.org/basic-auth
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +57,9 @@ spec:
   package_name: "basic-auth"
   install_command: "npm install basic-auth"
   module_formats: ["esm"]
+maintainer:
+  name: ulisesgascon
+  type: unknown
 ---
 
 # basic-auth

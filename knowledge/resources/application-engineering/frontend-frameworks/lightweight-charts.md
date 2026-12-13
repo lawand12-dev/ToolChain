@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.4.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.4.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2019-07-08"}, {major: "2", status: "unknown", released_at: "2020-02-25"}, {major: "3", status: "unknown", released_at: "2020-06-11"}, {major: "4", status: "unknown", released_at: "2023-02-08"}, {major: "5", status: "current", released_at: "2025-01-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: TradingView lightweight financial charting library for the web."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists lightweight-charts version 5.4.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/lightweight-charts", "source_tier": "tier2_registry_advisory", "version_scope": "5.4.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,825,957 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/lightweight-charts", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms lightweight-charts module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lightweight-charts","source_tier":"tier2_registry_advisory","version_scope":"5.4.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lightweight-charts: maintainer.name, maintainer.type (source: https://registry.npmjs.org/lightweight-charts).'
+    source_url: https://registry.npmjs.org/lightweight-charts
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "lightweight-charts"
   install_command: "npm install lightweight-charts"
   module_formats: ["esm"]
+maintainer:
+  name: tradingview-admin
+  type: unknown
 ---
 
 # Lightweight Charts

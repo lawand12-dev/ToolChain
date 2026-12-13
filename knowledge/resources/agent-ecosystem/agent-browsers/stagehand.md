@@ -56,7 +56,19 @@ versions:
   scheme: semver
   latest_stable: "4.5.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2024-10-29"
+    - major: '2'
+      status: unknown
+      released_at: "2025-03-31"
+    - major: '3'
+      status: unknown
+      released_at: "2025-10-29"
+    - major: '4'
+      status: current
+      released_at: "2026-08-10"
 fit:
   use_when:
   - statement: Your TypeScript agent must perform web actions or extraction described in natural language instead of hand-written selectors for every step.

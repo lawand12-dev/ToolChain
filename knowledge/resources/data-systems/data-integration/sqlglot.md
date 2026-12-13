@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 30.40.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "30.40.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "30.40.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-03-18"}, {major: "1", status: "unknown", released_at: "2021-07-24"}, {major: "2", status: "unknown", released_at: "2022-04-21"}, {major: "3", status: "unknown", released_at: "2022-06-24"}, {major: "4", status: "unknown", released_at: "2022-07-12"}, {major: "5", status: "unknown", released_at: "2022-08-24"}, {major: "6", status: "unknown", released_at: "2022-09-06"}, {major: "7", status: "unknown", released_at: "2022-10-12"}, {major: "8", status: "unknown", released_at: "2022-10-17"}, {major: "9", status: "unknown", released_at: "2022-10-20"}, {major: "10", status: "unknown", released_at: "2022-11-08"}, {major: "11", status: "unknown", released_at: "2023-02-08"}, {major: "12", status: "unknown", released_at: "2023-05-04"}, {major: "13", status: "unknown", released_at: "2023-05-15"}, {major: "14", status: "unknown", released_at: "2023-05-24"}, {major: "15", status: "unknown", released_at: "2023-06-02"}, {major: "16", status: "unknown", released_at: "2023-06-12"}, {major: "17", status: "unknown", released_at: "2023-07-04"}, {major: "18", status: "unknown", released_at: "2023-08-29"}, {major: "19", status: "unknown", released_at: "2023-10-30"}, {major: "20", status: "unknown", released_at: "2023-12-07"}, {major: "21", status: "unknown", released_at: "2024-02-07"}, {major: "22", status: "unknown", released_at: "2024-02-26"}, {major: "23", status: "unknown", released_at: "2024-03-18"}, {major: "24", status: "unknown", released_at: "2024-05-21"}, {major: "25", status: "unknown", released_at: "2024-06-05"}, {major: "26", status: "unknown", released_at: "2024-12-10"}, {major: "27", status: "unknown", released_at: "2025-07-07"}, {major: "28", status: "unknown", released_at: "2025-11-17"}, {major: "29", status: "unknown", released_at: "2026-02-23"}, {major: "30", status: "current", released_at: "2026-03-16"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: An easily customizable SQL parser and transpiler."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists sqlglot version 30.40.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/sqlglot/json", "source_tier": "tier2_registry_advisory", "version_scope": "30.40.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 104,246,454 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/sqlglot", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms sqlglot module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/sqlglot/json","source_tier":"tier2_registry_advisory","version_scope":"30.40.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sqlglot: versions.tracked_majors (source: https://pypi.org/pypi/sqlglot/json).'
+    source_url: https://pypi.org/pypi/sqlglot/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:sqlglot: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/tobymao/sqlglot).'
+    source_url: https://github.com/tobymao/sqlglot
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "sqlglot"
   install_command: "pip install sqlglot"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: tobymao
+  type: unknown
+  url: https://github.com/tobymao
 ---
 
 # sqlglot

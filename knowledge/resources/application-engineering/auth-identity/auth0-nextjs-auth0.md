@@ -40,6 +40,22 @@ fit:
 relationships:
   - {"target_id": "tech:auth0", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The repository describes this package as the Next.js SDK for signing in with Auth0.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:nextjs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The SDK is built for Next.js applications, as shown by its Next.js SDK description and topics.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: tech:jose
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:oauth4webapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:openid-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:swr
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @auth0/nextjs-auth0 version 4.34.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@auth0%2fnextjs-auth0", "source_tier": "tier2_registry_advisory", "version_scope": "4.34.0", "observed_at": "2026-12-12"}
@@ -47,6 +63,36 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40auth0%2Fnextjs-auth0", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "integrates_with tie to tech:auth0 documented: The repository describes this package as the Next.js SDK for signing in with Auth0.", "source_url": "https://github.com/auth0/nextjs-auth0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms @auth0/nextjs-auth0 module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40auth0%2Fnextjs-auth0","source_tier":"tier2_registry_advisory","version_scope":"4.34.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:auth0-nextjs-auth0: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40auth0%2Fnextjs-auth0).'
+    source_url: https://registry.npmjs.org/%40auth0%2Fnextjs-auth0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:jose for tech:auth0-nextjs-auth0: npm registry dependencies of @auth0/nextjs-auth0@4.34.0: ^6.1.0 (source: https://registry.npmjs.org/%40auth0%2Fnextjs-auth0).'
+    source_url: https://registry.npmjs.org/%40auth0%2Fnextjs-auth0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:oauth4webapi for tech:auth0-nextjs-auth0: npm registry dependencies of @auth0/nextjs-auth0@4.34.0: ^3.8.2 (source: https://registry.npmjs.org/%40auth0%2Fnextjs-auth0).'
+    source_url: https://registry.npmjs.org/%40auth0%2Fnextjs-auth0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:openid-client for tech:auth0-nextjs-auth0: npm registry dependencies of @auth0/nextjs-auth0@4.34.0: ^6.8.0 (source: https://registry.npmjs.org/%40auth0%2Fnextjs-auth0).'
+    source_url: https://registry.npmjs.org/%40auth0%2Fnextjs-auth0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:swr for tech:auth0-nextjs-auth0: npm registry dependencies of @auth0/nextjs-auth0@4.34.0: ^2.2.5 (source: https://registry.npmjs.org/%40auth0%2Fnextjs-auth0).'
+    source_url: https://registry.npmjs.org/%40auth0%2Fnextjs-auth0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +100,9 @@ spec:
   package_name: "@auth0/nextjs-auth0"
   install_command: "npm install @auth0/nextjs-auth0"
   module_formats: ["esm"]
+maintainer:
+  name: auth0-oss
+  type: unknown
 ---
 
 # @auth0/nextjs-auth0

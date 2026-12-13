@@ -18,7 +18,7 @@ external_ids:
 links:
   official_site: "https://aider.chat"
   documentation: "https://aider.chat/docs/leaderboards/"
-  repository: null
+  repository: https://github.com/Aider-AI/aider
   changelog: "https://github.com/Aider-AI/aider/releases"
 license:
   spdx: "Apache-2.0"
@@ -61,6 +61,12 @@ evidence:
   - {id: "ev-001", claim: "The official Aider-AI/aider repository publishes Aider and its polyglot benchmark under the Apache-2.0 licence.", source_url: "https://github.com/Aider-AI/aider", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Aider leaderboards documentation describes the polyglot benchmark, scoring, and model results across languages.", source_url: "https://aider.chat/docs/leaderboards/", source_tier: "tier1_official_primary", version_scope: "current docs", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms Aider-AI/aider latest stable version 0.86.0 (accessed 2026-12-12).","source_url":"https://github.com/Aider-AI/aider/releases/tag/v0.86.0","source_tier":"tier2_registry_advisory","version_scope":"0.86.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:aider-polyglot-benchmark: links.repository (source: https://github.com/Aider-AI/aider).'
+    source_url: https://github.com/Aider-AI/aider
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable release, exercise count, and exact benchmark runner commands were not pinned for this record on 2026-12-11; cite the harness version you ran."
 spec:

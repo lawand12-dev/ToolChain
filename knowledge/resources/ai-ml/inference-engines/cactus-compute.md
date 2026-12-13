@@ -44,9 +44,18 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 4.3.1
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2026-07-09"
+    - major: '3'
+      status: unknown
+      released_at: "2026-11-05"
+    - major: '4'
+      status: current
+      released_at: "2026-11-05"
 fit:
   use_when:
     - statement: "You need text, voice, or vision inference running locally on phones, wearables, or other consumer devices with no data leaving the device."
@@ -92,6 +101,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cactus-compute: versions.latest_stable (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable PyPI version was not pinned here; check PyPI/releases before budgeting an upgrade."
 spec:

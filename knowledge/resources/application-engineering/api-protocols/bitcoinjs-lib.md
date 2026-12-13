@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.0.5", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.0.5", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-09-27"}, {major: "1", status: "unknown", released_at: "2014-07-02"}, {major: "2", status: "unknown", released_at: "2015-09-20"}, {major: "3", status: "unknown", released_at: "2017-04-19"}, {major: "4", status: "unknown", released_at: "2018-07-26"}, {major: "5", status: "unknown", released_at: "2019-04-05"}, {major: "6", status: "unknown", released_at: "2021-11-12"}, {major: "7", status: "current", released_at: "2025-10-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: BitcoinJS library for Bitcoin keys addresses and transactions."
@@ -37,12 +37,28 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:valibot
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists bitcoinjs-lib version 7.0.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/bitcoinjs-lib", "source_tier": "tier2_registry_advisory", "version_scope": "7.0.5", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,143,616 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/bitcoinjs-lib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms bitcoinjs-lib module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/bitcoinjs-lib","source_tier":"tier2_registry_advisory","version_scope":"7.0.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:bitcoinjs-lib: maintainer.name, maintainer.type (source: https://registry.npmjs.org/bitcoinjs-lib).'
+    source_url: https://registry.npmjs.org/bitcoinjs-lib
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:valibot for tech:bitcoinjs-lib: npm registry dependencies of bitcoinjs-lib@7.0.5: ^1.2.0 (source: https://registry.npmjs.org/bitcoinjs-lib).'
+    source_url: https://registry.npmjs.org/bitcoinjs-lib
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +66,9 @@ spec:
   package_name: "bitcoinjs-lib"
   install_command: "npm install bitcoinjs-lib"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: fanatid
+  type: unknown
 ---
 
 # BitcoinJS

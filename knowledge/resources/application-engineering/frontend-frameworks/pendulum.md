@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.3.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.3.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-07-04"}, {major: "1", status: "unknown", released_at: "2017-01-17"}, {major: "2", status: "unknown", released_at: "2018-05-08"}, {major: "3", status: "current", released_at: "2023-12-16"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Pythonic datetime library replacing pytz with simpler timezone handling and parsing."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pendulum version 3.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pendulum/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 58,729,071 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/pendulum", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms pendulum module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pendulum/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pendulum: versions.tracked_majors (source: https://pypi.org/pypi/pendulum/json).'
+    source_url: https://pypi.org/pypi/pendulum/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:pendulum: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-pendulum/pendulum).'
+    source_url: https://github.com/python-pendulum/pendulum
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "pendulum"
   install_command: "pip install pendulum"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: python-pendulum
+  type: company
+  url: https://github.com/python-pendulum
 ---
 
 # Pendulum

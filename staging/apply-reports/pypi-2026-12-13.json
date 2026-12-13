@@ -1,0 +1,1598 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/pypi-docs/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [
+    "versions.tracked_majors",
+    "versions.latest_stable"
+  ],
+  "applied": [
+    {
+      "record_id": "tech:aiocache",
+      "path": "data-systems/caching-kv/aiocache.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Manuel Miranda"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://pypi.org/pypi/aiocache/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:aiohttp-retry",
+      "path": "application-engineering/api-protocols/aiohttp-retry.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Dmitry Inyutin"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://pypi.org/pypi/aiohttp-retry/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:amqp",
+      "path": "data-systems/messaging-pipelines/amqp.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Barry Pederson"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://pypi.org/pypi/amqp/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:anndata",
+      "path": "data-systems/data-integration/anndata.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Philipp Angerer, Alex Wolf, Isaac Virshup, Sergei Rybakov, Ilan Gold"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://pypi.org/pypi/anndata/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:antlr4-python3-runtime",
+      "path": "application-engineering/backend-frameworks/antlr4-python3-runtime.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Terence Parr, Sam Harwell"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://pypi.org/pypi/antlr4-python3-runtime/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:argcomplete",
+      "path": "developer-tools/terminal-shells/argcomplete.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Andrey Kislyuk"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://pypi.org/pypi/argcomplete/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:asgiref",
+      "path": "application-engineering/backend-frameworks/asgiref.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Django Software Foundation"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://pypi.org/pypi/asgiref/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:asttokens",
+      "path": "quality-security/static-analysis-typing/asttokens.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Dmitry Sagalovskiy, Grist Labs"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://pypi.org/pypi/asttokens/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:async-timeout",
+      "path": "application-engineering/backend-frameworks/async-timeout.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Andrew Svetlov <andrew.svetlov@gmail.com>"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://pypi.org/pypi/async-timeout/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:awswrangler",
+      "path": "infrastructure-ops/cloud-hosting/awswrangler.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Amazon Web Services"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://pypi.org/pypi/awswrangler/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:backoff",
+      "path": "application-engineering/api-protocols/backoff.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Bob Green"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://pypi.org/pypi/backoff/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:billiard",
+      "path": "application-engineering/backend-frameworks/billiard.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "R Oudkerk / Python Software Foundation"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/billiard/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:bleach",
+      "path": "quality-security/appsec-scanning/bleach.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Will Kahn-Greene"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://pypi.org/pypi/bleach/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:blinker",
+      "path": "application-engineering/backend-frameworks/blinker.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Jason Kirtland"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/blinker/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:boolean-py",
+      "path": "application-engineering/backend-frameworks/boolean-py.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Sebastian Kraemer"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://pypi.org/pypi/boolean-py/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:boto3",
+      "path": "infrastructure-ops/cloud-hosting/boto3.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Amazon Web Services"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://pypi.org/pypi/boto3/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:brotli",
+      "path": "application-engineering/backend-frameworks/brotli.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "The Brotli Authors"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://pypi.org/pypi/brotli/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cachecontrol",
+      "path": "data-systems/caching-kv/cachecontrol.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Eric Larson, Frost Ming, William Woodruff"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/cachecontrol/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cartopy",
+      "path": "data-systems/data-integration/cartopy.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "UK Met Office"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/Cartopy/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:ccxt",
+      "path": "application-engineering/api-protocols/ccxt.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/ccxt/ccxt/wiki"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/ccxt/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cellpose",
+      "path": "ai-ml/computer-vision/cellpose.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Marius Pachitariu and Carsen Stringer"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/cellpose/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:chardet",
+      "path": "application-engineering/api-protocols/chardet.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Ian Cordasco"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/chardet/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:click-plugins",
+      "path": "developer-tools/terminal-shells/click-plugins.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Kevin Wurster, Sean Gillies"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/click-plugins/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:clickhouse-connect",
+      "path": "data-systems/relational-databases/clickhouse-connect.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "ClickHouse Inc."
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/clickhouse-connect/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:clickhouse-driver",
+      "path": "data-systems/relational-databases/clickhouse-driver.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Konstantin Lebedev"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/clickhouse-driver/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:colorlog",
+      "path": "infrastructure-ops/observability-telemetry/colorlog.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Sam Clements"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/colorlog/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:contextily",
+      "path": "data-systems/data-integration/contextily.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "contextily contributors"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/contextily/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cyclopts",
+      "path": "developer-tools/terminal-shells/cyclopts.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Brian Pugh"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/cyclopts/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dacite",
+      "path": "application-engineering/backend-frameworks/dacite.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Konrad Hałas"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/dacite/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:datasets",
+      "path": "ai-ml/ai-sdks-frameworks/datasets.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "HuggingFace Inc."
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://pypi.org/pypi/datasets/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:defusedxml",
+      "path": "application-engineering/api-protocols/defusedxml.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Christian Heimes"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/defusedxml/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dendropy",
+      "path": "ai-ml/ai-sdks-frameworks/dendropy.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Jeet Sukumaran, Mark T. Holder, and Matthew Andres Moreno"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/DendroPy/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:deprecation",
+      "path": "application-engineering/backend-frameworks/deprecation.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Brian Curtin"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/deprecation/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dill",
+      "path": "application-engineering/backend-frameworks/dill.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Mike McKerns"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/dill/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:discord-py",
+      "path": "application-engineering/realtime-communication/discord-py.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Rapptz"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/discord.py/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:distlib",
+      "path": "application-engineering/backend-frameworks/distlib.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Vinay Sajip"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/distlib/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:distro",
+      "path": "application-engineering/api-protocols/distro.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Nir Cohen"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/distro/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dj-database-url",
+      "path": "data-systems/orms-query-builders/dj-database-url.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Jazzband community"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/dj-database-url/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dnspython",
+      "path": "application-engineering/backend-frameworks/dnspython.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Bob Halley"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/dnspython/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:docopt",
+      "path": "developer-tools/terminal-shells/docopt.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Vladimir Keleshev"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/docopt/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:email-validator",
+      "path": "application-engineering/auth-identity/email-validator.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Joshua Tauberer"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/email-validator/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:ete3",
+      "path": "ai-ml/ai-sdks-frameworks/ete3.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Jaime Huerta-Cepas"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/ete3/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:exchange-calendars",
+      "path": "ai-ml/ai-sdks-frameworks/exchange-calendars.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/gerrymanoim/exchange_calendars/tree/master/docs"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Gerry Manoim"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/exchange_calendars/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:execnet",
+      "path": "application-engineering/api-protocols/execnet.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "holger krekel and others"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/execnet/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:fastjsonschema",
+      "path": "application-engineering/api-protocols/fastjsonschema.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Michal Horejsek"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/fastjsonschema/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:fiona",
+      "path": "data-systems/data-integration/fiona.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Sean Gillies"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/fiona/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:flatbuffers",
+      "path": "application-engineering/api-protocols/flatbuffers.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Derek Bailey"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://pypi.org/pypi/flatbuffers/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:folium",
+      "path": "data-systems/data-integration/folium.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "Rob Story"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/folium/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:requests",
+      "path": "application-engineering/api-protocols/requests.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://requests.readthedocs.io/"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/requests/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "record_id": "tech:accelerate",
+      "path": "ai-ml/fine-tuning-training/accelerate.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:aiobotocore",
+      "path": "infrastructure-ops/cloud-hosting/aiobotocore.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:aiofile",
+      "path": "application-engineering/backend-frameworks/aiofile.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:aiofiles",
+      "path": "application-engineering/backend-frameworks/aiofiles.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:aiomysql",
+      "path": "data-systems/relational-databases/aiomysql.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:aiosqlite",
+      "path": "data-systems/relational-databases/aiosqlite.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:anyio",
+      "path": "application-engineering/backend-frameworks/anyio.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:argon2-cffi",
+      "path": "application-engineering/auth-identity/argon2-cffi.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:arq",
+      "path": "data-systems/messaging-pipelines/arq.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:astropy",
+      "path": "ai-ml/ai-sdks-frameworks/astropy.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:asyncpg",
+      "path": "data-systems/relational-databases/asyncpg.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:attrs",
+      "path": "application-engineering/api-protocols/attrs.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:av",
+      "path": "ai-ml/multimodal-generation/av.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:azure-core",
+      "path": "infrastructure-ops/cloud-hosting/azure-core.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:bcrypt",
+      "path": "application-engineering/auth-identity/bcrypt.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:beartype",
+      "path": "quality-security/static-analysis-typing/beartype.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:beautifulsoup4",
+      "path": "application-engineering/backend-frameworks/beautifulsoup4.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:biopython",
+      "path": "ai-ml/ai-sdks-frameworks/biopython.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:bracex",
+      "path": "application-engineering/backend-frameworks/bracex.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:cachetools",
+      "path": "data-systems/caching-kv/cachetools.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:cactus-compute",
+      "path": "ai-ml/inference-engines/cactus-compute.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:caio",
+      "path": "application-engineering/backend-frameworks/caio.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:cattrs",
+      "path": "application-engineering/backend-frameworks/cattrs.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:cbor2",
+      "path": "application-engineering/api-protocols/cbor2.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:click",
+      "path": "developer-tools/terminal-shells/click.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:cloudpickle",
+      "path": "ai-ml/ai-sdks-frameworks/cloudpickle.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:colorama",
+      "path": "developer-tools/terminal-shells/colorama.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:confluent-kafka",
+      "path": "data-systems/messaging-pipelines/confluent-kafka.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:croniter",
+      "path": "data-systems/messaging-pipelines/croniter.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:cryptography",
+      "path": "quality-security/appsec-scanning/cryptography.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:cssselect2",
+      "path": "application-engineering/api-protocols/cssselect2.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:curl-cffi",
+      "path": "application-engineering/api-protocols/curl-cffi.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:daft",
+      "path": "data-systems/stream-processing/daft.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:dask",
+      "path": "data-systems/data-integration/dask.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:databricks-sdk",
+      "path": "infrastructure-ops/cloud-hosting/databricks-sdk.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:decorator",
+      "path": "application-engineering/backend-frameworks/decorator.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:deepdiff",
+      "path": "quality-security/testing-frameworks/deepdiff.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:deltalake",
+      "path": "data-systems/lakehouse-formats/deltalake.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:deprecated",
+      "path": "application-engineering/backend-frameworks/deprecated.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:dlt",
+      "path": "data-systems/data-integration/dlt.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:docstring-parser",
+      "path": "developer-tools/docs-authoring/docstring-parser.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:docutils",
+      "path": "developer-tools/docs-authoring/docutils.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:durationpy",
+      "path": "application-engineering/backend-frameworks/durationpy.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:fake-useragent",
+      "path": "application-engineering/backend-frameworks/fake-useragent.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:faster-whisper",
+      "path": "ai-ml/speech-audio-ai/faster-whisper.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:filelock",
+      "path": "application-engineering/backend-frameworks/filelock.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:fire",
+      "path": "developer-tools/terminal-shells/fire.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:flask-sqlalchemy",
+      "path": "data-systems/orms-query-builders/flask-sqlalchemy.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:kokoro",
+      "path": "ai-ml/speech-audio-ai/kokoro.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:parler-tts",
+      "path": "ai-ml/speech-audio-ai/parler-tts.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    },
+    {
+      "record_id": "tech:sherpa-onnx",
+      "path": "ai-ml/speech-audio-ai/sherpa-onnx.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=0, conflicts=0, invalid=0, user-skipped=0)"
+    }
+  ],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 100,
+    "applied_records": 49,
+    "applied_fields": 97,
+    "skipped_entries": 51,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 49
+  }
+}

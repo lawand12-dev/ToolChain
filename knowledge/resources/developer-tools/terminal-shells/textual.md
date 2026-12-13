@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 8.2.8 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "8.2.8", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "8.2.8", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-06-03"}, {major: "1", status: "unknown", released_at: "2024-12-12"}, {major: "2", status: "unknown", released_at: "2025-02-16"}, {major: "3", status: "unknown", released_at: "2025-03-27"}, {major: "4", status: "unknown", released_at: "2025-07-12"}, {major: "5", status: "unknown", released_at: "2025-07-25"}, {major: "6", status: "unknown", released_at: "2025-08-31"}, {major: "7", status: "unknown", released_at: "2026-01-03"}, {major: "8", status: "current", released_at: "2026-02-16"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: TUI framework for building rich terminal user interfaces in Python."
@@ -42,8 +42,17 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists textual version 8.2.8 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/textual/json", "source_tier": "tier2_registry_advisory", "version_scope": "8.2.8", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 59,357,772 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/textual", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:textual: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/textual/json).'
+    source_url: https://pypi.org/pypi/textual/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: Will McGugan
+  type: unknown
 ---
 
 # Textual

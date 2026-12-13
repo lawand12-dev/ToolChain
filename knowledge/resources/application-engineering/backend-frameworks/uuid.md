@@ -47,6 +47,12 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (14) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/uuid", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "alternative_to tie to tech:nanoid documented: UUID generates RFC-compliant identifiers across RFC9562 versions, while nanoid generates tiny secure URL-friendly unique string identifiers.", "source_url": "https://github.com/uuidjs/uuid", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms uuid module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/uuid","source_tier":"tier2_registry_advisory","version_scope":"14.0.3","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:uuid: maintainer.name, maintainer.type (source: https://registry.npmjs.org/uuid).'
+    source_url: https://registry.npmjs.org/uuid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +60,9 @@ spec:
   package_name: "uuid"
   install_command: "npm install uuid"
   module_formats: ["esm"]
+maintainer:
+  name: broofa
+  type: unknown
 ---
 
 # uuid

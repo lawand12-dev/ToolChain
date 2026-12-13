@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.14.34 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.14.34", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.14.34", lts: null, tracked_majors: [{major: "3", status: "current", released_at: "2023-12-01"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Headless UI for virtualizing scrollable elements in React."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @tanstack/react-virtual version 3.14.34 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@tanstack%2freact-virtual", "source_tier": "tier2_registry_advisory", "version_scope": "3.14.34", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 49,900,815 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@tanstack/react-virtual", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @tanstack/react-virtual module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40tanstack%2Freact-virtual","source_tier":"tier2_registry_advisory","version_scope":"3.14.34","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tanstack-react-virtual: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40tanstack%2Freact-virtual).'
+    source_url: https://registry.npmjs.org/%40tanstack%2Freact-virtual
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "@tanstack/react-virtual"
   install_command: "npm install @tanstack/react-virtual"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: tannerlinsley
+  type: unknown
 ---
 
 # @tanstack/react-virtual

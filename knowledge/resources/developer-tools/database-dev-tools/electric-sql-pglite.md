@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 0.6.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.6.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.6.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2024-03-05"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: PGlite is a WASM Postgres build packaged into a TypeScript client library that enables you to run Postgres in the browser, Node.js and Bun, with no need to install any other dependencies."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 46,689,743 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@electric-sql/pglite", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:postgresql documented: PGlite is a WASM Postgres build that runs Postgres in the browser, Node.js, Bun and Deno with no other dependencies to install.", "source_url": "https://github.com/electric-sql/pglite", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @electric-sql/pglite module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40electric-sql%2Fpglite","source_tier":"tier2_registry_advisory","version_scope":"0.6.3","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:electric-sql-pglite: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40electric-sql%2Fpglite).'
+    source_url: https://registry.npmjs.org/%40electric-sql%2Fpglite
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +59,9 @@ spec:
   package_name: "@electric-sql/pglite"
   install_command: "npm install @electric-sql/pglite"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: thruflo
+  type: unknown
 ---
 
 # @electric-sql/pglite

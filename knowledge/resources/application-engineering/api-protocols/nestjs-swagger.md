@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 12.1.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "12.1.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "12.1.3", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2017-10-01"}, {major: "2", status: "unknown", released_at: "2018-05-13"}, {major: "3", status: "unknown", released_at: "2019-03-18"}, {major: "4", status: "unknown", released_at: "2019-12-03"}, {major: "5", status: "unknown", released_at: "2021-07-08"}, {major: "6", status: "unknown", released_at: "2022-07-08"}, {major: "7", status: "unknown", released_at: "2023-06-16"}, {major: "8", status: "unknown", released_at: "2024-10-28"}, {major: "11", status: "unknown", released_at: "2025-01-16"}, {major: "12", status: "current", released_at: "2026-08-27"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: OpenAPI for NestJS: generate the API document from controllers and decorators, serve Swagger UI, and derive request types with mapped types."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 12,865,706 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@nestjs%2Fswagger", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "requires tie to tech:nestjs documented: @nestjs/swagger is described as the OpenAPI Swagger module for the Nest framework.", "source_url": "https://github.com/nestjs/swagger", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @nestjs/swagger module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40nestjs%2Fswagger","source_tier":"tier2_registry_advisory","version_scope":"12.1.3","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:nestjs-swagger: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40nestjs%2Fswagger).'
+    source_url: https://registry.npmjs.org/%40nestjs%2Fswagger
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +59,9 @@ spec:
   package_name: "@nestjs/swagger"
   install_command: "npm install @nestjs/swagger"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: nestjscore
+  type: unknown
 ---
 
 # @nestjs/swagger

@@ -21,6 +21,16 @@ pricing:
   summary: "Hosted service with a free tier; exact current limits and paid-plan prices were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free tier with basic Pages features and limited usage limits.
+    - name: Pro
+      price_usd_month: 25
+      summary: Pro tier at $25 per month (billed monthly) offering enhanced Pages performance and higher limits.
+    - name: Business
+      price_usd_month: 250
+      summary: Business tier at $250 per month (billed monthly) providing enterprise-grade Pages capabilities and priority support.
 platforms: ["cloud", "browser"]
 languages: ["JavaScript", "TypeScript"]
 software_status:
@@ -57,6 +67,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Cloudflare Pages documentation covers deploying front-end applications from Git, preview deployments, custom domains and Pages Functions.", source_url: "https://developers.cloudflare.com/pages/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Pages site describes Pages as a platform for building and deploying front-end applications on the Cloudflare network.", source_url: "https://pages.cloudflare.com/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: context draft applied to tech:cloudflare-pages: pricing.tiers (source: https://www.cloudflare.com/plans/).'
+    source_url: https://www.cloudflare.com/plans/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable release is not pinned for this rolling hosted service (null); build images and limits change without a version number."
   - "Exact free-tier limits and paid-plan pricing were not pinned in this revision; confirm on the live pricing page before budgeting."

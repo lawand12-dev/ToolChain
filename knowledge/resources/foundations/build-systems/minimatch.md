@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.0.12 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "11.0.12", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "11.0.12", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-07-16"}, {major: "1", status: "unknown", released_at: "2014-07-28"}, {major: "2", status: "unknown", released_at: "2014-12-01"}, {major: "3", status: "unknown", released_at: "2015-09-27"}, {major: "4", status: "unknown", released_at: "2022-02-13"}, {major: "5", status: "unknown", released_at: "2022-02-15"}, {major: "6", status: "unknown", released_at: "2023-01-14"}, {major: "7", status: "unknown", released_at: "2023-02-20"}, {major: "8", status: "unknown", released_at: "2023-04-02"}, {major: "9", status: "unknown", released_at: "2023-04-09"}, {major: "10", status: "unknown", released_at: "2024-07-08"}, {major: "11", status: "current", released_at: "2026-10-27"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Glob-style pattern matching for strings against minimatch expressions."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 1,068,904,537 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/minimatch", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:glob documented: minimatch is a JavaScript glob-pattern matcher for brace expansion and globstar matching without file-system traversal, unlike the glob library which matches files.", "source_url": "https://github.com/isaacs/minimatch", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms minimatch module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/minimatch","source_tier":"tier2_registry_advisory","version_scope":"11.0.12","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:minimatch: maintainer.name, maintainer.type (source: https://registry.npmjs.org/minimatch).'
+    source_url: https://registry.npmjs.org/minimatch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "minimatch"
   install_command: "npm install minimatch"
   module_formats: ["esm"]
+maintainer:
+  name: isaacs
+  type: unknown
 ---
 
 # minimatch

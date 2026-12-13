@@ -58,7 +58,13 @@ versions:
   scheme: semver
   latest_stable: 0.6.2
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-11-21"
+    - major: '2025'
+      status: current
+      released_at: "2025-01-14"
 fit:
   use_when:
   - statement: Your agent needs to query, describe, and create/write SQLite tables in a local database file.

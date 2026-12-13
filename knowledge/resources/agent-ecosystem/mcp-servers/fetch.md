@@ -57,7 +57,16 @@ versions:
   latest_stable: "2026.12.11"
   recommended_version: "2026.12.11"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-11-22"
+    - major: '2025'
+      status: unknown
+      released_at: "2025-01-14"
+    - major: '2026'
+      status: current
+      released_at: "2026-06-04"
 fit:
   use_when:
   - statement: Your agent needs page content as markdown and your client has no fetch tool.

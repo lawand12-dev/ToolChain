@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.0.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "15.0.3", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2014-12-19"}, {major: "3", status: "unknown", released_at: "2015-01-04"}, {major: "4", status: "unknown", released_at: "2015-03-12"}, {major: "5", status: "unknown", released_at: "2015-10-05"}, {major: "6", status: "unknown", released_at: "2016-02-10"}, {major: "7", status: "unknown", released_at: "2016-06-22"}, {major: "8", status: "unknown", released_at: "2016-09-16"}, {major: "9", status: "unknown", released_at: "2019-07-09"}, {major: "10", status: "unknown", released_at: "2019-09-10"}, {major: "11", status: "unknown", released_at: "2020-05-19"}, {major: "12", status: "unknown", released_at: "2020-10-14"}, {major: "13", status: "unknown", released_at: "2022-04-22"}, {major: "14", status: "unknown", released_at: "2023-12-08"}, {major: "15", status: "current", released_at: "2026-07-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Markdown-it - modern pluggable markdown parser."
@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists markdown-it version 15.0.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/markdown-it", "source_tier": "tier2_registry_advisory", "version_scope": "15.0.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 43,854,437 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/markdown-it", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms markdown-it module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/markdown-it","source_tier":"tier2_registry_advisory","version_scope":"15.0.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:markdown-it: maintainer.name, maintainer.type (source: https://registry.npmjs.org/markdown-it).'
+    source_url: https://registry.npmjs.org/markdown-it
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +57,9 @@ spec:
   package_name: "markdown-it"
   install_command: "npm install markdown-it"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: vitaly
+  type: unknown
 ---
 
 # markdown-it

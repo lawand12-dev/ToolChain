@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "25.3.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '24'
+      status: current
+      released_at: "2024-06-11"
+    - major: '25'
+      status: unknown
+      released_at: "2025-12-16"
 fit:
   use_when:
     - {statement: "Building enterprise Java business applications with Vaadin Flow server-side views and typed server-to-component binding.", evidence_ids: ["ev-002"]}
@@ -60,6 +66,12 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms vaadin/web-components latest stable version 25.3.9 (accessed 2026-12-12).","source_url":"https://github.com/vaadin/web-components/releases/tag/v25.3.9","source_tier":"tier2_registry_advisory","version_scope":"25.3.9","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Pricing page: Free forever $0 per developer/month, open source (Apache 2.0) free for commercial use; Pro plan shown with 30-day trial and no Pro amount in highlights. (accessed 2026-12-12).", "source_url": "https://vaadin.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Registry metadata (npm) lists Apache-2.0 for this package (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@vaadin%2Freact-components", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:vaadin: versions.tracked_majors (source: https://registry.npmjs.org/%40vaadin%2Freact-components).'
+    source_url: https://registry.npmjs.org/%40vaadin%2Freact-components
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Vaadin releases."
   - "Per-component licence boundaries between core and commercial Vaadin components were not verified in this revision."

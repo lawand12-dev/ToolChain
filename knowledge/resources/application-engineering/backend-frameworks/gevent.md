@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.9.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "26.9.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2009-07-20"}, {major: "1", status: "unknown", released_at: "2013-11-26"}, {major: "20", status: "unknown", released_at: "2020-04-22"}, {major: "21", status: "unknown", released_at: "2021-01-15"}, {major: "22", status: "unknown", released_at: "2022-10-08"}, {major: "23", status: "unknown", released_at: "2023-07-11"}, {major: "24", status: "unknown", released_at: "2024-02-14"}, {major: "25", status: "unknown", released_at: "2025-04-17"}, {major: "26", status: "current", released_at: "2026-04-08"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Coroutine-based network library."
@@ -51,6 +51,12 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/gevent/gevent/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: LICENSE file is the MIT License text (permission granted free of charge to deal in the Software without restriction), per official repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/gevent/gevent/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms gevent module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/gevent/json","source_tier":"tier2_registry_advisory","version_scope":"26.9.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:gevent: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/gevent/json).'
+    source_url: https://pypi.org/pypi/gevent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +65,9 @@ spec:
   package_name: "gevent"
   install_command: "pip install gevent"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Jason Madden
+  type: unknown
 ---
 
 # gevent

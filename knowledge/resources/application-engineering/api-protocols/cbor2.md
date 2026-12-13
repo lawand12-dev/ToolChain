@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 6.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.3.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.3.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2016-06-08"}, {major: "2", status: "unknown", released_at: "2016-06-10"}, {major: "3", status: "unknown", released_at: "2016-07-03"}, {major: "4", status: "unknown", released_at: "2017-04-24"}, {major: "5", status: "unknown", released_at: "2020-01-20"}, {major: "6", status: "current", released_at: "2026-04-28"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: CBOR (de)serializer with extensive tag support."
@@ -44,6 +44,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists cbor2 version 6.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/cbor2/json", "source_tier": "tier2_registry_advisory", "version_scope": "6.3.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 75,191,191 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/cbor2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms cbor2 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cbor2/json","source_tier":"tier2_registry_advisory","version_scope":"6.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cbor2: versions.tracked_majors (source: https://pypi.org/pypi/cbor2/json).'
+    source_url: https://pypi.org/pypi/cbor2/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:cbor2: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/agronholm/cbor2).'
+    source_url: https://github.com/agronholm/cbor2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +63,10 @@ spec:
   package_name: "cbor2"
   install_command: "pip install cbor2"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: agronholm
+  type: unknown
+  url: https://github.com/agronholm
 ---
 
 # cbor2

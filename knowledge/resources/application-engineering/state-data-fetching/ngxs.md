@@ -35,7 +35,28 @@ versions:
   scheme: "semver"
   latest_stable: "22.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2018-03-27"
+    - major: '3'
+      status: unknown
+      released_at: "2018-05-04"
+    - major: '18'
+      status: unknown
+      released_at: "2024-06-10"
+    - major: '19'
+      status: unknown
+      released_at: "2024-12-03"
+    - major: '20'
+      status: unknown
+      released_at: "2025-06-16"
+    - major: '21'
+      status: unknown
+      released_at: "2025-12-17"
+    - major: '22'
+      status: current
+      released_at: "2026-07-01"
 fit:
   use_when:
     - {statement: "Your Angular app wants actions, state slices, and selectors with RxJS streams.", evidence_ids: ["ev-002"]}
@@ -48,6 +69,10 @@ fit:
 relationships:
   - {target_id: "tech:angular", relation: "works_with", status: "verified", conditions: "NGXS is an Angular state library integrated with Angular DI and RxJS.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:ngrx", relation: "alternative_to", status: "conditional", conditions: "NgRx provides Redux-style actions and effects with more boilerplate; NGXS uses state classes and streams.", evidence_ids: ["ev-002"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -58,6 +83,18 @@ evidence:
   - {id: "ev-001", claim: "The ngxs/store repository distributes NGXS under the MIT License.", source_url: "https://github.com/ngxs/store", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official NGXS site describes actions, state, selectors, and plugins for Angular state management.", source_url: "https://www.ngxs.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @ngxs/store latest stable version 22.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@ngxs%2fstore","source_tier":"tier2_registry_advisory","version_scope":"22.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ngxs: versions.tracked_majors (source: https://registry.npmjs.org/%40ngxs%2Fstore).'
+    source_url: https://registry.npmjs.org/%40ngxs%2Fstore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:ngxs: npm registry dependencies of @ngxs/store@22.0.0: ^2.3.0 (source: https://registry.npmjs.org/%40ngxs%2Fstore).'
+    source_url: https://registry.npmjs.org/%40ngxs%2Fstore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable NGXS version was not verified in this revision; check official NGXS releases."
   - "Exact @ngxs/store version per Angular major was not pinned in this revision; check the installed Angular major."

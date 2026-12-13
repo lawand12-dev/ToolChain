@@ -49,6 +49,12 @@ evidence:
   - {"id": "ev-005", "claim": "Tracked majors (15) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/glob", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-006", "claim": "Tracked majors (15) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/glob", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-007","claim":"npm registry confirms glob module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/glob","source_tier":"tier2_registry_advisory","version_scope":"15.0.3","observed_at":"2026-12-12"}
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:glob: maintainer.name, maintainer.type (source: https://registry.npmjs.org/glob).'
+    source_url: https://registry.npmjs.org/glob
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -56,6 +62,9 @@ spec:
   package_name: "glob"
   install_command: "npm install glob"
   module_formats: ["esm"]
+maintainer:
+  name: isaacs
+  type: unknown
 ---
 
 # glob

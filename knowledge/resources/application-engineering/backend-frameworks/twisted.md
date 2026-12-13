@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.10.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.10.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "26.10.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: null}, {major: "2", status: "unknown", released_at: "2005-10-11"}, {major: "8", status: "unknown", released_at: null}, {major: "9", status: "unknown", released_at: "2010-03-05"}, {major: "10", status: "unknown", released_at: "2010-03-05"}, {major: "11", status: "unknown", released_at: "2011-04-03"}, {major: "12", status: "unknown", released_at: "2012-02-11"}, {major: "13", status: "unknown", released_at: "2013-04-03"}, {major: "14", status: "unknown", released_at: "2014-05-12"}, {major: "15", status: "unknown", released_at: "2015-01-30"}, {major: "16", status: "unknown", released_at: "2016-03-15"}, {major: "17", status: "unknown", released_at: "2017-02-11"}, {major: "18", status: "unknown", released_at: "2018-04-29"}, {major: "19", status: "unknown", released_at: "2019-04-10"}, {major: "20", status: "unknown", released_at: "2020-03-20"}, {major: "21", status: "unknown", released_at: "2021-02-28"}, {major: "22", status: "unknown", released_at: "2022-02-07"}, {major: "23", status: "unknown", released_at: "2023-08-28"}, {major: "24", status: "unknown", released_at: "2024-03-01"}, {major: "25", status: "unknown", released_at: "2025-06-07"}, {major: "26", status: "current", released_at: "2026-05-11"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: An asynchronous networking framework written in Python."
@@ -42,8 +42,24 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists Twisted version 26.10.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/Twisted/json", "source_tier": "tier2_registry_advisory", "version_scope": "26.10.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 13,662,914 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/twisted", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:twisted: versions.tracked_majors (source: https://pypi.org/pypi/Twisted/json).'
+    source_url: https://pypi.org/pypi/Twisted/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:twisted: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/twisted/twisted).'
+    source_url: https://github.com/twisted/twisted
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: twisted
+  type: company
+  url: https://github.com/twisted
 ---
 
 # Twisted

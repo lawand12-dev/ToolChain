@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 2,677,535 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@auth0%2Fauth0-react", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40auth0%2Fauth0-react", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @auth0/auth0-react module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40auth0%2Fauth0-react","source_tier":"tier2_registry_advisory","version_scope":"2.31.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:auth0-auth0-react: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40auth0%2Fauth0-react).'
+    source_url: https://registry.npmjs.org/%40auth0%2Fauth0-react
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +57,9 @@ spec:
   package_name: "@auth0/auth0-react"
   install_command: "npm install @auth0/auth0-react"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: auth0-oss
+  type: unknown
 ---
 
 # Auth0 React SDK

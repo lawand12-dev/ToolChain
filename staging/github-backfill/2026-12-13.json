@@ -1,0 +1,5551 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "GitHub API (api.github.com)",
+  "generated_by": "scripts/draft-github-backfill.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 400,
+    "selected": 400,
+    "succeeded": 320,
+    "failed": 80,
+    "stopped_early_rate_limit": false,
+    "drafted": {
+      "license_spdx": 1,
+      "maintainer": 319
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 400,
+      "selected": 400,
+      "succeeded": 320,
+      "failed": 80,
+      "stopped_early_rate_limit": false,
+      "drafted": {
+        "license_spdx": 1,
+        "maintainer": 319
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:11ty-eleventy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/11ty/buildawesome",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "11ty",
+            "type": "company",
+            "url": "https://github.com/11ty"
+          },
+          "evidence_note": "GitHub repository owner for 11ty/buildawesome: 11ty (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiobotocore",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/aio-libs/aiobotocore",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "aio-libs",
+            "type": "company",
+            "url": "https://github.com/aio-libs"
+          },
+          "evidence_note": "GitHub repository owner for aio-libs/aiobotocore: aio-libs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiofile",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mosquito/aiofile",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "mosquito",
+            "type": "unknown",
+            "url": "https://github.com/mosquito"
+          },
+          "evidence_note": "GitHub repository owner for mosquito/aiofile: mosquito (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiofiles",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Tinche/aiofiles",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Tinche",
+            "type": "unknown",
+            "url": "https://github.com/Tinche"
+          },
+          "evidence_note": "GitHub repository owner for Tinche/aiofiles: Tinche (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiogram",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/aiogram/aiogram",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "aiogram",
+            "type": "company",
+            "url": "https://github.com/aiogram"
+          },
+          "evidence_note": "GitHub repository owner for aiogram/aiogram: aiogram (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiomysql",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/aio-libs/aiomysql",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "aio-libs",
+            "type": "company",
+            "url": "https://github.com/aio-libs"
+          },
+          "evidence_note": "GitHub repository owner for aio-libs/aiomysql: aio-libs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiosqlite",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/omnilib/aiosqlite",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "omnilib",
+            "type": "company",
+            "url": "https://github.com/omnilib"
+          },
+          "evidence_note": "GitHub repository owner for omnilib/aiosqlite: omnilib (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ajv-formats",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ajv-validator/ajv-formats",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "ajv-validator",
+            "type": "company",
+            "url": "https://github.com/ajv-validator"
+          },
+          "evidence_note": "GitHub repository owner for ajv-validator/ajv-formats: ajv-validator (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:alembic",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sqlalchemy/alembic",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "sqlalchemy",
+            "type": "company",
+            "url": "https://github.com/sqlalchemy"
+          },
+          "evidence_note": "GitHub repository owner for sqlalchemy/alembic: sqlalchemy (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:angular-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/angular/angular-cli",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "angular",
+            "type": "company",
+            "url": "https://github.com/angular"
+          },
+          "evidence_note": "GitHub repository owner for angular/angular-cli: angular (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:anyio",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/agronholm/anyio",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "agronholm",
+            "type": "unknown",
+            "url": "https://github.com/agronholm"
+          },
+          "evidence_note": "GitHub repository owner for agronholm/anyio: agronholm (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:argon2-cffi",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/hynek/argon2-cffi",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "hynek",
+            "type": "unknown",
+            "url": "https://github.com/hynek"
+          },
+          "evidence_note": "GitHub repository owner for hynek/argon2-cffi: hynek (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:arq",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-arq/arq",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-arq",
+            "type": "company",
+            "url": "https://github.com/python-arq"
+          },
+          "evidence_note": "GitHub repository owner for python-arq/arq: python-arq (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:artillery",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/artilleryio/artillery",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "artilleryio",
+            "type": "company",
+            "url": "https://github.com/artilleryio"
+          },
+          "evidence_note": "GitHub repository owner for artilleryio/artillery: artilleryio (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:astropy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/astropy/astropy",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "astropy",
+            "type": "company",
+            "url": "https://github.com/astropy"
+          },
+          "evidence_note": "GitHub repository owner for astropy/astropy: astropy (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:asyncpg",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/MagicStack/asyncpg",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "MagicStack",
+            "type": "company",
+            "url": "https://github.com/MagicStack"
+          },
+          "evidence_note": "GitHub repository owner for MagicStack/asyncpg: MagicStack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:autoprefixer",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/postcss/autoprefixer",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "postcss",
+            "type": "company",
+            "url": "https://github.com/postcss"
+          },
+          "evidence_note": "GitHub repository owner for postcss/autoprefixer: postcss (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:av",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/PyAV-Org/PyAV",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "PyAV-Org",
+            "type": "company",
+            "url": "https://github.com/PyAV-Org"
+          },
+          "evidence_note": "GitHub repository owner for PyAV-Org/PyAV: PyAV-Org (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:azure-core",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Azure/azure-sdk-for-python",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Azure",
+            "type": "company",
+            "url": "https://github.com/Azure"
+          },
+          "evidence_note": "GitHub repository owner for Azure/azure-sdk-for-python: Azure (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:babel-loader",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/babel/babel-loader",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "babel",
+            "type": "company",
+            "url": "https://github.com/babel"
+          },
+          "evidence_note": "GitHub repository owner for babel/babel-loader: babel (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:bcrypt",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pyca/bcrypt",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pyca",
+            "type": "company",
+            "url": "https://github.com/pyca"
+          },
+          "evidence_note": "GitHub repository owner for pyca/bcrypt: pyca (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:beartype",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/beartype/beartype",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "beartype",
+            "type": "company",
+            "url": "https://github.com/beartype"
+          },
+          "evidence_note": "GitHub repository owner for beartype/beartype: beartype (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:biopython",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/biopython/biopython",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "biopython",
+            "type": "company",
+            "url": "https://github.com/biopython"
+          },
+          "evidence_note": "GitHub repository owner for biopython/biopython: biopython (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:bracex",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/facelessuser/bracex",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "facelessuser",
+            "type": "unknown",
+            "url": "https://github.com/facelessuser"
+          },
+          "evidence_note": "GitHub repository owner for facelessuser/bracex: facelessuser (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:bufbuild-protoc-gen-es",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/bufbuild/protobuf-es",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "bufbuild",
+            "type": "company",
+            "url": "https://github.com/bufbuild"
+          },
+          "evidence_note": "GitHub repository owner for bufbuild/protobuf-es: bufbuild (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:build",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pypa/build",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pypa",
+            "type": "company",
+            "url": "https://github.com/pypa"
+          },
+          "evidence_note": "GitHub repository owner for pypa/build: pypa (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cachetools",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tkem/cachetools",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "tkem",
+            "type": "unknown",
+            "url": "https://github.com/tkem"
+          },
+          "evidence_note": "GitHub repository owner for tkem/cachetools: tkem (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:caio",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mosquito/caio",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "mosquito",
+            "type": "unknown",
+            "url": "https://github.com/mosquito"
+          },
+          "evidence_note": "GitHub repository owner for mosquito/caio: mosquito (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cassandra-driver",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/apache/cassandra-nodejs-driver",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "apache",
+            "type": "company",
+            "url": "https://github.com/apache"
+          },
+          "evidence_note": "GitHub repository owner for apache/cassandra-nodejs-driver: apache (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cattrs",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-attrs/cattrs",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-attrs",
+            "type": "company",
+            "url": "https://github.com/python-attrs"
+          },
+          "evidence_note": "GitHub repository owner for python-attrs/cattrs: python-attrs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cbor2",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/agronholm/cbor2",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "agronholm",
+            "type": "unknown",
+            "url": "https://github.com/agronholm"
+          },
+          "evidence_note": "GitHub repository owner for agronholm/cbor2: agronholm (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ccxt",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ccxt/ccxt",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "ccxt",
+            "type": "company",
+            "url": "https://github.com/ccxt"
+          },
+          "evidence_note": "GitHub repository owner for ccxt/ccxt: ccxt (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:chokidar",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/paulmillr/chokidar",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "paulmillr",
+            "type": "unknown",
+            "url": "https://github.com/paulmillr"
+          },
+          "evidence_note": "GitHub repository owner for paulmillr/chokidar: paulmillr (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:chromatic",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/chromaui/chromatic-cli",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "chromaui",
+            "type": "company",
+            "url": "https://github.com/chromaui"
+          },
+          "evidence_note": "GitHub repository owner for chromaui/chromatic-cli: chromaui (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:click",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pallets/click",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pallets",
+            "type": "company",
+            "url": "https://github.com/pallets"
+          },
+          "evidence_note": "GitHub repository owner for pallets/click: pallets (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cloudflare-workers-types",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/cloudflare/workerd",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "cloudflare",
+            "type": "company",
+            "url": "https://github.com/cloudflare"
+          },
+          "evidence_note": "GitHub repository owner for cloudflare/workerd: cloudflare (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cloudpickle",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/cloudpipe/cloudpickle",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "cloudpipe",
+            "type": "company",
+            "url": "https://github.com/cloudpipe"
+          },
+          "evidence_note": "GitHub repository owner for cloudpipe/cloudpickle: cloudpipe (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:colorama",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tartley/colorama",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "tartley",
+            "type": "unknown",
+            "url": "https://github.com/tartley"
+          },
+          "evidence_note": "GitHub repository owner for tartley/colorama: tartley (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:commitizen",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/commitizen/cz-cli",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "commitizen",
+            "type": "company",
+            "url": "https://github.com/commitizen"
+          },
+          "evidence_note": "GitHub repository owner for commitizen/cz-cli: commitizen (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:commitlint-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/conventional-changelog/commitlint",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "conventional-changelog",
+            "type": "company",
+            "url": "https://github.com/conventional-changelog"
+          },
+          "evidence_note": "GitHub repository owner for conventional-changelog/commitlint: conventional-changelog (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:compression",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/expressjs/compression",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "expressjs",
+            "type": "company",
+            "url": "https://github.com/expressjs"
+          },
+          "evidence_note": "GitHub repository owner for expressjs/compression: expressjs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:concurrently",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/open-cli-tools/concurrently",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "open-cli-tools",
+            "type": "company",
+            "url": "https://github.com/open-cli-tools"
+          },
+          "evidence_note": "GitHub repository owner for open-cli-tools/concurrently: open-cli-tools (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:confluent-kafka",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/confluentinc/confluent-kafka-python",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "confluentinc",
+            "type": "company",
+            "url": "https://github.com/confluentinc"
+          },
+          "evidence_note": "GitHub repository owner for confluentinc/confluent-kafka-python: confluentinc (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cookie-parser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/expressjs/cookie-parser",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "expressjs",
+            "type": "company",
+            "url": "https://github.com/expressjs"
+          },
+          "evidence_note": "GitHub repository owner for expressjs/cookie-parser: expressjs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:copy-webpack-plugin",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/copy-webpack-plugin",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/copy-webpack-plugin: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:croniter",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pallets-eco/croniter",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pallets-eco",
+            "type": "company",
+            "url": "https://github.com/pallets-eco"
+          },
+          "evidence_note": "GitHub repository owner for pallets-eco/croniter: pallets-eco (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cross-env",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/kentcdodds/cross-env",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "kentcdodds",
+            "type": "unknown",
+            "url": "https://github.com/kentcdodds"
+          },
+          "evidence_note": "GitHub repository owner for kentcdodds/cross-env: kentcdodds (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cryptography",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pyca/cryptography",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pyca",
+            "type": "company",
+            "url": "https://github.com/pyca"
+          },
+          "evidence_note": "GitHub repository owner for pyca/cryptography: pyca (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cspell",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/streetsidesoftware/cspell",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "streetsidesoftware",
+            "type": "company",
+            "url": "https://github.com/streetsidesoftware"
+          },
+          "evidence_note": "GitHub repository owner for streetsidesoftware/cspell: streetsidesoftware (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:css-loader",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/css-loader",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/css-loader: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cssnano",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/cssnano/cssnano",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "cssnano",
+            "type": "company",
+            "url": "https://github.com/cssnano"
+          },
+          "evidence_note": "GitHub repository owner for cssnano/cssnano: cssnano (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cssselect2",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Kozea/cssselect2",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Kozea",
+            "type": "company",
+            "url": "https://github.com/Kozea"
+          },
+          "evidence_note": "GitHub repository owner for Kozea/cssselect2: Kozea (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:curl-cffi",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/lexiforest/curl_cffi",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "lexiforest",
+            "type": "unknown",
+            "url": "https://github.com/lexiforest"
+          },
+          "evidence_note": "GitHub repository owner for lexiforest/curl_cffi: lexiforest (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:daft",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Eventual-Inc/Daft",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Eventual-Inc",
+            "type": "company",
+            "url": "https://github.com/Eventual-Inc"
+          },
+          "evidence_note": "GitHub repository owner for Eventual-Inc/Daft: Eventual-Inc (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:dask",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/dask/dask",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "dask",
+            "type": "company",
+            "url": "https://github.com/dask"
+          },
+          "evidence_note": "GitHub repository owner for dask/dask: dask (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:decorator",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/micheles/decorator",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "micheles",
+            "type": "unknown",
+            "url": "https://github.com/micheles"
+          },
+          "evidence_note": "GitHub repository owner for micheles/decorator: micheles (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:deepdiff",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/qlustered/deepdiff",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "qlustered",
+            "type": "company",
+            "url": "https://github.com/qlustered"
+          },
+          "evidence_note": "GitHub repository owner for qlustered/deepdiff: qlustered (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:degit",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Rich-Harris/degit",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Rich-Harris",
+            "type": "unknown",
+            "url": "https://github.com/Rich-Harris"
+          },
+          "evidence_note": "GitHub repository owner for Rich-Harris/degit: Rich-Harris (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:deltalake",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/delta-io/delta-rs",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "delta-io",
+            "type": "company",
+            "url": "https://github.com/delta-io"
+          },
+          "evidence_note": "GitHub repository owner for delta-io/delta-rs: delta-io (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:depcheck",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/depcheck/depcheck",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "depcheck",
+            "type": "company",
+            "url": "https://github.com/depcheck"
+          },
+          "evidence_note": "GitHub repository owner for depcheck/depcheck: depcheck (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:dependency-cruiser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sverweij/dependency-cruiser",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "sverweij",
+            "type": "unknown",
+            "url": "https://github.com/sverweij"
+          },
+          "evidence_note": "GitHub repository owner for sverweij/dependency-cruiser: sverweij (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:deprecated",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/laurent-laporte-pro/deprecated",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "laurent-laporte-pro",
+            "type": "unknown",
+            "url": "https://github.com/laurent-laporte-pro"
+          },
+          "evidence_note": "GitHub repository owner for laurent-laporte-pro/deprecated: laurent-laporte-pro (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:devtools-protocol",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ChromeDevTools/devtools-protocol",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "ChromeDevTools",
+            "type": "company",
+            "url": "https://github.com/ChromeDevTools"
+          },
+          "evidence_note": "GitHub repository owner for ChromeDevTools/devtools-protocol: ChromeDevTools (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:djangorestframework",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/encode/django-rest-framework",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "encode",
+            "type": "company",
+            "url": "https://github.com/encode"
+          },
+          "evidence_note": "GitHub repository owner for encode/django-rest-framework: encode (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:dlt",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/dlt-hub/dlt",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "dlt-hub",
+            "type": "company",
+            "url": "https://github.com/dlt-hub"
+          },
+          "evidence_note": "GitHub repository owner for dlt-hub/dlt: dlt-hub (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:docstring-parser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/rr-/docstring_parser",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "rr-",
+            "type": "unknown",
+            "url": "https://github.com/rr-"
+          },
+          "evidence_note": "GitHub repository owner for rr-/docstring_parser: rr- (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:doctoc",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/thlorenz/doctoc",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "thlorenz",
+            "type": "unknown",
+            "url": "https://github.com/thlorenz"
+          },
+          "evidence_note": "GitHub repository owner for thlorenz/doctoc: thlorenz (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:dprint",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/dprint/dprint",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "dprint",
+            "type": "company",
+            "url": "https://github.com/dprint"
+          },
+          "evidence_note": "GitHub repository owner for dprint/dprint: dprint (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:draft-js",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/facebookarchive/draft-js",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "facebookarchive",
+            "type": "company",
+            "url": "https://github.com/facebookarchive"
+          },
+          "evidence_note": "GitHub repository owner for facebook/draft-js: facebookarchive (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:durationpy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/icholy/durationpy",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "icholy",
+            "type": "unknown",
+            "url": "https://github.com/icholy"
+          },
+          "evidence_note": "GitHub repository owner for icholy/durationpy: icholy (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eas-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/expo/eas-cli",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "expo",
+            "type": "company",
+            "url": "https://github.com/expo"
+          },
+          "evidence_note": "GitHub repository owner for expo/eas-cli: expo (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:electron-builder",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/electron-userland/electron-builder",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "electron-userland",
+            "type": "company",
+            "url": "https://github.com/electron-userland"
+          },
+          "evidence_note": "GitHub repository owner for electron-userland/electron-builder: electron-userland (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:enhanced-resolve",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/enhanced-resolve",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/enhanced-resolve: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:escape-html",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/component/escape-html",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "component",
+            "type": "company",
+            "url": "https://github.com/component"
+          },
+          "evidence_note": "GitHub repository owner for component/escape-html: component (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-config-airbnb",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/airbnb/javascript",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "airbnb",
+            "type": "company",
+            "url": "https://github.com/airbnb"
+          },
+          "evidence_note": "GitHub repository owner for airbnb/javascript: airbnb (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-import",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/import-js/eslint-plugin-import",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "import-js",
+            "type": "company",
+            "url": "https://github.com/import-js"
+          },
+          "evidence_note": "GitHub repository owner for import-js/eslint-plugin-import: import-js (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-n",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/eslint-community/eslint-plugin-n",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "eslint-community",
+            "type": "company",
+            "url": "https://github.com/eslint-community"
+          },
+          "evidence_note": "GitHub repository owner for eslint-community/eslint-plugin-n: eslint-community (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-promise",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/eslint-community/eslint-plugin-promise",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "eslint-community",
+            "type": "company",
+            "url": "https://github.com/eslint-community"
+          },
+          "evidence_note": "GitHub repository owner for eslint-community/eslint-plugin-promise: eslint-community (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-react",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jsx-eslint/eslint-plugin-react",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jsx-eslint",
+            "type": "company",
+            "url": "https://github.com/jsx-eslint"
+          },
+          "evidence_note": "GitHub repository owner for jsx-eslint/eslint-plugin-react: jsx-eslint (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-security",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/eslint-community/eslint-plugin-security",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "eslint-community",
+            "type": "company",
+            "url": "https://github.com/eslint-community"
+          },
+          "evidence_note": "GitHub repository owner for eslint-community/eslint-plugin-security: eslint-community (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-sonarjs",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/SonarSource/SonarJS",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "SonarSource",
+            "type": "company",
+            "url": "https://github.com/SonarSource"
+          },
+          "evidence_note": "GitHub repository owner for SonarSource/SonarJS: SonarSource (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-svelte",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sveltejs/eslint-plugin-svelte",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "sveltejs",
+            "type": "company",
+            "url": "https://github.com/sveltejs"
+          },
+          "evidence_note": "GitHub repository owner for sveltejs/eslint-plugin-svelte: sveltejs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-tailwindcss",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/francoismassart/eslint-plugin-tailwindcss",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "francoismassart",
+            "type": "unknown",
+            "url": "https://github.com/francoismassart"
+          },
+          "evidence_note": "GitHub repository owner for francoismassart/eslint-plugin-tailwindcss: francoismassart (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-unicorn",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sindresorhus/eslint-plugin-unicorn",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "sindresorhus",
+            "type": "unknown",
+            "url": "https://github.com/sindresorhus"
+          },
+          "evidence_note": "GitHub repository owner for sindresorhus/eslint-plugin-unicorn: sindresorhus (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-vue",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/vuejs/eslint-plugin-vue",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "vuejs",
+            "type": "company",
+            "url": "https://github.com/vuejs"
+          },
+          "evidence_note": "GitHub repository owner for vuejs/eslint-plugin-vue: vuejs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:express-session",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/expressjs/session",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "expressjs",
+            "type": "company",
+            "url": "https://github.com/expressjs"
+          },
+          "evidence_note": "GitHub repository owner for expressjs/session: expressjs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fake-useragent",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/fake-useragent/fake-useragent",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "fake-useragent",
+            "type": "company",
+            "url": "https://github.com/fake-useragent"
+          },
+          "evidence_note": "GitHub repository owner for fake-useragent/fake-useragent: fake-useragent (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:filelock",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tox-dev/filelock",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "tox-dev",
+            "type": "company",
+            "url": "https://github.com/tox-dev"
+          },
+          "evidence_note": "GitHub repository owner for tox-dev/filelock: tox-dev (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fire",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/google/python-fire",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "google",
+            "type": "company",
+            "url": "https://github.com/google"
+          },
+          "evidence_note": "GitHub repository owner for google/python-fire: google (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:firebase-tools",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/firebase/firebase-tools",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "firebase",
+            "type": "company",
+            "url": "https://github.com/firebase"
+          },
+          "evidence_note": "GitHub repository owner for firebase/firebase-tools: firebase (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:flask-sqlalchemy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pallets-eco/flask-sqlalchemy",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pallets-eco",
+            "type": "company",
+            "url": "https://github.com/pallets-eco"
+          },
+          "evidence_note": "GitHub repository owner for pallets-eco/flask-sqlalchemy: pallets-eco (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fsspec",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/fsspec/filesystem_spec",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "fsspec",
+            "type": "company",
+            "url": "https://github.com/fsspec"
+          },
+          "evidence_note": "GitHub repository owner for fsspec/filesystem_spec: fsspec (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:gh-pages",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tschaub/gh-pages",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "tschaub",
+            "type": "unknown",
+            "url": "https://github.com/tschaub"
+          },
+          "evidence_note": "GitHub repository owner for tschaub/gh-pages: tschaub (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:giget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/unjs/giget",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "unjs",
+            "type": "company",
+            "url": "https://github.com/unjs"
+          },
+          "evidence_note": "GitHub repository owner for unjs/giget: unjs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:gitpython",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/gitpython-developers/GitPython",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "gitpython-developers",
+            "type": "company",
+            "url": "https://github.com/gitpython-developers"
+          },
+          "evidence_note": "GitHub repository owner for gitpython-developers/GitPython: gitpython-developers (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:greenlet",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-greenlet/greenlet",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-greenlet",
+            "type": "company",
+            "url": "https://github.com/python-greenlet"
+          },
+          "evidence_note": "GitHub repository owner for python-greenlet/greenlet: python-greenlet (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:griffelib",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mkdocstrings/griffe",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "mkdocstrings",
+            "type": "company",
+            "url": "https://github.com/mkdocstrings"
+          },
+          "evidence_note": "GitHub repository owner for mkdocstrings/griffe: mkdocstrings (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:gunicorn",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/benoitc/gunicorn",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "benoitc",
+            "type": "unknown",
+            "url": "https://github.com/benoitc"
+          },
+          "evidence_note": "GitHub repository owner for benoitc/gunicorn: benoitc (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:h2",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-hyper/h2",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-hyper",
+            "type": "company",
+            "url": "https://github.com/python-hyper"
+          },
+          "evidence_note": "GitHub repository owner for python-hyper/h2: python-hyper (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:h3",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/uber/h3-py",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "uber",
+            "type": "company",
+            "url": "https://github.com/uber"
+          },
+          "evidence_note": "GitHub repository owner for uber/h3-py: uber (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:h5py",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/h5py/h5py",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "h5py",
+            "type": "company",
+            "url": "https://github.com/h5py"
+          },
+          "evidence_note": "GitHub repository owner for h5py/h5py: h5py (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hatchling",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pypa/hatch",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pypa",
+            "type": "company",
+            "url": "https://github.com/pypa"
+          },
+          "evidence_note": "GitHub repository owner for pypa/hatch: pypa (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hpack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-hyper/hpack",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-hyper",
+            "type": "company",
+            "url": "https://github.com/python-hyper"
+          },
+          "evidence_note": "GitHub repository owner for python-hyper/hpack: python-hyper (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:html-webpack-plugin",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jantimon/html-webpack-plugin",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jantimon",
+            "type": "unknown",
+            "url": "https://github.com/jantimon"
+          },
+          "evidence_note": "GitHub repository owner for jantimon/html-webpack-plugin: jantimon (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:htmlhint",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/htmlhint/HTMLHint",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "htmlhint",
+            "type": "company",
+            "url": "https://github.com/htmlhint"
+          },
+          "evidence_note": "GitHub repository owner for htmlhint/HTMLHint: htmlhint (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:httpcore",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/encode/httpcore",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "encode",
+            "type": "company",
+            "url": "https://github.com/encode"
+          },
+          "evidence_note": "GitHub repository owner for encode/httpcore: encode (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:httptools",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/MagicStack/httptools",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "MagicStack",
+            "type": "company",
+            "url": "https://github.com/MagicStack"
+          },
+          "evidence_note": "GitHub repository owner for MagicStack/httptools: MagicStack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:httpx-sse",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/florimondmanca/httpx-sse",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "florimondmanca",
+            "type": "unknown",
+            "url": "https://github.com/florimondmanca"
+          },
+          "evidence_note": "GitHub repository owner for florimondmanca/httpx-sse: florimondmanca (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:huey",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/coleifer/huey",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "coleifer",
+            "type": "unknown",
+            "url": "https://github.com/coleifer"
+          },
+          "evidence_note": "GitHub repository owner for coleifer/huey: coleifer (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:husky",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/typicode/husky",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "typicode",
+            "type": "unknown",
+            "url": "https://github.com/typicode"
+          },
+          "evidence_note": "GitHub repository owner for typicode/husky: typicode (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hygen",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jondot/hygen",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jondot",
+            "type": "unknown",
+            "url": "https://github.com/jondot"
+          },
+          "evidence_note": "GitHub repository owner for jondot/hygen: jondot (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hyperframe",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-hyper/hyperframe",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-hyper",
+            "type": "company",
+            "url": "https://github.com/python-hyper"
+          },
+          "evidence_note": "GitHub repository owner for python-hyper/hyperframe: python-hyper (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ignore",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/kaelzhang/node-ignore",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "kaelzhang",
+            "type": "unknown",
+            "url": "https://github.com/kaelzhang"
+          },
+          "evidence_note": "GitHub repository owner for kaelzhang/node-ignore: kaelzhang (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:importlib-metadata",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python/importlib_metadata",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python",
+            "type": "company",
+            "url": "https://github.com/python"
+          },
+          "evidence_note": "GitHub repository owner for python/importlib_metadata: python (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:importlib-resources",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python/importlib_resources",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python",
+            "type": "company",
+            "url": "https://github.com/python"
+          },
+          "evidence_note": "GitHub repository owner for python/importlib_resources: python (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:invoke",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pyinvoke/invoke",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pyinvoke",
+            "type": "company",
+            "url": "https://github.com/pyinvoke"
+          },
+          "evidence_note": "GitHub repository owner for pyinvoke/invoke: pyinvoke (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:isomorphic-git",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/isomorphic-git/isomorphic-git",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "isomorphic-git",
+            "type": "company",
+            "url": "https://github.com/isomorphic-git"
+          },
+          "evidence_note": "GitHub repository owner for isomorphic-git/isomorphic-git: isomorphic-git (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:itemloaders",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/scrapy/itemloaders",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "scrapy",
+            "type": "company",
+            "url": "https://github.com/scrapy"
+          },
+          "evidence_note": "GitHub repository owner for scrapy/itemloaders: scrapy (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:itsdangerous",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pallets/itsdangerous",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pallets",
+            "type": "company",
+            "url": "https://github.com/pallets"
+          },
+          "evidence_note": "GitHub repository owner for pallets/itsdangerous: pallets (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jest-extended",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jest-community/jest-extended",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jest-community",
+            "type": "company",
+            "url": "https://github.com/jest-community"
+          },
+          "evidence_note": "GitHub repository owner for jest-community/jest-extended: jest-community (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jinja2",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pallets/jinja",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pallets",
+            "type": "company",
+            "url": "https://github.com/pallets"
+          },
+          "evidence_note": "GitHub repository owner for pallets/jinja: pallets (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:joblib",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/joblib/joblib",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "joblib",
+            "type": "company",
+            "url": "https://github.com/joblib"
+          },
+          "evidence_note": "GitHub repository owner for joblib/joblib: joblib (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jshint",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jshint/jshint",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jshint",
+            "type": "company",
+            "url": "https://github.com/jshint"
+          },
+          "evidence_note": "GitHub repository owner for jshint/jshint: jshint (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jsonpath-ng",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jsonpath-ng/jsonpath-ng",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jsonpath-ng",
+            "type": "company",
+            "url": "https://github.com/jsonpath-ng"
+          },
+          "evidence_note": "GitHub repository owner for jsonpath-ng/jsonpath-ng: jsonpath-ng (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jsonref",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/gazpachoking/jsonref",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "gazpachoking",
+            "type": "unknown",
+            "url": "https://github.com/gazpachoking"
+          },
+          "evidence_note": "GitHub repository owner for gazpachoking/jsonref: gazpachoking (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jsonschema",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-jsonschema/jsonschema",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-jsonschema",
+            "type": "company",
+            "url": "https://github.com/python-jsonschema"
+          },
+          "evidence_note": "GitHub repository owner for python-jsonschema/jsonschema: python-jsonschema (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:kafka-python",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/dpkp/kafka-python",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "dpkp",
+            "type": "unknown",
+            "url": "https://github.com/dpkp"
+          },
+          "evidence_note": "GitHub repository owner for dpkp/kafka-python: dpkp (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:karma",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/karma-runner/karma",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "karma-runner",
+            "type": "company",
+            "url": "https://github.com/karma-runner"
+          },
+          "evidence_note": "GitHub repository owner for karma-runner/karma: karma-runner (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:keyring",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jaraco/keyring",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jaraco",
+            "type": "unknown",
+            "url": "https://github.com/jaraco"
+          },
+          "evidence_note": "GitHub repository owner for jaraco/keyring: jaraco (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:kill-port",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tiaanduplessis/kill-port",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "tiaanduplessis",
+            "type": "unknown",
+            "url": "https://github.com/tiaanduplessis"
+          },
+          "evidence_note": "GitHub repository owner for tiaanduplessis/kill-port: tiaanduplessis (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:knip",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpro-nl/knip",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpro-nl",
+            "type": "company",
+            "url": "https://github.com/webpro-nl"
+          },
+          "evidence_note": "GitHub repository owner for webpro-nl/knip: webpro-nl (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:langchain-langgraph",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/langchain-ai/langgraphjs",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "langchain-ai",
+            "type": "company",
+            "url": "https://github.com/langchain-ai"
+          },
+          "evidence_note": "GitHub repository owner for langchain-ai/langgraphjs: langchain-ai (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:lark",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/lark-parser/lark",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "lark-parser",
+            "type": "company",
+            "url": "https://github.com/lark-parser"
+          },
+          "evidence_note": "GitHub repository owner for lark-parser/lark: lark-parser (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:less",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/less/less.js",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "less",
+            "type": "company",
+            "url": "https://github.com/less"
+          },
+          "evidence_note": "GitHub repository owner for less/less: less (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:less-loader",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/less-loader",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/less-loader: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:lint-staged",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/lint-staged/lint-staged",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "lint-staged",
+            "type": "company",
+            "url": "https://github.com/lint-staged"
+          },
+          "evidence_note": "GitHub repository owner for lint-staged/lint-staged: lint-staged (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:livekit-components-react",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/livekit/components-js",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "livekit",
+            "type": "company",
+            "url": "https://github.com/livekit"
+          },
+          "evidence_note": "GitHub repository owner for livekit/components-js: livekit (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:llvmlite",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/numba/llvmlite",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "numba",
+            "type": "company",
+            "url": "https://github.com/numba"
+          },
+          "evidence_note": "GitHub repository owner for numba/llvmlite: numba (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:loguru",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Delgan/loguru",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Delgan",
+            "type": "unknown",
+            "url": "https://github.com/Delgan"
+          },
+          "evidence_note": "GitHub repository owner for Delgan/loguru: Delgan (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:madge",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pahen/madge",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pahen",
+            "type": "unknown",
+            "url": "https://github.com/pahen"
+          },
+          "evidence_note": "GitHub repository owner for pahen/madge: pahen (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mako",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sqlalchemy/mako",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "sqlalchemy",
+            "type": "company",
+            "url": "https://github.com/sqlalchemy"
+          },
+          "evidence_note": "GitHub repository owner for sqlalchemy/mako: sqlalchemy (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:manypkg-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Thinkmill/manypkg",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Thinkmill",
+            "type": "company",
+            "url": "https://github.com/Thinkmill"
+          },
+          "evidence_note": "GitHub repository owner for Thinkmill/manypkg: Thinkmill (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:markdown-it-py",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/executablebooks/markdown-it-py",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "executablebooks",
+            "type": "company",
+            "url": "https://github.com/executablebooks"
+          },
+          "evidence_note": "GitHub repository owner for executablebooks/markdown-it-py: executablebooks (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:markdownify",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/matthewwithanm/python-markdownify",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "matthewwithanm",
+            "type": "unknown",
+            "url": "https://github.com/matthewwithanm"
+          },
+          "evidence_note": "GitHub repository owner for matthewwithanm/python-markdownify: matthewwithanm (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:markupsafe",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pallets/markupsafe",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pallets",
+            "type": "company",
+            "url": "https://github.com/pallets"
+          },
+          "evidence_note": "GitHub repository owner for pallets/markupsafe: pallets (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:marshmallow",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/marshmallow-code/marshmallow",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "marshmallow-code",
+            "type": "company",
+            "url": "https://github.com/marshmallow-code"
+          },
+          "evidence_note": "GitHub repository owner for marshmallow-code/marshmallow: marshmallow-code (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mashumaro",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Fatal1ty/mashumaro",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Fatal1ty",
+            "type": "unknown",
+            "url": "https://github.com/Fatal1ty"
+          },
+          "evidence_note": "GitHub repository owner for Fatal1ty/mashumaro: Fatal1ty (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mcp-proxy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/punkpeye/mcp-proxy",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "punkpeye",
+            "type": "unknown",
+            "url": "https://github.com/punkpeye"
+          },
+          "evidence_note": "GitHub repository owner for punkpeye/mcp-proxy: punkpeye (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mcp-remote",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/punkpeye/mcp-remote",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "punkpeye",
+            "type": "unknown",
+            "url": "https://github.com/punkpeye"
+          },
+          "evidence_note": "GitHub repository owner for punkpeye/mcp-remote: punkpeye (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mdit-py-plugins",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/executablebooks/mdit-py-plugins",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "executablebooks",
+            "type": "company",
+            "url": "https://github.com/executablebooks"
+          },
+          "evidence_note": "GitHub repository owner for executablebooks/mdit-py-plugins: executablebooks (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mini-css-extract-plugin",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/mini-css-extract-plugin",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/mini-css-extract-plugin: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mmh3",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/hajimes/mmh3",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "hajimes",
+            "type": "unknown",
+            "url": "https://github.com/hajimes"
+          },
+          "evidence_note": "GitHub repository owner for hajimes/mmh3: hajimes (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:moderngl-window",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/moderngl/moderngl",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "moderngl",
+            "type": "company",
+            "url": "https://github.com/moderngl"
+          },
+          "evidence_note": "GitHub repository owner for moderngl/moderngl: moderngl (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mongodb-memory-server",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/typegoose/mongodb-memory-server",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "typegoose",
+            "type": "company",
+            "url": "https://github.com/typegoose"
+          },
+          "evidence_note": "GitHub repository owner for typegoose/mongodb-memory-server: typegoose (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:more-itertools",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/more-itertools/more-itertools",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "more-itertools",
+            "type": "company",
+            "url": "https://github.com/more-itertools"
+          },
+          "evidence_note": "GitHub repository owner for more-itertools/more-itertools: more-itertools (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:morgan",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/expressjs/morgan",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "expressjs",
+            "type": "company",
+            "url": "https://github.com/expressjs"
+          },
+          "evidence_note": "GitHub repository owner for expressjs/morgan: expressjs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:motor",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mongodb/motor",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "mongodb",
+            "type": "company",
+            "url": "https://github.com/mongodb"
+          },
+          "evidence_note": "GitHub repository owner for mongodb/motor: mongodb (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:msgpack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/msgpack/msgpack-python",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "msgpack",
+            "type": "company",
+            "url": "https://github.com/msgpack"
+          },
+          "evidence_note": "GitHub repository owner for msgpack/msgpack-python: msgpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:multer",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/expressjs/multer",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "expressjs",
+            "type": "company",
+            "url": "https://github.com/expressjs"
+          },
+          "evidence_note": "GitHub repository owner for expressjs/multer: expressjs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:nestjs-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/nestjs/nest-cli",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "nestjs",
+            "type": "company",
+            "url": "https://github.com/nestjs"
+          },
+          "evidence_note": "GitHub repository owner for nestjs/nest-cli: nestjs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:networkx",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/networkx/networkx",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "networkx",
+            "type": "company",
+            "url": "https://github.com/networkx"
+          },
+          "evidence_note": "GitHub repository owner for networkx/networkx: networkx (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:nextra",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/shuding/nextra",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "shuding",
+            "type": "unknown",
+            "url": "https://github.com/shuding"
+          },
+          "evidence_note": "GitHub repository owner for shuding/nextra: shuding (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:nitropack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/nitrojs/nitro-v2",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "nitrojs",
+            "type": "company",
+            "url": "https://github.com/nitrojs"
+          },
+          "evidence_note": "GitHub repository owner for nitrojs/nitro-v2: nitrojs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:nock",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/nock/nock",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "nock",
+            "type": "company",
+            "url": "https://github.com/nock"
+          },
+          "evidence_note": "GitHub repository owner for nock/nock: nock (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:nodemon",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/remy/nodemon",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "remy",
+            "type": "unknown",
+            "url": "https://github.com/remy"
+          },
+          "evidence_note": "GitHub repository owner for remy/nodemon: remy (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:npm-run-all",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mysticatea/npm-run-all",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "mysticatea",
+            "type": "unknown",
+            "url": "https://github.com/mysticatea"
+          },
+          "evidence_note": "GitHub repository owner for mysticatea/npm-run-all: mysticatea (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:openai-agents",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/openai/openai-agents-js",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "openai",
+            "type": "company",
+            "url": "https://github.com/openai"
+          },
+          "evidence_note": "GitHub repository owner for openai/openai-agents-js: openai (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:openapi-pydantic",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mike-oakley/openapi-pydantic",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "mike-oakley",
+            "type": "unknown",
+            "url": "https://github.com/mike-oakley"
+          },
+          "evidence_note": "GitHub repository owner for mike-oakley/openapi-pydantic: mike-oakley (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:oracledb",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/oracle/python-oracledb",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "oracle",
+            "type": "company",
+            "url": "https://github.com/oracle"
+          },
+          "evidence_note": "GitHub repository owner for oracle/python-oracledb: oracle (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:orjson",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ijl/orjson",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "ijl",
+            "type": "unknown",
+            "url": "https://github.com/ijl"
+          },
+          "evidence_note": "GitHub repository owner for ijl/orjson: ijl (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ormsgpack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ormsgpack/ormsgpack",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "ormsgpack",
+            "type": "company",
+            "url": "https://github.com/ormsgpack"
+          },
+          "evidence_note": "GitHub repository owner for ormsgpack/ormsgpack: ormsgpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:packaging",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pypa/packaging",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pypa",
+            "type": "company",
+            "url": "https://github.com/pypa"
+          },
+          "evidence_note": "GitHub repository owner for pypa/packaging: pypa (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:paradev",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ParadevAI/Paradev",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "MIT",
+          "evidence_note": "GitHub repo license for Paradevai/paradev: spdx_id \"MIT\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:paramiko",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/paramiko/paramiko",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "paramiko",
+            "type": "company",
+            "url": "https://github.com/paramiko"
+          },
+          "evidence_note": "GitHub repository owner for paramiko/paramiko: paramiko (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:parsel",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/scrapy/parsel",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "scrapy",
+            "type": "company",
+            "url": "https://github.com/scrapy"
+          },
+          "evidence_note": "GitHub repository owner for scrapy/parsel: scrapy (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pathspec",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/cpburnz/python-pathspec",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "cpburnz",
+            "type": "unknown",
+            "url": "https://github.com/cpburnz"
+          },
+          "evidence_note": "GitHub repository owner for cpburnz/python-pathspec: cpburnz (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pendulum",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-pendulum/pendulum",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-pendulum",
+            "type": "company",
+            "url": "https://github.com/python-pendulum"
+          },
+          "evidence_note": "GitHub repository owner for sdispater/pendulum: python-pendulum (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pg-mem",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/oguimbal/pg-mem",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "oguimbal",
+            "type": "unknown",
+            "url": "https://github.com/oguimbal"
+          },
+          "evidence_note": "GitHub repository owner for oguimbal/pg-mem: oguimbal (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:phonenumbers",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/daviddrysdale/python-phonenumbers",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "daviddrysdale",
+            "type": "unknown",
+            "url": "https://github.com/daviddrysdale"
+          },
+          "evidence_note": "GitHub repository owner for daviddrysdale/python-phonenumbers: daviddrysdale (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pillow",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-pillow/Pillow",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-pillow",
+            "type": "company",
+            "url": "https://github.com/python-pillow"
+          },
+          "evidence_note": "GitHub repository owner for python-pillow/Pillow: python-pillow (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pint",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/hgrecco/pint",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "hgrecco",
+            "type": "unknown",
+            "url": "https://github.com/hgrecco"
+          },
+          "evidence_note": "GitHub repository owner for hgrecco/pint: hgrecco (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pkgroll",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/privatenumber/pkgroll",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "privatenumber",
+            "type": "unknown",
+            "url": "https://github.com/privatenumber"
+          },
+          "evidence_note": "GitHub repository owner for privatenumber/pkgroll: privatenumber (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:platformdirs",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tox-dev/platformdirs",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "tox-dev",
+            "type": "company",
+            "url": "https://github.com/tox-dev"
+          },
+          "evidence_note": "GitHub repository owner for tox-dev/platformdirs: tox-dev (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:plop",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/plopjs/plop",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "plopjs",
+            "type": "company",
+            "url": "https://github.com/plopjs"
+          },
+          "evidence_note": "GitHub repository owner for plopjs/plop: plopjs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:plotly",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/plotly/plotly.py",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "plotly",
+            "type": "company",
+            "url": "https://github.com/plotly"
+          },
+          "evidence_note": "GitHub repository owner for plotly/plotly.py: plotly (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:plumbum",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tomerfiliba/plumbum",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "tomerfiliba",
+            "type": "unknown",
+            "url": "https://github.com/tomerfiliba"
+          },
+          "evidence_note": "GitHub repository owner for tomerfiliba/plumbum: tomerfiliba (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:polka",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/lukeed/polka",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "lukeed",
+            "type": "unknown",
+            "url": "https://github.com/lukeed"
+          },
+          "evidence_note": "GitHub repository owner for lukeed/polka: lukeed (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:postcss",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/postcss/postcss",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "postcss",
+            "type": "company",
+            "url": "https://github.com/postcss"
+          },
+          "evidence_note": "GitHub repository owner for postcss/postcss: postcss (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:postcss-import",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/postcss/postcss-import",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "postcss",
+            "type": "company",
+            "url": "https://github.com/postcss"
+          },
+          "evidence_note": "GitHub repository owner for postcss/postcss-import: postcss (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:postcss-loader",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/postcss-loader",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/postcss-loader: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:prometheus-client",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/prometheus/client_python",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "prometheus",
+            "type": "company",
+            "url": "https://github.com/prometheus"
+          },
+          "evidence_note": "GitHub repository owner for prometheus/client_python: prometheus (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:psycopg",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/psycopg/psycopg",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "psycopg",
+            "type": "company",
+            "url": "https://github.com/psycopg"
+          },
+          "evidence_note": "GitHub repository owner for psycopg/psycopg: psycopg (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pulumi-aws",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pulumi/pulumi-aws",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pulumi",
+            "type": "company",
+            "url": "https://github.com/pulumi"
+          },
+          "evidence_note": "GitHub repository owner for pulumi/pulumi-aws: pulumi (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pulumi-docker",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pulumi/pulumi-docker",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pulumi",
+            "type": "company",
+            "url": "https://github.com/pulumi"
+          },
+          "evidence_note": "GitHub repository owner for pulumi/pulumi-docker: pulumi (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pulumi-gcp",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pulumi/pulumi-gcp",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pulumi",
+            "type": "company",
+            "url": "https://github.com/pulumi"
+          },
+          "evidence_note": "GitHub repository owner for pulumi/pulumi-gcp: pulumi (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pulumi-kubernetes",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pulumi/pulumi-kubernetes",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pulumi",
+            "type": "company",
+            "url": "https://github.com/pulumi"
+          },
+          "evidence_note": "GitHub repository owner for pulumi/pulumi-kubernetes: pulumi (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pycryptodome",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Legrandin/pycryptodome",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Legrandin",
+            "type": "unknown",
+            "url": "https://github.com/Legrandin"
+          },
+          "evidence_note": "GitHub repository owner for Legrandin/pycryptodome: Legrandin (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pydantic-settings",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pydantic/pydantic-settings",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pydantic",
+            "type": "company",
+            "url": "https://github.com/pydantic"
+          },
+          "evidence_note": "GitHub repository owner for pydantic/pydantic-settings: pydantic (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pyiceberg",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/apache/iceberg-python",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "apache",
+            "type": "company",
+            "url": "https://github.com/apache"
+          },
+          "evidence_note": "GitHub repository owner for apache/iceberg-python: apache (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pyjwt",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jpadilla/pyjwt",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jpadilla",
+            "type": "unknown",
+            "url": "https://github.com/jpadilla"
+          },
+          "evidence_note": "GitHub repository owner for jpadilla/pyjwt: jpadilla (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pymssql",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pymssql/pymssql",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pymssql",
+            "type": "company",
+            "url": "https://github.com/pymssql"
+          },
+          "evidence_note": "GitHub repository owner for pymssql/pymssql: pymssql (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pymysql",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/PyMySQL/PyMySQL",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "PyMySQL",
+            "type": "company",
+            "url": "https://github.com/PyMySQL"
+          },
+          "evidence_note": "GitHub repository owner for PyMySQL/PyMySQL: PyMySQL (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pynacl",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pyca/pynacl",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pyca",
+            "type": "company",
+            "url": "https://github.com/pyca"
+          },
+          "evidence_note": "GitHub repository owner for pyca/pynacl: pyca (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pyopengl",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mcfletch/pyopengl",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "mcfletch",
+            "type": "unknown",
+            "url": "https://github.com/mcfletch"
+          },
+          "evidence_note": "GitHub repository owner for mcfletch/pyopengl: mcfletch (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pyparsing",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pyparsing/pyparsing",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pyparsing",
+            "type": "company",
+            "url": "https://github.com/pyparsing"
+          },
+          "evidence_note": "GitHub repository owner for pyparsing/pyparsing: pyparsing (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pyperclip",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/asweigart/pyperclip",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "asweigart",
+            "type": "unknown",
+            "url": "https://github.com/asweigart"
+          },
+          "evidence_note": "GitHub repository owner for asweigart/pyperclip: asweigart (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pyproject-hooks",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pypa/pyproject-hooks",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pypa",
+            "type": "company",
+            "url": "https://github.com/pypa"
+          },
+          "evidence_note": "GitHub repository owner for pypa/pyproject-hooks: pypa (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytelegrambotapi",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/eternnoir/pyTelegramBotAPI",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "eternnoir",
+            "type": "unknown",
+            "url": "https://github.com/eternnoir"
+          },
+          "evidence_note": "GitHub repository owner for eternnoir/pyTelegramBotAPI: eternnoir (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytest-asyncio",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pytest-dev/pytest-asyncio",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pytest-dev",
+            "type": "company",
+            "url": "https://github.com/pytest-dev"
+          },
+          "evidence_note": "GitHub repository owner for pytest-dev/pytest-asyncio: pytest-dev (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytest-cov",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pytest-dev/pytest-cov",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pytest-dev",
+            "type": "company",
+            "url": "https://github.com/pytest-dev"
+          },
+          "evidence_note": "GitHub repository owner for pytest-dev/pytest-cov: pytest-dev (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytest-mock",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pytest-dev/pytest-mock",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pytest-dev",
+            "type": "company",
+            "url": "https://github.com/pytest-dev"
+          },
+          "evidence_note": "GitHub repository owner for pytest-dev/pytest-mock: pytest-dev (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytest-xdist",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pytest-dev/pytest-xdist",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pytest-dev",
+            "type": "company",
+            "url": "https://github.com/pytest-dev"
+          },
+          "evidence_note": "GitHub repository owner for pytest-dev/pytest-xdist: pytest-dev (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-dateutil",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/dateutil/dateutil",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "dateutil",
+            "type": "company",
+            "url": "https://github.com/dateutil"
+          },
+          "evidence_note": "GitHub repository owner for dateutil/dateutil: dateutil (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-docx",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-openxml/python-docx",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-openxml",
+            "type": "company",
+            "url": "https://github.com/python-openxml"
+          },
+          "evidence_note": "GitHub repository owner for python-openxml/python-docx: python-openxml (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-dotenv",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/theskumar/python-dotenv",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "theskumar",
+            "type": "unknown",
+            "url": "https://github.com/theskumar"
+          },
+          "evidence_note": "GitHub repository owner for theskumar/python-dotenv: theskumar (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-json-logger",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/nhairs/python-json-logger",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "nhairs",
+            "type": "unknown",
+            "url": "https://github.com/nhairs"
+          },
+          "evidence_note": "GitHub repository owner for nhairs/python-json-logger: nhairs (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-multipart",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Kludex/python-multipart",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Kludex",
+            "type": "unknown",
+            "url": "https://github.com/Kludex"
+          },
+          "evidence_note": "GitHub repository owner for Kludex/python-multipart: Kludex (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-pptx",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/scanny/python-pptx",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "scanny",
+            "type": "unknown",
+            "url": "https://github.com/scanny"
+          },
+          "evidence_note": "GitHub repository owner for scanny/python-pptx: scanny (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-slugify",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/un33k/python-slugify",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "un33k",
+            "type": "unknown",
+            "url": "https://github.com/un33k"
+          },
+          "evidence_note": "GitHub repository owner for un33k/python-slugify: un33k (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-telegram-bot",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-telegram-bot/python-telegram-bot",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-telegram-bot",
+            "type": "company",
+            "url": "https://github.com/python-telegram-bot"
+          },
+          "evidence_note": "GitHub repository owner for python-telegram-bot/python-telegram-bot: python-telegram-bot (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytokens",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tusharsadhwani/pytokens",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "tusharsadhwani",
+            "type": "unknown",
+            "url": "https://github.com/tusharsadhwani"
+          },
+          "evidence_note": "GitHub repository owner for tusharsadhwani/pytokens: tusharsadhwani (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rapidfuzz",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/rapidfuzz/RapidFuzz",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "rapidfuzz",
+            "type": "company",
+            "url": "https://github.com/rapidfuzz"
+          },
+          "evidence_note": "GitHub repository owner for rapidfuzz/RapidFuzz: rapidfuzz (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-native-community-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-native-community/cli",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "react-native-community",
+            "type": "company",
+            "url": "https://github.com/react-native-community"
+          },
+          "evidence_note": "GitHub repository owner for react-native-community/cli: react-native-community (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-native-maps",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-native-maps/react-native-maps",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "react-native-maps",
+            "type": "company",
+            "url": "https://github.com/react-native-maps"
+          },
+          "evidence_note": "GitHub repository owner for react-native-maps/react-native-maps: react-native-maps (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-native-paper",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/callstack/react-native-paper",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "callstack",
+            "type": "company",
+            "url": "https://github.com/callstack"
+          },
+          "evidence_note": "GitHub repository owner for callstack/react-native-paper: callstack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-bottom-tabs",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "react-navigation",
+            "type": "company",
+            "url": "https://github.com/react-navigation"
+          },
+          "evidence_note": "GitHub repository owner for react-navigation/react-navigation: react-navigation (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-drawer",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "react-navigation",
+            "type": "company",
+            "url": "https://github.com/react-navigation"
+          },
+          "evidence_note": "GitHub repository owner for react-navigation/react-navigation: react-navigation (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-native",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "react-navigation",
+            "type": "company",
+            "url": "https://github.com/react-navigation"
+          },
+          "evidence_note": "GitHub repository owner for react-navigation/react-navigation: react-navigation (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-native-stack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "react-navigation",
+            "type": "company",
+            "url": "https://github.com/react-navigation"
+          },
+          "evidence_note": "GitHub repository owner for react-navigation/react-navigation: react-navigation (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-stack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "react-navigation",
+            "type": "company",
+            "url": "https://github.com/react-navigation"
+          },
+          "evidence_note": "GitHub repository owner for react-navigation/react-navigation: react-navigation (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-three-fiber",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pmndrs/react-three-fiber",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pmndrs",
+            "type": "company",
+            "url": "https://github.com/pmndrs"
+          },
+          "evidence_note": "GitHub repository owner for pmndrs/react-three-fiber: pmndrs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:regex",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mrabarnett/mrab-regex",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "mrabarnett",
+            "type": "unknown",
+            "url": "https://github.com/mrabarnett"
+          },
+          "evidence_note": "GitHub repository owner for mrabarnett/mrab-regex: mrabarnett (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:release-it",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/release-it/release-it",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "release-it",
+            "type": "company",
+            "url": "https://github.com/release-it"
+          },
+          "evidence_note": "GitHub repository owner for release-it/release-it: release-it (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rich-click",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ewels/rich-click",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "ewels",
+            "type": "unknown",
+            "url": "https://github.com/ewels"
+          },
+          "evidence_note": "GitHub repository owner for ewels/rich-click: ewels (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rich-rst",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/wasi-master/rich-rst",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "wasi-master",
+            "type": "unknown",
+            "url": "https://github.com/wasi-master"
+          },
+          "evidence_note": "GitHub repository owner for wasi-master/rich-rst: wasi-master (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rimraf",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/isaacs/rimraf",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "isaacs",
+            "type": "unknown",
+            "url": "https://github.com/isaacs"
+          },
+          "evidence_note": "GitHub repository owner for isaacs/rimraf: isaacs (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rollup-plugin-dts",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Swatinem/rollup-plugin-dts",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Swatinem",
+            "type": "unknown",
+            "url": "https://github.com/Swatinem"
+          },
+          "evidence_note": "GitHub repository owner for Swatinem/rollup-plugin-dts: Swatinem (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rollup-plugin-visualizer",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/btd/rollup-plugin-visualizer",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "btd",
+            "type": "unknown",
+            "url": "https://github.com/btd"
+          },
+          "evidence_note": "GitHub repository owner for btd/rollup-plugin-visualizer: btd (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:safetensors",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/safetensors/safetensors",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "safetensors",
+            "type": "company",
+            "url": "https://github.com/safetensors"
+          },
+          "evidence_note": "GitHub repository owner for huggingface/safetensors: safetensors (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sass-loader",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/sass-loader",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/sass-loader: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:scanpy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/scverse/scanpy",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "scverse",
+            "type": "company",
+            "url": "https://github.com/scverse"
+          },
+          "evidence_note": "GitHub repository owner for scverse/scanpy: scverse (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:schema-utils",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/schema-utils",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/schema-utils: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:secretstorage",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mitya57/secretstorage",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "mitya57",
+            "type": "unknown",
+            "url": "https://github.com/mitya57"
+          },
+          "evidence_note": "GitHub repository owner for mitya57/secretstorage: mitya57 (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sentence-transformers",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/huggingface/sentence-transformers",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "huggingface",
+            "type": "company",
+            "url": "https://github.com/huggingface"
+          },
+          "evidence_note": "GitHub repository owner for huggingface/sentence-transformers: huggingface (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sequelize-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sequelize/cli",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "sequelize",
+            "type": "company",
+            "url": "https://github.com/sequelize"
+          },
+          "evidence_note": "GitHub repository owner for sequelize/cli: sequelize (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:serve-static",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/expressjs/serve-static",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "expressjs",
+            "type": "company",
+            "url": "https://github.com/expressjs"
+          },
+          "evidence_note": "GitHub repository owner for expressjs/serve-static: expressjs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:setuptools",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pypa/setuptools",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pypa",
+            "type": "company",
+            "url": "https://github.com/pypa"
+          },
+          "evidence_note": "GitHub repository owner for pypa/setuptools: pypa (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:setuptools-scm",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pypa/setuptools-scm",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pypa",
+            "type": "company",
+            "url": "https://github.com/pypa"
+          },
+          "evidence_note": "GitHub repository owner for pypa/setuptools-scm: pypa (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:simple-git",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/steveukx/git-js",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "steveukx",
+            "type": "unknown",
+            "url": "https://github.com/steveukx"
+          },
+          "evidence_note": "GitHub repository owner for steveukx/git-js: steveukx (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:slate",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ianstormtaylor/slate",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "ianstormtaylor",
+            "type": "unknown",
+            "url": "https://github.com/ianstormtaylor"
+          },
+          "evidence_note": "GitHub repository owner for ianstormtaylor/slate: ianstormtaylor (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:smart-open",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/piskvorky/smart_open",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "piskvorky",
+            "type": "unknown",
+            "url": "https://github.com/piskvorky"
+          },
+          "evidence_note": "GitHub repository owner for piskvorky/smart_open: piskvorky (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:snowflake-connector-python",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/snowflakedb/drivers",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "snowflakedb",
+            "type": "company",
+            "url": "https://github.com/snowflakedb"
+          },
+          "evidence_note": "GitHub repository owner for snowflakedb/drivers: snowflakedb (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:soupsieve",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/facelessuser/soupsieve",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "facelessuser",
+            "type": "unknown",
+            "url": "https://github.com/facelessuser"
+          },
+          "evidence_note": "GitHub repository owner for facelessuser/soupsieve: facelessuser (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:spdx-license-ids",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jslicense/spdx-license-ids",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jslicense",
+            "type": "company",
+            "url": "https://github.com/jslicense"
+          },
+          "evidence_note": "GitHub repository owner for jslicense/spdx-license-ids: jslicense (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sqlglot",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tobymao/sqlglot",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "tobymao",
+            "type": "unknown",
+            "url": "https://github.com/tobymao"
+          },
+          "evidence_note": "GitHub repository owner for tobymao/sqlglot: tobymao (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sqlparse",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/andialbrecht/sqlparse",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "andialbrecht",
+            "type": "unknown",
+            "url": "https://github.com/andialbrecht"
+          },
+          "evidence_note": "GitHub repository owner for andialbrecht/sqlparse: andialbrecht (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sse-starlette",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sysid/sse-starlette",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "sysid",
+            "type": "unknown",
+            "url": "https://github.com/sysid"
+          },
+          "evidence_note": "GitHub repository owner for sysid/sse-starlette: sysid (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:standard-version",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/conventional-changelog/standard-version",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "conventional-changelog",
+            "type": "company",
+            "url": "https://github.com/conventional-changelog"
+          },
+          "evidence_note": "GitHub repository owner for conventional-changelog/standard-version: conventional-changelog (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:structlog",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/hynek/structlog",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "hynek",
+            "type": "unknown",
+            "url": "https://github.com/hynek"
+          },
+          "evidence_note": "GitHub repository owner for hynek/structlog: hynek (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:stryker-mutator-core",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/stryker-mutator/stryker-js",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "stryker-mutator",
+            "type": "company",
+            "url": "https://github.com/stryker-mutator"
+          },
+          "evidence_note": "GitHub repository owner for stryker-mutator/stryker-js: stryker-mutator (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:style-loader",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/style-loader",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack-contrib/style-loader: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:stylelint-config-standard",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/stylelint/stylelint-config-standard",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "stylelint",
+            "type": "company",
+            "url": "https://github.com/stylelint"
+          },
+          "evidence_note": "GitHub repository owner for stylelint/stylelint-config-standard: stylelint (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:stylus",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/stylus/stylus",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "stylus",
+            "type": "company",
+            "url": "https://github.com/stylus"
+          },
+          "evidence_note": "GitHub repository owner for stylus/stylus: stylus (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:supabase-ssr",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/supabase/ssr",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "supabase",
+            "type": "company",
+            "url": "https://github.com/supabase"
+          },
+          "evidence_note": "GitHub repository owner for supabase/ssr: supabase (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:swc-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/swc-project/pkgs",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "swc-project",
+            "type": "company",
+            "url": "https://github.com/swc-project"
+          },
+          "evidence_note": "GitHub repository owner for swc-project/pkgs: swc-project (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:swc-jest",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/swc-project/pkgs",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "swc-project",
+            "type": "company",
+            "url": "https://github.com/swc-project"
+          },
+          "evidence_note": "GitHub repository owner for swc-project/pkgs: swc-project (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:syncpack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/JamieMason/syncpack",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "JamieMason",
+            "type": "unknown",
+            "url": "https://github.com/JamieMason"
+          },
+          "evidence_note": "GitHub repository owner for JamieMason/syncpack: JamieMason (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ta-lib",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/TA-Lib/ta-lib",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "TA-Lib",
+            "type": "company",
+            "url": "https://github.com/TA-Lib"
+          },
+          "evidence_note": "GitHub repository owner for TA-Lib/ta-lib: TA-Lib (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tabulate",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/astanin/python-tabulate",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "astanin",
+            "type": "unknown",
+            "url": "https://github.com/astanin"
+          },
+          "evidence_note": "GitHub repository owner for astanin/python-tabulate: astanin (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tapable",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/tapable",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/tapable: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:taskiq",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/taskiq-python/taskiq",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "taskiq-python",
+            "type": "company",
+            "url": "https://github.com/taskiq-python"
+          },
+          "evidence_note": "GitHub repository owner for taskiq-python/taskiq: taskiq-python (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:temporalio",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/temporalio/sdk-python",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "temporalio",
+            "type": "company",
+            "url": "https://github.com/temporalio"
+          },
+          "evidence_note": "GitHub repository owner for temporalio/sdk-python: temporalio (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tenacity",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jd/tenacity",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jd",
+            "type": "unknown",
+            "url": "https://github.com/jd"
+          },
+          "evidence_note": "GitHub repository owner for jd/tenacity: jd (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:terser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/terser/terser",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "terser",
+            "type": "company",
+            "url": "https://github.com/terser"
+          },
+          "evidence_note": "GitHub repository owner for terser/terser: terser (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:terser-webpack-plugin",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/webpack/minimizer-webpack-plugin",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "webpack",
+            "type": "company",
+            "url": "https://github.com/webpack"
+          },
+          "evidence_note": "GitHub repository owner for webpack/minimizer-webpack-plugin: webpack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:testcontainers",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testcontainers/testcontainers-node",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "testcontainers",
+            "type": "company",
+            "url": "https://github.com/testcontainers"
+          },
+          "evidence_note": "GitHub repository owner for testcontainers/testcontainers-node: testcontainers (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:testcontainers-postgresql",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testcontainers/testcontainers-node",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "testcontainers",
+            "type": "company",
+            "url": "https://github.com/testcontainers"
+          },
+          "evidence_note": "GitHub repository owner for testcontainers/testcontainers-node: testcontainers (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:testing-library-angular",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testing-library/angular-testing-library",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "testing-library",
+            "type": "company",
+            "url": "https://github.com/testing-library"
+          },
+          "evidence_note": "GitHub repository owner for testing-library/angular-testing-library: testing-library (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:testing-library-react",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testing-library/react-testing-library",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "testing-library",
+            "type": "company",
+            "url": "https://github.com/testing-library"
+          },
+          "evidence_note": "GitHub repository owner for testing-library/react-testing-library: testing-library (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:testing-library-svelte",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testing-library/svelte-testing-library",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "testing-library",
+            "type": "company",
+            "url": "https://github.com/testing-library"
+          },
+          "evidence_note": "GitHub repository owner for testing-library/svelte-testing-library: testing-library (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:testing-library-vue",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testing-library/vue-testing-library",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "testing-library",
+            "type": "company",
+            "url": "https://github.com/testing-library"
+          },
+          "evidence_note": "GitHub repository owner for testing-library/vue-testing-library: testing-library (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:textlint",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/textlint/textlint",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "textlint",
+            "type": "company",
+            "url": "https://github.com/textlint"
+          },
+          "evidence_note": "GitHub repository owner for textlint/textlint: textlint (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:threadpoolctl",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/joblib/threadpoolctl",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "joblib",
+            "type": "company",
+            "url": "https://github.com/joblib"
+          },
+          "evidence_note": "GitHub repository owner for joblib/threadpoolctl: joblib (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tinycss2",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Kozea/tinycss2",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Kozea",
+            "type": "company",
+            "url": "https://github.com/Kozea"
+          },
+          "evidence_note": "GitHub repository owner for Kozea/tinycss2: Kozea (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tinyhttp-app",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tinyhttp/tinyhttp",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "tinyhttp",
+            "type": "company",
+            "url": "https://github.com/tinyhttp"
+          },
+          "evidence_note": "GitHub repository owner for tinyhttp/tinyhttp: tinyhttp (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:together",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/togethercomputer/together-py",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "togethercomputer",
+            "type": "company",
+            "url": "https://github.com/togethercomputer"
+          },
+          "evidence_note": "GitHub repository owner for togethercomputer/together-py: togethercomputer (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tokenizers",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/huggingface/tokenizers",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "huggingface",
+            "type": "company",
+            "url": "https://github.com/huggingface"
+          },
+          "evidence_note": "GitHub repository owner for huggingface/tokenizers: huggingface (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tomli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/hukkin/tomli",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "hukkin",
+            "type": "unknown",
+            "url": "https://github.com/hukkin"
+          },
+          "evidence_note": "GitHub repository owner for hukkin/tomli: hukkin (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tomli-w",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/hukkin/tomli-w",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "hukkin",
+            "type": "unknown",
+            "url": "https://github.com/hukkin"
+          },
+          "evidence_note": "GitHub repository owner for hukkin/tomli-w: hukkin (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tqdm",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tqdm/tqdm",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "tqdm",
+            "type": "company",
+            "url": "https://github.com/tqdm"
+          },
+          "evidence_note": "GitHub repository owner for tqdm/tqdm: tqdm (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:traitlets",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ipython/traitlets",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "ipython",
+            "type": "company",
+            "url": "https://github.com/ipython"
+          },
+          "evidence_note": "GitHub repository owner for ipython/traitlets: ipython (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:trio",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-trio/trio",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-trio",
+            "type": "company",
+            "url": "https://github.com/python-trio"
+          },
+          "evidence_note": "GitHub repository owner for python-trio/trio: python-trio (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:truststore",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sethmlarson/truststore",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "sethmlarson",
+            "type": "unknown",
+            "url": "https://github.com/sethmlarson"
+          },
+          "evidence_note": "GitHub repository owner for sethmlarson/truststore: sethmlarson (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ts-loader",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/TypeStrong/ts-loader",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "TypeStrong",
+            "type": "company",
+            "url": "https://github.com/TypeStrong"
+          },
+          "evidence_note": "GitHub repository owner for TypeStrong/ts-loader: TypeStrong (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ts-node",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/TypeStrong/ts-node",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "TypeStrong",
+            "type": "company",
+            "url": "https://github.com/TypeStrong"
+          },
+          "evidence_note": "GitHub repository owner for TypeStrong/ts-node: TypeStrong (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ts-prune",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/nadeesha/ts-prune",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "nadeesha",
+            "type": "unknown",
+            "url": "https://github.com/nadeesha"
+          },
+          "evidence_note": "GitHub repository owner for nadeesha/ts-prune: nadeesha (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tsup",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/egoist/tsup",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "egoist",
+            "type": "unknown",
+            "url": "https://github.com/egoist"
+          },
+          "evidence_note": "GitHub repository owner for egoist/tsup: egoist (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tsx",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/privatenumber/tsx",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "privatenumber",
+            "type": "unknown",
+            "url": "https://github.com/privatenumber"
+          },
+          "evidence_note": "GitHub repository owner for privatenumber/tsx: privatenumber (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:twisted",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/twisted/twisted",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "twisted",
+            "type": "company",
+            "url": "https://github.com/twisted"
+          },
+          "evidence_note": "GitHub repository owner for twisted/twisted: twisted (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:type-fest",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sindresorhus/type-fest",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "sindresorhus",
+            "type": "unknown",
+            "url": "https://github.com/sindresorhus"
+          },
+          "evidence_note": "GitHub repository owner for sindresorhus/type-fest: sindresorhus (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:typeguard",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/agronholm/typeguard",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "agronholm",
+            "type": "unknown",
+            "url": "https://github.com/agronholm"
+          },
+          "evidence_note": "GitHub repository owner for agronholm/typeguard: agronholm (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:typer",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/fastapi/typer",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "fastapi",
+            "type": "company",
+            "url": "https://github.com/fastapi"
+          },
+          "evidence_note": "GitHub repository owner for fastapi/typer: fastapi (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:types-express",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "DefinitelyTyped",
+            "type": "company",
+            "url": "https://github.com/DefinitelyTyped"
+          },
+          "evidence_note": "GitHub repository owner for DefinitelyTyped/DefinitelyTyped: DefinitelyTyped (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:types-node",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "DefinitelyTyped",
+            "type": "company",
+            "url": "https://github.com/DefinitelyTyped"
+          },
+          "evidence_note": "GitHub repository owner for DefinitelyTyped/DefinitelyTyped: DefinitelyTyped (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:types-react",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "DefinitelyTyped",
+            "type": "company",
+            "url": "https://github.com/DefinitelyTyped"
+          },
+          "evidence_note": "GitHub repository owner for DefinitelyTyped/DefinitelyTyped: DefinitelyTyped (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:types-react-dom",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "DefinitelyTyped",
+            "type": "company",
+            "url": "https://github.com/DefinitelyTyped"
+          },
+          "evidence_note": "GitHub repository owner for DefinitelyTyped/DefinitelyTyped: DefinitelyTyped (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:typescript-eslint",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "typescript-eslint",
+            "type": "company",
+            "url": "https://github.com/typescript-eslint"
+          },
+          "evidence_note": "GitHub repository owner for typescript-eslint/typescript-eslint: typescript-eslint (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:typescript-eslint-eslint-plugin",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "typescript-eslint",
+            "type": "company",
+            "url": "https://github.com/typescript-eslint"
+          },
+          "evidence_note": "GitHub repository owner for typescript-eslint/typescript-eslint: typescript-eslint (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:typescript-eslint-parser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "typescript-eslint",
+            "type": "company",
+            "url": "https://github.com/typescript-eslint"
+          },
+          "evidence_note": "GitHub repository owner for typescript-eslint/typescript-eslint: typescript-eslint (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tzlocal",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/regebro/tzlocal",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "regebro",
+            "type": "unknown",
+            "url": "https://github.com/regebro"
+          },
+          "evidence_note": "GitHub repository owner for regebro/tzlocal: regebro (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:unbuild",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/unjs/unbuild",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "unjs",
+            "type": "company",
+            "url": "https://github.com/unjs"
+          },
+          "evidence_note": "GitHub repository owner for unjs/unbuild: unjs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:uncalled-for",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/chrisguidry/uncalled-for",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "chrisguidry",
+            "type": "unknown",
+            "url": "https://github.com/chrisguidry"
+          },
+          "evidence_note": "GitHub repository owner for chrisguidry/uncalled-for: chrisguidry (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:unplugin",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/unjs/unplugin",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "unjs",
+            "type": "company",
+            "url": "https://github.com/unjs"
+          },
+          "evidence_note": "GitHub repository owner for unjs/unplugin: unjs (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:urllib3",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/urllib3/urllib3",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "urllib3",
+            "type": "company",
+            "url": "https://github.com/urllib3"
+          },
+          "evidence_note": "GitHub repository owner for urllib3/urllib3: urllib3 (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:uvicorn",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Kludex/uvicorn",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Kludex",
+            "type": "unknown",
+            "url": "https://github.com/Kludex"
+          },
+          "evidence_note": "GitHub repository owner for Kludex/uvicorn: Kludex (User)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:uvloop",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/MagicStack/uvloop",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "MagicStack",
+            "type": "company",
+            "url": "https://github.com/MagicStack"
+          },
+          "evidence_note": "GitHub repository owner for MagicStack/uvloop: MagicStack (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:valibot",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/open-circle/valibot",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "open-circle",
+            "type": "company",
+            "url": "https://github.com/open-circle"
+          },
+          "evidence_note": "GitHub repository owner for open-circle/valibot: open-circle (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:validators",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-validators/validators",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-validators",
+            "type": "company",
+            "url": "https://github.com/python-validators"
+          },
+          "evidence_note": "GitHub repository owner for python-validators/validators: python-validators (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:vite-node",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/made-in-common/vite-node",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "made-in-common",
+            "type": "company",
+            "url": "https://github.com/made-in-common"
+          },
+          "evidence_note": "GitHub repository owner for antfu-collective/vite-node: made-in-common (Organization)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:vite-plugin-pwa",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/vite-pwa/vite-plugin-pwa",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "vite-pwa",
+            "type": "company",
+            "url": "https://github.com/vite-pwa"
+          },
+          "evidence_note": "GitHub repository owner for vite-pwa/vite-plugin-pwa: vite-pwa (Organization)"
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "record_id": "resource:clickbench",
+      "source_url": "https://api.github.com/repos/ClickHouse/ClickBench",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:commit0",
+      "source_url": "https://api.github.com/repos/commit0/commit0",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:did-specification",
+      "source_url": "https://api.github.com/repos/w3c/did-core",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:glue",
+      "source_url": "https://api.github.com/repos/nyu-mll/glue-baselines",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:javascript-info",
+      "source_url": "https://api.github.com/repos/javascript-tutorial/en.javascript.info",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:javascript30",
+      "source_url": "https://api.github.com/repos/wesbos/JavaScript30",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:missing-semester",
+      "source_url": "https://api.github.com/repos/missing-semester/missing-semester",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:owasp-top-10",
+      "source_url": "https://api.github.com/repos/OWASP/Top10",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:roadmapsh",
+      "source_url": "https://api.github.com/repos/kamranahmedse/roadmap.sh",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:squad",
+      "source_url": "https://api.github.com/repos/rajpurkar/SQuAD",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:swe-smith",
+      "source_url": "https://api.github.com/repos/SWE-smith/SWE-smith",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:system-design-primer",
+      "source_url": "https://api.github.com/repos/donnemartin/system-design-primer",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:verifiable-credentials",
+      "source_url": "https://api.github.com/repos/w3c/vc-data-model",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:webassembly-specification",
+      "source_url": "https://api.github.com/repos/WebAssembly/spec",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:webauthn-specification",
+      "source_url": "https://api.github.com/repos/w3c/webauthn",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:you-dont-know-js",
+      "source_url": "https://api.github.com/repos/getify/You-Dont-Know-JS",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:awesome-claude-code",
+      "source_url": "https://api.github.com/repos/hesreallyhim/awesome-claude-code",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:composio-awesome-claude-skills",
+      "source_url": "https://api.github.com/repos/ComposioHQ/awesome-claude-skills",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:travisvn-awesome-claude-skills",
+      "source_url": "https://api.github.com/repos/travisvn/awesome-claude-skills",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:vercel-agent-skills",
+      "source_url": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:airbyte",
+      "source_url": "https://api.github.com/repos/airbytehq/airbyte",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:attrs",
+      "source_url": "https://api.github.com/repos/sponsors/hynek",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:autogpt",
+      "source_url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:awk",
+      "source_url": "https://api.github.com/repos/onetrueawk/awk",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:balena",
+      "source_url": "https://api.github.com/repos/balena-os/balenaos",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:c3",
+      "source_url": "https://api.github.com/repos/c3lang/c3",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:cockroachdb",
+      "source_url": "https://api.github.com/repos/cockroachdb/cockroach",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:codellama",
+      "source_url": "https://api.github.com/repos/meta-llama/codellama",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:codeql",
+      "source_url": "https://api.github.com/repos/github/codeql-cli-binaries",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:confluent",
+      "source_url": "https://api.github.com/repos/confluentinc/confluent-platform",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:couchbase",
+      "source_url": "https://api.github.com/repos/couchbase/couchbase",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:craft",
+      "source_url": "https://api.github.com/repos/craftcms/cms",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:defold",
+      "source_url": "https://api.github.com/repos/defold/defold",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:dependabot",
+      "source_url": "https://api.github.com/repos/github/dependabot-core",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:dify",
+      "source_url": "https://api.github.com/repos/langgenius/dify",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:directus",
+      "source_url": "https://api.github.com/repos/directus/directus",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:elasticsearch",
+      "source_url": "https://api.github.com/repos/elastic/elasticsearch",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:granian",
+      "source_url": "https://api.github.com/repos/sponsors/gi0baro",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:graylog",
+      "source_url": "https://api.github.com/repos/Graylog2/graylog",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:heaptrack",
+      "source_url": "https://api.github.com/repos/KDE/heaptrack",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:highcharts",
+      "source_url": "https://api.github.com/repos/highcharts/highcharts",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:intellij-idea",
+      "source_url": "https://api.github.com/repos/JetBrains/intellij-community",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:j",
+      "source_url": "https://api.github.com/repos/jsoftware/jsource",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:joserfc",
+      "source_url": "https://api.github.com/repos/sponsors/authlib",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:kate",
+      "source_url": "https://api.github.com/repos/KDE/kate",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:kibana",
+      "source_url": "https://api.github.com/repos/elastic/kibana",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:kirby",
+      "source_url": "https://api.github.com/repos/getkirby/kirby",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:lisp",
+      "source_url": "https://api.github.com/repos/sbcl/sbcl",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:lmdb",
+      "source_url": "https://api.github.com/repos/LMDB/lmdb",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:mediatr",
+      "source_url": "https://api.github.com/repos/LuckyPennySoftware/MediatR",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:mistune",
+      "source_url": "https://api.github.com/repos/sponsors/lepture",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:mongodb-compass",
+      "source_url": "https://api.github.com/repos/mongodb-js/compass",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:octobercms",
+      "source_url": "https://api.github.com/repos/octobercms/october",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:open-webui",
+      "source_url": "https://api.github.com/repos/open-webui/open-webui",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:openbmc",
+      "source_url": "https://api.github.com/repos/openbmc/openbmc",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:openssh",
+      "source_url": "https://api.github.com/repos/openssh/openssh-portable",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:paypal",
+      "source_url": "https://api.github.com/repos/paypal/CheckoutNodeJs",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:polardb",
+      "source_url": "https://api.github.com/repos/polardb/polardb-postgresql",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:pypdfium2",
+      "source_url": "https://api.github.com/repos/pypdfium2-team/pypdfium2",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:qt",
+      "source_url": "https://api.github.com/repos/qt/qtbase",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:redis-insight",
+      "source_url": "https://api.github.com/repos/redis/RedisInsight",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:restfox",
+      "source_url": "https://api.github.com/repos/restfox/restfox",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:rpm",
+      "source_url": "https://api.github.com/repos/rpm-software-management/rpm",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:rr",
+      "source_url": "https://api.github.com/repos/rr-debugger/rr",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:rstudio",
+      "source_url": "https://api.github.com/repos/rstudio/rstudio",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:ruby",
+      "source_url": "https://api.github.com/repos/ruby/ruby",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:sciter",
+      "source_url": "https://api.github.com/repos/c-smile/sciter-sdk",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:screenpipe",
+      "source_url": "https://api.github.com/repos/screenpipe/screenpipe",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:soapui",
+      "source_url": "https://api.github.com/repos/SmartBear/soapui",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:spdx-correct",
+      "source_url": "https://api.github.com/repos/jslicense/spdx-correct",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:spdx-expression-parse",
+      "source_url": "https://api.github.com/repos/jslicense/spdx-expression-parse",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:stable-diffusion",
+      "source_url": "https://api.github.com/repos/Stability-AI/stablediffusion",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:statamic",
+      "source_url": "https://api.github.com/repos/statamic/cms",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:strongswan",
+      "source_url": "https://api.github.com/repos/strongswan/strongswan",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:superglue",
+      "source_url": "https://api.github.com/repos/superglue-ai/superglue",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:tolmo",
+      "source_url": "https://api.github.com/repos/tolmohq/tolmo",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:truffleruby",
+      "source_url": "https://api.github.com/repos/oracle/truffleruby",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:ultralight",
+      "source_url": "https://api.github.com/repos/ultralight-ux/Ultralight",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:virtualenv",
+      "source_url": "https://api.github.com/repos/sponsors/gaborbernat",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:webrtc",
+      "source_url": "https://api.github.com/repos/w3c/webrtc-pc",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    }
+  ]
+}

@@ -1,0 +1,1174 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "PyPI JSON API (pypi.org)",
+  "generated_by": "scripts/draft-pypi-docs.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 100,
+    "selected": 100,
+    "succeeded": 100,
+    "failed": 0,
+    "drafted": {
+      "maintainer": 47,
+      "links_documentation": 3
+    },
+    "skipped_dupes": 62
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 100,
+      "selected": 100,
+      "succeeded": 100,
+      "failed": 0,
+      "drafted": {
+        "maintainer": 47,
+        "links_documentation": 3
+      },
+      "skipped_dupes": 62
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:accelerate",
+      "package_name": "accelerate",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/accelerate/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:aiobotocore",
+      "package_name": "aiobotocore",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/aiobotocore/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:aiocache",
+      "package_name": "aiocache",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/aiocache/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Manuel Miranda",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Manuel Miranda\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiofile",
+      "package_name": "aiofile",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/aiofile/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:aiofiles",
+      "package_name": "aiofiles",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/aiofiles/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:aiohttp-retry",
+      "package_name": "aiohttp-retry",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/aiohttp-retry/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Dmitry Inyutin",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Dmitry Inyutin\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiomysql",
+      "package_name": "aiomysql",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/aiomysql/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:aiosqlite",
+      "package_name": "aiosqlite",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/aiosqlite/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:amqp",
+      "package_name": "amqp",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/amqp/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Barry Pederson",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Barry Pederson\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:anndata",
+      "package_name": "anndata",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/anndata/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Philipp Angerer, Alex Wolf, Isaac Virshup, Sergei Rybakov, Ilan Gold",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Philipp Angerer, Alex Wolf, Isaac Virshup, Sergei Rybakov, Ilan Gold\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:antlr4-python3-runtime",
+      "package_name": "antlr4-python3-runtime",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/antlr4-python3-runtime/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Terence Parr, Sam Harwell",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Terence Parr, Sam Harwell\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:anyio",
+      "package_name": "anyio",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/anyio/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:argcomplete",
+      "package_name": "argcomplete",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/argcomplete/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Andrey Kislyuk",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Andrey Kislyuk\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:argon2-cffi",
+      "package_name": "argon2-cffi",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/argon2-cffi/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:arq",
+      "package_name": "arq",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/arq/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:asgiref",
+      "package_name": "asgiref",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/asgiref/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Django Software Foundation",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Django Software Foundation\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:astropy",
+      "package_name": "astropy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/astropy/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:asttokens",
+      "package_name": "asttokens",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/asttokens/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Dmitry Sagalovskiy, Grist Labs",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Dmitry Sagalovskiy, Grist Labs\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:async-timeout",
+      "package_name": "async-timeout",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/async-timeout/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Andrew Svetlov <andrew.svetlov@gmail.com>",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Andrew Svetlov <andrew.svetlov@gmail.com>\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:asyncpg",
+      "package_name": "asyncpg",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/asyncpg/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:attrs",
+      "package_name": "attrs",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/attrs/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:av",
+      "package_name": "av",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/av/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:awswrangler",
+      "package_name": "awswrangler",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/awswrangler/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Amazon Web Services",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Amazon Web Services\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:azure-core",
+      "package_name": "azure-core",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/azure-core/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:backoff",
+      "package_name": "backoff",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/backoff/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Bob Green",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Bob Green\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:bcrypt",
+      "package_name": "bcrypt",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/bcrypt/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:beartype",
+      "package_name": "beartype",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/beartype/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:beautifulsoup4",
+      "package_name": "beautifulsoup4",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/beautifulsoup4/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:billiard",
+      "package_name": "billiard",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/billiard/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "R Oudkerk / Python Software Foundation",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"R Oudkerk / Python Software Foundation\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:biopython",
+      "package_name": "biopython",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/biopython/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:bleach",
+      "package_name": "bleach",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/bleach/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Will Kahn-Greene",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.maintainer: \"Will Kahn-Greene\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:blinker",
+      "package_name": "blinker",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/blinker/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Jason Kirtland",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Jason Kirtland\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:boolean-py",
+      "package_name": "boolean-py",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/boolean-py/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Sebastian Kraemer",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Sebastian Kraemer\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:boto3",
+      "package_name": "boto3",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/boto3/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Amazon Web Services",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Amazon Web Services\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:bracex",
+      "package_name": "bracex",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/bracex/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:brotli",
+      "package_name": "brotli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/brotli/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "The Brotli Authors",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"The Brotli Authors\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:cachecontrol",
+      "package_name": "cachecontrol",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/cachecontrol/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Eric Larson, Frost Ming, William Woodruff",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Eric Larson, Frost Ming, William Woodruff\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:cachetools",
+      "package_name": "cachetools",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/cachetools/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:cactus-compute",
+      "package_name": "cactus-compute",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/cactus-compute/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:caio",
+      "package_name": "caio",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/caio/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:cartopy",
+      "package_name": "Cartopy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/Cartopy/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "UK Met Office",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"UK Met Office\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:cattrs",
+      "package_name": "cattrs",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/cattrs/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:cbor2",
+      "package_name": "cbor2",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/cbor2/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:ccxt",
+      "package_name": "ccxt",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/ccxt/json",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://github.com/ccxt/ccxt/wiki",
+          "evidence_note": "pypi info.project_urls.Documentation: https://github.com/ccxt/ccxt/wiki"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cellpose",
+      "package_name": "cellpose",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/cellpose/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Marius Pachitariu and Carsen Stringer",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Marius Pachitariu and Carsen Stringer\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:chardet",
+      "package_name": "chardet",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/chardet/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Ian Cordasco",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.maintainer: \"Ian Cordasco\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:click",
+      "package_name": "click",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/click/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:click-plugins",
+      "package_name": "click-plugins",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/click-plugins/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Kevin Wurster, Sean Gillies",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Kevin Wurster, Sean Gillies\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:clickhouse-connect",
+      "package_name": "clickhouse-connect",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/clickhouse-connect/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "ClickHouse Inc.",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"ClickHouse Inc.\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:clickhouse-driver",
+      "package_name": "clickhouse-driver",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/clickhouse-driver/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Konstantin Lebedev",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Konstantin Lebedev\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:cloudpickle",
+      "package_name": "cloudpickle",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/cloudpickle/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:colorama",
+      "package_name": "colorama",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/colorama/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:colorlog",
+      "package_name": "colorlog",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/colorlog/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Sam Clements",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Sam Clements\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:confluent-kafka",
+      "package_name": "confluent-kafka",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/confluent-kafka/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:contextily",
+      "package_name": "contextily",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/contextily/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "contextily contributors",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.maintainer: \"contextily contributors\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:croniter",
+      "package_name": "croniter",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/croniter/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:cryptography",
+      "package_name": "cryptography",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/cryptography/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:cssselect2",
+      "package_name": "cssselect2",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/cssselect2/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:curl-cffi",
+      "package_name": "curl-cffi",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/curl-cffi/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:cyclopts",
+      "package_name": "cyclopts",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/cyclopts/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Brian Pugh",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Brian Pugh\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:dacite",
+      "package_name": "dacite",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/dacite/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Konrad Hałas",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Konrad Hałas\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:daft",
+      "package_name": "daft",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/daft/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:dask",
+      "package_name": "dask",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/dask/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:databricks-sdk",
+      "package_name": "databricks-sdk",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/databricks-sdk/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:datasets",
+      "package_name": "datasets",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/datasets/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "HuggingFace Inc.",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"HuggingFace Inc.\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:decorator",
+      "package_name": "decorator",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/decorator/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:deepdiff",
+      "package_name": "deepdiff",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/deepdiff/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:defusedxml",
+      "package_name": "defusedxml",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/defusedxml/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Christian Heimes",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Christian Heimes\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:deltalake",
+      "package_name": "deltalake",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/deltalake/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:dendropy",
+      "package_name": "DendroPy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/DendroPy/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Jeet Sukumaran, Mark T. Holder, and Matthew Andres Moreno",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Jeet Sukumaran, Mark T. Holder, and Matthew Andres Moreno\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:deprecated",
+      "package_name": "deprecated",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/deprecated/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:deprecation",
+      "package_name": "deprecation",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/deprecation/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Brian Curtin",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Brian Curtin\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:dill",
+      "package_name": "dill",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/dill/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Mike McKerns",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Mike McKerns\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:discord-py",
+      "package_name": "discord.py",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/discord.py/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Rapptz",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Rapptz\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:distlib",
+      "package_name": "distlib",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/distlib/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Vinay Sajip",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Vinay Sajip\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:distro",
+      "package_name": "distro",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/distro/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Nir Cohen",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Nir Cohen\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:dj-database-url",
+      "package_name": "dj-database-url",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/dj-database-url/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Jazzband community",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Jazzband community\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:dlt",
+      "package_name": "dlt",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/dlt/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:dnspython",
+      "package_name": "dnspython",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/dnspython/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Bob Halley",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Bob Halley\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:docopt",
+      "package_name": "docopt",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/docopt/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Vladimir Keleshev",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Vladimir Keleshev\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:docstring-parser",
+      "package_name": "docstring-parser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/docstring-parser/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:docutils",
+      "package_name": "docutils",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/docutils/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:durationpy",
+      "package_name": "durationpy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/durationpy/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:email-validator",
+      "package_name": "email-validator",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/email-validator/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Joshua Tauberer",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Joshua Tauberer\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:ete3",
+      "package_name": "ete3",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/ete3/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Jaime Huerta-Cepas",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Jaime Huerta-Cepas\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:exchange-calendars",
+      "package_name": "exchange_calendars",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/exchange_calendars/json",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://github.com/gerrymanoim/exchange_calendars/tree/master/docs",
+          "evidence_note": "pypi info.project_urls.documentation: https://github.com/gerrymanoim/exchange_calendars/tree/master/docs"
+        },
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Gerry Manoim",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Gerry Manoim\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:execnet",
+      "package_name": "execnet",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/execnet/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "holger krekel and others",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"holger krekel and others\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:fake-useragent",
+      "package_name": "fake-useragent",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/fake-useragent/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:faster-whisper",
+      "package_name": "faster-whisper",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/faster-whisper/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:fastjsonschema",
+      "package_name": "fastjsonschema",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/fastjsonschema/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Michal Horejsek",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Michal Horejsek\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:filelock",
+      "package_name": "filelock",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/filelock/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:fiona",
+      "package_name": "fiona",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/fiona/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Sean Gillies",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Sean Gillies\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:fire",
+      "package_name": "fire",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/fire/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:flask-sqlalchemy",
+      "package_name": "Flask-SQLAlchemy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/Flask-SQLAlchemy/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:flatbuffers",
+      "package_name": "flatbuffers",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/flatbuffers/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Derek Bailey",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Derek Bailey\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:folium",
+      "package_name": "folium",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/folium/json",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Rob Story",
+            "type": "unknown"
+          },
+          "evidence_note": "pypi info.author: \"Rob Story\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:kokoro",
+      "package_name": "kokoro",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/kokoro/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:parler-tts",
+      "package_name": "parler-tts",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/parler-tts/json",
+      "fields": {}
+    },
+    {
+      "record_id": "tech:requests",
+      "package_name": "requests",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/requests/json",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://requests.readthedocs.io/",
+          "evidence_note": "pypi info.project_urls.Documentation: https://requests.readthedocs.io/"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sherpa-onnx",
+      "package_name": "sherpa-onnx",
+      "observed_at": "2026-12-13",
+      "source_url": "https://pypi.org/pypi/sherpa-onnx/json",
+      "fields": {}
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,137 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/context-docs2-registry-shape.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:ardent",
+      "path": "agent-ecosystem/agent-sandboxes-evals/ardent.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.tryardent.com/"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://docs.tryardent.com/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:assistant-ui",
+      "path": "application-engineering/ui-styling/assistant-ui.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://www.assistant-ui.com/docs"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://www.assistant-ui.com/docs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:autosana",
+      "path": "quality-security/browser-e2e-testing/autosana.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.autosana.ai/introduction"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://docs.autosana.ai/introduction",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:blacksmith",
+      "path": "infrastructure-ops/ci-cd/blacksmith.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.blacksmith.sh/"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://docs.blacksmith.sh/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cekura",
+      "path": "ai-ml/ai-evaluation-observability/cekura.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.cekura.ai/documentation/introduction"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://docs.cekura.ai/documentation/introduction",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cubic",
+      "path": "developer-tools/git-code-review/cubic.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.cubic.dev/ai-review/introduction"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://docs.cubic.dev/ai-review/introduction",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 6,
+    "applied_records": 6,
+    "applied_fields": 6,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 6
+  }
+}

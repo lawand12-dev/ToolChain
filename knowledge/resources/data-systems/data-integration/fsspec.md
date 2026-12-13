@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2026.9.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2026.9.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-01-02"}, {major: "2021", status: "unknown", released_at: "2021-04-16"}, {major: "2022", status: "unknown", released_at: "2022-01-11"}, {major: "2023", status: "unknown", released_at: "2023-01-19"}, {major: "2024", status: "unknown", released_at: "2024-02-05"}, {major: "2025", status: "unknown", released_at: "2025-02-01"}, {major: "2026", status: "current", released_at: "2026-01-09"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: File-system specification interface unifying local, cloud and remote storage access for data tools."
@@ -45,6 +45,18 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: ~585M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:gcs documented: fsspec documents accessing GCS through its ecosystem of filesystem implementations such as gcsfs installed as an optional dependency.", "source_url": "https://filesystem-spec.readthedocs.io/en/latest/intro.html", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"PyPI registry confirms fsspec module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fsspec/json","source_tier":"tier2_registry_advisory","version_scope":"2026.9.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:fsspec: versions.tracked_majors (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:fsspec: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/fsspec/filesystem_spec).'
+    source_url: https://github.com/fsspec/filesystem_spec
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +64,10 @@ spec:
   package_name: "fsspec"
   install_command: "pip install fsspec"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: fsspec
+  type: company
+  url: https://github.com/fsspec
 ---
 
 # fsspec

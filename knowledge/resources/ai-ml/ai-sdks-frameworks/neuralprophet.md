@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.9.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-12-04"
 fit:
   use_when:
     - {"statement": "You need interpretable, decomposable forecasts with neural autoregression and lagged/future regressors on pandas frames.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +74,12 @@ evidence:
   - {"id": "ev-001", "claim": "The ourownstory/neural_prophet repository is MIT licensed and presents NeuralProphet as an interpretable PyTorch forecasting package.", "source_url": "https://github.com/ourownstory/neural_prophet", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The NeuralProphet site presents explainable forecasting at scale, pip installation, and a fit/predict pandas example.", "source_url": "https://neuralprophet.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms neuralprophet latest stable version 0.9.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/neuralprophet/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:neuralprophet: versions.tracked_majors (source: https://pypi.org/pypi/neuralprophet/json).'
+    source_url: https://pypi.org/pypi/neuralprophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The project notes a beta phase and evolving docs; verify component, regressor, and global-modelling APIs in the pinned release."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

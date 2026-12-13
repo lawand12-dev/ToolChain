@@ -35,7 +35,40 @@ versions:
   scheme: "semver"
   latest_stable: "10.4.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-02-21"
+    - major: '1'
+      status: unknown
+      released_at: "2016-03-17"
+    - major: '2'
+      status: unknown
+      released_at: "2016-04-01"
+    - major: '3'
+      status: unknown
+      released_at: "2016-11-15"
+    - major: '4'
+      status: unknown
+      released_at: "2017-02-15"
+    - major: '5'
+      status: unknown
+      released_at: "2018-08-07"
+    - major: '6'
+      status: unknown
+      released_at: "2020-03-27"
+    - major: '7'
+      status: unknown
+      released_at: "2021-10-14"
+    - major: '8'
+      status: unknown
+      released_at: "2022-06-01"
+    - major: '9'
+      status: unknown
+      released_at: "2024-04-24"
+    - major: '10'
+      status: current
+      released_at: "2025-10-03"
 fit:
   use_when:
     - {statement: "You need fast structured JSON logging in Node.js services with child loggers, redaction, and serialisers for errors and requests.", evidence_ids: ["ev-002"]}
@@ -48,6 +81,10 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "works_with", status: "verified", conditions: "Pino is a Node.js logging library emitting JSON lines to destination streams.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:fastify", relation: "works_with", status: "conditional", conditions: "Fastify uses Pino as its bundled logger, so Fastify services typically configure Pino options and destinations.", evidence_ids: ["ev-002"]}
+  - target_id: tech:safe-stable-stringify
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -58,6 +95,18 @@ evidence:
   - {id: "ev-001", claim: "Pino is distributed under the MIT License in the pinojs/pino repository LICENSE file on GitHub.", source_url: "https://github.com/pinojs/pino/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official pinojs/pino README describes Pino as a very fast JSON logger for Node.js with child loggers, redaction, and destination streams.", source_url: "https://github.com/pinojs/pino#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms pino latest stable version 10.4.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/pino","source_tier":"tier2_registry_advisory","version_scope":"10.4.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pino: versions.tracked_majors (source: https://registry.npmjs.org/pino).'
+    source_url: https://registry.npmjs.org/pino
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:safe-stable-stringify for tech:pino: npm registry dependencies of pino@10.4.0: ^2.3.1 (source: https://registry.npmjs.org/pino).'
+    source_url: https://registry.npmjs.org/pino
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Pino releases."
 spec:

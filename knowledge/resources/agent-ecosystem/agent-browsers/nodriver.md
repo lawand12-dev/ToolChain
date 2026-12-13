@@ -45,7 +45,10 @@ versions:
   scheme: semver
   latest_stable: "0.50.99"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-07-01"
 fit:
   use_when:
   - statement: Your Python code must automate Chrome over CDP without WebDriver, in the style of the original nodriver API.

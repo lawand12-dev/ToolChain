@@ -45,7 +45,13 @@ versions:
   scheme: semver
   latest_stable: "1.0.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2025-06-23"
+    - major: '1'
+      status: current
+      released_at: "2026-09-30"
 fit:
   use_when:
   - statement: Your TypeScript/Worker application must run agent-generated or untrusted code in isolated sandbox environments.

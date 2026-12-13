@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.0.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.0.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2017-11-20"}, {major: "3", status: "current", released_at: "2026-09-26"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python @deprecated decorator to deprecate old python classes, functions or methods."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists deprecated version 3.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/deprecated/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 147,912,866 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/deprecated", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms deprecated module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deprecated/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:deprecated: versions.tracked_majors (source: https://pypi.org/pypi/deprecated/json).'
+    source_url: https://pypi.org/pypi/deprecated/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:deprecated: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/laurent-laporte-pro/deprecated).'
+    source_url: https://github.com/laurent-laporte-pro/deprecated
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "deprecated"
   install_command: "pip install deprecated"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: laurent-laporte-pro
+  type: unknown
+  url: https://github.com/laurent-laporte-pro
 ---
 
 # Deprecated

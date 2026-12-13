@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.12.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-02-09"
 fit:
   use_when:
     - {"statement": "You maintain or reproduce existing fairseq-based translation/speech/LM training pipelines and checkpoints.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +73,12 @@ evidence:
   - {"id": "ev-001", "claim": "The facebookresearch/fairseq repository is MIT licensed and presents fairseq as a sequence-modelling toolkit for translation, language modelling, and speech.", "source_url": "https://github.com/facebookresearch/fairseq", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "fairseq documentation covers tasks, model architectures, training commands, and generation with pretrained checkpoints.", "source_url": "https://fairseq.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms fairseq latest stable version 0.12.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fairseq/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:fairseq: versions.tracked_majors (source: https://pypi.org/pypi/fairseq/json).'
+    source_url: https://pypi.org/pypi/fairseq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported torch/CUDA/Python combinations are frozen to older stacks; upstream guidance for successor libraries is not pinned in this record."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

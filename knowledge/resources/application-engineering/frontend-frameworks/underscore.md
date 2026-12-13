@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.13.8"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2011-11-14"
 fit:
   use_when:
     - {statement: "You maintain code built on Backbone-era Underscore helpers such as _.each, _.map, _.where, and _.memoize.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,12 @@ evidence:
   - {id: "ev-001", claim: "Underscore.js is distributed under the MIT License in the jashkenas/underscore repository on GitHub.", source_url: "https://github.com/jashkenas/underscore/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Underscore.js site documents collection, array, function, object, utility, and chaining helpers.", source_url: "https://underscorejs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms underscore latest stable version 1.13.8 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/underscore","source_tier":"tier2_registry_advisory","version_scope":"1.13.8","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:underscore: versions.tracked_majors (source: https://registry.npmjs.org/underscore).'
+    source_url: https://registry.npmjs.org/underscore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Underscore.js releases."
   - "Backbone-relative version compatibility for each Underscore release was not pinned in this revision."

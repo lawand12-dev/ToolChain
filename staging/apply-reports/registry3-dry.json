@@ -1,0 +1,1851 @@
+{
+  "mode": "dry-run",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/registry-backfill3/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [
+    "versions.tracked_majors",
+    "versions.latest_stable"
+  ],
+  "applied": [
+    {
+      "record_id": "tech:upstash-redis",
+      "path": "data-systems/caching-kv/upstash-redis.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "mdogan"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/upstash/upstash-redis#readme"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40upstash%2Fredis",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/%40upstash%2Fredis",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:urql",
+      "path": "application-engineering/state-data-fetching/urql.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sarmeyer"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/urql",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/urql",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:uuid",
+      "path": "application-engineering/backend-frameworks/uuid.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "broofa"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://registry.npmjs.org/uuid",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://registry.npmjs.org/uuid",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:validate-npm-package-name",
+      "path": "foundations/package-managers/validate-npm-package-name.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "saquibkhan"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/validate-npm-package-name",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/validate-npm-package-name",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:validator",
+      "path": "quality-security/appsec-scanning/validator.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "cohara87"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/validatorjs/validator.js"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/validator",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/validator",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vega",
+      "path": "application-engineering/frontend-frameworks/vega.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "domoritz"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/vega",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/vega",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vega-embed",
+      "path": "application-engineering/frontend-frameworks/vega-embed.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "domoritz"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/vega-embed",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/vega-embed",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vega-lite",
+      "path": "application-engineering/frontend-frameworks/vega-lite.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "domoritz"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/vega-lite",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/vega-lite",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vercel-analytics",
+      "path": "infrastructure-ops/observability-telemetry/vercel-analytics.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "matheuss"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40vercel%2Fanalytics",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/%40vercel%2Fanalytics",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vercel-speed-insights",
+      "path": "infrastructure-ops/observability-telemetry/vercel-speed-insights.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "matheuss"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40vercel%2Fspeed-insights",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/%40vercel%2Fspeed-insights",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:victory",
+      "path": "application-engineering/frontend-frameworks/victory.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sarmeyer"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/victory",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/victory",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:victory-native",
+      "path": "application-engineering/mobile-frameworks/victory-native.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sarmeyer"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/victory-native",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/victory-native",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:viem",
+      "path": "application-engineering/api-protocols/viem.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "awkweb"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/viem",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/viem",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:virtua",
+      "path": "application-engineering/frontend-frameworks/virtua.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "inokawa"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/virtua",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/virtua",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vis-network",
+      "path": "application-engineering/frontend-frameworks/vis-network.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "mojoaxel"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/vis-network",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/vis-network",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:visx-responsive",
+      "path": "application-engineering/frontend-frameworks/visx-responsive.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "vx-hshoff"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/%40visx%2Fresponsive",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40visx%2Fresponsive",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:visx-scale",
+      "path": "application-engineering/frontend-frameworks/visx-scale.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "vx-hshoff"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40visx%2Fscale",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/%40visx%2Fscale",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:visx-shape",
+      "path": "application-engineering/frontend-frameworks/visx-shape.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "vx-hshoff"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/%40visx%2Fshape",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/%40visx%2Fshape",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vue-i18n",
+      "path": "application-engineering/frontend-frameworks/vue-i18n.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "kazupon"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/vue-i18n",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/vue-i18n",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wagmi",
+      "path": "application-engineering/api-protocols/wagmi.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "awkweb"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/wagmi",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/wagmi",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wagmi-core",
+      "path": "application-engineering/api-protocols/wagmi-core.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "awkweb"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40wagmi%2Fcore",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/%40wagmi%2Fcore",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:web-vitals",
+      "path": "infrastructure-ops/observability-telemetry/web-vitals.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "philipwalton"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/web-vitals",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/web-vitals",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:which",
+      "path": "developer-tools/terminal-shells/which.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "saquibkhan"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/which",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/which",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wrap-ansi",
+      "path": "application-engineering/frontend-frameworks/wrap-ansi.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sindresorhus"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/wrap-ansi",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/wrap-ansi",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:write-file-atomic",
+      "path": "foundations/build-systems/write-file-atomic.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "saquibkhan"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/write-file-atomic",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/write-file-atomic",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:xenova-transformers",
+      "path": "ai-ml/ai-sdks-frameworks/xenova-transformers.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "xenova"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/xenova/transformers.js#readme"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40xenova%2Ftransformers",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/%40xenova%2Ftransformers",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:xlsx",
+      "path": "application-engineering/frontend-frameworks/xlsx.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "s5s"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/xlsx",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/xlsx",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:xml2js",
+      "path": "application-engineering/api-protocols/xml2js.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "leonidas"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/xml2js",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/xml2js",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:xyflow-react",
+      "path": "application-engineering/frontend-frameworks/xyflow-react.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "peterkogo"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40xyflow%2Freact",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/%40xyflow%2Freact",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:yaml",
+      "path": "data-systems/lakehouse-formats/yaml.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "eemeli"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/yaml",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/yaml",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:yargs",
+      "path": "developer-tools/terminal-shells/yargs.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "bcoe"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/yargs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/yargs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:yjs",
+      "path": "application-engineering/realtime-communication/yjs.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "dmonad"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/yjs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/yjs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:yoctocolors",
+      "path": "application-engineering/frontend-frameworks/yoctocolors.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sindresorhus"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/yoctocolors",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/yoctocolors",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:zilliz-milvus2-sdk-node",
+      "path": "data-systems/vector-databases/zilliz-milvus2-sdk-node.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "shanghaikid"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "record_id": "tech:highcharts",
+      "path": "application-engineering/frontend-frameworks/highcharts.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:highcharts",
+      "path": "application-engineering/frontend-frameworks/highcharts.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:highcharts",
+      "path": "application-engineering/frontend-frameworks/highcharts.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=1, conflicts=1, invalid=0, user-skipped=2)"
+    },
+    {
+      "record_id": "tech:livekit-components-react",
+      "path": "application-engineering/realtime-communication/livekit-components-react.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:livekit-components-react",
+      "path": "application-engineering/realtime-communication/livekit-components-react.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:livekit-components-react",
+      "path": "application-engineering/realtime-communication/livekit-components-react.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=1, conflicts=0, invalid=0, user-skipped=2)"
+    },
+    {
+      "record_id": "tech:paypal",
+      "path": "application-engineering/commerce-platforms/paypal.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:paypal",
+      "path": "application-engineering/commerce-platforms/paypal.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:paypal",
+      "path": "application-engineering/commerce-platforms/paypal.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=1, conflicts=2, invalid=0, user-skipped=2)"
+    },
+    {
+      "record_id": "tech:supabase-ssr",
+      "path": "application-engineering/auth-identity/supabase-ssr.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:supabase-ssr",
+      "path": "application-engineering/auth-identity/supabase-ssr.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:supabase-ssr",
+      "path": "application-engineering/auth-identity/supabase-ssr.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=1, conflicts=0, invalid=0, user-skipped=2)"
+    },
+    {
+      "record_id": "tech:upstash-redis",
+      "path": "data-systems/caching-kv/upstash-redis.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:upstash-redis",
+      "path": "data-systems/caching-kv/upstash-redis.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:urql",
+      "path": "application-engineering/state-data-fetching/urql.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:urql",
+      "path": "application-engineering/state-data-fetching/urql.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:uuid",
+      "path": "application-engineering/backend-frameworks/uuid.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:uuid",
+      "path": "application-engineering/backend-frameworks/uuid.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:validate-npm-package-name",
+      "path": "foundations/package-managers/validate-npm-package-name.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:validate-npm-package-name",
+      "path": "foundations/package-managers/validate-npm-package-name.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:validator",
+      "path": "quality-security/appsec-scanning/validator.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:validator",
+      "path": "quality-security/appsec-scanning/validator.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:vega",
+      "path": "application-engineering/frontend-frameworks/vega.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:vega",
+      "path": "application-engineering/frontend-frameworks/vega.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:vega-embed",
+      "path": "application-engineering/frontend-frameworks/vega-embed.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:vega-embed",
+      "path": "application-engineering/frontend-frameworks/vega-embed.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:vega-lite",
+      "path": "application-engineering/frontend-frameworks/vega-lite.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:vega-lite",
+      "path": "application-engineering/frontend-frameworks/vega-lite.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:vercel-analytics",
+      "path": "infrastructure-ops/observability-telemetry/vercel-analytics.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:vercel-analytics",
+      "path": "infrastructure-ops/observability-telemetry/vercel-analytics.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:vercel-speed-insights",
+      "path": "infrastructure-ops/observability-telemetry/vercel-speed-insights.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:vercel-speed-insights",
+      "path": "infrastructure-ops/observability-telemetry/vercel-speed-insights.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:victory",
+      "path": "application-engineering/frontend-frameworks/victory.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:victory",
+      "path": "application-engineering/frontend-frameworks/victory.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:victory-native",
+      "path": "application-engineering/mobile-frameworks/victory-native.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:victory-native",
+      "path": "application-engineering/mobile-frameworks/victory-native.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:viem",
+      "path": "application-engineering/api-protocols/viem.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:viem",
+      "path": "application-engineering/api-protocols/viem.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:virtua",
+      "path": "application-engineering/frontend-frameworks/virtua.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:virtua",
+      "path": "application-engineering/frontend-frameworks/virtua.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:vis-network",
+      "path": "application-engineering/frontend-frameworks/vis-network.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:vis-network",
+      "path": "application-engineering/frontend-frameworks/vis-network.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:visx-responsive",
+      "path": "application-engineering/frontend-frameworks/visx-responsive.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:visx-responsive",
+      "path": "application-engineering/frontend-frameworks/visx-responsive.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:visx-scale",
+      "path": "application-engineering/frontend-frameworks/visx-scale.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:visx-scale",
+      "path": "application-engineering/frontend-frameworks/visx-scale.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:visx-shape",
+      "path": "application-engineering/frontend-frameworks/visx-shape.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:visx-shape",
+      "path": "application-engineering/frontend-frameworks/visx-shape.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:vue-i18n",
+      "path": "application-engineering/frontend-frameworks/vue-i18n.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:vue-i18n",
+      "path": "application-engineering/frontend-frameworks/vue-i18n.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:wagmi",
+      "path": "application-engineering/api-protocols/wagmi.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:wagmi",
+      "path": "application-engineering/api-protocols/wagmi.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:wagmi-core",
+      "path": "application-engineering/api-protocols/wagmi-core.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:wagmi-core",
+      "path": "application-engineering/api-protocols/wagmi-core.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:web-vitals",
+      "path": "infrastructure-ops/observability-telemetry/web-vitals.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:web-vitals",
+      "path": "infrastructure-ops/observability-telemetry/web-vitals.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:which",
+      "path": "developer-tools/terminal-shells/which.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:which",
+      "path": "developer-tools/terminal-shells/which.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:wrap-ansi",
+      "path": "application-engineering/frontend-frameworks/wrap-ansi.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:wrap-ansi",
+      "path": "application-engineering/frontend-frameworks/wrap-ansi.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:write-file-atomic",
+      "path": "foundations/build-systems/write-file-atomic.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:write-file-atomic",
+      "path": "foundations/build-systems/write-file-atomic.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:xenova-transformers",
+      "path": "ai-ml/ai-sdks-frameworks/xenova-transformers.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:xenova-transformers",
+      "path": "ai-ml/ai-sdks-frameworks/xenova-transformers.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:xlsx",
+      "path": "application-engineering/frontend-frameworks/xlsx.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:xlsx",
+      "path": "application-engineering/frontend-frameworks/xlsx.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:xml2js",
+      "path": "application-engineering/api-protocols/xml2js.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:xml2js",
+      "path": "application-engineering/api-protocols/xml2js.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:xyflow-react",
+      "path": "application-engineering/frontend-frameworks/xyflow-react.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:xyflow-react",
+      "path": "application-engineering/frontend-frameworks/xyflow-react.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:yaml",
+      "path": "data-systems/lakehouse-formats/yaml.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:yaml",
+      "path": "data-systems/lakehouse-formats/yaml.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:yargs",
+      "path": "developer-tools/terminal-shells/yargs.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:yargs",
+      "path": "developer-tools/terminal-shells/yargs.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:yjs",
+      "path": "application-engineering/realtime-communication/yjs.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:yjs",
+      "path": "application-engineering/realtime-communication/yjs.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:yoctocolors",
+      "path": "application-engineering/frontend-frameworks/yoctocolors.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:yoctocolors",
+      "path": "application-engineering/frontend-frameworks/yoctocolors.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:zilliz-milvus2-sdk-node",
+      "path": "data-systems/vector-databases/zilliz-milvus2-sdk-node.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:zilliz-milvus2-sdk-node",
+      "path": "data-systems/vector-databases/zilliz-milvus2-sdk-node.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    }
+  ],
+  "conflicts": [
+    {
+      "record_id": "tech:highcharts",
+      "path": "application-engineering/frontend-frameworks/highcharts.md",
+      "field": "maintainer",
+      "subfield": "name",
+      "before": "Highsoft",
+      "draft_after": "torsteinhonsi",
+      "reason": "record already has a non-empty differing value"
+    },
+    {
+      "record_id": "tech:paypal",
+      "path": "application-engineering/commerce-platforms/paypal.md",
+      "field": "maintainer",
+      "subfield": "name",
+      "before": "PayPal",
+      "draft_after": "sdk-integrations-npm",
+      "reason": "record already has a non-empty differing value"
+    },
+    {
+      "record_id": "tech:paypal",
+      "path": "application-engineering/commerce-platforms/paypal.md",
+      "field": "links.documentation",
+      "before": "https://developer.paypal.com/docs/api/checkout/",
+      "draft_after": "https://github.com/paypal/Checkout-NodeJS-SDK#readme",
+      "reason": "record already has a non-empty differing value"
+    }
+  ],
+  "summary": {
+    "drafts_processed": 38,
+    "applied_records": 34,
+    "applied_fields": 71,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 80,
+    "skipped_fields": 76,
+    "conflict_fields": 3,
+    "evidence_appended": 34
+  }
+}

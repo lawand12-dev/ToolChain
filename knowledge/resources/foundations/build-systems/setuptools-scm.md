@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 10.3.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.3.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "10.3.4", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-02-23"}, {major: "2", status: "unknown", released_at: "2018-04-10"}, {major: "3", status: "unknown", released_at: "2018-07-23"}, {major: "4", status: "unknown", released_at: "2020-05-24"}, {major: "5", status: "unknown", released_at: "2020-12-12"}, {major: "6", status: "unknown", released_at: "2021-03-17"}, {major: "7", status: "unknown", released_at: "2022-06-21"}, {major: "8", status: "unknown", released_at: "2023-09-20"}, {major: "9", status: "unknown", released_at: "2025-08-04"}, {major: "10", status: "current", released_at: "2026-03-19"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: the blessed package to manage your versions by scm tags."
@@ -50,9 +50,25 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 91,835,464 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/setuptools-scm", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/pypa/setuptools-scm/HEAD/setuptools-scm/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: License section: both projects in the monorepo are distributed under the MIT license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/pypa/setuptools-scm", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:setuptools-scm: versions.tracked_majors (source: https://pypi.org/pypi/setuptools-scm/json).'
+    source_url: https://pypi.org/pypi/setuptools-scm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:setuptools-scm: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pypa/setuptools-scm).'
+    source_url: https://github.com/pypa/setuptools-scm
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+maintainer:
+  name: pypa
+  type: company
+  url: https://github.com/pypa
 ---
 
 # setuptools-scm

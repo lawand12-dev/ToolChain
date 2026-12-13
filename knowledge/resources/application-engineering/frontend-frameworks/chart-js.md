@@ -26,7 +26,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Canvas-based charts; official docs state MIT licence and first-class TypeScript typings with framework wrappers."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.6.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.6.3", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-01-07"}, {major: "2", status: "unknown", released_at: "2016-04-09"}, {major: "3", status: "unknown", released_at: "2021-04-02"}, {major: "4", status: "current", released_at: "2022-11-14"}]}
 fit:
   use_when:
     - {statement: "Admin/dashboards needing standard bar/line/pie/doughnut/radar charts with a small, well-known API.", evidence_ids: ["ev-002"]}
@@ -49,6 +49,12 @@ evidence:
   - {id: "ev-001", claim: "Chart.js official docs state it is open-source under the permissive MIT license with built-in TypeScript typings.", source_url: "https://www.chartjs.org/docs/latest/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The chartjs/Chart.js repository contains the library source, docs, and release history for the canvas charting library.", source_url: "https://github.com/chartjs/Chart.js", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms chart.js latest stable version 4.6.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/chart.js","source_tier":"tier2_registry_advisory","version_scope":"4.6.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:chart-js: versions.tracked_majors (source: https://registry.npmjs.org/chart.js).'
+    source_url: https://registry.npmjs.org/chart.js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not pinned in this revision; check chartjs/Chart.js releases."
   - "V4 plugin ecosystem maturity for niche chart types was not pinned in this revision."

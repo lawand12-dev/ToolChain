@@ -46,7 +46,40 @@ versions:
   scheme: semver
   latest_stable: "11.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2018-02-12"
+    - major: '2'
+      status: unknown
+      released_at: "2018-02-13"
+    - major: '3'
+      status: unknown
+      released_at: "2018-05-28"
+    - major: '4'
+      status: unknown
+      released_at: "2020-09-02"
+    - major: '5'
+      status: unknown
+      released_at: "2021-06-02"
+    - major: '6'
+      status: unknown
+      released_at: "2022-03-07"
+    - major: '7'
+      status: unknown
+      released_at: "2022-11-02"
+    - major: '8'
+      status: unknown
+      released_at: "2023-07-10"
+    - major: '9'
+      status: unknown
+      released_at: "2024-06-07"
+    - major: '10'
+      status: unknown
+      released_at: "2025-03-03"
+    - major: '11'
+      status: current
+      released_at: "2026-07-26"
 fit:
   use_when:
   - statement: A Jest team wants component or rendered-HTML accessibility assertions that fail CI on axe-core violations.

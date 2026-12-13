@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 9.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.2.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.2.1", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2016-08-25"}, {major: "3", status: "unknown", released_at: "2016-08-26"}, {major: "4", status: "unknown", released_at: "2017-03-06"}, {major: "5", status: "unknown", released_at: "2018-08-20"}, {major: "6", status: "unknown", released_at: "2019-11-06"}, {major: "7", status: "unknown", released_at: "2021-03-03"}, {major: "8", status: "unknown", released_at: "2021-07-08"}, {major: "9", status: "current", released_at: "2024-07-29"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: General-purpose retrying library stopping, waiting and retrying calls with configurable strategies."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists tenacity version 9.2.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/tenacity/json", "source_tier": "tier2_registry_advisory", "version_scope": "9.2.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 437,440,307 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/tenacity", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms tenacity module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tenacity/json","source_tier":"tier2_registry_advisory","version_scope":"9.2.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tenacity: versions.tracked_majors (source: https://pypi.org/pypi/tenacity/json).'
+    source_url: https://pypi.org/pypi/tenacity/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:tenacity: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/jd/tenacity).'
+    source_url: https://github.com/jd/tenacity
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "tenacity"
   install_command: "pip install tenacity"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: jd
+  type: unknown
+  url: https://github.com/jd
 ---
 
 # tenacity

@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.3.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-10-27"
+    - major: '1'
+      status: unknown
+      released_at: "2022-12-29"
+    - major: '2'
+      status: unknown
+      released_at: "2026-05-23"
+    - major: '3'
+      status: current
+      released_at: "2026-10-10"
 fit:
   use_when:
     - {statement: "You build one React/TypeScript UI that must run on both web and React Native targets.", evidence_ids: ["ev-002"]}
@@ -58,6 +70,12 @@ evidence:
   - {id: "ev-001", claim: "Tamagui core is distributed under the MIT License in the tamagui/tamagui repository on GitHub.", source_url: "https://github.com/tamagui/tamagui/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tamagui documentation covers installation, the compiler, theming tokens, and web/native usage.", source_url: "https://tamagui.dev/docs/intro/installation", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms tamagui latest stable version 3.3.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/tamagui","source_tier":"tier2_registry_advisory","version_scope":"3.3.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tamagui: versions.tracked_majors (source: https://registry.npmjs.org/tamagui).'
+    source_url: https://registry.npmjs.org/tamagui
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Tamagui releases."
   - "Which kits/features are premium versus MIT-core was not pinned in this revision."

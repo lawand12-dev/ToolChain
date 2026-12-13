@@ -33,9 +33,18 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 3.11.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2023-01-14"
+    - major: '2'
+      status: unknown
+      released_at: "2024-12-13"
+    - major: '3'
+      status: current
+      released_at: "2026-03-25"
 fit:
   use_when:
     - {statement: "Your Laravel (or other supported backend) monolith wants an SPA frontend without building and versioning a separate REST API.", evidence_ids: ["ev-002"]}
@@ -58,6 +67,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Inertia.js client libraries are distributed under the MIT License in the inertiajs/inertiajs repository on GitHub.", source_url: "https://github.com/inertiajs/inertiajs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Inertia documentation covers server adapters, client apps for React/Vue/Svelte, visits, props, forms, and versioning.", source_url: "https://inertiajs.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:inertia: versions.latest_stable (source: https://registry.npmjs.org/%40inertiajs%2Freact).'
+    source_url: https://registry.npmjs.org/%40inertiajs%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Inertia major and patch were not verified in this revision; check the official Inertia releases."
   - "Community server-adapter maturity per backend framework was not pinned in this revision."

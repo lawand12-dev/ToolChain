@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.6 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2026.6", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2026.6", lts: null, tracked_majors: [{major: "2013", status: "unknown", released_at: "2013-10-01"}, {major: "2014", status: "unknown", released_at: "2014-03-14"}, {major: "2015", status: "unknown", released_at: "2015-03-23"}, {major: "2016", status: "unknown", released_at: "2016-03-14"}, {major: "2017", status: "unknown", released_at: "2017-03-30"}, {major: "2018", status: "unknown", released_at: "2018-02-09"}, {major: "2019", status: "unknown", released_at: "2019-04-10"}, {major: "2020", status: "unknown", released_at: "2020-04-28"}, {major: "2021", status: "unknown", released_at: "2021-02-01"}, {major: "2022", status: "unknown", released_at: "2022-03-20"}, {major: "2023", status: "unknown", released_at: "2023-03-25"}, {major: "2024", status: "unknown", released_at: "2024-02-02"}, {major: "2025", status: "unknown", released_at: "2025-01-31"}, {major: "2026", status: "current", released_at: "2026-03-03"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: World timezone definitions, modern and historical."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pytz version 2026.6 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pytz/json", "source_tier": "tier2_registry_advisory", "version_scope": "2026.6", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 464,444,548 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pytz", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms pytz module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pytz/json","source_tier":"tier2_registry_advisory","version_scope":"2026.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pytz: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pytz/json).'
+    source_url: https://pypi.org/pypi/pytz/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "pytz"
   install_command: "pip install pytz"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Stuart Bishop
+  type: unknown
 ---
 
 # pytz

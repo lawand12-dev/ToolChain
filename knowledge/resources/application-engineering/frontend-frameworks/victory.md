@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 38.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "38.2.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "38.2.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-07-02"}, {major: "30", status: "unknown", released_at: "2018-07-17"}, {major: "31", status: "unknown", released_at: "2018-11-11"}, {major: "32", status: "unknown", released_at: "2019-02-28"}, {major: "33", status: "unknown", released_at: "2019-08-22"}, {major: "34", status: "unknown", released_at: "2019-12-21"}, {major: "35", status: "unknown", released_at: "2020-06-27"}, {major: "36", status: "unknown", released_at: "2021-09-07"}, {major: "37", status: "unknown", released_at: "2024-03-18"}, {major: "38", status: "current", released_at: "2026-11-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Data visualization components for React including charts and axes."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists victory version 38.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/victory", "source_tier": "tier2_registry_advisory", "version_scope": "38.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 835,831 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/victory", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms victory module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/victory","source_tier":"tier2_registry_advisory","version_scope":"38.2.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:victory: maintainer.name, maintainer.type (source: https://registry.npmjs.org/victory).'
+    source_url: https://registry.npmjs.org/victory
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "victory"
   install_command: "npm install victory"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: sarmeyer
+  type: unknown
 ---
 
 # Victory

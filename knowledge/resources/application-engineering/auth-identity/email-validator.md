@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.4.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.4.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-06-15"}, {major: "1", status: "unknown", released_at: "2015-09-05"}, {major: "2", status: "current", released_at: "2023-04-16"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A robust email address syntax and deliverability validation library."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists email-validator version 2.4.0 under license The Unlicense (Unlicense) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/email-validator/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 250,679,866 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/email-validator", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms email-validator module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/email-validator/json","source_tier":"tier2_registry_advisory","version_scope":"2.4.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:email-validator: maintainer.name, maintainer.type (source: https://pypi.org/pypi/email-validator/json).'
+    source_url: https://pypi.org/pypi/email-validator/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "email-validator"
   install_command: "pip install email-validator"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Joshua Tauberer
+  type: unknown
 ---
 
 # email-validator

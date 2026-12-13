@@ -18,7 +18,7 @@ external_ids:
   npm_package: "@assistant-ui/react"
 links:
   official_site: "https://www.assistant-ui.com"
-  documentation: null
+  documentation: https://www.assistant-ui.com/docs
   repository: "https://github.com/assistant-ui/assistant-ui"
   changelog: null
   pricing: null
@@ -46,7 +46,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.15.40"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-05-07"
 fit:
   use_when:
     - statement: "You are building a React AI chat interface and want production-grade, composable chat UI primitives instead of hand-rolling streaming/thread UI."
@@ -67,6 +70,14 @@ relationships:
     conditions: "assistant-ui is a React and TypeScript library distributed as @assistant-ui/react for building AI chat interfaces."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:zustand
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -92,6 +103,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:assistant-ui: versions.tracked_majors (source: https://registry.npmjs.org/%40assistant-ui%2Freact).'
+    source_url: https://registry.npmjs.org/%40assistant-ui%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:assistant-ui: links.documentation (source: https://www.assistant-ui.com/docs).'
+    source_url: https://www.assistant-ui.com/docs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:zod for tech:assistant-ui: npm registry dependencies of @assistant-ui/react@0.15.40: ^4.6.7 (source: https://registry.npmjs.org/%40assistant-ui%2Freact).'
+    source_url: https://registry.npmjs.org/%40assistant-ui%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:zustand for tech:assistant-ui: npm registry dependencies of @assistant-ui/react@0.15.40: ^5.1.0 (source: https://registry.npmjs.org/%40assistant-ui%2Freact).'
+    source_url: https://registry.npmjs.org/%40assistant-ui%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Hosted assistant-cloud offerings and pricing were not pinned here; this record covers the open-source library."
 spec:

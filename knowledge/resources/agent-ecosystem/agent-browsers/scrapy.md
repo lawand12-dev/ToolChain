@@ -46,7 +46,16 @@ versions:
   scheme: semver
   latest_stable: "2.20.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2009-12-12"
+    - major: '1'
+      status: unknown
+      released_at: "2015-06-19"
+    - major: '2'
+      status: current
+      released_at: "2020-03-03"
 fit:
   use_when:
   - statement: Your agents or pipelines need a self-hosted Python crawler that extracts structured data from many pages efficiently.

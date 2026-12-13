@@ -12,8 +12,8 @@ tags: ["open-source"]
 external_ids: {npm_package: "@aws-sdk/client-s3", github_repo: "aws/aws-sdk-js-v3"}
 links:
   official_site: null
-  documentation: null
-  repository: null
+  documentation: https://github.com/aws/aws-sdk-js-v3/tree/main/clients/client-s3
+  repository: https://github.com/aws/aws-sdk-js-v3
   changelog: null
   pricing: null
   security_advisories: null
@@ -40,6 +40,10 @@ fit:
 relationships:
   - {"target_id": "tech:amazon-s3", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The client README describes the AWS SDK for JavaScript S3 Client and notes that Amazon S3 supports the REST API.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:google-cloud-storage", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are official Node.js object-storage client libraries, with this package providing the S3 client per the evidence and the Google Cloud Storage client catalog record describing the Cloud Storage Client Library for Node.js.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @aws-sdk/client-s3 version 3.1189.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@aws-sdk%2fclient-s3", "source_tier": "tier2_registry_advisory", "version_scope": "3.1189.0", "observed_at": "2026-12-12"}
@@ -47,6 +51,24 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40aws-sdk%2Fclient-s3", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "integrates_with tie to tech:amazon-s3 documented: The client README describes the AWS SDK for JavaScript S3 Client and notes that Amazon S3 supports the REST API.", "source_url": "https://github.com/aws/aws-sdk-js-v3/blob/main/clients/client-s3/README.md", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms @aws-sdk/client-s3 module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40aws-sdk%2Fclient-s3","source_tier":"tier2_registry_advisory","version_scope":"3.1189.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:aws-sdk-client-s3: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3).'
+    source_url: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:aws-sdk-client-s3: links.repository (source: https://github.com/aws/aws-sdk-js-v3).'
+    source_url: https://github.com/aws/aws-sdk-js-v3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:aws-sdk-client-s3: npm registry dependencies of @aws-sdk/client-s3@3.1189.0: ^2.6.2 (source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3).'
+    source_url: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +76,9 @@ spec:
   package_name: "@aws-sdk/client-s3"
   install_command: "npm install @aws-sdk/client-s3"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: amzn-oss
+  type: unknown
 ---
 
 # @aws-sdk/client-s3

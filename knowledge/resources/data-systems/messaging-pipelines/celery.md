@@ -43,7 +43,25 @@ versions:
   scheme: semver
   latest_stable: "5.7.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2009-04-27"
+    - major: '1'
+      status: unknown
+      released_at: "2010-02-10"
+    - major: '2'
+      status: unknown
+      released_at: "2010-07-02"
+    - major: '3'
+      status: unknown
+      released_at: "2012-07-07"
+    - major: '4'
+      status: unknown
+      released_at: "2016-11-04"
+    - major: '5'
+      status: current
+      released_at: "2020-09-24"
 fit:
   use_when:
     - {statement: "Python applications need distributed background tasks with retries, routing, and result tracking across workers.", evidence_ids: ["ev-002"]}
@@ -69,6 +87,12 @@ evidence:
   - {id: ev-001, claim: "Celery GitHub repository publishes Celery under the BSD 3-Clause license.", source_url: "https://github.com/celery/celery", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Celery documentation covers brokers, workers, tasks, routing, retries, and beat schedules.", source_url: "https://docs.celeryq.dev/en/stable/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms celery/celery latest stable version 5.7.0 (accessed 2026-12-12).","source_url":"https://github.com/celery/celery/releases/tag/v5.7.0","source_tier":"tier2_registry_advisory","version_scope":"5.7.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:celery: versions.tracked_majors (source: https://pypi.org/pypi/celery/json).'
+    source_url: https://pypi.org/pypi/celery/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Celery broker and backend compatibility matrices were not verified in this record."

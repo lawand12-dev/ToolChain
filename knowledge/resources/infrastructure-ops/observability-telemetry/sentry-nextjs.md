@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.27.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "11.27.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "11.27.0", lts: null, tracked_majors: [{major: "6", status: "unknown", released_at: "2021-04-20"}, {major: "7", status: "unknown", released_at: "2022-05-30"}, {major: "8", status: "unknown", released_at: "2024-05-13"}, {major: "9", status: "unknown", released_at: "2025-02-10"}, {major: "10", status: "unknown", released_at: "2025-07-31"}, {major: "11", status: "current", released_at: "2026-09-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Sentry Next.js SDK for full-stack monitoring."
@@ -37,12 +37,68 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:opentelemetry-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:rollup-plugin-commonjs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:sentry
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:sentry-react
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:rollup
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @sentry/nextjs version 11.27.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@sentry%2fnextjs", "source_tier": "tier2_registry_advisory", "version_scope": "11.27.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 17,560,711 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@sentry/nextjs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @sentry/nextjs module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40sentry%2Fnextjs","source_tier":"tier2_registry_advisory","version_scope":"11.27.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sentry-nextjs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
+    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:sentry-nextjs: npm registry dependencies of @sentry/nextjs@11.27.0: ^1.9.1 (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
+    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:rollup-plugin-commonjs for tech:sentry-nextjs: npm registry dependencies of @sentry/nextjs@11.27.0: 28.0.1 (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
+    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:sentry for tech:sentry-nextjs: npm registry dependencies of @sentry/nextjs@11.27.0: 11.27.0 (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
+    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:sentry-react for tech:sentry-nextjs: npm registry dependencies of @sentry/nextjs@11.27.0: 11.27.0 (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
+    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:rollup for tech:sentry-nextjs: npm registry dependencies of @sentry/nextjs@11.27.0: ^4.60.3 (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
+    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +106,9 @@ spec:
   package_name: "@sentry/nextjs"
   install_command: "npm install @sentry/nextjs"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: sentry-bot
+  type: unknown
 ---
 
 # Nextjs

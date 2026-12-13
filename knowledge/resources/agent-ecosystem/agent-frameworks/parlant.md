@@ -45,7 +45,22 @@ versions:
   scheme: semver
   latest_stable: "4.0.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-10-26"
+    - major: '1'
+      status: unknown
+      released_at: "2024-12-05"
+    - major: '2'
+      status: unknown
+      released_at: "2025-04-09"
+    - major: '3'
+      status: unknown
+      released_at: "2025-08-15"
+    - major: '4'
+      status: current
+      released_at: "2026-11-02"
 fit:
   use_when:
   - statement: You are building a customer-support or CX agent whose replies must follow explicit conversational guidance.

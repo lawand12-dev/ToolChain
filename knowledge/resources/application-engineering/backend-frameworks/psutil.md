@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.2.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.2.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.2.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-02-06"}, {major: "1", status: "unknown", released_at: "2013-09-28"}, {major: "2", status: "unknown", released_at: "2014-03-10"}, {major: "3", status: "unknown", released_at: "2015-06-13"}, {major: "4", status: "unknown", released_at: "2016-02-17"}, {major: "5", status: "unknown", released_at: "2016-11-06"}, {major: "6", status: "unknown", released_at: "2024-06-18"}, {major: "7", status: "current", released_at: "2025-02-13"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Cross-platform lib for process and system monitoring."
@@ -51,6 +51,12 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/giampaolo/psutil/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states BSD-3-Clause license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/giampaolo/psutil", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms psutil module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/psutil/json","source_tier":"tier2_registry_advisory","version_scope":"7.2.2","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:psutil: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +65,9 @@ spec:
   package_name: "psutil"
   install_command: "pip install psutil"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Giampaolo Rodola
+  type: unknown
 ---
 
 # psutil

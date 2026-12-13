@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.2.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "26.2.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2022-05-25"}, {major: "2", status: "unknown", released_at: "2023-12-19"}, {major: "3", status: "unknown", released_at: "2025-03-03"}, {major: "4", status: "unknown", released_at: "2026-05-04"}, {major: "26", status: "current", released_at: "2026-09-10"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python interface to Oracle Database."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists oracledb version 26.2.0 under license UPL-1.0 OR Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/oracledb/json", "source_tier": "tier2_registry_advisory", "version_scope": "26.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 20,810,776 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/oracledb", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms oracledb module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/oracledb/json","source_tier":"tier2_registry_advisory","version_scope":"26.2.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:oracledb: versions.tracked_majors (source: https://pypi.org/pypi/oracledb/json).'
+    source_url: https://pypi.org/pypi/oracledb/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:oracledb: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/oracle/python-oracledb).'
+    source_url: https://github.com/oracle/python-oracledb
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "oracledb"
   install_command: "pip install oracledb"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: oracle
+  type: company
+  url: https://github.com/oracle
 ---
 
 # oracledb

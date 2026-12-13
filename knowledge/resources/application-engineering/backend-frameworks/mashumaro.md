@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.23 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.23", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.23", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2018-09-11"}, {major: "1", status: "unknown", released_at: "2018-11-27"}, {major: "2", status: "unknown", released_at: "2021-03-02"}, {major: "3", status: "current", released_at: "2022-02-09"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Fast and well tested serialization library."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists mashumaro version 3.23 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/mashumaro/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.23", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 30,077,328 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/mashumaro", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms mashumaro module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mashumaro/json","source_tier":"tier2_registry_advisory","version_scope":"3.23","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mashumaro: versions.tracked_majors (source: https://pypi.org/pypi/mashumaro/json).'
+    source_url: https://pypi.org/pypi/mashumaro/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:mashumaro: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Fatal1ty/mashumaro).'
+    source_url: https://github.com/Fatal1ty/mashumaro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "mashumaro"
   install_command: "pip install mashumaro"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Fatal1ty
+  type: unknown
+  url: https://github.com/Fatal1ty
 ---
 
 # mashumaro

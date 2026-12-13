@@ -25,6 +25,37 @@ pricing:
   summary: "Upstash Redis is a proprietary managed service billed by usage; pricing tiers and limits were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free tier with 250 MB data, 10 GB bandwidth, 10,000 commands/sec
+    - name: Pay as You Go
+      price_usd_month: null
+      summary: $0.20 per 100K commands, unlimited bandwidth, 10,000 commands/sec
+    - name: Fixed 250MB
+      price_usd_month: 10
+      summary: $10/month (+$5/region), 250 MB data, 50 GB bandwidth
+    - name: Fixed 1GB
+      price_usd_month: 20
+      summary: $20/month (+$10/region), 1 GB data, 100 GB bandwidth
+    - name: Fixed 5GB
+      price_usd_month: 100
+      summary: $100/month (+$50/region), 5 GB data, 500 GB bandwidth
+    - name: Fixed 10GB
+      price_usd_month: 200
+      summary: $200/month (+$100/region), 10 GB data, 1 TB bandwidth
+    - name: Fixed 50GB
+      price_usd_month: 400
+      summary: $400/month (+$200/region), 50 GB data, 5 TB bandwidth
+    - name: Fixed 100GB
+      price_usd_month: 800
+      summary: $800/month (+$400/region), 100 GB data, 10 TB bandwidth
+    - name: Fixed 500GB
+      price_usd_month: 1500
+      summary: $1500/month (+$750/region), 500 GB data, 20 TB bandwidth
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing for 10 TB data, unlimited bandwidth
 platforms: ["cloud", "edge"]
 languages: ["TypeScript", "Python"]
 software_status:
@@ -63,6 +94,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Upstash describes its platform as serverless managed data services including Redis-compatible databases.", source_url: "https://upstash.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Upstash Redis documentation covers managed Redis-compatible databases, commands, and HTTP access.", source_url: "https://upstash.com/docs/redis/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: context draft applied to tech:upstash: pricing.tiers (source: https://upstash.com/pricing).'
+    source_url: https://upstash.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Upstash pricing tiers, regional availability, and command limits were not verified in this record."

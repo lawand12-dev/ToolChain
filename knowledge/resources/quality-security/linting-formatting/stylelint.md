@@ -46,7 +46,64 @@ versions:
   scheme: "semver"
   latest_stable: "18.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-12-11"
+    - major: '1'
+      status: unknown
+      released_at: "2015-09-05"
+    - major: '2'
+      status: unknown
+      released_at: "2015-10-16"
+    - major: '3'
+      status: unknown
+      released_at: "2015-12-11"
+    - major: '4'
+      status: unknown
+      released_at: "2016-01-20"
+    - major: '5'
+      status: unknown
+      released_at: "2016-03-11"
+    - major: '6'
+      status: unknown
+      released_at: "2016-04-19"
+    - major: '7'
+      status: unknown
+      released_at: "2016-07-13"
+    - major: '8'
+      status: unknown
+      released_at: "2017-07-16"
+    - major: '9'
+      status: unknown
+      released_at: "2018-02-18"
+    - major: '10'
+      status: unknown
+      released_at: "2019-04-13"
+    - major: '11'
+      status: unknown
+      released_at: "2019-09-15"
+    - major: '12'
+      status: unknown
+      released_at: "2019-11-16"
+    - major: '13'
+      status: unknown
+      released_at: "2020-01-12"
+    - major: '14'
+      status: unknown
+      released_at: "2021-10-21"
+    - major: '15'
+      status: unknown
+      released_at: "2023-02-09"
+    - major: '16'
+      status: unknown
+      released_at: "2023-12-08"
+    - major: '17'
+      status: unknown
+      released_at: "2026-01-15"
+    - major: '18'
+      status: current
+      released_at: "2026-11-03"
 fit:
   use_when:
     - statement: "A frontend codebase with CSS/SCSS wants enforced conventions (naming, ordering, no-duplicate rules) and error detection in CI."
@@ -57,7 +114,35 @@ fit:
   tradeoffs:
     - statement: "Extensible rule/config ecosystem for diverse CSS dialects, at the cost of config complexity and version-sensitive shareable configs."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:colord
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:cosmiconfig
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:ignore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:import-meta-resolve
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:picomatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:postcss
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:write-file-atomic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -83,6 +168,54 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "18.2.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:stylelint: versions.tracked_majors (source: https://registry.npmjs.org/stylelint).'
+    source_url: https://registry.npmjs.org/stylelint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:colord for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^2.13.0 (source: https://registry.npmjs.org/stylelint).'
+    source_url: https://registry.npmjs.org/stylelint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:cosmiconfig for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^10.0.1 (source: https://registry.npmjs.org/stylelint).'
+    source_url: https://registry.npmjs.org/stylelint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^7.0.14 (source: https://registry.npmjs.org/stylelint).'
+    source_url: https://registry.npmjs.org/stylelint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:import-meta-resolve for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^4.2.0 (source: https://registry.npmjs.org/stylelint).'
+    source_url: https://registry.npmjs.org/stylelint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^4.0.7 (source: https://registry.npmjs.org/stylelint).'
+    source_url: https://registry.npmjs.org/stylelint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:postcss for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^8.5.34 (source: https://registry.npmjs.org/stylelint).'
+    source_url: https://registry.npmjs.org/stylelint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:write-file-atomic for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^8.0.0 (source: https://registry.npmjs.org/stylelint).'
+    source_url: https://registry.npmjs.org/stylelint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable stylelint version was not pinned in this entry; check releases and config compatibility before upgrading."
   - "Shareable config compatibility (for example stylelint-config-standard majors) must match your stylelint major."
