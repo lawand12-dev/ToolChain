@@ -373,16 +373,16 @@ firewall enforcement is the fix path — see
 
 Promotion waves landed 2026-12-13. Final re-measurement
 (`npm run report:perfect --silent`, validate/check:data errors 0):
-thin 1374, core-or-above 1852, strict-or-above 1177, elite 131 of 3226
+thin 1373, core-or-above 1853, strict-or-above 1178, elite 132 of 3226
 records (baseline thin 1886 / core-or-above 1340 / strict-or-above
-1002 / elite 149). Remaining gaps: evidence_not_all_tier1 2251,
-relationships_lt_3 2250, missing_tracked_majors 1617,
-missing_docs_link 1091, missing_license_spdx 523, missing_repo_link
-521, no_relationships 512, pricing_missing_tiers 400, evidence_lt_3
+1002 / elite 149). Remaining gaps: evidence_not_all_tier1 2278,
+relationships_lt_3 2250, missing_tracked_majors 1486,
+missing_docs_link 1089, missing_license_spdx 523, missing_repo_link
+520, no_relationships 512, pricing_missing_tiers 399, evidence_lt_3
 386, missing_spec 194, version_unpinned 176, pricing_unknown 71,
 missing_maintainer 18. Elite is below baseline because tier-2
 registry/edges evidence appended to formerly all-tier-1 records
-demotes elite → strict; 17 records were restored to elite by tier-1
+demotes elite → strict; 18 records were restored to elite by tier-1
 evidence replacements from pinned official files (vitest, drizzle-orm,
 better-auth, supabase, langfuse, mem0, prisma, backbone, turborepo,
 transformers, serena, langgraph), and sprint applies now skip
@@ -414,8 +414,10 @@ other-ecosystem tracked majors (49: Go/Maven/NuGet/RubyGems/Hex/
 Packagist), Context.dev+Craft batches 4–8 (docs links and named-plan
 pricing verified on rendered official pages; synthesized/incomplete
 tiers held in staging), verified collection co-membership edges (187,
-status unknown), and tier-1 evidence replacements (38 entries across
-12 records, claims narrowed to pinned-tag official facts). Held
+status unknown), GitHub-releases tracked majors (131 records; 947
+eligible pool, quota-paced follow-ups remain), and tier-1 evidence
+replacements (127 entries across 18 records, claims narrowed to
+pinned-tag official facts). Held
 unapplied in staging: Luma docs (firewall-unverifiable), FusionAuth
 pricing (MAU-dependent tiers unextracted), Spacelift pricing
 (conditionals only), e2b/duckdb/context-dev evidence (no official
