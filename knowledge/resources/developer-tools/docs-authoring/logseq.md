@@ -39,7 +39,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "2.0.4"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-10-01"
+    - major: '2'
+      status: current
+      released_at: "2026-07-13"
 fit:
   use_when:
     - {statement: "You think in outlines and blocks, and want block references, queries, and a daily journal over local files.", evidence_ids: ["ev-002"]}
@@ -61,6 +67,12 @@ evidence:
   - {id: "ev-002", claim: "Official Logseq documentation documents Logseq's official product/documentation surface.", source_url: "https://docs.logseq.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms logseq/logseq latest stable version 2.0.4 and license AGPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/logseq/logseq/releases/tag/2.0.4","source_tier":"tier2_registry_advisory","version_scope":"2.0.4","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Open-source local-first app under AGPL-3.0 per official repository; paid sync/cloud services are separate from the app itself. (accessed 2026-12-12).", "source_url": "https://github.com/logseq/logseq", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:logseq: versions.tracked_majors (source: https://github.com/logseq/logseq/releases).'
+    source_url: https://github.com/logseq/logseq/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check logseq.com or GitHub releases before citing one."
   - "Licensing is mixed across components (AGPL-3.0 core with other components); no single SPDX identifier is pinned here."

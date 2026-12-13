@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.13.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2015-01-07"
+    - major: '2'
+      status: current
+      released_at: "2016-04-25"
 fit:
   use_when:
     - statement: "A service team wants local/CI simulation of latency, timeouts, and broken connections between test client and upstream dependencies."
@@ -106,6 +112,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:toxiproxy: links.documentation (source: https://github.com/Shopify/toxiproxy).'
     source_url: https://github.com/Shopify/toxiproxy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:toxiproxy: versions.tracked_majors (source: https://github.com/Shopify/toxiproxy/releases).'
+    source_url: https://github.com/Shopify/toxiproxy/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

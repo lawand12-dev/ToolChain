@@ -68,7 +68,13 @@ versions:
   scheme: "major_minor"
   latest_stable: "1.29.x"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-02-05"
+    - major: '1'
+      status: current
+      released_at: "2020-09-30"
 fit:
   use_when:
     - statement: "You orchestrate multi-step distributed business processes, sagas, billing flows, or AI agent jobs that must survive worker crashes and API outages over hours or months."
@@ -158,6 +164,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.29.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:temporal: versions.tracked_majors (source: https://github.com/temporalio/temporal/releases).'
+    source_url: https://github.com/temporalio/temporal/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact Temporal Cloud action pricing tiers and per-region availability should be checked on temporal.io/pricing."
 spec:

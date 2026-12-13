@@ -42,7 +42,31 @@ versions:
   scheme: semver
   latest_stable: "484"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '477'
+      status: unknown
+      released_at: "2025-09-25"
+    - major: '478'
+      status: unknown
+      released_at: "2025-10-29"
+    - major: '479'
+      status: unknown
+      released_at: "2025-12-15"
+    - major: '480'
+      status: unknown
+      released_at: "2026-03-24"
+    - major: '481'
+      status: unknown
+      released_at: "2026-05-12"
+    - major: '482'
+      status: unknown
+      released_at: "2026-06-25"
+    - major: '483'
+      status: unknown
+      released_at: "2026-07-18"
+    - major: '484'
+      status: current
+      released_at: "2026-10-16"
 fit:
   use_when:
     - {statement: "Analysts need one SQL surface over object storage tables plus operational databases without copying data between them.", evidence_ids: ["ev-002"]}
@@ -67,6 +91,12 @@ evidence:
   - {id: ev-001, claim: "Trino GitHub repository publishes Trino under the Apache License 2.0.", source_url: "https://github.com/trinodb/trino", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Trino documentation covers connectors, catalogs, federated queries, and cluster deployment.", source_url: "https://trino.io/docs/current/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 484 confirmed via Official Trino downloads page: 'The current Trino release is version 484'; trinodb/trino:484 container. (accessed 2026-12-12).", "source_url": "https://trino.io/download", "source_tier": "tier1_official_primary", "version_scope": "484", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:trino: versions.tracked_majors (source: https://github.com/trinodb/trino/releases).'
+    source_url: https://github.com/trinodb/trino/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Connector feature support and managed Trino pricing were not verified in this record."

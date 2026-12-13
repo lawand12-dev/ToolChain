@@ -40,7 +40,28 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "6.2.6"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2013-11-11"
+    - major: '1'
+      status: unknown
+      released_at: "2016-11-09"
+    - major: '2'
+      status: unknown
+      released_at: "2017-10-10"
+    - major: '3'
+      status: unknown
+      released_at: "2018-10-15"
+    - major: '4'
+      status: unknown
+      released_at: "2019-10-28"
+    - major: '5'
+      status: unknown
+      released_at: "2020-12-21"
+    - major: '6'
+      status: current
+      released_at: "2025-07-30"
 fit:
   use_when:
     - {statement: "You analyse unfamiliar binaries from the command line and need disassembly, xrefs, debugging, and patching in one scriptable tool.", evidence_ids: ["ev-002"]}
@@ -63,6 +84,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:radare2: links.documentation (source: https://github.com/radareorg/radare2).'
     source_url: https://github.com/radareorg/radare2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:radare2: versions.tracked_majors (source: https://github.com/radareorg/radare2/releases).'
+    source_url: https://github.com/radareorg/radare2/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

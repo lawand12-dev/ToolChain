@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "3.6.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2023-08-07"
+    - major: '3'
+      status: current
+      released_at: "2025-05-06"
 fit:
   use_when:
     - statement: "You want Git to be the source of truth for Kubernetes deployments with automated sync, drift detection, health status, and one-click rollback."
@@ -89,6 +95,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.6.6"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:argo-cd: versions.tracked_majors (source: https://github.com/argoproj/argo-cd/releases).'
+    source_url: https://github.com/argoproj/argo-cd/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Argo CD release number is not pinned in this entry; check argoproj/argo-cd releases before pinning."
 spec:

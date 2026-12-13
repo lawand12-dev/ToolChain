@@ -44,7 +44,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.118.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2017-02-17"
 fit:
   use_when:
     - statement: "You build AWS-native serverless stacks and want concise SAM templates (AWS::Serverless::Function/API) transformed to CloudFormation, plus local build/test/invoke via SAM CLI."
@@ -95,6 +98,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.118.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:aws-sam: versions.tracked_majors (source: https://github.com/aws/serverless-application-model/releases).'
+    source_url: https://github.com/aws/serverless-application-model/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable SAM CLI/translator release and supported Lambda runtime/resource matrix are not pinned here; check aws/serverless-application-model releases/docs and pin versions per stack."
 spec:

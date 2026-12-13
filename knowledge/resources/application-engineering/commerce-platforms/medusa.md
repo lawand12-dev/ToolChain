@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.23.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2022-08-29"
+    - major: '2'
+      status: current
+      released_at: "2024-10-23"
 fit:
   use_when:
     - {statement: "You are a TypeScript team building custom headless commerce with REST APIs, modules, and workflows on PostgreSQL.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "Medusa's open-source core is distributed under the MIT License in medusajs/medusa, with RBAC and SSO as Enterprise Edition features per official Medusa comparison material.", source_url: "https://medusajs.com/kb/migrations-and-platforms/open-source-ecommerce-platforms", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Medusa documentation describes a headless commerce platform with a TypeScript framework, modules and workflows, REST Store and Admin API routes, and PostgreSQL storage.", source_url: "https://docs.medusajs.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms medusajs/medusa latest stable version 2.23.2 (accessed 2026-12-12).","source_url":"https://github.com/medusajs/medusa/releases/tag/v2.23.2","source_tier":"tier2_registry_advisory","version_scope":"2.23.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:medusa: versions.tracked_majors (source: https://github.com/medusajs/medusa/releases).'
+    source_url: https://github.com/medusajs/medusa/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Medusa patch version was not verified in this revision; check official Medusa releases."
   - "Medusa Cloud plan pricing and Enterprise Edition feature boundaries were not verified in this revision."

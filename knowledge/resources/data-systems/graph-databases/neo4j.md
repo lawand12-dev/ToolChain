@@ -77,7 +77,16 @@ versions:
   scheme: calver
   latest_stable: 2026.10.2
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2013-09-01"
+    - major: '2'
+      status: unknown
+      released_at: "2014-02-03"
+    - major: '3'
+      status: current
+      released_at: "2016-10-22"
 fit:
   use_when:
     - statement: Queries traverse variable-length multi-hop relationships (fraud detection, IAM permission graphs, supply chains, GraphRAG knowledge graphs).
@@ -161,6 +170,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:neo4j: versions.tracked_majors (source: https://github.com/neo4j/neo4j/releases).'
+    source_url: https://github.com/neo4j/neo4j/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact Enterprise clustering license pricing and AuraDB memory/storage unit rates require vendor quote or current pricing lookup.
 spec:

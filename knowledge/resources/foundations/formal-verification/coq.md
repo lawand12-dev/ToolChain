@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Coq was renamed Rocq; the coq/coq repository remains the project home and redirects to the Rocq organisation."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "9.3.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "9.3.0", "lts": null, "tracked_majors": [{major: "8", status: "unknown", released_at: "2017-08-18"}, {major: "9", status: "current", released_at: "2025-03-12"}]}
 fit:
   use_when:
     - statement: "You formalise mathematics or verify algorithms in dependent type theory and want executable extraction from proven code."
@@ -47,6 +47,12 @@ evidence:
   - {"id": "ev-002", "claim": "Rocq documentation presents Rocq as an interactive theorem prover and dependently typed language for mechanised reasoning and verified programs.", "source_url": "https://rocq-prover.org/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "GitHub repository license metadata lists LGPL-2.1 for this project (accessed 2026-12-12).", "source_url": "https://github.com/coq/coq", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 9.3.0 confirmed via The catalog repo coq/coq now redirects to rocq-prover/rocq (Coq renamed Rocq); its GitHub latest release tag is V9.3.0. (accessed 2026-12-12).", "source_url": "https://github.com/rocq-prover/rocq/releases/tag/V9.3.0", "source_tier": "tier1_official_primary", "version_scope": "9.3.0", "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:coq: versions.tracked_majors (source: https://github.com/coq/coq/releases).'
+    source_url: https://github.com/coq/coq/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "No SPDX identifier was recorded in this record; confirm the licence terms of your pinned Rocq release in the repository."
   - "The exact latest stable Rocq release and library versions to pin (for example Mathematical Components) were not recorded."

@@ -45,7 +45,22 @@ versions:
   scheme: "semver"
   latest_stable: "5.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2023-05-23"
+    - major: '2'
+      status: unknown
+      released_at: "2023-12-04"
+    - major: '3'
+      status: unknown
+      released_at: "2025-06-19"
+    - major: '4'
+      status: unknown
+      released_at: "2026-03-14"
+    - major: '5'
+      status: current
+      released_at: "2026-11-18"
 fit:
   use_when:
     - {"statement": "You want any OpenAI client to talk to models on your own hardware through one local endpoint.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +83,12 @@ evidence:
   - {"id": "ev-001", "claim": "The mudler/LocalAI repository is MIT licensed and presents LocalAI as a local OpenAI-compatible AI server.", "source_url": "https://github.com/mudler/LocalAI", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LocalAI documentation covers running its local API server and loading models backends support.", "source_url": "https://localai.io/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms mudler/LocalAI latest stable version 5.2.0 (accessed 2026-12-12).","source_url":"https://github.com/mudler/LocalAI/releases/tag/v5.2.0","source_tier":"tier2_registry_advisory","version_scope":"5.2.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:localai: versions.tracked_majors (source: https://github.com/mudler/LocalAI/releases).'
+    source_url: https://github.com/mudler/LocalAI/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Backend support (chat, embeddings, speech, vision) varies by release and model; pin the image and model revisions together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

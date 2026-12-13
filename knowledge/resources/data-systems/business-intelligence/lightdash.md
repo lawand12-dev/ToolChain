@@ -51,7 +51,10 @@ versions:
   scheme: "semver"
   latest_stable: "3.553.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2026-11-25"
 fit:
   use_when:
     - statement: "Your warehouse models already live in dbt and you want those governed metrics exposed as a BI exploration/dashboard UI."
@@ -101,6 +104,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.553.9"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:lightdash: versions.tracked_majors (source: https://github.com/lightdash/lightdash/releases).'
+    source_url: https://github.com/lightdash/lightdash/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The ee/ directory license terms and Enterprise custom pricing were not pinned here."
 spec:

@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.3.10"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2017-05-19"
+    - major: '2'
+      status: current
+      released_at: "2020-12-14"
 fit:
   use_when:
     - {statement: "You build Go web applications and want an all-in-one framework with controllers, ORM, cache, and sessions.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "Beego is distributed under the Apache License 2.0 in the beego/beego repository.", source_url: "https://github.com/beego/beego", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Beego site and repository describe an MVC web framework with routing, controllers, ORM, cache, and session support for Go.", source_url: "https://beego.vip", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms beego/beego latest stable version 2.3.10 (accessed 2026-12-12).","source_url":"https://github.com/beego/beego/releases/tag/v2.3.10","source_tier":"tier2_registry_advisory","version_scope":"2.3.10","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:beego: versions.tracked_majors (source: https://github.com/beego/beego/releases).'
+    source_url: https://github.com/beego/beego/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Beego releases."
   - "Beego v1 to v2 migration specifics were not pinned in this revision."

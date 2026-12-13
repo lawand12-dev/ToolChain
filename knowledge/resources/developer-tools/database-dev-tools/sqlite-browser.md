@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "3.13.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2014-08-25"
 fit:
   use_when:
     - {statement: "You maintain a local SQLite file and want to browse tables, edit rows, and inspect schema without writing SQL by hand.", evidence_ids: ["ev-002"]}
@@ -62,6 +65,12 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms sqlitebrowser/sqlitebrowser latest stable version 3.13.1 (accessed 2026-12-12).","source_url":"https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.13.1","source_tier":"tier2_registry_advisory","version_scope":"3.13.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies GPL-3.0-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: README calls DB Browser for SQLite a visual open source tool; repo lists LICENSE-GPL-3.0, LICENSE-MIT and LICENSE-MPL-2.0 files; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/sqlitebrowser/sqlitebrowser", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:sqlite-browser: versions.tracked_majors (source: https://github.com/sqlitebrowser/sqlitebrowser/releases).'
+    source_url: https://github.com/sqlitebrowser/sqlitebrowser/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check sqlitebrowser.org before citing one."
   - "Licence terms are dual MPL/GPL family for this project; no single SPDX identifier is recorded here."

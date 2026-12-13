@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Ships with Windows 10 version 1809 and later via the App Installer; Microsoft Store can be a source."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "1.30.320", lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "1.30.320", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2021-05-26"}]}
 fit:
   use_when:
     - statement: "You provision Windows desktops by idempotent CLI installs from the winget community repository or a private source."
@@ -49,6 +49,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:winget: links.documentation (source: https://github.com/microsoft/winget-cli).'
     source_url: https://github.com/microsoft/winget-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:winget: versions.tracked_majors (source: https://github.com/microsoft/winget-cli/releases).'
+    source_url: https://github.com/microsoft/winget-cli/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

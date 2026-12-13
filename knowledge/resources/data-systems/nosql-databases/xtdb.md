@@ -42,7 +42,13 @@ versions:
   scheme: semver
   latest_stable: "2.2.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2021-06-30"
+    - major: '2'
+      status: current
+      released_at: "2025-06-12"
 fit:
   use_when:
     - {statement: "Applications needing bitemporal reporting and audit history with SQL or PostgreSQL-wire drivers and immutable inserts of documents.", evidence_ids: ["ev-002"]}
@@ -67,6 +73,12 @@ evidence:
   - {id: ev-001, claim: "XTDB GitHub repository publishes XTDB under the Mozilla Public License 2.0.", source_url: https://github.com/xtdb/xtdb, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official XTDB documentation covers bitemporal tables, SQL, XTQL, PostgreSQL wire compatibility, and clustering.", source_url: https://xtdb.com/docs, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms xtdb/xtdb latest stable version 2.2.1 (accessed 2026-12-12).","source_url":"https://github.com/xtdb/xtdb/releases/tag/v2.2.1","source_tier":"tier2_registry_advisory","version_scope":"2.2.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:xtdb: versions.tracked_majors (source: https://github.com/xtdb/xtdb/releases).'
+    source_url: https://github.com/xtdb/xtdb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "XTDB managed-service pricing, cloud-region availability, and SQL feature parity with PostgreSQL were not verified in this record."

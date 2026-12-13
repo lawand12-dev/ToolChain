@@ -42,7 +42,13 @@ versions:
   scheme: semver
   latest_stable: "26.54.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-02-13"
+    - major: '26'
+      status: current
+      released_at: "2026-06-11"
 fit:
   use_when:
     - {statement: "Applications need SQL views over changing operational data that stay current without polling or scheduled refreshes.", evidence_ids: ["ev-002"]}
@@ -68,6 +74,12 @@ evidence:
   - {id: ev-002, claim: "Official Materialize documentation covers sources, materialized views, streaming SQL, and clusters.", source_url: "https://materialize.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms MaterializeInc/materialize latest stable version 26.54.0 (accessed 2026-12-12).","source_url":"https://github.com/MaterializeInc/materialize/releases/tag/v26.54.0","source_tier":"tier2_registry_advisory","version_scope":"26.54.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/MaterializeInc/materialize/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:materialize: versions.tracked_majors (source: https://github.com/MaterializeInc/materialize/releases).'
+    source_url: https://github.com/MaterializeInc/materialize/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Materialize license terms for self-managed deployments and cloud pricing were not verified in this record."

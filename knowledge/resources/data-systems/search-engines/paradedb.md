@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.28.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-07-16"
 fit:
   use_when:
     - statement: "Application data and search must stay in one Postgres database, with writes updating the search index transactionally and no external sync pipeline."
@@ -106,6 +109,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.28.0"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:paradedb: versions.tracked_majors (source: https://github.com/paradedb/paradedb/releases).'
+    source_url: https://github.com/paradedb/paradedb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Cloud/Enterprise prices (private preview/on approval), supported Postgres version matrix, and backup/PITR specifics were not pinned here."
 spec:

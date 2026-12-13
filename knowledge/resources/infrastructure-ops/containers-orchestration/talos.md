@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.14.8"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-11-16"
+    - major: '1'
+      status: current
+      released_at: "2022-03-29"
 fit:
   use_when:
     - statement: "You run Kubernetes on bare metal, VMs, cloud, or edge and want an immutable, minimal, API-only node OS with no SSH/shell drift to manage."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.14.8"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:talos: versions.tracked_majors (source: https://github.com/siderolabs/talos/releases).'
+    source_url: https://github.com/siderolabs/talos/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Talos Linux release is not pinned here; check siderolabs/talos releases and pin Talos, Kubernetes, and image-factory extension versions per cluster."
 spec:

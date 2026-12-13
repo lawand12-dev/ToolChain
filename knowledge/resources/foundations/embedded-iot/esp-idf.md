@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Vendor SDK for ESP32/ESP32-S3/C3-class chips; built on FreeRTOS with CMake/Ninja.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "6.1.1", lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "6.1.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-09-30"}, {major: "1", status: "unknown", released_at: "2016-12-02"}, {major: "2", status: "unknown", released_at: "2017-04-06"}, {major: "3", status: "unknown", released_at: "2018-04-24"}, {major: "4", status: "unknown", released_at: "2020-02-11"}, {major: "5", status: "current", released_at: "2022-12-02"}, {major: "6", status: "unknown", released_at: "2026-03-20"}]}
 fit:
   use_when:
     - statement: You develop firmware for ESP32-family chips and want Espressif's drivers, Wi-Fi/BLE stacks, and idf.py workflow.
@@ -45,6 +45,12 @@ evidence:
   - {id: ev-001, claim: 'The espressif/esp-idf repository LICENSE states ESP-IDF is predominantly distributed under the Apache License 2.0, with some components under other licences.', source_url: 'https://github.com/espressif/esp-idf/blob/master/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Espressif''s ESP-IDF documentation describes the official development framework for ESP32, ESP32-S2/S3, and ESP32-C3 with build/flash/monitor tooling.', source_url: 'https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
   - {"id":"ev-003","claim":"GitHub latest release confirms espressif/esp-idf latest stable version 6.1.1 (accessed 2026-12-12).","source_url":"https://github.com/espressif/esp-idf/releases/tag/v6.1.1","source_tier":"tier2_registry_advisory","version_scope":"6.1.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:esp-idf: versions.tracked_majors (source: https://github.com/espressif/esp-idf/releases).'
+    source_url: https://github.com/espressif/esp-idf/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Component-level licence variations inside ESP-IDF were not fully enumerated; check per-component LICENSE/COPYING files.
   - The exact latest stable ESP-IDF minor was not recorded; check Espressif releases before pinning.

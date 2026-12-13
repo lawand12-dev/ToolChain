@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.4.32"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-12-24"
+    - major: '1'
+      status: current
+      released_at: "2024-03-16"
 fit:
   use_when:
     - {statement: "You build TypeScript APIs on Bun and want routes with inferred types and schema validation in one fluent API.", evidence_ids: ["ev-002"]}
@@ -66,6 +72,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:cookie for tech:elysia: npm registry dependencies of elysia@1.4.32: cookie ^1.1.1 (source: https://registry.npmjs.org/elysia).'
     source_url: https://registry.npmjs.org/elysia
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:elysia: versions.tracked_majors (source: https://github.com/elysiajs/elysia/releases).'
+    source_url: https://github.com/elysiajs/elysia/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

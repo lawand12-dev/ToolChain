@@ -58,7 +58,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.3.16"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2025-08-08"
+    - major: '1'
+      status: current
+      released_at: "2026-09-16"
 fit:
   use_when:
     - statement: "Production agents fail silently and you need traces, LLM-judge detectors, clustered signals, root-cause patches, and eval verification in one loop."
@@ -112,6 +118,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.3.16"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:traceroot: versions.tracked_majors (source: https://github.com/traceroot-ai/traceroot/releases).'
+    source_url: https://github.com/traceroot-ai/traceroot/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Which detectors, alerts, and RCA features sit under ee/ Enterprise licensing, and current self-host upgrade paths, were not pinned here."
 spec:

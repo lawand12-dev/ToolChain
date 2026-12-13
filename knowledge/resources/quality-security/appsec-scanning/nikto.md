@@ -44,7 +44,10 @@ versions:
   scheme: "semver"
   latest_stable: "2.6.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2023-12-03"
 fit:
   use_when:
     - statement: "An authorised assessor needs a quick web-server misconfiguration sweep (dangerous files, outdated components) on staging or owned hosts."
@@ -88,6 +91,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.6.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:nikto: versions.tracked_majors (source: https://github.com/sullo/nikto/releases).'
+    source_url: https://github.com/sullo/nikto/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Nikto version was not pinned in this entry; check GitHub releases before pinning."
   - "Nikto's check database updates over time; pin versions for comparable assessment results."

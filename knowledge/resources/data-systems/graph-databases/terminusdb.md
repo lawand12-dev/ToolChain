@@ -42,7 +42,28 @@ versions:
   scheme: semver
   latest_stable: "12.0.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2019-10-01"
+    - major: '2'
+      status: unknown
+      released_at: "2020-07-08"
+    - major: '3'
+      status: unknown
+      released_at: "2020-09-09"
+    - major: '4'
+      status: unknown
+      released_at: "2020-12-04"
+    - major: '10'
+      status: unknown
+      released_at: "2021-09-10"
+    - major: '11'
+      status: unknown
+      released_at: "2023-01-30"
+    - major: '12'
+      status: current
+      released_at: "2025-12-02"
 fit:
   use_when:
     - {statement: "Data needs auditable version history with branching and merging like source control for documents and graphs.", evidence_ids: ["ev-002"]}
@@ -68,6 +89,12 @@ evidence:
   - {id: ev-002, claim: "Official TerminusDB documentation covers branches, schemas, GraphQL, and WOQL querying.", source_url: "https://terminusdb.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms terminusdb/terminusdb latest stable version 12.0.9 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/terminusdb/terminusdb/releases/tag/v12.0.9","source_tier":"tier2_registry_advisory","version_scope":"12.0.9","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official site: 'Open source, Apache-2.0. Free to run locally or self-host' and FAQ says commercial work focuses on enterprise deployment, support and managed paths; no amount in highlights. (accessed 2026-12-12).", "source_url": "https://terminusdb.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:terminusdb: versions.tracked_majors (source: https://github.com/terminusdb/terminusdb/releases).'
+    source_url: https://github.com/terminusdb/terminusdb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TerminusDB license terms, edition limits, and hosted options were not verified in this record."

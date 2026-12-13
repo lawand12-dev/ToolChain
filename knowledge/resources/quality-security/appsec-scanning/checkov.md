@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "3.4.14"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2024-03-21"
 fit:
   use_when:
     - statement: "Terraform/Kubernetes/CloudFormation repos need policy checks (public buckets, privileged pods, encryption) as a CI gate."
@@ -89,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.4.14"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:checkov: versions.tracked_majors (source: https://github.com/bridgecrewio/checkov/releases).'
+    source_url: https://github.com/bridgecrewio/checkov/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Checkov version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Rego/custom-policy and platform feature boundaries between open-source Checkov and hosted Prisma Cloud need per-version checks."

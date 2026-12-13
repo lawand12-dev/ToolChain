@@ -45,7 +45,10 @@ versions:
   scheme: "major_minor"
   latest_stable: "3.5.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2025-01-14"
 fit:
   use_when:
     - {statement: "You need incremental synchronisation of directories locally or over SSH with delta transfer and resume.", evidence_ids: ["ev-002"]}
@@ -113,6 +116,12 @@ evidence:
   - id: ev-008
     claim: 'Staging draft evidence: relationship works_with tech:kubectl for tech:rsync: co-members of collection flagship-developer-tools in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#flagship-developer-tools).'
     source_url: https://toolchain.run/collections#flagship-developer-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:rsync: versions.tracked_majors (source: https://github.com/RsyncProject/rsync/releases).'
+    source_url: https://github.com/RsyncProject/rsync/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

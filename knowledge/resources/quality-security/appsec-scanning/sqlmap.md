@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.10"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2016-02-27"
 fit:
   use_when:
     - statement: "An authorised assessor needs to confirm a suspected SQL injection and prove impact against a test application or staging target."
@@ -89,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.10"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sqlmap: versions.tracked_majors (source: https://github.com/sqlmapproject/sqlmap/releases).'
+    source_url: https://github.com/sqlmapproject/sqlmap/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable sqlmap version was not pinned in this entry; check GitHub releases before pinning."
   - "Technique/payload coverage varies by release and target stack; verify against your authorised test target."

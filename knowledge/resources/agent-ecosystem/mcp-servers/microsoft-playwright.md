@@ -126,9 +126,9 @@ evidence:
     version_scope: null
     observed_at: '2026-12-12'
   - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to mcp:microsoft-playwright: links.documentation (source: https://playwright.dev/mcp/introduction).'
+    claim: "Official playwright.dev Playwright MCP introduction page (https://playwright.dev/mcp/introduction) documents the MCP server for Playwright browser automation."
     source_url: https://playwright.dev/mcp/introduction
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

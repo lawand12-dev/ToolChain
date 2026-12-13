@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.108.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2018-12-20"
 fit:
   use_when:
     - {statement: "You want a structured personal wiki with note trees, clones, attributes, and versioning, self-hosted on your server.", evidence_ids: ["ev-002"]}
@@ -63,6 +66,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:trilium: links.documentation (source: https://github.com/TriliumNext/Trilium).'
     source_url: https://github.com/TriliumNext/Trilium
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:trilium: versions.tracked_majors (source: https://github.com/TriliumNext/Trilium/releases).'
+    source_url: https://github.com/TriliumNext/Trilium/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -60,7 +60,16 @@ versions:
   scheme: semver
   latest_stable: 2.106.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-01-14"
+    - major: '1'
+      status: unknown
+      released_at: "2020-09-16"
+    - major: '2'
+      status: current
+      released_at: "2021-08-24"
 fit:
   use_when:
     - statement: Developers or CI workflows need fast terminal control over pull requests, CI check status, release creation, and GitHub REST/GraphQL endpoints.
@@ -135,6 +144,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 2.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:gh-cli: versions.tracked_majors (source: https://github.com/cli/cli/releases).'
+    source_url: https://github.com/cli/cli/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Specific GitHub Enterprise Server feature parity depends on the self-hosted GHES server version.
 spec:

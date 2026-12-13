@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@bufbuild/protoc-gen-es", github_repo: "bufbuild/protobuf-es"}
 links:
   official_site: "https://protobufes.com/"
-  documentation: null
+  documentation: https://protobufes.com/getting-started/
   repository: https://github.com/bufbuild/protobuf-es
   changelog: null
   pricing: null
@@ -48,6 +48,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:bufbuild-protoc-gen-es: links.repository (source: https://github.com/bufbuild/protobuf-es).'
     source_url: https://github.com/bufbuild/protobuf-es
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:bufbuild-protoc-gen-es: links.documentation (source: https://protobufes.com/getting-started/).'
+    source_url: https://protobufes.com/getting-started/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -44,7 +44,10 @@ versions:
   scheme: "rolling"
   latest_stable: 2.0.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2026-03-06"
 fit:
   use_when:
     - statement: "You provision machines by pure network boot and need an enhanced PXE firmware that can fetch boot scripts, kernels, and installers over modern protocols."
@@ -99,6 +102,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:ipxe: versions.latest_stable (source: https://github.com/ipxe/ipxe/releases/tag/v2.0.0).'
     source_url: https://github.com/ipxe/ipxe/releases/tag/v2.0.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ipxe: versions.tracked_majors (source: https://github.com/ipxe/ipxe/releases).'
+    source_url: https://github.com/ipxe/ipxe/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

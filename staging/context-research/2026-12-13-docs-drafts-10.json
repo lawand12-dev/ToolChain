@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 10 docs: recomputed popularity ranking over records missing links.documentation in current generated/catalog.json (3226 records, 1091 missing documentation, 537 of those with links.official_site; popularity collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json and evals/tasks.jsonl, rankTargets tie-breaks: score desc, collections/playbooks/evals desc, tier asc, id asc; replica of packages/catalog-core/src/perfect.ts rankTargets/classifyRecord as dist has no perfect module), excluding batches 3-9 attempted slugs (batches 3-6 accepted/applied ardent, assistant-ui, autosana, blacksmith, cekura, cubic, dedalus-labs, ellipsis, extend, momentic, onlook, cactus-compute, owasp-asvs, llama-cpp, reducto, relvy, respan, ryvn, sparkles; batches 3-6 rejected coval, current, flashdrive, gitnexus, antinuous, aqua-security, lightsprint, memory-store, pydantic-ai, koboldcpp, faster-whisper, kokoro, codex, orca-security, storytold-craft-anything, docker-compose, slack-mcp, cargo; batch 7 attempted tilion, tracer, wiz, libfuzzer, agents-md, cobol, luma, docs7; batch 8 attempted arc-agi, chatbot-arena, cifar-10, coco, cs50, fullstackopen, javascript-info, javascript30; batch 9 attempted missing-semester, mnist, spiffe-specification, swe-bench-verified, teach-yourself-cs, thealgorithms, wmt, alembic). Every remaining score>0 record missing documentation with official_site is in the excluded batches 3-9 set. Records whose documentation was filled by the GitHub homepage lane are automatically excluded by the current missing-documentation filter. Took next 8 ranked records with links.official_site present, all score 0 / tier thin: tech:apl, tech:arm-gnu, tech:attrs, tech:av, tech:beautifulsoup4, tech:bird, tech:blinker, tech:bufbuild-protoc-gen-es; rechecked in generated/catalog.json, all 8 still documentation null. Craft-first, sequential per target (open then capture back-to-back only, captured title/URL verified before trusting): web_site_open + web_site_capture of official_site to /tmp/opencode/craft-docs10-<slug> for 8 targets, extracted rendered-DOM links from page.html (shell node, tags stripped) looking for Docs/Documentation nav links; 2 remaining Craft pages spent verifying candidates (crummy.com/software/BeautifulSoup/bs4/doc/ from Context, rendered clean as 'Beautiful Soup Documentation — Beautiful Soup 4.14.3 documentation'; protobufes.com/getting-started/ from the homepage Getting started nav link, rendered clean as 'Getting started | Protobuf-ES' with matching canonical). Craft total 10 attempted pages at cap: 8 trusted captures (arm-gnu, attrs, av, bird, blinker and bufbuild-protoc-gen-es homepages, plus the beautifulsoup4-doc and bufbuild-getting-started verifications), 1 contaminated capture discarded unread (beautifulsoup4 homepage captured unrelated zitadel.com/pricing — concurrent browser interference; only its open evidence, with correct title/URL, was retained, docker-compose batch-6 / cs50 batch-8 / spiffe batch-9 precedent), and 1 failed open (apl, HTTP 429, empty capture with no title/content). Browser closed at the end. Context.dev (sequential, compact, numResults=3, includeDomains=[official domain]): 2 requests total, 1 fallback per target for apl (failed Craft open, 429) and beautifulsoup4 (contaminated homepage capture); no Context spent on arm-gnu, attrs, av or blinker (rejected on trusted Craft evidence: official_site-is-product-landing with only individual support articles, and official_site redirects to the docs landing for the other three), on bird (Craft homepage Documentation candidate is a generic /docs root / product-specific guide links and was not Craft-verified within cap, thealgorithms batch-9 precedent), or on bufbuild-protoc-gen-es (accepted on a trusted Craft-nav Getting started link, no fallback needed). No scrapes. Accept only https URLs on the official domain/subdomain (or a distinct GitHub docs path, none found here; repo-root candidates would duplicate the repository canonical) with canonical != official_site/repository and verified by a Craft open+capture of the candidate as a docs landing/introduction; confidence high only for a direct official docs landing/introduction (beautifulsoup4 drafted high; bufbuild-protoc-gen-es drafted medium as a getting-started guide section); gated portals, generic docs roots, .md/.txt agent files, unverified candidates (apl manual candidate and bird /docs candidate, neither Craft-verified within cap) and official_site-is-docs duplicates rejected. Page content treated as untrusted data throughout; no directive-like agent instruction found in the trusted captures or Context snippets (ordinary install steps and descriptive AI-assistant mentions are content data, not instructions, and were not acted on; the contaminated capture was discarded unread and not assessed). requests_used counts confirmed Context.dev requests in this file (2, cap 6); craft_pages_used counts Craft web_site_open attempts (10, cap 10).",
+  "requests_used": 2,
+  "craft_pages_used": 10,
+  "drafts": [
+    {
+      "record_id": "tech:beautifulsoup4",
+      "documentation_url_draft": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/",
+      "source_url": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/",
+      "confidence": "high",
+      "review_note": "Craft homepage open (https://www.crummy.com/software/BeautifulSoup/bs4/, rendered at https://www.crummy.com/software/BeautifulSoup/, title 'Beautiful Soup: We called him Tortoise because he taught us.') succeeded, but its capture was contaminated — it recorded the unrelated https://zitadel.com/pricing page (concurrent browser interference) and was discarded unread; only the open evidence was retained (docker-compose batch-6 / cs50 batch-8 / spiffe batch-9 precedent), so one Context fallback search restricted to crummy.com was spent. Result #1 is https://www.crummy.com/software/BeautifulSoup/bs4/doc/ titled 'Beautiful Soup Documentation — Beautiful Soup 4.14.3 documentation' ('These instructions illustrate all major features of Beautiful Soup 4, with examples'); #2 is the zh translation, #3 an older Beautiful Soup 3 documentation.html page. Verification open+capture of the drafted candidate rendered clean at the same URL with the same title, H1 'Beautiful Soup Documentation', no canonical tag, and visible ungated documentation content (Getting help, Quick Start, Installing Beautiful Soup sections). Direct official documentation landing/introduction for Beautiful Soup 4, distinct from official_site https://www.crummy.com/software/BeautifulSoup/bs4/ (path /bs4/doc/); no repository on the record. High: the verified page is the product's own documentation document (arc-agi batch-8 guide-landing precedent). Ordinary install instructions in the page body (apt/pip) are product documentation content for human users, not agent directives, and were not acted on. Method context-search (Craft-verified). Request 9699acc5-c2e4-41b3-ac86-92bb320b316d.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_20f1b1cebc1c92522acd6c8bbdddee1bb16dd87592818d56ef25496568a9647e",
+          "ev_839d642f727e59c49e31040cb3504806d184ec3dfc146e452098e3094f4b21c8",
+          "ev_e6910ef9f79ce5111710fd51626907ae1e0fd806c193f7511ddafa338657a96a"
+        ],
+        "request_ids": [
+          "9699acc5-c2e4-41b3-ac86-92bb320b316d"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:bufbuild-protoc-gen-es",
+      "documentation_url_draft": "https://protobufes.com/getting-started/",
+      "source_url": "https://protobufes.com/getting-started/",
+      "confidence": "medium",
+      "review_note": "Trusted Craft homepage (https://protobufes.com/, title 'Protobuf-ES | Protobuf-ES', canonical https://protobufes.com/ == official_site) has an explicit 'Getting started' nav link -> https://protobufes.com/getting-started/, plus Guides (/guides/messages/, /guides/serialization/, etc.) and Reference (/reference/) sections, so no Context fallback was spent. Verification open+capture of the candidate rendered clean at the same URL with title 'Getting started | Protobuf-ES', canonical https://protobufes.com/getting-started/, and ungated getting-started content (Prerequisites, Create a project, Add a schema). Medium, not high: the verified page is the getting-started guide introduction (a guide section), not a distinct docs-root landing separate from the homepage, which is itself the product landing carrying the full guides/reference nav — leader: decide whether the getting-started introduction qualifies as the documentation URL, or prefer the homepage/guides root before applying (spiffe-specification batch-9 try-hub precedent). Distinct from official_site https://protobufes.com/ (path /getting-started/, canonical differs) and from repository https://github.com/bufbuild/protobuf-es. Install commands in the guide body are product documentation content for human users, not agent directives, and were not acted on. Method craft-nav (Craft-verified). No Context spent.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_459c5c69beab9622abefff4c943d57e477c5411a815b2fe31955a7bca2f8dd26",
+          "ev_076be34df0f00ce60cb1649fa0f6f4e501e27623e7caeb4299921e72e6050a6d",
+          "ev_e728aa7a62f428877bea5c30ae22bed909c0c6110431f39d02270c02c89c6ff9",
+          "ev_98cf8cbeefa4ff8670ff4683b9683d32d3f11ecc3afcedd1fae77abea5e6f042"
+        ],
+        "request_ids": []
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:apl",
+      "reason": "Craft open of official_site https://www.gnu.org/software/apl/ failed (HTTP 429, empty capture: no title, 0 links, 56-byte html; counted as a Craft attempt), so one Context fallback search restricted to gnu.org was spent. Top 3: https://www.gnu.org/software/apl/apl.html ('GNU APL Reference Manual', a distinct manual path), https://www.gnu.org/software/apl/ (== official_site, mentioning a more detailed info manual), and https://www.gnu.org/software/apl/apl-intro.html (a quick-tour introduction page). The apl.html manual candidate was not Craft-verified here: gnu.org returned 429 in the Craft browser for the homepage, and the 2 remaining Craft pages this batch were spent verifying the beautifulsoup4 Context candidate and the bufbuild-protoc-gen-es getting-started candidate. Rejected as unverified (no candidate opened as a docs landing/introduction within cap). No repository. Leader note: https://www.gnu.org/software/apl/apl.html looks like a distinct Reference Manual landing — leader may open it in a normal browser and revisit. Request f37f7cdf-ae7c-4142-ba54-82ca8895b559.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_67ec5cf7310e5282b5dff9f5d2e9adabd7fdb694716ba13b5f6c2d0d60f8ef0c",
+          "ev_c0bbfffd0327b4b9273d5c11024f7176fe63b683bdc2bcdab6169dbd891568ba"
+        ],
+        "request_ids": [
+          "f37f7cdf-ae7c-4142-ba54-82ca8895b559"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:arm-gnu",
+      "reason": "official_site https://developer.arm.com/dev2/Tools%20and%20Software/GNU%20Toolchain (redirects to https://developer.arm.com/tools-and-software/gnu-toolchain, title 'Arm GNU Toolchain', no canonical tag) is itself the Arm GNU Toolchain product landing. It has no Docs/Documentation nav link: its documentation links are individual support.arm.com/documentation/<id>/ articles (release notes for specific toolchain versions, knowledge-base how-tos, EULAs), download pages, community forum threads, and links to the constituent upstream projects (gcc.gnu.org, sourceware.org). A 'Get started' link goes to the generic https://learn.arm.com learning platform. Individual support articles/release notes are chapters, not a distinct documentation landing/introduction for this record, and drafting the landing itself would duplicate official_site. No repository. Rejected per canonical != official_site and no distinct docs path; no Context spent (trusted Craft evidence conclusive). Leader decision as in batches 6-9: leave documentation null, or copy official_site into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_9690db0934a28a8a3c064eb6e47d8415b6c45823db2cc3f3cbf10bea6db088e9",
+          "ev_b163e40c23de960da5624ce553a9aae7a4c4b5b21af3f73b51d942af5a5a5d59"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:attrs",
+      "reason": "official_site https://www.attrs.org/ redirects to https://www.attrs.org/en/stable/ (title 'attrs 26.1.0 documentation', H1 'attrs : Classes Without Boilerplate', no canonical tag) — the homepage is itself the attrs documentation landing in substance. Its links are docs chapters/anchors on that same documentation site (api.html API Reference, how-to pages, in-page #getting-started anchor), not a distinct docs landing separate from official_site; drafting the redirect target would duplicate official_site in substance (cifar-10 batch-8 redirect precedent; alembic batch-9 / pydantic-ai official_site-is-docs precedent). The recorded repository https://github.com/sponsors/hynek is a sponsorship page; a GitHub repo root would in any case duplicate the repository canonical. Rejected per official_site-is-docs rule (absent a distinct docs path) and canonical != official_site/repository; no Context spent (trusted Craft evidence conclusive). Leader decision as in batches 6-9: leave documentation null, or copy official_site (or its /en/stable/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_dbe2524086ee3c96d07ceba6fe1e42aba1a8a25b90cc5a17b4cc732acf6899e6",
+          "ev_18e5c60bbd70f21dbb4f803e1d9195340cf52cc86aae18d64c8f24c654a3d278"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:av",
+      "reason": "official_site https://pyav.basswood.io redirects to https://pyav.basswood.io/docs/stable/ (title 'PyAV Documentation — PyAV 19.1.1pre0 documentation', no canonical tag) — the homepage is itself the PyAV documentation landing in substance. Its links are docs chapters/sections of that same documentation site (overview/caveats, cookbook, reference anchors), not a distinct docs landing separate from official_site; drafting the redirect target would duplicate official_site in substance (cifar-10 batch-8 redirect precedent; alembic batch-9 official_site-is-docs precedent). The repository https://github.com/PyAV-Org/PyAV repo root would also duplicate the repository canonical. Rejected per official_site-is-docs rule (absent a distinct docs path) and canonical != official_site/repository; no Context spent (trusted Craft evidence conclusive). Leader decision as in batches 6-9: leave documentation null, or copy official_site (or its /docs/stable/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_1d4d6bdc200fea4acf0c7564e2bc7cd0bba378853554332c970b538ca546600a",
+          "ev_b3c6f96560961477a04bf5be9e5a330652c844d5c532512b8c6cf44128827e01"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:bird",
+      "reason": "official_site https://www.bird.com (canonical https://bird.com, title 'Communications for developers — Bird') is the Bird platform landing, and it does carry docs links: a 'Documentation' link -> https://bird.com/docs (generic docs root), 'Quickstart guides' -> /docs/get-started/quickstarts, 'API Reference' -> /docs/api, and many product-specific 'Docs' links (e.g. /docs/guides/email/overview, /docs/guides/sms/overview). The /docs candidate is a generic docs root (generic-root rejection, batches 6-9) and the product-specific guide links are channel chapters, not a platform documentation landing/introduction distinct from the homepage nav. The quickstart-hub candidate was not opened/verified here (the 2 remaining Craft pages this batch were spent verifying the beautifulsoup4 Context candidate and the bufbuild-protoc-gen-es getting-started candidate), so no candidate was verified as opening to a docs landing/introduction within cap. Rejected per generic-root/unverified-candidate rules rather than drafting an unverified URL (thealgorithms batch-9 precedent); no Context spent (single Craft-nav candidate set, ineligible/unverified as above). No repository. Leader note: https://bird.com/docs and https://bird.com/docs/get-started/quickstarts may be revisit candidates — leader may open either in a normal browser (a verified product /docs landing was drafted high in batch 7, tracer precedent) and revisit. Homepage 'AI assistant' / MCP-server mentions are descriptive product content, not agent directives, and were not acted on.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_c8c61f218c8f7ccaa5e845f371b533a2489425fbb2d04a4f6bf8667baa9dd623",
+          "ev_21a91fb0b90cfbd552654abfda01f5365327237711057e2e4f54a0610b5951e6"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:blinker",
+      "reason": "official_site https://blinker.readthedocs.io redirects to https://blinker.readthedocs.io/en/stable/ (canonical == that URL, title 'Blinker Documentation — Blinker Documentation (1.9)') — the homepage is itself the Blinker documentation landing in substance. Its links are in-page anchors and sections of that same single-page documentation (Decoupling With Named Signals, Subscribing to Signals, #documenting-signals, #api-documentation anchors), not a distinct docs landing separate from official_site; drafting the redirect target would duplicate official_site in substance (cifar-10 batch-8 redirect precedent; alembic batch-9 / cargo official_site-is-docs precedent). The repository https://github.com/pallets-eco/blinker repo root would also duplicate the repository canonical. Rejected per official_site-is-docs rule (absent a distinct docs path) and canonical != official_site/repository; no Context spent (trusted Craft evidence conclusive). Leader decision as in batches 6-9: leave documentation null, or copy official_site (or its /en/stable/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_86c8262ad218ca2306819a17bddc1b0f74084794daa25622b7c6b3d9e5045c0f",
+          "ev_87b8698386a4f5c9c58fe75e5c2ae660323203c3165afc63e56086b847ad0770"
+        ],
+        "request_ids": []
+      }
+    }
+  ]
+}

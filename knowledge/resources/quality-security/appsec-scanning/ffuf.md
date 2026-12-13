@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-11-08"
+    - major: '1'
+      status: unknown
+      released_at: "2020-01-29"
+    - major: '2'
+      status: current
+      released_at: "2023-02-06"
 fit:
   use_when:
     - statement: "An authorised web assessment needs fast content/parameter/subdomain discovery against staging targets with response filtering."
@@ -96,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.3.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ffuf: versions.tracked_majors (source: https://github.com/ffuf/ffuf/releases).'
+    source_url: https://github.com/ffuf/ffuf/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable ffuf version was not pinned in this entry; check GitHub releases before pinning."
   - "Wordlist quality/coverage is project-supplied (e.g. SecLists) and was not pinned here."

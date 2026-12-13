@@ -42,7 +42,16 @@ versions:
   scheme: semver
   latest_stable: "7.2.11"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '5'
+      status: unknown
+      released_at: "2023-08-01"
+    - major: '6'
+      status: unknown
+      released_at: "2023-10-02"
+    - major: '7'
+      status: current
+      released_at: "2025-02-04"
 fit:
   use_when:
     - {statement: "Applications needing distributed document storage with strong consistency, cluster failover, and index-driven queries in .NET or JVM stacks.", evidence_ids: ["ev-002"]}
@@ -69,6 +78,12 @@ evidence:
   - {id: ev-002, claim: "Official RavenDB documentation covers clusters, documents, indexes, RQL, replication, and licensing editions.", source_url: https://docs.ravendb.net/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms ravendb/ravendb latest stable version 7.2.11 (accessed 2026-12-12).","source_url":"https://github.com/ravendb/ravendb/releases/tag/7.2.11","source_tier":"tier2_registry_advisory","version_scope":"7.2.11","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Registry metadata (NuGet) lists MIT for this package (accessed 2026-12-12).", "source_url": "https://api.nuget.org/v3-flatcontainer/ravendb.client/7.2.11/ravendb.client.nuspec", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:ravendb: versions.tracked_majors (source: https://github.com/ravendb/ravendb/releases).'
+    source_url: https://github.com/ravendb/ravendb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "RavenDB license-key edition boundaries, per-component license terms, and pricing were not verified in this record."

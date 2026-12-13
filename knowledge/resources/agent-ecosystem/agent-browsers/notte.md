@@ -58,7 +58,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.10.34"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2024-12-31"
 fit:
   use_when:
     - statement: "Agents must complete dynamic, stateful web workflows such as account creation, authenticated dashboards, form submission, and data collection."
@@ -112,6 +115,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.10.34"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:notte: versions.tracked_majors (source: https://github.com/nottelabs/notte/releases).'
+    source_url: https://github.com/nottelabs/notte/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Hosted platform and OSS component versions move independently; full Enterprise terms, regions, and replay-retention defaults were not pinned here."
 spec:

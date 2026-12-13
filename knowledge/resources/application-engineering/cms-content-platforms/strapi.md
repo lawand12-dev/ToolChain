@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "5.66.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: unknown
+      released_at: "2022-11-30"
+    - major: '5'
+      status: current
+      released_at: "2024-09-18"
 fit:
   use_when:
     - {statement: "You want a self-hosted headless CMS with an admin panel and REST/GraphQL APIs for any frontend.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "Strapi's open-source core is distributed under the MIT License in the strapi/strapi repository on GitHub.", source_url: "https://github.com/strapi/strapi/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Strapi documentation covers creating a project, content-type builder, REST and GraphQL APIs, users and permissions, and deployment.", source_url: "https://docs.strapi.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms strapi/strapi latest stable version 5.66.0 (accessed 2026-12-12).","source_url":"https://github.com/strapi/strapi/releases/tag/v5.66.0","source_tier":"tier2_registry_advisory","version_scope":"5.66.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:strapi: versions.tracked_majors (source: https://github.com/strapi/strapi/releases).'
+    source_url: https://github.com/strapi/strapi/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version and v5 migration specifics were not verified in this revision; check the official Strapi releases."
   - "Strapi Cloud and Enterprise plan pricing and feature boundaries were not verified in this revision."

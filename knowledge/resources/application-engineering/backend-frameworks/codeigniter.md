@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "4.7.7"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: current
+      released_at: "2020-02-24"
 fit:
   use_when:
     - {statement: "You need a conventional PHP MVC web app or API with routing, models, views, and validation without a heavy framework footprint.", evidence_ids: ["ev-002"]}
@@ -59,6 +62,12 @@ evidence:
   - {id: "ev-001", claim: "CodeIgniter 4 is distributed under the MIT License in the codeigniter4/CodeIgniter4 repository on GitHub.", source_url: "https://github.com/codeigniter4/CodeIgniter4", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CodeIgniter user guide covers installation, routing, controllers, models, views, database access, and validation for CodeIgniter 4.", source_url: "https://codeigniter.com/user_guide/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms codeigniter4/CodeIgniter4 latest stable version 4.7.7 (accessed 2026-12-12).","source_url":"https://github.com/codeigniter4/CodeIgniter4/releases/tag/v4.7.7","source_tier":"tier2_registry_advisory","version_scope":"4.7.7","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:codeigniter: versions.tracked_majors (source: https://github.com/codeigniter4/CodeIgniter4/releases).'
+    source_url: https://github.com/codeigniter4/CodeIgniter4/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable CodeIgniter 4 patch version was not verified in this revision; check the official CodeIgniter releases."
   - "Exact PHP version floor for the adopted CodeIgniter release was not pinned in this revision."

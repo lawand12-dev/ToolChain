@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.65.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2015-05-18"
 fit:
   use_when:
     - statement: "Swift and SwiftUI codebases that want style/convention violations as failing CI/editor diagnostics instead of review comments."
@@ -59,6 +62,12 @@ evidence:
   - {id: "ev-001", claim: "SwiftLint is released on GitHub under the MIT license.", source_url: "https://github.com/realm/SwiftLint", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official SwiftLint documentation describes its rules, .swiftlint.yml configuration, and CI/editor usage.", source_url: "https://realm.github.io/SwiftLint/rules/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms realm/SwiftLint latest stable version 0.65.1 (accessed 2026-12-12).","source_url":"https://github.com/realm/SwiftLint/releases/tag/0.65.1","source_tier":"tier2_registry_advisory","version_scope":"0.65.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:swiftlint: versions.tracked_majors (source: https://github.com/realm/SwiftLint/releases).'
+    source_url: https://github.com/realm/SwiftLint/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable SwiftLint version was not pinned in this entry; check GitHub releases before pinning."
   - "Rule set and severities change between releases; diff findings on upgrade and keep the config in review."

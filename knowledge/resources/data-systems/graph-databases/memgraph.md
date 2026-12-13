@@ -69,7 +69,13 @@ versions:
   scheme: semver
   latest_stable: 3.14.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2021-10-06"
+    - major: '3'
+      status: current
+      released_at: "2025-01-29"
 fit:
   use_when:
     - statement: You need millisecond multi-hop graph traversals over continuously streaming events (Kafka/Redpanda) without JVM GC pauses.
@@ -153,6 +159,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:memgraph: versions.tracked_majors (source: https://github.com/memgraph/memgraph/releases).'
+    source_url: https://github.com/memgraph/memgraph/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact memory-per-node ratios vary significantly depending on property cardinality and enabled indexes.
 spec:

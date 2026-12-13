@@ -28,7 +28,7 @@
  * Auth: `GITHUB_TOKEN` from the environment when present (never
  * logged); a rate-limit response stops the run.
  *
- * Usage: npx tsx scripts/draft-github-repo-search.ts [--limit N] [--out DIR] [--as-of DATE]
+ * Usage: npx tsx scripts/draft-github-repo-search.ts [--limit N] [--offset N] [--out DIR] [--as-of DATE]
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -75,6 +75,7 @@ export type SkipReason =
 export type RunSummary = {
   observed_at: string;
   limit: number;
+  offset: number;
   selected: number;
   succeeded: number;
   failed: number;
@@ -94,7 +95,13 @@ export type GithubRepoSearchFile = {
   errors: DraftError[];
 };
 
-export type CliArgs = { limit: number; outDir: string; asOf: string; help: boolean };
+export type CliArgs = {
+  limit: number;
+  offset: number;
+  outDir: string;
+  asOf: string;
+  help: boolean;
+};
 
 export type FetchFn = (
   input: string,
@@ -162,8 +169,10 @@ export function selectRecords(
   records: CatalogRecord[],
   limit: number,
   popularity: Map<string, PopularityCounts> = new Map(),
+  offset = 0,
 ): CatalogRecord[] {
   const capped = Number.isFinite(limit) ? Math.max(0, Math.floor(limit)) : DEFAULT_LIMIT;
+  const skip = Number.isFinite(offset) ? Math.max(0, Math.floor(offset)) : 0;
   const eligible = records.filter(hasRepoGap);
   if (eligible.length === 0) return [];
   const ranked = rankTargets(eligible.map(classifyRecord), popularity, eligible.length);
@@ -174,7 +183,7 @@ export function selectRecords(
         (rankById.get(a.id) ?? Number.MAX_SAFE_INTEGER) -
           (rankById.get(b.id) ?? Number.MAX_SAFE_INTEGER) || compareStrings(a.id, b.id),
     )
-    .slice(0, capped);
+    .slice(skip, skip + capped);
 }
 
 /** The single search term for a record: id slug, else the record name. */
@@ -395,13 +404,15 @@ export async function collectDrafts(
   options: {
     fetchFn: FetchFn;
     limit?: number;
+    offset?: number;
     observedAt: string;
     popularity?: Map<string, PopularityCounts>;
     token?: string | null;
   },
 ): Promise<{ drafts: DraftEntry[]; errors: DraftError[]; summary: RunSummary }> {
   const limit = options.limit ?? DEFAULT_LIMIT;
-  const selected = selectRecords(records, limit, options.popularity);
+  const offset = options.offset ?? 0;
+  const selected = selectRecords(records, limit, options.popularity, offset);
   const drafts: DraftEntry[] = [];
   const errors: DraftError[] = [];
   const skippedByReason: Partial<Record<SkipReason, number>> = {};
@@ -472,6 +483,7 @@ export async function collectDrafts(
     summary: {
       observed_at: options.observedAt,
       limit,
+      offset: Number.isFinite(offset) ? Math.max(0, Math.floor(offset)) : 0,
       selected: selected.length,
       succeeded: drafts.length,
       failed: errors.length,
@@ -532,6 +544,7 @@ function isRealCalendarDate(value: string): boolean {
 export function parseCliArgs(argv: string[]): CliArgs {
   const args: CliArgs = {
     limit: DEFAULT_LIMIT,
+    offset: 0,
     outDir: DEFAULT_OUT_DIR,
     asOf: new Date().toISOString().slice(0, 10),
     help: false,
@@ -550,6 +563,16 @@ export function parseCliArgs(argv: string[]): CliArgs {
           throw new Error(`--limit must be a positive integer (got ${raw})`);
         }
         args.limit = Math.min(value, MAX_LIMIT);
+        break;
+      }
+      case "--offset": {
+        const raw = flagValue(argv, i, flag, inline);
+        if (inline === undefined) i += 1;
+        const value = Number(raw);
+        if (!Number.isInteger(value) || value < 0) {
+          throw new Error(`--offset must be a non-negative integer (got ${raw})`);
+        }
+        args.offset = value;
         break;
       }
       case "--out": {
@@ -579,7 +602,7 @@ export function parseCliArgs(argv: string[]): CliArgs {
   return args;
 }
 
-const USAGE = `Usage: npx tsx scripts/draft-github-repo-search.ts [--limit N] [--out DIR] [--as-of DATE]
+const USAGE = `Usage: npx tsx scripts/draft-github-repo-search.ts [--limit N] [--offset N] [--out DIR] [--as-of DATE]
 
 Reads ${CATALOG_PATH}, selects records with no GitHub identity at all
 (missing links.repository and no external github_repo, ordered by
@@ -594,6 +617,8 @@ generated/.
 
 Options:
   --limit <N>     Max records to process (default ${DEFAULT_LIMIT}, max ${MAX_LIMIT})
+  --offset <N>    Skip the first N ranked records (default 0; use with
+                  --limit for follow-up batches beyond the popularity top)
   --out <DIR>     Output directory (default ${DEFAULT_OUT_DIR})
   --as-of <DATE>  YYYY-MM-DD output date (default today, UTC)
   --help          Show this help`;
@@ -613,6 +638,7 @@ async function main(argv: string[] = process.argv.slice(2)): Promise<void> {
   const { drafts, errors, summary } = await collectDrafts(records, {
     fetchFn: nodeFetch,
     limit: args.limit,
+    offset: args.offset,
     observedAt: args.asOf,
     popularity: loadPopularity(),
     token: nonEmptyString(process.env["GITHUB_TOKEN"]),
@@ -636,6 +662,7 @@ async function main(argv: string[] = process.argv.slice(2)): Promise<void> {
 
   const lines = [
     `observed_at ${args.asOf}`,
+    `offset      ${summary.offset}`,
     `selected    ${summary.selected}`,
     `succeeded   ${summary.succeeded}`,
     `failed      ${summary.failed}`,

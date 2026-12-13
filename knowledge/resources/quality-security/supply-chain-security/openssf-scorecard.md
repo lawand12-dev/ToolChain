@@ -45,7 +45,22 @@ versions:
   scheme: "semver"
   latest_stable: "5.7.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2020-12-08"
+    - major: '2'
+      status: unknown
+      released_at: "2021-06-29"
+    - major: '3'
+      status: unknown
+      released_at: "2021-10-08"
+    - major: '4'
+      status: unknown
+      released_at: "2022-01-13"
+    - major: '5'
+      status: current
+      released_at: "2024-07-19"
 fit:
   use_when:
     - statement: "A maintainer or consumer wants comparable best-practice scores for a public GitHub repository in CI or due-diligence reports."
@@ -129,6 +144,12 @@ evidence:
   - id: ev-008
     claim: 'Staging draft evidence: relationship works_with tech:cosign for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
     source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:openssf-scorecard: versions.tracked_majors (source: https://github.com/ossf/scorecard/releases).'
+    source_url: https://github.com/ossf/scorecard/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

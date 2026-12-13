@@ -27,6 +27,16 @@ pricing:
   summary: "AGPL-3.0 open-source core (with LICENSING.md exceptions) usable self-hosted; managed cloud and enterprise support are paid."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: '$0/month: try all features; unlimited users/organizations, 100 Daily Active Users, all security features, 3 identity providers, custom workflows'
+    - name: Pro
+      price_usd_month: 100
+      summary: '$100/month cloud plan: everything in Free, starts with 25,000 Daily Active Users/month included, custom domain, 99.5% uptime, business-hours professional support'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom/contact sales: cloud or own infrastructure, unlimited Daily Active Users, custom support SLA, technical account manager, volume discounts, commercial license, custom MSA'
 platforms: ["cloud", "linux", "macos", "windows"]
 languages: ["Go", "TypeScript"]
 software_status:
@@ -75,6 +85,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.22.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:zitadel: pricing.tiers (source: https://zitadel.com/pricing).'
+    source_url: https://zitadel.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: []
 spec:
   service_model: "saas_api"

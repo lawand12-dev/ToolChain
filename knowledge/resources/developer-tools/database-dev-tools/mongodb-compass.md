@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.53.4"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2022-07-25"
 fit:
   use_when:
     - {statement: "You browse MongoDB collections visually and want schema analysis, document views, and query-building help.", evidence_ids: ["ev-002"]}
@@ -61,6 +64,12 @@ evidence:
   - {id: "ev-002", claim: "MongoDB Compass documentation covers connecting, browsing collections, query and aggregation builders, and schema views.", source_url: "https://www.mongodb.com/docs/compass/current/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms mongodb-js/compass latest stable version 1.53.4 (accessed 2026-12-12).","source_url":"https://github.com/mongodb-js/compass/releases/tag/v1.53.4","source_tier":"tier2_registry_advisory","version_scope":"1.53.4","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: MongoDB Compass is described as the free GUI tool for data exploration with Download Free on official MongoDB page. (accessed 2026-12-12).", "source_url": "https://www.mongodb.com/products/tools/compass", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:mongodb-compass: versions.tracked_majors (source: https://github.com/mongodb-js/compass/releases).'
+    source_url: https://github.com/mongodb-js/compass/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check mongodb.com downloads before citing one."
   - "No single SPDX identifier is recorded here; Compass terms are set by MongoDB and should be checked before redistribution."

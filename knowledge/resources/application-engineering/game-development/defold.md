@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.14.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2020-04-20"
 fit:
   use_when:
     - {statement: "You build lightweight 2D games and want a small, fast engine with Lua scripting and HTML5/mobile exports.", evidence_ids: ["ev-002"]}
@@ -57,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "Defold describes its engine and editor on the official Defold site under the Defold Licence; no single SPDX licence expression was verified for this record.", source_url: "https://defold.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Defold manuals cover the editor, collections and game objects, Lua scripting, properties, and building projects for target platforms.", source_url: "https://defold.com/manuals/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms defold/defold latest stable version 1.14.2 (accessed 2026-12-12).","source_url":"https://github.com/defold/defold/releases/tag/1.14.2","source_tier":"tier2_registry_advisory","version_scope":"1.14.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:defold: versions.tracked_majors (source: https://github.com/defold/defold/releases).'
+    source_url: https://github.com/defold/defold/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable editor version was not verified in this revision; check the official Defold download page."
   - "Exact licence terms for commercial and revenue cases were not verified in this revision."

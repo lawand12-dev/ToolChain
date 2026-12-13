@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Language-agnostic engine: generators such as CMake/Meson/Bazel emit build.ninja; humans rarely hand-write it."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "1.13.2", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.13.2", "lts": null, "tracked_majors": [{major: "1", status: "current", released_at: "2013-09-12"}]}
 fit:
   use_when:
     - statement: "You invoke Ninja as the fast execution backend under CMake/Meson/Bazel and want near-instant incremental rebuilds on large native trees."
@@ -48,6 +48,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:ninja: versions.latest_stable (source: https://github.com/ninja-build/ninja/releases/tag/v1.13.2).'
     source_url: https://github.com/ninja-build/ninja/releases/tag/v1.13.2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ninja: versions.tracked_majors (source: https://github.com/ninja-build/ninja/releases).'
+    source_url: https://github.com/ninja-build/ninja/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

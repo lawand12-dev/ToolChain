@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.10.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-04-30"
+    - major: '1'
+      status: current
+      released_at: "2026-03-22"
 fit:
   use_when:
     - {statement: "You build an async Python ASGI service/API and want routing, middleware, and HTTP utilities without a full framework.", evidence_ids: ["ev-002"]}
@@ -59,6 +65,12 @@ evidence:
   - {id: "ev-001", claim: "Starlette is distributed under the BSD 3-Clause License in the Kludex/starlette (formerly encode/starlette) repository LICENSE.", source_url: "https://github.com/Kludex/starlette/blob/main/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Starlette documentation presents Starlette as a lightweight ASGI framework with routing, middleware, and request/response handling.", source_url: "https://starlette.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms Kludex/starlette latest stable version 1.10.0 (accessed 2026-12-12).","source_url":"https://github.com/Kludex/starlette/releases/tag/1.10.0","source_tier":"tier2_registry_advisory","version_scope":"1.10.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:starlette: versions.tracked_majors (source: https://github.com/Kludex/starlette/releases).'
+    source_url: https://github.com/Kludex/starlette/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Starlette version was not verified in this revision; check the official Starlette releases/changelog."
   - "Exact recommended ASGI server pairing and Python version floor for the adopted Starlette release were not pinned in this revision."

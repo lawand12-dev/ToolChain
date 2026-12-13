@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.11.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2019-12-31"
 fit:
   use_when:
     - {statement: "You build telephony platforms needing SIP trunking, media switching, conferencing, IVR, and call control.", evidence_ids: ["ev-002"]}
@@ -61,6 +64,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:freeswitch: links.documentation (source: https://github.com/signalwire/freeswitch).'
     source_url: https://github.com/signalwire/freeswitch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:freeswitch: versions.tracked_majors (source: https://github.com/signalwire/freeswitch/releases).'
+    source_url: https://github.com/signalwire/freeswitch/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

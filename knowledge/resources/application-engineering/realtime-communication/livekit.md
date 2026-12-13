@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.14.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-04-16"
+    - major: '1'
+      status: current
+      released_at: "2022-05-18"
 fit:
   use_when:
     - {statement: "You need scalable multi-party WebRTC audio/video with rooms, tracks, data, and participant management.", evidence_ids: ["ev-002"]}
@@ -57,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "LiveKit server is distributed under the Apache License 2.0 in the livekit/livekit repository on GitHub.", source_url: "https://github.com/livekit/livekit/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LiveKit documentation describes the WebRTC SFU server, rooms and participants, client SDKs, tokens, and cloud deployment.", source_url: "https://docs.livekit.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms livekit/livekit latest stable version 1.14.0 (accessed 2026-12-12).","source_url":"https://github.com/livekit/livekit/releases/tag/v1.14.0","source_tier":"tier2_registry_advisory","version_scope":"1.14.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:livekit: versions.tracked_majors (source: https://github.com/livekit/livekit/releases).'
+    source_url: https://github.com/livekit/livekit/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable server version was not verified in this revision; check the official LiveKit releases."
   - "LiveKit Cloud pricing, region coverage, and participant limits were not verified in this revision."

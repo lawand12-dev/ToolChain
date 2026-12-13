@@ -48,7 +48,10 @@ versions:
   scheme: "semver"
   latest_stable: "2.299.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2024-03-08"
 fit:
   use_when:
     - statement: "You need feature flags and remote config across web, mobile, and server apps, either hosted or self-hosted from the open-source repository."
@@ -98,6 +101,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.299.0"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:flagsmith: versions.tracked_majors (source: https://github.com/Flagsmith/flagsmith/releases).'
+    source_url: https://github.com/Flagsmith/flagsmith/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The Start-Up plan's own monthly price was not shown in the fetched pricing text; only the $50/member/month yearly figure was pinned."
 spec:

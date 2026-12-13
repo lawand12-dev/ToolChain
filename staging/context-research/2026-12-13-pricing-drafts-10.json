@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 10 pricing: Craft Anything rendered browser captures first (official pricing pages, open→capture back-to-back per target in a single sequential script, output to /tmp/opencode/craft-batch10-<slug>, captured title/URL verified against the target product before drafting; browser toolset was already enabled, no enable_toolset call needed), Context.dev only where the Craft capture was invalid/incomplete. Craft captures attempted: 3 — tech:netbird open ev_8a7928bb5dc222ce98b064b6833879db5e510ced7efabd6b3bfbf5be8aadb930 showed 'Pricing - NetBird' at netbird.io/pricing, but the immediately following capture ev_7a7e92ace93be3d6d2595daf5def6a44b77164dc352cf73566875c3539d6ed91 served https://pyav.basswood.io/docs/stable/ content (PyAV Documentation), title mismatch — discarded, nothing from it drafted; tech:zitadel open ev_86bd61651a8a0ac4813693794f0961f771a5b98c32d4fea1a7d8feaae93eaca4 + capture ev_25399bcf3aac0ce67650c51eb6e84f155061c9a83a4d28a325c079201b0e8ff0 valid (title/URL 'ZITADEL - Identity Infrastructure, Simplified' at zitadel.com/pricing unchanged between open and capture, tier cards read from rendered HTML in /tmp/opencode/craft-batch10-zitadel/page.html); tech:growthbook open ev_a5c9fb0d5645b6c478be8bd237d3483cd9cdd4f03b6f599be20fd3a628ea1f54 showed 'Predictable Pricing – Free Tiers, Enterprise Plans | GrowthBook' at growthbook.io/pricing, but the immediately following capture ev_d8d30ca60bdc5bc321753b781cb79c8c8262cbd7ff9ce07c909252010f6a6d79 served https://blinker.readthedocs.io/en/stable/ content (Blinker Documentation), title mismatch — discarded, nothing from it drafted. The two invalid captures match the batch-7/8/9 concurrent-navigation-in-shared-Craft-session pattern (correct title at open, unrelated product at capture, calls back-to-back in one script; curl -L on both catalog URLs returns 200 with no redirect); cause not proven, browser left open so as not to disrupt concurrent session work, no forms submitted, no logins. Context calls: 4 successful of 4 allowed (at cap), sequential — web-answers fast for tech:netbird (4f542257-c89f-46b0-9026-186ff4743418, official page only via controls.sources; returned Free $0/user/month up to 5 users/100 machines and Team/Business/Enterprise with null prices), web-scrape highlights verification for tech:netbird (4d109778-50e2-44b0-af5e-7ec4923b115b; EUR-locale page: Free €0/user/month, Team €6/user/month section-attributed, a €12/user/month calculator fragment not cleanly attributed to Business, Enterprise no fixed price in highlights), web-answers fast for tech:growthbook (1b2c43e3-7972-419d-9721-833ff8435c9f, official page only; returned Starter $0 free up to three users, Professional $40/seat/month, Enterprise custom, and a free self-hosted option), and web-scrape highlights verification for tech:growthbook (d4d78e20-0514-427e-81ee-441659d43227; confirms Starter free for up to three users with unlimited feature flags/experiments on cloud, the free self-hosted plan has unlimited users, and the seat-based model — but contains no $40 Professional price fragment and its FAQ heading calls the paid plan 'Pro'). No Context requests were spent on tech:zitadel (valid Craft capture). Page content treated as untrusted data throughout; no directive-like instructions in captured pages were followed (contaminated PyAV/Blinker pages read only far enough to establish mismatch, then discarded). Selection recomputed from generated/catalog.json: pricing.model in paid/freemium/usage_based/enterprise, pricing.tiers missing/empty, links.pricing present, excluding every record already drafted/applied/held in batches 1-9 (tech:neon, tech:upstash, tech:cloudflare-pages, tech:anthropic-api, tech:shopify, tech:stripe-node, tech:together-ai, tech:github-actions, tech:openrouter, tech:runpod, tech:openai-api, tech:helicone, tech:braintrust, tech:greptile, tech:arize, tech:freestyle, tech:stoplight, tech:passbolt, tech:appwrite, tech:ngrok, tech:cursor, tech:descope, tech:logto, tech:fusionauth, tech:sonarcloud, tech:spacelift, tech:notion, tech:particle, tech:balena, tech:browserstack — 130 candidates remain, batch 9's 133 minus the batch-9 records now carrying tiers). Ranked by generated/indexes/collections.json member count desc: maximum count in the remaining pool is still 1 (same 34-record cohort, no count>=2 records remain; 96 records at count=0) and no record in that cohort qualifies under the batch rule per the batch-5/6/7/8/9 determination (named-plan records there are licence-only tech:ag-grid/tech:highcharts or custom/sales-gated tech:ryvn/tech:onlook/tech:paradedb/tech:superglue, the rest pure usage-priced; tech:tiptap's licence/cloud mix remains unresolved and was not selected). Selection therefore fell through to the count=0 cohort following the batch-8/9 next-targets queue (tech:netbird, tech:zitadel were the two remaining queue records), plus the next named-plan SaaS in that cohort: tech:growthbook (MIT open-core free to self-host; GrowthBook Cloud tiers are separate commercial offerings per its catalog pricing summary). tech:weights-and-biases was considered for the third slot and skipped: curl -L shows wandb.ai/pricing 301-redirects via /site/pricing to https://www.coreweave.com/forge-pricing (a different product after the CoreWeave acquisition), so drafting it would violate the skip-different-product-redirect rule. tech:1password remains in the pool but was already determined in batch 9 to need a Secrets Automation-specific pricing source (the generic page prices Password Manager), so it was not re-attempted. Redirect pre-check (curl -L) on the selected queue: netbird.io/pricing, zitadel.com/pricing and growthbook.io/pricing all return 200 with no redirect; no record whose pricing URL redirects to a different product was drafted this batch. Never-invent rule applied: custom/contact-sales tiers carry price_usd_month null; NetBird EUR prices (€6 Team, €12 fragment) were NOT converted to USD and paid NetBird tiers are drafted null with the EUR figures in summaries; the ZITADEL +$999/month Support & Availability SLA add-on was not drafted as a tier; the GrowthBook free self-hosted option (unlimited users) is noted in review, not drafted as a Cloud tier. Every tier summary is <=240 chars, verified programmatically. CONFIDENCE BASIS FOR THE LEADER (tier-routing): these are fields-shape pricing drafts, which by apply-staging kind inference route as registry/tier2 evidence regardless of the evidence strength below; the confidence values here describe the PRICING EVIDENCE only. tech:zitadel rests on a Craft-rendered capture (named tiers + prices read from the rendered official page — the tier1-capable pricing evidence in this file if the leader wants that lane); tech:netbird and tech:growthbook are Context answer+scrape highlights only (their Craft captures were contaminated and discarded) and must not be treated as tier1 evidence. Drafts only — leader applies selectively after review, and leader-side elite-record skipping still applies.",
+  "requests_used": 4,
+  "drafts": [
+    {
+      "record_id": "tech:netbird",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://netbird.io/pricing",
+      "context_request_id": "4f542257-c89f-46b0-9026-186ff4743418",
+      "verification_request_id": "4d109778-50e2-44b0-af5e-7ec4923b115b",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "4f542257-c89f-46b0-9026-186ff4743418",
+          "4d109778-50e2-44b0-af5e-7ec4923b115b"
+        ],
+        "request_ids": [
+          "4f542257-c89f-46b0-9026-186ff4743418",
+          "4d109778-50e2-44b0-af5e-7ec4923b115b"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0/user/month (EUR page shows €0): up to 5 users, 100 machines on NetBird Cloud; answer + highlights agree, no credit card required per page metadata"
+        },
+        {
+          "name": "Team",
+          "price_usd_month": null,
+          "summary": "€6/user/month in EUR-locale highlights (unlimited users, 100 machines + 10/user, SSO/SCIM/audit): EUR not converted — null means USD price not extracted"
+        },
+        {
+          "name": "Business",
+          "price_usd_month": null,
+          "summary": "Everything in Team plus device approvals/posture and MDM/EDR controls: a €12/user/month calculator fragment was not cleanly attributed — null, verify before applying"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Unlimited users/machines per answer; no fixed price in highlights (enterprise IdP/SSO features listed on Team): null means not extracted, not confirmed custom-only"
+        }
+      ],
+      "review_note": "Medium, conditional: the Craft rendered capture attempted for this target is invalid — web_site_open (ev_8a7928bb5dc222ce98b064b6833879db5e510ced7efabd6b3bfbf5be8aadb930) showed 'Pricing - NetBird' at netbird.io/pricing, but the capture taken immediately after in the same script (ev_7a7e92ace93be3d6d2595daf5def6a44b77164dc352cf73566875c3539d6ed91) served https://pyav.basswood.io/docs/stable/ content (PyAV Documentation); curl -L on the catalog URL returns 200 with no redirect, so this is the batch-7/8/9 concurrent-navigation-in-shared-Craft-session pattern, not a server redirect. PyAV content was not drafted. The draft rests on two official-page-only Context calls: the web-answers call returned Free $0/user/month (up to 5 users, 100 machines) and named Team/Business/Enterprise with null prices and their limit descriptions; the verification highlights scrape renders the EUR locale — it section-attributes €0 to Free and €6/user/month to Team (unlimited users, 100 machines + 10 per user, SSO & MFA with enterprise IdP, SCIM, audit events, ticketing support, additional machine €0.50/month), lists Business as 'Everything in Team, plus' device approvals / MDM & EDR device controls / device posture checks / traffic-events logging + streaming with no price line in the excerpt, and shows standalone €6 and €12 user/month calculator fragments (100 users x €6 = €600 example). The €12 figure is therefore NOT cleanly attributed to Business in the highlights and was not converted or assigned as a USD price; no USD paid-tier price was extracted by either call. Accordingly Team/Business/Enterprise are drafted null with the EUR figures and limits in their summaries, following the batch-8 Notion never-convert-EUR precedent. Note the catalog record also covers the BSD-3-Clause self-hostable agent/server (free to self-host) — these tiers are the separate NetBird Cloud managed plans only. Recommendation: apply Free $0 only, or hold Team/Business/Enterprise until a Craft capture in an uncontended session reads the USD-locale card prices (which would also upgrade this record to high); a spot-check of the live page in USD locale should confirm whether Team is $6 and Business $12 before any USD price is pinned."
+    },
+    {
+      "record_id": "tech:zitadel",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://zitadel.com/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_86bd61651a8a0ac4813693794f0961f771a5b98c32d4fea1a7d8feaae93eaca4",
+          "ev_25399bcf3aac0ce67650c51eb6e84f155061c9a83a4d28a325c079201b0e8ff0"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0/month: try all features; unlimited users/organizations, 100 Daily Active Users, all security features, 3 identity providers, custom workflows"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 100,
+          "summary": "$100/month cloud plan: everything in Free, starts with 25,000 Daily Active Users/month included, custom domain, 99.5% uptime, business-hours professional support"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom/contact sales: cloud or own infrastructure, unlimited Daily Active Users, custom support SLA, technical account manager, volume discounts, commercial license, custom MSA"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis): open and capture title/URL both 'ZITADEL - Identity Infrastructure, Simplified' at zitadel.com/pricing (unchanged between open and capture); tier name↔price mapping read from the rendered cards in the captured HTML. Free card: 'FREE / Try out all features / US$ 0 /Month' with all security features, data residency EU/US/Switzerland/Australia, store unlimited users, unlimited organizations, 100 Daily Active Users, service users/agents, 3 identity providers, custom workflows. Pro card: 'PRO / Our cloud plan that scales with your needs / US$ 100 /Month / Everything in Free / Start with 25'000 Daily Active Users per month included / 3 identity providers included / Custom domain included / 99.5% uptime guarantee / Professional support during business hours'. The card also offers a Support & Availability SLA add-on at +$999/month (99.95% uptime, 24/7 professional support, 1h initial response for critical tickets) — deliberately NOT drafted as a tier, as it is an optional add-on to Pro, not a named plan. Enterprise card: 'ENTERPRISE / Custom' with cloud or own infrastructure, unlimited Daily Active Users, custom support SLA, technical account manager, volume discounts, commercial license, custom security questionnaires, 99.99% uptime guarantee, custom contract/MSA, 'Contact Us'. No annual/monthly price variants or per-seat prices are shown on the rendered page (flat monthly card prices only; the '0 - 25,000 Daily Active Users per month' footer line corroborates the Pro included allowance). The catalog record covers both the AGPL-3.0 self-hostable core and the managed cloud; these tiers are the vendor's published plan cards (Free is the cloud starter tier; self-hosting terms are not separately priced on this page)."
+    },
+    {
+      "record_id": "tech:growthbook",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.growthbook.io/pricing",
+      "context_request_id": "1b2c43e3-7972-419d-9721-833ff8435c9f",
+      "verification_request_id": "d4d78e20-0514-427e-81ee-441659d43227",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "1b2c43e3-7972-419d-9721-833ff8435c9f",
+          "d4d78e20-0514-427e-81ee-441659d43227"
+        ],
+        "request_ids": [
+          "1b2c43e3-7972-419d-9721-833ff8435c9f",
+          "d4d78e20-0514-427e-81ee-441659d43227"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Starter",
+          "price_usd_month": 0,
+          "summary": "$0/month Starter cloud plan: free for up to 3 users, unlimited feature flags and experiments on GrowthBook cloud (FAQ + highlights); seat-based model"
+        },
+        {
+          "name": "Professional",
+          "price_usd_month": 40,
+          "summary": "$40/seat/month per web-answer only (seat-based pricing; pricing-page FAQ heading calls this tier the 'Pro plan'): NOT corroborated in scrape — verify name and price"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom/contact sales per web-answer: enterprise plan for advanced experimentation at scale with enterprise support/SLAs (FAQ); no fixed price in either extraction"
+        }
+      ],
+      "review_note": "Medium, conditional: the Craft rendered capture attempted for this target is invalid — web_site_open (ev_a5c9fb0d5645b6c478be8bd237d3483cd9cdd4f03b6f599be20fd3a628ea1f54) showed 'Predictable Pricing – Free Tiers, Enterprise Plans | GrowthBook' at growthbook.io/pricing, but the capture taken immediately after in the same script (ev_d8d30ca60bdc5bc321753b781cb79c8c8262cbd7ff9ce07c909252010f6a6d79) served https://blinker.readthedocs.io/en/stable/ content (Blinker Documentation); curl -L on the catalog URL returns 200 with no redirect, so this is the batch-7/8/9 concurrent-navigation-in-shared-Craft-session pattern, not a server redirect. Blinker content was not drafted. The draft rests on two official-page-only Context calls: the web-answers call returned Starter $0 (free up to three users, unlimited feature flags and experiments), Professional $40/seat/month, Enterprise custom/contact-sales, and a free Open Source (Self-Hosted) option with unlimited users; the verification highlights scrape corroborates the Starter free tier verbatim from the FAQ ('The Starter plan is free for up to three users and includes unlimited feature flags and experiments on GrowthBook's cloud platform') and confirms 'The free self-hosted plan has unlimited users' plus the seat-based model (pay for people who run experiments/manage flags, not end users), but it contains NO $40 price fragment for the paid tier and the page's own FAQ headings refer to 'the Pro plan' ('What's included in the Pro plan?'), so both the exact tier name (Professional vs Pro) and the $40/seat/month price rest on the answer alone and are flagged in the tier summary, following the batch-9 BrowserStack App Automate precedent. The free self-hosted option is deliberately not drafted as a Cloud tier (batch-8 SonarCloud OSS precedent): the catalog record covers the MIT open-core self-hostable product plus separate GrowthBook Cloud commercial tiers, and the highlights confirm self-hosted has its own plan comparison ('Compare Self-Hosted Plans' heading). Recommendation: hold the Professional $40 tier pending a spot-check of the live page's Pro/Professional card (name + seat price + any annual variant), or apply only Starter $0 + Enterprise null; a Craft re-capture in an uncontended session would upgrade this record to high and resolve the name/price."
+    }
+  ]
+}

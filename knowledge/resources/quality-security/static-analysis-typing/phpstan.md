@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.4.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-07-10"
+    - major: '1'
+      status: unknown
+      released_at: "2021-11-01"
+    - major: '2'
+      status: current
+      released_at: "2024-11-11"
 fit:
   use_when:
     - statement: "PHP applications/libraries that want a strictness-ratcheting bug/type gate in CI, starting at a low level with a baseline and tightening over time."
@@ -59,6 +68,12 @@ evidence:
   - {id: "ev-001", claim: "PHPStan is released on GitHub under the MIT license.", source_url: "https://github.com/phpstan/phpstan", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PHPStan site/documentation describes levels of analysis, configuration, and error baselines.", source_url: "https://phpstan.org", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms phpstan/phpstan latest stable version 2.4.0 (accessed 2026-12-12).","source_url":"https://github.com/phpstan/phpstan/releases/tag/2.4.0","source_tier":"tier2_registry_advisory","version_scope":"2.4.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:phpstan: versions.tracked_majors (source: https://github.com/phpstan/phpstan/releases).'
+    source_url: https://github.com/phpstan/phpstan/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable PHPStan version was not pinned in this entry; check Packagist/GitHub releases before pinning."
   - "Rule/level behaviour and extension APIs change between majors; verify config keys for the pinned version."

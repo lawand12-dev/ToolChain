@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.16"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2014-06-27"
 fit:
   use_when:
     - {statement: "A native C/C++ application needs an embedded web server in-process to serve HTTP content, admin UIs, or APIs without running a separate daemon.", evidence_ids: ["ev-001", "ev-002"]}
@@ -59,6 +62,12 @@ evidence:
   - {id: "ev-001", claim: "CivetWeb GitHub repository states its mission is an easy-to-use C (C/C++) embeddable web server with optional CGI, SSL and Lua support, and that CivetWeb has an MIT license.", source_url: "https://github.com/civetweb/civetweb", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "CivetWeb repository documentation describes using CivetWeb as a library to add web server capability to applications, with optional CGI, SSL, and Lua support.", source_url: "https://github.com/civetweb/civetweb/blob/master/docs/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms civetweb/civetweb latest stable version 1.16 (accessed 2026-12-12).","source_url":"https://github.com/civetweb/civetweb/releases/tag/v1.16","source_tier":"tier2_registry_advisory","version_scope":"1.16","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:civetweb: versions.tracked_majors (source: https://github.com/civetweb/civetweb/releases).'
+    source_url: https://github.com/civetweb/civetweb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable CivetWeb version is not pinned in this record; check civetweb/civetweb releases before adopting a line."
   - "Which optional features (SSL, Lua, CGI) are enabled in a given build was not verified; confirm build flags for the pinned version."
