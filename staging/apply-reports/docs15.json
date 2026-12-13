@@ -1,0 +1,112 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/docs15-final.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:coval",
+      "path": "ai-ml/ai-evaluation-observability/coval.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.coval.ai/welcome"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://docs.coval.ai/welcome",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://docs.coval.ai/welcome",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:i18next",
+      "path": "application-engineering/frontend-frameworks/i18next.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://www.i18next.com/introduction"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://www.i18next.com/introduction",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://www.i18next.com/introduction",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:html2canvas",
+      "path": "application-engineering/frontend-frameworks/html2canvas.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://html2canvas.hertzen.com/getting-started.html"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://html2canvas.hertzen.com/getting-started.html",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://html2canvas.hertzen.com/getting-started.html",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 3,
+    "applied_records": 3,
+    "applied_fields": 3,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 3
+  }
+}

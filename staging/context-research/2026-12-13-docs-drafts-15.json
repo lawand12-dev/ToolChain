@@ -1,0 +1,217 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 15 docs: recomputed popularity ranking over records missing links.documentation in current generated/catalog.json (3226 records, 1081 missing documentation, 527 of those with links.official_site; popularity collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json and evals/tasks.jsonl, rankTargets tie-breaks: score desc, collections/playbooks/evals desc, tier asc, id asc; replica of packages/catalog-core/src/perfect.ts rankTargets/classifyRecord). Excluded attempted batches 3-14 ids read from their draft files (101 unique ids: batch 3 dedalus-labs, ellipsis, extend, current, flashdrive, gitnexus; batch 4 cactus-compute, momentic, onlook, antinuous, aqua-security, lightsprint, memory-store, pydantic-ai; batch 5 owasp-asvs, llama-cpp, koboldcpp, faster-whisper, kokoro, codex, orca-security, storytold-craft-anything; batch 6 reducto, relvy, respan, ryvn, sparkles, docker-compose, slack-mcp, cargo; batch 7 tracer, luma, tilion, wiz, libfuzzer, agents-md, cobol, docs7; batch 8 arc-agi, cs50, chatbot-arena, cifar-10, coco, fullstackopen, javascript-info, javascript30; batch 9 spiffe-specification, swe-bench-verified, missing-semester, mnist, teach-yourself-cs, thealgorithms, wmt, alembic; batch 10 beautifulsoup4, bufbuild-protoc-gen-es, apl, arm-gnu, attrs, av, bird, blinker; batch 11 c3, cockpit, build, c, cachetools, chardet, commitlint-cli, compressorjs; batch 12 confluence, cspell, corretto, crossws, databricks-sdk, dbvisualizer, deck-gl-core, deck-gl-layers; batch 13 dexie, fastmcp, faker-js-faker, deprecated, distlib, djangorestframework, docutils, dokuwiki, eslint-plugin-svelte, eslint-plugin-vue, fast-csv, filelock; batch 14 fullcalendar-core, gunicorn, filelock, flatpickr, formatjs-intl, gbstudio, gedit, ghidra, glab, gltf-transform-core, go-modules, gremlin). Records filled by earlier lanes (including the GitHub homepage lane) are automatically excluded by the current missing-documentation filter. Per brief (exclude batches 3-14), coval is included: its only prior attempt was batch 2 (Context-only, gated docs.coval.dev login redirects), not batches 3-14, so this is a Craft-first retry. Next 16 ranked with links.official_site present: tech:coval (score 3, collections 1), then score 0 / tier thin / id-ascending tech:hatchling, tech:he, tech:howler, tech:hpack, tech:html2canvas, tech:htmlhint, tech:hunyuan, tech:hyperframe, tech:i18next, tech:interactjs, tech:invoke, tech:isomorphic-git, tech:itsdangerous, tech:joserfc, tech:js-joda-core. Rechecked in generated/catalog.json at selection: all 16 still documentation null. Craft-first, sequential per target (open then capture back-to-back in the same script, captured title/URL verified before trusting; see the capture folders /tmp/opencode/craft-docs15-<slug>): browser toolset was already enabled, no enable_toolset call needed. 16 x web_site_open + web_site_capture of the homepage (official_site) to /tmp/opencode/craft-docs15-<slug> for the 16 targets, extracted rendered-DOM links from page.html (shell node/python, tags stripped) on trusted captures only, looking for a Docs/Documentation nav link; 4 verification opens+captures spent the remaining Craft cap (interactjs /docs/ from the trusted interactjs homepage Guide/Documentation nav - capture contaminated and discarded unread; i18next /introduction from the trusted i18next homepage Docs nav - rendered clean, canonical matches; coval docs.coval.ai/welcome from the Context fallback - rendered clean, canonical matches; html2canvas getting-started.html from the Context fallback - rendered clean, canonical matches). Craft total 20 attempted pages at cap: 12 trusted captures (he, howler, hpack, htmlhint, hunyuan, i18next, interactjs and invoke homepages, js-joda-core homepage, i18next-introduction, coval-welcome and html2canvas-getting-started verifications), 8 contaminated captures discarded unread (coval, hatchling, html2canvas, hyperframe, isomorphic-git, itsdangerous and joserfc homepages plus the interactjs-docs verification - each recorded an unrelated page from concurrent browser interference by other lanes sharing the session: cypress package.json x2, Vectara pricing, Octopus Deploy pricing, lottie react-native, MarkupSafe documentation, pytorch setup.py, semgrep release; only the corresponding open evidence was retained, docker-compose batch-6 / cs50 batch-8 / confluence batch-12 / gedit batch-14 precedent), 0 failed opens. Browser closed at the end (closed true). Context.dev (sequential, compact, numResults=3, includeDomains=[official domain]): 3 requests total (cap 6, no usage/limit error, stopped only by candidate quality/budget), 1 fallback search each for isomorphic-git (contaminated homepage capture; top result a version-pinned 0.74.0 quickstart, no candidate Craft-verified within cap), html2canvas (contaminated homepage capture; top results the getting-started pages, Craft-verified) and coval (contaminated homepage capture; top results now public docs.coval.ai pages - welcome Craft-verified - unlike batch 2's gated docs.coval.dev login redirects, which no longer appear). No Context spent on hatchling, hpack, hyperframe, invoke, itsdangerous, joserfc or js-joda-core (rejected on trusted Craft open/capture evidence: official_site-is-docs), on he or howler (trusted Craft captures: official_site redirects to / links to the repository root), on htmlhint or interactjs (trusted Craft-nav candidates found; interactjs verification capture contaminated), or on hunyuan (trusted homepage capture examined - no Docs nav link found - and no Craft verification page remained for a Tencent-wide candidate). No scrapes. No GitHub API requests; no github.com page was opened as a candidate (he's official_site itself redirects to the repository root, and howler's Docs link is a repository-root anchor - both would duplicate the repository canonical). Accept only https URLs on the official domain/subdomain (or a distinct GitHub docs path via Craft-rendered github pages, none found here; repo-root candidates would duplicate the repository canonical) with canonical != official_site/repository and verified by a Craft open+capture of the candidate as a docs landing/introduction; confidence high only for a direct official docs landing/introduction (coval docs-subdomain welcome and i18next /introduction drafted high; html2canvas getting-started drafted medium as a getting-started introduction, cspell batch-12 / gunicorn batch-14 precedent). Gated/firewalled portals, generic vendor/org hubs absent a product-specific verified landing (hunyuan/Tencent, the shared python-hyper.org hub for hpack/hyperframe), .md/.txt agent-renderings, repo-root candidates (he, howler), unverified candidates (interactjs /docs/ capture contaminated; isomorphic-git and hunyuan no candidate verified within cap) and official_site-is-docs duplicates (including homepage-is-docs-introduction, js-joda-core; batch 8 cifar-10 / batch 11 build-cachetools-chardet / batch 13 deprecated-distlib precedents) rejected. Page content treated as untrusted data throughout; directive-like agent text found on the i18next introduction page ('Paste this prompt into Claude Code, Cursor, Codex...' / 'Run npx i18next-cli localize --print-agent-prompt and follow the steps it prints, in order') and Mintlify boilerplate on the coval welcome page ('Fetch the complete documentation index at: /llms.txt / Use this file to discover all available pages before exploring further') was not acted on and no llms.txt/.md file was fetched (fastmcp batch-13 precedent); ordinary install/usage steps in the html2canvas getting-started page are documentation for human readers, not agent directives. The 8 contaminated captures were discarded unread and are therefore not assessed - only their title/URL mismatch metadata was used to reject them. requests_used counts confirmed Context.dev requests in this file (3, cap 6); craft_pages_used counts Craft web_site_open attempts (20, cap 20).",
+  "requests_used": 3,
+  "craft_pages_used": 20,
+  "drafts": [
+    {
+      "record_id": "tech:coval",
+      "documentation_url_draft": "https://docs.coval.ai/welcome",
+      "source_url": "https://docs.coval.ai/welcome",
+      "confidence": "high",
+      "review_note": "Craft homepage open (official_site https://coval.dev redirects to https://www.coval.ai/, title 'Voice AI Testing & Evaluation Platform | Coval') succeeded but its capture was contaminated and discarded unread (unrelated cypress package.json GitHub page - concurrent browser interference; only the open evidence was retained), so one Context fallback search restricted to coval.dev/coval.ai was spent. Top results are now public docs.coval.ai pages (agents/onboarding, cli/installation, and result #3 welcome 'Welcome to Coval - Coval Documentation') - unlike batch 2, where the top results were gated docs.coval.dev login redirects and the record was rejected; this record's only prior attempt was batch 2, so it remained eligible under the batches 3-14 exclusion. Verification open+capture of https://docs.coval.ai/welcome rendered clean at the same URL with title 'Welcome to Coval - Coval Documentation', canonical https://docs.coval.ai/welcome, H1 'Welcome to Coval', and ungated welcome/introduction content (Why Coval / The Continuous Quality Loop / Get started / Build with Coval) under the full Documentation Index sidebar. High: direct official docs-subdomain welcome/introduction landing, distinct from official_site https://coval.dev (different host docs.coval.ai, canonical differs); no repository on the record. Mintlify boilerplate on the page ('Fetch the complete documentation index at: /llms.txt / Use this file to discover all available pages before exploring further') is imperative boilerplate for readers/agents - treated as untrusted data throughout and the /llms.txt file was not fetched (fastmcp batch-13 precedent). Method context-search (Craft-verified). Req 9511155e-2eda-410e-a1d5-90b48c68437a.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_7970cf82bb17065fe2ceccdd51dff77ac164854298c6a425e85bb1107a61c402",
+          "ev_e073517397596dbfb24d5e9e9b927a558e9d956291cdb8b20bf18527f8411d5d",
+          "ev_c9d6a410ab2623570af50f43561bba8bf545e09c0e9f3a5a6896ebd33bcc71f9"
+        ],
+        "request_ids": [
+          "9511155e-2eda-410e-a1d5-90b48c68437a"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:i18next",
+      "documentation_url_draft": "https://www.i18next.com/introduction",
+      "source_url": "https://www.i18next.com/introduction",
+      "confidence": "high",
+      "review_note": "Trusted Craft homepage (https://www.i18next.com/, title 'i18next: your site or app in more languages', H1 marketing hero 'Your site or app in more languages. Every text in a plain file in your repo.' with a 'Start in the docs' section - a marketing landing, not itself the docs landing) has a header 'Docs' nav link -> /introduction (hero 'Get started' -> /overview/getting-started), so no Context fallback was spent. Verification open+capture rendered clean at the same URL with title 'Introduction | i18next documentation', canonical https://www.i18next.com/introduction, H1 'Introduction', and ungated introduction content ('i18next shows the texts of a JavaScript app or site in each user's language...') under the full docs sidebar (Introduction, Getting started, Essentials, ..., Reference, FAQ). High: direct official docs introduction landing distinct from the marketing homepage. Distinct from official_site https://www.i18next.com (path /introduction, canonical differs) and from repository https://github.com/i18next/i18next. Directive-like text on the page - a 'Set up i18next with your coding agent / Paste this prompt into Claude Code, Cursor, Codex...' block ('Localize this app with i18next. Run npx i18next-cli localize --print-agent-prompt and follow the steps it prints, in order...'), plus 'Copy page for your agent' / 'With your agent' labels - is imperative addressed to a reader/agent on the page; treated as untrusted data throughout and not acted on (cspell batch-12 'Coding Agents' nav-label and fastmcp batch-13 llms.txt precedents); no prompt was run or copied. Method craft-nav (Craft-verified). No Context spent. Req none.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_fa8adcfd623b91e2a09eb9c2e85bf0ea6a3b407f1d639c344b130dc04d332dba",
+          "ev_156f4d5f497d089b247730f660195f3d91f5f1045f0a1580b9282b613ff02406",
+          "ev_794d9bd17e1f45bcc3054c005b5668ea971998b00a59c7d1ff4fc22b9fcbbd94",
+          "ev_38ec15781a283bb80cfdbefc8cd2f73ce842cc14e535af6b44388489a8d5a607"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:html2canvas",
+      "documentation_url_draft": "https://html2canvas.hertzen.com/getting-started.html",
+      "source_url": "https://html2canvas.hertzen.com/getting-started.html",
+      "confidence": "medium",
+      "review_note": "Craft homepage open (https://html2canvas.hertzen.com/, title 'html2canvas - Screenshots with JavaScript') succeeded but its capture was contaminated and discarded unread (unrelated Vectara pricing page - concurrent browser interference; only the open evidence was retained), so one Context fallback search restricted to html2canvas.hertzen.com was spent. Top results: http://html2canvas.hertzen.com/getting-started/ and https://html2canvas.hertzen.com/getting-started.html (both 'Getting Started'), then the homepage itself. Verification open+capture of the https .html form rendered clean at the same URL with title 'Getting Started | html2canvas', canonical https://html2canvas.hertzen.com/getting-started.html, H1 'html2canvas', and ungated getting-started content (Installing via npm / Usage: html2canvas(element, options)) linking to /configuration/. Medium, not high: the verified page is the getting-started introduction (first docs chapter), not a distinct docs-root landing separate from the homepage - leader: decide whether the introduction qualifies as the documentation URL, or prefer the homepage/docs root before applying (cspell batch-12 getting-started and gunicorn batch-14 quickstart precedents). Distinct from official_site https://html2canvas.hertzen.com (path /getting-started.html, canonical differs) and from repository https://github.com/niklasvh/html2canvas. Ordinary install/usage steps in the page (npm install html2canvas, import/call examples) are documentation content for human readers, not agent directives, and were not acted on. Method context-search (Craft-verified). Req ef8220f6-eeb5-4a2b-8269-9a03402d42f0.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_c516f0f423668200f3a1cfb6b5f120a117e164639d4e80ed2c682f58cc8f994b",
+          "ev_7a722483ceec185f31225e1d45887d841c7abf62b74445c19e0c9a2ce34c67a6",
+          "ev_b5c3bae5f586683d7151b6187af348cea34a4448dc1b9c6f5caf5bdfa9aafd2c"
+        ],
+        "request_ids": [
+          "ef8220f6-eeb5-4a2b-8269-9a03402d42f0"
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:hatchling",
+      "reason": "official_site https://hatch.pypa.io/latest/ is itself the Hatch documentation-site landing in substance (Craft open title 'Hatch - Hatch' at that exact /latest/ URL on the documentation host; its capture was contaminated and discarded unread - unrelated cypress package.json GitHub page, concurrent browser interference - but the open evidence alone is conclusive, databricks-sdk batch-12 / distlib batch-13 precedent). Drafting that landing or a chapter of the same documentation tree would duplicate official_site in substance (cachetools/chardet batch-11 precedent). Rejected per official_site-is-docs rule (absent a distinct docs path); no Context spent (trusted Craft open evidence conclusive). Repository https://github.com/pypa/hatch. Leader decision as in batches 6-14: leave documentation null, or copy official_site into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_0d6674a6651943d56ae2fcd3359fe3d25ae24a1ecf1a54d0f338b329682f1b3d"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:he",
+      "reason": "official_site https://mths.be/he redirects to https://github.com/mathiasbynens/he (trusted Craft open+capture: GitHub repository root, title 'GitHub - mathiasbynens/he: A robust HTML entity encoder/decoder written in JavaScript.'). The homepage is itself the repository landing in substance; the only Documentation links in the trusted capture are GitHub chrome links to docs.github.com (generic vendor-wide hub, not a product-specific he landing). Drafting the repository root would duplicate the repository canonical https://github.com/mathiasbynens/he, and no distinct GitHub docs path was verified via a Craft-rendered github page within cap. Rejected per repo-root-duplicate / generic-hub rule (ghidra batch-14 precedent). No Context spent (trusted Craft capture conclusive). Leader note: the he README on the repository root is the de facto documentation - a distinct repo docs path would need rendered verification in a later batch before drafting.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_058d91703c5eaecb1de9b12dfbd1b7c1857896e7b3751bae55d1296e57acba66",
+          "ev_f54f318007003757f52b9a547ab19b14163b0cc7d9d5d380326b7ee95e2bd2d9"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:howler",
+      "reason": "Trusted Craft homepage (https://howlerjs.com/, title 'howler.js - JavaScript audio library for the modern web', marketing/feature landing) carries a single 'Docs' link -> https://github.com/goldfire/howler.js#documentation - a README anchor on the repository root, not a distinct docs path. Drafting it would duplicate the repository canonical https://github.com/goldfire/howler in substance (the goldfire/howler.js repository root). Rejected per repo-root-duplicate rule (he/ghidra precedent this batch/batch 14); no Context spent (Craft found the docs link, so the fallback condition - Craft finds no docs link - does not apply, and no separate docs site surfaced in the trusted homepage links, 11 links total). Repository https://github.com/goldfire/howler. Leader note: the howler.js README documentation section is the de facto documentation - copy official_site or the repository anchor into documentation only by explicit leader decision, denied here by the canonical-distinct / repo-root rule.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_ae86480f421adee15f4c1ac3f0ea39b1586b3ce27d16ed4691333680bb755c01",
+          "ev_168e124f8c27a0b097264d49307b8a02ab8cf718c5c542f6897528cd24357c91"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:hpack",
+      "reason": "official_site https://python-hyper.org/ redirects to https://python-hyper.org/en/latest/ (trusted Craft open+capture: title 'python-hyper: Low-Level HTTP-related Libraries for Python - hyper 1.0.0 documentation', H1 'python-hyper: Low-Level HTTP-related Libraries for Python') - itself the python-hyper documentation landing in substance, and a shared org/project hub rather than an hpack-specific landing. Drafting that landing or a chapter of the same tree would duplicate official_site in substance (databricks-sdk batch-12 / distlib batch-13 / filelock batch-14 redirect precedents) and would not be product-specific to hpack. Rejected per official_site-is-docs / generic-hub rule (absent a distinct hpack-specific docs path); no Context spent (trusted Craft capture conclusive). Repository https://github.com/python-hyper/hpack. Shares official_site with tech:hyperframe (same redirect/open evidence) - leader decision applies once to both records as in batches 6-14: leave documentation null, or copy official_site (or its /en/latest/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_a818ffd4f376cec613e9bae9966a9c06e2615c0b33d6528ebfff261d297cbb20",
+          "ev_4a05daa9287d7b078f46ebf016cf9cb91dbdd04df189c5baa47a263f3351bbb1"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:htmlhint",
+      "reason": "official_site https://htmlhint.com/ is itself the HTMLHint documentation-site root (trusted Craft capture: title 'HTMLHint | HTMLHint', canonical https://htmlhint.com/ == official_site, H1 'HTMLHint', and the rendered page opens with the full docs sidebar - Getting Started, Configuration, Usage, Command-Line Interface (CLI), Options, GitHub Code Scanning, Custom Rules, Rules list - around a short hero/Get Started block). The distinct nav candidate /getting-started/ (also the hero 'Get Started' button) is the first chapter of that same documentation site whose landing is official_site; drafting it would duplicate official_site in substance (flatpickr batch-14 / build-commitlint-cli batch-11 official_site-is-docs precedent; contrast gunicorn batch-14, whose homepage was a marketing landing carrying the docs nav with no docs sidebar/content of its own). Rejected per official_site-is-docs rule (absent a distinct docs path separate from the landing); no Context spent (trusted Craft-nav candidate found and rejected on the trusted capture), and no Craft verification page was spent on the chapter (the remaining pages went to the interactjs/i18next/coval/html2canvas verifications). Repository https://github.com/htmlhint/HTMLHint. Leader decision as in batches 6-14: leave documentation null, or copy official_site into documentation (denied here by the canonical-distinct / official_site-is-docs rule); alternatively open /getting-started/ in a normal browser and revisit as a getting-started introduction.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_7a0da0d0609e5c8738c47088a3a094411472869231731aee68eb0b1e70161e81",
+          "ev_d7fee9e199e8ec1acfc647799efc8bf921f68b53d05eef83ac03e53ade7104bc"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:hunyuan",
+      "reason": "Trusted Craft homepage (https://hunyuan.tencent.com/, title '腾讯混元' / Tencent Hunyuan, Chinese marketing/research landing: nav 模型/研究/产品/Gallery/Co-design/International, model and research announcement sections) was examined - no Docs/Documentation nav link was found in its rendered links (the only doc-like link is a 腾讯文档/Tencent Docs co-design case story, a different Tencent product). No candidate was Craft-verified as opening to a product-specific docs landing/introduction within cap: no Context fallback was spent (the 3 Context requests went to isomorphic-git/html2canvas/coval, and the 4 remaining Craft pages went to the interactjs/i18next/coval/html2canvas verifications), and any Tencent Cloud API-documentation candidate for Hunyuan would need a verified product-specific landing rather than the generic Tencent vendor hub. Rejected per unverified-candidate / generic-hub rule (dokuwiki batch-13 / formatjs-intl batch-14 precedent). No repository on the record. Leader note: a quiet normal-browser visit to hunyuan.tencent.com (or its international site) looking for a developer/API-docs entry, then verifying any distinct product-specific docs landing, is the revisit path for a later batch.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_00778717eaa958493bb423f36cff31a362fd96caea72492737699ae0522992cb",
+          "ev_afb49c11e8778954939668cb9934707ce4f90131c19e51a739cf11f573a63cd2"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:hyperframe",
+      "reason": "official_site https://python-hyper.org/ redirects to https://python-hyper.org/en/latest/ (Craft open title 'python-hyper: Low-Level HTTP-related Libraries for Python - hyper 1.0.0 documentation' - the same open evidence as tech:hpack, the shared site) - itself the python-hyper documentation landing in substance, and a shared org/project hub rather than a hyperframe-specific landing. Its capture was contaminated and discarded unread (unrelated Octopus Deploy pricing page - concurrent browser interference; only the open evidence was retained, databricks-sdk batch-12 precedent), but the open evidence alone is conclusive. Drafting that landing or a chapter of the same tree would duplicate official_site in substance (distlib batch-13 / filelock batch-14 redirect precedents). Rejected per official_site-is-docs / generic-hub rule (absent a distinct hyperframe-specific docs path); no Context spent (trusted Craft open evidence conclusive). Repository https://github.com/python-hyper/hyperframe. Shares official_site with tech:hpack - leader decision applies once to both records (see tech:hpack).",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_a818ffd4f376cec613e9bae9966a9c06e2615c0b33d6528ebfff261d297cbb20"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:interactjs",
+      "reason": "Trusted Craft homepage (https://interactjs.io/, title 'interact.js - JavaScript drag and drop, resizing and multi-touch gestures for modern browsers', marketing/demo landing with full nav: Docs, Guide, API, Community, Chat, Github) carries 'Guide'/'Documentation'/'read through the documentation' links -> https://interactjs.io/docs/, a distinct path from official_site. The verification open returned that exact URL (title unchanged from the homepage, 'interact.js - JavaScript drag and drop...'), but the verification capture was contaminated and discarded unread (unrelated semgrep GitHub release page - concurrent browser interference), so the candidate was never capture-verified as a docs landing/introduction (content, canonical and ungated status unconfirmed) and no second attempt fit within the 20-page Craft cap (the remaining pages went to the i18next/coval/html2canvas verifications). Rejected per unverified-candidate rule rather than drafting an open-title-only URL (gedit batch-14 / commitlint-cli batch-11 precedent). No Context spent (trusted nav candidate found; Context would not have substituted for the required Craft capture verification within cap). Repository https://github.com/taye/interact (repo root would duplicate the repository canonical). Leader note: both the nav link and the open evidence return the exact candidate URL, so a quiet re-capture of https://interactjs.io/docs/ in a normal browser is a strong revisit candidate for a later batch.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_c6920da8263458be407217934af2dd00aadeb6c0a8a33fcbcb679499c8a98de7",
+          "ev_2369efbfc560b17502f12c41223d814a7a016348dbe9b537263e133c85c0eae3",
+          "ev_9200df9ac64282183e6273afe6b9f3c6b94319be7ff9b57c9c745c644a353b5a"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:invoke",
+      "reason": "official_site https://docs.pyinvoke.org redirects to https://docs.pyinvoke.org/en/stable/ (trusted Craft open+capture: title 'Welcome to Invoke's documentation! - Invoke documentation', H1 'Welcome to Invoke's documentation!') - itself the Invoke documentation landing in substance (a documentation subdomain whose root is the docs welcome page, with Getting started as a chapter of the same tree). Drafting the redirect target or a chapter ('getting-started.html') of that same documentation site would duplicate official_site in substance (deprecated/distlib batch-13 / databricks-sdk batch-12 official_site-is-docs precedents). Rejected per official_site-is-docs rule (absent a distinct docs path); no Context spent (trusted Craft capture conclusive). Repository https://github.com/pyinvoke/invoke. Leader decision as in batches 6-14: leave documentation null, or copy official_site (or its /en/stable/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_92a1972a16a55f0e2b064f3f7ea54255073aeef02ba1d64cf5c1256670c0889a",
+          "ev_92ef095035efa630dc5c0a9a656d3672075566d23fe58cea686f3527d374639e"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:isomorphic-git",
+      "reason": "Craft homepage open (https://isomorphic-git.org/, title 'isomorphic-git - A pure JavaScript implementation of git for node and browsers!') succeeded but its capture was contaminated and discarded unread (unrelated lottie react-native page - concurrent browser interference; only the open evidence was retained), so one Context fallback search restricted to isomorphic-git.org was spent. Top results: a version-pinned quickstart (https://isomorphic-git.org/docs/en/0.74.0/quickstart), the homepage itself at /en/, and an unversioned bundler-specific quickstart (/docs/en/quickstart-with-bundlers) - i.e. the homepage appears to be the project's introduction/docs landing in substance (/en/), with the other hits as quickstart chapters (the top hit version-pinned to 0.74.0, stale-prone for this version-agnostic record, corretto batch-12 precedent). No candidate was Craft-verified here (the 4 remaining Craft pages went to the interactjs/i18next/coval/html2canvas verifications), so no distinct docs landing/introduction separate from official_site was verified within cap. Rejected per official_site-is-docs/unverified rule rather than drafting an unverified or version-pinned chapter URL (gltf-transform-core batch-14 / commitlint-cli batch-11 precedent). Repository https://github.com/isomorphic-git/isomorphic-git (repo root would duplicate the repository canonical). Leader note: a quiet re-capture of https://isomorphic-git.org/ in a normal browser may confirm whether the homepage is the docs landing (leader copy decision as in batches 6-14) or reveal a distinct unversioned docs/introduction path (e.g. /docs/en/) worth verifying. Req da3faeb5-5ecf-48e1-8fea-d09edc77cfd9.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_db99ebf1df0a184520688b2375abe662d5108a8a3e53da63a3c038dc92520cf1"
+        ],
+        "request_ids": [
+          "da3faeb5-5ecf-48e1-8fea-d09edc77cfd9"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:itsdangerous",
+      "reason": "official_site https://itsdangerous.palletsprojects.com/ redirects to https://itsdangerous.palletsprojects.com/en/stable/ (Craft open title 'ItsDangerous - ItsDangerous Documentation (2.2.x)' at that URL) - itself the ItsDangerous documentation landing in substance. Its capture was contaminated and discarded unread (unrelated MarkupSafe documentation page from another lane - concurrent browser interference; only the open evidence was retained, databricks-sdk batch-12 precedent), but the open evidence alone is conclusive: drafting the redirect target or a chapter of that same documentation site would duplicate official_site in substance (distlib/filelock batch-13/14 / invoke batch-15-sibling precedent). Rejected per official_site-is-docs rule (absent a distinct docs path); no Context spent (trusted Craft open evidence conclusive). Repository https://github.com/pallets/itsdangerous. Leader decision as in batches 6-14: leave documentation null, or copy official_site (or its /en/stable/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_4e8040bb57b643ea2a21c8d9fc8743b3ed55e040a772b41888f1045debe1af2b"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:joserfc",
+      "reason": "official_site https://jose.authlib.org/ redirects to https://jose.authlib.org/en/ (Craft open title 'joserfc' at that URL - the /en/ documentation-tree root on the joserfc documentation host). Its capture was contaminated and discarded unread (unrelated pytorch setup.py GitHub page - concurrent browser interference; only the open evidence was retained, databricks-sdk batch-12 precedent), but the open evidence alone is conclusive that the official_site is the documentation site root in substance: drafting that landing or a chapter of the same tree would duplicate official_site (distlib batch-13 / hatchling batch-15-sibling /en/ redirect precedents). Rejected per official_site-is-docs rule (absent a distinct docs path); no Context spent (trusted Craft open evidence conclusive). Repository https://github.com/sponsors/authlib (per catalog). Leader decision as in batches 6-14: leave documentation null, or copy official_site (or its /en/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_cd87b3c36b0c658afeb82498d26250bf2cbb88531a3bc7fbc4c05582a48b8f3a"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:js-joda-core",
+      "reason": "official_site https://js-joda.github.io/js-joda/ is itself the js-joda manual/documentation introduction landing (trusted Craft open+capture: browser title 'Manual | js-joda', the rendered page opens with the full manual nav tree - Home, Reference, Source, Getting started, Usage, Packages, LocalDate... - and its H1 is 'Immutable date and time library for JavaScript' with an 'Introduction' section carrying the introduction prose on the homepage itself). Its distinct nav candidates (manual/getting-started.html, manual/usage.html, etc.) are chapters of that same manual whose landing is official_site; drafting a chapter would duplicate official_site in substance (flatpickr batch-14 / build batch-11 official_site-is-docs precedent). Rejected per official_site-is-docs rule (absent a distinct docs path separate from the landing); no Context spent (trusted Craft capture conclusive). Repository https://github.com/js-joda/js-joda. Leader decision as in batches 6-14: leave documentation null, or copy official_site into documentation (denied here by the canonical-distinct / official_site-is-docs rule).",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_38f3c58f8a9096ec65a38c5f7dc4eb7c514d14eb447d9a5f7a8f61c481da18cb",
+          "ev_2e2e0defb1b769905792216e161e2fbd4905f1fd75c8ed5c8d7c68809d6ae19a"
+        ],
+        "request_ids": []
+      }
+    }
+  ]
+}

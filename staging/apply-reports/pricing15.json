@@ -1,0 +1,165 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/pricing15-final.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:stitch",
+      "path": "data-systems/data-integration/stitch.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Standard",
+              "price_usd_month": 100,
+              "summary": "Starts at $100/mo (US pricing, monthly billing shown): row-volume scaled 5-300M rows/mo, 1 destination, 10 Standard sources, 5 users, 7-day sync/log retention"
+            },
+            {
+              "name": "Advanced",
+              "price_usd_month": 1500,
+              "summary": "$1,500/mo billed annually*: 100M rows/mo, 3 destinations, unlimited Enterprise sources/users, 60-day logs, advanced scheduling/webhooks, HIPAA BAA option"
+            },
+            {
+              "name": "Premium",
+              "price_usd_month": 3000,
+              "summary": "$3,000/mo billed annually*: 1B rows/mo, 5 destinations, unlimited Enterprise sources/users, 60-day logs; mission-critical latency/availability, best-in-class security"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://www.stitchdata.com/pricing/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://www.stitchdata.com/pricing/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vectara",
+      "path": "ai-ml/rag-retrieval/vectara.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "30 Day Free Trial",
+              "price_usd_month": null,
+              "summary": "30-day free trial: all features included for 30 days (request access); no monthly price published"
+            },
+            {
+              "name": "SaaS",
+              "price_usd_month": null,
+              "summary": "Starting at $100K/year (sales-led 'Let's talk'): 1 SaaS deployment; no monthly figure published"
+            },
+            {
+              "name": "VPC",
+              "price_usd_month": null,
+              "summary": "Starting at $250K/year (sales-led 'Let's talk'): 1 VPC deployment in any VPC; no monthly figure published"
+            },
+            {
+              "name": "On-prem",
+              "price_usd_month": null,
+              "summary": "Starting at $500K/year (sales-led 'Let's talk'): 1 on-premise deployment; no monthly figure published"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://www.vectara.com/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://www.vectara.com/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:depot",
+      "path": "infrastructure-ops/ci-cd/depot.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Developer",
+              "price_usd_month": 20,
+              "summary": "$20/mo: 1 user, 2,000 sandbox + 2,000 GitHub Actions + 500 container-build minutes/mo, 25 GB cache/registry/package storage, community support, 7-day trial"
+            },
+            {
+              "name": "Startup",
+              "price_usd_month": 200,
+              "summary": "$200/mo: unlimited users, 20,000 sandbox + 20,000 Actions + 5,000 build minutes/mo, 250 GB storage, user RBAC, email support; overage pay-per-second"
+            },
+            {
+              "name": "Business",
+              "price_usd_month": null,
+              "summary": "Custom (schedule a call): custom usage/volume pricing, deploy in your AWS account, dedicated infra, GPU builds, static IPs/PrivateLink, SAML/SCIM SSO, audit logging, Slack Connect"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://depot.dev/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://depot.dev/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 3,
+    "applied_records": 3,
+    "applied_fields": 3,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 3
+  }
+}

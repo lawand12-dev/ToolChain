@@ -162,51 +162,51 @@ evidence:
     version_scope: null
     observed_at: "2026-12-11"
   - id: ev-006
-    claim: "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/wrangler
-    source_tier: tier2_registry_advisory
+    claim: "Official cloudflare/workers-sdk GitHub release wrangler@4.0.0 published 2025-03-13 confirms tracked major 4 released_at 2025-03-13."
+    source_url: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler@4.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-007
-    claim: "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/wrangler
-    source_tier: tier2_registry_advisory
+    claim: "Official cloudflare/workers-sdk GitHub release wrangler@4.0.0 published 2025-03-13 confirms tracked major 4 released_at 2025-03-13."
+    source_url: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler@4.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:cloudflare-workers-types for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: @cloudflare/workers-types 5.20261208.1 (source: https://registry.npmjs.org/wrangler).'
-    source_url: https://registry.npmjs.org/wrangler
-    source_tier: tier2_registry_advisory
+    claim: " core dependency (workspace range not asserted)."
+    source_url: https://github.com/cloudflare/workers-sdk/blob/wrangler%404.173.1/packages/wrangler/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:devtools-protocol for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: devtools-protocol 0.0.1182435 (source: https://registry.npmjs.org/wrangler).'
-    source_url: https://registry.npmjs.org/wrangler
-    source_tier: tier2_registry_advisory
+    claim: "Official cloudflare/workers-sdk packages/wrangler/package.json at tag wrangler@4.173.1 declares devtools-protocol 0.0.1182435 as a core dependency."
+    source_url: https://github.com/cloudflare/workers-sdk/blob/wrangler%404.173.1/packages/wrangler/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:esbuild for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: esbuild 0.28.2 (source: https://registry.npmjs.org/wrangler).'
-    source_url: https://registry.npmjs.org/wrangler
-    source_tier: tier2_registry_advisory
+    claim: " core dependency (workspace range not asserted)."
+    source_url: https://github.com/cloudflare/workers-sdk/blob/wrangler%404.173.1/packages/wrangler/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:path-to-regexp for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: path-to-regexp 6.3.0 (source: https://registry.npmjs.org/wrangler).'
-    source_url: https://registry.npmjs.org/wrangler
-    source_tier: tier2_registry_advisory
+    claim: "Official cloudflare/workers-sdk packages/wrangler/package.json at tag wrangler@4.173.1 declares path-to-regexp 6.3.0 as a core dependency."
+    source_url: https://github.com/cloudflare/workers-sdk/blob/wrangler%404.173.1/packages/wrangler/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:undici for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: undici 8.13.1 (source: https://registry.npmjs.org/wrangler).'
-    source_url: https://registry.npmjs.org/wrangler
-    source_tier: tier2_registry_advisory
+    claim: " core dependency (workspace range not asserted)."
+    source_url: https://github.com/cloudflare/workers-sdk/blob/wrangler%404.173.1/packages/wrangler/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:unenv for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: unenv 2.0.0-rc.24 (source: https://registry.npmjs.org/wrangler).'
-    source_url: https://registry.npmjs.org/wrangler
-    source_tier: tier2_registry_advisory
+    claim: "Official cloudflare/workers-sdk packages/wrangler/package.json at tag wrangler@4.173.1 declares unenv 2.0.0-rc.24 as a core dependency."
+    source_url: https://github.com/cloudflare/workers-sdk/blob/wrangler%404.173.1/packages/wrangler/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

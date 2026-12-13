@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "html2canvas", github_repo: "niklasvh/html2canvas"}
 links:
   official_site: "https://html2canvas.hertzen.com"
-  documentation: null
+  documentation: https://html2canvas.hertzen.com/getting-started.html
   repository: "https://github.com/niklasvh/html2canvas"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:html2canvas: maintainer.name, maintainer.type (source: https://registry.npmjs.org/html2canvas).'
     source_url: https://registry.npmjs.org/html2canvas
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:html2canvas: links.documentation (source: https://html2canvas.hertzen.com/getting-started.html).'
+    source_url: https://html2canvas.hertzen.com/getting-started.html
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

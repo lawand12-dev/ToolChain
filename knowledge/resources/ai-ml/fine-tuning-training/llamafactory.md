@@ -167,7 +167,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The LLaMA Factory repository is licensed under Apache-2.0 while noting model weights keep their own licences.", "source_url": "https://github.com/hiyouga/LLaMAFactory", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official LLaMA Factory documentation covers supported models, training methods (SFT/LoRA/DPO), and CLI/Web UI workflows.", "source_url": "https://llamafactory.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms llamafactory latest stable version 0.9.5 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/llamafactory/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.5","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim": "Official hiyouga/LLaMAFactory GitHub releases page lists v0.9.5 as its first release block (released May 30), confirming latest stable version 0.9.5 (Latest badge not asserted).","source_url": "https://github.com/hiyouga/LLaMAFactory/releases","source_tier":"tier1_official_primary","version_scope":"0.9.5","observed_at": "2026-12-13"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:llamafactory: versions.tracked_majors (source: https://pypi.org/pypi/llamafactory/json).'
     source_url: https://pypi.org/pypi/llamafactory/json
@@ -175,147 +175,147 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: accelerate<=1.11.0,>=1.3.0 (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares accelerate>=1.3.0,<1.11.0 as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:av for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: av<=16.0.0,>=10.0.0 (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares av>=10.0.0,<16.0.0 as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: datasets<=4.0.0,>=2.16.0 (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares datasets>=2.16.0,<=4.0.0 as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: fastapi (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares fastapi as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:fire for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: fire (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares fire as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:gradio for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: gradio<=5.50.0,>=4.38.0 (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares gradio>=4.38.0,<5.50.0 as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: matplotlib>=3.7.0 (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares matplotlib>=3.7.0 as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: numpy (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares numpy as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: omegaconf (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares omegaconf as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: packaging (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares packaging as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: pandas (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares pandas as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: peft<=0.18.1,>=0.18.0 (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares peft>=0.18.0,<0.18.1 as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: protobuf (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares protobuf as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: pydantic (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares pydantic as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: pyyaml (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares pyyaml as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: safetensors (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares safetensors as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: scipy (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares scipy as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:sse-starlette for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: sse-starlette (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares sse-starlette as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: tiktoken (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares tiktoken as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: torch>=2.4.0 (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares torch>=2.4.0 as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:torchaudio for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: torchaudio>=2.4.0 (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares torchaudio>=2.4.0 as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: transformers!=4.52.0,!=4.57.0,<=5.6.0,>=4.55.0 (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares transformers>=4.55.0,<=5.6.0,!=4.52.0,!=4.57.0 as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:trl for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: trl<=0.24.0,>=0.18.0 (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares trl>=0.18.0,<0.24.0 as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: uvicorn (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
+    claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares uvicorn as a core dependency."
+    source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns: ["No exact latest-stable version is asserted here; the project is normally installed from the Git repository — pin the commit you use.", "Base-model licences (Llama Community, DeepSeek, Gemma, etc.) apply to weights independently of this Apache-2.0 codebase."]

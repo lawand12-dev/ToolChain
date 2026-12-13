@@ -196,9 +196,9 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:cypress: npm registry dependencies of cypress@16.5.1: commander ^6.2.1 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+    claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares commander 6.2.1 as a devDependency (published-package range not asserted)."
+    source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-008
@@ -208,21 +208,21 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:cypress: npm registry dependencies of cypress@16.5.1: debug ^4.3.4 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+    claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares debug ^4.3.4 as a devDependency (published-package dependency not asserted)."
+    source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:execa for tech:cypress: npm registry dependencies of cypress@16.5.1: execa 4.1.0 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+    claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares execa 4.1.0 as a devDependency (published-package dependency not asserted)."
+    source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:cypress: npm registry dependencies of cypress@16.5.1: fs-extra ^9.1.0 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+    claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares fs-extra 9.1.0 as a devDependency (published-package range not asserted)."
+    source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-012
@@ -232,9 +232,9 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:cypress: npm registry dependencies of cypress@16.5.1: lodash ^4.17.23 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+    claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares lodash ^4.17.21 as a devDependency (published-package range not asserted)."
+    source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-014
@@ -244,9 +244,9 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:cypress: npm registry dependencies of cypress@16.5.1: minimist ^1.2.8 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+    claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares minimist 1.2.8 as a devDependency (published-package range not asserted)."
+    source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-016
@@ -256,9 +256,9 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:tree-kill for tech:cypress: npm registry dependencies of cypress@16.5.1: tree-kill 1.2.2 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+    claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares tree-kill 1.2.2 as a devDependency (published-package dependency not asserted)."
+    source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

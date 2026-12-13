@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary SaaS billed by build/runner usage and plan; current prices belong on official Depot pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Developer
+      price_usd_month: 20
+      summary: '$20/mo: 1 user, 2,000 sandbox + 2,000 GitHub Actions + 500 container-build minutes/mo, 25 GB cache/registry/package storage, community support, 7-day trial'
+    - name: Startup
+      price_usd_month: 200
+      summary: '$200/mo: unlimited users, 20,000 sandbox + 20,000 Actions + 5,000 build minutes/mo, 250 GB storage, user RBAC, email support; overage pay-per-second'
+    - name: Business
+      price_usd_month: null
+      summary: 'Custom (schedule a call): custom usage/volume pricing, deploy in your AWS account, dedicated infra, GPU builds, static IPs/PrivateLink, SAML/SCIM SSO, audit logging, Slack Connect'
 platforms: ["linux", "macos", "windows", "cloud"]
 software_status:
   state: "active"
@@ -87,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:depot: pricing.tiers (source: https://depot.dev/pricing).'
+    source_url: https://depot.dev/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current pricing/build-minute allowances, builder sizes, and regions are not pinned here; check official Depot pricing/docs before moving production builds."
 spec:

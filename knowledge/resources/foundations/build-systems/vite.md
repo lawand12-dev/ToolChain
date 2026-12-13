@@ -131,21 +131,21 @@ evidence:
     version_scope: "8.x"
     observed_at: "2026-12-11"
   - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:vite: npm registry dependencies of vite@8.4.2: picomatch ^4.0.7 (source: https://registry.npmjs.org/vite).'
-    source_url: https://registry.npmjs.org/vite
-    source_tier: tier2_registry_advisory
+    claim: "Official vitejs/vite packages/vite/package.json at tag v8.4.0 declares picomatch ^4.0.7 as a core dependency."
+    source_url: https://github.com/vitejs/vite/blob/v8.4.0/packages/vite/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:postcss for tech:vite: npm registry dependencies of vite@8.4.2: postcss ^8.5.34 (source: https://registry.npmjs.org/vite).'
-    source_url: https://registry.npmjs.org/vite
-    source_tier: tier2_registry_advisory
+    claim: "Official vitejs/vite packages/vite/package.json at tag v8.4.0 declares postcss ^8.5.33 as a core dependency."
+    source_url: https://github.com/vitejs/vite/blob/v8.4.0/packages/vite/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:rolldown for tech:vite: npm registry dependencies of vite@8.4.2: rolldown ~1.4.0 (source: https://registry.npmjs.org/vite).'
-    source_url: https://registry.npmjs.org/vite
-    source_tier: tier2_registry_advisory
+    claim: "Official vitejs/vite packages/vite/package.json at tag v8.4.0 declares rolldown ~1.3.2 as a core dependency."
+    source_url: https://github.com/vitejs/vite/blob/v8.4.0/packages/vite/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

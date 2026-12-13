@@ -26,6 +26,16 @@ pricing:
   summary: "Proprietary managed service with published plans scaled by replicated row volume; current plan pricing was not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Standard
+      price_usd_month: 100
+      summary: 'Starts at $100/mo (US pricing, monthly billing shown): row-volume scaled 5-300M rows/mo, 1 destination, 10 Standard sources, 5 users, 7-day sync/log retention'
+    - name: Advanced
+      price_usd_month: 1500
+      summary: '$1,500/mo billed annually*: 100M rows/mo, 3 destinations, unlimited Enterprise sources/users, 60-day logs, advanced scheduling/webhooks, HIPAA BAA option'
+    - name: Premium
+      price_usd_month: 3000
+      summary: '$3,000/mo billed annually*: 1B rows/mo, 5 destinations, unlimited Enterprise sources/users, 60-day logs; mission-critical latency/availability, best-in-class security'
 platforms: ["cloud"]
 software_status:
   state: active
@@ -64,6 +74,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Official Stitch pricing page lists managed ELT plans scaled by destination, sources, users, and replicated row volume.", source_url: "https://www.stitchdata.com/pricing/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Stitch site describes Stitch as simple, extensible ETL built for data teams.", source_url: "https://www.stitchdata.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:stitch: pricing.tiers (source: https://www.stitchdata.com/pricing/).'
+    source_url: https://www.stitchdata.com/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Current Stitch pricing amounts, plan limits, and connector counts were not verified in this record."

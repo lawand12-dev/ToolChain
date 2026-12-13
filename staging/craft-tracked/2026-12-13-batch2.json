@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "official changelog/release pages via Craft browser (manual lane 2, no GitHub API; clang Context.dev fallback full scrapes not drafted - see batch2 report)",
+  "drafts": [
+    {
+      "record_id": "tech:burp",
+      "observed_at": "2026-12-13",
+      "source_url": "https://portswigger.net/burp/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2025",
+              "status": "unknown",
+              "released_at": "2025-08-19"
+            },
+            {
+              "major": "2026",
+              "status": "current",
+              "released_at": "2026-02-13"
+            }
+          ],
+          "evidence_note": "Official Burp Suite Release Notes at https://portswigger.net/burp/releases (clean Craft capture, title 'Burp Suite Release Notes') list 50 unique dated stable releases from 2025.7.4 (2025-08-19) to 2026.12.2 (2026-12-11); majors are the first dotted component (2025, 2026), released_at is the earliest date shown on that page for that major (2025: 2025.7.4 on 2025-08-19, partial history - page capture begins at 2025.7.4; 2026: 2026.1.3 on 2026-02-13), status current = 2026 (newest version 2026.12.2). Catalog latest_stable already 2026.12.2, matching newest page version, so no latest_stable draft."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 15 pricing: Craft Anything rendered captures first (official pricing pages, open -> capture back-to-back per attempt in a single sequential script, output to /tmp/opencode/craft-batch15-<slug>, captured title/URL verified against the target product before drafting; browser toolset already enabled, no enable_toolset call needed), Context.dev only where the Craft capture was invalid/incomplete (4 requests used of 4 allowed, sequential; see per-target notes). Craft pages attempted: 11 standard open->capture attempts plus 1 walkthrough goto+DOM attempt on 6 targets — tech:stitch attempt 1 open ev_629451644f2d7f75a2c74fb0a100162acdf0581962bdbbbc6d9e932d7d10ad85 + capture ev_3de881b226d6f7bb074242817ee2a3092a216ab120c6832be3f6f15aba0f4121 valid ('Stitch: Simple, extensible ETL built for data teams | Stitch' at www.stitchdata.com/pricing/, /tmp/opencode/craft-batch15-stitch/page.html) — DRAFTED; tech:suno attempts 1-3 opens valid ('Suno | Pricing' at suno.com/pricing) but captures contaminated (Hatch ev_4e8d2008bbbb25b5d99388e2a5d65d06509177d98070c7ab6f6fafa6a046b845, mathiasbynens/he GitHub ev_67d339c0c8070a75ae0ee6a8523ac68abaf78070d9f3cc2e6bcf5c932883b2fc, python-hyper ev_ac87649deabf1b47922628f55873a7adaaddfc36333ef389dbbd8f61b146a2a0; discarded) — DRAFTED medium/conditional on Context evidence only; tech:stytch attempt 1 open ev_fb862b789f3cdd0dbafa50f6abb26775005dc17b5246b93d487defe52e858cea + capture ev_999b566e631808b2a5c904c0b22f9e518d14121a1cf96b03a0c7937aab576345 valid ('Modern authentication pricing | Stytch' at stytch.com/pricing, /tmp/opencode/craft-batch15-stytch/page.html) — DRAFTED conditional-hold; tech:vectara attempt 1 capture contaminated (Cloudflare Pages ev_e832ebf3130dd419d3c7bf8ab5082e24535abe31c94228bd95bb4d1309349754; discarded), attempt 2 open ev_0b8f3fbe64c00d5464b9a0e06b7476271d1c41827b293f8448f8dab6acd090a1 + capture ev_8f2ccbeb5994ed7d222fc3999622bdcc85c701369bb8c3c8e5031fe4768370d3 valid ('Vectara Pricing Plans' at www.vectara.com/pricing, /tmp/opencode/craft-batch15-vectara2/page.html) — DRAFTED conditional-hold; tech:depot attempt 1 capture contaminated (python-hyper ev_4568ba6eff82dffb7d9515de58953db119fb6f8c468dcb6750ccea6907ce8e7f; discarded), attempt 2 open ev_21613490a1646f2550ef547626fc67067b72318fa39f33abe673f13ff491ea67 + capture ev_6c96f82b6bb6a7bd6aacfa577bdb8be3e8b8edd225cbdff7de2b0f1c4f617242 valid ('Pricing | Depot' at depot.dev/pricing, /tmp/opencode/craft-batch15-depot2/page.html) — DRAFTED; tech:codefresh standard attempts 1-2 open+capture both served the concurrent session's Octopus Deploy pricing page (open ev_2f932f63372d61a830d3a36b5eb7d61b28f3af362de9e2f8ea0e30b2575076df, captures ev_f4ae8af7a38fc2a4298b27182b79cdeb0508245f902d1b4dcfd4ccbf52f1f34e and ev_f9d59e6912a37c9d7bb3d1617df1efeb0b05281a30852b319b5df654fa1f9004; discarded), one further open check still showed Octopus (no capture taken), and one walkthrough goto+DOM attempt (ev_175aa4dc27923e08990be501e46a95f2b5fe4652c93d98d699637df46dda71e1) also rendered Octopus DOM (discarded) — DRAFTED medium/conditional-hold on Context evidence only. Of the standard attempts, 7 captures were contaminated by concurrent navigation in the shared Craft browser session (suno x3, vectara x1, depot x1, codefresh x2 at open stage) and were discarded unread beyond title/URL verification. Browser left open so as not to disrupt concurrent session work; no forms submitted, no logins. Context calls: 4 successful of 4 allowed (at cap), sequential, spent only where Craft captures were invalid: tech:suno answer 221c237a-d6e2-4a01-9378-71ef14528f30 (fast, controls.sources=[https://suno.com/pricing] only; returned three monthly figures with null names — names/attribution settled by two verification scrape highlights, e4097889-965e-4fbd-b1b5-bcc15f54d125 and d6061db8-6d59-4870-a954-3ea637196df7, official pricing page only), tech:codefresh answer 3c8224f9-564a-4ad4-a0b4-0e9e46c178eb (fast, official pricing page only; Free $0 per account, Platform first-year $4,000 flat then $150 per project/machine). No Context requests were spent on tech:stitch, tech:stytch, tech:vectara or tech:depot (valid Craft captures). Page content treated as untrusted data throughout; no directive-like instructions in captured pages were followed; contaminated captures were read only far enough to establish title/URL mismatch, then discarded. Selection recomputed from generated/catalog.json: pricing.model in paid/freemium/usage_based/enterprise, pricing.tiers missing/empty, links.pricing present, excluding every record already drafted/applied/held in batches 1-14 (all record_ids in staging/context-research/2026-12-13-pricing-drafts*.json plus tech:tiptap from pricing-held-verified — 46 ids — plus the prompt-listed tech:particle/balena/browserstack/zitadel/netbird/growthbook/buf/hyperdx/hasura/signoz/kinde/convex/nhost/orbstack/codenameone/frontegg/circleci/launchdarkly/okta/fusionauth/spacelift), and excluding attempted-with-verdict skips from batches 12-14 (tech:openobserve, tech:typesense, tech:uptrace, tech:sendgrid, tech:quickwit, tech:traefik, tech:steadybit, tech:mixpanel, tech:heap, tech:segment, tech:gremlin, tech:workos, tech:chargebee, tech:picovoice, tech:highlight, tech:weights-and-biases, tech:1password, tech:cursor) — 96 candidates remain (33 at collection count 1, 63 at count 0). Ranked by generated/indexes/collections.json member count desc: maximum count is still 1 (same cohort excluding held tech:tiptap; none qualifies per the batch-5..14 determination — licence-only, custom/sales-gated, or pure usage-priced), so selection fell through to count=0, following batch 14's next-targets queue in order: tech:stitch (published plans scaled by row volume), tech:suno (subscription-based), tech:stytch (auth SaaS, MAU tiers to settle), tech:vectara (usage-based plans), tech:depot (build/runner usage and plan), tech:codefresh (build minutes/plan/seats). Never-invent rule applied: tiers with no published monthly figure carry price_usd_month null (Stytch Pay as you go $0 base with per-unit add-on rates in its summary; Stytch Enterprise custom; all Vectara offerings sales-led annual starting-at figures in summaries; Depot Business custom; Codefresh Platform annual/project-machine basis in summary). Every tier summary is <=240 chars, verified programmatically. CONFIDENCE BASIS FOR THE LEADER (tier-routing): these are fields-shape pricing drafts, which by apply-staging kind inference route as registry/tier2 evidence regardless of the evidence strength below; the confidence values here describe the PRICING EVIDENCE only. tech:stitch, tech:stytch, tech:vectara and tech:depot rest on Craft-rendered captures (named tiers + prices/structure read from the rendered official pages — the tier1-capable pricing evidence in this file if the leader wants that lane; stytch/vectara verdicts are still conditional-hold on pricing-structure grounds); tech:suno and tech:codefresh rest on Context evidence only (all Craft attempts contaminated/blocked) and should not be treated as tier1 evidence. Drafts only — leader applies selectively after review, and leader-side elite-record skipping still applies.",
+  "requests_used": 4,
+  "drafts": [
+    {
+      "record_id": "tech:stitch",
+      "pricing_model_current": "usage_based",
+      "confidence": "high",
+      "source_url": "https://www.stitchdata.com/pricing/",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_629451644f2d7f75a2c74fb0a100162acdf0581962bdbbbc6d9e932d7d10ad85",
+          "ev_3de881b226d6f7bb074242817ee2a3092a216ab120c6832be3f6f15aba0f4121"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Standard",
+          "price_usd_month": 100,
+          "summary": "Starts at $100/mo (US pricing, monthly billing shown): row-volume scaled 5-300M rows/mo, 1 destination, 10 Standard sources, 5 users, 7-day sync/log retention"
+        },
+        {
+          "name": "Advanced",
+          "price_usd_month": 1500,
+          "summary": "$1,500/mo billed annually*: 100M rows/mo, 3 destinations, unlimited Enterprise sources/users, 60-day logs, advanced scheduling/webhooks, HIPAA BAA option"
+        },
+        {
+          "name": "Premium",
+          "price_usd_month": 3000,
+          "summary": "$3,000/mo billed annually*: 1B rows/mo, 5 destinations, unlimited Enterprise sources/users, 60-day logs; mission-critical latency/availability, best-in-class security"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis): open and capture agree on 'Stitch: Simple, extensible ETL built for data teams | Stitch' at www.stitchdata.com/pricing/ (unchanged); tier name<->price mapping read from the rendered cards in /tmp/opencode/craft-batch15-stitch/page.html. Cards: 'Standard / Begin with the basics. Best for individuals just getting started... Starts at $100 / Choose rows/month (in millions): 5 10 25 50 100 200 300 / Billing Cycle: Monthly [toggle] Annual / Start free trial' with '5-300 million rows/month, 1 destination, 10 (Standard sources), 5 users, 7-day historical sync, 7-day extraction log retention, SOC 2 Type II and ISO 27001'; 'Advanced / Monthly at* $1,500 / *Advanced plan is billed annually / Contact sales' with '100 million rows/month, 3 destinations, Unlimited (Enterprise sources), Unlimited users, 7-day historical sync, 60-day extraction log retention'; 'Premium / Monthly at* $3,000 / *Premium plan is billed annually / Contact sales' with '1 billion rows/month, 5 destinations, Unlimited (Enterprise sources), Unlimited users, 7-day historical sync, 60-day extraction log retention'. Page note: '**Note: US pricing only; please contact us for international pricing.' FAQ: 'Stitch Standard plan cost is based on row usage... Stitch Advanced and Premium plans come with row and destination add-ons'; 'For Stitch Standard, monthly and annual subscriptions are paid via credit card. Additional options are available for Advanced and Premium'; '14-day free trial, no credit card required'. Standard is drafted at its published starts-at $100 (row-volume scaled, monthly billing state rendered; annual-toggle figure not rendered) with the basis stated (batch-13 nhost/circleci starts-at precedent); Advanced/Premium at their monthly-equivalent figures with the billed-annually basis stated. Named plans with monthly figures pass the named-plan test despite row-volume metering (batch-12 Convex precedent). A separate 'Stitch Platform' agencies block on the same page ('Contact sales', no figure) is a channel offering, not a fourth priced tier, and was not drafted."
+    },
+    {
+      "record_id": "tech:suno",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://suno.com/pricing",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "221c237a-d6e2-4a01-9378-71ef14528f30",
+          "e4097889-965e-4fbd-b1b5-bcc15f54d125",
+          "d6061db8-6d59-4870-a954-3ea637196df7"
+        ],
+        "request_ids": [
+          "221c237a-d6e2-4a01-9378-71ef14528f30",
+          "e4097889-965e-4fbd-b1b5-bcc15f54d125",
+          "d6061db8-6d59-4870-a954-3ea637196df7"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free Plan",
+          "price_usd_month": 0,
+          "summary": "$0: free models (v6-mini), 50 song credits/day, standard features only, upload up to 8 min, shared queue; no commercial rights/downloads"
+        },
+        {
+          "name": "Pro Plan",
+          "price_usd_month": 8,
+          "summary": "$8/mo billed $96/yr (list $10/mo): 2,500 credits/mo, 20 downloads/mo, commercial rights, best models, priority queue up to 10 songs, custom models/voices"
+        },
+        {
+          "name": "Premier Plan",
+          "price_usd_month": 24,
+          "summary": "$24/mo billed $288/yr (list $30/mo): 10,000 credits/mo, 60 downloads/mo, Suno Studio, personas/advanced editing, 3 stem-split types, upload 30 min"
+        },
+        {
+          "name": "Platinum Plan",
+          "price_usd_month": 100,
+          "summary": "$100/mo billed $1,200/yr (list $120/mo): highest tier above Premier (Suno Studio, advanced models, priority queue); credit allowance not extracted in highlights"
+        }
+      ],
+      "review_note": "Medium (Context-only basis), conditional-hold: all three Craft captures contaminated (Hatch, mathiasbynens/he, python-hyper; discarded) although every open rendered 'Suno | Pricing' at suno.com/pricing. The fast answer restricted to the official page returned three monthly figures (5.6/16.8/70) with null tier names — incomplete on its own. Two verification scrape highlights on the same official page settled the structure: comparison table columns 'Free Plan | Pro Plan (Most Popular) | Premier Plan (Best Value) | Platinum Plan'; Pro card '$10 $8/month, Billed $96/year' with 2,500 credits/mo, 20 downloads/mo, commercial rights, priority queue; Premier card '$30 $24/month, Billed $288/year' with 10,000 credits/mo, 60 downloads/mo, Suno Studio; a further card '$120 $100/month, Billed $1,200/year' follows Premier in card order, attributed here to Platinum (the fourth comparison column) — that attribution and Platinum's credit allowance were NOT directly rendered in the highlights, hence conditional-hold. Free Plan highlights show free models, 50 credits/day, no commercial rights/downloads (no card price rendered; $0 from the 'Free Plan' column). Drafted at yearly-billed monthly equivalents ($8/$24/$100) with list prices in summaries (batch-13 codenameone annual-state precedent). A Craft re-capture in an uncontended session upgrades this to high and confirms the Platinum mapping."
+    },
+    {
+      "record_id": "tech:stytch",
+      "pricing_model_current": "usage_based",
+      "confidence": "high",
+      "source_url": "https://stytch.com/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_fb862b789f3cdd0dbafa50f6abb26775005dc17b5246b93d487defe52e858cea",
+          "ev_999b566e631808b2a5c904c0b22f9e518d14121a1cf96b03a0c7937aab576345"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Pay as you go",
+          "price_usd_month": null,
+          "summary": "$0 base/mo starting price: always free 10,000 MAU/agents, unlimited orgs, 5 SSO/SCIM, 1,000 M2M tokens; beyond free, pay per use (addl SSO/SCIM $125/conn, fingerprints $0.005)"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom starting price: discounted rates, enterprise support/SLA, private Slack, migration support, 99.99% uptime SLA, HIPAA/BAA, advanced fraud protection"
+        }
+      ],
+      "review_note": "High confidence in structure (Craft-rendered basis), conditional-hold on completeness: open and capture agree on 'Modern authentication pricing | Stytch' at stytch.com/pricing (unchanged); mapping read from the rendered cards and comparison in /tmp/opencode/craft-batch15-stytch/page.html. Cards (B2B and Consumer tabs render the same two plans): 'Pay as you go / Starting at: $0/Month / Always free: 10,000 monthly active users and AI agents, Unlimited Organizations, 5 SSO or SCIM Connections, 1,000 M2M Tokens' plus the full authn/authz suite; 'Enterprise / Starting at: Custom / Discounted Rates, Enterprise Support SLA, Private support Slack channel, Migration support, 99.99% uptime SLA, HIPAA/BAA, Advanced fraud protection'. Comparison: 'Base Price $0 / Contact us'; '10,000 included' MAU with 'Volume discounts' beyond (the additional-MAU unit rate itself is NOT rendered — the calculator/estimator state shows 'Est. monthly: $0/Month' at zero usage); add-on rates rendered: additional SSO/SCIM '$125/connection' beyond 5 included, fingerprinting '$.005/fingerprint' beyond 10,000 included, brand/login customization 'One fixed fee... $99'. FAQ: 'If you surpass the 10,000 MAUs, 5 SSO or SCIM connections, 1000 M2M tokens, or 10,000 fingerprints included in our free tier, you'll pay for only what you use at the rates outlined above.' Pay as you go therefore carries no flat monthly figure to draft (null, $0 base with extracted per-unit add-on rates in its summary; batch-14 LaunchDarkly Foundation null precedent) — do not apply it as a flat $0 unlimited plan. Conditional-hold because the headline additional-MAU rate (the core meter) was not extracted from the rendered calculator; a re-capture exercising the estimator, or a leader decision to accept $0-base-with-add-on-rates, unblocks it."
+    },
+    {
+      "record_id": "tech:vectara",
+      "pricing_model_current": "usage_based",
+      "confidence": "high",
+      "source_url": "https://www.vectara.com/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_0b8f3fbe64c00d5464b9a0e06b7476271d1c41827b293f8448f8dab6acd090a1",
+          "ev_8f2ccbeb5994ed7d222fc3999622bdcc85c701369bb8c3c8e5031fe4768370d3"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "30 Day Free Trial",
+          "price_usd_month": null,
+          "summary": "30-day free trial: all features included for 30 days (request access); no monthly price published"
+        },
+        {
+          "name": "SaaS",
+          "price_usd_month": null,
+          "summary": "Starting at $100K/year (sales-led 'Let's talk'): 1 SaaS deployment; no monthly figure published"
+        },
+        {
+          "name": "VPC",
+          "price_usd_month": null,
+          "summary": "Starting at $250K/year (sales-led 'Let's talk'): 1 VPC deployment in any VPC; no monthly figure published"
+        },
+        {
+          "name": "On-prem",
+          "price_usd_month": null,
+          "summary": "Starting at $500K/year (sales-led 'Let's talk'): 1 on-premise deployment; no monthly figure published"
+        }
+      ],
+      "review_note": "High confidence in structure (Craft-rendered basis), conditional-hold: attempt 1 capture contaminated (Cloudflare Pages, discarded); attempt 2 open and capture agree on 'Vectara Pricing Plans' at www.vectara.com/pricing (unchanged); mapping read from /tmp/opencode/craft-batch15-vectara2/page.html. The page's 'Vectara pricing plans' section is headed as deployment offerings ('Compare plans and deployment options'): '30 Day Free Trial / 30 Days to Try Vectara / All features included for 30 days / Request access'; 'SaaS / Starting at $100K/year / 1 SaaS deployment / Let's talk'; 'VPC / Starting at $250K/year / 1 VPC deployment (any VPC) / Let's talk'; 'On-prem / Starting at $500K/year / 1 on-premise deployment / Let's talk'. Comparison columns are the same three deployments ('Let's talk' in every paid column), with Small/Medium/Large premium add-ons (Forward-Deployed AI Engineer, Platinum Support) listed unpriced. No monthly figure exists anywhere on the page, and every paid path is sales-led, so all four rows are drafted null with the published annual starting-at figures in their summaries (batch-13 codenameone Corporate null-with-annual-figure precedent) — never convert $100K/year to a monthly price. Conditional-hold: leader to decide whether deployment-model starting-at annual pricing (rather than named SaaS plan tiers) is in scope for tech:vectara tiers at all; if not, skip this record rather than apply."
+    },
+    {
+      "record_id": "tech:depot",
+      "pricing_model_current": "usage_based",
+      "confidence": "high",
+      "source_url": "https://depot.dev/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_21613490a1646f2550ef547626fc67067b72318fa39f33abe673f13ff491ea67",
+          "ev_6c96f82b6bb6a7bd6aacfa577bdb8be3e8b8edd225cbdff7de2b0f1c4f617242"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Developer",
+          "price_usd_month": 20,
+          "summary": "$20/mo: 1 user, 2,000 sandbox + 2,000 GitHub Actions + 500 container-build minutes/mo, 25 GB cache/registry/package storage, community support, 7-day trial"
+        },
+        {
+          "name": "Startup",
+          "price_usd_month": 200,
+          "summary": "$200/mo: unlimited users, 20,000 sandbox + 20,000 Actions + 5,000 build minutes/mo, 250 GB storage, user RBAC, email support; overage pay-per-second"
+        },
+        {
+          "name": "Business",
+          "price_usd_month": null,
+          "summary": "Custom (schedule a call): custom usage/volume pricing, deploy in your AWS account, dedicated infra, GPU builds, static IPs/PrivateLink, SAML/SCIM SSO, audit logging, Slack Connect"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis): attempt 1 capture contaminated (python-hyper, discarded); attempt 2 open and capture agree on 'Pricing | Depot' at depot.dev/pricing (unchanged); tier name<->price mapping read from the rendered cards and 'Compare plans' table in /tmp/opencode/craft-batch15-depot2/page.html. Cards: 'Developer / $20 per month / Perfect for solo devs, side-projects, and experiments' incl. '2,000 sandbox minutes, 2,000 GitHub Actions minutes, 500 container build minutes, 25 GB cache, registry, and package storage, 1 user, Community support, START A 7-DAY TRIAL'; 'Startup / Most popular / $200 per month / For teams building production applications' incl. '20,000 sandbox minutes, 20,000 GitHub Actions minutes, 5,000 container build minutes, 250 GB cache, registry, and package storage, Unlimited users, User RBAC, Email support'; 'Business / Custom / Support and performance for businesses looking to scale' incl. 'Custom usage and volume pricing, Ability to deploy in your AWS account, Dedicated infrastructure, GPU enabled builds, Static IPs, firewall rules, and PrivateLink, SSO with SAML, SCIM, Audit logging and compliance controls, Slack Connect support, AWS Marketplace billing / Schedule a call'. Comparison confirms 'Developer $20 per month / Startup $200 per month / Business Custom'; usage overage is metered on top of included allowances (sandbox compute '$0.00005/second/vCPU', GitHub Actions runners '$0.006/minute', container builds '$0.04/minute', storage '$0.20/GB/month'; 'pay per second for what you use') — named plans with flat monthly bases plus metered overage pass the named-plan test (batch-12 Convex / batch-13 circleci precedent). Business custom drafted null (batch-11 LaunchDarkly-style Enterprise-null precedent). SSO on Startup is 'Optional ($500/mo)' per the comparison table, not in the Startup card price."
+    },
+    {
+      "record_id": "tech:codefresh",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://codefresh.io/pricing/",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "3c8224f9-564a-4ad4-a0b4-0e9e46c178eb"
+        ],
+        "request_ids": [
+          "3c8224f9-564a-4ad4-a0b4-0e9e46c178eb"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0 per account: 10 projects, 10 machines, 5 concurrent tasks (Context answer notes; Craft re-capture needed to confirm live card)"
+        },
+        {
+          "name": "Platform",
+          "price_usd_month": null,
+          "summary": "No monthly figure: first year $4,000 flat, then $150 per project or machine from year 2 (answer notes); unlimited projects/machines at that basis"
+        }
+      ],
+      "review_note": "Medium (Context-answer-only basis), conditional-hold: every Craft attempt was blocked by the concurrent session's Octopus Deploy pricing page — standard attempts 1-2 returned Octopus at both open and capture, a further open check still showed Octopus (no capture taken), and a walkthrough goto+DOM attempt rendered Octopus DOM; all discarded unread beyond title/URL verification. The single permitted fallback (fast answer restricted to https://codefresh.io/pricing/ only, request 3c8224f9-564a-4ad4-a0b4-0e9e46c178eb — the fourth and last Context request of this batch) returned exactly two tiers: Free $0 per account (10 projects, 10 machines, 5 concurrent tasks) and Platform with no monthly figure (first year $4,000 flat, then $150 per project or machine based on adoption from year 2, unlimited projects and machines). Completeness is unconfirmed: a single answer-only extraction may miss additional tabs/tiers on the rendered page (e.g. a separate enterprise/self-hosted line), and Platform's $4,000-first-year basis is annual/flat rather than monthly, hence null with the basis in its summary (never divide it into a monthly price). Conditional-hold: leader should re-capture codefresh.io/pricing in an uncontended Craft session (upgrades to high, confirms tier completeness and the year-2 $150 unit) before applying; do not treat this answer as tier1 evidence."
+    }
+  ]
+}

@@ -18,7 +18,7 @@ links:
   pricing: "https://www.browserstack.com/pricing"
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "paid", "summary": "Commercial subscription platform with trial access; exact plan terms are BrowserStack's and not pinned here.", "status": "unknown", "evidence_ids": ["ev-001", "ev-002"]}
+pricing: {"model": "paid", "summary": "Commercial subscription platform with trial access; exact plan terms are BrowserStack's and not pinned here.", "status": "unknown", "evidence_ids": ["ev-001", "ev-002"], "tiers": [{name: "Freelancer", price_usd_month: 12.5, summary: "$12.50/month billed annually as displayed ($19 month-to-month also displayed): 100 minutes of Live desktop & mobile, only 1 user/account, screenshots not included"}, {name: "Team", price_usd_month: 150, summary: "Live section: $150/month billed annually as displayed (annual cycle): test on 3500+ real desktop & mobile browser combinations, 5 users at $30/user per page detail"}, {name: "Team Pro", price_usd_month: 249, summary: "Live section: $249/month billed annually as displayed: Live manual testing with access to more device features / real device features, 5 users at $50/user per page detail"}, {name: "Team Ultimate", price_usd_month: 375, summary: "Live section: $375/month billed annually as displayed: Live manual testing top tier, 3 users (5 users at $75/user per page detail)"}, {name: "Volume", price_usd_month: null, summary: "Inquire/contact only as displayed (Live section): simplified access for entire team at significantly lower costs; no fixed monthly price shown — 'Inquire for pricing / Contact Sales'"}, {name: "Device Cloud", price_usd_month: 199, summary: "App Automate section: $199/month billed annually as displayed: automated mobile app testing on real devices (30,000+ iOS & Android units), 1 parallel test base"}, {name: "Device Cloud Pro", price_usd_month: 249, summary: "App Automate section: $249/month billed annually as displayed: automated mobile app testing on real devices with advanced features over Device Cloud"}, {name: "Enterprise", price_usd_month: null, summary: "Inquire/contact only as displayed in both Live and App Automate sections: enterprise-grade testing for large teams; 'Inquire for pricing / Contact Sales', no fixed monthly price shown"}]}
 platforms: ["cloud", "browser"]
 software_status:
   state: "active"
@@ -55,6 +55,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "BrowserStack is a commercial hosted cross-browser testing platform; no SPDX licence is pinned here.", "source_url": "https://www.browserstack.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official BrowserStack pages describe hosted WebDriver/Selenium testing across browsers and real devices.", "source_url": "https://www.browserstack.com/automate", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:browserstack: pricing.tiers (source: https://www.browserstack.com/pricing).'
+    source_url: https://www.browserstack.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current pricing, parallel-session limits, and free-trial terms were not pinned here; confirm with BrowserStack."
   - "Supported browser/device versions and Playwright support vary by product and plan; verify for your plan before rollout."

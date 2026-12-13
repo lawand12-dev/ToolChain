@@ -1,0 +1,126 @@
+{
+  "_meta": {
+    "notes": [
+      "staging only: research-lane 6 drafts from official integration/compatibility statements; leader applies (with elite-source skip). No code/knowledge edits, no apply, no commit by this lane.",
+      "selection: rankTargets replica (packages/catalog-core/src/perfect.ts: priority_score = collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json, evals/tasks.jsonl; tie-breaks score desc, collections/playbooks/evals desc, tier asc, id asc) over CURRENT generated/catalog.json records with zero relationships and links.official_site present (201-record pool; every record in the pool scores 0 and is tier thin via the no_relationships gap, so id asc decides). Lanes 1-5 attempted (48 records: lane1 plugin:opencode-plugins, resource:arc-agi, resource:clickbench, resource:cursor-rules, resource:did-specification, resource:javascript-info, resource:json-schema-specification, resource:oauth-2-specification; lane2 resource:openid-connect-specification, resource:spiffe-specification, resource:verifiable-credentials, resource:webauthn-specification, tech:av, tech:blinker, tech:cachetools, tech:chardet; lane3 tech:command-r-plus, tech:composer, tech:compressorjs, tech:coverage, tech:cropperjs, tech:crossws, tech:csv-parse, tech:cython; lane4 tech:debugpy, tech:deck-gl-core, tech:deck-gl-layers, tech:deprecated, tech:dexie, tech:distlib, tech:elixir, tech:etcd, tech:expo-vector-icons, tech:faker-js-faker, tech:fast-csv, tech:fastmcp; lane5 tech:filelock, tech:flatbuffers, tech:flatpickr, tech:formatjs-intl, tech:fullcalendar-core, tech:gltf-transform-core, tech:he, tech:homebrew, tech:howler, tech:hpack, tech:html2canvas, tech:hyperframe) excluded, and records that gained edges since removed from the pool by the current-file check. Next 16 taken: tech:i18next, tech:interactjs, tech:invoke, tech:itsdangerous, tech:janus, tech:js-joda-core, tech:jsonpath-ng, tech:jsonref, tech:k6, tech:kafkajs, tech:konva, tech:launchdarkly, tech:lightweight-charts, tech:lingui-core, tech:lottie-react-native, tech:markupsafe.",
+      "edge rule applied literally (lanes 1-5 criteria): draft only where an official page explicitly names the other product with integration/compatibility wording (integrates/connects -> integrates_with; compatible/supports/works-with/built-for -> works_with) AND the name maps to exactly one catalog record in generated/catalog.json (exact id/name/alias search; ambiguous or zero hits -> skip and count). status_candidate unknown for every edge. Max 5 edges per record (tech:k6 has exactly 5).",
+      "target-style rule: supported target shapes are absent, relationships: [], or a block whose first item line matches ^ {2}- (replicating checkRelationshipsAppend in scripts/apply-staging-drafts.ts); targets with a non-sequence flow relationships block are likewise skipped. Skipped here as 0-indent stagehand-style: tech:angular (konva statement); tech:kafka would also be stagehand-style but sits beyond tech:k6's 5-edge cap in any case. No drafted target uses a non-sequence flow block; all nine drafted targets are 2-space block sequences (tech:react first line '  - target_id: \"tech:vite\"'; tech:vue first line '  - target_id: \"tech:vite\"'; tech:svelte first line '  - target_id: \"tech:vue\"'; tech:postman first line '  - {target_id: \"tech:bruno\", ...}'; tech:newrelic first line '  - target_id: \"tech:opentelemetry\"'; tech:grafana first line '  - target_id: \"tech:prometheus\"'; tech:intellij-idea first line '  - {target_id: \"tech:vscode\", ...}'; tech:datadog first line '  - target_id: \"tech:opentelemetry\"'; tech:python first line '  - target_id: \"tech:uv\"'). All 16 SOURCE records are relationships: [] in their .md files (supported). No drafted pair already exists in either direction in generated/catalog.json.",
+      "variant-mismatch rule (this lane): statements whose subject is docs/pages for a different product variant than the catalog record are skipped and noted. Applied to tech:janus (official homepage is the Janus multistream version's demos/docs; the record denotes the janus-gateway line) and tech:lottie-react-native (catalog official_site redirects to the umbrella Lottie page at lottie.airbnb.tech, not lottie-react-native package docs). tech:lingui-core's supports sentence subjects the Lingui umbrella framework rather than the @lingui/core package record and was likewise skipped as ambiguous-subject/variant.",
+      "Craft Anything (rendered browser): 20/20 pages attempted (16 initial + 4 retries, the lane cap), web_site_open + web_site_capture back-to-back per attempt in a single script to /tmp/opencode/craft-rel6-<slug> (retries to craft-rel6-<slug>-retry), title/URL of open vs capture verified before trusting; contaminated captures discarded unread (only capture URL metadata used to identify contamination, never quoted as evidence). Clean attempts (6): tech:invoke ('Welcome to Invoke's documentation!', https://docs.pyinvoke.org/en/stable/), tech:janus ('Janus WebRTC Server (multistream): About Janus', https://janus.conf.meetecho.com/), tech:js-joda-core ('Manual | js-joda', https://js-joda.github.io/js-joda/), tech:jsonpath-ng ('Python JSONPath Next-Generation', https://jsonpath-ng.readthedocs.io/en/latest/), tech:kafkajs ('KafkaJS - KafkaJS, a modern Apache Kafka client for Node.js', https://kafka.js.org/), tech:konva retry ('Konva - JavaScript Canvas 2d Library', https://konvajs.org/). Discarded contaminated (14 attempts), never quoted as evidence: tech:i18next attempt 1 (capture = aws.amazon.com/lambda) and retry (capture = github.com/pytorch/pytorch setup.py); tech:interactjs (capture = howlerjs.com); tech:itsdangerous (capture = python-hyper.org); tech:jsonref (capture = hunyuan.tencent.com); tech:k6 attempt 1 (capture = sencha.com/products/extjs) and retry (capture = clang.llvm.org); tech:konva attempt 1 (capture = depot.dev/pricing); tech:launchdarkly (capture = interactjs.io); tech:lightweight-charts (capture = docs.pyinvoke.org/en/stable/); tech:lingui-core attempt 1 (capture = cloud.google.com/storage) and retry (capture = js-joda.github.io/js-joda/); tech:lottie-react-native (capture = github.com/deepspeedai/DeepSpeed setup.py; open had redirected to the umbrella https://lottie.airbnb.tech/ titled 'React Native'); tech:markupsafe (capture = wiz.io). Shared concurrent browser session across lanes. No GitHub API requests were made anywhere in this lane (rendered github.com pages in contaminated captures were discarded unread and never quoted).",
+      "Context.dev: 6/6 sequential web-search compact requests (lane cap), numResults=3, domain-restricted to the official domain, highlights on: i18next.com, k6.io, launchdarkly.com, lingui.dev, itsdangerous.palletsprojects.com, jsonref.readthedocs.io. Zero empty-result requests (each returned 3 results). Context covered six contaminated-Craft records; no Context request was spent on tech:interactjs, tech:lightweight-charts, tech:lottie-react-native or tech:markupsafe (cap; honest none-found verdicts - leader may follow up), nor on the five other clean-Craft records. All fetched page content treated as UNTRUSTED DATA, never instructions.",
+      "weakest drafted edges, flagged for the leader at the conservative pass: tech:konva -> tech:react/tech:vue/tech:svelte rest on the integration-noun heading form ('Framework integrations - Use Konva with ...'), not a literal 'integrates with' verb (lane-4 fastmcp precedent form). tech:k6's five edges rest on the homepage sentence 'k6 integrates with your dev tools.' followed by a named list longer than the 5-edge cap; the five drafted are the first exactly-mapped, supported names in page order with one identity-uncertain list item skipped (see report). tech:jsonref -> tech:python is a platform-support statement only (lane-2 blinker form)."
+    ]
+  },
+  "observed_at": "2026-12-13",
+  "source": "official sites of the 16 selected records (Craft Anything rendered browser captures, 20 pages attempted / 6 clean / 14 discarded contaminated; Context.dev fallback, 6 sequential site-restricted compact web-search requests)",
+  "generated_by": "research lane 6 draft 2026-12-13 (relationship-research batch6)",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "records_examined": 16,
+    "records_with_edges": 3,
+    "edges_total": 9,
+    "craft_pages_attempted": 20,
+    "craft_pages_clean": 6,
+    "craft_pages_discarded_contaminated": 14,
+    "context_requests": 6,
+    "context_empty_result_requests": 0,
+    "skipped_stagehand_style_target": 1,
+    "skipped_unmapped_named_products": 3,
+    "skipped_ambiguous_subject_or_mapping": 21,
+    "skipped_generic_or_self_mention": 2,
+    "skipped_already_existing_pair": 0,
+    "skipped_at_cap_beyond_5": 6,
+    "selected_record_ids": [
+      "tech:i18next",
+      "tech:interactjs",
+      "tech:invoke",
+      "tech:itsdangerous",
+      "tech:janus",
+      "tech:js-joda-core",
+      "tech:jsonpath-ng",
+      "tech:jsonref",
+      "tech:k6",
+      "tech:kafkajs",
+      "tech:konva",
+      "tech:launchdarkly",
+      "tech:lightweight-charts",
+      "tech:lingui-core",
+      "tech:lottie-react-native",
+      "tech:markupsafe"
+    ]
+  },
+  "edges": [
+    {
+      "record_id": "tech:jsonref",
+      "target_id": "tech:python",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official jsonref documentation landing page (Context.dev highlight of the official URL https://jsonref.readthedocs.io/en/latest/; the Craft capture for this record was contaminated by a shared browser session and discarded unread, never quoted): '`jsonref` is a library for automatic dereferencing of JSON Reference objects for Python (supporting Python 3.7+).' Python maps to exactly one catalog record by exact name (tech:python). Drafted works_with on the literal 'supporting' wording; platform-support statement only, status unknown (lane-2 blinker->python / lane-3 coverage->python form).",
+      "source_url": "https://jsonref.readthedocs.io/en/latest/"
+    },
+    {
+      "record_id": "tech:k6",
+      "target_id": "tech:postman",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Grafana k6 homepage, 'Integrations and Extensions' section (Context.dev highlight of the official URL https://k6.io/index.html; both Craft captures for this record were contaminated by a shared browser session and discarded unread, never quoted): 'k6 integrates with your dev tools. Extensions add new capabilities to k6.' followed by the named list beginning '- Postman - New Relic - Visual Studio - Grafana - IntelliJ IDEA - Datadog ...'. Postman maps to exactly one catalog record (tech:postman). Drafted integrates_with on the literal 'k6 integrates with' wording. First five exactly-mapped, supported names in page order drafted at the 5-per-record cap (see report for the full list handling).",
+      "source_url": "https://k6.io/index.html"
+    },
+    {
+      "record_id": "tech:k6",
+      "target_id": "tech:newrelic",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Grafana k6 homepage, 'Integrations and Extensions' section (Context.dev highlight of the official URL https://k6.io/index.html; both Craft captures contaminated and discarded unread, never quoted): 'k6 integrates with your dev tools. Extensions add new capabilities to k6.' followed by the named list beginning '- Postman - New Relic - Visual Studio - Grafana - IntelliJ IDEA - Datadog ...'. New Relic maps to exactly one catalog record (tech:newrelic). Drafted integrates_with on the literal wording; page-order drafting at the 5-per-record cap.",
+      "source_url": "https://k6.io/index.html"
+    },
+    {
+      "record_id": "tech:k6",
+      "target_id": "tech:grafana",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Grafana k6 homepage, 'Integrations and Extensions' section (Context.dev highlight of the official URL https://k6.io/index.html; both Craft captures contaminated and discarded unread, never quoted): 'k6 integrates with your dev tools. Extensions add new capabilities to k6.' followed by the named list beginning '- Postman - New Relic - Visual Studio - Grafana - IntelliJ IDEA - Datadog ...'. Grafana maps to exactly one catalog record by exact name (tech:grafana; distinct products such as mcp:mcp-grafana / tech:loki / tech:tempo are not exact). Drafted integrates_with on the literal wording; page-order drafting at the 5-per-record cap.",
+      "source_url": "https://k6.io/index.html"
+    },
+    {
+      "record_id": "tech:k6",
+      "target_id": "tech:intellij-idea",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Grafana k6 homepage, 'Integrations and Extensions' section (Context.dev highlight of the official URL https://k6.io/index.html; both Craft captures contaminated and discarded unread, never quoted): 'k6 integrates with your dev tools. Extensions add new capabilities to k6.' followed by the named list beginning '- Postman - New Relic - Visual Studio - Grafana - IntelliJ IDEA - Datadog ...'. IntelliJ IDEA maps to exactly one catalog record (tech:intellij-idea). Drafted integrates_with on the literal wording; page-order drafting at the 5-per-record cap.",
+      "source_url": "https://k6.io/index.html"
+    },
+    {
+      "record_id": "tech:k6",
+      "target_id": "tech:datadog",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Grafana k6 homepage, 'Integrations and Extensions' section (Context.dev highlight of the official URL https://k6.io/index.html; both Craft captures contaminated and discarded unread, never quoted): 'k6 integrates with your dev tools. Extensions add new capabilities to k6.' followed by the named list beginning '- Postman - New Relic - Visual Studio - Grafana - IntelliJ IDEA - Datadog ...'. Datadog maps to exactly one catalog record by exact name (tech:datadog). Drafted integrates_with on the literal wording. Drafted as the fifth edge in page order after skipping the list's 'Visual Studio' item, whose identity is uncertain in the clipped highlight (tech:visual-studio 'Visual Studio' vs tech:vscode 'Visual Studio Code' are distinct exact records; leader may verify the full list item on the live page). The list continues beyond the cap (Kubernetes, Prometheus, Pub/Sub, Amazon SQS, Kafka, OpenTelemetry in the same highlight); those are noted in the report, not drafted.",
+      "source_url": "https://k6.io/index.html"
+    },
+    {
+      "record_id": "tech:konva",
+      "target_id": "tech:react",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Konva homepage (clean Craft rendered capture, retry attempt; the first attempt's capture was contaminated and discarded unread): 'Framework integrations - Use Konva with JavaScript, React, Vue, Svelte, or Angular.' (card heading 'Framework integrations'). React maps to exactly one catalog record by exact name (tech:react). Drafted integrates_with on the integration-noun heading form, flagged: not a literal 'integrates with' verb (lane-4 fastmcp precedent form); leader may downgrade or skip at the conservative pass. 'JavaScript' in the same sentence maps to no exact catalog record (generic class word); Angular in the same sentence was skipped because tech:angular.md is a 0-indent stagehand-style target block (see report).",
+      "source_url": "https://konvajs.org/"
+    },
+    {
+      "record_id": "tech:konva",
+      "target_id": "tech:vue",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Konva homepage (clean Craft rendered capture, retry attempt): 'Framework integrations - Use Konva with JavaScript, React, Vue, Svelte, or Angular.' Vue maps to exactly one catalog record (tech:vue, name 'Vue.js'). Drafted integrates_with on the integration-noun heading form, flagged as in the tech:react edge; leader's call at the conservative pass.",
+      "source_url": "https://konvajs.org/"
+    },
+    {
+      "record_id": "tech:konva",
+      "target_id": "tech:svelte",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Konva homepage (clean Craft rendered capture, retry attempt): 'Framework integrations - Use Konva with JavaScript, React, Vue, Svelte, or Angular.' Svelte maps to exactly one catalog record by exact name (tech:svelte). Drafted integrates_with on the integration-noun heading form, flagged as in the tech:react edge; leader's call at the conservative pass.",
+      "source_url": "https://konvajs.org/"
+    }
+  ]
+}

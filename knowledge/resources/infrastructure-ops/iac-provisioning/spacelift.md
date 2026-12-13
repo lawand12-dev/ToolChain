@@ -29,6 +29,19 @@ pricing:
   summary: "Proprietary SaaS platform with free and paid tiers by users/stacks/features; current prices belong on official Spacelift pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: '$0 free forever as displayed: 2 users, 1 API key, Spaces, IaC support, workflow customization, credential-less integration with major cloud providers, VCS integrations'
+    - name: Starter
+      price_usd_month: 399
+      summary: '''Starting at $399 / mo'' as displayed: everything in Free plus 10 users, 2 public workers, OIDC integrations, private module registry, Policy as Code, notifications, custom tasks'
+    - name: Business
+      price_usd_month: null
+      summary: 'Custom/quote-only as displayed: card shows only ''Start your trial OR Request a quote'' with no $ figure (none in rendered text or raw markup); unlimited users, public/private workers, drift detection, templates/blueprints'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom/quote-only as displayed: card shows only ''Start your trial OR Request a quote'' with no $ figure; starts at 5 workers, SAML SSO, audit trail, MFA, Gold Support; self-hosted/FedRAMP/single-tenant on request'
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -87,6 +100,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:spacelift: pricing.tiers (source: https://spacelift.io/pricing).'
+    source_url: https://spacelift.io/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current plan limits and prices change over time; check official Spacelift pricing before budgeting. Supported IaC tools per tier should be confirmed on current docs."
 spec:

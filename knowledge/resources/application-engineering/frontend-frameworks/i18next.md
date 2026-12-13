@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "i18next", github_repo: "i18next/i18next"}
 links:
   official_site: "https://www.i18next.com"
-  documentation: null
+  documentation: https://www.i18next.com/introduction
   repository: "https://github.com/i18next/i18next"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:i18next: maintainer.name, maintainer.type (source: https://registry.npmjs.org/i18next).'
     source_url: https://registry.npmjs.org/i18next
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:i18next: links.documentation (source: https://www.i18next.com/introduction).'
+    source_url: https://www.i18next.com/introduction
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
