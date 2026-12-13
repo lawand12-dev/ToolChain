@@ -352,22 +352,23 @@ describe("draft-other-tracked", () => {
     const seen: string[] = [];
     const fetchFn = async (input: string) => {
       seen.push(input);
+      const host = new URL(input).hostname;
       const ok = (doc: unknown) => ({
         ok: true,
         status: 200,
         json: async () => doc,
         text: async () => JSON.stringify(doc),
       });
-      if (input.includes("proxy.golang.org") && input.includes("bleve")) {
+      if (host === "proxy.golang.org" && input.includes("bleve")) {
         return { ok: false, status: 404, json: async () => ({}), text: async () => "not found" };
       }
-      if (input.includes("proxy.golang.org") && input.endsWith("/@v/list")) {
+      if (host === "proxy.golang.org" && input.endsWith("/@v/list")) {
         return { ok: true, status: 200, json: async () => ({}), text: async () => goList };
       }
-      if (input.includes("proxy.golang.org") && input.endsWith("/@latest")) {
+      if (host === "proxy.golang.org" && input.endsWith("/@latest")) {
         return ok({ Version: "v1.12.1", Time: goLatestTime });
       }
-      if (input.includes("search.maven.org") && input.includes("ehcache")) {
+      if (host === "search.maven.org" && input.includes("ehcache")) {
         return ok({
           response: {
             docs: [
@@ -377,7 +378,7 @@ describe("draft-other-tracked", () => {
           },
         });
       }
-      if (input.includes("search.maven.org") && input.includes("guava")) {
+      if (host === "search.maven.org" && input.includes("guava")) {
         return ok({
           response: {
             docs: [
@@ -387,14 +388,14 @@ describe("draft-other-tracked", () => {
           },
         });
       }
-      if (input.includes("azuresearch-usnc.nuget.org") && input.includes("Serilog")) {
+      if (host === "azuresearch-usnc.nuget.org" && input.includes("Serilog")) {
         throw new Error("search down");
       }
-      if (input.includes("azuresearch-usnc.nuget.org")) return ok(nugetSearchDoc);
+      if (host === "azuresearch-usnc.nuget.org") return ok(nugetSearchDoc);
       if (input.includes("v3-flatcontainer")) return ok(nugetFlatDoc);
-      if (input.includes("rubygems.org")) return ok(rubygemsDoc);
-      if (input.includes("hex.pm")) return ok(hexDoc);
-      if (input.includes("packagist.org")) return ok(packagistDoc);
+      if (host === "rubygems.org") return ok(rubygemsDoc);
+      if (host === "hex.pm") return ok(hexDoc);
+      if (host === "packagist.org") return ok(packagistDoc);
       throw new Error(`unexpected url: ${input}`);
     };
 
