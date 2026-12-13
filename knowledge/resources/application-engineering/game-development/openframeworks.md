@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2022-03-01"
 fit:
   use_when:
     - {statement: "You are building interactive art, installations, or prototypes in C++ with graphics, audio, video, and sensor input.", evidence_ids: ["ev-002"]}
@@ -57,6 +60,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "openFrameworks core is distributed under the MIT License in the openframeworks/openFrameworks repository on GitHub.", source_url: "https://github.com/openframeworks/openFrameworks/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official openFrameworks documentation covers setup, the ofApp lifecycle, graphics, addons, platforms, and the project generator.", source_url: "https://openframeworks.cc/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:openframeworks: versions.tracked_majors (source: https://github.com/openframeworks/openFrameworks/releases).'
+    source_url: https://github.com/openframeworks/openFrameworks/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official openFrameworks releases."
   - "Per-platform addon compatibility in the current release line was not pinned here."

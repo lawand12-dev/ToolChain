@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.0.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2020-05-10"}, {major: "2", status: "unknown", released_at: "2020-07-10"}, {major: "3", status: "unknown", released_at: "2020-07-20"}, {major: "4", status: "unknown", released_at: "2021-02-17"}, {major: "5", status: "unknown", released_at: "2021-09-15"}, {major: "6", status: "unknown", released_at: "2022-05-25"}, {major: "7", status: "unknown", released_at: "2023-06-16"}, {major: "8", status: "unknown", released_at: "2023-11-19"}, {major: "9", status: "current", released_at: "2026-10-14"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Bundle your TypeScript library with no config, powered by esbuild."
@@ -125,6 +125,12 @@ evidence:
   - id: ev-011
     claim: 'Staging draft evidence: relationship requires tech:tree-kill for tech:tsup: npm registry dependencies of tsup@9.0.0: tree-kill ^1.2.2 (source: https://registry.npmjs.org/tsup).'
     source_url: https://registry.npmjs.org/tsup
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: registry draft applied to tech:tsup: versions.tracked_majors (source: https://github.com/egoist/tsup/releases).'
+    source_url: https://github.com/egoist/tsup/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

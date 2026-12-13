@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "6.0.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2019-02-05"
+    - major: '4'
+      status: unknown
+      released_at: "2023-11-28"
+    - major: '5'
+      status: unknown
+      released_at: "2025-06-24"
+    - major: '6'
+      status: current
+      released_at: "2026-11-24"
 fit:
   use_when:
     - {statement: "You want a file-based PHP CMS with no database, an editorial Panel, and blueprint-defined content.", evidence_ids: ["ev-002"]}
@@ -58,6 +70,12 @@ evidence:
   - {id: "ev-001", claim: "Kirby's LICENSE.md states Kirby is not free and requires a purchased license for production, so no SPDX identifier is claimed.", source_url: "https://github.com/getkirby/kirby/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kirby documentation covers installation, the Panel, blueprints, templates, and content structure for the file-based CMS.", source_url: "https://getkirby.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms getkirby/kirby latest stable version 6.0.2 (accessed 2026-12-12).","source_url":"https://github.com/getkirby/kirby/releases/tag/6.0.2","source_tier":"tier2_registry_advisory","version_scope":"6.0.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:kirby: versions.tracked_majors (source: https://github.com/getkirby/kirby/releases).'
+    source_url: https://github.com/getkirby/kirby/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Kirby releases."
   - "Current Kirby license pricing and terms were not verified beyond the LICENSE.md requirement to purchase one."

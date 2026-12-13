@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-10-27"}, {major: "1", status: "unknown", released_at: "2025-03-29"}, {major: "2", status: "current", released_at: "2026-10-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Zero-config PWA for Vite."
@@ -55,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:debug for tech:vite-plugin-pwa: npm registry dependencies of vite-plugin-pwa@2.0.0: debug ^4.3.6 (source: https://registry.npmjs.org/vite-plugin-pwa).'
     source_url: https://registry.npmjs.org/vite-plugin-pwa
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:vite-plugin-pwa: versions.tracked_majors (source: https://github.com/vite-pwa/vite-plugin-pwa/releases).'
+    source_url: https://github.com/vite-pwa/vite-plugin-pwa/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

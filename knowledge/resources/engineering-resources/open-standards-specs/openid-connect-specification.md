@@ -45,7 +45,11 @@ fit:
     - {statement: "You need passkeys/WebAuthn ceremony details, which are a separate W3C specification.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Interoperable federated identity on OAuth 2.0, traded against claim, nonce, and discovery complexity implementers must get exactly right.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: resource:oauth-2-specification
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-003"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -53,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The OpenID Foundation publishes OpenID Connect Core 1.0 as the identity layer on OAuth 2.0, including ID Tokens and UserInfo.", source_url: "https://openid.net/specs/openid-connect-core-1_0.html", source_tier: "tier1_official_primary", version_scope: "OpenID Connect Core 1.0", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The OpenID Foundation developer specifications page lists the Core specification alongside discovery and related OIDC documents.", source_url: "https://openid.net/developers/specs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship works_with resource:oauth-2-specification for resource:openid-connect-specification: Official OpenID Connect Core 1.0 specification (openid.net, same URL as the record official_site) states in Abstract/Introduction:…'
+    source_url: https://openid.net/specs/openid-connect-core-1_0.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow OpenID Foundation terms for reproduction."
   - "Discovery and registration companion specs evolve separately from Core; record the exact document set your implementation targets."

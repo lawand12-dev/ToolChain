@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2022-06-09"
 fit:
   use_when:
     - statement: "You adopted OpenFeature and want a vendor-neutral, self-hosted flag evaluator (file, database, or synced providers) instead of a SaaS flag control plane."
@@ -90,6 +93,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:flagd: versions.tracked_majors (source: https://github.com/open-feature/flagd/releases).'
+    source_url: https://github.com/open-feature/flagd/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable flagd release number is not pinned here; check open-feature/flagd releases before pinning daemon images."
 spec:

@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "2.1.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2023-01-20"
 fit:
   use_when:
     - statement: "A platform team wants the classic randomly-terminate-instances resilience pattern in a controlled staging/production-like scope."
@@ -103,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.1.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:chaos-monkey: versions.tracked_majors (source: https://github.com/Netflix/chaosmonkey/releases).'
+    source_url: https://github.com/Netflix/chaosmonkey/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance status/versioning was not pinned here; check the Netflix repo before adopting."
   - "Modern Netflix chaos tooling has successor projects; confirm current recommendations before new adoption."

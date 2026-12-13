@@ -41,7 +41,16 @@ versions:
   scheme: semver
   latest_stable: "2.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-08-22"
+    - major: '1'
+      status: unknown
+      released_at: "2024-09-24"
+    - major: '2'
+      status: current
+      released_at: "2025-10-15"
 fit:
   use_when:
     - {statement: "You need many API, database, and file connectors replicated into a warehouse without building each pipeline by hand.", evidence_ids: ["ev-002"]}
@@ -67,6 +76,12 @@ evidence:
   - {id: ev-001, claim: "Airbyte GitHub repository root LICENSE file is the Elastic License 2.0 text; component terms vary and were not fully verified.", source_url: "https://github.com/airbytehq/airbyte", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Airbyte documentation describes connector-based ELT replication between sources and destinations.", source_url: "https://docs.airbyte.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms airbytehq/airbyte latest stable version 2.0.0 (accessed 2026-12-12).","source_url":"https://github.com/airbytehq/airbyte/releases/tag/v2.0.0","source_tier":"tier2_registry_advisory","version_scope":"2.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:airbyte: versions.tracked_majors (source: https://github.com/airbytehq/airbyte/releases).'
+    source_url: https://github.com/airbytehq/airbyte/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Airbyte edition license boundaries and Cloud pricing were not verified in this record."

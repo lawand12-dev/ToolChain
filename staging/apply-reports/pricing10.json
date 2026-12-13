@@ -1,0 +1,70 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/pricing10-final.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:zitadel",
+      "path": "application-engineering/auth-identity/zitadel.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "$0/month: try all features; unlimited users/organizations, 100 Daily Active Users, all security features, 3 identity providers, custom workflows"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": 100,
+              "summary": "$100/month cloud plan: everything in Free, starts with 25,000 Daily Active Users/month included, custom domain, 99.5% uptime, business-hours professional support"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom/contact sales: cloud or own infrastructure, unlimited Daily Active Users, custom support SLA, technical account manager, volume discounts, commercial license, custom MSA"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://zitadel.com/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://zitadel.com/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 1,
+    "applied_records": 1,
+    "applied_fields": 1,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 1
+  }
+}

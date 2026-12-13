@@ -36,6 +36,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.13.0"
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2021-12-01"
 fit:
   use_when:
     - {statement: "You are building Android, iOS, and/or desktop UIs in Kotlin and want to share declarative Compose UI code across targets.", evidence_ids: ["ev-002"]}
@@ -70,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.13.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:compose-multiplatform: versions.tracked_majors (source: https://github.com/JetBrains/compose-multiplatform/releases).'
+    source_url: https://github.com/JetBrains/compose-multiplatform/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: []
 spec:
   domain: "cross_platform_ui"

@@ -40,7 +40,16 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "26.9.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-07-19"
+    - major: '25'
+      status: unknown
+      released_at: "2025-02-07"
+    - major: '26'
+      status: current
+      released_at: "2026-01-04"
 fit:
   use_when:
     - {statement: "You browse, preview, and manipulate files from the terminal faster with previews than with ls and less.", evidence_ids: ["ev-002"]}
@@ -59,6 +68,12 @@ evidence:
   - {id: "ev-001", claim: "The official sxyazi/yazi repository publishes Yazi under the MIT licence.", source_url: "https://github.com/sxyazi/yazi", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Yazi documentation covers installation, keybindings, configuration, plugins, and previews.", source_url: "https://yazi-rs.github.io/docs/quick-start/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms sxyazi/yazi latest stable version 26.9.1 (accessed 2026-12-12).","source_url":"https://github.com/sxyazi/yazi/releases/tag/v26.9.1","source_tier":"tier2_registry_advisory","version_scope":"26.9.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:yazi: versions.tracked_majors (source: https://github.com/sxyazi/yazi/releases).'
+    source_url: https://github.com/sxyazi/yazi/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

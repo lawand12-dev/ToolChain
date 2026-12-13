@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "6.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '5'
+      status: unknown
+      released_at: "2021-07-06"
+    - major: '6'
+      status: current
+      released_at: "2024-12-03"
 fit:
   use_when:
     - statement: "You need standards-based IPsec/IKEv2 site-to-site tunnels or remote-access VPN integrated with Linux networking, certificates, RADIUS/EAP, and scriptable swanctl control."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "6.2.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:strongswan: versions.tracked_majors (source: https://github.com/strongswan/strongswan/releases).'
+    source_url: https://github.com/strongswan/strongswan/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact SPDX license expression and latest strongSwan release are not pinned here; check official source/licence files and release notes before redistribution or upgrades."
 spec:

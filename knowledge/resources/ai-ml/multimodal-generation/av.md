@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:ffmpeg
+    relation: integrates_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:numpy
+    relation: integrates_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pillow
+    relation: integrates_with
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists av version 19.1.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/av/json", "source_tier": "tier2_registry_advisory", "version_scope": "19.1.0", "observed_at": "2026-12-12"}
@@ -47,6 +59,24 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:av: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/PyAV-Org/PyAV).'
     source_url: https://github.com/PyAV-Org/PyAV
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:ffmpeg for tech:av: Official PyAV documentation homepage (clean Craft capture, https://pyav.basswood.io redirects to /docs/stable/) states: ''PyAV is a Pythonic binding for FFmpeg.'' and ''We aim to…'
+    source_url: https://pyav.basswood.io/docs/stable/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:numpy for tech:av: Official PyAV documentation homepage (clean Craft capture) states: ''It exposes a few transformations of that data, and helps you get your data to/from other packages (e.g. NumPy and…'
+    source_url: https://pyav.basswood.io/docs/stable/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:pillow for tech:av: Official PyAV documentation homepage (clean Craft capture) states: ''It exposes a few transformations of that data, and helps you get your data to/from other packages (e.g. NumPy…'
+    source_url: https://pyav.basswood.io/docs/stable/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://antinuous.com"
   documentation: null
-  repository: null
+  repository: https://github.com/api-evangelist/antinuous
   changelog: null
   pricing: "https://antinuous.com/pricing"
   security_advisories: null
@@ -104,6 +104,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:antinuous: links.repository (source: https://github.com/api-evangelist/antinuous).'
+    source_url: https://github.com/api-evangelist/antinuous
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact MCP/A2A authentication methods, API rate limits, and docs portal were not pinned here; check official docs before integrating."
   - "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."

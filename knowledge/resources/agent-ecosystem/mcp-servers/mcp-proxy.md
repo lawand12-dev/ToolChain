@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.11.8 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.11.8", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.11.8", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2024-12-29"}, {major: "2", status: "unknown", released_at: "2024-12-31"}, {major: "3", status: "unknown", released_at: "2025-05-21"}, {major: "4", status: "unknown", released_at: "2025-06-07"}, {major: "5", status: "unknown", released_at: "2025-06-10"}, {major: "6", status: "current", released_at: "2025-12-27"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A TypeScript SSE proxy for MCP servers that use stdio transport."
@@ -65,6 +65,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-server for tech:mcp-proxy: npm registry dependencies of mcp-proxy@6.11.8: @modelcontextprotocol/server ^2.4.0 (source: https://registry.npmjs.org/mcp-proxy).'
     source_url: https://registry.npmjs.org/mcp-proxy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:mcp-proxy: versions.tracked_majors (source: https://github.com/punkpeye/mcp-proxy/releases).'
+    source_url: https://github.com/punkpeye/mcp-proxy/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

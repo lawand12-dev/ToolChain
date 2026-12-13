@@ -35,7 +35,28 @@ versions:
   scheme: "semver"
   latest_stable: "6.10.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-05-23"
+    - major: '1'
+      status: unknown
+      released_at: "2015-10-27"
+    - major: '2'
+      status: unknown
+      released_at: "2018-09-18"
+    - major: '3'
+      status: unknown
+      released_at: "2021-09-01"
+    - major: '4'
+      status: unknown
+      released_at: "2022-07-20"
+    - major: '5'
+      status: unknown
+      released_at: "2023-06-29"
+    - major: '6'
+      status: current
+      released_at: "2025-01-16"
 fit:
   use_when:
     - {statement: "You want a self-hosted, language-agnostic pub/sub server with WebSocket, SSE, and HTTP-streaming transports.", evidence_ids: ["ev-002"]}
@@ -61,6 +82,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:centrifugo: links.documentation (source: https://github.com/centrifugal/centrifugo).'
     source_url: https://github.com/centrifugal/centrifugo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:centrifugo: versions.tracked_majors (source: https://github.com/centrifugal/centrifugo/releases).'
+    source_url: https://github.com/centrifugal/centrifugo/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

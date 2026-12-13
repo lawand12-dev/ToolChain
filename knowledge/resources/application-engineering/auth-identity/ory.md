@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "26.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-08-09"
+    - major: '1'
+      status: unknown
+      released_at: "2019-06-27"
+    - major: '2'
+      status: unknown
+      released_at: "2022-10-27"
+    - major: '25'
+      status: unknown
+      released_at: "2025-11-07"
+    - major: '26'
+      status: current
+      released_at: "2026-03-20"
 fit:
   use_when:
     - {statement: "You build OAuth2/OIDC login and consent flows with Hydra, identity/user flows with Kratos, and permissions with Keto.", evidence_ids: ["ev-002"]}
@@ -60,6 +75,12 @@ evidence:
   - {id: "ev-002", claim: "Official ORY Hydra repository and ORY documentation describe Hydra as an OpenID Certified OAuth2/OIDC server within the ORY identity stack.", source_url: "https://www.ory.sh/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms ory/hydra latest stable version 26.2.0 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/ory/hydra/releases/tag/v26.2.0","source_tier":"tier2_registry_advisory","version_scope":"26.2.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Spectrum from free OSS self-hosted Ory, to Ory Enterprise License for self-hosted production and Ory Network managed SaaS (a SaaS plan shown at $770/year), per official Ory pricing page. (accessed 2026-12-12).", "source_url": "https://www.ory.sh/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:ory: versions.tracked_majors (source: https://github.com/ory/hydra/releases).'
+    source_url: https://github.com/ory/hydra/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable versions per ORY component (Hydra/Kratos/Keto/Oathkeeper) were not verified in this revision."
   - "Stack-wide licensing per component and ORY Enterprise/Cloud pricing were not pinned in this revision; only Hydra Apache-2.0 is evidenced (ev-001)."

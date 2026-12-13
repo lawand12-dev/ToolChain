@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.24.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2020-01-29"
+    - major: '2'
+      status: current
+      released_at: "2024-08-22"
 fit:
   use_when:
     - {statement: "You build WebGL games or 3D web apps and want an in-browser editor plus a scriptable runtime engine.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "The playcanvas/engine repository distributes the PlayCanvas engine runtime under the MIT License.", source_url: "https://github.com/playcanvas/engine", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PlayCanvas developer documentation covers the engine, editor, entities and components, scripting, and publishing web builds.", source_url: "https://developer.playcanvas.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms playcanvas latest stable version 2.24.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/playcanvas","source_tier":"tier2_registry_advisory","version_scope":"2.24.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:playcanvas: versions.tracked_majors (source: https://github.com/playcanvas/engine/releases).'
+    source_url: https://github.com/playcanvas/engine/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable playcanvas engine version was not verified in this revision; check official PlayCanvas releases."
   - "Hosted editor pricing, seats, and publishing terms were not verified in this revision; check playcanvas.com plans."

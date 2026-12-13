@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "3.1.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2021-10-11"
 fit:
   use_when:
     - statement: "A release pipeline needs keyless signing of container images or blobs with transparent-log verification in CI/CD admission checks."
@@ -89,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.1.6"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sigstore: versions.tracked_majors (source: https://github.com/sigstore/sigstore/releases).'
+    source_url: https://github.com/sigstore/sigstore/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Cosign/Sigstore release was not pinned in this entry; check official releases before pinning in CI."
   - "Whether your registry supports Cosign signature/attestation storage needs per-registry verification."

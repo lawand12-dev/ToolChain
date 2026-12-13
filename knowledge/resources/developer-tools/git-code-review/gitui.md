@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.28.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-04-14"
 fit:
   use_when:
     - {statement: "You work in huge repositories where Electron Git GUIs stall and want a responsive keyboard-driven alternative.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "The official gitui-org/gitui repository publishes gitui under the MIT licence as a blazing-fast terminal UI for Git.", source_url: "https://github.com/gitui-org/gitui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The gitui README documents keybindings, installation, and features such as staging, branching, stashing, and submodules.", source_url: "https://github.com/gitui-org/gitui#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms gitui-org/gitui latest stable version 0.28.1 (accessed 2026-12-12).","source_url":"https://github.com/gitui-org/gitui/releases/tag/v0.28.1","source_tier":"tier2_registry_advisory","version_scope":"0.28.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:gitui: versions.tracked_majors (source: https://github.com/gitui-org/gitui/releases).'
+    source_url: https://github.com/gitui-org/gitui/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Keybindings are customisable via key_bindings.ron; shared team setups should pin both version and binding file."

@@ -54,7 +54,13 @@ versions:
   scheme: "major_minor"
   latest_stable: "0.65.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-10-23"
+    - major: '1'
+      status: unknown
+      released_at: "2024-10-23"
 fit:
   use_when:
     - statement: "Non-SQL users need dashboards and ad-hoc questions over your databases without a code-first metrics layer."
@@ -104,6 +110,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.65.9"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:metabase: versions.tracked_majors (source: https://github.com/metabase/metabase/releases).'
+    source_url: https://github.com/metabase/metabase/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Docs already reference v66 while the GitHub latest release seen was v0.65.9; confirm the current release before pinning a self-hosted version."
 spec:

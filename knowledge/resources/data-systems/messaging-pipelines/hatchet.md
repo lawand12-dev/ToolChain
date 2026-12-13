@@ -52,7 +52,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.123.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2026-02-26"
 fit:
   use_when:
     - statement: "Background tasks, AI-agent runs, ingestion pipelines, or webhook workflows need durable execution, retries, scheduling, rate limits, and replay."
@@ -106,6 +109,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.123.4"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:hatchet: versions.tracked_majors (source: https://github.com/hatchet-dev/hatchet/releases).'
+    source_url: https://github.com/hatchet-dev/hatchet/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact SDK package names/versions per language, migration semantics from Temporal/Celery, and Custom-plan region/SLA terms were not pinned here."
 spec:

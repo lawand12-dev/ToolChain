@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "6.44.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2023-10-24"
+    - major: '4'
+      status: unknown
+      released_at: "2023-08-30"
+    - major: '5'
+      status: unknown
+      released_at: "2024-05-09"
+    - major: '6'
+      status: current
+      released_at: "2026-01-28"
 fit:
   use_when:
     - {statement: "You want a Laravel CMS with flat-file or database storage, a control panel, and Antlers templates.", evidence_ids: ["ev-002"]}
@@ -60,6 +72,12 @@ evidence:
   - {id: "ev-002", claim: "Official Statamic documentation covers installation, collections, entries, the control panel, Antlers templating, and headless/API delivery.", source_url: "https://statamic.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms statamic/cms latest stable version 6.44.3 (accessed 2026-12-12).","source_url":"https://github.com/statamic/cms/releases/tag/v6.44.3","source_tier":"tier2_registry_advisory","version_scope":"6.44.3","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Pro licence is $349 USD per site including one year of updates ($99 USD/year for updates after that); free to use while in development, per official Statamic pricing page. (accessed 2026-12-12).", "source_url": "https://statamic.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:statamic: versions.tracked_majors (source: https://github.com/statamic/cms/releases).'
+    source_url: https://github.com/statamic/cms/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Statamic releases."
   - "Current Statamic production licensing tiers were not verified in this revision."

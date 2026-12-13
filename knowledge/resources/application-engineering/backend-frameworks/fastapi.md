@@ -209,57 +209,57 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: pydantic>=2.9.0 (source: https://pypi.org/pypi/fastapi/json).'
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
+    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares pydantic>=1.7.4,!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0 as a core dependency."
+    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: httpx<1.0.0,>=0.23.0; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
+    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares httpx >=0.23.0,<1.0.0 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: jinja2>=3.1.5; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
+    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares jinja2 >=3.1.5 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:python-multipart for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: python-multipart>=0.0.18; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
+    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares python-multipart >=0.0.18 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:email-validator for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: email-validator>=2.0.0; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
+    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares email-validator >=2.0.0 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: uvicorn[standard]>=0.12.0; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
+    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares uvicorn[standard] >=0.12.0 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: pydantic-settings>=2.0.0; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
+    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares pydantic-settings >=2.0.0 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:itsdangerous for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: itsdangerous>=1.1.0; extra == "all" (source: https://pypi.org/pypi/fastapi/json).'
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
+    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares itsdangerous >=1.1.0 under extra \"all\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: pyyaml>=5.3.1; extra == "all" (source: https://pypi.org/pypi/fastapi/json).'
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
+    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares pyyaml >=5.3.1 under extra \"all\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

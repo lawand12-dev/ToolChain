@@ -40,7 +40,40 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "26.3.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2015-10-26"
+    - major: '4'
+      status: unknown
+      released_at: "2017-02-20"
+    - major: '5'
+      status: unknown
+      released_at: "2018-03-05"
+    - major: '6'
+      status: unknown
+      released_at: "2019-03-10"
+    - major: '7'
+      status: unknown
+      released_at: "2020-03-02"
+    - major: '21'
+      status: unknown
+      released_at: "2021-02-28"
+    - major: '22'
+      status: unknown
+      released_at: "2022-03-06"
+    - major: '23'
+      status: unknown
+      released_at: "2023-03-05"
+    - major: '24'
+      status: unknown
+      released_at: "2024-03-09"
+    - major: '25'
+      status: unknown
+      released_at: "2025-03-02"
+    - major: '26'
+      status: current
+      released_at: "2026-03-01"
 fit:
   use_when:
     - {statement: "You need one free GUI that connects to many relational and NoSQL databases through JDBC or ODBC drivers.", evidence_ids: ["ev-002"]}
@@ -61,6 +94,12 @@ evidence:
   - {id: "ev-001", claim: "The official dbeaver/dbeaver repository publishes the Community Edition under the Apache License 2.0 terms.", source_url: "https://github.com/dbeaver/dbeaver", source_tier: "tier1_official_primary", version_scope: "Community Edition", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official DBeaver documentation/wiki covers connections, editors, drivers, ER diagrams, and data transfer features.", source_url: "https://github.com/dbeaver/dbeaver/wiki", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms dbeaver/dbeaver latest stable version 26.3.0 (accessed 2026-12-12).","source_url":"https://github.com/dbeaver/dbeaver/releases/tag/26.3.0","source_tier":"tier2_registry_advisory","version_scope":"26.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dbeaver: versions.tracked_majors (source: https://github.com/dbeaver/dbeaver/releases).'
+    source_url: https://github.com/dbeaver/dbeaver/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Community versus PRO driver and feature boundaries change over time; verify current terms before standardising on PRO features."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.17 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.0.17", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.0.17", lts: null, tracked_majors: [{major: "4", status: "unknown", released_at: "2018-08-13"}, {major: "5", status: "unknown", released_at: "2018-08-13"}, {major: "6", status: "unknown", released_at: "2024-09-28"}, {major: "7", status: "current", released_at: "2024-12-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Ignore is a manager and filter for .gitignore rules, the one used by eslint, gitbook and many others."
@@ -48,6 +48,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:ignore: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/kaelzhang/node-ignore).'
     source_url: https://github.com/kaelzhang/node-ignore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:ignore: versions.tracked_majors (source: https://github.com/kaelzhang/node-ignore/releases).'
+    source_url: https://github.com/kaelzhang/node-ignore/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

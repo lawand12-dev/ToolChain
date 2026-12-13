@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.5.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2020-02-25"
 fit:
   use_when:
     - {statement: "You build Go HTTP services and want Martini-style dependency injection with modular middleware services.", evidence_ids: ["ev-002"]}
@@ -61,6 +64,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:macaron: links.documentation (source: https://github.com/go-macaron/macaron).'
     source_url: https://github.com/go-macaron/macaron
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:macaron: versions.tracked_majors (source: https://github.com/go-macaron/macaron/releases).'
+    source_url: https://github.com/go-macaron/macaron/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

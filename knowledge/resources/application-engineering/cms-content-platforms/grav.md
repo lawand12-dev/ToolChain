@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.2.44"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2018-06-20"
+    - major: '2'
+      status: current
+      released_at: "2026-06-21"
 fit:
   use_when:
     - {statement: "You want a fast flat-file PHP site from Markdown pages and Twig templates without operating a database.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "Grav core is distributed under the MIT License in the getgrav/grav repository on GitHub.", source_url: "https://github.com/getgrav/grav", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Grav documentation at learn.getgrav.org covers installation, content pages, Twig templating, plugins, admin, and configuration.", source_url: "https://learn.getgrav.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms getgrav/grav latest stable version 2.2.44 (accessed 2026-12-12).","source_url":"https://github.com/getgrav/grav/releases/tag/2.2.44","source_tier":"tier2_registry_advisory","version_scope":"2.2.44","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:grav: versions.tracked_majors (source: https://github.com/getgrav/grav/releases).'
+    source_url: https://github.com/getgrav/grav/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Grav version was not verified in this revision; check the official Grav releases."
   - "Grav Premium pricing and plugin availability were not verified in this revision."

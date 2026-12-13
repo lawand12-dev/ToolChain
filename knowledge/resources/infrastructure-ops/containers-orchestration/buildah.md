@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.46.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-01-17"
+    - major: '1'
+      status: current
+      released_at: "2018-06-10"
 fit:
   use_when:
     - statement: "You need daemonless OCI image builds in CI or rootless environments without a Docker daemon, using Containerfiles/Dockerfiles."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.46.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:buildah: versions.tracked_majors (source: https://github.com/containers/buildah/releases).'
+    source_url: https://github.com/containers/buildah/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Buildah release number is not pinned here; check containers/buildah releases before pinning in CI images."
 spec:

@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "beautifulsoup4"}
 links:
   official_site: "https://www.crummy.com/software/BeautifulSoup/bs4/"
-  documentation: null
+  documentation: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
   repository: null
   changelog: null
   pricing: null
@@ -73,6 +73,12 @@ evidence:
   - id: ev-008
     claim: 'Staging draft evidence: relationship requires tech:lxml for tech:beautifulsoup4: PyPI requires_dist of beautifulsoup4@4.15.0: lxml; extra == "lxml" (source: https://pypi.org/pypi/beautifulsoup4/json).'
     source_url: https://pypi.org/pypi/beautifulsoup4/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:beautifulsoup4: links.documentation (source: https://www.crummy.com/software/BeautifulSoup/bs4/doc/).'
+    source_url: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

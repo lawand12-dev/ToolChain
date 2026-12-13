@@ -38,7 +38,19 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "2026.9.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '2023'
+      status: unknown
+      released_at: "2023-04-03"
+    - major: '2024'
+      status: unknown
+      released_at: "2024-01-09"
+    - major: '2025'
+      status: unknown
+      released_at: "2025-02-19"
+    - major: '2026'
+      status: current
+      released_at: "2026-01-19"
 fit:
   use_when:
     - {statement: "You want a fast local-first desktop API client for REST, GraphQL, and gRPC without cloud-workspace defaults.", evidence_ids: ["ev-002"]}
@@ -60,6 +72,12 @@ evidence:
   - {id: "ev-002", claim: "The official Yaak site describes the desktop API client, supported protocols, workspaces, and local-first workflow.", source_url: "https://github.com/mountain-loop/yaak", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms mountain-loop/yaak latest stable version 2026.9.1 and license MIT (accessed 2026-12-12).","source_url":"https://github.com/mountain-loop/yaak/releases/tag/v2026.9.1","source_tier":"tier2_registry_advisory","version_scope":"2026.9.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Source is MIT licensed and can be built/run free for personal and commercial use; prebuilt binaries are free for personal use, license required for commercial use, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/mountain-loop/yaak", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:yaak: versions.tracked_majors (source: https://github.com/mountain-loop/yaak/releases).'
+    source_url: https://github.com/mountain-loop/yaak/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check yaak.app downloads before citing one."
   - "Current free versus paid plan boundaries and licence terms were not verified as a pinned record on 2026-12-11."

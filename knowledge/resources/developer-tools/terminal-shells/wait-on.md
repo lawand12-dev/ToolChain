@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.5.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.5.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2016-11-09"}, {major: "2", status: "unknown", released_at: "2016-11-09"}, {major: "3", status: "unknown", released_at: "2018-09-02"}, {major: "4", status: "unknown", released_at: "2020-01-18"}, {major: "5", status: "unknown", released_at: "2020-05-05"}, {major: "6", status: "unknown", released_at: "2021-06-26"}, {major: "7", status: "unknown", released_at: "2022-12-19"}, {major: "8", status: "unknown", released_at: "2024-08-20"}, {major: "9", status: "current", released_at: "2025-09-16"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: wait-on is a cross platform command line utility and Node.js API which will wait for files, ports, sockets, and http(s) resources to become available."
@@ -85,6 +85,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:rxjs for tech:wait-on: npm registry dependencies of wait-on@9.5.1: rxjs ^7.8.2 (source: https://registry.npmjs.org/wait-on).'
     source_url: https://registry.npmjs.org/wait-on
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:wait-on: versions.tracked_majors (source: https://github.com/jeffbski/wait-on/releases).'
+    source_url: https://github.com/jeffbski/wait-on/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

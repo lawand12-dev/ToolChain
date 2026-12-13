@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.12.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-03-05"
 fit:
   use_when:
     - statement: "A repository contains shell scripts (CI helpers, installers, ops scripts) and wants quoting/bug pitfalls caught before runtime."
@@ -82,6 +85,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.12.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:shellcheck: versions.tracked_majors (source: https://github.com/koalaman/shellcheck/releases).'
+    source_url: https://github.com/koalaman/shellcheck/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable ShellCheck version was not pinned in this entry; check GitHub releases before pinning."
   - "Editor/CI integration details vary by platform and need local verification."

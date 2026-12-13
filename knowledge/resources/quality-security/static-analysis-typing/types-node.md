@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 26.6.12 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.6.12", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "26.6.12", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2019-09-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: TypeScript definitions for node."
@@ -48,6 +48,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:types-node: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/DefinitelyTyped/DefinitelyTyped).'
     source_url: https://github.com/DefinitelyTyped/DefinitelyTyped
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:types-node: versions.tracked_majors (source: https://github.com/DefinitelyTyped/DefinitelyTyped/releases).'
+    source_url: https://github.com/DefinitelyTyped/DefinitelyTyped/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

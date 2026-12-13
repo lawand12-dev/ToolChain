@@ -35,7 +35,25 @@ versions:
   scheme: "semver"
   latest_stable: "5.5.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-04-01"
+    - major: '1'
+      status: unknown
+      released_at: "2015-06-22"
+    - major: '2'
+      status: unknown
+      released_at: "2016-06-08"
+    - major: '3'
+      status: unknown
+      released_at: "2016-11-15"
+    - major: '4'
+      status: unknown
+      released_at: "2019-01-30"
+    - major: '5'
+      status: current
+      released_at: "2026-01-18"
 fit:
   use_when:
     - {statement: "You build Go HTTP services and want fast routing with middleware you plug in yourself.", evidence_ids: ["ev-002"]}
@@ -58,6 +76,12 @@ evidence:
   - {id: "ev-001", claim: "Echo is distributed under the MIT License in the labstack/echo repository on GitHub.", source_url: "https://github.com/labstack/echo/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Echo quick-start documentation covers routing, handlers, middleware, and starting a server.", source_url: "https://echo.labstack.com/docs/quick-start", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms labstack/echo latest stable version 5.5.0 (accessed 2026-12-12).","source_url":"https://github.com/labstack/echo/releases/tag/v5.5.0","source_tier":"tier2_registry_advisory","version_scope":"5.5.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:echo: versions.tracked_majors (source: https://github.com/labstack/echo/releases).'
+    source_url: https://github.com/labstack/echo/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Echo releases."
 spec:

@@ -149,11 +149,11 @@ evidence:
   version_scope: 1.x
   observed_at: '2026-12-11'
 - id: ev-004
-  claim: npm registry lists chrome-devtools-mcp latest dist-tag 1.16.0 with Apache-2.0 license.
-  source_url: https://www.npmjs.com/package/chrome-devtools-mcp
-  source_tier: tier2_registry_advisory
+  claim: "Official ChromeDevTools/chrome-devtools-mcp GitHub releases list \"chrome-devtools-mcp: v1.16.0 Latest\"; repo LICENSE states it \"is licensed under the Apache License 2.0\"."
+  source_url: https://github.com/ChromeDevTools/chrome-devtools-mcp/releases
+  source_tier: tier1_official_primary
   version_scope: 1.16.0
-  observed_at: '2026-12-11'
+  observed_at: '2026-12-13'
 - id: ev-005
   claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
   source_url: https://www.npmjs.com/package/chrome-devtools-mcp

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "TLA+ tools are maintained steadily by the community, with model checking centred on the TLC checker."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "major_minor", "latest_stable": "1.7.4", "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "1.7.4", "lts": null, "tracked_majors": [{major: "1", status: "current", released_at: "2017-04-17"}]}
 fit:
   use_when:
     - statement: "You design concurrent or distributed algorithms and need a model checker to explore safety and liveness before implementation."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "The TLA+ site by Leslie Lamport presents TLA+ for specifying and reasoning about concurrent and distributed systems, with TLC model checking.", "source_url": "https://lamport.azurewebsites.net/tla/tla.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "GitHub repository license metadata lists MIT for this project (accessed 2026-12-12).", "source_url": "https://github.com/tlaplus/tlaplus", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 1.7.4 confirmed via Official TLA+ GitHub releases: 'The Xenophanes release' (tag v1.7.4) marked Latest. The newer v1.8.0 'Clarke release' (11 Dec) and the rolling build are both labelled Pre-release on the same page. (accessed…", "source_url": "https://github.com/tlaplus/tlaplus/releases", "source_tier": "tier1_official_primary", "version_scope": "1.7.4", "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:tlaplus: versions.tracked_majors (source: https://github.com/tlaplus/tlaplus/releases).'
+    source_url: https://github.com/tlaplus/tlaplus/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "No single SPDX identifier was recorded in this record; confirm the licence terms of your pinned TLA+ tools release."
   - "The state-space size your design specification needs TLC to explore was not recorded; large models may not finish checking."

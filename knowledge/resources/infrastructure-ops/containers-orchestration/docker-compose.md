@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "5.8.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-03-03"
+    - major: '1'
+      status: unknown
+      released_at: "2014-10-16"
+    - major: '2'
+      status: unknown
+      released_at: "2021-09-28"
+    - major: '5'
+      status: current
+      released_at: "2025-12-02"
 fit:
   use_when:
     - {statement: "You need to run a multi-service app (app plus database or cache) locally or in CI from one declarative compose.yaml.", evidence_ids: ["ev-002"]}
@@ -68,6 +80,12 @@ evidence:
   - {id: "ev-001", claim: "The docker/compose repository publishes Docker Compose under the Apache-2.0 licence.", source_url: "https://github.com/docker/compose", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Compose documentation covers compose.yaml service definitions and the docker compose up/down/logs/ps lifecycle commands.", source_url: "https://docs.docker.com/compose/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms docker/compose latest stable version 5.8.1 (accessed 2026-12-12).","source_url":"https://github.com/docker/compose/releases/tag/v5.8.1","source_tier":"tier2_registry_advisory","version_scope":"5.8.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:docker-compose: versions.tracked_majors (source: https://github.com/docker/compose/releases).'
+    source_url: https://github.com/docker/compose/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Compose release was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Profile, override-file, and Compose Spec feature behaviour varies by plugin version; pin the version in CI."

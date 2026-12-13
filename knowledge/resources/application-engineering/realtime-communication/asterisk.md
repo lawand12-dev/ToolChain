@@ -35,7 +35,31 @@ versions:
   scheme: "semver"
   latest_stable: "24.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '16'
+      status: unknown
+      released_at: "2023-07-07"
+    - major: '18'
+      status: unknown
+      released_at: "2023-05-23"
+    - major: '19'
+      status: unknown
+      released_at: "2023-07-07"
+    - major: '20'
+      status: unknown
+      released_at: "2023-05-23"
+    - major: '21'
+      status: unknown
+      released_at: "2023-10-18"
+    - major: '22'
+      status: unknown
+      released_at: "2024-10-17"
+    - major: '23'
+      status: unknown
+      released_at: "2025-10-15"
+    - major: '24'
+      status: current
+      released_at: "2026-11-05"
 fit:
   use_when:
     - {statement: "You build PBX or communications applications with dialplans, channels, queues, and SIP/WebRTC/PSTN bridges.", evidence_ids: ["ev-002"]}
@@ -58,6 +82,12 @@ evidence:
   - {id: "ev-001", claim: "Asterisk is distributed under GPL version 2 per the LICENSE file in asterisk/asterisk, with alternative licenses available from Sangoma.", source_url: "https://github.com/asterisk/asterisk/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Asterisk site and documentation describe Asterisk as a free and open-source framework for building communications applications, sponsored by Sangoma.", source_url: "https://docs.asterisk.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 24.0.0 confirmed via Official Asterisk downloads server: 'Change Log for Release asterisk-24.0.0' with tarball asterisk-24.0.0.tar.gz (newest mainline); LTS line is at 22.12.0 and the 21/20 lines at 21.12.3/20.22.0 in the same index.…", "source_url": "https://downloads.asterisk.org/pub/telephony/asterisk/ChangeLog-24-current.md", "source_tier": "tier1_official_primary", "version_scope": "24.0.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:asterisk: versions.tracked_majors (source: https://github.com/asterisk/asterisk/releases).'
+    source_url: https://github.com/asterisk/asterisk/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Asterisk releases."
   - "Certified Asterisk versus community Asterisk support boundaries were not pinned in this revision."

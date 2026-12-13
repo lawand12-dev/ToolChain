@@ -5804,6 +5804,15 @@
     "outgoing": [],
     "incoming": [
       {
+        "source_id": "resource:openid-connect-specification",
+        "target_id": "resource:oauth-2-specification",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:authlib",
         "target_id": "resource:oauth-2-specification",
         "relation": "works_with",
@@ -6085,7 +6094,16 @@
     "incoming": []
   },
   "resource:openid-connect-specification": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "resource:oauth-2-specification",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "resource:opentelemetry-demo": {
@@ -19010,7 +19028,32 @@
     ]
   },
   "tech:av": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:ffmpeg",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:numpy",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:pillow",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:audiocraft",
@@ -24189,7 +24232,16 @@
     ]
   },
   "tech:blinker": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:flask",
@@ -26937,6 +26989,15 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:crossws",
+        "target_id": "tech:bun",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -34190,6 +34251,15 @@
         ]
       },
       {
+        "source_id": "tech:crossws",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:hono",
         "target_id": "tech:cloudflare-workers",
         "relation": "works_with",
@@ -37091,7 +37161,48 @@
     ]
   },
   "tech:composer": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:php",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:git",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:mercurial",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:perforce",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:svn",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:composio": {
@@ -39409,7 +39520,16 @@
     ]
   },
   "tech:coverage": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:aiosqlite",
@@ -41122,7 +41242,32 @@
     "incoming": []
   },
   "tech:crossws": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bun",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:nitropack",
@@ -41604,7 +41749,16 @@
     "incoming": []
   },
   "tech:csv-parse": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:apostrophe",
@@ -42842,7 +42996,24 @@
     ]
   },
   "tech:cython": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:numpy",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:setuptools",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:coqui-tts",
@@ -61904,6 +62075,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:av",
+        "target_id": "tech:ffmpeg",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:rsync",
         "target_id": "tech:ffmpeg",
         "relation": "works_with",
@@ -68580,6 +68760,15 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:composer",
+        "target_id": "tech:git",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -102904,6 +103093,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:composer",
+        "target_id": "tech:mercurial",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:svn",
         "target_id": "tech:mercurial",
         "relation": "alternative_to",
@@ -113672,6 +113870,24 @@
         ]
       },
       {
+        "source_id": "tech:crossws",
+        "target_id": "tech:nodejs",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:csv-parse",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:cypress",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -115662,6 +115878,15 @@
         ]
       },
       {
+        "source_id": "tech:av",
+        "target_id": "tech:numpy",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:awswrangler",
         "target_id": "tech:numpy",
         "relation": "requires",
@@ -115812,6 +116037,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:cython",
+        "target_id": "tech:numpy",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -128658,7 +128892,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:composer",
+        "target_id": "tech:perforce",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ]
   },
   "tech:perl": {
     "outgoing": [
@@ -129451,6 +129695,15 @@
         "conditions": "CodeIgniter 4 applications are PHP applications installed with Composer.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:composer",
+        "target_id": "tech:php",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -130431,6 +130684,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-026"
+        ]
+      },
+      {
+        "source_id": "tech:av",
+        "target_id": "tech:pillow",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -145095,6 +145357,15 @@
         ]
       },
       {
+        "source_id": "tech:blinker",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:bottle",
         "target_id": "tech:python",
         "relation": "requires",
@@ -145148,6 +145419,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:coverage",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -164204,6 +164484,15 @@
         ]
       },
       {
+        "source_id": "tech:cython",
+        "target_id": "tech:setuptools",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:deepeval",
         "target_id": "tech:setuptools",
         "relation": "requires",
@@ -173485,7 +173774,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:composer",
+        "target_id": "tech:svn",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ]
   },
   "tech:swagger": {
     "outgoing": [

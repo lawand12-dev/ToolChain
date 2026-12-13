@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.6.8 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.6.8", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.6.8", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2015-06-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Simplifies creation of HTML files to serve your webpack bundles."
@@ -65,6 +65,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:tapable for tech:html-webpack-plugin: npm registry dependencies of html-webpack-plugin@5.6.8: tapable ^2.0.0 (source: https://registry.npmjs.org/html-webpack-plugin).'
     source_url: https://registry.npmjs.org/html-webpack-plugin
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:html-webpack-plugin: versions.tracked_majors (source: https://github.com/jantimon/html-webpack-plugin/releases).'
+    source_url: https://github.com/jantimon/html-webpack-plugin/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

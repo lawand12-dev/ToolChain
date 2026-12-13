@@ -1,0 +1,4143 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "GitHub API (api.github.com)",
+  "generated_by": "scripts/draft-github-tracked.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 200,
+    "selected": 200,
+    "succeeded": 131,
+    "failed": 69,
+    "stopped_early_rate_limit": false,
+    "drafted": {
+      "versions_latest_stable": 0,
+      "versions_tracked_majors": 131
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 200,
+      "selected": 200,
+      "succeeded": 131,
+      "failed": 69,
+      "stopped_early_rate_limit": false,
+      "drafted": {
+        "versions_latest_stable": 0,
+        "versions_tracked_majors": 131
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:argo-cd",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/argoproj/argo-cd/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2023-08-07"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2025-05-06"
+            }
+          ],
+          "evidence_note": "GitHub releases of argoproj/argo-cd: 300 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:asterisk",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/asterisk/asterisk/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "16",
+              "status": "unknown",
+              "released_at": "2023-07-07"
+            },
+            {
+              "major": "18",
+              "status": "unknown",
+              "released_at": "2023-05-23"
+            },
+            {
+              "major": "19",
+              "status": "unknown",
+              "released_at": "2023-07-07"
+            },
+            {
+              "major": "20",
+              "status": "unknown",
+              "released_at": "2023-05-23"
+            },
+            {
+              "major": "21",
+              "status": "unknown",
+              "released_at": "2023-10-18"
+            },
+            {
+              "major": "22",
+              "status": "unknown",
+              "released_at": "2024-10-17"
+            },
+            {
+              "major": "23",
+              "status": "unknown",
+              "released_at": "2025-10-15"
+            },
+            {
+              "major": "24",
+              "status": "current",
+              "released_at": "2026-11-05"
+            }
+          ],
+          "evidence_note": "GitHub releases of asterisk/asterisk: 261 releases, 8 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:async-std",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/async-std/async-std/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2019-09-12"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2019-11-11"
+            }
+          ],
+          "evidence_note": "GitHub releases of async-std/async-std: 26 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aws-sam",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/aws/serverless-application-model/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2017-02-17"
+            }
+          ],
+          "evidence_note": "GitHub releases of aws/serverless-application-model: 126 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:beam",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/apache/beam/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2019-08-22"
+            }
+          ],
+          "evidence_note": "GitHub releases of apache/beam: 63 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:beego",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/beego/beego/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2017-05-19"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2020-12-14"
+            }
+          ],
+          "evidence_note": "GitHub releases of beego/beego: 44 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:buildah",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/containers/buildah/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2018-01-17"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2018-06-10"
+            }
+          ],
+          "evidence_note": "GitHub releases of containers/buildah: 225 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cakephp",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/cakephp/cakephp/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2017-03-01"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2017-03-10"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2019-12-16"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2023-09-10"
+            }
+          ],
+          "evidence_note": "GitHub releases of cakephp/cakephp: 300 releases, 4 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:centrifugo",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/centrifugal/centrifugo/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2015-05-23"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2015-10-27"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2018-09-18"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2021-09-01"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2022-07-20"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2023-06-29"
+            },
+            {
+              "major": "6",
+              "status": "current",
+              "released_at": "2025-01-16"
+            }
+          ],
+          "evidence_note": "GitHub releases of centrifugal/centrifugo: 166 releases, 7 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:chaos-mesh",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-04-26"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2020-09-25"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2021-07-23"
+            }
+          ],
+          "evidence_note": "GitHub releases of chaos-mesh/chaos-mesh: 88 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:chapel",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/chapel-lang/chapel/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2014-10-02"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2024-03-21"
+            }
+          ],
+          "evidence_note": "GitHub releases of chapel-lang/chapel: 42 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:checkov",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/bridgecrewio/checkov/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2024-03-21"
+            }
+          ],
+          "evidence_note": "GitHub releases of bridgecrewio/checkov: 300 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:chocolatey",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/chocolatey/choco/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2022-01-19"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2022-03-18"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2023-05-30"
+            }
+          ],
+          "evidence_note": "GitHub releases of chocolatey/choco: 51 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:civetweb",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/civetweb/civetweb/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2014-06-27"
+            }
+          ],
+          "evidence_note": "GitHub releases of civetweb/civetweb: 12 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:codeigniter",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/codeigniter4/CodeIgniter4/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2020-02-24"
+            }
+          ],
+          "evidence_note": "GitHub releases of codeigniter4/CodeIgniter4: 83 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:compose-multiplatform",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/JetBrains/compose-multiplatform/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2021-12-01"
+            }
+          ],
+          "evidence_note": "GitHub releases of JetBrains/compose-multiplatform: 300 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:coq",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/coq/coq/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2017-08-18"
+            },
+            {
+              "major": "9",
+              "status": "current",
+              "released_at": "2025-03-12"
+            }
+          ],
+          "evidence_note": "GitHub releases of coq/coq: 72 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:dafny",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/dafny-lang/dafny/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-06-18"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2017-09-22"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2021-02-03"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2023-03-03"
+            }
+          ],
+          "evidence_note": "GitHub releases of dafny-lang/dafny: 52 releases, 4 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:dbeaver",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/dbeaver/dbeaver/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2015-10-26"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2017-02-20"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2018-03-05"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2019-03-10"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2020-03-02"
+            },
+            {
+              "major": "21",
+              "status": "unknown",
+              "released_at": "2021-02-28"
+            },
+            {
+              "major": "22",
+              "status": "unknown",
+              "released_at": "2022-03-06"
+            },
+            {
+              "major": "23",
+              "status": "unknown",
+              "released_at": "2023-03-05"
+            },
+            {
+              "major": "24",
+              "status": "unknown",
+              "released_at": "2024-03-09"
+            },
+            {
+              "major": "25",
+              "status": "unknown",
+              "released_at": "2025-03-02"
+            },
+            {
+              "major": "26",
+              "status": "current",
+              "released_at": "2026-03-01"
+            }
+          ],
+          "evidence_note": "GitHub releases of dbeaver/dbeaver: 262 releases, 11 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:defold",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/defold/defold/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2020-04-20"
+            }
+          ],
+          "evidence_note": "GitHub releases of defold/defold: 219 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:delta-lake",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/delta-io/delta/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2019-06-19"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2021-05-24"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2022-07-20"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2023-10-17"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2025-06-09"
+            }
+          ],
+          "evidence_note": "GitHub releases of delta-io/delta: 40 releases, 5 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:directus",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/directus/directus/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2019-12-12"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2021-11-05"
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2023-04-26"
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": "2024-08-06"
+            },
+            {
+              "major": "12",
+              "status": "current",
+              "released_at": "2026-06-10"
+            }
+          ],
+          "evidence_note": "GitHub releases of directus/directus: 300 releases, 5 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:docker-compose",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/docker/compose/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2014-03-03"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2014-10-16"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2021-09-28"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2025-12-02"
+            }
+          ],
+          "evidence_note": "GitHub releases of docker/compose: 292 releases, 4 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:doris",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/apache/doris/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2021-05-26"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2024-03-11"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2025-06-16"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2026-03-31"
+            }
+          ],
+          "evidence_note": "GitHub releases of apache/doris: 94 releases, 4 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:dropwizard",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/dropwizard/dropwizard/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2015-03-06"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-07-27"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2019-12-10"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2023-03-30"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2023-03-30"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2025-09-16"
+            }
+          ],
+          "evidence_note": "GitHub releases of dropwizard/dropwizard: 193 releases, 6 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:duktape",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/svaarala/duktape/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2014-10-17"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2014-10-26"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2017-01-02"
+            }
+          ],
+          "evidence_note": "GitHub releases of svaarala/duktape: 54 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:echo",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/labstack/echo/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2015-04-01"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2015-06-22"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2016-06-08"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2016-11-15"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2019-01-30"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2026-01-18"
+            }
+          ],
+          "evidence_note": "GitHub releases of labstack/echo: 142 releases, 6 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:elysia",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/elysiajs/elysia/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2022-12-24"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2024-03-16"
+            }
+          ],
+          "evidence_note": "GitHub releases of elysiajs/elysia: 109 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:esp-idf",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/espressif/esp-idf/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2016-09-30"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-12-02"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2017-04-06"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2018-04-24"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-02-11"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2022-12-02"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2026-03-20"
+            }
+          ],
+          "evidence_note": "GitHub releases of espressif/esp-idf: 168 releases, 7 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:exllamav2",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/turboderp/exllamav2/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2023-09-26"
+            }
+          ],
+          "evidence_note": "GitHub releases of turboderp/exllamav2: 43 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ffuf",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ffuf/ffuf/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2018-11-08"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2020-01-29"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2023-02-06"
+            }
+          ],
+          "evidence_note": "GitHub releases of ffuf/ffuf: 28 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fiber",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/gofiber/fiber/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2020-02-22"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-09-14"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2026-02-02"
+            }
+          ],
+          "evidence_note": "GitHub releases of gofiber/fiber: 146 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:firebird",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/FirebirdSQL/firebird/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2021-11-17"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2021-06-01"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2024-01-11"
+            }
+          ],
+          "evidence_note": "GitHub releases of FirebirdSQL/firebird: 39 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:flagsmith",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Flagsmith/flagsmith/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2024-03-08"
+            }
+          ],
+          "evidence_note": "GitHub releases of Flagsmith/flagsmith: 300 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fluxcd",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/fluxcd/flux2/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-06-25"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2023-07-05"
+            }
+          ],
+          "evidence_note": "GitHub releases of fluxcd/flux2: 219 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:freertos",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/FreeRTOS/FreeRTOS-Kernel/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2020-11-10"
+            },
+            {
+              "major": "11",
+              "status": "current",
+              "released_at": "2023-12-18"
+            }
+          ],
+          "evidence_note": "GitHub releases of FreeRTOS/FreeRTOS-Kernel: 23 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:freeswitch",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/signalwire/freeswitch/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2019-12-31"
+            }
+          ],
+          "evidence_note": "GitHub releases of signalwire/freeswitch: 17 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fzf",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/junegunn/fzf/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2020-10-27"
+            }
+          ],
+          "evidence_note": "GitHub releases of junegunn/fzf: 87 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:gh-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/cli/cli/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-01-14"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2020-09-16"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2021-08-24"
+            }
+          ],
+          "evidence_note": "GitHub releases of cli/cli: 215 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ghost",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/TryGhost/Ghost/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2023-11-13"
+            },
+            {
+              "major": "6",
+              "status": "current",
+              "released_at": "2025-08-04"
+            }
+          ],
+          "evidence_note": "GitHub releases of TryGhost/Ghost: 300 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:github-actions",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/actions/runner/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2019-10-05"
+            }
+          ],
+          "evidence_note": "GitHub releases of actions/runner: 150 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:gitleaks",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/gitleaks/gitleaks/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2018-02-06"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2018-07-21"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2019-04-17"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2019-11-15"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-02-27"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2020-07-24"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2020-08-12"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2020-12-02"
+            },
+            {
+              "major": "8",
+              "status": "current",
+              "released_at": "2021-11-22"
+            }
+          ],
+          "evidence_note": "GitHub releases of gitleaks/gitleaks: 190 releases, 9 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:glommio",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/DataDog/glommio/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2021-07-15"
+            }
+          ],
+          "evidence_note": "GitHub releases of DataDog/glommio: 6 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:grav",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/getgrav/grav/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2018-06-20"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2026-06-21"
+            }
+          ],
+          "evidence_note": "GitHub releases of getgrav/grav: 300 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hatchet",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/hatchet-dev/hatchet/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2026-02-26"
+            }
+          ],
+          "evidence_note": "GitHub releases of hatchet-dev/hatchet: 300 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:helidon",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/oracle/helidon/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2018-09-15"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2019-02-14"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-06-25"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2022-07-26"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2023-10-24"
+            },
+            {
+              "major": "27",
+              "status": "current",
+              "released_at": "2026-09-22"
+            }
+          ],
+          "evidence_note": "GitHub releases of oracle/helidon: 158 releases, 6 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:helm",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/helm/helm/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-03-11"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2016-11-17"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2019-11-13"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2025-11-12"
+            }
+          ],
+          "evidence_note": "GitHub releases of helm/helm: 260 releases, 4 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hibernate",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/hibernate/hibernate-orm/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2015-10-28"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2023-10-05"
+            },
+            {
+              "major": "7",
+              "status": "current",
+              "released_at": "2025-05-19"
+            }
+          ],
+          "evidence_note": "GitHub releases of hibernate/hibernate-orm: 258 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hugo",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/gohugoio/hugo/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2019-08-17"
+            }
+          ],
+          "evidence_note": "GitHub releases of gohugoio/hugo: 300 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hummingbird",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/hummingbird-project/hummingbird/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2021-02-01"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2023-02-08"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2024-09-12"
+            }
+          ],
+          "evidence_note": "GitHub releases of hummingbird-project/hummingbird: 127 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ipxe",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ipxe/ipxe/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2026-03-06"
+            }
+          ],
+          "evidence_note": "GitHub releases of ipxe/ipxe: 1 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jazzer",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/CodeIntelligenceTesting/jazzer/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2021-02-09"
+            }
+          ],
+          "evidence_note": "GitHub releases of CodeIntelligenceTesting/jazzer: 32 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:k6",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/grafana/k6/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2017-01-18"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2025-05-06"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2026-05-11"
+            }
+          ],
+          "evidence_note": "GitHub releases of grafana/k6: 97 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:k9s",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/derailed/k9s/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2019-02-02"
+            }
+          ],
+          "evidence_note": "GitHub releases of derailed/k9s: 259 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:kind",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/kubernetes-sigs/kind/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2018-11-29"
+            }
+          ],
+          "evidence_note": "GitHub releases of kubernetes-sigs/kind: 39 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:kitura",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Kitura/Kitura/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2016-02-22"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-09-22"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2017-10-27"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2022-09-18"
+            }
+          ],
+          "evidence_note": "GitHub releases of Kitura/Kitura: 45 releases, 4 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:koa",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/koajs/koa/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2025-02-12"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2025-04-28"
+            }
+          ],
+          "evidence_note": "GitHub releases of koajs/koa: 19 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:lens",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/lensapp/lens/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2020-03-29"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-12-07"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2021-06-29"
+            },
+            {
+              "major": "6",
+              "status": "current",
+              "released_at": "2022-07-28"
+            }
+          ],
+          "evidence_note": "GitHub releases of lensapp/lens: 300 releases, 4 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:leveldb",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/google/leveldb/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2014-09-15"
+            }
+          ],
+          "evidence_note": "GitHub releases of google/leveldb: 21 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:lightdash",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/lightdash/lightdash/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2026-11-25"
+            }
+          ],
+          "evidence_note": "GitHub releases of lightdash/lightdash: 300 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:livekit",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/livekit/livekit/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2021-04-16"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2022-05-18"
+            }
+          ],
+          "evidence_note": "GitHub releases of livekit/livekit: 91 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:localai",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mudler/LocalAI/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2023-05-23"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2023-12-04"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2025-06-19"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2026-03-14"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2026-11-18"
+            }
+          ],
+          "evidence_note": "GitHub releases of mudler/LocalAI: 144 releases, 5 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:logseq",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/logseq/logseq/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-10-01"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2026-07-13"
+            }
+          ],
+          "evidence_note": "GitHub releases of logseq/logseq: 156 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:love2d",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/love2d/love/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-01-12"
+            },
+            {
+              "major": "11",
+              "status": "current",
+              "released_at": "2020-01-12"
+            }
+          ],
+          "evidence_note": "GitHub releases of love2d/love: 17 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:lua",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/lua/lua/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2020-11-27"
+            }
+          ],
+          "evidence_note": "GitHub releases of lua/lua: 9 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:macaron",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/go-macaron/macaron/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2020-02-25"
+            }
+          ],
+          "evidence_note": "GitHub releases of go-macaron/macaron: 8 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:martini",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/go-martini/martini/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2013-12-05"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2014-05-19"
+            }
+          ],
+          "evidence_note": "GitHub releases of go-martini/martini: 3 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:materialize",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/MaterializeInc/materialize/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-02-13"
+            },
+            {
+              "major": "26",
+              "status": "current",
+              "released_at": "2026-06-11"
+            }
+          ],
+          "evidence_note": "GitHub releases of MaterializeInc/materialize: 184 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:medusa",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/medusajs/medusa/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2022-08-29"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2024-10-23"
+            }
+          ],
+          "evidence_note": "GitHub releases of medusajs/medusa: 179 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:memgraph",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/memgraph/memgraph/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2021-10-06"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2025-01-29"
+            }
+          ],
+          "evidence_note": "GitHub releases of memgraph/memgraph: 67 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:meson",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mesonbuild/meson/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2014-06-15"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2022-12-23"
+            }
+          ],
+          "evidence_note": "GitHub releases of mesonbuild/meson: 193 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:metabase",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/metabase/metabase/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2024-10-23"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2024-10-23"
+            }
+          ],
+          "evidence_note": "GitHub releases of metabase/metabase: 300 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:moleculer",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/moleculerjs/moleculer/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2017-03-31"
+            }
+          ],
+          "evidence_note": "GitHub releases of moleculerjs/moleculer: 90 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mongodb-compass",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mongodb-js/compass/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2022-07-25"
+            }
+          ],
+          "evidence_note": "GitHub releases of mongodb-js/compass: 300 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mongoose-c",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/cesanta/mongoose/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2015-11-29"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2015-11-29"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2015-09-21"
+            },
+            {
+              "major": "7",
+              "status": "current",
+              "released_at": "2020-12-12"
+            }
+          ],
+          "evidence_note": "GitHub releases of cesanta/mongoose: 53 releases, 4 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:neo4j",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/neo4j/neo4j/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2013-09-01"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2014-02-03"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2016-10-22"
+            }
+          ],
+          "evidence_note": "GitHub releases of neo4j/neo4j: 72 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:nikto",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sullo/nikto/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2023-12-03"
+            }
+          ],
+          "evidence_note": "GitHub releases of sullo/nikto: 3 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ninja",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ninja-build/ninja/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2013-09-12"
+            }
+          ],
+          "evidence_note": "GitHub releases of ninja-build/ninja: 28 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:notte",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/nottelabs/notte/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2024-12-31"
+            }
+          ],
+          "evidence_note": "GitHub releases of nottelabs/notte: 139 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ollama",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ollama/ollama/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2023-07-08"
+            }
+          ],
+          "evidence_note": "GitHub releases of ollama/ollama: 280 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:onlook",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/onlook-dev/onlook/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2024-07-20"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2026-11-19"
+            }
+          ],
+          "evidence_note": "GitHub releases of onlook-dev/onlook: 149 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:openbmc",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/openbmc/openbmc/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2015-12-04"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-06-20"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2021-02-19"
+            }
+          ],
+          "evidence_note": "GitHub releases of openbmc/openbmc: 24 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:openssf-scorecard",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ossf/scorecard/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2020-12-08"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2021-06-29"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2021-10-08"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2022-01-13"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2024-07-19"
+            }
+          ],
+          "evidence_note": "GitHub releases of ossf/scorecard: 50 releases, 5 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:orc",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/apache/orc/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2022-02-10"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2024-03-08"
+            }
+          ],
+          "evidence_note": "GitHub releases of apache/orc: 53 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:paradedb",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/paradedb/paradedb/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2023-07-16"
+            }
+          ],
+          "evidence_note": "GitHub releases of paradedb/paradedb: 268 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:payload",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/payloadcms/payload/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2024-04-26"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2024-11-19"
+            }
+          ],
+          "evidence_note": "GitHub releases of payloadcms/payload: 300 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:phpstan",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/phpstan/phpstan/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2021-07-10"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2021-11-01"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2024-11-11"
+            }
+          ],
+          "evidence_note": "GitHub releases of phpstan/phpstan: 300 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:platformio",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/platformio/platformio-core/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2014-06-15"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2015-02-27"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2015-05-22"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2016-09-08"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2019-07-10"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2020-09-03"
+            },
+            {
+              "major": "6",
+              "status": "current",
+              "released_at": "2022-05-16"
+            }
+          ],
+          "evidence_note": "GitHub releases of platformio/platformio-core: 135 releases, 7 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:presto",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/prestodb/presto/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2025-08-27"
+            }
+          ],
+          "evidence_note": "GitHub releases of prestodb/presto: 19 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:prowler",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/prowler-cloud/prowler/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2017-06-15"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2018-11-27"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2022-12-21"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2024-04-04"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2024-12-03"
+            }
+          ],
+          "evidence_note": "GitHub releases of prowler-cloud/prowler: 235 releases, 5 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:psalm",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/vimeo/psalm/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2020-05-11"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-10-20"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2022-11-30"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2025-01-26"
+            },
+            {
+              "major": "7",
+              "status": "current",
+              "released_at": "2026-11-02"
+            }
+          ],
+          "evidence_note": "GitHub releases of vimeo/psalm: 300 releases, 5 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:radare2",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/radareorg/radare2/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2013-11-11"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-11-09"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2017-10-10"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2018-10-15"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2019-10-28"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2020-12-21"
+            },
+            {
+              "major": "6",
+              "status": "current",
+              "released_at": "2025-07-30"
+            }
+          ],
+          "evidence_note": "GitHub releases of radareorg/radare2: 109 releases, 7 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ravendb",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ravendb/ravendb/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2023-08-01"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2023-10-02"
+            },
+            {
+              "major": "7",
+              "status": "current",
+              "released_at": "2025-02-04"
+            }
+          ],
+          "evidence_note": "GitHub releases of ravendb/ravendb: 101 releases, 3 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:redis-insight",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/redis/RedisInsight/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2022-03-23"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2025-12-04"
+            }
+          ],
+          "evidence_note": "GitHub releases of redis/RedisInsight: 52 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:revel",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/revel/revel/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2013-09-16"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2020-07-12"
+            }
+          ],
+          "evidence_note": "GitHub releases of revel/revel: 24 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:risingwave",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/risingwavelabs/risingwave/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2022-02-25"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2023-07-12"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2024-09-26"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2026-06-11"
+            }
+          ],
+          "evidence_note": "GitHub releases of risingwavelabs/risingwave: 131 releases, 4 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rocksdb",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/facebook/rocksdb/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2015-04-03"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2015-10-21"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2017-01-06"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2019-04-16"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2022-03-12"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2023-03-18"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2024-03-19"
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2025-03-31"
+            },
+            {
+              "major": "11",
+              "status": "current",
+              "released_at": "2026-04-07"
+            }
+          ],
+          "evidence_note": "GitHub releases of facebook/rocksdb: 220 releases, 9 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rolldown",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/rolldown/rolldown/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2024-04-01"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-05-07"
+            }
+          ],
+          "evidence_note": "GitHub releases of rolldown/rolldown: 128 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rsync",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/RsyncProject/rsync/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2025-01-14"
+            }
+          ],
+          "evidence_note": "GitHub releases of RsyncProject/rsync: 9 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rust",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/rust-lang/rust/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-09-10"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2020-09-10"
+            }
+          ],
+          "evidence_note": "GitHub releases of rust-lang/rust: 159 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:saleor",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/saleor/saleor/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2024-12-02"
+            }
+          ],
+          "evidence_note": "GitHub releases of saleor/saleor: 300 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sanic",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sanic-org/sanic/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2016-11-29"
+            },
+            {
+              "major": "18",
+              "status": "unknown",
+              "released_at": "2018-12-27"
+            },
+            {
+              "major": "19",
+              "status": "unknown",
+              "released_at": "2019-03-17"
+            },
+            {
+              "major": "20",
+              "status": "unknown",
+              "released_at": "2020-05-14"
+            },
+            {
+              "major": "21",
+              "status": "unknown",
+              "released_at": "2021-03-21"
+            },
+            {
+              "major": "22",
+              "status": "unknown",
+              "released_at": "2022-03-31"
+            },
+            {
+              "major": "23",
+              "status": "unknown",
+              "released_at": "2023-03-26"
+            },
+            {
+              "major": "24",
+              "status": "unknown",
+              "released_at": "2024-06-30"
+            },
+            {
+              "major": "25",
+              "status": "current",
+              "released_at": "2025-03-31"
+            }
+          ],
+          "evidence_note": "GitHub releases of sanic-org/sanic: 75 releases, 9 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:scoop",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ScoopInstaller/Scoop/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2022-03-08"
+            }
+          ],
+          "evidence_note": "GitHub releases of ScoopInstaller/Scoop: 16 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:serverless-framework",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/serverless/serverless/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2021-03-23"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-11-26"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2022-01-27"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2024-05-23"
+            }
+          ],
+          "evidence_note": "GitHub releases of serverless/serverless: 300 releases, 4 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sigstore",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sigstore/sigstore/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2021-10-11"
+            }
+          ],
+          "evidence_note": "GitHub releases of sigstore/sigstore: 67 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:smol",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/smol-rs/smol/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2022-11-29"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2023-12-31"
+            }
+          ],
+          "evidence_note": "GitHub releases of smol-rs/smol: 4 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sqlite-browser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sqlitebrowser/sqlitebrowser/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2014-08-25"
+            }
+          ],
+          "evidence_note": "GitHub releases of sqlitebrowser/sqlitebrowser: 43 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sqlmap",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sqlmapproject/sqlmap/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2016-02-27"
+            }
+          ],
+          "evidence_note": "GitHub releases of sqlmapproject/sqlmap: 11 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:starlette",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Kludex/starlette/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-04-30"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-03-22"
+            }
+          ],
+          "evidence_note": "GitHub releases of Kludex/starlette: 103 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:statamic",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/statamic/cms/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2023-10-24"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2023-08-30"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2024-05-09"
+            },
+            {
+              "major": "6",
+              "status": "current",
+              "released_at": "2026-01-28"
+            }
+          ],
+          "evidence_note": "GitHub releases of statamic/cms: 300 releases, 4 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:strapi",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/strapi/strapi/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2022-11-30"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2024-09-18"
+            }
+          ],
+          "evidence_note": "GitHub releases of strapi/strapi: 300 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:swiftlint",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/realm/SwiftLint/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2015-05-18"
+            }
+          ],
+          "evidence_note": "GitHub releases of realm/SwiftLint: 153 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:symfony",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/symfony/symfony/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2022-09-30"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2022-09-30"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2022-09-30"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2023-11-29"
+            },
+            {
+              "major": "8",
+              "status": "current",
+              "released_at": "2025-11-27"
+            }
+          ],
+          "evidence_note": "GitHub releases of symfony/symfony: 300 releases, 5 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:talos",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/siderolabs/talos/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-11-16"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2022-03-29"
+            }
+          ],
+          "evidence_note": "GitHub releases of siderolabs/talos: 300 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:temporal",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/temporalio/temporal/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-02-05"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2020-09-30"
+            }
+          ],
+          "evidence_note": "GitHub releases of temporalio/temporal: 183 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:terminusdb",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/terminusdb/terminusdb/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2019-10-01"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-07-08"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2020-09-09"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-12-04"
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2021-09-10"
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": "2023-01-30"
+            },
+            {
+              "major": "12",
+              "status": "current",
+              "released_at": "2025-12-02"
+            }
+          ],
+          "evidence_note": "GitHub releases of terminusdb/terminusdb: 115 releases, 7 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tlaplus",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tlaplus/tlaplus/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2017-04-17"
+            }
+          ],
+          "evidence_note": "GitHub releases of tlaplus/tlaplus: 17 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:toxiproxy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Shopify/toxiproxy/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2015-01-07"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2016-04-25"
+            }
+          ],
+          "evidence_note": "GitHub releases of Shopify/toxiproxy: 33 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:traceroot",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/traceroot-ai/traceroot/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2025-08-08"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-09-16"
+            }
+          ],
+          "evidence_note": "GitHub releases of traceroot-ai/traceroot: 62 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:trilium",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/TriliumNext/Trilium/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2018-12-20"
+            }
+          ],
+          "evidence_note": "GitHub releases of TriliumNext/Trilium: 300 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:trino",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/trinodb/trino/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "477",
+              "status": "unknown",
+              "released_at": "2025-09-25"
+            },
+            {
+              "major": "478",
+              "status": "unknown",
+              "released_at": "2025-10-29"
+            },
+            {
+              "major": "479",
+              "status": "unknown",
+              "released_at": "2025-12-15"
+            },
+            {
+              "major": "480",
+              "status": "unknown",
+              "released_at": "2026-03-24"
+            },
+            {
+              "major": "481",
+              "status": "unknown",
+              "released_at": "2026-05-12"
+            },
+            {
+              "major": "482",
+              "status": "unknown",
+              "released_at": "2026-06-25"
+            },
+            {
+              "major": "483",
+              "status": "unknown",
+              "released_at": "2026-07-18"
+            },
+            {
+              "major": "484",
+              "status": "current",
+              "released_at": "2026-10-16"
+            }
+          ],
+          "evidence_note": "GitHub releases of trinodb/trino: 8 releases, 8 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:trivy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/aquasecurity/trivy/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2019-05-07"
+            }
+          ],
+          "evidence_note": "GitHub releases of aquasecurity/trivy: 97 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:typesense",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/typesense/typesense/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2018-04-04"
+            },
+            {
+              "major": "26",
+              "status": "unknown",
+              "released_at": "2024-04-01"
+            },
+            {
+              "major": "27",
+              "status": "unknown",
+              "released_at": "2024-08-27"
+            },
+            {
+              "major": "28",
+              "status": "unknown",
+              "released_at": "2025-02-18"
+            },
+            {
+              "major": "29",
+              "status": "unknown",
+              "released_at": "2025-06-30"
+            },
+            {
+              "major": "30",
+              "status": "current",
+              "released_at": "2026-01-27"
+            }
+          ],
+          "evidence_note": "GitHub releases of typesense/typesense: 38 releases, 6 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:vapor",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/vapor/vapor/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2020-06-24"
+            }
+          ],
+          "evidence_note": "GitHub releases of vapor/vapor: 300 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:wasmtime",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/bytecodealliance/wasmtime/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2019-08-21"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2022-09-20"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2022-10-20"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2022-11-21"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2022-12-21"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2023-01-20"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2023-02-20"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2023-03-20"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2023-04-20"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2023-05-22"
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2023-06-20"
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": "2023-07-20"
+            },
+            {
+              "major": "12",
+              "status": "unknown",
+              "released_at": "2023-08-21"
+            },
+            {
+              "major": "13",
+              "status": "unknown",
+              "released_at": "2023-09-20"
+            },
+            {
+              "major": "14",
+              "status": "unknown",
+              "released_at": "2023-10-20"
+            },
+            {
+              "major": "15",
+              "status": "unknown",
+              "released_at": "2023-11-20"
+            },
+            {
+              "major": "16",
+              "status": "unknown",
+              "released_at": "2023-12-20"
+            },
+            {
+              "major": "17",
+              "status": "unknown",
+              "released_at": "2024-01-25"
+            },
+            {
+              "major": "18",
+              "status": "unknown",
+              "released_at": "2024-02-20"
+            },
+            {
+              "major": "19",
+              "status": "unknown",
+              "released_at": "2024-03-20"
+            },
+            {
+              "major": "20",
+              "status": "unknown",
+              "released_at": "2024-04-22"
+            },
+            {
+              "major": "21",
+              "status": "unknown",
+              "released_at": "2024-05-20"
+            },
+            {
+              "major": "22",
+              "status": "unknown",
+              "released_at": "2024-06-20"
+            },
+            {
+              "major": "23",
+              "status": "unknown",
+              "released_at": "2024-07-22"
+            },
+            {
+              "major": "24",
+              "status": "unknown",
+              "released_at": "2024-08-20"
+            },
+            {
+              "major": "25",
+              "status": "unknown",
+              "released_at": "2024-09-20"
+            },
+            {
+              "major": "26",
+              "status": "unknown",
+              "released_at": "2024-10-22"
+            },
+            {
+              "major": "27",
+              "status": "unknown",
+              "released_at": "2024-11-20"
+            },
+            {
+              "major": "28",
+              "status": "unknown",
+              "released_at": "2024-12-20"
+            },
+            {
+              "major": "29",
+              "status": "unknown",
+              "released_at": "2025-01-20"
+            },
+            {
+              "major": "30",
+              "status": "unknown",
+              "released_at": "2025-02-20"
+            },
+            {
+              "major": "31",
+              "status": "unknown",
+              "released_at": "2025-03-20"
+            },
+            {
+              "major": "32",
+              "status": "unknown",
+              "released_at": "2025-04-21"
+            },
+            {
+              "major": "33",
+              "status": "unknown",
+              "released_at": "2025-05-20"
+            },
+            {
+              "major": "34",
+              "status": "unknown",
+              "released_at": "2025-06-20"
+            },
+            {
+              "major": "35",
+              "status": "unknown",
+              "released_at": "2025-07-22"
+            },
+            {
+              "major": "36",
+              "status": "unknown",
+              "released_at": "2025-08-20"
+            },
+            {
+              "major": "37",
+              "status": "unknown",
+              "released_at": "2025-09-20"
+            },
+            {
+              "major": "38",
+              "status": "unknown",
+              "released_at": "2025-10-20"
+            },
+            {
+              "major": "39",
+              "status": "unknown",
+              "released_at": "2025-11-20"
+            },
+            {
+              "major": "40",
+              "status": "unknown",
+              "released_at": "2025-12-22"
+            },
+            {
+              "major": "41",
+              "status": "unknown",
+              "released_at": "2026-01-20"
+            },
+            {
+              "major": "42",
+              "status": "unknown",
+              "released_at": "2026-02-24"
+            },
+            {
+              "major": "43",
+              "status": "unknown",
+              "released_at": "2026-03-20"
+            },
+            {
+              "major": "44",
+              "status": "unknown",
+              "released_at": "2026-04-20"
+            },
+            {
+              "major": "45",
+              "status": "unknown",
+              "released_at": "2026-05-21"
+            },
+            {
+              "major": "46",
+              "status": "unknown",
+              "released_at": "2026-06-22"
+            },
+            {
+              "major": "47",
+              "status": "unknown",
+              "released_at": "2026-07-20"
+            },
+            {
+              "major": "48",
+              "status": "current",
+              "released_at": "2026-08-20"
+            },
+            {
+              "major": "49",
+              "status": "unknown",
+              "released_at": "2026-09-21"
+            },
+            {
+              "major": "50",
+              "status": "unknown",
+              "released_at": "2026-10-20"
+            },
+            {
+              "major": "51",
+              "status": "unknown",
+              "released_at": "2026-11-20"
+            }
+          ],
+          "evidence_note": "GitHub releases of bytecodealliance/wasmtime: 247 releases, 52 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:whisper-cpp",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ggml-org/whisper.cpp/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2022-12-17"
+            }
+          ],
+          "evidence_note": "GitHub releases of ggml-org/whisper.cpp: 47 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:winget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/microsoft/winget-cli/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2021-05-26"
+            }
+          ],
+          "evidence_note": "GitHub releases of microsoft/winget-cli: 140 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:woocommerce",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/woocommerce/woocommerce/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2023-06-27"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2023-08-08"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2024-06-18"
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2025-07-14"
+            },
+            {
+              "major": "11",
+              "status": "current",
+              "released_at": "2026-08-04"
+            }
+          ],
+          "evidence_note": "GitHub releases of woocommerce/woocommerce: 300 releases, 5 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:xtdb",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/xtdb/xtdb/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2021-06-30"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2025-06-12"
+            }
+          ],
+          "evidence_note": "GitHub releases of xtdb/xtdb: 64 releases, 2 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:yii",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/yiisoft/yii2/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2014-10-12"
+            }
+          ],
+          "evidence_note": "GitHub releases of yiisoft/yii2: 73 releases, 1 majors (tag window)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:zephyr",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/zephyrproject-rtos/zephyr/releases",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2017-03-12"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2022-04-22"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2022-09-30"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2024-11-16"
+            }
+          ],
+          "evidence_note": "GitHub releases of zephyrproject-rtos/zephyr: 153 releases, 4 majors (tag window)"
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "record_id": "mcp:atlassian-mcp",
+      "source_url": "https://api.github.com/repos/atlassian/atlassian-mcp-server/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "mcp:docs7",
+      "source_url": "https://api.github.com/repos/upstash/docs7/releases?per_page=100",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:clickbench",
+      "source_url": "https://api.github.com/repos/ClickHouse/ClickBench/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "resource:commit0",
+      "source_url": "https://api.github.com/repos/commit0/commit0/releases?per_page=100",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:create-expo-app",
+      "source_url": "https://api.github.com/repos/expo/expo/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "resource:create-tauri-app",
+      "source_url": "https://api.github.com/repos/tauri-apps/create-tauri-app/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "resource:cyclonedx-specification",
+      "source_url": "https://api.github.com/repos/CycloneDX/cyclonedx-specification/releases?per_page=100",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:electron-vite",
+      "source_url": "https://api.github.com/repos/electron-vite/electron-vite/releases?per_page=100",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:eshoponweb",
+      "source_url": "https://api.github.com/repos/dotnet-architecture/eShopOnWeb/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "resource:json-schema-specification",
+      "source_url": "https://api.github.com/repos/json-schema-org/json-schema-spec/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "resource:owasp-asvs",
+      "source_url": "https://api.github.com/repos/OWASP/ASVS/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "skill:samber-caveman",
+      "source_url": "https://api.github.com/repos/samber/cc-skills-caveman/releases?per_page=100",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "skill:samber-ponytail",
+      "source_url": "https://api.github.com/repos/samber/cc-skills-ponytail/releases?per_page=100",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "skill:toolchain-catalog-research",
+      "source_url": "https://api.github.com/repos/lawand12-dev/ToolChain/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:aflplusplus",
+      "source_url": "https://api.github.com/repos/AFLplusplus/AFLplusplus/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:apache-http",
+      "source_url": "https://api.github.com/repos/apache/httpd/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:artichoke",
+      "source_url": "https://api.github.com/repos/artichoke/artichoke/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:aws-cli",
+      "source_url": "https://api.github.com/repos/aws/aws-cli/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:azure-cli",
+      "source_url": "https://api.github.com/repos/Azure/azure-cli/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:buck2",
+      "source_url": "https://api.github.com/repos/facebook/buck2/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:cargo",
+      "source_url": "https://api.github.com/repos/rust-lang/cargo/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:cargo-test",
+      "source_url": "https://api.github.com/repos/rust-lang/cargo/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:chalice",
+      "source_url": "https://api.github.com/repos/aws/chalice/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:clickhouse",
+      "source_url": "https://api.github.com/repos/ClickHouse/ClickHouse/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:clippy",
+      "source_url": "https://api.github.com/repos/rust-lang/rust-clippy/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:cordova",
+      "source_url": "https://api.github.com/repos/apache/cordova-cli/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:curl",
+      "source_url": "https://api.github.com/repos/curl/curl/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:dojo",
+      "source_url": "https://api.github.com/repos/dojo/dojo/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:druid",
+      "source_url": "https://api.github.com/repos/apache/druid/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:ffmpeg",
+      "source_url": "https://api.github.com/repos/FFmpeg/FFmpeg/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:flink",
+      "source_url": "https://api.github.com/repos/apache/flink/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:flutter",
+      "source_url": "https://api.github.com/repos/flutter/flutter/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:foreman",
+      "source_url": "https://api.github.com/repos/theforeman/foreman/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:ghidra",
+      "source_url": "https://api.github.com/repos/NationalSecurityAgency/ghidra/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:go-fuzz",
+      "source_url": "https://api.github.com/repos/dvyukov/go-fuzz/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:godot",
+      "source_url": "https://api.github.com/repos/godotengine/godot/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:grounding-dino",
+      "source_url": "https://api.github.com/repos/IDEA-Research/GroundingDINO/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:haskell",
+      "source_url": "https://api.github.com/repos/haskell/ghc/releases?per_page=100",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:iceberg",
+      "source_url": "https://api.github.com/repos/apache/iceberg/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:imagemagick",
+      "source_url": "https://api.github.com/repos/ImageMagick/ImageMagick/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:javalin",
+      "source_url": "https://api.github.com/repos/javalin/javalin/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:jetty",
+      "source_url": "https://api.github.com/repos/eclipse/jetty-project/releases?per_page=100",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:k3s",
+      "source_url": "https://api.github.com/repos/k3s-io/k3s/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:keystone",
+      "source_url": "https://api.github.com/repos/keystonejs/keystone/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:kubectl",
+      "source_url": "https://api.github.com/repos/kubernetes/kubectl/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:laminas",
+      "source_url": "https://api.github.com/repos/laminas/laminas/releases?per_page=100",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:lmdb",
+      "source_url": "https://api.github.com/repos/LMDB/lmdb/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:luajit",
+      "source_url": "https://api.github.com/repos/LuaJIT/LuaJIT/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:maas",
+      "source_url": "https://api.github.com/repos/canonical/maas/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:maestro",
+      "source_url": "https://api.github.com/repos/mobile-dev-inc/maestro/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:metasploit",
+      "source_url": "https://api.github.com/repos/rapid7/metasploit-framework/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:neon",
+      "source_url": "https://api.github.com/repos/neondatabase/neon/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:openssh",
+      "source_url": "https://api.github.com/repos/openssh/openssh-portable/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:openssl",
+      "source_url": "https://api.github.com/repos/openssl/openssl/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:parquet",
+      "source_url": "https://api.github.com/repos/apache/parquet-format/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:percona",
+      "source_url": "https://api.github.com/repos/percona/percona-server/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:pgvector",
+      "source_url": "https://api.github.com/repos/pgvector/pgvector/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:pinot",
+      "source_url": "https://api.github.com/repos/apache/pinot/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:qt",
+      "source_url": "https://api.github.com/repos/qt/qtbase/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:quickjs",
+      "source_url": "https://api.github.com/repos/bellard/quickjs/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:sap-hana",
+      "source_url": "https://api.github.com/repos/sap-architecture/sap-hana/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:spark",
+      "source_url": "https://api.github.com/repos/apache/spark/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:steel-browser",
+      "source_url": "https://api.github.com/repos/steel-dev/steel-browser/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:tokio",
+      "source_url": "https://api.github.com/repos/tokio-rs/tokio/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:tomcat",
+      "source_url": "https://api.github.com/repos/apache/tomcat/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:truffleruby",
+      "source_url": "https://api.github.com/repos/oracle/truffleruby/releases?per_page=100",
+      "reason": "no numeric-dotted stable release tags in GitHub releases window"
+    },
+    {
+      "record_id": "tech:v8",
+      "source_url": "https://api.github.com/repos/v8/v8/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:vertx",
+      "source_url": "https://api.github.com/repos/eclipse-vertx/vert.x/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    },
+    {
+      "record_id": "tech:wordpress",
+      "source_url": "https://api.github.com/repos/WordPress/WordPress/releases?per_page=100",
+      "reason": "GitHub releases list is empty"
+    }
+  ]
+}

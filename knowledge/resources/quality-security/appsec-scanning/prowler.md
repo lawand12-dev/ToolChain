@@ -45,7 +45,22 @@ versions:
   scheme: "semver"
   latest_stable: "5.55.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2017-06-15"
+    - major: '2'
+      status: unknown
+      released_at: "2018-11-27"
+    - major: '3'
+      status: unknown
+      released_at: "2022-12-21"
+    - major: '4'
+      status: unknown
+      released_at: "2024-04-04"
+    - major: '5'
+      status: current
+      released_at: "2024-12-03"
 fit:
   use_when:
     - statement: "A cloud team needs repeatable CIS/compliance audits of AWS/Azure/GCP accounts with read-only credentials in CI or locally."
@@ -96,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "5.55.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:prowler: versions.tracked_majors (source: https://github.com/prowler-cloud/prowler/releases).'
+    source_url: https://github.com/prowler-cloud/prowler/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Prowler version was not pinned in this entry; check GitHub releases before pinning."
   - "Hosted Prowler app/Hub features are separate from the open-source CLI; verify boundaries for your pinned version."

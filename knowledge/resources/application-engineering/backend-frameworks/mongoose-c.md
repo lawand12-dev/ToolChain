@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "7.24"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2015-11-29"
+    - major: '5'
+      status: unknown
+      released_at: "2015-11-29"
+    - major: '6'
+      status: unknown
+      released_at: "2015-09-21"
+    - major: '7'
+      status: current
+      released_at: "2020-12-12"
 fit:
   use_when:
     - {statement: "A C/C++ device or embedded Linux application needs an in-process HTTP/WebSocket server and client without a separate daemon or external dependencies.", evidence_ids: ["ev-002"]}
@@ -60,6 +72,12 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms cesanta/mongoose latest stable version 7.24 (accessed 2026-12-12).","source_url":"https://github.com/cesanta/mongoose/releases/tag/7.24","source_tier":"tier2_registry_advisory","version_scope":"7.24","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies GPL-2.0-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/cesanta/mongoose/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Repo Licensing section: Mongoose is dual-licensed — GPLv2 free for open source projects, or Commercial for closed-source products; no amount in highlights. (accessed 2026-12-12).", "source_url": "https://github.com/cesanta/mongoose", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:mongoose-c: versions.tracked_majors (source: https://github.com/cesanta/mongoose/releases).'
+    source_url: https://github.com/cesanta/mongoose/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "SPDX is null: Mongoose is dual-licensed GPLv2/commercial per ev-001, so no single SPDX identifier is claimed; confirm the tier for your use."
   - "Name collision: this C library is not the JavaScript Mongoose MongoDB ODM, and no record for that ODM is linked here."

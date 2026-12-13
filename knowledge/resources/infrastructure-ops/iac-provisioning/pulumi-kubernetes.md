@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.35.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.35.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.35.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-01-14"}, {major: "1", status: "unknown", released_at: "2019-09-04"}, {major: "2", status: "unknown", released_at: "2020-04-16"}, {major: "3", status: "unknown", released_at: "2021-04-19"}, {major: "4", status: "current", released_at: "2023-07-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Pulumi provider for deploying Kubernetes resources."
@@ -58,6 +58,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:glob for tech:pulumi-kubernetes: npm registry dependencies of @pulumi/kubernetes@4.35.2: glob ^14.0.2 (source: https://registry.npmjs.org/%40pulumi%2Fkubernetes).'
     source_url: https://registry.npmjs.org/%40pulumi%2Fkubernetes
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:pulumi-kubernetes: versions.tracked_majors (source: https://github.com/pulumi/pulumi-kubernetes/releases).'
+    source_url: https://github.com/pulumi/pulumi-kubernetes/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

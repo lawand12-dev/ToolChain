@@ -53,7 +53,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Apache ECharts official site describes an open-source JavaScript visualization library with 20+ chart types and Canvas/SVG rendering.", source_url: "https://echarts.apache.org/en/index.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The apache/echarts repository contains the ECharts library source, examples, and release changelog.", source_url: "https://github.com/apache/echarts", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms echarts latest stable version 6.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/echarts","source_tier":"tier2_registry_advisory","version_scope":"6.1.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim": "echarts@6.1.0 (official apache/echarts package.json at tag 6.1.0) declares version 6.1.0.","source_url": "https://github.com/apache/echarts/blob/6.1.0/package.json","source_tier":"tier1_official_primary","version_scope":"6.1.0","observed_at": "2026-12-13"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:echarts: versions.tracked_majors (source: https://registry.npmjs.org/echarts).'
     source_url: https://registry.npmjs.org/echarts
@@ -61,9 +61,9 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:echarts: npm registry dependencies of echarts@6.1.0: 2.3.0 (source: https://registry.npmjs.org/echarts).'
-    source_url: https://registry.npmjs.org/echarts
-    source_tier: tier2_registry_advisory
+    claim: "echarts@6.1.0 (official apache/echarts package.json at tag 6.1.0) depends on tslib 2.3.0."
+    source_url: https://github.com/apache/echarts/blob/6.1.0/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

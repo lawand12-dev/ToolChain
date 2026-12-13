@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.0.5", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.0.5", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-02-19"}, {major: "1", status: "unknown", released_at: "2015-12-01"}, {major: "2", status: "unknown", released_at: "2018-03-05"}, {major: "3", status: "current", released_at: "2021-11-27"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Micro-generator framework that makes it easy for an entire team to create files with a level of uniformity."
@@ -55,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:picocolors for tech:plop: npm registry dependencies of plop@4.0.5: picocolors ^1.1.1 (source: https://registry.npmjs.org/plop).'
     source_url: https://registry.npmjs.org/plop
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:plop: versions.tracked_majors (source: https://github.com/plopjs/plop/releases).'
+    source_url: https://github.com/plopjs/plop/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

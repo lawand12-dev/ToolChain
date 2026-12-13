@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "2.12.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2022-04-14"
 fit:
   use_when:
     - {"statement": "You need datasets versioned like code with branch/commit history driving reproducible, containerised data pipelines on Kubernetes.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +71,12 @@ evidence:
   - {"id": "ev-001", "claim": "The pachyderm/pachyderm repository presents Pachyderm as a Kubernetes-native data pipeline platform driven by pachctl.", "source_url": "https://github.com/pachyderm/pachyderm", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Pachyderm documentation covers installing on Kubernetes, versioned repos, and defining pipelines.", "source_url": "https://docs.pachyderm.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms pachyderm/pachyderm latest stable version 2.12.2 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/pachyderm/pachyderm/releases/tag/v2.12.2","source_tier":"tier2_registry_advisory","version_scope":"2.12.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pachyderm: versions.tracked_majors (source: https://github.com/pachyderm/pachyderm/releases).'
+    source_url: https://github.com/pachyderm/pachyderm/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Licence and open-core versus enterprise feature split were not pinned in this record; verify current terms before production use."
   - "Pachyderm deploys, pipeline specs, and storage integrations evolve across releases; pin pachctl and platform versions together."

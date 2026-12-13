@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.8.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-04-26"
+    - major: '1'
+      status: unknown
+      released_at: "2020-09-25"
+    - major: '2'
+      status: current
+      released_at: "2021-07-23"
 fit:
   use_when:
     - statement: "A platform team needs Kubernetes-native fault experiments (network delay/loss, pod kill, disk/IO) with scheduling and guardrails in staging."
@@ -103,6 +112,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.8.9"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:chaos-mesh: versions.tracked_majors (source: https://github.com/chaos-mesh/chaos-mesh/releases).'
+    source_url: https://github.com/chaos-mesh/chaos-mesh/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Chaos Mesh version was not pinned in this entry; check GitHub releases/Helm charts before pinning."
   - "Supported Kubernetes versions/CRD upgrades constrain installs; verify per cluster."

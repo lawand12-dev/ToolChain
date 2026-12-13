@@ -42,7 +42,13 @@ versions:
   scheme: semver
   latest_stable: "2.3.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2022-02-10"
+    - major: '2'
+      status: current
+      released_at: "2024-03-08"
 fit:
   use_when:
     - {statement: "Hadoop-ecosystem pipelines store analytical data as optimized columnar files with stripe-level statistics.", evidence_ids: ["ev-002"]}
@@ -67,6 +73,12 @@ evidence:
   - {id: ev-001, claim: "Apache ORC GitHub repository publishes ORC under the Apache License 2.0.", source_url: "https://github.com/apache/orc", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official ORC documentation describes the optimized row columnar format, stripes, indexes, and encodings.", source_url: "https://orc.apache.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms apache/orc latest stable version 2.3.1 (accessed 2026-12-12).","source_url":"https://github.com/apache/orc/releases/tag/v2.3.1","source_tier":"tier2_registry_advisory","version_scope":"2.3.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:orc: versions.tracked_majors (source: https://github.com/apache/orc/releases).'
+    source_url: https://github.com/apache/orc/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Reader and writer feature support for ORC encodings varies by engine and was not verified in this record."

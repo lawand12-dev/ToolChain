@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2013-12-05"
+    - major: '1'
+      status: current
+      released_at: "2014-05-19"
 fit:
   use_when:
     - {statement: "You must maintain an existing Martini service and need its handler-injection and middleware model documented.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "Martini is distributed under the MIT License in the go-martini/martini repository.", source_url: "https://github.com/go-martini/martini", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Martini repository presents martini.Classic, dependency-injected handlers, and composable middleware for Go web applications.", source_url: "https://github.com/go-martini/martini", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms go-martini/martini latest stable version 1.0 (accessed 2026-12-12).","source_url":"https://github.com/go-martini/martini/releases/tag/v1.0","source_tier":"tier2_registry_advisory","version_scope":"1.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:martini: versions.tracked_majors (source: https://github.com/go-martini/martini/releases).'
+    source_url: https://github.com/go-martini/martini/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the archived repository tags."
   - "No supported Go version or security-fix policy exists for the archived upstream; verify compatibility before reuse."

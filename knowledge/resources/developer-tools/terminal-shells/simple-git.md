@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.3.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.3.0", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2021-02-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Simple GIT interface for node.js."
@@ -55,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:debug for tech:simple-git: npm registry dependencies of simple-git@4.3.0: debug ^4.4.0 (source: https://registry.npmjs.org/simple-git).'
     source_url: https://registry.npmjs.org/simple-git
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:simple-git: versions.tracked_majors (source: https://github.com/steveukx/git-js/releases).'
+    source_url: https://github.com/steveukx/git-js/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

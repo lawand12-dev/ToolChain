@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.13.6 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.13.6", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.13.6", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2013-10-18"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Static analysis tool for JavaScript."
@@ -75,6 +75,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:jshint: npm registry dependencies of jshint@2.13.6: minimatch ~3.0.2 (source: https://registry.npmjs.org/jshint).'
     source_url: https://registry.npmjs.org/jshint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:jshint: versions.tracked_majors (source: https://github.com/jshint/jshint/releases).'
+    source_url: https://github.com/jshint/jshint/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

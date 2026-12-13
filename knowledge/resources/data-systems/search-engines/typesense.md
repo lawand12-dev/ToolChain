@@ -61,7 +61,25 @@ versions:
   scheme: major_minor
   latest_stable: '30.2'
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-04-04"
+    - major: '26'
+      status: unknown
+      released_at: "2024-04-01"
+    - major: '27'
+      status: unknown
+      released_at: "2024-08-27"
+    - major: '28'
+      status: unknown
+      released_at: "2025-02-18"
+    - major: '29'
+      status: unknown
+      released_at: "2025-06-30"
+    - major: '30'
+      status: current
+      released_at: "2026-01-27"
 fit:
   use_when:
     - statement: You want predictable sub-50ms typo-tolerant search with built-in Raft high availability, scoped multi-tenant search keys, and hybrid vector retrieval.
@@ -133,6 +151,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 30.x
     observed_at: '2026-12-11'
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:typesense: versions.tracked_majors (source: https://github.com/typesense/typesense/releases).'
+    source_url: https://github.com/typesense/typesense/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact memory multiplier depends heavily on field faceting, infix indexing, and vector embedding dimensions and must be benchmarked on real documents.
 spec:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.24.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.24.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.24.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-06-18"}, {major: "2", status: "current", released_at: "2022-06-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: ESLint plugin for Svelte using AST."
@@ -75,6 +75,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:semver for tech:eslint-plugin-svelte: npm registry dependencies of eslint-plugin-svelte@3.24.1: semver ^7.6.3 (source: https://registry.npmjs.org/eslint-plugin-svelte).'
     source_url: https://registry.npmjs.org/eslint-plugin-svelte
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-svelte: versions.tracked_majors (source: https://github.com/sveltejs/eslint-plugin-svelte/releases).'
+    source_url: https://github.com/sveltejs/eslint-plugin-svelte/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-10-08"}, {major: "5", status: "unknown", released_at: "2025-11-06"}, {major: "6", status: "current", released_at: "2026-03-13"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Vite as Node.js runtime."
@@ -75,6 +75,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:vite for tech:vite-node: npm registry dependencies of vite-node@6.0.0: vite ^8.0.0 (source: https://registry.npmjs.org/vite-node).'
     source_url: https://registry.npmjs.org/vite-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:vite-node: versions.tracked_majors (source: https://github.com/antfu-collective/vite-node/releases).'
+    source_url: https://github.com/antfu-collective/vite-node/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

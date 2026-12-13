@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.9.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.9.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "10.9.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-07-15"}, {major: "1", status: "unknown", released_at: "2016-07-20"}, {major: "2", status: "unknown", released_at: "2016-12-29"}, {major: "3", status: "unknown", released_at: "2017-03-21"}, {major: "4", status: "unknown", released_at: "2017-12-10"}, {major: "5", status: "unknown", released_at: "2018-02-19"}, {major: "6", status: "unknown", released_at: "2018-04-17"}, {major: "7", status: "unknown", released_at: "2018-06-22"}, {major: "8", status: "unknown", released_at: "2019-01-22"}, {major: "9", status: "unknown", released_at: "2020-08-21"}, {major: "10", status: "current", released_at: "2021-05-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: TypeScript execution environment and REPL for node.js, with source map support."
@@ -75,6 +75,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:arg for tech:ts-node: npm registry dependencies of ts-node@10.9.2: arg ^4.1.0 (source: https://registry.npmjs.org/ts-node).'
     source_url: https://registry.npmjs.org/ts-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:ts-node: versions.tracked_majors (source: https://github.com/TypeStrong/ts-node/releases).'
+    source_url: https://github.com/TypeStrong/ts-node/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

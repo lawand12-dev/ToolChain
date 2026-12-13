@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.10.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-06-25"
+    - major: '2'
+      status: current
+      released_at: "2023-07-05"
 fit:
   use_when:
     - statement: "You practise GitOps with Kustomize/Helm sources and want controllers that reconcile clusters, update images, and emit notifications from Git."
@@ -89,6 +95,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.10.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:fluxcd: versions.tracked_majors (source: https://github.com/fluxcd/flux2/releases).'
+    source_url: https://github.com/fluxcd/flux2/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Flux release number is not pinned in this entry; check fluxcd/flux2 releases before pinning."
 spec:

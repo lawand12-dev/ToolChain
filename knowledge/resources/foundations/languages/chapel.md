@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Productive-parallel language originally developed for high-end supercomputers, now portable to laptops, clusters, and cloud."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.11.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.11.0", "lts": null, "tracked_majors": [{major: "1", status: "unknown", released_at: "2014-10-02"}, {major: "2", status: "current", released_at: "2024-03-21"}]}
 fit:
   use_when:
     - statement: "You write parallel algorithms at scale and want high-level forall and coforall constructs over domains distributed across locales."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The chapel-lang/chapel repository LICENSE states Chapel is developed and released under the Apache 2.0 license.", "source_url": "https://github.com/chapel-lang/chapel/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Chapel site describes Chapel as a productive parallel language with forall, coforall, domains, and locales for multicore and distributed execution.", "source_url": "https://chapel-lang.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.11.0 confirmed via Official chapel-lang/chapel GitHub latest release tag 2.11.0. (accessed 2026-12-12).", "source_url": "https://github.com/chapel-lang/chapel/releases/tag/2.11.0", "source_tier": "tier1_official_primary", "version_scope": "2.11.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:chapel: versions.tracked_majors (source: https://github.com/chapel-lang/chapel/releases).'
+    source_url: https://github.com/chapel-lang/chapel/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Chapel release was not recorded; check chapel-lang.org downloads before pinning a compiler version."
   - "GPU support maturity for a specific workload was not recorded; verify target-device support in the current release notes."

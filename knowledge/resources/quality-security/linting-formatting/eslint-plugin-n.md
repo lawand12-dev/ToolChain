@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 18.6.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "18.6.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "18.6.0", lts: null, tracked_majors: [{major: "13", status: "unknown", released_at: "2021-11-29"}, {major: "14", status: "unknown", released_at: "2021-12-17"}, {major: "15", status: "unknown", released_at: "2022-02-23"}, {major: "16", status: "unknown", released_at: "2023-05-16"}, {major: "17", status: "unknown", released_at: "2024-04-08"}, {major: "18", status: "current", released_at: "2026-05-05"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Additional ESLint's rules for Node.js."
@@ -85,6 +85,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:semver for tech:eslint-plugin-n: npm registry dependencies of eslint-plugin-n@18.6.0: semver ^7.6.3 (source: https://registry.npmjs.org/eslint-plugin-n).'
     source_url: https://registry.npmjs.org/eslint-plugin-n
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-n: versions.tracked_majors (source: https://github.com/eslint-community/eslint-plugin-n/releases).'
+    source_url: https://github.com/eslint-community/eslint-plugin-n/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

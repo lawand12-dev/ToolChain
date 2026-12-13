@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "5.2.11.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: unknown
+      released_at: "2017-04-30"
+    - major: '5'
+      status: current
+      released_at: "2017-04-30"
 fit:
   use_when:
     - {statement: "You write C games or multimedia programs and want a portable graphics, input, audio, and timer layer.", evidence_ids: ["ev-002"]}
@@ -57,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "Allegro 5 is distributed under the zlib licence in the liballeg/allegro5 repository, recorded here with SPDX identifier Zlib.", source_url: "https://github.com/liballeg/allegro5", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Allegro site and manual describe Allegro 5 graphics, display and bitmaps, events and input, audio, timers, threads, and file APIs.", source_url: "https://liballeg.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms liballeg/allegro5 latest stable version 5.2.11.3 (accessed 2026-12-12).","source_url":"https://github.com/liballeg/allegro5/releases/tag/5.2.11.3","source_tier":"tier2_registry_advisory","version_scope":"5.2.11.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:allegro: versions.tracked_majors (source: https://github.com/liballeg/allegro5/releases).'
+    source_url: https://github.com/liballeg/allegro5/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Allegro releases."
   - "Current platform support matrix per Allegro release was not pinned in this revision."

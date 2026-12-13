@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 0.10.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.10.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.10.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2020-05-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Find and remove unused exports in TypeScript projects."
@@ -75,6 +75,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:lodash for tech:ts-prune: npm registry dependencies of ts-prune@0.10.3: lodash ^4.17.21 (source: https://registry.npmjs.org/ts-prune).'
     source_url: https://registry.npmjs.org/ts-prune
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:ts-prune: versions.tracked_majors (source: https://github.com/nadeesha/ts-prune/releases).'
+    source_url: https://github.com/nadeesha/ts-prune/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

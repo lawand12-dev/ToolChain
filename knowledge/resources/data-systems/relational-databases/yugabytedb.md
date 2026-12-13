@@ -41,7 +41,25 @@ versions:
   scheme: semver
   latest_stable: "2026.1.3.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-02-22"
+    - major: '1'
+      status: unknown
+      released_at: "2018-05-04"
+    - major: '2'
+      status: unknown
+      released_at: "2019-09-17"
+    - major: '2024'
+      status: unknown
+      released_at: "2024-06-04"
+    - major: '2025'
+      status: unknown
+      released_at: "2025-07-23"
+    - major: '2026'
+      status: current
+      released_at: "2026-06-29"
 fit:
   use_when:
     - {statement: "You need PostgreSQL-compatible SQL that scales horizontally across availability zones without manual sharding.", evidence_ids: ["ev-002"]}
@@ -66,6 +84,12 @@ evidence:
   - {id: ev-001, claim: "YugabyteDB GitHub repository publishes the distributed SQL database under the Apache License 2.0.", source_url: "https://github.com/yugabyte/yugabyte-db", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Yugabyte describes YugabyteDB as a distributed SQL database with PostgreSQL-compatible YSQL and Apache-2.0 licensing.", source_url: "https://www.yugabyte.com/yugabytedb/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms yugabyte/yugabyte-db latest stable version 2026.1.3.2 (accessed 2026-12-12).","source_url":"https://github.com/yugabyte/yugabyte-db/releases/tag/v2026.1.3.2","source_tier":"tier2_registry_advisory","version_scope":"2026.1.3.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:yugabytedb: versions.tracked_majors (source: https://github.com/yugabyte/yugabyte-db/releases).'
+    source_url: https://github.com/yugabyte/yugabyte-db/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "YugabyteDB Aeon pricing and enterprise feature terms were not verified in this record."

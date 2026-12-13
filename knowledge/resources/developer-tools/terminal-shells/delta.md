@@ -38,7 +38,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.23.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-07-16"
 fit:
   use_when:
     - {statement: "You read Git diffs daily and want syntax highlighting, line numbers, and side-by-side views in your pager.", evidence_ids: ["ev-002"]}
@@ -59,6 +62,12 @@ evidence:
   - {id: "ev-001", claim: "The official dandavison/delta repository publishes delta under the MIT licence as a syntax-highlighting pager for Git.", source_url: "https://github.com/dandavison/delta", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The delta repository README documents installation, Git pager configuration, themes, side-by-side mode, and blame support.", source_url: "https://github.com/dandavison/delta", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms dandavison/delta latest stable version 0.23.0 (accessed 2026-12-12).","source_url":"https://github.com/dandavison/delta/releases/tag/0.23.0","source_tier":"tier2_registry_advisory","version_scope":"0.23.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:delta: versions.tracked_majors (source: https://github.com/dandavison/delta/releases).'
+    source_url: https://github.com/dandavison/delta/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "delta has no separate documentation site; feature flags and theme names track the versioned README and releases."

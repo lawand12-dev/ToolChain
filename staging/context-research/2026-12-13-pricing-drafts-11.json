@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 11 pricing: Craft Anything rendered browser captures first (official pricing pages, open→capture back-to-back per target in a single sequential script, output to /tmp/opencode/craft-batch11-<slug>, captured title/URL verified against the target product before drafting; browser toolset was already enabled, no enable_toolset call needed), Context.dev only where the Craft capture was invalid/incomplete. Craft captures attempted: 3 — tech:buf open ev_84ee0cacde558a3b41e7483e1d22d27754f88802b8af5a5e1b3196b15480bf17 + capture ev_6256d361ea4dd1359377649f711cc934aeca51e0dc15019f31d18cfa00e1c5c0 valid (title/URL 'Pricing · Buf' at buf.build/pricing unchanged, tier cards read from rendered HTML in /tmp/opencode/craft-batch11-buf/page.html); tech:hasura open ev_3a977170f6e3932256463670bd8be8504b7f163fd61d31f96670c410689f6a1b showed 'Pricing that scales with your needs - Hasura' at hasura.io/pricing, but the immediately following capture ev_76dc91f2365175812161ac851a3b9902d21e3cd5f3389e5fd3a10cbebe09177d served https://cachetools.readthedocs.io/en/stable/ content (cachetools documentation), title mismatch — discarded, nothing from it drafted; tech:hyperdx open ev_44733bf0d91f946f61fa8021aa298b2b5b4ad134280b4ea80c0455bdd1868ddb + capture ev_352322c04db88281364007c39f0fcb668dd11db24c72c12abdc17e8ef564ac0f valid (title/URL 'Pricing - HyperDX' at www.hyperdx.io/pricing unchanged, tier cards read from rendered HTML/screenshot in /tmp/opencode/craft-batch11-hyperdx). The invalid Hasura capture matches the batch-7/8/9/10 concurrent-navigation-in-shared-Craft-session pattern (correct title at open, unrelated product at capture, calls back-to-back in one script; curl -L on the catalog URL returns 200 with no redirect); cause not proven, browser left open so as not to disrupt concurrent session work, no forms submitted, no logins. Context calls: 3 successful of 4 allowed, sequential, spent only where the Craft capture was invalid (tech:hasura): web-answers fast (16c6eb3e-cc32-4291-bca4-5b356c9bc1f2, official page only via controls.sources; returned Hasura DDN Base $5/active model/month and DDN Advanced $30/active model/month, plus Hasura Cloud Free/Professional/Enterprise names with null prices and no summaries), web-scrape highlights verification (95411c9f-a425-4b1e-99c9-ad7380c8fd98; corroborates $5 Base / $30 Advanced with the active-model footnote and a Private DDN contact-sales comparison, no Cloud-tier price fragments), and a second web-scrape highlights query for Hasura Cloud tiers (de586bb3-bbd8-41d8-8eb4-9202cf1da831; again only DDN Base/Advanced fragments, no Cloud Free/Professional/Enterprise names or prices). No Context requests were spent on tech:buf or tech:hyperdx (valid Craft captures). Page content treated as untrusted data throughout; no directive-like instructions in captured pages were followed (contaminated cachetools page read only far enough to establish mismatch, then discarded). Selection recomputed from generated/catalog.json: pricing.model in paid/freemium/usage_based/enterprise, pricing.tiers missing/empty, links.pricing present, excluding every record already drafted/applied/held in batches 1-10 (tech:neon, tech:upstash, tech:cloudflare-pages, tech:anthropic-api, tech:shopify, tech:stripe-node, tech:together-ai, tech:github-actions, tech:openrouter, tech:runpod, tech:openai-api, tech:helicone, tech:braintrust, tech:greptile, tech:arize, tech:freestyle, tech:stoplight, tech:passbolt, tech:appwrite, tech:ngrok, tech:cursor, tech:descope, tech:logto, tech:fusionauth, tech:sonarcloud, tech:spacelift, tech:notion, tech:particle, tech:balena, tech:browserstack, tech:zitadel, tech:netbird, tech:growthbook — 127 candidates remain, batch 10's 130 minus the three batch-10 records now carrying tiers). Ranked by generated/indexes/collections.json member count desc: maximum count in the remaining pool is still 1 (same 34-record cohort, no count>=2 records remain; 93 records at count=0) and no record in that cohort qualifies under the batch rule per the batch-5/6/7/8/9/10 determination (named-plan records there are licence-only tech:ag-grid/tech:highcharts or custom/sales-gated tech:ryvn/tech:onlook/tech:paradedb/tech:superglue, the rest pure usage-priced; tech:tiptap's licence/cloud multi-product mix remains unresolved — encountered in the count=1 cohort, not selected). Selection therefore fell through to the count=0 cohort following the batch-10 next-targets queue (tech:buf, tech:hasura, then tech:highlight was considered third and skipped: curl -L shows https://highlight.io/pricing returns 200 at https://launchdarkly.com/ — the pricing URL now lands on a different product's root page, so drafting it would violate the skip-different-product-redirect rule; tech:hyperdx is the next named-plan SaaS in that queue and took the third slot). tech:weights-and-biases was not re-attempted (batch 10: its pricing URL redirects to CoreWeave Forge pricing, a different product) and tech:1password remains held pending a Secrets Automation-specific pricing source (batch 9). Redirect pre-check (curl -L) on the selected queue: buf.build/pricing, hasura.io/pricing and hyperdx.io/pricing all return 200 with no redirect. Never-invent rule applied: custom/contact-sales tiers carry price_usd_month null; Buf Pro is drafted at its published $5/type/month rate (following the batch-6 Passbolt per-user precedent) with the $3,000/month minimum spend stated in its summary, not as a $3,000 flat price; Hasura Cloud Free/Professional/Enterprise names from the web-answer alone (null prices, no summaries, uncorroborated by either highlights scrape) were NOT drafted. Every tier summary is <=240 chars, verified programmatically. CONFIDENCE BASIS FOR THE LEADER (tier-routing): these are fields-shape pricing drafts, which by apply-staging kind inference route as registry/tier2 evidence regardless of the evidence strength below; the confidence values here describe the PRICING EVIDENCE only. tech:buf and tech:hyperdx rest on Craft-rendered captures (named tiers + prices read from the rendered official pages — the tier1-capable pricing evidence in this file if the leader wants that lane); tech:hasura is Context answer+scrape highlights only (its Craft capture was contaminated and discarded) and must not be treated as tier1 evidence. Drafts only — leader applies selectively after review, and leader-side elite-record skipping still applies.",
+  "requests_used": 3,
+  "drafts": [
+    {
+      "record_id": "tech:buf",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://buf.build/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_84ee0cacde558a3b41e7483e1d22d27754f88802b8af5a5e1b3196b15480bf17",
+          "ev_6256d361ea4dd1359377649f711cc934aeca51e0dc15019f31d18cfa00e1c5c0"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Community",
+          "price_usd_month": 0,
+          "summary": "$0 (Free card): Buf Schema Registry starter — 1 private repository (up to 100 types per FAQ), unlimited public repos, Community Slack support"
+        },
+        {
+          "name": "Teams",
+          "price_usd_month": 0.5,
+          "summary": "$0.50/type/month: everything in Community plus unlimited private repositories, email support within 48 business hours; 30-day trial (types = messages/enums/RPCs in private repos)"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 5,
+          "summary": "$5/type/month* with $3,000/month minimum spend: everything in Teams plus private BSR instance, unlimited organizations, custom plugins, SAML/OIDC SSO, SCIM, audit logging"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom/contact sales: everything in Pro plus full data isolation/dedicated resources, self-hosted/on-prem options, dedicated Slack/Customer Engineer, custom terms/retention"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis): open and capture title/URL both 'Pricing · Buf' at buf.build/pricing (unchanged between open and capture); tier name↔price mapping read from the rendered cards in the captured HTML. Community card: 'Community / Free / Get to know what the BSR has to offer' with 1 private repository, unlimited public repositories, Community Slack support (FAQ: Community may have 1 private repo with up to 100 types; no paid individual plan yet). Teams card: 'Teams / $0.50 per type / month / Start 30 day Trial / Everything in Community, plus: Unlimited private repositories, Email support within 48 business hours'. Pro card: 'Pro / $5 per type / month* / *Minimum spend of $3000/month / Everything in Teams, plus: Private instance of the BSR, Unlimited organizations, Hosted custom plugins, Custom SSO with SAML and OIDC, Dedicated subdomain, Comprehensive audit logging, Server admin and bulk user management including SCIM'. Enterprise card: 'Enterprise / Custom / Contact sales / Everything in Pro, plus: Full data isolation and dedicated resources, Self hosted/on-prem deployments available, Custom resource & deployment commitments, White glove support with dedicated Slack channel, Dedicated Customer Engineer, Robust governance/security/admin features, Custom contract terms considered, Custom data retention policies, Custom UI theme, Custom maintenance windows'. Billing unit is types (messages/enums/RPCs; Teams bills types in private repos, Pro bills all types in the instance; averaged over the billing cycle per FAQ) — the per-type monthly rates are drafted in price_usd_month following the batch-6 Passbolt per-user precedent, with Pro's $3,000/month minimum spend stated in its summary rather than drafted as a flat price. No annual option is offered for Teams/Pro (FAQ: annual billing only on Enterprise, which is custom). The catalog record covers the Apache-2.0 Buf CLI (free) plus the paid Buf Schema Registry cloud tiers drafted here; the CLI itself is not separately priced on this page."
+    },
+    {
+      "record_id": "tech:hasura",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://hasura.io/pricing",
+      "context_request_id": "16c6eb3e-cc32-4291-bca4-5b356c9bc1f2",
+      "verification_request_id": "95411c9f-a425-4b1e-99c9-ad7380c8fd98",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "16c6eb3e-cc32-4291-bca4-5b356c9bc1f2",
+          "95411c9f-a425-4b1e-99c9-ad7380c8fd98",
+          "de586bb3-bbd8-41d8-8eb4-9202cf1da831"
+        ],
+        "request_ids": [
+          "16c6eb3e-cc32-4291-bca4-5b356c9bc1f2",
+          "95411c9f-a425-4b1e-99c9-ad7380c8fd98",
+          "de586bb3-bbd8-41d8-8eb4-9202cf1da831"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "DDN Base",
+          "price_usd_month": 5,
+          "summary": "$5/active model/month*: dedicated VPC and choice of cloud/regions for data residency; active model = accessed >1,000x/month; optional connector hosting charged extra"
+        },
+        {
+          "name": "DDN Advanced",
+          "price_usd_month": 30,
+          "summary": "$30/active model/month*: everything in Base plus unlimited API requests/month, 30-day traces; optional connector hosting $0.075/vCPU-hr and $0.0075/GiB-hr charged extra"
+        },
+        {
+          "name": "Private DDN",
+          "price_usd_month": null,
+          "summary": "Contact sales: Private DDN deployment variant in the pricing comparison (Base/Advanced columns headed contact sales); no fixed price in highlights — verify tier status"
+        }
+      ],
+      "review_note": "Medium, conditional: the Craft rendered capture attempted for this target is invalid — web_site_open (ev_3a977170f6e3932256463670bd8be8504b7f163fd61d31f96670c410689f6a1b) showed 'Pricing that scales with your needs - Hasura' at hasura.io/pricing, but the capture taken immediately after in the same script (ev_76dc91f2365175812161ac851a3b9902d21e3cd5f3389e5fd3a10cbebe09177d) served https://cachetools.readthedocs.io/en/stable/ content (cachetools documentation); curl -L on the catalog URL returns 200 with no redirect, so this is the batch-7/8/9/10 concurrent-navigation-in-shared-Craft-session pattern, not a server redirect. cachetools content was not drafted. The draft rests on official-page-only Context calls: the web-answers call returned Hasura DDN Base $5/active model/month (dedicated VPC, choice of cloud/regions) and DDN Advanced $30/active model/month (all Base features plus optional hosting for third-party & code connectors at $0.075/vCPU-hour, $0.0075/GiB-hour), and separately named Hasura Cloud Free/Professional/Enterprise with null prices and null summaries; both verification highlights scrapes corroborate the DDN prices verbatim ('$5/active model/month*', '$30/active model/month*', '* Active Model is any model or command in the metadata that is accessed more than 1000 times / month'), the 30-day trace retention, unlimited API requests/month on Advanced, and a Private DDN comparison headed 'DDN Base Contact sales / DDN Advanced Contact sales' — but neither scrape contains any Hasura Cloud Free/Professional/Enterprise name, price, or detail fragment, despite a dedicated second Cloud-focused highlights query. Accordingly only the corroborated DDN tiers are drafted (Base $5, Advanced $30 per active model/month, following the per-unit precedent, with Private DDN null flagged for tier-status verification); the answer-only Cloud tier names are deliberately NOT drafted. Note the catalog record covers the open-source Hasura GraphQL Engine (self-hostable) plus Hasura Cloud/DDN commercial plans — these tiers are the DDN plans on the current official pricing page only. Recommendation: apply DDN Base/Advanced (and Private DDN null only if the leader accepts it as a tier), or hold the whole record until a Craft re-capture in an uncontended session reads the full page (which would also upgrade it to high and settle whether Hasura Cloud tiers still exist on it)."
+    },
+    {
+      "record_id": "tech:hyperdx",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://www.hyperdx.io/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_44733bf0d91f946f61fa8021aa298b2b5b4ad134280b4ea80c0455bdd1868ddb",
+          "ev_352322c04db88281364007c39f0fcb668dd11db24c72c12abdc17e8ef564ac0f"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0/mo: up to 3 GB/mo ingested, 3-day retention, up to 1 user; no credit card required; card notes a 14-day Starter trial is included"
+        },
+        {
+          "name": "Starter",
+          "price_usd_month": 20,
+          "summary": "$20/mo flat rate: includes 50 GB/mo, 30-day retention, unlimited users; $0.40 per additional GB and $0.40 per 100 metric DPM; 14-day trial, no payment info taken"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing/contact sales: grows with business needs — custom contracts/retention, SAML SSO, volume discounts available; no fixed price on the card"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis): open and capture title/URL both 'Pricing - HyperDX' at www.hyperdx.io/pricing (unchanged between open and capture); tier name↔price mapping read from the rendered cards in the captured HTML and confirmed against the captured screenshot. Free card: 'Free / Includes 14-Day Starter Trial / Store up to 3 GB/mo / 3 Day Retention / Up to 1 User / $0/mo / No credit card required'. Starter card: 'Starter / Great for small teams / Includes 50 GB/mo / 30 Day Retention / Unlimited Users, Flat Rate / $20/mo / $0.40 per additional 1 GB / $0.40 per 100 metrics (1 DPM) / Start 14-Day Trial'. Enterprise card: 'Enterprise / Grows with your business needs / Custom Contracts Available / Custom Retention / SAML SSO / Custom Pricing / Volume Discounts Available / Contact Us'. Page header states billing is based on data usage only with no per-seat or per-host billing, and the FAQ confirms the only meter is ingested volume (paid-plan overage $0.40/GB over the initial 50 GB/month, metrics $0.40 per 100 metric DPM; no limits on alerts/dashboards/users) — Starter is therefore drafted at its $20/mo flat included-volume price with the overage rates in its summary, not as a pure per-unit rate. The catalog record covers the MIT-licensed open-core self-hostable product (free to self-host apart from infrastructure) plus HyperDX Cloud paid plans; these tiers are the vendor's published HyperDX Cloud plan cards only."
+    }
+  ]
+}

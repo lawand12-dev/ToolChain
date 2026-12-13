@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.23.15 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.23.15", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.23.15", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2022-05-10"}, {major: "3", status: "unknown", released_at: "2022-05-17"}, {major: "4", status: "current", released_at: "2023-11-09"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Node.js TypeScript execution with native ESM and CJS support for running TS files directly."
@@ -54,6 +54,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: relationship requires tech:esbuild for tech:tsx: npm registry dependencies of tsx@4.23.16: esbuild ~0.28.0 (source: https://registry.npmjs.org/tsx).'
     source_url: https://registry.npmjs.org/tsx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tsx: versions.tracked_majors (source: https://github.com/privatenumber/tsx/releases).'
+    source_url: https://github.com/privatenumber/tsx/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

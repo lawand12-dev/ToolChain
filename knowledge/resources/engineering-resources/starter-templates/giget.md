@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.3.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.3.2", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2023-10-04"}, {major: "2", status: "unknown", released_at: "2025-02-25"}, {major: "3", status: "current", released_at: "2026-01-20"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Download templates and git repositories with pleasure!"
@@ -45,6 +45,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:giget: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/unjs/giget).'
     source_url: https://github.com/unjs/giget
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:giget: versions.tracked_majors (source: https://github.com/unjs/giget/releases).'
+    source_url: https://github.com/unjs/giget/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -39,7 +39,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "7.3.7"
-  tracked_majors: []
+  tracked_majors:
+    - major: '6'
+      status: unknown
+      released_at: "2025-06-20"
+    - major: '7'
+      status: current
+      released_at: "2026-01-22"
 fit:
   use_when:
     - {statement: "You juggle several database engines and want one web or desktop console with query editor, grids, and schema tools.", evidence_ids: ["ev-002"]}
@@ -63,6 +69,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:dbgate: links.documentation (source: https://github.com/dbgate/dbgate).'
     source_url: https://github.com/dbgate/dbgate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:dbgate: versions.tracked_majors (source: https://github.com/dbgate/dbgate/releases).'
+    source_url: https://github.com/dbgate/dbgate/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

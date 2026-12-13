@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.0.14 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.0.14", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.0.14", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2024-07-31"}, {major: "3", status: "current", released_at: "2024-08-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A memory version of postgres."
@@ -65,6 +65,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:moment for tech:pg-mem: npm registry dependencies of pg-mem@3.0.14: moment ^2.27.0 (source: https://registry.npmjs.org/pg-mem).'
     source_url: https://registry.npmjs.org/pg-mem
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:pg-mem: versions.tracked_majors (source: https://github.com/oguimbal/pg-mem/releases).'
+    source_url: https://github.com/oguimbal/pg-mem/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

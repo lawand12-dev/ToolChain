@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 1.29.11 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.29.11", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.29.11", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2023-04-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Map component for React Native using Google Maps or Apple Maps."
@@ -45,6 +45,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:react-native-maps: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/react-native-maps/react-native-maps).'
     source_url: https://github.com/react-native-maps/react-native-maps
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:react-native-maps: versions.tracked_majors (source: https://github.com/react-native-maps/react-native-maps/releases).'
+    source_url: https://github.com/react-native-maps/react-native-maps/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

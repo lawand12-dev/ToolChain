@@ -41,7 +41,22 @@ versions:
   scheme: semver
   latest_stable: "5.7.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2021-12-01"
+    - major: '2'
+      status: unknown
+      released_at: "2021-12-01"
+    - major: '3'
+      status: unknown
+      released_at: "2018-07-27"
+    - major: '4'
+      status: unknown
+      released_at: "2020-02-05"
+    - major: '5'
+      status: current
+      released_at: "2021-09-22"
 fit:
   use_when:
     - {statement: "JVM services need clustered in-memory maps shared across members without an external cache tier.", evidence_ids: ["ev-002"]}
@@ -66,6 +81,12 @@ evidence:
   - {id: ev-001, claim: "Hazelcast GitHub repository publishes the Hazelcast core platform under the Apache License 2.0.", source_url: "https://github.com/hazelcast/hazelcast", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Hazelcast documentation covers clustered maps, SQL, persistence, CP subsystem, and members.", source_url: "https://docs.hazelcast.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms hazelcast/hazelcast latest stable version 5.7.0 (accessed 2026-12-12).","source_url":"https://github.com/hazelcast/hazelcast/releases/tag/v5.7.0","source_tier":"tier2_registry_advisory","version_scope":"5.7.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hazelcast: versions.tracked_majors (source: https://github.com/hazelcast/hazelcast/releases).'
+    source_url: https://github.com/hazelcast/hazelcast/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Hazelcast enterprise feature boundaries and pricing were not verified in this record."

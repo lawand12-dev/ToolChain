@@ -42,7 +42,10 @@ versions:
   scheme: semver
   latest_stable: "2.78.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2019-08-22"
 fit:
   use_when:
     - {statement: "One pipeline codebase must run batch and streaming transforms on portable runners such as Flink or Spark.", evidence_ids: ["ev-002"]}
@@ -67,6 +70,12 @@ evidence:
   - {id: ev-001, claim: "Apache Beam GitHub repository publishes Beam under the Apache License 2.0.", source_url: "https://github.com/apache/beam", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Beam documentation covers SDKs, pipelines, windowing, triggers, and runner portability.", source_url: "https://beam.apache.org/documentation/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms apache/beam latest stable version 2.78.0 (accessed 2026-12-12).","source_url":"https://github.com/apache/beam/releases/tag/v2.78.0","source_tier":"tier2_registry_advisory","version_scope":"2.78.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:beam: versions.tracked_majors (source: https://github.com/apache/beam/releases).'
+    source_url: https://github.com/apache/beam/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Beam runner feature matrices and managed pipeline services were not verified in this record."

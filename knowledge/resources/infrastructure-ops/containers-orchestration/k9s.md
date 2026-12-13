@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.60.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-02-02"
 fit:
   use_when:
     - statement: "You troubleshoot Kubernetes interactively in a terminal and want fast fuzzy navigation of pods/services/resources with logs, describe, exec/port-forward, and YAML editing."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.60.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:k9s: versions.tracked_majors (source: https://github.com/derailed/k9s/releases).'
+    source_url: https://github.com/derailed/k9s/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable k9s release and supported Kubernetes-version range are not pinned here; check derailed/k9s releases and pin the binary used by operators."
 spec:

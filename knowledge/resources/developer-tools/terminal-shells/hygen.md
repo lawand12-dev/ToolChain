@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.2.11 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.2.11", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.2.11", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2018-02-22"}, {major: "2", status: "unknown", released_at: "2018-12-26"}, {major: "3", status: "unknown", released_at: "2019-02-25"}, {major: "4", status: "unknown", released_at: "2019-03-10"}, {major: "5", status: "unknown", released_at: "2019-10-21"}, {major: "6", status: "current", released_at: "2020-07-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The scalable code generator that saves you time."
@@ -135,6 +135,12 @@ evidence:
   - id: ev-012
     claim: 'Staging draft evidence: relationship requires tech:ora for tech:hygen: npm registry dependencies of hygen@6.2.11: ora ^5.0.0 (source: https://registry.npmjs.org/hygen).'
     source_url: https://registry.npmjs.org/hygen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: registry draft applied to tech:hygen: versions.tracked_majors (source: https://github.com/jondot/hygen/releases).'
+    source_url: https://github.com/jondot/hygen/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

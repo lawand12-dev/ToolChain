@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "4.49.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2021-03-23"
+    - major: '2'
+      status: unknown
+      released_at: "2020-11-26"
+    - major: '3'
+      status: unknown
+      released_at: "2022-01-27"
+    - major: '4'
+      status: current
+      released_at: "2024-05-23"
 fit:
   use_when:
     - statement: "You deploy serverless functions/APIs across AWS (or other providers) and want a declarative serverless.yml plus plugins for packaging, local invoke, and multi-stage deployment."
@@ -102,6 +114,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "4.49.0"
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:serverless-framework: versions.tracked_majors (source: https://github.com/serverless/serverless/releases).'
+    source_url: https://github.com/serverless/serverless/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current licence/SPDX for the framework versus enterprise components, latest stable release, and provider-plugin support matrix are not pinned here; check official Serverless docs/repo before standardising."
 spec:

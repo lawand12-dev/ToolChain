@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@bufbuild/protoc-gen-es", github_repo: "bufbuild/protobuf-es"}
 links:
   official_site: "https://protobufes.com/"
-  documentation: null
+  documentation: https://protobufes.com/getting-started/
   repository: https://github.com/bufbuild/protobuf-es
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.17.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.17.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.17.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-05-04"}, {major: "1", status: "unknown", released_at: "2022-12-20"}, {major: "2", status: "current", released_at: "2024-07-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Protocol Buffers code generator for ECMAScript."
@@ -48,6 +48,18 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:bufbuild-protoc-gen-es: links.repository (source: https://github.com/bufbuild/protobuf-es).'
     source_url: https://github.com/bufbuild/protobuf-es
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:bufbuild-protoc-gen-es: links.documentation (source: https://protobufes.com/getting-started/).'
+    source_url: https://protobufes.com/getting-started/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:bufbuild-protoc-gen-es: versions.tracked_majors (source: https://github.com/bufbuild/protobuf-es/releases).'
+    source_url: https://github.com/bufbuild/protobuf-es/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

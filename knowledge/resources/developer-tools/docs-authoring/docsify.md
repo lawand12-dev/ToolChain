@@ -39,7 +39,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "5.1.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: unknown
+      released_at: "2018-02-11"
+    - major: '5'
+      status: current
+      released_at: "2026-07-23"
 fit:
   use_when:
     - {statement: "You want a docs site with no build step: serve Markdown files and an index.html from any static host or CDN.", evidence_ids: ["ev-002"]}
@@ -60,6 +66,12 @@ evidence:
   - {id: "ev-001", claim: "The official docsifyjs/docsify repository publishes Docsify under the MIT licence terms.", source_url: "https://github.com/docsifyjs/docsify", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Docsify documentation covers quick start, configuration, plugins, theming, and deployment of Markdown docs.", source_url: "https://docsify.js.org/#/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms docsifyjs/docsify latest stable version 5.1.0 (accessed 2026-12-12).","source_url":"https://github.com/docsifyjs/docsify/releases/tag/v5.1.0","source_tier":"tier2_registry_advisory","version_scope":"5.1.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:docsify: versions.tracked_majors (source: https://github.com/docsifyjs/docsify/releases).'
+    source_url: https://github.com/docsifyjs/docsify/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Plugin maintenance varies across the ecosystem; vet any plugin you enable for internal docs."

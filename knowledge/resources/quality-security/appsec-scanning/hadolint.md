@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.16.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2016-04-03"
+    - major: '2'
+      status: current
+      released_at: "2021-03-24"
 fit:
   use_when:
     - statement: "Repositories with Dockerfiles want pinned bases, hygienic RUN layers, and non-root user guidance enforced in CI."
@@ -89,6 +95,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.16.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hadolint: versions.tracked_majors (source: https://github.com/hadolint/hadolint/releases).'
+    source_url: https://github.com/hadolint/hadolint/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable hadolint version was not pinned in this entry; check GitHub releases before pinning."
   - "Rule IDs and severities can change between releases; pin the CI version for stable diagnostics."

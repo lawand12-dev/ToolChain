@@ -34,7 +34,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.51.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2019-12-17"
+    - major: '2'
+      status: current
+      released_at: "2021-06-23"
 fit:
   use_when:
     - {statement: "You have PostgreSQL (or other supported data sources) and want instant GraphQL with permission rules instead of hand-written resolvers.", evidence_ids: ["ev-002"]}
@@ -57,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "Hasura GraphQL Engine repository (hasura/graphql-engine) contains the open-source engine, with V2 as the stable line and V3/DDN in the v3 folder.", source_url: "https://github.com/hasura/graphql-engine", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Hasura documentation covers connecting data sources, tracked tables, permissions, actions, remote schemas, and deployment.", source_url: "https://hasura.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms hasura/graphql-engine latest stable version 2.51.9 (accessed 2026-12-12).","source_url":"https://github.com/hasura/graphql-engine/releases/tag/v2.51.9","source_tier":"tier2_registry_advisory","version_scope":"2.51.9","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hasura: versions.tracked_majors (source: https://github.com/hasura/graphql-engine/releases).'
+    source_url: https://github.com/hasura/graphql-engine/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable V2 patch was not verified in this revision; check official Hasura releases."
   - "Current Hasura Cloud/DDN pricing, limits, and V2-versus-DDN licensing for new deployments were not verified here."

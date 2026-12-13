@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.1.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "10.1.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-03-24"}, {major: "4", status: "unknown", released_at: "2020-10-07"}, {major: "5", status: "unknown", released_at: "2021-05-14"}, {major: "6", status: "unknown", released_at: "2022-05-03"}, {major: "7", status: "unknown", released_at: "2023-06-02"}, {major: "8", status: "unknown", released_at: "2023-11-30"}, {major: "9", status: "unknown", released_at: "2025-05-13"}, {major: "10", status: "current", released_at: "2026-08-14"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The extendable JavaScript mutation testing framework."
@@ -135,6 +135,12 @@ evidence:
   - id: ev-012
     claim: 'Staging draft evidence: relationship requires tech:tslib for tech:stryker-mutator-core: npm registry dependencies of @stryker-mutator/core@10.1.1: tslib 2.8.1 (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore).'
     source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: registry draft applied to tech:stryker-mutator-core: versions.tracked_majors (source: https://github.com/stryker-mutator/stryker-js/releases).'
+    source_url: https://github.com/stryker-mutator/stryker-js/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

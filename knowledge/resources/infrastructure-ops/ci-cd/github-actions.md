@@ -60,7 +60,10 @@ versions:
   recommended_version: "pin third-party actions to full commit SHA"
   minimum_supported: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2019-10-05"
 fit:
   use_when:
     - statement: "Your source code lives on GitHub and you want pull-request quality gates (lint, typecheck, tests, OSV security scans, releases) with zero separate CI server."
@@ -133,6 +136,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:github-actions: versions.tracked_majors (source: https://github.com/actions/runner/releases).'
+    source_url: https://github.com/actions/runner/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact per-minute pricing for larger GPU/ARM hosted runners changes periodically; verify on GitHub billing docs."
 spec:

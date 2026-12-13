@@ -39,7 +39,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "7.24"
-  tracked_majors: []
+  tracked_majors:
+    - major: '6'
+      status: unknown
+      released_at: "2023-12-23"
+    - major: '7'
+      status: current
+      released_at: "2026-05-28"
 fit:
   use_when:
     - {statement: "You already use tmux or Screen and want sensible profiles, a status bar, and toggleable system indicators without hand-writing config.", evidence_ids: ["ev-002"]}
@@ -60,6 +66,12 @@ evidence:
   - {id: "ev-001", claim: "The official dustinkirkland/byobu repository describes Byobu as a GPLv3 open-source text-based window manager and terminal multiplexer.", source_url: "https://github.com/dustinkirkland/byobu", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Byobu site documents Byobu's enhancements over GNU Screen and tmux, including profiles, keybindings, and status notifications.", source_url: "https://byobu.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms dustinkirkland/byobu latest stable version 7.24 (accessed 2026-12-12).","source_url":"https://github.com/dustinkirkland/byobu/releases/tag/7.24","source_tier":"tier2_registry_advisory","version_scope":"7.24","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:byobu: versions.tracked_majors (source: https://github.com/dustinkirkland/byobu/releases).'
+    source_url: https://github.com/dustinkirkland/byobu/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check byobu.org before citing one."
   - "Byobu keybindings replace tmux or Screen defaults; confirm muscle-memory conflicts before standardising it for a team."

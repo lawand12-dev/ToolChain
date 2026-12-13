@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "4.3.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2016-03-11"
+    - major: '2'
+      status: unknown
+      released_at: "2016-11-17"
+    - major: '3'
+      status: current
+      released_at: "2019-11-13"
+    - major: '4'
+      status: unknown
+      released_at: "2025-11-12"
 fit:
   use_when:
     - statement: "You deploy Kubernetes applications repeatedly and want parameterised, versioned chart releases with values overrides and rollback."
@@ -89,6 +101,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.3.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:helm: versions.tracked_majors (source: https://github.com/helm/helm/releases).'
+    source_url: https://github.com/helm/helm/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Helm release number is not pinned in this entry; check helm/helm releases before pinning a version."
 spec:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 1.6.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.6.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.6.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-07-12"}, {major: "1", status: "current", released_at: "2025-03-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The modular and type safe schema library for validating structural data."
@@ -45,6 +45,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:valibot: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/open-circle/valibot).'
     source_url: https://github.com/open-circle/valibot
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:valibot: versions.tracked_majors (source: https://github.com/open-circle/valibot/releases).'
+    source_url: https://github.com/open-circle/valibot/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

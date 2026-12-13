@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:python
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists coverage version 7.18.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/coverage/json", "source_tier": "tier2_registry_advisory", "version_scope": "7.18.0", "observed_at": "2026-12-12"}
@@ -51,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:coverage: links.documentation (source: https://github.com/coveragepy/coveragepy).'
     source_url: https://github.com/coveragepy/coveragepy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:python for tech:coverage: Official Coverage.py documentation homepage (clean Craft capture): ''It is supported on: Python 3.11 through 3.16.0a2, including free-threading.'' Python maps to exactly one catalog…'
+    source_url: https://coverage.readthedocs.io/en/7.18.0/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

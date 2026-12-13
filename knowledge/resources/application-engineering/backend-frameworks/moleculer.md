@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.15.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2017-03-31"
 fit:
   use_when:
     - {statement: "Building Node.js microservices that need service discovery, action/event calls, load balancing, and resilience patterns over pluggable transporters.", evidence_ids: ["ev-002"]}
@@ -95,6 +98,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:moleculer: npm registry dependencies of moleculer@0.15.2: lru-cache ^11.5.2 (source: https://registry.npmjs.org/moleculer).'
     source_url: https://registry.npmjs.org/moleculer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:moleculer: versions.tracked_majors (source: https://github.com/moleculerjs/moleculer/releases).'
+    source_url: https://github.com/moleculerjs/moleculer/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

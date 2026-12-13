@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 18.19.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "18.19.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "18.19.1", lts: null, tracked_majors: [{major: "7", status: "unknown", released_at: "2023-10-04"}, {major: "8", status: "unknown", released_at: "2023-11-09"}, {major: "9", status: "unknown", released_at: "2023-11-10"}, {major: "10", status: "unknown", released_at: "2023-12-01"}, {major: "11", status: "unknown", released_at: "2024-02-22"}, {major: "12", status: "unknown", released_at: "2025-05-24"}, {major: "13", status: "unknown", released_at: "2025-06-16"}, {major: "14", status: "unknown", released_at: "2026-02-02"}, {major: "15", status: "unknown", released_at: "2026-02-02"}, {major: "16", status: "unknown", released_at: "2026-03-23"}, {major: "17", status: "unknown", released_at: "2026-05-19"}, {major: "18", status: "current", released_at: "2026-07-01"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Automate visual testing across browsers. Gather UI feedback. Versioned documentation."
@@ -55,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:semver for tech:chromatic: npm registry dependencies of chromatic@18.19.1: semver ^7.3.5 (source: https://registry.npmjs.org/chromatic).'
     source_url: https://registry.npmjs.org/chromatic
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:chromatic: versions.tracked_majors (source: https://github.com/chromaui/chromatic-cli/releases).'
+    source_url: https://github.com/chromaui/chromatic-cli/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

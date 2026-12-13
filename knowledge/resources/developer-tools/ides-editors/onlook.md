@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.0.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-07-20"
+    - major: '2'
+      status: current
+      released_at: "2026-11-19"
 fit:
   use_when:
     - statement: "Designers and developers should edit the real React/Next.js product on canvas instead of maintaining mockups that drift from shipped code."
@@ -102,6 +108,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:onlook: links.documentation (source: https://docs.onlook.com/start/welcome).'
     source_url: https://docs.onlook.com/start/welcome
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:onlook: versions.tracked_majors (source: https://github.com/onlook-dev/onlook/releases).'
+    source_url: https://github.com/onlook-dev/onlook/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

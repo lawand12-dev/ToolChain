@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.0.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.0.1", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2019-05-02"}, {major: "4", status: "unknown", released_at: "2024-09-13"}, {major: "5", status: "unknown", released_at: "2025-11-25"}, {major: "6", status: "current", released_at: "2026-10-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Minimal and efficient cross-platform file watching library."
@@ -46,6 +46,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:chokidar: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/paulmillr/chokidar).'
     source_url: https://github.com/paulmillr/chokidar
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:chokidar: versions.tracked_majors (source: https://github.com/paulmillr/chokidar/releases).'
+    source_url: https://github.com/paulmillr/chokidar/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

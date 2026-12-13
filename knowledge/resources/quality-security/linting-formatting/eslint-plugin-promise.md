@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.3.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.3.0", lts: null, tracked_majors: [{major: "6", status: "unknown", released_at: "2022-10-13"}, {major: "7", status: "current", released_at: "2024-07-24"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Enforce best practices for JavaScript promises."
@@ -45,6 +45,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-promise: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/eslint-community/eslint-plugin-promise).'
     source_url: https://github.com/eslint-community/eslint-plugin-promise
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-promise: versions.tracked_majors (source: https://github.com/eslint-community/eslint-plugin-promise/releases).'
+    source_url: https://github.com/eslint-community/eslint-plugin-promise/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

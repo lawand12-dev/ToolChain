@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "9.6.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '6'
+      status: unknown
+      released_at: "2019-06-20"
+    - major: '7'
+      status: unknown
+      released_at: "2019-06-25"
+    - major: '8'
+      status: unknown
+      released_at: "2022-02-10"
+    - major: '9'
+      status: current
+      released_at: "2025-04-15"
 fit:
   use_when:
     - statement: "You store observability/search data in Elasticsearch and want Kibana Discover, dashboards, alerting UIs, APM/logs/metrics views, and stack management in one browser interface."
@@ -96,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "9.6.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:kibana: versions.tracked_majors (source: https://github.com/elastic/kibana/releases).'
+    source_url: https://github.com/elastic/kibana/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact licence/plan boundary per Kibana feature and artifact, latest stable release, and Elasticsearch version compatibility are not pinned here; check official Elastic licensing/docs."
 spec:

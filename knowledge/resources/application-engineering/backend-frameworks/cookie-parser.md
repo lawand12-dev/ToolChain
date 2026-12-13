@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 1.4.7 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.4.7", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.4.7", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2014-05-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Parse HTTP request cookies."
@@ -55,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:cookie for tech:cookie-parser: npm registry dependencies of cookie-parser@1.4.7: cookie 0.7.2 (source: https://registry.npmjs.org/cookie-parser).'
     source_url: https://registry.npmjs.org/cookie-parser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:cookie-parser: versions.tracked_majors (source: https://github.com/expressjs/cookie-parser/releases).'
+    source_url: https://github.com/expressjs/cookie-parser/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -31,6 +31,16 @@ pricing:
   summary: "MIT-licensed core is free to self-host; SigNoz Cloud and Enterprise features are commercially priced — current cloud prices are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Community Edition
+      price_usd_month: 0
+      summary: '$0/mo self-hosted: install and manage yourself (MIT-licensed core free to self-host); comparison-table edition column, pricing card carries no price'
+    - name: Teams
+      price_usd_month: 49
+      summary: '$49/month minimum incl. $49 of usage (was $199): then traces/logs $0.30/GB at 15d retention (rising with retention), metrics $0.10/mn samples; unlimited teammates/hosts'
+    - name: Enterprise
+      price_usd_month: 4000
+      summary: 'Custom, starts at $4,000/month: SigNoz Cloud Dedicated (usage to $4,000 incl.), BYOC, or self-hosted w/ support; volume discounts, HIPAA/BAA, dedicated support, SLA'
 platforms: ["linux", "cloud", "browser"]
 languages: ["TypeScript", "Go"]
 software_status:
@@ -45,7 +55,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.154.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2021-05-02"
 fit:
   use_when:
     - statement: "You want a single OpenTelemetry-native home for traces, metrics, and logs without paying per-GB SaaS APM pricing, and can self-host."
@@ -96,6 +109,18 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.154.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:signoz: versions.tracked_majors (source: https://github.com/SigNoz/signoz/releases).'
+    source_url: https://github.com/SigNoz/signoz/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:signoz: pricing.tiers (source: https://signoz.io/pricing/).'
+    source_url: https://signoz.io/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current SigNoz Cloud pricing and which features are enterprise-only change over time; check official SigNoz pricing/docs."
   - "Latest stable SigNoz release number is not pinned in this partially verified entry."

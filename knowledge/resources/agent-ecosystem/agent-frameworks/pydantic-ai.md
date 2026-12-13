@@ -159,9 +159,9 @@ evidence:
     version_scope: "2.x"
     observed_at: "2026-12-11"
   - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:pydantic-ai: links.documentation (source: https://github.com/pydantic/pydantic-ai).'
-    source_url: https://github.com/pydantic/pydantic-ai
-    source_tier: tier2_registry_advisory
+    claim: "Official pydantic.dev Pydantic AI page (https://pydantic.dev/pydantic-ai) is the documentation page for the type-safe Pydantic AI Python framework."
+    source_url: https://pydantic.dev/pydantic-ai
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

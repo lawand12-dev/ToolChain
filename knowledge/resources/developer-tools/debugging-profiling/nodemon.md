@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.1.14 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.1.14", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.1.14", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-09-12"}, {major: "2", status: "unknown", released_at: "2019-11-20"}, {major: "3", status: "current", released_at: "2023-07-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Monitor file changes and automatically restart Node applications during development."
@@ -95,6 +95,12 @@ evidence:
   - id: ev-008
     claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:nodemon: npm registry dependencies of nodemon@3.1.14: supports-color ^5.5.0 (source: https://registry.npmjs.org/nodemon).'
     source_url: https://registry.npmjs.org/nodemon
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:nodemon: versions.tracked_majors (source: https://github.com/remy/nodemon/releases).'
+    source_url: https://github.com/remy/nodemon/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

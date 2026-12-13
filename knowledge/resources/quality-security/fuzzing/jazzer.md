@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.30.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2021-02-09"
 fit:
   use_when:
     - statement: "A Java/Kotlin team needs coverage-guided in-process fuzzing of its own JVM APIs, parsers, and deserializers."
@@ -99,6 +102,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:jazzer: links.documentation (source: https://github.com/CodeIntelligenceTesting/jazzer).'
     source_url: https://github.com/CodeIntelligenceTesting/jazzer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:jazzer: versions.tracked_majors (source: https://github.com/CodeIntelligenceTesting/jazzer/releases).'
+    source_url: https://github.com/CodeIntelligenceTesting/jazzer/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -21,6 +21,19 @@ pricing:
   summary: "Apache-2.0 open-source CLI; Buf Schema Registry cloud features are paid, with current pricing not verified here."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Community
+      price_usd_month: 0
+      summary: '$0 (Free card): Buf Schema Registry starter — 1 private repository (up to 100 types per FAQ), unlimited public repos, Community Slack support'
+    - name: Teams
+      price_usd_month: 0.5
+      summary: '$0.50/type/month: everything in Community plus unlimited private repositories, email support within 48 business hours; 30-day trial (types = messages/enums/RPCs in private repos)'
+    - name: Pro
+      price_usd_month: 5
+      summary: '$5/type/month* with $3,000/month minimum spend: everything in Teams plus private BSR instance, unlimited organizations, custom plugins, SAML/OIDC SSO, SCIM, audit logging'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom/contact sales: everything in Pro plus full data isolation/dedicated resources, self-hosted/on-prem options, dedicated Slack/Customer Engineer, custom terms/retention'
 platforms: ["linux", "macos", "windows"]
 languages: ["Go"]
 software_status:
@@ -35,7 +48,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.76.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-10-18"
+    - major: '1'
+      status: current
+      released_at: "2022-02-17"
 fit:
   use_when:
     - {statement: "Your team develops Protobuf APIs and wants lint, breaking-change, and generation checks in CI.", evidence_ids: ["ev-002"]}
@@ -59,6 +78,18 @@ evidence:
   - {id: "ev-001", claim: "The bufbuild/buf repository distributes the Buf CLI under the Apache-2.0 License.", source_url: "https://github.com/bufbuild/buf", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Buf documentation covers buf.yaml modules, lint rules, breaking-change checks, and code generation.", source_url: "https://buf.build/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms bufbuild/buf latest stable version 1.76.0 (accessed 2026-12-12).","source_url":"https://github.com/bufbuild/buf/releases/tag/v1.76.0","source_tier":"tier2_registry_advisory","version_scope":"1.76.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:buf: versions.tracked_majors (source: https://github.com/bufbuild/buf/releases).'
+    source_url: https://github.com/bufbuild/buf/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:buf: pricing.tiers (source: https://buf.build/pricing).'
+    source_url: https://buf.build/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Buf version was not verified in this revision; check official Buf releases."
   - "Exact Buf Schema Registry pricing and plan limits were not verified in this revision; check buf.build pricing."

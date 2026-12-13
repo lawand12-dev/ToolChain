@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.5.35 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "8.5.35", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "8.5.35", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-12-17"}, {major: "1", status: "unknown", released_at: "2014-06-23"}, {major: "2", status: "unknown", released_at: "2014-07-23"}, {major: "3", status: "unknown", released_at: "2014-11-12"}, {major: "4", status: "unknown", released_at: "2014-12-30"}, {major: "5", status: "unknown", released_at: "2015-08-19"}, {major: "6", status: "unknown", released_at: "2017-05-06"}, {major: "7", status: "unknown", released_at: "2018-07-16"}, {major: "8", status: "current", released_at: "2020-09-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: CSS transformation tool and parser used by Autoprefixer and many CSS build pipelines."
@@ -64,6 +64,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:picocolors for tech:postcss: npm registry dependencies of postcss@8.5.35: picocolors ^1.1.1 (source: https://registry.npmjs.org/postcss).'
     source_url: https://registry.npmjs.org/postcss
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:postcss: versions.tracked_majors (source: https://github.com/postcss/postcss/releases).'
+    source_url: https://github.com/postcss/postcss/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

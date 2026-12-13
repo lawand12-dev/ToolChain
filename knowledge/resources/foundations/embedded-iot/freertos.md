@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: 'Kernel only: bring your own HAL, drivers, and build integration.'
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: "11.3.3", lts: null, tracked_majors: []}
+versions: {scheme: major_minor, latest_stable: "11.3.3", lts: null, tracked_majors: [{major: "10", status: "unknown", released_at: "2020-11-10"}, {major: "11", status: "current", released_at: "2023-12-18"}]}
 fit:
   use_when:
     - statement: You need a tiny preemptive RTOS kernel on an MCU and will supply board drivers and tooling yourself.
@@ -45,6 +45,12 @@ evidence:
   - {id: ev-001, claim: FreeRTOS documentation states the FreeRTOS kernel and libraries are distributed under the MIT open-source licence., source_url: 'https://www.freertos.org/Documentation/03-Libraries/01-Library-overview/04-Licensing', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Official FreeRTOS kernel documentation describes preemptive scheduling, tasks, queues, and software timers for microcontrollers.', source_url: 'https://www.freertos.org/Documentation/02-Kernel', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
   - {"id":"ev-003","claim":"GitHub latest release confirms FreeRTOS/FreeRTOS-Kernel latest stable version 11.3.3 (accessed 2026-12-12).","source_url":"https://github.com/FreeRTOS/FreeRTOS-Kernel/releases/tag/V11.3.3","source_tier":"tier2_registry_advisory","version_scope":"11.3.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:freertos: versions.tracked_majors (source: https://github.com/FreeRTOS/FreeRTOS-Kernel/releases).'
+    source_url: https://github.com/FreeRTOS/FreeRTOS-Kernel/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - The exact latest stable FreeRTOS kernel minor was not recorded; check FreeRTOS-Kernel releases before pinning.
 spec:

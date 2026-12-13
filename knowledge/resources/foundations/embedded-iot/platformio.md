@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Unified `platformio.ini` projects across ARM, ESP, AVR, and more, plus VS Code IDE.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "6.2.0", lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "6.2.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-06-15"}, {major: "1", status: "unknown", released_at: "2015-02-27"}, {major: "2", status: "unknown", released_at: "2015-05-22"}, {major: "3", status: "unknown", released_at: "2016-09-08"}, {major: "4", status: "unknown", released_at: "2019-07-10"}, {major: "5", status: "unknown", released_at: "2020-09-03"}, {major: "6", status: "current", released_at: "2022-05-16"}]}
 fit:
   use_when:
     - statement: You juggle several microcontroller platforms/frameworks and want one ini-driven build, upload, and debug flow.
@@ -45,6 +45,12 @@ evidence:
   - {id: ev-001, claim: The platformio/platformio-core repository LICENSE states PlatformIO Core is distributed under the Apache License 2.0., source_url: 'https://github.com/platformio/platformio-core/blob/develop/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'PlatformIO documentation describes a unified embedded workflow (build, test, debug, monitor) configured by `platformio.ini` across many platforms.', source_url: 'https://docs.platformio.org/en/latest/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
   - {"id":"ev-003","claim":"GitHub latest release confirms platformio/platformio-core latest stable version 6.2.0 (accessed 2026-12-12).","source_url":"https://github.com/platformio/platformio-core/releases/tag/v6.2.0","source_tier":"tier2_registry_advisory","version_scope":"6.2.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:platformio: versions.tracked_majors (source: https://github.com/platformio/platformio-core/releases).'
+    source_url: https://github.com/platformio/platformio-core/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - The exact latest stable PlatformIO Core minor was not recorded; check PlatformIO releases before pinning.
 spec:

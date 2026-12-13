@@ -45,7 +45,28 @@ versions:
   scheme: "semver"
   latest_stable: "2026.12.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2020'
+      status: unknown
+      released_at: "2020-06-30"
+    - major: '2021'
+      status: unknown
+      released_at: "2021-01-13"
+    - major: '2022'
+      status: unknown
+      released_at: "2022-01-06"
+    - major: '2023'
+      status: unknown
+      released_at: "2023-01-16"
+    - major: '2024'
+      status: unknown
+      released_at: "2024-01-10"
+    - major: '2025'
+      status: unknown
+      released_at: "2025-01-07"
+    - major: '2026'
+      status: current
+      released_at: "2026-01-20"
 fit:
   use_when:
     - statement: "You must expose a local/on-prem service (HTTP, TCP, SSH) on a Cloudflare hostname without opening inbound firewall ports or exposing the origin IP."
@@ -96,6 +117,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2026.12.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cloudflared: versions.tracked_majors (source: https://github.com/cloudflare/cloudflared/releases).'
+    source_url: https://github.com/cloudflare/cloudflared/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest cloudflared release and current Zero Trust/Tunnel plan limits are not pinned here; check cloudflare/cloudflared releases and official Cloudflare docs/pricing before production exposure."
 spec:

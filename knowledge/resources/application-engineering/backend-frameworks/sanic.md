@@ -35,7 +35,34 @@ versions:
   scheme: "semver"
   latest_stable: "25.12.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-11-29"
+    - major: '18'
+      status: unknown
+      released_at: "2018-12-27"
+    - major: '19'
+      status: unknown
+      released_at: "2019-03-17"
+    - major: '20'
+      status: unknown
+      released_at: "2020-05-14"
+    - major: '21'
+      status: unknown
+      released_at: "2021-03-21"
+    - major: '22'
+      status: unknown
+      released_at: "2022-03-31"
+    - major: '23'
+      status: unknown
+      released_at: "2023-03-26"
+    - major: '24'
+      status: unknown
+      released_at: "2024-06-30"
+    - major: '25'
+      status: current
+      released_at: "2025-03-31"
 fit:
   use_when:
     - {statement: "You build a Python async HTTP API/microservice and want decorator routing, middleware, and async handlers with low ceremony.", evidence_ids: ["ev-002"]}
@@ -59,6 +86,12 @@ evidence:
   - {id: "ev-001", claim: "Sanic is distributed under the MIT License in the sanic-org/sanic repository LICENSE (Copyright Sanic Community).", source_url: "https://github.com/sanic-org/sanic/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sanic site/docs present Sanic for building fast Python web applications/APIs with async handlers, routing, and middleware on asyncio.", source_url: "https://sanic.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms sanic-org/sanic latest stable version 25.12.1 (accessed 2026-12-12).","source_url":"https://github.com/sanic-org/sanic/releases/tag/v25.12.1","source_tier":"tier2_registry_advisory","version_scope":"25.12.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sanic: versions.tracked_majors (source: https://github.com/sanic-org/sanic/releases).'
+    source_url: https://github.com/sanic-org/sanic/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Sanic version and release cadence were not pinned in this revision; GitHub releases showed irregular numbering/dates, so verify the current release and maintenance health before adopting."
   - "Exact Python/asyncio runtime pairing for the adopted Sanic release was not pinned in this revision."

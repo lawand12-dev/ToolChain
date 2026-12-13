@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.3.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-09-26"
 fit:
   use_when:
     - {"statement": "You want the fastest practical single-GPU local LLM inference for a quantized checkpoint you can load yourself.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +71,12 @@ evidence:
   - {"id": "ev-001", "claim": "The turboderp/exllamav2 repository is MIT licensed and presents ExLlamaV2 for fast local LLM inference.", "source_url": "https://github.com/turboderp/exllamav2", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The ExLlamaV2 README documents loading quantized models and generating text with its Python API.", "source_url": "https://github.com/turboderp/exllamav2#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms turboderp/exllamav2 latest stable version 0.3.2 (accessed 2026-12-12).","source_url":"https://github.com/turboderp/exllamav2/releases/tag/v0.3.2","source_tier":"tier2_registry_advisory","version_scope":"0.3.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:exllamav2: versions.tracked_majors (source: https://github.com/turboderp/exllamav2/releases).'
+    source_url: https://github.com/turboderp/exllamav2/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported architectures, quant formats (EXL2/GGUF), and CUDA/PyTorch pairings vary by release; pin them together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "12.7.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '8'
+      status: unknown
+      released_at: "2019-12-12"
+    - major: '9'
+      status: unknown
+      released_at: "2021-11-05"
+    - major: '10'
+      status: unknown
+      released_at: "2023-04-26"
+    - major: '11'
+      status: unknown
+      released_at: "2024-08-06"
+    - major: '12'
+      status: current
+      released_at: "2026-06-10"
 fit:
   use_when:
     - {statement: "You have SQL data (Postgres, MySQL, or SQLite) and want an instant admin app plus REST and GraphQL APIs over it.", evidence_ids: ["ev-002"]}
@@ -58,6 +73,12 @@ evidence:
   - {id: "ev-001", claim: "Directus describes its source-available headless CMS and data platform on the official Directus site; the exact licence expression for this record was not verified.", source_url: "https://directus.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Directus documentation covers installation, the data studio, REST and GraphQL APIs, realtime subscriptions, authentication, and access control.", source_url: "https://directus.io/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms directus/directus latest stable version 12.7.0 (accessed 2026-12-12).","source_url":"https://github.com/directus/directus/releases/tag/v12.7.0","source_tier":"tier2_registry_advisory","version_scope":"12.7.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:directus: versions.tracked_majors (source: https://github.com/directus/directus/releases).'
+    source_url: https://github.com/directus/directus/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Directus releases."
   - "Exact licence expression per Directus version and Directus Cloud pricing were not verified in this revision."

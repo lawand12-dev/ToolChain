@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.158.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2024-01-30"
 fit:
   use_when:
     - statement: "Prometheus metrics volume/retention costs are hurting and you want a drop-in remote-write/PromQL backend with better compression and retention scaling."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.158.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:victoriametrics: versions.tracked_majors (source: https://github.com/VictoriaMetrics/VictoriaMetrics/releases).'
+    source_url: https://github.com/VictoriaMetrics/VictoriaMetrics/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact per-component licensing (single-server vs cluster/enterprise) and current commercial pricing are not pinned here; check official LICENSE/pricing before redistribution or budgeting."
 spec:

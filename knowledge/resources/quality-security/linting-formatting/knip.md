@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.55.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.55.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.55.0", lts: null, tracked_majors: [{major: "5", status: "current", released_at: "2024-05-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Find and fix unused dependencies, exports and files in your TypeScript and JavaScript projects."
@@ -75,6 +75,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:yaml for tech:knip: npm registry dependencies of knip@6.56.0: yaml ^2.9.1 (source: https://registry.npmjs.org/knip).'
     source_url: https://registry.npmjs.org/knip
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:knip: versions.tracked_majors (source: https://github.com/webpro-nl/knip/releases).'
+    source_url: https://github.com/webpro-nl/knip/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

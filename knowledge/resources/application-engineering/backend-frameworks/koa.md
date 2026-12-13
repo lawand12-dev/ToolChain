@@ -48,7 +48,13 @@ versions:
   scheme: "semver"
   latest_stable: "3.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2025-02-12"
+    - major: '3'
+      status: current
+      released_at: "2025-04-28"
 fit:
   use_when:
     - {statement: "You want a tiny Node.js HTTP core and prefer composing your own modern async middleware.", evidence_ids: ["ev-002"]}
@@ -78,6 +84,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:escape-html for tech:koa: npm registry dependencies of koa@3.3.0: escape-html ^1.0.3 (source: https://registry.npmjs.org/koa).'
     source_url: https://registry.npmjs.org/koa
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:koa: versions.tracked_majors (source: https://github.com/koajs/koa/releases).'
+    source_url: https://github.com/koajs/koa/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

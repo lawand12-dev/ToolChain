@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "6.83.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '5'
+      status: unknown
+      released_at: "2023-11-13"
+    - major: '6'
+      status: current
+      released_at: "2025-08-04"
 fit:
   use_when:
     - {statement: "You publish a blog, newsletter, or membership site and want themes, email, and payments built in.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "Ghost is distributed under the MIT License in the TryGhost/Ghost repository on GitHub.", source_url: "https://github.com/TryGhost/Ghost/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ghost documentation covers installing Ghost, themes, the Content and Admin APIs, memberships, and newsletters.", source_url: "https://ghost.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms TryGhost/Ghost latest stable version 6.83.0 (accessed 2026-12-12).","source_url":"https://github.com/TryGhost/Ghost/releases/tag/v6.83.0","source_tier":"tier2_registry_advisory","version_scope":"6.83.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ghost: versions.tracked_majors (source: https://github.com/TryGhost/Ghost/releases).'
+    source_url: https://github.com/TryGhost/Ghost/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Ghost releases."
   - "Ghost(Pro) hosted pricing and limits were not verified in this revision."

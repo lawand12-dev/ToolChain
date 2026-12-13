@@ -45,7 +45,25 @@ versions:
   scheme: "semver"
   latest_stable: "26.11.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: unknown
+      released_at: "2020-08-18"
+    - major: '5'
+      status: unknown
+      released_at: "2021-02-09"
+    - major: '6'
+      status: unknown
+      released_at: "2022-03-15"
+    - major: '24'
+      status: unknown
+      released_at: "2024-02-07"
+    - major: '25'
+      status: unknown
+      released_at: "2025-01-20"
+    - major: '26'
+      status: current
+      released_at: "2026-01-08"
 fit:
   use_when:
     - statement: "CI gates for playbooks/roles/collections where naming, handler, and structure rules must fail review."
@@ -89,6 +107,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "26.11.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ansible-lint: versions.tracked_majors (source: https://github.com/ansible/ansible-lint/releases).'
+    source_url: https://github.com/ansible/ansible-lint/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable ansible-lint version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

@@ -42,7 +42,19 @@ versions:
   scheme: semver
   latest_stable: "3.1.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-02-25"
+    - major: '1'
+      status: unknown
+      released_at: "2023-07-12"
+    - major: '2'
+      status: unknown
+      released_at: "2024-09-26"
+    - major: '3'
+      status: current
+      released_at: "2026-06-11"
 fit:
   use_when:
     - {statement: "Streaming pipelines need SQL materialized views maintained incrementally and served with low query latency.", evidence_ids: ["ev-002"]}
@@ -67,6 +79,12 @@ evidence:
   - {id: ev-001, claim: "RisingWave GitHub repository publishes the distributed streaming SQL database under the Apache License 2.0.", source_url: "https://github.com/risingwavelabs/risingwave", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official RisingWave documentation covers sources, sinks, materialized views, and streaming SQL deployment.", source_url: "https://docs.risingwave.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms risingwavelabs/risingwave latest stable version 3.1.2 (accessed 2026-12-12).","source_url":"https://github.com/risingwavelabs/risingwave/releases/tag/v3.1.2","source_tier":"tier2_registry_advisory","version_scope":"3.1.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:risingwave: versions.tracked_majors (source: https://github.com/risingwavelabs/risingwave/releases).'
+    source_url: https://github.com/risingwavelabs/risingwave/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "RisingWave Cloud pricing, region availability, and connector support matrix were not verified in this record."

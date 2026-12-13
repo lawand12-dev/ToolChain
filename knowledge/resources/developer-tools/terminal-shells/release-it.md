@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 21.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "21.2.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "21.2.0", lts: null, tracked_majors: [{major: "9", status: "unknown", released_at: "2018-12-19"}, {major: "10", status: "unknown", released_at: "2019-01-17"}, {major: "11", status: "unknown", released_at: "2019-05-01"}, {major: "12", status: "unknown", released_at: "2019-05-03"}, {major: "13", status: "unknown", released_at: "2020-03-07"}, {major: "14", status: "unknown", released_at: "2020-09-03"}, {major: "15", status: "unknown", released_at: "2022-04-30"}, {major: "16", status: "unknown", released_at: "2023-07-05"}, {major: "17", status: "unknown", released_at: "2023-11-11"}, {major: "18", status: "unknown", released_at: "2025-01-06"}, {major: "19", status: "unknown", released_at: "2025-04-18"}, {major: "20", status: "unknown", released_at: "2026-04-15"}, {major: "21", status: "current", released_at: "2026-07-25"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Generic CLI tool to automate versioning and package publishing-related tasks."
@@ -85,6 +85,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:undici for tech:release-it: npm registry dependencies of release-it@21.2.0: undici 7.30.2 (source: https://registry.npmjs.org/release-it).'
     source_url: https://registry.npmjs.org/release-it
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:release-it: versions.tracked_majors (source: https://github.com/release-it/release-it/releases).'
+    source_url: https://github.com/release-it/release-it/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

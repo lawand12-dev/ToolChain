@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-12-22"
+    - major: '1'
+      status: current
+      released_at: "2021-12-11"
 fit:
   use_when:
     - {statement: "You build 2D games in Dart/Flutter and want a component game loop with sprites, collision, and effects.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Flame is distributed under the MIT License in the flame-engine/flame repository on GitHub.", source_url: "https://github.com/flame-engine/flame/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Flame documentation covers creating a game, the game loop, components, sprites, input, and effects in Dart/Flutter.", source_url: "https://docs.flame-engine.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:flame: versions.tracked_majors (source: https://github.com/flame-engine/flame/releases).'
+    source_url: https://github.com/flame-engine/flame/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Flame releases."
   - "Compatibility pinning between Flame majors and Flutter versions was not verified in this revision."

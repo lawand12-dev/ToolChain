@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "cspell", github_repo: "streetsidesoftware/cspell"}
 links:
   official_site: "https://cspell.org/"
-  documentation: null
+  documentation: https://cspell.org/docs/getting-started
   repository: "https://github.com/streetsidesoftware/cspell"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.7.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "10.7.0", lts: null, tracked_majors: [{major: "5", status: "unknown", released_at: "2021-09-01"}, {major: "6", status: "unknown", released_at: "2022-05-21"}, {major: "7", status: "unknown", released_at: "2023-08-10"}, {major: "8", status: "unknown", released_at: "2023-11-07"}, {major: "9", status: "unknown", released_at: "2025-05-05"}, {major: "10", status: "current", released_at: "2026-04-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A Spelling Checker for Code!."
@@ -85,6 +85,18 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:semver for tech:cspell: npm registry dependencies of cspell@10.7.0: semver ^7.8.6 (source: https://registry.npmjs.org/cspell).'
     source_url: https://registry.npmjs.org/cspell
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:cspell: versions.tracked_majors (source: https://github.com/streetsidesoftware/cspell/releases).'
+    source_url: https://github.com/streetsidesoftware/cspell/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:cspell: links.documentation (source: https://cspell.org/docs/getting-started).'
+    source_url: https://cspell.org/docs/getting-started
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -45,7 +45,16 @@ versions:
   scheme: semver
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-08-14"
+    - major: '1'
+      status: unknown
+      released_at: "2017-05-23"
+    - major: '2'
+      status: current
+      released_at: "2019-12-07"
 fit:
   use_when:
   - statement: A security team needs feedback-driven fuzzing of existing binaries or APIs with software/hardware coverage and persistent mode.

@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "5.0.0-beta.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: current
+      released_at: "2020-06-24"
 fit:
   use_when:
     - {statement: "You want a typed Swift HTTP server or API and prefer SwiftNIO-backed routing with async/await handlers.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,12 @@ evidence:
   - {id: "ev-001", claim: "Vapor is distributed under the MIT License in the vapor/vapor repository on GitHub.", source_url: "https://github.com/vapor/vapor", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vapor documentation describes Vapor as a Swift web framework for backends, web apps, APIs, and HTTP servers, with Fluent ecosystem packages.", source_url: "https://docs.vapor.codes/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms vapor/vapor latest stable version 5.0.0-beta.6 (accessed 2026-12-12).","source_url":"https://github.com/vapor/vapor/releases/tag/5.0.0-beta.6","source_tier":"tier2_registry_advisory","version_scope":"5.0.0-beta.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:vapor: versions.tracked_majors (source: https://github.com/vapor/vapor/releases).'
+    source_url: https://github.com/vapor/vapor/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Vapor releases."
   - "Supported Swift versions and Vapor platform matrix per release were not pinned in this revision."

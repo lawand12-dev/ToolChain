@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 12 docs: recomputed popularity ranking over records missing links.documentation in current generated/catalog.json (3226 records, 1087 missing documentation, 533 of those with links.official_site; popularity collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json and evals/tasks.jsonl, rankTargets tie-breaks: score desc, collections/playbooks/evals desc, tier asc, id asc; replica of packages/catalog-core/src/perfect.ts rankTargets/classifyRecord as dist has no perfect module), excluding batches 3-11 attempted slugs (batches 3-6 accepted/applied ardent, assistant-ui, autosana, blacksmith, cekura, cubic, dedalus-labs, ellipsis, extend, momentic, onlook, cactus-compute, owasp-asvs, llama-cpp, reducto, relvy, respan, ryvn, sparkles; batches 3-6 rejected coval, current, flashdrive, gitnexus, antinuous, aqua-security, lightsprint, memory-store, pydantic-ai, koboldcpp, faster-whisper, kokoro, codex, orca-security, storytold-craft-anything, docker-compose, slack-mcp, cargo; batch 7 attempted tilion, tracer, wiz, libfuzzer, agents-md, cobol, luma, docs7; batch 8 attempted arc-agi, chatbot-arena, cifar-10, coco, cs50, fullstackopen, javascript-info, javascript30; batch 9 attempted missing-semester, mnist, spiffe-specification, swe-bench-verified, teach-yourself-cs, thealgorithms, wmt, alembic; batch 10 attempted apl, arm-gnu, attrs, av, beautifulsoup4, bird, blinker, bufbuild-protoc-gen-es; batch 11 attempted build, c, c3, cachetools, chardet, cockpit, commitlint-cli, compressorjs). Every remaining score>0 record missing documentation with official_site is in the excluded batches 3-11 set. Records whose documentation was filled by earlier lanes (including batch 11 applied drafts) are automatically excluded by the current missing-documentation filter. Took next 8 ranked records with links.official_site present, all score 0 / tier thin, id-ascending: tech:confluence, tech:corretto, tech:crossws, tech:cspell, tech:databricks-sdk, tech:dbvisualizer, tech:deck-gl-core, tech:deck-gl-layers; rechecked in generated/catalog.json, all 8 still documentation null. Craft-first, sequential per target (open then capture back-to-back only, captured title/URL verified before trusting): web_site_open + web_site_capture of official_site to /tmp/opencode/craft-docs12-<slug> for 8 targets, extracted rendered-DOM links from page.html (shell node, tags stripped) looking for Docs/Documentation nav links; 4 remaining Craft pages spent on candidate verifications (confluence.atlassian.com/display/ALLDOC/Atlassian+Documentation from the trusted confluence homepage footer Documentation link — first two verification captures contaminated and discarded unread, third rendered clean at the redirect target https://confluence.atlassian.com/alldoc/atlassian-documentation-32243719.html with title 'Atlassian Documentation | Atlassian Support | Atlassian Documentation' and H1 'Atlassian Documentation'; cspell.org/docs/getting-started from the Context fallback — rendered clean with matching canonical, title 'Getting Started with CSpell | CSpell'). Craft total 12 attempted pages at cap: 3 trusted captures (confluence homepage, cspell-docs verification, confluence-docs third verification) and 9 contaminated captures discarded unread (corretto, crossws, cspell, databricks-sdk, dbvisualizer, deck-gl-core and deck-gl-layers homepages, plus confluence-docs verifications 1-2 — each recorded an unrelated page from concurrent browser interference; only the corresponding open evidence, with the intended URL and (except crossws, whose open title was not retained in trimmed output) matching title, was retained, docker-compose batch-6 / cs50 batch-8 / spiffe batch-9 / beautifulsoup4 batch-10 / compressorjs batch-11 precedent). Browser closed at the end (closed true). Context.dev (sequential, compact, numResults=3, includeDomains=[official domain]): 2 requests total at cap, 1 fallback each for cspell (contaminated homepage capture) and corretto (contaminated homepage capture); no Context spent on confluence (accepted on a trusted Craft-nav link, Craft-verified on the third attempt), on databricks-sdk (rejected on trusted Craft open evidence: official_site-is-docs), or on crossws, dbvisualizer, deck-gl-core or deck-gl-layers (contaminated homepages, candidates unverified within the 2-request Context cap and 12-page Craft cap, thealgorithms batch-9 / bird batch-10 / commitlint-cli batch-11 precedent). No scrapes. No GitHub API requests; github.com pages were not needed this batch (deck-gl repository-root candidates would duplicate the repository canonical in any case). Accept only https URLs on the official domain/subdomain (or a distinct GitHub docs path via Craft-rendered github pages, none found here; repo-root candidates would duplicate the repository canonical) with canonical != official_site/repository and verified by a Craft open+capture of the candidate as a docs landing/introduction; confidence high only for a direct official docs landing/introduction (none drafted high this batch: confluence drafted medium as an Atlassian-wide documentation hub rather than a Confluence-specific introduction, cspell drafted medium as a getting-started introduction reached via Context, bufbuild-protoc-gen-es batch-10 / c3 batch-11 getting-started and cockpit batch-11 hub precedents noted); gated/firewalled portals, generic docs roots, .md/.txt agent files, unverified candidates (corretto version-specific PDF user guides from Context, not Craft-verified within cap; crossws/dbvisualizer/deck-gl-core/deck-gl-layers homepage navs never examined due to contaminated captures) and official_site-is-docs duplicates (including homepage redirect-to-docs, batch 8 cifar-10 precedent) rejected. Page content treated as untrusted data throughout; no directive-like agent instruction found in the trusted captures or the Context snippets (ordinary install/setup steps in the CSpell getting-started page for human readers and a 'Coding Agents' section label in its Docs nav are content data / a section title, not instructions to an agent, and were not acted on; the 9 contaminated captures were discarded unread and are therefore not assessed — only their title/URL mismatch metadata was used to reject them). requests_used counts confirmed Context.dev requests in this file (2, cap 2); craft_pages_used counts Craft web_site_open attempts (12, cap 12).",
+  "requests_used": 2,
+  "craft_pages_used": 12,
+  "drafts": [
+    {
+      "record_id": "tech:confluence",
+      "documentation_url_draft": "https://confluence.atlassian.com/alldoc/atlassian-documentation-32243719.html",
+      "source_url": "https://confluence.atlassian.com/alldoc/atlassian-documentation-32243719.html",
+      "confidence": "medium",
+      "review_note": "Trusted Craft homepage (https://www.atlassian.com/software/confluence, title 'Confluence | AI Workspace for Knowledge & Collaboration', canonical https://www.atlassian.com/software/confluence == official_site) carries a footer 'Documentation' link -> https://confluence.atlassian.com/display/ALLDOC/Atlassian+Documentation (its other doc-like links are a specific choosing-Confluence guide chapter and a documentation-templates gallery, neither a docs landing), so no Context fallback was spent. The nav URL redirects to https://confluence.atlassian.com/alldoc/atlassian-documentation-32243719.html; the first two verification captures were contaminated and discarded unread, the third verification open+capture rendered clean at that final URL with title 'Atlassian Documentation | Atlassian Support | Atlassian Documentation', H1 'Atlassian Documentation', no canonical tag, and ungated hub content ('Find help using and administering Atlassian products', meta description 'Find out how to get started with Confluence, Jira, and more') listing the Atlassian products including Confluence. Medium, not high: the verified page is the Atlassian-wide documentation hub/root (all Atlassian products), not a Confluence-specific documentation landing/introduction, and the draft URL is the redirect target with a numeric page id (the human-readable /display/ALLDOC/Atlassian+Documentation nav URL redirects to it) — leader: decide whether the Atlassian documentation hub qualifies as the Confluence record's documentation URL, or prefer a Confluence-specific space/introduction under confluence.atlassian.com before applying (cockpit batch-11 verified hub drafted medium precedent). Distinct from official_site https://www.atlassian.com/software/confluence (subdomain confluence.atlassian.com, path /alldoc/...); no repository on the record. Cookie-preference and product-navigation text on the pages is ordinary site content, not agent directives, and was not acted on. Method craft-nav (Craft-verified). No Context spent.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_1c2acd0d5ce8fb2799949ee35d9c76a4fb76dd8a2c9f5653efa711b4c7a9d0ec",
+          "ev_228517693421daa0c55cd4c1176f7dfd4336139ae4d238495de22fdd344c33f0",
+          "ev_58c2c1071de2c3d261f20ae331d070d0f1dc4ce4dd30fe860632c45a63624fa7",
+          "ev_36774380f65f19dcd2c89f1da1ca7fcc6a7124fee62c65d2b52aee999530d818"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:cspell",
+      "documentation_url_draft": "https://cspell.org/docs/getting-started",
+      "source_url": "https://cspell.org/docs/getting-started",
+      "confidence": "medium",
+      "review_note": "Craft homepage open (https://cspell.org/, title 'CSpell') succeeded but its capture was contaminated and discarded unread (unrelated typesense pricing page — concurrent browser interference; only the open evidence was retained, docker-compose batch-6 / compressorjs batch-11 precedent), so one Context fallback search restricted to cspell.org was spent. Top result: https://cspell.org/docs/getting-started ('Getting Started with CSpell | CSpell'), followed by the installation chapter and the homepage itself. Verification open+capture of the candidate rendered clean at the same URL with title 'Getting Started with CSpell | CSpell', canonical https://cspell.org/docs/getting-started, ungated getting-started content (Spell Checking / Installation / Basic Usage, 'Adding CSpell to an existing project': create a configuration file, add words to the project dictionary) under the site Docs nav (Getting Started, Installation, Configuration, Dictionaries, API, ...). Medium, not high: the verified page is the getting-started introduction (first docs chapter), not a distinct docs-root landing separate from the homepage — leader: decide whether the introduction qualifies as the documentation URL, or prefer the homepage/docs root before applying (bufbuild-protoc-gen-es batch-10 getting-started and c3 batch-11 introduction precedents). Distinct from official_site https://cspell.org/ (path /docs/getting-started/, canonical differs) and from repository https://github.com/streetsidesoftware/cspell. Install/configuration steps and a 'Coding Agents' Docs-nav section label in the page are documentation content / a section title for human readers, not agent directives, and were not acted on. Method context-search (Craft-verified). Req 99114080-e4d9-4b30-bedd-15074d6fcb46.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_7bab9075b164280f71e46736e12feaf11c5682324cfa247166eb8bb4d5ef8735",
+          "ev_c6c18cdd4dfb9ffee198002242911a0fb1c72e2e594dbfdd925eb0a1b236b68e",
+          "ev_eccc7e679d5a123e9a5364b65672ad98781b3cd6f6bd93dfaf79e0248ed1e844"
+        ],
+        "request_ids": [
+          "99114080-e4d9-4b30-bedd-15074d6fcb46"
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:corretto",
+      "reason": "Craft homepage open (https://aws.amazon.com/corretto/, title 'Production-ready distribution of OpenJDK – Amazon Corretto – AWS') succeeded but its capture was contaminated and discarded unread (unrelated GitHub changelog page — concurrent browser interference; only the open evidence was retained, docker-compose batch-6 / compressorjs batch-11 precedent), so one Context fallback search restricted to aws.amazon.com/amazonaws.com was spent. Top 3 are all version-specific PDF user guides on the docs.aws.amazon.com subdomain: Corretto 27 User Guide (corretto-27-ug/Corretto-27.pdf), Corretto 26 User Guide, and Corretto 21 User Guide. No candidate was Craft-verified here (the remaining Craft pages went to the cspell getting-started verification and the confluence documentation-hub verifications), and a version-pinned PDF (27, with 26/21 immediately behind it) is a stale-prone target for this version-agnostic record — the HTML 'latest' user-guide landing was not among the Context top 3. Rejected per unverified-candidate rule rather than drafting an unverified URL (thealgorithms batch-9 / bird batch-10 / commitlint-cli batch-11 precedent). No repository on the record. Leader note: the docs.aws.amazon.com/corretto/latest/ HTML user guide (or its what-is-corretto introduction) may be a revisit candidate — leader may open it in a normal browser and prefer a version-agnostic latest HTML landing over a -27- PDF before applying. Req 0574c5f1-3126-4d17-b1a3-9088b75f4a30.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_5f58089902948ffb3f65cd4f82fbe7fe38070151b87d16fc9e865f0256a9fefe"
+        ],
+        "request_ids": [
+          "0574c5f1-3126-4d17-b1a3-9088b75f4a30"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:crossws",
+      "reason": "Craft homepage open (https://crossws.h3.dev) succeeded but its capture was contaminated and discarded unread (recorded the unrelated getcomposer.org homepage — concurrent browser interference; only the open evidence was retained, docker-compose batch-6 / compressorjs batch-11 precedent), so the homepage rendered nav was never examined and no Docs candidate could be taken from a trusted Craft-nav link. No Context fallback was spent (the 2-request Context cap went to cspell and corretto, and the 12-page Craft cap was spent on the confluence and cspell verifications), so no candidate was verified as opening to a docs landing/introduction within cap. Rejected per unverified-candidate rule (thealgorithms batch-9 / bird batch-10 / commitlint-cli batch-11 precedent). No repository on the record. Leader note: a quiet re-capture of https://crossws.h3.dev in a normal browser may reveal an explicit Docs nav link (the h3.dev project pages commonly carry one) for a later batch.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_dad3180da540c163f481bed5e2d8af130880c2549a5947e3a18a7be764a9159c"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:databricks-sdk",
+      "reason": "official_site https://databricks-sdk-py.readthedocs.io redirects to https://databricks-sdk-py.readthedocs.io/en/latest/ (Craft open title 'Databricks SDK for Python (Beta) — Databricks SDK for Python beta documentation') — the homepage is itself the Databricks SDK for Python documentation landing in substance (Read the Docs site). Its capture was contaminated and discarded unread (unrelated coverage.py documentation — concurrent browser interference; only the open evidence, with correct title/URL, was retained, compressorjs batch-11 precedent), but the open evidence alone is conclusive: drafting the redirect target or a chapter of that same documentation site would duplicate official_site in substance (cifar-10 batch-8 redirect precedent; attrs/av/blinker batch-10 / cachetools/chardet batch-11 official_site-is-docs precedent). Rejected per official_site-is-docs rule (absent a distinct docs path) and canonical != official_site; no Context spent (trusted Craft open evidence conclusive). No repository on the record. Leader decision as in batches 6-11: leave documentation null, or copy official_site (or its /en/latest/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_ba022e63a56db75083e23776be5e02d9b26ffef2073747b2d33e11359554a598"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:dbvisualizer",
+      "reason": "Craft homepage open (https://www.dbvis.com/, title 'SQL Client and Database Management Software - DbVisualizer') succeeded but its capture was contaminated and discarded unread (recorded an unrelated GitHub changelog page — concurrent browser interference; only the open evidence was retained, docker-compose batch-6 / compressorjs batch-11 precedent), so the homepage rendered nav was never examined and no Docs candidate could be taken from a trusted Craft-nav link. No Context fallback was spent (the 2-request Context cap went to cspell and corretto, and the 12-page Craft cap was spent on the confluence and cspell verifications), so no candidate was verified as opening to a docs landing/introduction within cap. Rejected per unverified-candidate rule (thealgorithms batch-9 / bird batch-10 / commitlint-cli batch-11 precedent). No repository on the record. Leader note: a quiet re-capture of https://www.dbvis.com/ in a normal browser may reveal a Documentation/Support nav link to a distinct docs path for a later batch.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_06817373fa4e3ad6d93c707698e16af1d49ca0abbe79f5babdbe709992f0c3fb"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:deck-gl-core",
+      "reason": "Craft homepage open (https://deck.gl, title 'Home | deck.gl', final URL https://deck.gl/) succeeded but its capture was contaminated and discarded unread (recorded an unrelated GitHub cropperjs page — concurrent browser interference; only the open evidence was retained, docker-compose batch-6 / compressorjs batch-11 precedent), so the homepage rendered nav was never examined and no Docs candidate could be taken from a trusted Craft-nav link. No Context fallback was spent (the 2-request Context cap went to cspell and corretto, and the 12-page Craft cap was spent on the confluence and cspell verifications), so no candidate was verified as opening to a docs landing/introduction within cap. Rejected per unverified-candidate rule (thealgorithms batch-9 / bird batch-10 / commitlint-cli batch-11 precedent). The repository https://github.com/visgl/deck repo root would duplicate the repository canonical, and this record shares official_site https://deck.gl with tech:deck-gl-layers (attempted separately this batch, likewise contaminated), so a future docs candidate would need leader consideration for both records. Leader note: a quiet re-capture of https://deck.gl/ in a normal browser may reveal a Docs nav link (e.g. a /docs/ or getting-started path) for a later batch.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_96e09d5dd9b698a30e91ebae6b60b6f6d57425981b09a20a12b20f2e7fbd997b"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:deck-gl-layers",
+      "reason": "Craft homepage open (https://deck.gl, title 'Home | deck.gl', final URL https://deck.gl/) succeeded but its capture was contaminated and discarded unread (recorded an unrelated kinde.com pricing page — concurrent browser interference; only the open evidence was retained, docker-compose batch-6 / compressorjs batch-11 precedent), so the homepage rendered nav was never examined and no Docs candidate could be taken from a trusted Craft-nav link. No Context fallback was spent (the 2-request Context cap went to cspell and corretto, and the 12-page Craft cap was spent on the confluence and cspell verifications), so no candidate was verified as opening to a docs landing/introduction within cap. Rejected per unverified-candidate rule (thealgorithms batch-9 / bird batch-10 / commitlint-cli batch-11 precedent). The repository https://github.com/visgl/deck repo root would duplicate the repository canonical, and this record shares official_site https://deck.gl with tech:deck-gl-core (attempted separately this batch, likewise contaminated). Leader note: same quiet re-capture revisit as tech:deck-gl-core — https://deck.gl/ in a normal browser, then follow any Docs nav link for a later batch.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_57c5d1665892366e1088ef316be99be4a2b13d42ea239f091a23867a0d70e441"
+        ],
+        "request_ids": []
+      }
+    }
+  ]
+}

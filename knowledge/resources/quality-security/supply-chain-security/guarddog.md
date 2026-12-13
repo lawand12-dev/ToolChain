@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-11-24"
+    - major: '1'
+      status: unknown
+      released_at: "2023-02-09"
+    - major: '2'
+      status: unknown
+      released_at: "2024-07-19"
+    - major: '3'
+      status: current
+      released_at: "2026-06-23"
 fit:
   use_when:
     - statement: "A team wants to vet new PyPI/npm dependencies for malware indicators before adding them to a project."
@@ -96,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.2.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:guarddog: versions.tracked_majors (source: https://github.com/DataDog/guarddog/releases).'
+    source_url: https://github.com/DataDog/guarddog/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable GuardDog version was not pinned in this entry; check GitHub/PyPI releases before pinning."
   - "Rule/semgrep coverage updates between releases; re-scan critical dependencies after upgrading GuardDog."

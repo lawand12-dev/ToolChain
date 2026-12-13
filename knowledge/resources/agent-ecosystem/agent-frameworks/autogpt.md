@@ -52,7 +52,10 @@ versions:
   scheme: "semver"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-04-12"
 fit:
   use_when:
     - statement: "You want hosted AI Experts (specialists with skills/workflows/routines) briefed in plain English, or the visual workflow builder."
@@ -100,6 +103,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "platform-beta-v0.12.3"
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:autogpt: versions.tracked_majors (source: https://github.com/Significant-Gravitas/AutoGPT/releases).'
+    source_url: https://github.com/Significant-Gravitas/AutoGPT/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "No single SPDX identifier is recorded: MIT covers non-platform code while autogpt_platform/ is Polyform Shield 1.0.0 with a noncompete clause."
   - "Latest_stable is null: releases/latest is a platform beta tag (v0.12.3 beta series), not a clean repo-wide stable semver."

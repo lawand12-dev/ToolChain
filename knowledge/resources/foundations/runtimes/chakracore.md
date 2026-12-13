@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Upstream project archived after Microsoft ended development; do not start new embeddings without a maintenance plan."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "1.11.24", lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "1.11.24", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2016-08-24"}]}
 fit:
   use_when:
     - statement: "You maintain a legacy product already embedding ChakraCore and must keep its frozen engine building and patched locally."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The chakra-core/ChakraCore repository states its code is licensed under the MIT License.", "source_url": "https://github.com/chakra-core/ChakraCore", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The ChakraCore repository describes a JavaScript engine with a C API compilable for x64 on Linux, macOS, and Windows.", "source_url": "https://github.com/chakra-core/ChakraCore", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms chakra-core/ChakraCore latest stable version 1.11.24 (accessed 2026-12-12).","source_url":"https://github.com/chakra-core/ChakraCore/releases/tag/v1.11.24","source_tier":"tier2_registry_advisory","version_scope":"1.11.24","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:chakracore: versions.tracked_majors (source: https://github.com/chakra-core/ChakraCore/releases).'
+    source_url: https://github.com/chakra-core/ChakraCore/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest ChakraCore release was not recorded; check the repository before pinning."
   - "No upstream security maintenance is guaranteed since development ceased; backport status was not recorded."

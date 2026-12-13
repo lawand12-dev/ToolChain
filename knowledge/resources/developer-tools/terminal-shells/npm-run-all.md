@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.1.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.1.5", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.1.5", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-03-24"}, {major: "2", status: "unknown", released_at: "2016-05-11"}, {major: "3", status: "unknown", released_at: "2016-08-17"}, {major: "4", status: "current", released_at: "2016-12-31"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A CLI tool to run multiple npm-scripts in parallel or sequential."
@@ -95,6 +95,12 @@ evidence:
   - id: ev-008
     claim: 'Staging draft evidence: relationship requires tech:read-pkg for tech:npm-run-all: npm registry dependencies of npm-run-all@4.1.5: read-pkg ^3.0.0 (source: https://registry.npmjs.org/npm-run-all).'
     source_url: https://registry.npmjs.org/npm-run-all
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:npm-run-all: versions.tracked_majors (source: https://github.com/mysticatea/npm-run-all/releases).'
+    source_url: https://github.com/mysticatea/npm-run-all/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

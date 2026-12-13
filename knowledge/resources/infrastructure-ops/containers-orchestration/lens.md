@@ -44,7 +44,19 @@ versions:
   scheme: "semver"
   latest_stable: "2024.1.300751-latest"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2020-03-29"
+    - major: '4'
+      status: unknown
+      released_at: "2020-12-07"
+    - major: '5'
+      status: unknown
+      released_at: "2021-06-29"
+    - major: '6'
+      status: current
+      released_at: "2022-07-28"
 fit:
   use_when:
     - statement: "You operate several Kubernetes clusters daily and want a graphical IDE to inspect/edit resources, view logs/metrics, and troubleshoot workloads faster than raw kubectl."
@@ -95,6 +107,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2024.1.300751-latest"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lens: versions.tracked_majors (source: https://github.com/lensapp/lens/releases).'
+    source_url: https://github.com/lensapp/lens/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current Lens pricing tiers, licence terms for commercial use, and extension/updates policy are not pinned here; check official Lens docs/pricing before standardising a team on it."
 spec:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.27.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.27.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.27.2", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2017-07-01"}, {major: "4", status: "unknown", released_at: "2018-06-28"}, {major: "5", status: "current", released_at: "2020-09-17"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Offers a async require.resolve function."
@@ -65,6 +65,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:tapable for tech:enhanced-resolve: npm registry dependencies of enhanced-resolve@5.27.2: tapable ^2.3.3 (source: https://registry.npmjs.org/enhanced-resolve).'
     source_url: https://registry.npmjs.org/enhanced-resolve
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:enhanced-resolve: versions.tracked_majors (source: https://github.com/webpack/enhanced-resolve/releases).'
+    source_url: https://github.com/webpack/enhanced-resolve/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -43,9 +43,12 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 0.8.9
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-03-07"
 fit:
   use_when:
     - statement: "You need one self-hosted chat UI across many providers (OpenAI, Anthropic, Google, Ollama, Bedrock and more) with agents, artifacts, memory, and MCP."
@@ -93,6 +96,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.8.9 pre-release"
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:librechat: versions.tracked_majors, versions.latest_stable (source: https://github.com/LibreChat-AI/LibreChat/releases).'
+    source_url: https://github.com/LibreChat-AI/LibreChat/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest_stable is null: the newest GitHub releases observed (v0.8.9 and earlier) are marked pre-release, so no stable version is invented here."
   - "Managed/hosted LibreChat pricing, if any, was not pinned here; this record covers the MIT self-hosted platform."

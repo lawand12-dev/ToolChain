@@ -42,7 +42,16 @@ versions:
   scheme: semver
   latest_stable: "14.14.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '13'
+      status: unknown
+      released_at: "2023-03-20"
+    - major: '14'
+      status: current
+      released_at: "2024-02-23"
+    - major: '20'
+      status: unknown
+      released_at: "2024-09-20"
 fit:
   use_when:
     - {statement: "Mobile and desktop apps needing embedded, offline-first object storage with reactive change notifications on device.", evidence_ids: ["ev-002"]}
@@ -67,6 +76,12 @@ evidence:
   - {id: ev-001, claim: "Realm Core GitHub repository publishes the Realm Core database under the Apache License 2.0.", source_url: https://github.com/realm/realm-core, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Realm documentation, now under MongoDB, covers local Realm databases, object schemas, migrations, and Atlas Device Sync.", source_url: https://www.mongodb.com/docs/realm/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms realm/realm-core latest stable version 14.14.0 (accessed 2026-12-12).","source_url":"https://github.com/realm/realm-core/releases/tag/v14.14.0","source_tier":"tier2_registry_advisory","version_scope":"14.14.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:realm: versions.tracked_majors (source: https://github.com/realm/realm-core/releases).'
+    source_url: https://github.com/realm/realm-core/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "MongoDB stewardship terms for Realm: which SDKs and Atlas Device Sync features remain supported was not verified in this record."

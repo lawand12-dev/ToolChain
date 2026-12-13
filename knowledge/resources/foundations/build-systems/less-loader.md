@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 13.1.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "13.1.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "13.1.2", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2015-03-22"}, {major: "3", status: "unknown", released_at: "2017-03-08"}, {major: "4", status: "unknown", released_at: "2017-03-20"}, {major: "5", status: "unknown", released_at: "2019-04-29"}, {major: "6", status: "unknown", released_at: "2020-04-24"}, {major: "7", status: "unknown", released_at: "2020-08-25"}, {major: "8", status: "unknown", released_at: "2021-02-01"}, {major: "9", status: "unknown", released_at: "2021-05-13"}, {major: "10", status: "unknown", released_at: "2021-06-17"}, {major: "11", status: "unknown", released_at: "2022-05-17"}, {major: "12", status: "unknown", released_at: "2024-01-15"}, {major: "13", status: "current", released_at: "2026-05-20"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A Less loader for webpack. Compiles Less to CSS."
@@ -45,6 +45,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:less-loader: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/webpack/less-loader).'
     source_url: https://github.com/webpack/less-loader
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:less-loader: versions.tracked_majors (source: https://github.com/webpack/less-loader/releases).'
+    source_url: https://github.com/webpack/less-loader/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

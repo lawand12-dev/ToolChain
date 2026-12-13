@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.2.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "8.2.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "8.2.2", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2017-05-08"}, {major: "3", status: "unknown", released_at: "2018-08-08"}, {major: "4", status: "unknown", released_at: "2020-09-07"}, {major: "5", status: "unknown", released_at: "2021-02-02"}, {major: "6", status: "unknown", released_at: "2021-06-10"}, {major: "7", status: "unknown", released_at: "2022-05-18"}, {major: "8", status: "current", released_at: "2024-01-16"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: PostCSS loader for webpack."
@@ -65,6 +65,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:semver for tech:postcss-loader: npm registry dependencies of postcss-loader@8.2.2: semver ^7.6.2 (source: https://registry.npmjs.org/postcss-loader).'
     source_url: https://registry.npmjs.org/postcss-loader
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:postcss-loader: versions.tracked_majors (source: https://github.com/webpack/postcss-loader/releases).'
+    source_url: https://github.com/webpack/postcss-loader/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "4.4.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2022-01-02"
+    - major: '3'
+      status: unknown
+      released_at: "2022-05-11"
+    - major: '4'
+      status: current
+      released_at: "2025-09-21"
 fit:
   use_when:
     - {statement: "You build PHP websites with an editorial backend panel, Twig themes, and plugins on a Laravel foundation.", evidence_ids: ["ev-002"]}
@@ -60,6 +69,12 @@ evidence:
   - {id: "ev-002", claim: "Official October CMS documentation covers installation with Composer, Twig templates, plugins, themes, and the backend guide.", source_url: "https://docs.octobercms.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms octobercms/october latest stable version 4.4.0 (accessed 2026-12-12).","source_url":"https://github.com/octobercms/october/releases/tag/v4.4.0","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Source-available October CMS requires a production licence: $39 per licence (each website needs its own), perpetual for versions downloaded while active, with complimentary first-year licence for new accounts, per official…", "source_url": "https://octobercms.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:octobercms: versions.tracked_majors (source: https://github.com/octobercms/october/releases).'
+    source_url: https://github.com/octobercms/october/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official October CMS releases."
   - "Current license-key pricing and plan boundaries were not verified in this revision."

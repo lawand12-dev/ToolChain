@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.12.3"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2016-08-13"
 fit:
   use_when:
     - {statement: "Your team releases on a schedule and wants named feature, release, and hotfix branches enforced by git flow commands.", evidence_ids: ["ev-002"]}
@@ -61,6 +64,12 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms petervanderdoes/gitflow-avh latest stable version 1.12.3 (accessed 2026-12-12).","source_url":"https://github.com/petervanderdoes/gitflow-avh/releases/tag/1.12.3","source_tier":"tier2_registry_advisory","version_scope":"1.12.3","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies BSD-2-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/petervanderdoes/gitflow-avh/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: License terms: git-flow (AVH Edition) is published under the FreeBSD License; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/petervanderdoes/gitflow-avh", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:gitflow: versions.tracked_majors (source: https://github.com/petervanderdoes/gitflow-avh/releases).'
+    source_url: https://github.com/petervanderdoes/gitflow-avh/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the gitflow AVH site before citing one."
   - "Licence terms are layered across the AVH fork, original git-flow, and bundled shFlags; no single SPDX identifier is pinned here."

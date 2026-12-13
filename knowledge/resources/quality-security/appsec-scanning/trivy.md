@@ -61,7 +61,10 @@ versions:
   scheme: semver
   latest_stable: 0.77.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-05-07"
 fit:
   use_when:
     - statement: You want one fast single-binary CI scanner covering Docker images, npm/PyPI/Go/Cargo lockfiles, Kubernetes/Terraform misconfigs, and SBOM output.
@@ -136,6 +139,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.77.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: "Official aquasecurity/trivy GitHub release v0.0.1 published 2019-05-07 confirms tracked major 0 released_at 2019-05-07."
+    source_url: https://github.com/aquasecurity/trivy/releases/tag/v0.0.1
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Reachability analysis for transitive vulnerabilities requires additional tooling or commercial Aqua Enterprise tiers.
 spec:

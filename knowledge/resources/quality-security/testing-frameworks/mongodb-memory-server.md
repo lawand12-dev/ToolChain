@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 12.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "12.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "12.0.0", lts: null, tracked_majors: [{major: "5", status: "unknown", released_at: "2019-09-11"}, {major: "6", status: "unknown", released_at: "2019-10-22"}, {major: "7", status: "unknown", released_at: "2021-07-01"}, {major: "8", status: "unknown", released_at: "2021-11-01"}, {major: "9", status: "unknown", released_at: "2023-10-06"}, {major: "10", status: "unknown", released_at: "2024-07-18"}, {major: "11", status: "current", released_at: "2025-12-15"}, {major: "12", status: "unknown", released_at: "2026-12-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: MongoDB Server for testing (auto-download latest version). The server will allow you to connect your favourite ODM or client library to the MongoDB Server and run parallel integration tests isolated from each other."
@@ -55,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:tslib for tech:mongodb-memory-server: npm registry dependencies of mongodb-memory-server@12.0.0: tslib ^2.9.1 (source: https://registry.npmjs.org/mongodb-memory-server).'
     source_url: https://registry.npmjs.org/mongodb-memory-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:mongodb-memory-server: versions.tracked_majors (source: https://github.com/typegoose/mongodb-memory-server/releases).'
+    source_url: https://github.com/typegoose/mongodb-memory-server/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

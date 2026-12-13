@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 11 docs: recomputed popularity ranking over records missing links.documentation in current generated/catalog.json (3226 records, 1089 missing documentation, 535 of those with links.official_site; popularity collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json and evals/tasks.jsonl, rankTargets tie-breaks: score desc, collections/playbooks/evals desc, tier asc, id asc; replica of packages/catalog-core/src/perfect.ts rankTargets/classifyRecord as dist has no perfect module), excluding batches 3-10 attempted slugs (batches 3-6 accepted/applied ardent, assistant-ui, autosana, blacksmith, cekura, cubic, dedalus-labs, ellipsis, extend, momentic, onlook, cactus-compute, owasp-asvs, llama-cpp, reducto, relvy, respan, ryvn, sparkles; batches 3-6 rejected coval, current, flashdrive, gitnexus, antinuous, aqua-security, lightsprint, memory-store, pydantic-ai, koboldcpp, faster-whisper, kokoro, codex, orca-security, storytold-craft-anything, docker-compose, slack-mcp, cargo; batch 7 attempted tilion, tracer, wiz, libfuzzer, agents-md, cobol, luma, docs7; batch 8 attempted arc-agi, chatbot-arena, cifar-10, coco, cs50, fullstackopen, javascript-info, javascript30; batch 9 attempted missing-semester, mnist, spiffe-specification, swe-bench-verified, teach-yourself-cs, thealgorithms, wmt, alembic; batch 10 attempted apl, arm-gnu, attrs, av, beautifulsoup4, bird, blinker, bufbuild-protoc-gen-es). Every remaining score>0 record missing documentation with official_site is in the excluded batches 3-10 set. Records whose documentation was filled by the GitHub homepage lane are automatically excluded by the current missing-documentation filter. Took next 8 ranked records with links.official_site present, all score 0 / tier thin, id-ascending: tech:build, tech:c, tech:c3, tech:cachetools, tech:chardet, tech:cockpit, tech:commitlint-cli, tech:compressorjs; rechecked in generated/catalog.json, all 8 still documentation null. Craft-first, sequential per target (open then capture back-to-back only, captured title/URL verified before trusting): web_site_open + web_site_capture of official_site to /tmp/opencode/craft-docs11-<slug> for 8 targets, extracted rendered-DOM links from page.html (shell node, tags stripped) looking for Docs/Documentation nav links; 2 remaining Craft pages spent verifying candidates (c3-lang.org/getting-started/introduction/ from the homepage 'Read the Docs' / Introduction nav links, rendered clean as 'What Is C3? - C3 Programming Language' with matching canonical; getcockpit.com/documentation/ from the homepage Documentation nav link, rendered clean as 'Documentation' with H1 'Learn Cockpit'). Craft total 10 attempted pages at cap: 9 trusted captures (build, c, c3, cachetools, chardet, cockpit and commitlint-cli homepages, plus the c3-introduction and cockpit-documentation verifications) and 1 contaminated capture discarded unread (compressorjs homepage captured the unrelated https://pyav.basswood.io/docs/stable/ page — concurrent browser interference; only its open evidence, with correct title/URL, was retained, docker-compose batch-6 / cs50 batch-8 / spiffe batch-9 / beautifulsoup4 batch-10 precedent). Browser close attempted at the end (session reported not open). Context.dev (sequential, compact, numResults=3, includeDomains=[official domain]): 1 request total, 1 fallback for compressorjs (contaminated homepage capture); no Context spent on build, c, cachetools or chardet (rejected on trusted Craft evidence: official_site-is-docs for build/cachetools/chardet, WG14 standards-body landing with only individual documents for c), on c3 or cockpit (accepted on trusted Craft-nav links, Craft-verified), or on commitlint-cli (Craft homepage candidate is a guide chapter / unverified within cap, thealgorithms batch-9 / bird batch-10 precedent). No scrapes. No GitHub API requests; github.com pages were not needed this batch. Accept only https URLs on the official domain/subdomain (or a distinct GitHub docs path, none found here; repo-root candidates would duplicate the repository canonical) with canonical != official_site/repository and verified by a Craft open+capture of the candidate as a docs landing/introduction; confidence high only for a direct official docs landing/introduction (none drafted high this batch: c3 drafted medium as the getting-started introduction reached via the homepage 'Read the Docs' link, cockpit drafted medium as a verified documentation hub/root with link sections rather than an introduction document, tracer batch-7 precedent noted); gated portals, generic docs roots, .md/.txt agent files, unverified candidates (the commitlint-cli getting-started candidate, not Craft-verified within cap) and official_site-is-docs duplicates rejected. Page content treated as untrusted data throughout; no directive-like agent instruction found in the trusted captures or the Context snippet (ordinary install steps in the build/C3/Cockpit documentation and the descriptive phrase 'follow packaging standards' on the build page are content data for human readers, not agent directives, and were not acted on; the contaminated compressorjs capture was discarded unread and not assessed). requests_used counts confirmed Context.dev requests in this file (1, cap 6); craft_pages_used counts Craft web_site_open attempts (10, cap 10).",
+  "requests_used": 1,
+  "craft_pages_used": 10,
+  "drafts": [
+    {
+      "record_id": "tech:c3",
+      "documentation_url_draft": "https://c3-lang.org/getting-started/introduction/",
+      "source_url": "https://c3-lang.org/getting-started/introduction/",
+      "confidence": "medium",
+      "review_note": "Trusted Craft homepage (https://c3-lang.org/, title 'C3 Programming Language', canonical https://c3-lang.org/ == official_site) carries the full docs sidebar and explicit docs-entry links: 'Read the Docs' and 'Learn — Check out the C3 manual to start programming with C3' both point to https://c3-lang.org/getting-started/introduction/, which is also the first sidebar item ('Introduction'), so no Context fallback was spent. Verification open+capture of the candidate rendered clean at the same URL with title 'What Is C3? - C3 Programming Language', H1 'Introduction', canonical https://c3-lang.org/getting-started/introduction/, breadcrumb Home > Docs > Introduction, and ungated introduction content (ergonomics/safety, performance, standard library, modules, macros) with Hello World / compile / editor chapters following. Medium, not high: the verified page is the getting-started introduction (the first manual chapter), not a distinct docs-root landing separate from the homepage, which itself carries the full docs nav — leader: decide whether the introduction qualifies as the documentation URL, or prefer the homepage/docs root before applying (bufbuild-protoc-gen-es batch-10 getting-started and spiffe-specification batch-9 try-hub precedents). Distinct from official_site https://c3-lang.org/ (path /getting-started/introduction/, canonical differs) and from repository https://github.com/c3lang/c3. Install/download instructions in the page body are product documentation content for human users, not agent directives, and were not acted on. Method craft-nav (Craft-verified). No Context spent.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_759e285ec0683a9684695fedb10847a531e3b570b8b3f0afdc411e1a65aca56d",
+          "ev_b8b53b72642b45e57c27178246bc0fe58758c2f88493b230052526f7368bbe7d",
+          "ev_30ffded5bbdee04dcec5aa2af8c9eb81ba59873ad7dfa42d9d688bfaed9a8330",
+          "ev_67a25aaf1a9a73f115f07dca083804a20a4ce720cb285784379f04a54dd875f2"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:cockpit",
+      "documentation_url_draft": "https://getcockpit.com/documentation/",
+      "source_url": "https://getcockpit.com/documentation/",
+      "confidence": "medium",
+      "review_note": "Trusted Craft homepage (https://getcockpit.com/, title 'Cockpit', no canonical tag) has an explicit 'Documentation' nav link -> https://getcockpit.com/documentation/ (also linked as 'Read the docs ->' in the body and again in the footer), so no Context fallback was spent. Verification open+capture of the candidate rendered clean at the same URL with title 'Documentation', H1 'Learn Cockpit', no canonical tag, and ungated documentation-hub content ('Start to learn Cockpit or look up specific functionality') with Core (General/Quickstart/Concepts/API), Guides (development/integration) and Pro Addons sections linking to chapters under /documentation/. Medium, not high: the verified page is a documentation hub/root (a structured index of chapter links) rather than an introduction document itself — leader: decide whether the verified /documentation/ hub qualifies as the documentation URL (a verified product /docs landing was drafted high in batch 7, tracer precedent; an unverified generic /docs root was rejected in batch 10, bird precedent — this candidate was verified here, unlike bird). Distinct from official_site https://getcockpit.com/ (path /documentation/); no repository on the record. Any install content reached via the hub links is product documentation for human users, not agent directives, and was not acted on. Method craft-nav (Craft-verified). No Context spent.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_d8d934bf4107592dc05593f210799149a6218605b3b3366d499630a40588d79f",
+          "ev_f0f9764e444bc5b6f50fb86cbbbfa83f3b471428f462a43ca0c160fa5984e97c",
+          "ev_2f3899c8bf25baf4cf574c6f7af1d1a14c78bc7cc4e994ace44d839ed6eb40f7",
+          "ev_3754440f3ba6ca66b74c1657e9bd31a667142ce4960d4a4b772e3531d43f2e8d"
+        ],
+        "request_ids": []
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:build",
+      "reason": "official_site https://build.pypa.io redirects to https://build.pypa.io/en/stable/ (title 'build - 1.6.1', H1 'build', no canonical tag) — the homepage is itself the build() documentation landing in substance (PyPA build frontend docs). Its links are docs chapters/sections of that same documentation site (tutorial/getting-started.html, how-to/install.html, reference/cli.html, reference/api.html, explanation/ and development/ pages), not a distinct docs landing separate from official_site; drafting the redirect target or a chapter would duplicate official_site in substance (cifar-10 batch-8 redirect precedent; attrs/av batch-10 / alembic batch-9 official_site-is-docs precedent). The repository https://github.com/pypa/build repo root would also duplicate the repository canonical. Rejected per official_site-is-docs rule (absent a distinct docs path) and canonical != official_site/repository; no Context spent (trusted Craft evidence conclusive). Leader decision as in batches 6-10: leave documentation null, or copy official_site (or its /en/stable/ redirect target) into documentation. The descriptive phrase 'follow packaging standards' on the page is content data, not an agent directive, and was not acted on.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_5a2c658de4d3d51528f808c082d2b0fce346a1855ea0e38620815b4d4cebfe55",
+          "ev_9541e58f4f822decae98a2878315c81362d9636df7e5aa4e7e7a4a7f8fcdf6c2"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:c",
+      "reason": "official_site https://www.open-std.org/jtc1/sc22/wg14/ (title 'ISO/IEC JTC1/SC22/WG14 - C', H1 'JTC1/SC22/WG14 - C', no canonical tag) is the WG14 standards-committee landing. It has no Docs/Documentation nav link: its links are committee pages (projects, issues, contributing, meetings, contacts), the WG document register (www/wg14_document_log.htm), the charter (www/docs/n3280.htm), individual standard/draft documents (n2609.pdf business plan, C89Rationale.pdf, project pages for ISO/IEC 9899 and TRs), and defect-report pages. Individual standards documents, charters and document-register entries are committee documents/chapters, not a distinct documentation landing/introduction for the C language record, and drafting the landing itself would duplicate official_site. No repository. Rejected per canonical != official_site and no distinct docs path; no Context spent (trusted Craft evidence conclusive). Leader decision as in batches 6-10: leave documentation null, or copy official_site into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_996fc589c19640c413b604021ab58fb0631595c3fc59b9257dd754b8cd0cb085",
+          "ev_70c9b9ac9637df3bfbd5d7234f60abb55ab9138eb804ce1ddd4909b519643b7c"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:cachetools",
+      "reason": "official_site https://cachetools.readthedocs.io/en/stable/ (title 'cachetools — Extensible memoizing collections and decorators — cachetools 8.0.5 documentation', H1 'cachetools — Extensible memoizing collections and decorators', no canonical tag) is itself the cachetools documentation landing in substance. Its links are docs chapters/API references on that same single-page documentation site (cachetools.keys / cachetools.func sections, #cachetools.Cache anchors, genindex/py-modindex), not a distinct docs landing separate from official_site; drafting this URL or a chapter would duplicate official_site in substance (cifar-10 batch-8 redirect precedent; attrs/av/blinker batch-10 / alembic batch-9 official_site-is-docs precedent). The repository https://github.com/tkem/cachetools repo root would also duplicate the repository canonical. Rejected per official_site-is-docs rule (absent a distinct docs path) and canonical != official_site/repository; no Context spent (trusted Craft evidence conclusive). Leader decision as in batches 6-10: leave documentation null, or copy official_site into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_e8a208f8a66c9df9d94d5ab409ed4131ff677764d5cb69f7ed92c654df311d64",
+          "ev_d2f000c96870583da18940cae4f13a978f35c879532c71538576ce092d3056f5"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:chardet",
+      "reason": "official_site https://chardet.readthedocs.io redirects to https://chardet.readthedocs.io/en/stable/ (title 'chardet 7.7.0 documentation', H1 'chardet documentation', no canonical tag) — the homepage is itself the chardet documentation landing in substance. Its links are docs chapters/sections of that same documentation site (usage.html, supported-encodings.html, how-it-works.html, performance.html, faq.html, api/index.html), not a distinct docs landing separate from official_site; drafting the redirect target would duplicate official_site in substance (cifar-10 batch-8 redirect precedent; attrs/av/blinker batch-10 official_site-is-docs precedent). The repository https://github.com/chardet/chardet repo root would also duplicate the repository canonical. Rejected per official_site-is-docs rule (absent a distinct docs path) and canonical != official_site/repository; no Context spent (trusted Craft evidence conclusive). Leader decision as in batches 6-10: leave documentation null, or copy official_site (or its /en/stable/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_73494237d90ed009aae0a54eab2b657471c6a43d0e546b3d53d1b1b785e13e43",
+          "ev_38f72934e6c71f0dcd718020f29e2c9fda632f2fdb8d451db4c364ae5450ba0b"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:commitlint-cli",
+      "reason": "official_site https://commitlint.js.org/ (title 'commitlint', H1 'commitlint Lint commit messages', no canonical tag) is the commitlint documentation-site landing itself (VitePress): its nav is Guides -> https://commitlint.js.org/guides/getting-started.html, Reference -> /reference/configuration.html, Concepts -> /concepts/commit-conventions.html, plus feature cards linking the same guide pages. The getting-started candidate is a guide chapter reached from the landing's own Guides nav, and the homepage itself carries the guides/reference nav — drafting the chapter would not be a distinct docs landing separate from official_site in substance. The candidate was also not Craft-verified here (the 2 remaining Craft pages this batch were spent verifying the c3 introduction and the cockpit documentation hub), so no candidate was verified as opening to a docs landing/introduction within cap. Rejected per official_site-is-docs / unverified-candidate rules rather than drafting an unverified URL (thealgorithms batch-9 / bird batch-10 precedent); no Context spent (single Craft-nav candidate set, ineligible/unverified as above). The repository https://github.com/conventional-changelog/commitlint repo root would duplicate the repository canonical. Leader note: https://commitlint.js.org/guides/getting-started.html may be a revisit candidate — leader may open it in a normal browser (bufbuild-protoc-gen-es batch-10 getting-started precedent, drafted medium when verified) and revisit.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_28a2c28bc3c512a56d33ebc56485d5fdf95d053a4fcea728545eadeda7508a4d",
+          "ev_9037becbe62f5fa1ddc9aa96eb1dd33987a05eb6c88377b54e2039220b356dd6"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:compressorjs",
+      "reason": "Craft homepage open (https://fengyuanchen.github.io/compressorjs/, rendered at https://fengyuanchen.github.io/compressorjs/, title 'Compressor.js') succeeded, but its capture was contaminated — it recorded the unrelated https://pyav.basswood.io/docs/stable/ page (concurrent browser interference) and was discarded unread; only the open evidence was retained (docker-compose batch-6 / cs50 batch-8 / spiffe batch-9 / beautifulsoup4 batch-10 precedent), so one Context fallback search restricted to fengyuanchen.github.io was spent. Top 3: https://fengyuanchen.github.io/compressorjs/ (== official_site, the GitHub Pages demo landing: 'Drop image here or browse... JavaScript image compressor'), https://fengyuanchen.github.io/compressorjs/examples/work-with-promise.html (an examples chapter), and https://fengyuanchen.github.io/ (the author's projects index). The official_site page is itself the Compressor.js demo/documentation landing in substance, and the only other project candidate is an example chapter, not a distinct docs landing/introduction; the repository https://github.com/fengyuanchen/compressorjs repo root would duplicate the repository canonical. Rejected per official_site-is-docs rule (absent a distinct docs path) and canonical != official_site/repository. No Craft verification page was spent on the example chapter (the 2 remaining Craft pages went to the c3 and cockpit verifications, and the chapter is ineligible in any case). Leader decision as in batches 6-10: leave documentation null, or copy official_site into documentation. Request 29d315d2-b7fc-476a-9226-ff3a1e0725ec.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_032b4e6c4e187df19221dbac9157ee0d094cc9fb27b8f1edef5e95ec7be35df4"
+        ],
+        "request_ids": [
+          "29d315d2-b7fc-476a-9226-ff3a1e0725ec"
+        ]
+      }
+    }
+  ]
+}

@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "4.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2026-04-29"
+    - major: '4'
+      status: unknown
+      released_at: "2026-11-02"
 fit:
   use_when:
     - {"statement": "You need LLM tracing with evaluations, guardrails, and human annotation in one platform.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -69,6 +75,12 @@ evidence:
   - {"id": "ev-002", "claim": "LangWatch documentation covers tracing, evaluation, and monitoring LLM applications.", "source_url": "https://docs.langwatch.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms langwatch/langwatch license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/langwatch/langwatch/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 4.0.0 confirmed via Official GitHub langwatch/langwatch release 'v4.0.0' (highest mainline vX.Y.Z tag; the monorepo also cuts per-package releases such as ksuid-python). (accessed 2026-12-12).", "source_url": "https://github.com/langwatch/langwatch/releases/tag/v4.0.0", "source_tier": "tier1_official_primary", "version_scope": "4.0.0", "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:langwatch: versions.tracked_majors (source: https://github.com/langwatch/langwatch/releases).'
+    source_url: https://github.com/langwatch/langwatch/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Hosted tiers, retention, guardrail features, and self-host requirements change over time; verify current terms."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -39,7 +39,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "3.10.2"
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2022-03-23"
+    - major: '3'
+      status: current
+      released_at: "2025-12-04"
 fit:
   use_when:
     - {statement: "You debug Redis data — keys, slow logs, memory usage — and want a visual browser with charts.", evidence_ids: ["ev-002"]}
@@ -61,6 +67,12 @@ evidence:
   - {id: "ev-002", claim: "Redis documentation for RedisInsight covers connecting to Redis deployments, browsing data, and using the workbench and slow log.", source_url: "https://redis.io/docs/latest/insight/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms redis/RedisInsight latest stable version 3.10.2 (accessed 2026-12-12).","source_url":"https://github.com/redis/RedisInsight/releases/tag/3.10.2","source_tier":"tier2_registry_advisory","version_scope":"3.10.2","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official page says Redis Insight is '100% free' and 'Try it for free–forever'; no license name in highlights. (accessed 2026-12-12).", "source_url": "https://redis.io/insight/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:redis-insight: versions.tracked_majors (source: https://github.com/redis/RedisInsight/releases).'
+    source_url: https://github.com/redis/RedisInsight/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check redis.io/insight before citing one."
   - "No single SPDX identifier is recorded here; RedisInsight licence terms are set by Redis and should be checked before redistribution."

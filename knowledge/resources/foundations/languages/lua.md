@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Reference implementation is a small C library (~200KB) embedded in games, proxies, and databases."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "5.5.1", "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "5.5.1", "lts": null, "tracked_majors": [{major: "5", status: "current", released_at: "2020-11-27"}]}
 fit:
   use_when:
     - statement: "You embed a tiny, fast scripting engine into a C/C++ host for user plugins, game logic, or configuration, and want a small safe surface to sandbox."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The official Lua license page states Lua is distributed under the MIT License.", "source_url": "https://www.lua.org/license.html", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Lua 5.4 manual describes Lua as a powerful, fast, light-weight embeddable scripting language.", "source_url": "https://www.lua.org/manual/5.4/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.5.1 confirmed via Official Lua download page: 'The current version is Lua 5.5 and its current release is Lua 5.5.1' (lua-5.5.1.tar.gz, 2026-07-24). (accessed 2026-12-12).", "source_url": "https://www.lua.org/download.html", "source_tier": "tier1_official_primary", "version_scope": "5.5.1", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lua: versions.tracked_majors (source: https://github.com/lua/lua/releases).'
+    source_url: https://github.com/lua/lua/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Lua micro release was not recorded; check lua.org/ftp before pinning a patch version."
 spec:

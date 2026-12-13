@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.7.12"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2021-06-16"
 fit:
   use_when:
     - statement: "Pre-commit/CI gates on `.github/workflows/*.yaml` to catch expression and action-input typos before paid runner minutes burn."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.7.12"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:actionlint: versions.tracked_majors (source: https://github.com/rhysd/actionlint/releases).'
+    source_url: https://github.com/rhysd/actionlint/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable actionlint version was not pinned in this entry; check GitHub releases before pinning."
   - "Popular-actions database freshness and affected-check behaviour vary by version; pin the binary used in CI."

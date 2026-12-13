@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 21.1.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "21.1.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "21.1.2", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2019-03-12"}, {major: "2", status: "unknown", released_at: "2019-03-15"}, {major: "3", status: "unknown", released_at: "2019-11-15"}, {major: "4", status: "unknown", released_at: "2020-02-05"}, {major: "5", status: "unknown", released_at: "2021-06-08"}, {major: "6", status: "unknown", released_at: "2021-08-05"}, {major: "7", status: "unknown", released_at: "2022-02-07"}, {major: "8", status: "unknown", released_at: "2022-05-18"}, {major: "9", status: "unknown", released_at: "2022-09-09"}, {major: "10", status: "unknown", released_at: "2022-12-06"}, {major: "11", status: "unknown", released_at: "2023-04-17"}, {major: "12", status: "unknown", released_at: "2023-10-31"}, {major: "13", status: "unknown", released_at: "2023-12-04"}, {major: "14", status: "unknown", released_at: "2024-09-09"}, {major: "15", status: "unknown", released_at: "2024-10-31"}, {major: "16", status: "unknown", released_at: "2025-03-05"}, {major: "17", status: "unknown", released_at: "2025-03-05"}, {major: "19", status: "unknown", released_at: "2025-05-14"}, {major: "20", status: "unknown", released_at: "2025-10-02"}, {major: "21", status: "current", released_at: "2026-12-01"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React Native CLI (@react-native-community/cli package)."
@@ -125,6 +125,12 @@ evidence:
   - id: ev-011
     claim: 'Staging draft evidence: relationship requires tech:semver for tech:react-native-community-cli: npm registry dependencies of @react-native-community/cli@21.1.2: semver ^7.5.2 (source: https://registry.npmjs.org/%40react-native-community%2Fcli).'
     source_url: https://registry.npmjs.org/%40react-native-community%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: registry draft applied to tech:react-native-community-cli: versions.tracked_majors (source: https://github.com/react-native-community/cli/releases).'
+    source_url: https://github.com/react-native-community/cli/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

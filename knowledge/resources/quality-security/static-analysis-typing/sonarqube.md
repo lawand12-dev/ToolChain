@@ -45,7 +45,28 @@ versions:
   scheme: "semver"
   latest_stable: "26.12.0.136340"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '7'
+      status: unknown
+      released_at: "2021-03-30"
+    - major: '8'
+      status: unknown
+      released_at: "2020-04-29"
+    - major: '9'
+      status: unknown
+      released_at: "2021-07-05"
+    - major: '10'
+      status: unknown
+      released_at: "2023-04-04"
+    - major: '24'
+      status: unknown
+      released_at: "2024-12-02"
+    - major: '25'
+      status: unknown
+      released_at: "2025-01-07"
+    - major: '26'
+      status: current
+      released_at: "2026-01-06"
 fit:
   use_when:
     - statement: "An organisation wants centralised quality gates, security hotspot review, and historical trend reporting across many repositories."
@@ -89,6 +110,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "26.12.0.136340"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sonarqube: versions.tracked_majors (source: https://github.com/SonarSource/sonarqube/releases).'
+    source_url: https://github.com/SonarSource/sonarqube/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact SPDX/license for the SonarQube edition you deploy was not pinned here; Community and commercial editions differ, so confirm terms before production use."
   - "Exact latest stable SonarQube version and official Docker image tag were not pinned in this entry; check SonarSource download/Docker Hub pages."

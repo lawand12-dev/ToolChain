@@ -60,7 +60,34 @@ versions:
   scheme: semver
   latest_stable: 8.30.1
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-02-06"
+    - major: '1'
+      status: unknown
+      released_at: "2018-07-21"
+    - major: '2'
+      status: unknown
+      released_at: "2019-04-17"
+    - major: '3'
+      status: unknown
+      released_at: "2019-11-15"
+    - major: '4'
+      status: unknown
+      released_at: "2020-02-27"
+    - major: '5'
+      status: unknown
+      released_at: "2020-07-24"
+    - major: '6'
+      status: unknown
+      released_at: "2020-08-12"
+    - major: '7'
+      status: unknown
+      released_at: "2020-12-02"
+    - major: '8'
+      status: current
+      released_at: "2021-11-22"
 fit:
   use_when:
     - statement: You want a fast zero-dependency Go binary in pre-commit hooks and CI pipelines to block leaked API keys, JWTs, and PEM private keys before they reach GitHub.
@@ -134,6 +161,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 8.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:gitleaks: versions.tracked_majors (source: https://github.com/gitleaks/gitleaks/releases).'
+    source_url: https://github.com/gitleaks/gitleaks/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Enterprise GitHub Action licensing applies specifically to gitleaks/gitleaks-action on private organization repos; running the MIT CLI binary directly in CI remains free.
 spec:

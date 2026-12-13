@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "7.37.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2020-05-11"
+    - major: '4'
+      status: unknown
+      released_at: "2020-10-20"
+    - major: '5'
+      status: unknown
+      released_at: "2022-11-30"
+    - major: '6'
+      status: unknown
+      released_at: "2025-01-26"
+    - major: '7'
+      status: current
+      released_at: "2026-11-02"
 fit:
   use_when:
     - statement: "PHP codebases wanting strict type checking plus taint analysis of user-input flows (XSS/SQL/command sinks) as a CI gate."
@@ -59,6 +74,12 @@ evidence:
   - {id: "ev-001", claim: "Psalm is released on GitHub under the MIT license.", source_url: "https://github.com/vimeo/psalm", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Psalm documentation describes type analysis, configuration, suppressions, and taint analysis mode.", source_url: "https://psalm.dev/docs", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms vimeo/psalm latest stable version 7.37.0 (accessed 2026-12-12).","source_url":"https://github.com/vimeo/psalm/releases/tag/7.37.0","source_tier":"tier2_registry_advisory","version_scope":"7.37.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:psalm: versions.tracked_majors (source: https://github.com/vimeo/psalm/releases).'
+    source_url: https://github.com/vimeo/psalm/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Psalm version was not pinned in this entry; check Packagist/GitHub releases before pinning."
   - "Taint sources/sinks and stub behaviour evolve; verify annotations for the pinned version and frameworks in use."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.1.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "10.1.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-05-02"}, {major: "2", status: "unknown", released_at: "2015-06-26"}, {major: "3", status: "unknown", released_at: "2015-09-06"}, {major: "4", status: "current", released_at: "2018-07-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A modular CSS minifier, built on top of the PostCSS ecosystem."
@@ -45,6 +45,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:cssnano: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/cssnano/cssnano).'
     source_url: https://github.com/cssnano/cssnano
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cssnano: versions.tracked_majors (source: https://github.com/cssnano/cssnano/releases).'
+    source_url: https://github.com/cssnano/cssnano/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

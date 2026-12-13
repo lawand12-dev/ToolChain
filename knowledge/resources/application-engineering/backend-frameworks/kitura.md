@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-02-22"
+    - major: '1'
+      status: unknown
+      released_at: "2016-09-22"
+    - major: '2'
+      status: unknown
+      released_at: "2017-10-27"
+    - major: '3'
+      status: current
+      released_at: "2022-09-18"
 fit:
   use_when:
     - {statement: "You inherited or deliberately choose a Kitura Swift service and need routing, Codable routes, and middleware.", evidence_ids: ["ev-002"]}
@@ -59,6 +71,12 @@ evidence:
   - {id: "ev-002", claim: "The official Kitura site and repository describe a Swift web framework and HTTP server for web services and REST APIs with routing and middleware.", source_url: "https://www.kitura.dev", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-003", claim: "Kitura.dev states Kitura is now a community run project and links the community handover discussion, with no archived banner observed on GitHub.", source_url: "https://www.kitura.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-004","claim":"GitHub latest release confirms Kitura/Kitura latest stable version 3.0.0 (accessed 2026-12-12).","source_url":"https://github.com/Kitura/Kitura/releases/tag/3.0.0","source_tier":"tier2_registry_advisory","version_scope":"3.0.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:kitura: versions.tracked_majors (source: https://github.com/Kitura/Kitura/releases).'
+    source_url: https://github.com/Kitura/Kitura/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version and release cadence were not verified in this revision; check official Kitura releases."
   - "Supported Swift versions per Kitura release were not pinned in this revision."

@@ -306,6 +306,7 @@ describe("draft-github-repo-search acceptance", () => {
   it("parses CLI args with default 100 / max 200", () => {
     expect(parseCliArgs([])).toMatchObject({
       limit: 100,
+      offset: 0,
       outDir: "staging/github-repo-search",
     });
     expect(parseCliArgs(["--limit=9999"]).limit).toBe(200);
@@ -315,5 +316,66 @@ describe("draft-github-repo-search acceptance", () => {
       "--as-of must be a real YYYY-MM-DD calendar date",
     );
     expect(() => parseCliArgs(["--nope"])).toThrow("unknown argument: --nope");
+  });
+
+  it("parses --offset and rejects negative/non-integer values", () => {
+    expect(parseCliArgs(["--offset", "31"]).offset).toBe(31);
+    expect(parseCliArgs(["--offset=0"]).offset).toBe(0);
+    expect(() => parseCliArgs(["--offset", "-1"])).toThrow(/non-negative integer/);
+    expect(() => parseCliArgs(["--offset", "1.5"])).toThrow(/non-negative integer/);
+    expect(() => parseCliArgs(["--offset"])).toThrow(/requires a value/);
+  });
+
+  it("selectRecords: offset skips ranked records before capping", () => {
+    const records = [
+      makeRecord({ id: "tech:aaa" }),
+      makeRecord({ id: "tech:bbb" }),
+      makeRecord({ id: "tech:ccc" }),
+    ];
+    expect(selectRecords(records, 20, new Map(), 1).map((r) => r.id)).toEqual([
+      "tech:bbb",
+      "tech:ccc",
+    ]);
+    expect(selectRecords(records, 1, new Map(), 1).map((r) => r.id)).toEqual(["tech:bbb"]);
+    expect(selectRecords(records, 20, new Map(), 99)).toEqual([]);
+    expect(selectRecords(records, 20, new Map(), 0).map((r) => r.id)).toEqual([
+      "tech:aaa",
+      "tech:bbb",
+      "tech:ccc",
+    ]);
+  });
+
+  it("collectDrafts: offset skips first ranked records before limit", async () => {
+    const records = [
+      makeRecord({ id: "tech:aaa" }),
+      makeRecord({ id: "tech:bbb" }),
+      makeRecord({ id: "tech:ccc" }),
+    ];
+    const seen: string[] = [];
+    const fetchFn = async (input: string) => {
+      seen.push(input);
+      const slug = input.includes("bbb") ? "bbb" : "ccc";
+      return fakeResponse(
+        200,
+        searchDoc(
+          makeItem({
+            full_name: `acme/${slug}`,
+            html_url: `https://github.com/acme/${slug}`,
+            description: `Foo Bar ${slug}`,
+          }),
+        ),
+      );
+    };
+    const { drafts, summary } = await collectDrafts(records, {
+      fetchFn,
+      limit: 1,
+      offset: 1,
+      observedAt: OBSERVED_AT,
+    });
+    expect(seen).toHaveLength(1);
+    expect(seen[0]).toContain("bbb");
+    expect(drafts.map((d) => d.record_id)).toEqual(["tech:bbb"]);
+    expect(summary.offset).toBe(1);
+    expect(summary.selected).toBe(1);
   });
 });

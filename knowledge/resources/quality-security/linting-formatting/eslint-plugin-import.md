@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.32.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.32.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.32.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-03-17"}, {major: "1", status: "unknown", released_at: "2016-02-25"}, {major: "2", status: "current", released_at: "2021-02-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Import with sanity (eslint-plugin-import package)."
@@ -75,6 +75,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:semver for tech:eslint-plugin-import: npm registry dependencies of eslint-plugin-import@2.32.0: semver ^6.3.1 (source: https://registry.npmjs.org/eslint-plugin-import).'
     source_url: https://registry.npmjs.org/eslint-plugin-import
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-import: versions.tracked_majors (source: https://github.com/import-js/eslint-plugin-import/releases).'
+    source_url: https://github.com/import-js/eslint-plugin-import/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.1.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.1.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.1.4", lts: null, tracked_majors: [{major: "6", status: "current", released_at: "2026-12-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Cross-platform rm -rf replacement for recursively deleting files and directories."
@@ -55,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:glob for tech:rimraf: npm registry dependencies of rimraf@6.1.5: glob ^15.0.3 (source: https://registry.npmjs.org/rimraf).'
     source_url: https://registry.npmjs.org/rimraf
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:rimraf: versions.tracked_majors (source: https://github.com/isaacs/rimraf/releases).'
+    source_url: https://github.com/isaacs/rimraf/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

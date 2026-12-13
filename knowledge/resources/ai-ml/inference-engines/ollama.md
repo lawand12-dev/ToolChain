@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.40.19"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-07-08"
 fit:
   use_when:
     - statement: "You want zero-friction local execution of open-weight models on developer laptops or single-GPU workstations."
@@ -113,6 +116,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.40.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Official ollama/ollama GitHub release v0.0.1 published 2023-07-08 confirms tracked major 0 released_at 2023-07-08."
+    source_url: https://github.com/ollama/ollama/releases/tag/v0.0.1
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact model weight licenses vary per downloaded model family and are separate from Ollama's MIT runtime license."
 spec:

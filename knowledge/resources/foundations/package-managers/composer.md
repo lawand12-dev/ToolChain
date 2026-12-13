@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Resolves from Packagist by default; installs into vendor/ with PSR-4 autoloading."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.11.4", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.11.4", "lts": null, "tracked_majors": [{major: "1", status: "unknown", released_at: "2016-04-05"}, {major: "2", status: "current", released_at: "2020-10-24"}]}
 fit:
   use_when:
     - statement: "You build PHP applications or libraries and need Packagist dependency resolution, autoloading, and a committed composer.lock."
@@ -44,6 +44,42 @@ evidence:
   - {"id": "ev-001", "claim": "The composer/composer repository LICENSE states Composer is distributed under the MIT License.", "source_url": "https://github.com/composer/composer/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Composer documentation describes Composer as a dependency manager for PHP that pulls libraries from Packagist.", "source_url": "https://getcomposer.org/doc/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.11.4 confirmed via Official composer/composer GitHub latest release tag 2.11.4; Packagist composer/composer newest version 2.11.4 agrees. (accessed 2026-12-12).", "source_url": "https://github.com/composer/composer/releases/tag/2.11.4", "source_tier": "tier1_official_primary", "version_scope": "2.11.4", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:composer: versions.tracked_majors (source: https://github.com/composer/composer/releases).'
+    source_url: https://github.com/composer/composer/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:php for tech:composer: Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL; Craft homepage capture was clean but thin and contained no such sentence): ''Composer…'
+    source_url: https://getcomposer.org/doc//00-intro.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:git for tech:composer: Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): ''Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and…'
+    source_url: https://getcomposer.org/doc//00-intro.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:mercurial for tech:composer: Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): ''Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and…'
+    source_url: https://getcomposer.org/doc//00-intro.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:perforce for tech:composer: Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): ''Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and…'
+    source_url: https://getcomposer.org/doc//00-intro.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship integrates_with tech:svn for tech:composer: Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): ''Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and…'
+    source_url: https://getcomposer.org/doc//00-intro.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Composer minor release was not recorded; check getcomposer.org/download before pinning."
 spec:
@@ -53,6 +89,27 @@ spec:
   lockfile_formats: ["composer.lock"]
   supported_specs: ["Packagist", "PSR-4 autoloading"]
   native_targets: ["linux-x64", "darwin-arm64", "windows-x64"]
+relationships:
+  - target_id: tech:php
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:git
+    relation: integrates_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:mercurial
+    relation: integrates_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:perforce
+    relation: integrates_with
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:svn
+    relation: integrates_with
+    status: unknown
+    evidence_ids: ["ev-009"]
 ---
 
 # Composer
