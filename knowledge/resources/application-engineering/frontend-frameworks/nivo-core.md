@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 0.99.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.99.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.99.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2017-12-05"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Nivo charting framework core primitives for React data visualization."
@@ -37,12 +37,38 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:react-spring-web
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @nivo/core version 0.99.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@nivo%2fcore", "source_tier": "tier2_registry_advisory", "version_scope": "0.99.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 2,235,263 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@nivo/core", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @nivo/core module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40nivo%2Fcore","source_tier":"tier2_registry_advisory","version_scope":"0.99.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:nivo-core: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40nivo%2Fcore).'
+    source_url: https://registry.npmjs.org/%40nivo%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:react-spring-web for tech:nivo-core: npm registry dependencies of @nivo/core@0.99.0: 9.4.5 || ^9.7.2 || ^10.0 (source: https://registry.npmjs.org/%40nivo%2Fcore).'
+    source_url: https://registry.npmjs.org/%40nivo%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:nivo-core: npm registry dependencies of @nivo/core@0.99.0: ^4.17.21 (source: https://registry.npmjs.org/%40nivo%2Fcore).'
+    source_url: https://registry.npmjs.org/%40nivo%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +76,9 @@ spec:
   package_name: "@nivo/core"
   install_command: "npm install @nivo/core"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: plouc
+  type: unknown
 ---
 
 # Nivo Core

@@ -15,7 +15,7 @@ maintainer:
   url: "https://cubic.dev"
 links:
   official_site: "https://cubic.dev"
-  documentation: null
+  documentation: https://docs.cubic.dev/ai-review/introduction
   repository: null
   changelog: null
   pricing: "https://cubic.dev/pricing"
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cubic: links.documentation (source: https://docs.cubic.dev/ai-review/introduction).'
+    source_url: https://docs.cubic.dev/ai-review/introduction
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact feature differences between Team, Pro, and higher plans should be checked on the official pricing page."
   - "Data retention, training use, and compliance certifications are not verified in this entry."

@@ -45,7 +45,28 @@ versions:
   scheme: "semver"
   latest_stable: "6.173.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2013-03-10"
+    - major: '1'
+      status: unknown
+      released_at: "2015-03-27"
+    - major: '2'
+      status: unknown
+      released_at: "2016-01-10"
+    - major: '3'
+      status: unknown
+      released_at: "2016-02-17"
+    - major: '4'
+      status: unknown
+      released_at: "2019-01-14"
+    - major: '5'
+      status: unknown
+      released_at: "2020-01-01"
+    - major: '6'
+      status: current
+      released_at: "2021-01-08"
 fit:
   use_when:
     - statement: "A Python codebase has invariants (parsers, codecs, arithmetic laws) that example-based tests miss edge cases for."
@@ -96,6 +117,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "6.173.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hypothesis: versions.tracked_majors (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Hypothesis version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Example-database and derandomize settings affect reproducibility in CI and need per-project conventions."

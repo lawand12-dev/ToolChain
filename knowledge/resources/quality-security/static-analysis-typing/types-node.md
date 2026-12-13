@@ -45,8 +45,18 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @types/node version 26.6.12 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@types%2fnode", "source_tier": "tier2_registry_advisory", "version_scope": "26.6.12", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 732,471,469 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@types%2Fnode", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: The DefinitelyTyped directory for @types/node provides TypeScript definitions for Node.js.", "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:types-node: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/DefinitelyTyped/DefinitelyTyped).'
+    source_url: https://github.com/DefinitelyTyped/DefinitelyTyped
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: DefinitelyTyped
+  type: company
+  url: https://github.com/DefinitelyTyped
 ---
 
 # Node.js types

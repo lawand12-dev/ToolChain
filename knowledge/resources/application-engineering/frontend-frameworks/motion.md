@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.0.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "15.0.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-12-26"}, {major: "1", status: "unknown", released_at: "2016-05-12"}, {major: "2", status: "unknown", released_at: "2016-06-15"}, {major: "3", status: "unknown", released_at: "2016-07-14"}, {major: "4", status: "unknown", released_at: "2016-07-28"}, {major: "6", status: "unknown", released_at: "2021-03-20"}, {major: "10", status: "unknown", released_at: "2021-09-14"}, {major: "11", status: "unknown", released_at: "2024-11-12"}, {major: "12", status: "unknown", released_at: "2025-01-20"}, {major: "13", status: "unknown", released_at: "2026-08-05"}, {major: "14", status: "unknown", released_at: "2026-10-02"}, {major: "15", status: "current", released_at: "2026-12-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Animation library for React, Vue and vanilla JS (successor to Framer Motion) with gestures and layout animation."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 43,660,718 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/motion", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:react documented: Motion for React, previously Framer Motion, is a React animation library whose motion components extend React's event system.", "source_url": "https://motion.dev/docs/react", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms motion module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/motion","source_tier":"tier2_registry_advisory","version_scope":"15.0.2","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:motion: maintainer.name, maintainer.type (source: https://registry.npmjs.org/motion).'
+    source_url: https://registry.npmjs.org/motion
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "motion"
   install_command: "npm install motion"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: popmotion
+  type: unknown
 ---
 
 # Motion

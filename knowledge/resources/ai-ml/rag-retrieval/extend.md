@@ -15,7 +15,7 @@ maintainer:
   url: "https://extend.ai"
 links:
   official_site: "https://extend.ai"
-  documentation: null
+  documentation: https://docs.extend.ai/
   repository: null
   changelog: null
   pricing: "https://extend.ai/pricing"
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:extend: links.documentation (source: https://docs.extend.ai/).'
+    source_url: https://docs.extend.ai/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact pay-as-you-go rates and free allowances are not pinned here; check the official pricing page."
   - "Retention periods and compliance certifications are not verified in this entry."

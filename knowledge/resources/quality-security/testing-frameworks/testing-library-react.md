@@ -42,8 +42,18 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @testing-library/react version 16.3.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@testing-library%2freact", "source_tier": "tier2_registry_advisory", "version_scope": "16.3.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 107,524,208 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@testing-library%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:testing-library-react: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/testing-library/react-testing-library).'
+    source_url: https://github.com/testing-library/react-testing-library
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: testing-library
+  type: company
+  url: https://github.com/testing-library
 ---
 
 # Testing Library React

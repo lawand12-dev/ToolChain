@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.33.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.33.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.33.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2018-01-22"}, {major: "1", status: "current", released_at: "2024-09-16"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Dlt is an open-source python-first scalable data loading library that does not require any backend to run."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists dlt version 1.33.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/dlt/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.33.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 6,828,888 PyPI downloads last month (pypistats.org); named in agent-framework provider lists (docs.composio.dev).", "source_url": "https://pypistats.org/packages/dlt", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms dlt module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/dlt/json","source_tier":"tier2_registry_advisory","version_scope":"1.33.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dlt: versions.tracked_majors (source: https://pypi.org/pypi/dlt/json).'
+    source_url: https://pypi.org/pypi/dlt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:dlt: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/dlt-hub/dlt).'
+    source_url: https://github.com/dlt-hub/dlt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "dlt"
   install_command: "pip install dlt"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: dlt-hub
+  type: company
+  url: https://github.com/dlt-hub
 ---
 
 # dlt

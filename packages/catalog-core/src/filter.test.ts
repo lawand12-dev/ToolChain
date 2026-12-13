@@ -198,6 +198,7 @@ describe("filterResources", () => {
       "mcp:demo",
     ]);
     expect(filterResources(all, { versionStatusIn: ["eol"] })).toEqual([]);
+    expect(filterResources(all, { versionStatusIn: ["unknown"] })).toEqual([]);
     // Bidirectional: host declares edge to mcp:demo, so demo matches compatibleWith host and vice versa.
     expect(filterResources(all, { compatibleWith: "tech:postgresql" }).map((r) => r.id)).toContain(
       "mcp:demo",
@@ -205,5 +206,23 @@ describe("filterResources", () => {
     expect(
       filterResources(all, { notCompatibleWith: "tech:postgresql" }).map((r) => r.id),
     ).not.toContain("mcp:demo");
+  });
+
+  it("filters by tracked-major status unknown on the latest major", () => {
+    const rec = makeTestRecord({
+      id: "tech:demo-unknown",
+      versions: {
+        scheme: "semver",
+        latest_stable: "2.0.0",
+        tracked_majors: [
+          { major: "1", status: "unknown" },
+          { major: "2", status: "unknown" },
+        ],
+      },
+    });
+    expect(filterResources([rec], { versionStatusIn: ["unknown"] }).map((r) => r.id)).toEqual([
+      "tech:demo-unknown",
+    ]);
+    expect(filterResources([rec], { versionStatusIn: ["current"] })).toEqual([]);
   });
 });

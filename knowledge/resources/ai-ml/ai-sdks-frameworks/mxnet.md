@@ -47,7 +47,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.9.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-05-02"
+    - major: '1'
+      status: current
+      released_at: "2017-12-04"
 fit:
   use_when:
     - {"statement": "You must run, audit, or migrate an existing MXNet/Gluon codebase or .params artefact.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +76,12 @@ evidence:
   - {"id": "ev-001", "claim": "The apache/incubator-mxnet repository is Apache-2.0 licensed and reflects the archived MXNet project.", "source_url": "https://github.com/apache/incubator-mxnet", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Apache MXNet site presents MXNet as a deep-learning framework project.", "source_url": "https://mxnet.apache.org", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms mxnet latest stable version 1.9.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mxnet/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mxnet: versions.tracked_majors (source: https://pypi.org/pypi/mxnet/json).'
+    source_url: https://pypi.org/pypi/mxnet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Java/Scala and mobile bindings, wheel availability, and Python/CUDA compatibility are frozen at archival; verify before any reuse."
   - "Latest stable version is not asserted here; pin the final archived release/wheel from the official releases page if you must run it."

@@ -1,0 +1,138 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/latest-stable-targeted/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [
+    "maintainer",
+    "license.spdx",
+    "links.documentation",
+    "versions.tracked_majors",
+    "pricing.tiers"
+  ],
+  "applied": [
+    {
+      "record_id": "tech:arrow",
+      "path": "data-systems/lakehouse-formats/arrow.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "26.0.1"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://pypi.org/pypi/pyarrow/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cactus-compute",
+      "path": "ai-ml/inference-engines/cactus-compute.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "4.3.1"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/cactus-compute/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:graphiti",
+      "path": "agent-ecosystem/agent-memory-context/graphiti.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "0.32.1"
+        }
+      ],
+      "evidence": null,
+      "evidence_skipped_reason": "evidence append unsupported: \"evidence\" block is not a sequence"
+    },
+    {
+      "record_id": "tech:inertia",
+      "path": "application-engineering/fullstack-frameworks/inertia.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "3.11.0"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://registry.npmjs.org/%40inertiajs%2Freact",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:openfeature",
+      "path": "infrastructure-ops/feature-flags/openfeature.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "1.6.1"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40openfeature%2Fjs-sdk",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:sqlx",
+      "path": "data-systems/orms-query-builders/sqlx.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "0.9.1"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://crates.io/api/v1/crates/sqlx",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 6,
+    "applied_records": 6,
+    "applied_fields": 6,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 5
+  }
+}

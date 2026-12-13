@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.0.53 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.0.53", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.0.53", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-08-01"}, {major: "1", status: "unknown", released_at: "2016-05-05"}, {major: "2", status: "unknown", released_at: "2018-06-02"}, {major: "3", status: "current", released_at: "2019-11-24"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Library for building powerful interactive command lines in Python."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists prompt-toolkit version 3.0.53 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/prompt-toolkit/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.53", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 232,303,566 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/prompt-toolkit", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms prompt-toolkit module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/prompt-toolkit/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.53","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:prompt-toolkit: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/prompt-toolkit/json).'
+    source_url: https://pypi.org/pypi/prompt-toolkit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "prompt-toolkit"
   install_command: "pip install prompt-toolkit"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Jonathan Slenders
+  type: unknown
 ---
 
 # prompt_toolkit

@@ -33,6 +33,7 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 - [`plans/README.md`](plans/README.md): plan conventions, active plan index, and template.
 - [`plans/ROADMAP.md`](plans/ROADMAP.md): active v2.1.0 roadmap, competitor gap analysis, and serving strategy.
 - [`plans/TEMPLATE.md`](plans/TEMPLATE.md): template for new execution plans.
+- [`plans/perfect-record-factory.md`](plans/perfect-record-factory.md): perfect-record factory plan — tier baseline (core 1340, elite 149 of 3226) and staging-draft waves A–E.
 - [`plans/archive/`](plans/archive/): historical/superseded plans.
 
 ## Releases, proposals, and decisions

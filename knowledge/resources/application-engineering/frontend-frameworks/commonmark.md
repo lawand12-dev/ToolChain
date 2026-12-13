@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 0.31.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.31.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.31.2", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2014-11-05"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: CommonMark markdown parser reference implementation in JavaScript."
@@ -39,11 +39,37 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:showdown", relation: "alternative_to", status: "conditional", conditions: "CommonMark is the reference CommonMark markdown parser implementation in JavaScript, while Showdown is a bidirectional Markdown to HTML converter for JavaScript.", evidence_ids: ["ev-001"]}
+  - target_id: tech:entities
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:minimist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists commonmark version 0.31.2 under license BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/commonmark", "source_tier": "tier2_registry_advisory", "version_scope": "0.31.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,589,212 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/commonmark", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms commonmark module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/commonmark","source_tier":"tier2_registry_advisory","version_scope":"0.31.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:commonmark: maintainer.name, maintainer.type (source: https://registry.npmjs.org/commonmark).'
+    source_url: https://registry.npmjs.org/commonmark
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:entities for tech:commonmark: npm registry dependencies of commonmark@0.31.2: ~3.0.1 (source: https://registry.npmjs.org/commonmark).'
+    source_url: https://registry.npmjs.org/commonmark
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:commonmark: npm registry dependencies of commonmark@0.31.2: ~1.2.8 (source: https://registry.npmjs.org/commonmark).'
+    source_url: https://registry.npmjs.org/commonmark
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +77,9 @@ spec:
   package_name: "commonmark"
   install_command: "npm install commonmark"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: fiddlosopher
+  type: unknown
 ---
 
 # CommonMark

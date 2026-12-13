@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.26.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.26.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.26.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2012-01-16"}, {major: "1", status: "unknown", released_at: "2013-02-25"}, {major: "2", status: "unknown", released_at: "2013-05-21"}, {major: "3", status: "unknown", released_at: "2019-02-24"}, {major: "4", status: "current", released_at: "2021-09-29"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: An implementation of JSON Schema validation for Python."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists jsonschema version 4.26.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/jsonschema/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.26.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 732,368,435 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/jsonschema", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms jsonschema module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jsonschema/json","source_tier":"tier2_registry_advisory","version_scope":"4.26.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:jsonschema: versions.tracked_majors (source: https://pypi.org/pypi/jsonschema/json).'
+    source_url: https://pypi.org/pypi/jsonschema/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:jsonschema: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-jsonschema/jsonschema).'
+    source_url: https://github.com/python-jsonschema/jsonschema
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "jsonschema"
   install_command: "pip install jsonschema"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: python-jsonschema
+  type: company
+  url: https://github.com/python-jsonschema
 ---
 
 # jsonschema

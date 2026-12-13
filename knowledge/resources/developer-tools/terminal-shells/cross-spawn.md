@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "8.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "8.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-06-30"}, {major: "1", status: "unknown", released_at: "2015-07-02"}, {major: "2", status: "unknown", released_at: "2015-07-21"}, {major: "3", status: "unknown", released_at: "2016-05-18"}, {major: "4", status: "unknown", released_at: "2016-05-26"}, {major: "5", status: "unknown", released_at: "2016-10-30"}, {major: "6", status: "unknown", released_at: "2018-01-23"}, {major: "7", status: "unknown", released_at: "2019-09-03"}, {major: "8", status: "current", released_at: "2026-11-29"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Cross platform child_process#spawn and child_process#spawnSync."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 395,180,140 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cross-spawn", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Cross-spawn is a cross-platform solution to Node's spawn and spawnSync for running commands.", "source_url": "https://github.com/moxystudio/node-cross-spawn", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms cross-spawn module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/cross-spawn","source_tier":"tier2_registry_advisory","version_scope":"8.0.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:cross-spawn: maintainer.name, maintainer.type (source: https://registry.npmjs.org/cross-spawn).'
+    source_url: https://registry.npmjs.org/cross-spawn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "cross-spawn"
   install_command: "npm install cross-spawn"
   module_formats: ["esm"]
+maintainer:
+  name: satazor
+  type: unknown
 ---
 
 # cross-spawn

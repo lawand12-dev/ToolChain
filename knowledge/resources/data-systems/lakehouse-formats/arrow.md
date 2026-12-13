@@ -41,9 +41,90 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 26.0.1
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-03-16"
+    - major: '1'
+      status: unknown
+      released_at: "2020-07-24"
+    - major: '2'
+      status: unknown
+      released_at: "2020-10-19"
+    - major: '3'
+      status: unknown
+      released_at: "2021-01-26"
+    - major: '4'
+      status: unknown
+      released_at: "2021-04-26"
+    - major: '5'
+      status: unknown
+      released_at: "2021-07-28"
+    - major: '6'
+      status: unknown
+      released_at: "2021-10-26"
+    - major: '7'
+      status: unknown
+      released_at: "2022-02-03"
+    - major: '8'
+      status: unknown
+      released_at: "2022-05-06"
+    - major: '9'
+      status: unknown
+      released_at: "2022-08-03"
+    - major: '10'
+      status: unknown
+      released_at: "2022-10-27"
+    - major: '11'
+      status: unknown
+      released_at: "2023-01-27"
+    - major: '12'
+      status: unknown
+      released_at: "2023-05-02"
+    - major: '13'
+      status: unknown
+      released_at: "2023-08-23"
+    - major: '14'
+      status: unknown
+      released_at: "2023-11-01"
+    - major: '15'
+      status: unknown
+      released_at: "2024-01-21"
+    - major: '16'
+      status: unknown
+      released_at: "2024-04-20"
+    - major: '17'
+      status: unknown
+      released_at: "2024-07-16"
+    - major: '18'
+      status: unknown
+      released_at: "2024-10-28"
+    - major: '19'
+      status: unknown
+      released_at: "2025-01-16"
+    - major: '20'
+      status: unknown
+      released_at: "2025-04-27"
+    - major: '21'
+      status: unknown
+      released_at: "2025-07-18"
+    - major: '22'
+      status: unknown
+      released_at: "2025-10-24"
+    - major: '23'
+      status: unknown
+      released_at: "2026-01-18"
+    - major: '24'
+      status: unknown
+      released_at: "2026-04-21"
+    - major: '25'
+      status: unknown
+      released_at: "2026-07-10"
+    - major: '26'
+      status: current
+      released_at: "2026-10-09"
 fit:
   use_when:
     - {statement: "Systems must exchange columnar analytical batches between languages without serializing rows through JSON or row objects.", evidence_ids: ["ev-002"]}
@@ -67,6 +148,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Arrow GitHub repository publishes Arrow under the Apache License 2.0.", source_url: "https://github.com/apache/arrow", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Arrow documentation describes the columnar format, IPC, compute kernels, and language libraries.", source_url: "https://arrow.apache.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:arrow: versions.latest_stable (source: https://pypi.org/pypi/pyarrow/json).'
+    source_url: https://pypi.org/pypi/pyarrow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Feature parity across Arrow language implementations was not verified in this record."

@@ -1,0 +1,162 @@
+{
+  "mode": "dry-run",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/context3-apply.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:dedalus-labs",
+      "path": "agent-ecosystem/agent-sandboxes-evals/dedalus-labs.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.dedaluslabs.ai/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://docs.dedaluslabs.ai/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://docs.dedaluslabs.ai/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ellipsis",
+      "path": "developer-tools/git-code-review/ellipsis.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://www.ellipsis.dev/docs"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://www.ellipsis.dev/docs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://www.ellipsis.dev/docs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:extend",
+      "path": "ai-ml/rag-retrieval/extend.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.extend.ai/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://docs.extend.ai/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://docs.extend.ai/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:openrouter",
+      "path": "ai-ml/model-providers/openrouter.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "25+ free models, 4 free providers, 5-workspace limit, 50 requests/day, community support; no platform fee"
+            },
+            {
+              "name": "Standard",
+              "price_usd_month": null,
+              "summary": "700+ models, 100+ providers, 5.5% platform fee on credits, email support; inference billed per-token at model rates"
+            },
+            {
+              "name": "Business",
+              "price_usd_month": null,
+              "summary": "700+ models, 100+ providers, 8% platform fee, 1,000-workspace limit, EU/US in-region routing, email support"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom workspace limits, SSO/SAML, contractual SLAs, dedicated support team, invoicing; fee discounts available, custom pricing"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://openrouter.ai/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://openrouter.ai/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 4,
+    "applied_records": 4,
+    "applied_fields": 4,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 4
+  }
+}

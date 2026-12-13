@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.7.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-10-18"
+    - major: '1'
+      status: current
+      released_at: "2023-02-08"
 fit:
   use_when:
     - {statement: "You validate form fields, request bodies, or config objects with a small chainable schema API and per-field error messages.", evidence_ids: ["ev-002"]}
@@ -48,6 +54,10 @@ fit:
 relationships:
   - {target_id: "tech:zod", relation: "alternative_to", status: "conditional", conditions: "Both validate runtime values from declared schemas; Zod centres on inferred TypeScript types, Yup on chainable casting and field errors.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", status: "conditional", conditions: "TypeScript projects consume the type definitions Yup ships alongside the JavaScript runtime.", evidence_ids: ["ev-002"]}
+  - target_id: tech:type-fest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -58,6 +68,18 @@ evidence:
   - {id: "ev-001", claim: "Yup is distributed under the MIT License in the jquense/yup repository LICENSE.md file on GitHub.", source_url: "https://github.com/jquense/yup/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official jquense/yup README describes a schema builder for value parsing and validation supporting boolean, number, string, date, array, and object schemas.", source_url: "https://github.com/jquense/yup#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms yup latest stable version 1.7.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/yup","source_tier":"tier2_registry_advisory","version_scope":"1.7.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:yup: versions.tracked_majors (source: https://registry.npmjs.org/yup).'
+    source_url: https://registry.npmjs.org/yup
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:type-fest for tech:yup: npm registry dependencies of yup@1.7.1: ^2.19.0 (source: https://registry.npmjs.org/yup).'
+    source_url: https://registry.npmjs.org/yup
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Yup releases."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 51.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "51.0.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "51.0.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-01-08"}, {major: "1", status: "unknown", released_at: "2015-08-12"}, {major: "2", status: "unknown", released_at: "2017-07-17"}, {major: "3", status: "unknown", released_at: "2020-07-20"}, {major: "35", status: "unknown", released_at: "2021-09-30"}, {major: "36", status: "unknown", released_at: "2021-11-21"}, {major: "37", status: "unknown", released_at: "2022-04-26"}, {major: "38", status: "unknown", released_at: "2022-09-07"}, {major: "39", status: "unknown", released_at: "2023-01-02"}, {major: "40", status: "unknown", released_at: "2023-03-24"}, {major: "41", status: "unknown", released_at: "2023-05-30"}, {major: "42", status: "unknown", released_at: "2024-01-23"}, {major: "43", status: "unknown", released_at: "2024-07-20"}, {major: "44", status: "unknown", released_at: "2024-11-27"}, {major: "45", status: "unknown", released_at: "2025-05-17"}, {major: "46", status: "unknown", released_at: "2025-09-16"}, {major: "47", status: "unknown", released_at: "2026-04-24"}, {major: "48", status: "unknown", released_at: "2026-05-04"}, {major: "49", status: "unknown", released_at: "2026-06-12"}, {major: "50", status: "unknown", released_at: "2026-07-31"}, {major: "51", status: "current", released_at: "2026-12-02"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Cryptographic recipes and primitives for Python developers, the standard high-level crypto library."
@@ -45,6 +45,18 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: ~1.40B PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "requires tie to tech:openssl documented: Building cryptography from source on Linux or macOS requires OpenSSL headers or the openssl@3 package alongside a C and Rust compiler.", "source_url": "https://cryptography.io/en/latest/installation/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"PyPI registry confirms cryptography module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cryptography/json","source_tier":"tier2_registry_advisory","version_scope":"51.0.1","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:cryptography: versions.tracked_majors (source: https://pypi.org/pypi/cryptography/json).'
+    source_url: https://pypi.org/pypi/cryptography/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:cryptography: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pyca/cryptography).'
+    source_url: https://github.com/pyca/cryptography
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +64,10 @@ spec:
   package_name: "cryptography"
   install_command: "pip install cryptography"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: pyca
+  type: company
+  url: https://github.com/pyca
 ---
 
 # cryptography

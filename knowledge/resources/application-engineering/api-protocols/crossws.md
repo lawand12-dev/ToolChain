@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 0.4.17 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.4.17", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.4.17", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2023-12-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Cross-platform WebSocket Servers for Node.js, Deno, Bun and Cloudflare Workers."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists crossws version 0.4.17 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/crossws", "source_tier": "tier2_registry_advisory", "version_scope": "0.4.17", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 38,895,814 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/crossws", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms crossws module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/crossws","source_tier":"tier2_registry_advisory","version_scope":"0.4.17","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:crossws: maintainer.name, maintainer.type (source: https://registry.npmjs.org/crossws).'
+    source_url: https://registry.npmjs.org/crossws
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "crossws"
   install_command: "npm install crossws"
   module_formats: ["esm"]
+maintainer:
+  name: pi0
+  type: unknown
 ---
 
 # crossws

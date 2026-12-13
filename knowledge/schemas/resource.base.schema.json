@@ -232,7 +232,7 @@
             "required": ["major", "status"],
             "properties": {
               "major": { "type": "string" },
-              "status": { "enum": ["current", "supported", "maintenance", "eol"] },
+              "status": { "enum": ["current", "supported", "maintenance", "eol", "unknown"] },
               "released_at": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
               "eol_at": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
               "docs_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },

@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.2.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-10-15"
+    - major: '1'
+      status: current
+      released_at: "2024-01-25"
 fit:
   use_when:
     - {statement: "Building your own server-side auth primitives (OAuth/OIDC clients, hashing, encryption, encodings) with small runtime-agnostic TypeScript utilities.", evidence_ids: ["ev-002"]}
@@ -49,6 +55,10 @@ relationships:
   - {target_id: "tech:better-auth", relation: "alternative_to", status: "conditional", conditions: "Better Auth is a complete TypeScript auth framework with storage/adapters; Oslo is a toolkit of low-level OAuth, crypto, and encoding utilities.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:authjs", relation: "alternative_to", status: "conditional", conditions: "Auth.js is a framework-oriented authentication library for web frameworks; Oslo provides underlying provider/crypto utilities for custom implementations.", evidence_ids: ["ev-002"]}
   - {target_id: "resource:oauth-2-specification", relation: "works_with", status: "conditional", conditions: "Oslo OAuth utilities implement provider/OAuth flows described by the OAuth 2.0 specification.", evidence_ids: ["ev-002"]}
+  - target_id: tech:node-rs-bcrypt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +69,18 @@ evidence:
   - {id: "ev-001", claim: "Oslo is distributed under the MIT License in the pilcrowonpaper/oslo repository on GitHub.", source_url: "https://github.com/pilcrowonpaper/oslo/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Oslo documentation describes the auth toolkit reference, crypto and encoding utilities, OAuth/OIDC helpers, and runtime requirements.", source_url: "https://oslo.js.org/reference/main/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms oslo latest stable version 1.2.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/oslo","source_tier":"tier2_registry_advisory","version_scope":"1.2.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:oslo: versions.tracked_majors (source: https://registry.npmjs.org/oslo).'
+    source_url: https://registry.npmjs.org/oslo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:node-rs-bcrypt for tech:oslo: npm registry dependencies of oslo@1.2.1: 1.9.0 (source: https://registry.npmjs.org/oslo).'
+    source_url: https://registry.npmjs.org/oslo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Oslo releases."
   - "Current Oslo package split/version alignment across @oslojs subpackages was not pinned here."

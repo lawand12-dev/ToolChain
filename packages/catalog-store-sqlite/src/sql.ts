@@ -1,5 +1,8 @@
+import type { DatabaseSync as DatabaseSyncType } from "node:sqlite";
+
 import { recordEdges } from "@toolchain-run/catalog-core";
 import type {
+  BrandAssetEntry,
   BrandAssetsRegistry,
   CatalogRecord,
   CollectionManifest,
@@ -287,6 +290,211 @@ export function insertsForBrandAssets(registry: BrandAssetsRegistry): string[] {
           sqlString(JSON.stringify(entry)),
         ].join(", ")});`,
     );
+}
+
+export type PreparedStatement = ReturnType<DatabaseSyncType["prepare"]>;
+
+/** Bound-parameter equivalents of sqlString/sqlStringOrNull for prepared statements. */
+function paramString(v: string | null | undefined): string | null {
+  return v ?? null;
+}
+
+function paramStringOrNull(v: string | null | undefined): string | null {
+  return v === null || v === undefined || v === "" ? null : v;
+}
+
+/** Named prepared INSERT statements for the bulk-load path (see insertsForRecord). */
+export interface InsertStatements {
+  resource: PreparedStatement;
+  category: PreparedStatement;
+  evidence: PreparedStatement;
+  compatibility: PreparedStatement;
+  section: PreparedStatement;
+  versionSnapshot: PreparedStatement;
+  redirect: PreparedStatement;
+  collection: PreparedStatement;
+  taxonomy: PreparedStatement;
+  playbook: PreparedStatement;
+  brandAsset: PreparedStatement;
+  fts: PreparedStatement;
+}
+
+/** Prepare every INSERT statement once for a bulk load into an open database. */
+export function prepareInsertStatements(db: DatabaseSyncType): InsertStatements {
+  return {
+    resource: db.prepare(
+      "INSERT INTO resources (id, kind, name, summary, primary_category, lifecycle_status, lifecycle_checked_at, license_spdx, pricing_model, official_site, documentation, body, json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    ),
+    category: db.prepare("INSERT INTO categories (resource_id, category) VALUES (?, ?)"),
+    evidence: db.prepare(
+      "INSERT INTO evidence (id, resource_id, claim, source_url, source_type, observed_at, verification, confidence, json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    ),
+    compatibility: db.prepare(
+      "INSERT INTO compatibility (resource_id, target_id, relation, status, version_constraint, source_version_range, target_version_range, conditions, evidence_ids_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    ),
+    section: db.prepare("INSERT INTO sections (resource_id, name, body) VALUES (?, ?, ?)"),
+    versionSnapshot: db.prepare(
+      "INSERT INTO version_snapshots (resource_id, applies_to_major, status, migration_url, last_verified_at, body) VALUES (?, ?, ?, ?, ?, ?)",
+    ),
+    redirect: db.prepare(
+      "INSERT INTO redirects (from_id, from_path, to_id, to_path, type, moved_at, reason) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    ),
+    collection: db.prepare(
+      "INSERT INTO collections (slug, title, collection_type, summary, json) VALUES (?, ?, ?, ?, ?)",
+    ),
+    taxonomy: db.prepare(
+      "INSERT INTO taxonomy (slug, label, description, json) VALUES (?, ?, ?, ?)",
+    ),
+    playbook: db.prepare(
+      "INSERT INTO playbooks (slug, title, domain, summary, json) VALUES (?, ?, ?, ?, ?)",
+    ),
+    brandAsset: db.prepare(
+      "INSERT INTO brand_assets (resource_id, icon_url, icon_mode, provider, request_id, verified_at, json) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    ),
+    fts: db.prepare(
+      "INSERT INTO resources_fts (rowid, name, summary, body, categories) VALUES (?, ?, ?, ?, ?)",
+    ),
+  };
+}
+
+/** Insert one record and its categories/evidence/compatibility/sections/snapshots. */
+export function insertRecord(stmts: InsertStatements, r: CatalogRecord): void {
+  stmts.resource.run(
+    paramString(r.id),
+    paramString(r.kind),
+    paramString(r.name),
+    paramString(r.summary),
+    paramStringOrNull(r.primary_category ?? null),
+    paramString(r.lifecycle.status),
+    paramString(r.lifecycle.checked_at),
+    paramStringOrNull(r.license?.spdx ?? null),
+    paramStringOrNull(r.pricing?.model ?? null),
+    paramStringOrNull(r.links.official_site ?? null),
+    paramStringOrNull(r.links.documentation ?? null),
+    paramString(r._body ?? ""),
+    JSON.stringify(r),
+  );
+  for (const c of r.categories) stmts.category.run(paramString(r.id), paramString(c));
+  for (const ev of r.evidence) {
+    stmts.evidence.run(
+      paramString(ev.id),
+      paramString(r.id),
+      paramString(ev.claim),
+      paramString(ev.source_url),
+      paramString(ev.source_type),
+      paramString(ev.observed_at),
+      paramString(ev.verification),
+      paramString(ev.confidence),
+      JSON.stringify(ev),
+    );
+  }
+  for (const comp of recordEdges(r)) {
+    stmts.compatibility.run(
+      paramString(r.id),
+      paramString(comp.target_id),
+      paramString(comp.relation),
+      paramString(comp.status),
+      paramStringOrNull(comp.version_constraint ?? null),
+      paramStringOrNull(comp.source_version_range ?? null),
+      paramStringOrNull(comp.target_version_range ?? null),
+      paramStringOrNull(comp.conditions ?? null),
+      JSON.stringify(comp.evidence_ids ?? []),
+    );
+  }
+  for (const s of r._sections ?? [])
+    stmts.section.run(paramString(r.id), paramString(s.name), paramString(s.body));
+  for (const snap of r._version_snapshots ?? []) {
+    stmts.versionSnapshot.run(
+      paramString(r.id),
+      paramString(snap.applies_to_major),
+      paramString(snap.status),
+      paramStringOrNull(snap.migration_url ?? null),
+      paramString(snap.last_verified_at),
+      paramString(snap.body),
+    );
+  }
+}
+
+export function insertRedirect(stmts: InsertStatements, e: RedirectEntry): void {
+  stmts.redirect.run(
+    paramStringOrNull(e.from_id ?? null),
+    paramStringOrNull(e.from_path ?? null),
+    paramString(e.to_id),
+    paramString(e.to_path),
+    paramString(e.type),
+    paramString(e.moved_at),
+    paramString(e.reason),
+  );
+}
+
+export function insertCollection(stmts: InsertStatements, col: CollectionManifest): void {
+  stmts.collection.run(
+    paramString(col.slug),
+    paramString(col.title),
+    paramString(col.collection_type),
+    paramString(col.summary),
+    JSON.stringify(col),
+  );
+}
+
+export function insertTaxonomy(stmts: InsertStatements, cat: TaxonomyCategory): void {
+  stmts.taxonomy.run(
+    paramString(cat.slug),
+    paramString(cat.label),
+    paramString(cat.description),
+    JSON.stringify(cat),
+  );
+}
+
+export function insertPlaybook(stmts: InsertStatements, pb: PlaybookRecord): void {
+  stmts.playbook.run(
+    paramString(pb.slug),
+    paramString(pb.title),
+    paramString(pb.domain),
+    paramString(pb.summary),
+    JSON.stringify(pb),
+  );
+}
+
+export function insertBrandAsset(
+  stmts: InsertStatements,
+  resourceId: string,
+  entry: BrandAssetEntry,
+  registry: Pick<BrandAssetsRegistry, "source" | "verified_at">,
+): void {
+  stmts.brandAsset.run(
+    paramString(resourceId),
+    paramString(entry.url),
+    paramString(entry.mode),
+    paramStringOrNull(entry.source_provider ?? registry.source ?? null),
+    paramStringOrNull(entry.context_dev_request_id ?? null),
+    paramStringOrNull(entry.verified_at ?? registry.verified_at ?? null),
+    JSON.stringify(entry),
+  );
+}
+
+/** Insert every brand asset from a registry, in sorted resource-id order. */
+export function insertBrandAssets(stmts: InsertStatements, registry: BrandAssetsRegistry): void {
+  for (const [resourceId, entry] of Object.entries(registry.icons ?? {}).sort(([a], [b]) =>
+    a.localeCompare(b),
+  )) {
+    insertBrandAsset(stmts, resourceId, entry, registry);
+  }
+}
+
+/** Insert one FTS row keyed by the resource's rowid (read back after the load). */
+export function insertResourceFts(
+  stmts: InsertStatements,
+  rowid: number | bigint,
+  r: CatalogRecord,
+): void {
+  stmts.fts.run(
+    rowid,
+    paramString(r.name),
+    paramString(r.summary),
+    paramString(r._body ?? ""),
+    r.categories.join(" "),
+  );
 }
 
 /** SQL to populate the FTS5 index from resources + categories (run after inserts). */

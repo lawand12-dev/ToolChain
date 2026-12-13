@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.2.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.2.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2010-03-21"}, {major: "1", status: "unknown", released_at: "2015-04-08"}, {major: "2", status: "unknown", released_at: "2016-04-22"}, {major: "3", status: "current", released_at: "2019-08-12"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: GitPython is a Python library used to interact with Git repositories."
@@ -51,6 +51,18 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/gitpython-developers/GitPython/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: LICENSE section: 3-Clause BSD License; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/gitpython-developers/GitPython", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms gitpython module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/gitpython/json","source_tier":"tier2_registry_advisory","version_scope":"3.2.1","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:gitpython: versions.tracked_majors (source: https://pypi.org/pypi/gitpython/json).'
+    source_url: https://pypi.org/pypi/gitpython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:gitpython: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/gitpython-developers/GitPython).'
+    source_url: https://github.com/gitpython-developers/GitPython
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +71,10 @@ spec:
   package_name: "gitpython"
   install_command: "pip install gitpython"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: gitpython-developers
+  type: company
+  url: https://github.com/gitpython-developers
 ---
 
 # GitPython

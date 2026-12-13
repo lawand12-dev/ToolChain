@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2026-02-18"
+    - major: '1'
+      status: unknown
+      released_at: "2019-05-06"
+    - major: '2'
+      status: unknown
+      released_at: "2019-09-13"
+    - major: '3'
+      status: current
+      released_at: "2026-08-11"
 fit:
   use_when:
     - statement: "You maintain a JS/TS monorepo of published packages and want changesets in PRs to drive semver bumps, changelogs, and automated publish PRs."
@@ -64,6 +76,18 @@ relationships:
     conditions: "The Changesets GitHub Action opens version/publish pull requests from merged changesets."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:cac
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:import-meta-resolve
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -89,6 +113,30 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "3.2.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:changesets: versions.tracked_majors (source: https://registry.npmjs.org/%40changesets%2Fcli).'
+    source_url: https://registry.npmjs.org/%40changesets%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cac for tech:changesets: npm registry dependencies of @changesets/cli@3.2.0: ^7.0.0 (source: https://registry.npmjs.org/%40changesets%2Fcli).'
+    source_url: https://registry.npmjs.org/%40changesets%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:import-meta-resolve for tech:changesets: npm registry dependencies of @changesets/cli@3.2.0: ^4.2.0 (source: https://registry.npmjs.org/%40changesets%2Fcli).'
+    source_url: https://registry.npmjs.org/%40changesets%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:changesets: npm registry dependencies of @changesets/cli@3.2.0: ^7.8.1 (source: https://registry.npmjs.org/%40changesets%2Fcli).'
+    source_url: https://registry.npmjs.org/%40changesets%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable @changesets/cli release number is not pinned in this entry; check the npm registry or GitHub releases before pinning."
 spec:

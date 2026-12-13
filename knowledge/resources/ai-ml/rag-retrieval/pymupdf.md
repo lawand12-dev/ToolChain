@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.2", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2017-11-27"}, {major: "2", status: "current", released_at: "2026-10-19"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A high performance Python library for data extraction, analysis, conversion & manipulation of PDF (and other) documents."
@@ -51,6 +51,12 @@ evidence:
   - {"id": "ev-003", "claim": "Official pricing page states: Licensing section: open source GNU AGPL v3 free for open-source projects, and separate commercial licences available for proprietary applications; no amount stated. (accessed 2026-12-12).", "source_url": "https://github.com/pymupdf/pymupdf", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"GitHub latest release confirms pymupdf/pymupdf license AGPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/pymupdf/pymupdf/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms pymupdf module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pymupdf/json","source_tier":"tier2_registry_advisory","version_scope":"2.2","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:pymupdf: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pymupdf/json).'
+    source_url: https://pypi.org/pypi/pymupdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +65,9 @@ spec:
   package_name: "pymupdf"
   install_command: "pip install pymupdf"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Artifex
+  type: unknown
 ---
 
 # pymupdf

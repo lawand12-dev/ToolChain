@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.5.13"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-03-18"
 fit:
   use_when:
     - {"statement": "You want transparent, hackable LLM training/fine-tuning code you can read and modify end to end.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +74,12 @@ evidence:
   - {"id": "ev-001", "claim": "LitGPT repository is Apache-2.0 licensed and describes hackable pretraining and fine-tuning for decoder LLMs.", "source_url": "https://github.com/Lightning-AI/litgpt", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LitGPT releases page lists versioned releases of the Lightning AI training library.", "source_url": "https://github.com/Lightning-AI/litgpt/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms litgpt latest stable version 0.5.13 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/litgpt/json","source_tier":"tier2_registry_advisory","version_scope":"0.5.13","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:litgpt: versions.tracked_majors (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "CLI subcommands, config names, and supported architectures evolve; confirm against the pinned release's README/docs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

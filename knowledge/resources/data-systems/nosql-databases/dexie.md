@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.4.7 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.4.7", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.4.7", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-08-21"}, {major: "1", status: "unknown", released_at: "2014-11-15"}, {major: "2", status: "unknown", released_at: "2017-09-22"}, {major: "3", status: "unknown", released_at: "2020-05-03"}, {major: "4", status: "current", released_at: "2024-03-26"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Dexie.js IndexedDB wrapper with declarative queries."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists dexie version 4.4.7 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/dexie", "source_tier": "tier2_registry_advisory", "version_scope": "4.4.7", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 3,843,053 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/dexie", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms dexie module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/dexie","source_tier":"tier2_registry_advisory","version_scope":"4.4.7","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dexie: maintainer.name, maintainer.type (source: https://registry.npmjs.org/dexie).'
+    source_url: https://registry.npmjs.org/dexie
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "dexie"
   install_command: "npm install dexie"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: anders.ekdahl
+  type: unknown
 ---
 
 # Dexie

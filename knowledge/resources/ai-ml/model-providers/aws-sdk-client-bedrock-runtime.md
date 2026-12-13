@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@aws-sdk/client-bedrock-runtime", github_repo: "aws/aws-sdk-js-v3"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/aws/aws-sdk-js-v3/tree/main/clients/client-bedrock-runtime
   repository: "https://github.com/aws/aws-sdk-js-v3"
   changelog: null
   pricing: null
@@ -40,6 +40,10 @@ fit:
 relationships:
   - {"target_id": "tech:amazon-bedrock", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The client README states that it describes the API operations for running inference using Amazon Bedrock models.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:vertex-ai", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are managed foundation-model platforms reached through an official SDK client, with this client running Amazon Bedrock inference per the evidence and the Vertex AI catalog record describing Google Cloud managed API access to Gemini…", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @aws-sdk/client-bedrock-runtime version 3.1189.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@aws-sdk%2fclient-bedrock-runtime", "source_tier": "tier2_registry_advisory", "version_scope": "3.1189.0", "observed_at": "2026-12-12"}
@@ -47,6 +51,18 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "integrates_with tie to tech:amazon-bedrock documented: The client README states that it describes the API operations for running inference using Amazon Bedrock models.", "source_url": "https://github.com/aws/aws-sdk-js-v3/blob/main/clients/client-bedrock-runtime/README.md", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms @aws-sdk/client-bedrock-runtime module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime","source_tier":"tier2_registry_advisory","version_scope":"3.1189.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:aws-sdk-client-bedrock-runtime: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime).'
+    source_url: https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:aws-sdk-client-bedrock-runtime: npm registry dependencies of @aws-sdk/client-bedrock-runtime@3.1189.0: ^2.6.2 (source: https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime).'
+    source_url: https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +70,9 @@ spec:
   package_name: "@aws-sdk/client-bedrock-runtime"
   install_command: "npm install @aws-sdk/client-bedrock-runtime"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: amzn-oss
+  type: unknown
 ---
 
 # @aws-sdk/client-bedrock-runtime

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@octokit/rest", github_repo: "octokit/rest"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/octokit/rest.js#readme
   repository: "https://github.com/octokit/rest"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 22.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "22.0.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "22.0.1", lts: null, tracked_majors: [{major: "14", status: "unknown", released_at: "2018-01-17"}, {major: "15", status: "unknown", released_at: "2018-02-17"}, {major: "16", status: "unknown", released_at: "2018-11-17"}, {major: "17", status: "unknown", released_at: "2020-02-19"}, {major: "18", status: "unknown", released_at: "2020-06-11"}, {major: "19", status: "unknown", released_at: "2022-07-07"}, {major: "20", status: "unknown", released_at: "2023-07-11"}, {major: "21", status: "unknown", released_at: "2024-06-20"}, {major: "22", status: "current", released_at: "2025-05-25"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: GitHub REST API client for Node.js."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 30,300,215 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@octokit/rest", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:octokit-core documented: @octokit/rest provides an Octokit client with named rest endpoint methods such as octokit.rest.repos.listForOrg, extending the extendable @octokit/core client described in the catalog.", "source_url": "https://github.com/octokit/rest.js", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @octokit/rest module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40octokit%2Frest","source_tier":"tier2_registry_advisory","version_scope":"22.0.1","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:octokit-rest: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40octokit%2Frest).'
+    source_url: https://registry.npmjs.org/%40octokit%2Frest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +59,9 @@ spec:
   package_name: "@octokit/rest"
   install_command: "npm install @octokit/rest"
   module_formats: ["esm"]
+maintainer:
+  name: octokitbot
+  type: unknown
 ---
 
 # @octokit/rest

@@ -47,7 +47,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.16.32"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-09-06"
+    - major: '1'
+      status: current
+      released_at: "2022-04-26"
 fit:
   use_when:
     - {"statement": "You run ML/data pipelines on Kubernetes and want strongly typed Python tasks/workflows with a hosted execution backend.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +76,12 @@ evidence:
   - {"id": "ev-001", "claim": "The flyteorg/flyte repository is Apache-2.0 licensed and presents Flyte as a workflow orchestration platform for ML and data pipelines.", "source_url": "https://github.com/flyteorg/flyte", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Flyte documentation covers flytekit tasks/workflows, registration, and deploying/running workflows on a Flyte backend.", "source_url": "https://docs.flyte.org", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms flytekit latest stable version 1.16.32 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flytekit/json","source_tier":"tier2_registry_advisory","version_scope":"1.16.32","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:flyte: versions.tracked_majors (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Backend components, flytekit APIs, and registration tooling evolve across releases; pin flytekit with the Flyte backend/container versions together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

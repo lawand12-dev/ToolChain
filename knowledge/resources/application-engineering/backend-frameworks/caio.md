@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.12.10 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.12.10", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.12.10", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2020-03-13"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Asynchronous file IO for Linux MacOS or Windows."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists caio version 0.12.10 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/caio/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.12.10", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 110,829,368 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/caio", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms caio module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/caio/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.10","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:caio: versions.tracked_majors (source: https://pypi.org/pypi/caio/json).'
+    source_url: https://pypi.org/pypi/caio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:caio: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/mosquito/caio).'
+    source_url: https://github.com/mosquito/caio
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "caio"
   install_command: "pip install caio"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: mosquito
+  type: unknown
+  url: https://github.com/mosquito
 ---
 
 # caio

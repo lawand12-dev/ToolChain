@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.4.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.4.5", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.4.5", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2012-01-31"}, {major: "1", status: "unknown", released_at: "2018-02-17"}, {major: "2", status: "unknown", released_at: "2018-06-09"}, {major: "3", status: "unknown", released_at: "2019-12-28"}, {major: "4", status: "current", released_at: "2022-02-14"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: LZ4 Bindings for Python."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists lz4 version 4.4.5 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/lz4/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.4.5", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 87,117,650 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/lz4", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms lz4 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lz4/json","source_tier":"tier2_registry_advisory","version_scope":"4.4.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lz4: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/lz4/json).'
+    source_url: https://pypi.org/pypi/lz4/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "lz4"
   install_command: "pip install lz4"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Jonathan Underwood
+  type: unknown
 ---
 
 # lz4

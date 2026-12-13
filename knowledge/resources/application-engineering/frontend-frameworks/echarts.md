@@ -27,7 +27,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Apache ECharts 6.x is the current line per the official site; rendering can switch between Canvas and SVG."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.1.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.1.0", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2015-11-07"}, {major: "3", status: "unknown", released_at: "2016-01-12"}, {major: "4", status: "unknown", released_at: "2018-01-16"}, {major: "5", status: "unknown", released_at: "2020-12-02"}, {major: "6", status: "current", released_at: "2025-07-30"}]}
 fit:
   use_when:
     - {statement: "Dashboards/analytics needing many chart types (line/bar/scatter/heatmap/funnel/geo) with tooltips, legends, brushes, and streaming updates.", evidence_ids: ["ev-002"]}
@@ -40,6 +40,10 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "conditional", conditions: "ECharts is commonly driven imperatively from React refs/effects for dashboard charts updated from query data.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tanstack-query", relation: "works_with", status: "conditional", conditions: "TanStack Query supplies cached async data that ECharts instances render and update reactively in dashboards.", evidence_ids: ["ev-002"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -50,6 +54,18 @@ evidence:
   - {id: "ev-001", claim: "Apache ECharts official site describes an open-source JavaScript visualization library with 20+ chart types and Canvas/SVG rendering.", source_url: "https://echarts.apache.org/en/index.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The apache/echarts repository contains the ECharts library source, examples, and release changelog.", source_url: "https://github.com/apache/echarts", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms echarts latest stable version 6.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/echarts","source_tier":"tier2_registry_advisory","version_scope":"6.1.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:echarts: versions.tracked_majors (source: https://registry.npmjs.org/echarts).'
+    source_url: https://registry.npmjs.org/echarts
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:echarts: npm registry dependencies of echarts@6.1.0: 2.3.0 (source: https://registry.npmjs.org/echarts).'
+    source_url: https://registry.npmjs.org/echarts
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest patch version wording on the official site (6.1 live banner) vs npm was not pinned in this revision."
   - "Map/geo component data licensing for built-in world maps was not pinned in this revision."

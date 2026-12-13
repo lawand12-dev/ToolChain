@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.9.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.9.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.9.4", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2020-01-05"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Widget for deck.gl maps."
@@ -51,6 +51,12 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/visgl/deck.gl/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Linked deck.gl repository states MIT license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/visgl/deck.gl", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms pydeck module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pydeck/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.4","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:pydeck: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pydeck/json).'
+    source_url: https://pypi.org/pypi/pydeck/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +65,9 @@ spec:
   package_name: "pydeck"
   install_command: "pip install pydeck"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Andrew Duberstein
+  type: unknown
 ---
 
 # pydeck

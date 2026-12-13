@@ -15,7 +15,7 @@ maintainer:
   url: "https://www.dedaluslabs.ai"
 links:
   official_site: "https://www.dedaluslabs.ai"
-  documentation: null
+  documentation: https://docs.dedaluslabs.ai/
   repository: null
   changelog: null
   pricing: "https://www.dedaluslabs.ai/pricing"
@@ -91,6 +91,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dedalus-labs: links.documentation (source: https://docs.dedaluslabs.ai/).'
+    source_url: https://docs.dedaluslabs.ai/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Current per-second CPU/memory rates, plan tiers, machine limits, regions, and SDK package details were not pinned here; verify on dedaluslabs.ai/pricing."
 spec:

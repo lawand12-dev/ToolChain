@@ -46,7 +46,10 @@ versions:
   scheme: semver
   latest_stable: "0.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-04-22"
 fit:
   use_when:
   - statement: A developer wants visual, in-page annotations of accessibility issues on a development page rather than raw rule output.

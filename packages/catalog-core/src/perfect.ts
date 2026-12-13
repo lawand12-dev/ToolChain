@@ -1,0 +1,228 @@
+/**
+ * Perfect-record tiers: decision readiness thin < core < strict < elite.
+ *
+ * Deterministic classification from catalog facts only, plus popularity
+ * ranking (collections, playbooks, evals) so backfill waves perfect the
+ * records agents actually use first. Moved from `scripts/report-perfect.ts`
+ * so the maintainer report and the `catalog perfect` CLI share one source.
+ */
+import type { CatalogRecord } from "./types.js";
+
+export type PerfectTier = "thin" | "core" | "strict" | "elite";
+
+export const PERFECT_TIERS: readonly PerfectTier[] = ["thin", "core", "strict", "elite"];
+
+export function isPerfectTier(value: unknown): value is PerfectTier {
+  return typeof value === "string" && (PERFECT_TIERS as readonly string[]).includes(value);
+}
+
+export interface RecordClassification {
+  id: string;
+  tier: PerfectTier;
+  gaps: string[];
+  is_core: boolean;
+  is_strict: boolean;
+  is_elite: boolean;
+}
+
+export interface PopularityCounts {
+  collections: number;
+  playbooks: number;
+  evals: number;
+}
+
+export interface PerfectTarget {
+  rank: number;
+  id: string;
+  tier: PerfectTier;
+  priority_score: number;
+  popularity: PopularityCounts;
+  gaps: string[];
+}
+
+const PAID_MODELS = ["paid", "freemium", "usage_based", "enterprise"];
+const TIER_ORDER: Record<PerfectTier, number> = { thin: 0, core: 1, strict: 2, elite: 3 };
+
+export function classifyRecord(record: CatalogRecord): RecordClassification {
+  const gaps: string[] = [];
+  if (!record.spec) gaps.push("missing_spec");
+  if (!record.maintainer) gaps.push("missing_maintainer");
+  if (!record.license?.spdx) gaps.push("missing_license_spdx");
+  const pinned =
+    (record.versions?.scheme ?? "") === "unversioned" || Boolean(record.versions?.latest_stable);
+  if (!pinned) gaps.push("version_unpinned");
+  const pricingModel = record.pricing?.model ?? "";
+  if (!pricingModel || pricingModel === "unknown") {
+    gaps.push("pricing_unknown");
+  } else if (PAID_MODELS.includes(pricingModel) && !(record.pricing?.tiers ?? []).length) {
+    gaps.push("pricing_missing_tiers");
+  }
+  const relCount = (record.relationships ?? []).length;
+  if (relCount === 0) gaps.push("no_relationships");
+
+  const coreGaps = gaps.length;
+  const isCore = coreGaps === 0;
+
+  if (!(record.fit?.use_when ?? []).length) gaps.push("missing_fit_use_when");
+  if (!(record.fit?.avoid_when ?? []).length) gaps.push("missing_fit_avoid_when");
+  if (!(record.fit?.tradeoffs ?? []).length) gaps.push("missing_fit_tradeoffs");
+  if (!record.links?.documentation) gaps.push("missing_docs_link");
+  if (!record.links?.repository) gaps.push("missing_repo_link");
+  const evidence = record.evidence ?? [];
+  if (evidence.length < 3) gaps.push("evidence_lt_3");
+
+  const isStrict = isCore && gaps.length === coreGaps;
+
+  if (!(record.versions?.tracked_majors ?? []).length) gaps.push("missing_tracked_majors");
+  if (relCount < 3) gaps.push("relationships_lt_3");
+  if (
+    evidence.length > 0 &&
+    !evidence.every((item) => item.source_tier === "tier1_official_primary")
+  ) {
+    gaps.push("evidence_not_all_tier1");
+  }
+
+  const isElite = isStrict && gaps.length === coreGaps;
+  const tier: PerfectTier = isElite ? "elite" : isStrict ? "strict" : isCore ? "core" : "thin";
+  return { id: record.id, tier, gaps, is_core: isCore, is_strict: isStrict, is_elite: isElite };
+}
+
+export function buildPopularity(
+  collections: { members: { id: string }[] }[],
+  playbooks: { related_resource_ids?: string[] }[],
+  evalEntries: { expected_ids?: string[] }[],
+): Map<string, PopularityCounts> {
+  const popularity = new Map<string, PopularityCounts>();
+  const bump = (id: string, key: keyof PopularityCounts) => {
+    const current = popularity.get(id) ?? { collections: 0, playbooks: 0, evals: 0 };
+    current[key] += 1;
+    popularity.set(id, current);
+  };
+  for (const collection of collections) {
+    for (const id of new Set(collection.members.map((member) => member.id))) {
+      bump(id, "collections");
+    }
+  }
+  for (const playbook of playbooks) {
+    for (const id of new Set(playbook.related_resource_ids ?? [])) bump(id, "playbooks");
+  }
+  for (const entry of evalEntries) {
+    for (const id of new Set(entry.expected_ids ?? [])) bump(id, "evals");
+  }
+  return popularity;
+}
+
+/**
+ * Rank backfill targets: `priority_score` desc primary (so rank stays
+ * monotonic in the displayed score), then collections/playbooks/evals desc,
+ * tier asc (thin first), id asc. `limit` is clamped to >= 0.
+ */
+export function rankTargets(
+  classifications: RecordClassification[],
+  popularity: Map<string, PopularityCounts>,
+  limit = 500,
+): PerfectTarget[] {
+  const scored = classifications.map((classification) => {
+    const counts = popularity.get(classification.id) ?? { collections: 0, playbooks: 0, evals: 0 };
+    return {
+      ...classification,
+      popularity: counts,
+      priority_score: counts.collections * 3 + counts.playbooks * 2 + counts.evals,
+    };
+  });
+  scored.sort(
+    (a, b) =>
+      b.priority_score - a.priority_score ||
+      b.popularity.collections - a.popularity.collections ||
+      b.popularity.playbooks - a.popularity.playbooks ||
+      b.popularity.evals - a.popularity.evals ||
+      TIER_ORDER[a.tier] - TIER_ORDER[b.tier] ||
+      (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+  );
+  return scored.slice(0, Math.max(0, limit)).map((entry, index) => ({
+    rank: index + 1,
+    id: entry.id,
+    tier: entry.tier,
+    priority_score: entry.priority_score,
+    popularity: entry.popularity,
+    gaps: entry.gaps,
+  }));
+}
+
+/** Tier histogram over classifications; every tier key present, zero when absent. */
+export function countPerfectTiers(
+  classifications: RecordClassification[],
+): Record<PerfectTier, number> {
+  const counts: Record<PerfectTier, number> = { thin: 0, core: 0, strict: 0, elite: 0 };
+  for (const classification of classifications) counts[classification.tier] += 1;
+  return counts;
+}
+
+/**
+ * Gap histogram in report key order: count desc, then gap name asc, so JSON
+ * key order is identical regardless of record order.
+ */
+export function countPerfectGaps(classifications: RecordClassification[]): Record<string, number> {
+  const counts = new Map<string, number>();
+  for (const classification of classifications) {
+    for (const gap of classification.gaps) counts.set(gap, (counts.get(gap) ?? 0) + 1);
+  }
+  const sorted = [...counts.entries()].sort(
+    (a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0),
+  );
+  return Object.fromEntries(sorted);
+}
+
+function isRealCalendarDate(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+  );
+}
+
+function requireCalendarDate(value: string): string {
+  if (!isRealCalendarDate(value)) {
+    throw new Error(`Invalid --as-of date: ${value} (expected a real YYYY-MM-DD calendar date)`);
+  }
+  return value;
+}
+
+export function parseCliArgs(
+  argv: string[],
+  defaultDate: string,
+): { jsonPath: string | null; asOf: string } {
+  let jsonPath: string | null = null;
+  let asOf = defaultDate;
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i] ?? "";
+    if (arg === "--json") {
+      const value = argv[i + 1];
+      if (!value || value.startsWith("--")) throw new Error("--json requires a path value");
+      jsonPath = value;
+      i += 1;
+    } else if (arg.startsWith("--json=")) {
+      const value = arg.slice("--json=".length);
+      if (!value) throw new Error("--json requires a path value");
+      jsonPath = value;
+    } else if (arg === "--as-of") {
+      const value = argv[i + 1];
+      if (!value || value.startsWith("--")) throw new Error("--as-of requires a date value");
+      asOf = requireCalendarDate(value);
+      i += 1;
+    } else if (arg.startsWith("--as-of=")) {
+      const value = arg.slice("--as-of=".length);
+      if (!value) throw new Error("--as-of requires a date value");
+      asOf = requireCalendarDate(value);
+    } else if (!arg.startsWith("-") && /^\d{4}-\d{2}-\d{2}$/.test(arg)) {
+      asOf = requireCalendarDate(arg);
+    } else {
+      throw new Error(`unknown argument: ${arg}`);
+    }
+  }
+  return { jsonPath, asOf };
+}

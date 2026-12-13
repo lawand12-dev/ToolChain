@@ -56,7 +56,13 @@ versions:
   scheme: semver
   latest_stable: "1.0.58"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2025-02-06"
+    - major: '1'
+      status: current
+      released_at: "2025-11-15"
 fit:
   use_when:
   - statement: Your team needs repeatable AI workflows for web tasks such as filling forms, extracting data, or navigating changing sites.

@@ -45,6 +45,16 @@ pricing:
   evidence_ids:
     - "ev-001"
     - "ev-002"
+  tiers:
+    - name: Pay as you go
+      price_usd_month: null
+      summary: 2.9% + $0.30 per successful transaction for domestic cards (Payments)
+    - name: Subscription plan
+      price_usd_month: null
+      summary: Select a subscription plan / pay monthly based on a volume tier; fixed fee not disclosed in scrape highlights
+    - name: Custom package
+      price_usd_month: null
+      summary: Custom package / enterprise terms; contact sales
 platforms:
   - "linux"
   - "macos"
@@ -148,6 +158,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "23.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:stripe-node: pricing.tiers (source: https://stripe.com/pricing).'
+    source_url: https://stripe.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Regional card processing fees, Stripe Tax rates, and Billing add-on percentages vary by country and contract; verify on stripe.com/pricing."
 spec:

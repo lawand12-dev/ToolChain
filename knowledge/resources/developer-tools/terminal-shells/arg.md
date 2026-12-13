@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 143,902,533 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/arg", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/arg", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms arg module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/arg","source_tier":"tier2_registry_advisory","version_scope":"5.0.2","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:arg: maintainer.name, maintainer.type (source: https://registry.npmjs.org/arg).'
+    source_url: https://registry.npmjs.org/arg
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "arg"
   install_command: "npm install arg"
   module_formats: ["cjs"]
+maintainer:
+  name: vercel-release-bot
+  type: unknown
 ---
 
 # arg

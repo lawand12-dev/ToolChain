@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: BSD
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -50,6 +50,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 71,019,119 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/antlr4-python3-runtime", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/antlr4-python3-runtime/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"PyPI registry confirms antlr4-python3-runtime module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/antlr4-python3-runtime/json","source_tier":"tier2_registry_advisory","version_scope":"4.13.2","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:antlr4-python3-runtime: maintainer.name, maintainer.type (source: https://pypi.org/pypi/antlr4-python3-runtime/json).'
+    source_url: https://pypi.org/pypi/antlr4-python3-runtime/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -58,6 +64,9 @@ spec:
   package_name: "antlr4-python3-runtime"
   install_command: "pip install antlr4-python3-runtime"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Terence Parr, Sam Harwell
+  type: unknown
 ---
 
 # antlr4-python3-runtime

@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.9.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-05-16"
 fit:
   use_when:
     - {"statement": "You want one CLI/Web-UI-driven framework covering SFT, LoRA/QLoRA, full fine-tuning, and preference tuning for many model families.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -69,6 +72,12 @@ evidence:
   - {"id": "ev-001", "claim": "The LLaMA Factory repository is licensed under Apache-2.0 while noting model weights keep their own licences.", "source_url": "https://github.com/hiyouga/LLaMAFactory", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official LLaMA Factory documentation covers supported models, training methods (SFT/LoRA/DPO), and CLI/Web UI workflows.", "source_url": "https://llamafactory.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms llamafactory latest stable version 0.9.5 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/llamafactory/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:llamafactory: versions.tracked_majors (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["No exact latest-stable version is asserted here; the project is normally installed from the Git repository — pin the commit you use.", "Base-model licences (Llama Community, DeepSeek, Gemma, etc.) apply to weights independently of this Apache-2.0 codebase."]
 spec:
   package_ecosystem: "PyPI"

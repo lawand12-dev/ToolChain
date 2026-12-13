@@ -1,0 +1,64 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/crates-docs/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [
+    "versions.tracked_majors",
+    "versions.latest_stable"
+  ],
+  "applied": [
+    {
+      "record_id": "tech:mistral-rs",
+      "path": "ai-ml/inference-engines/mistral-rs.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.rs/mistralrs"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://crates.io/api/v1/crates/mistralrs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:wasm-bindgen",
+      "path": "foundations/compilers-toolchains/wasm-bindgen.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.rs/wasm-bindgen"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://crates.io/api/v1/crates/wasm-bindgen",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 2,
+    "applied_records": 2,
+    "applied_fields": 2,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 2
+  }
+}

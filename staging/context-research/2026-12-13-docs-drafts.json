@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Top targets: records in generated/indexes/catalog-lite.json with links.documentation missing, ranked by (collections.json member count + evals/*.jsonl expected_ids count), filtered to records WITH links.official_site as research anchor. First 12 actionable targets researched (4 records whose official_site is already a docs URL excluded from batch as dup-label relabel candidates and pulled forward ranks 13-16). One Context.dev web-search per target (responseMode=compact, numResults=3, query '<name> official documentation site:<official domain>'). Accept only https URLs on the official_site domain/subdomain (incl. docs.*) distinct from official_site/repository. 2 official-site web-scrapes for ambiguous rejects (KoboldCpp, Orca), within the max-3-scrape allowance. No third-party tutorials/w3schools/stackoverflow accepted. NOTE: one batched sequential search attempt was aborted by a server restart before returning results; those results were lost and targets were re-run individually. requests_used counts only confirmed returned requests (12 search + 2 scrape = 14); any Context calls completed server-side inside the aborted batch could not be recovered from returned results.",
+  "requests_used": 14,
+  "drafts": [
+    {
+      "record_id": "mcp:microsoft-playwright",
+      "documentation_url_draft": "https://playwright.dev/mcp/introduction",
+      "source_url": "https://playwright.dev/mcp/introduction",
+      "confidence": "high",
+      "review_note": "Search result #1 on official domain playwright.dev; title 'Introduction | Playwright' for MCP server. Distinct from official_site https://playwright.dev. Request 421945d6-8746-4455-b939-4a2f75a9706e."
+    },
+    {
+      "record_id": "tech:aflplusplus",
+      "documentation_url_draft": "https://aflplus.plus/docs/",
+      "source_url": "https://aflplus.plus/docs/",
+      "confidence": "high",
+      "review_note": "Search result #1 on official domain aflplus.plus; 'AFL++ documentation' overview. Distinct from official_site https://aflplus.plus. Request c2324e1c-1b02-491c-841c-dbd34ce2b2ab."
+    },
+    {
+      "record_id": "tech:aqua-security",
+      "documentation_url_draft": "https://docs.aquasec.com/",
+      "source_url": "https://docs.aquasec.com/",
+      "confidence": "medium",
+      "review_note": "Search result #1 on docs subdomain of aquasec.com; 'Aqua Platform Documentation' but landing is a sign-in page. Reviewer: confirm canonical public docs landing vs gated portal before applying. Request a8bbbbfa-7294-4c2c-a058-180493326b47."
+    },
+    {
+      "record_id": "tech:greptile",
+      "documentation_url_draft": "https://www.greptile.com/docs/introduction",
+      "source_url": "https://www.greptile.com/docs/introduction",
+      "confidence": "high",
+      "review_note": "Search result #1 on official domain greptile.com under /docs/; distinct from official_site https://greptile.com. Request fa3dfc34-f1bb-482c-b165-82e64a6a0dd2."
+    },
+    {
+      "record_id": "tech:wiz",
+      "documentation_url_draft": "https://docs.wiz.io/wiz-docs/docs/api",
+      "source_url": "https://docs.wiz.io/wiz-docs/docs/api",
+      "confidence": "medium",
+      "review_note": "Search result #1 on docs subdomain of wiz.io (/wiz-docs/docs/api, API docs). Title is generic 'Wiz Portal'; reviewer confirm this is the canonical docs entry, not a gated portal deep link, before applying. Request 580d6608-0cf7-4933-8995-15a2a929509c."
+    },
+    {
+      "record_id": "mcp:storytold-craft-anything",
+      "documentation_url_draft": "https://getartcraft.com/tutorials",
+      "source_url": "https://getartcraft.com/tutorials",
+      "confidence": "low",
+      "review_note": "No /docs page in top 3 on getartcraft.com; /tutorials ('Learn the craft') is the closest official-domain learn page. Low confidence: reviewer decide whether tutorials count as documentation for this record. Request 42b6c698-54ff-47ae-abbb-7b3bd2b71229."
+    },
+    {
+      "record_id": "tech:aider",
+      "documentation_url_draft": "https://aider.chat/docs/",
+      "source_url": "https://aider.chat/docs/",
+      "confidence": "high",
+      "review_note": "Search result #1 on official domain aider.chat; 'Aider Documentation'. Distinct from official_site https://aider.chat/. Request 74c4b10c-2f1b-4e1b-bbb8-337ae32c623b."
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:koboldcpp",
+      "reason": "No documentation URL in top 3 site:koboldai.org results (chatbot-template/status/novitacpp). Official-site scrape (request 6e8f9ab0-ee40-4970-ad9f-bb395bffeae6) lands on github.com/LostRuins/koboldcpp, which equals the existing repository URL — dup-label guard rejects it as documentation."
+    },
+    {
+      "record_id": "tech:orca-security",
+      "reason": "Top 3 site:orca.security results are homepage/platform/integrations only; official homepage scrape (request 2c9b6b26-92f7-42ec-82bf-4185aa0fdd4f) shows no documentation link in nav head. No public docs URL verified; likely gated support/docs portal. Homepage would be dup of official_site."
+    },
+    {
+      "record_id": "tech:pydantic-ai",
+      "reason": "site:ai.pydantic.dev search returned 0 results (request db61be05-54b9-4a8d-aba4-2b5d16faa6de). official_site https://ai.pydantic.dev is itself the docs portal root — relabel candidate, not a distinct documentation draft (dup-label guard)."
+    },
+    {
+      "record_id": "resource:agents-md",
+      "reason": "Only result was https://agents.md/ which equals official_site — dup-label guard. The spec site itself is the documentation; needs a relabel decision, not a new URL. Request 42796d14-0084-4f2a-b877-5dff59f154d6."
+    },
+    {
+      "record_id": "tech:antinuous",
+      "reason": "Top 3 site:antinuous.com results are homepage/platform/use-cases marketing pages; no documentation page found. Homepage equals official_site (dup guard). Request f29b066a-9940-4bd5-a06c-8be8a9028117."
+    },
+    {
+      "record_id": "tech:cargo",
+      "reason": "Not researched (excluded from batch): official_site https://doc.rust-lang.org/cargo/ is already a documentation URL — dup-label guard; relabel candidate (copy official_site to documentation) needs human decision."
+    },
+    {
+      "record_id": "tech:docker-compose",
+      "reason": "Not researched (excluded from batch): official_site https://docs.docker.com/compose/ is already a documentation URL — dup-label guard; relabel candidate."
+    },
+    {
+      "record_id": "tech:libfuzzer",
+      "reason": "Not researched (excluded from batch): official_site https://llvm.org/docs/LibFuzzer.html is already a documentation URL — dup-label guard; relabel candidate."
+    },
+    {
+      "record_id": "mcp:slack-mcp",
+      "reason": "Not researched (excluded from batch): official_site https://docs.slack.dev/ai/slack-mcp-server/ is already a documentation URL on a docs subdomain — dup-label guard; relabel candidate."
+    }
+  ]
+}

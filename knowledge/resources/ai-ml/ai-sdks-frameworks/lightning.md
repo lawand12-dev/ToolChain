@@ -47,7 +47,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.6.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2022-11-01"
+    - major: '2'
+      status: current
+      released_at: "2023-03-15"
 fit:
   use_when:
     - {"statement": "You train PyTorch models and want the loop, checkpointing, logging, and multi-device scaling handled by a Trainer.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +76,12 @@ evidence:
   - {"id": "ev-001", "claim": "The Lightning-AI/lightning repository is Apache-2.0 licensed and presents PyTorch Lightning for structuring deep-learning training.", "source_url": "https://github.com/Lightning-AI/lightning", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Lightning documentation covers LightningModule, Trainer, logging, callbacks, and scaling across devices.", "source_url": "https://lightning.ai/docs/pytorch/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms lightning latest stable version 2.6.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lightning/json","source_tier":"tier2_registry_advisory","version_scope":"2.6.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lightning: versions.tracked_majors (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Trainer/Module APIs and the lightning vs pytorch-lightning package split evolve across majors; pin lightning with PyTorch versions together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

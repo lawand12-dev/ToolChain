@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.6.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.6.5", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.6.5", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2011-07-10"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Pure-Python implementation of ASN.1 types and DER/BER/CER codecs (X.208)."
@@ -51,6 +51,12 @@ evidence:
   - {"id": "ev-003", "claim": "Official pricing page states: Repo describes a free and open source ASN.1 implementation distributed under 2-clause BSD license terms, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/pyasn1/pyasn1", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Registry metadata (PyPI) lists BSD-2-Clause for this package (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyasn1/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms pyasn1 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyasn1/json","source_tier":"tier2_registry_advisory","version_scope":"0.6.5","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:pyasn1: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pyasn1/json).'
+    source_url: https://pypi.org/pypi/pyasn1/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +65,9 @@ spec:
   package_name: "pyasn1"
   install_command: "pip install pyasn1"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: pyasn1 maintenance organization
+  type: unknown
 ---
 
 # pyasn1

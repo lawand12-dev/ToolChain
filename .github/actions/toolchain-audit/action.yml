@@ -1,0 +1,337 @@
+name: ToolChain dependency firewall
+description: >-
+  Audit dependency manifests with the ToolChain CLI and fail the job on
+  firewall verdicts (block, or block + unknown). Caller must check out the
+  repository first (actions/checkout) — this composite action does not check
+  out code.
+
+inputs:
+  manifest-paths:
+    description: >-
+      Comma/space-separated manifest paths relative to the workspace, or
+      "auto" (default) to probe package.json, pyproject.toml, Cargo.toml,
+      go.mod, requirements.txt, Gemfile, and pom.xml in the workspace root.
+      Paths containing spaces are not supported.
+    required: false
+    default: "auto"
+  fail-on:
+    description: >-
+      Gate strictness: "block" fails only on firewall block verdicts;
+      "block-unknown" also fails on unknown verdicts (not in catalog or
+      otherwise unverifiable — unknown never means safe).
+    required: false
+    default: "block"
+  node-version:
+    description: Node.js version used to build and run the ToolChain CLI.
+    required: false
+    default: "26"
+  toolchain-path:
+    description: >-
+      Workspace-relative (or absolute) path to a ToolChain checkout that
+      provides apps/catalog-cli and the root "build:mcp" script. Default "."
+      builds ToolChain from the checked-out workspace root (in-repo use).
+      External repos: check out lawand12-dev/ToolChain into e.g. ".toolchain"
+      in an earlier step and pass toolchain-path: ".toolchain".
+    required: false
+    default: "."
+  policy-path:
+    description: >-
+      Path to a repo policy file (.toolchain/policy.json format), relative
+      to the workspace or absolute. Empty (default) loads NO policy. Set
+      this only to a trusted copy — in pull_request workflows, check the
+      policy out from the default/base branch into a separate path and
+      pass that. Never point policy-path at a PR-head-controlled file:
+      the PR author controls the pull_request checkout.
+    required: false
+    default: ""
+
+outputs:
+  blocked-count:
+    description: Total firewall block verdicts across audited manifests.
+    value: ${{ steps.audit.outputs.blocked-count }}
+  unknown-count:
+    description: Total firewall unknown verdicts across audited manifests.
+    value: ${{ steps.audit.outputs.unknown-count }}
+  audited-manifests:
+    description: Number of manifests actually audited.
+    value: ${{ steps.audit.outputs.audited-manifests }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Build ToolChain CLI from source
+      shell: bash
+      env:
+        TOOLCHAIN_PATH_INPUT: ${{ inputs.toolchain-path }}
+      run: |
+        set -uo pipefail
+        TP="$TOOLCHAIN_PATH_INPUT"
+        case "$TP" in
+          /*) TC="$TP" ;;
+          .)  TC="$GITHUB_WORKSPACE" ;;
+          *)  TC="$GITHUB_WORKSPACE/$TP" ;;
+        esac
+        if [ ! -f "$TC/apps/catalog-cli/package.json" ]; then
+          echo "::error::ToolChain checkout not found at '$TC' (expected apps/catalog-cli/package.json). Check out ToolChain first and set toolchain-path if needed."
+          exit 1
+        fi
+        cd "$TC"
+        npm ci --ignore-scripts
+        npm run build:mcp
+
+    - name: Audit manifests and apply firewall gate
+      id: audit
+      shell: bash
+      env:
+        TOOLCHAIN_PATH_INPUT: ${{ inputs.toolchain-path }}
+        FAIL_ON_INPUT: ${{ inputs.fail-on }}
+        MANIFEST_PATHS_INPUT: ${{ inputs.manifest-paths }}
+        POLICY_PATH_INPUT: ${{ inputs.policy-path }}
+      run: |
+        set -uo pipefail
+        WS="$GITHUB_WORKSPACE"
+        # Validate fail-on BEFORE any other use of the env-passed input.
+        FAIL_ON="$FAIL_ON_INPUT"
+        case "$FAIL_ON" in
+          block|block-unknown) ;;
+          *) echo "::error::Invalid fail-on '$FAIL_ON' (expected block or block-unknown)."; exit 1 ;;
+        esac
+        TP="$TOOLCHAIN_PATH_INPUT"
+        case "$TP" in
+          /*) TC="$TP" ;;
+          .)  TC="$WS" ;;
+          *)  TC="$WS/$TP" ;;
+        esac
+        CLI="$TC/apps/catalog-cli/dist/index.cjs"
+        if [ ! -f "$CLI" ]; then
+          echo "::error::CLI not found at '$CLI'. The build step must run before this step."
+          exit 1
+        fi
+
+        # Manifest list: explicit input, or auto-detect in the workspace root.
+        MP="$MANIFEST_PATHS_INPUT"
+        if [ -z "$MP" ] || [ "$MP" = "auto" ]; then
+          CANDIDATES=(package.json pyproject.toml Cargo.toml go.mod requirements.txt Gemfile pom.xml)
+        else
+          IFS=', ' read -r -a CANDIDATES <<< "$MP"
+        fi
+        MANIFESTS=()
+        for c in "${CANDIDATES[@]}"; do
+          [ -n "$c" ] || continue
+          if [ -f "$WS/$c" ]; then MANIFESTS+=("$c"); else echo "::warning::Manifest not found, skipping: $c"; fi
+        done
+
+        # Optional repo policy: loaded ONLY when policy-path is explicitly set
+        # (empty = no policy). SECURITY: in pull_request workflows the PR
+        # author controls files in the checkout, so never point policy-path
+        # at a PR-head file; pass a trusted copy (e.g. checked out from the
+        # default/base branch into a separate path).
+        # Note the CLI flag asymmetry: audit uses --policy, check uses --policy-file.
+        AUDIT_POLICY=(); CHECK_POLICY=()
+        PP="$POLICY_PATH_INPUT"
+        if [ -n "$PP" ]; then
+          case "$PP" in
+            /*) POLICY_FILE="$PP" ;;
+            *)  POLICY_FILE="$WS/$PP" ;;
+          esac
+          if [ ! -f "$POLICY_FILE" ]; then
+            echo "::error::Explicit policy-path not found: '$PP' (resolved: '$POLICY_FILE'). Refusing to run without the requested policy."
+            exit 1
+          fi
+          AUDIT_POLICY=(--policy "$POLICY_FILE")
+          CHECK_POLICY=(--policy-file "$POLICY_FILE")
+          echo "Using repo policy: $PP"
+        fi
+
+        TMP="$(mktemp -d)"
+        ROWS="$TMP/rows.md"; DETAILS="$TMP/details.md"
+        : > "$ROWS"; : > "$DETAILS"
+        TOTAL_BLOCK=0; TOTAL_UNKNOWN=0; TOTAL_PASS=0; AUDITED=0; GATE_FAIL=0
+
+        # Helper parsers written once, before the loop (heredoc terminators
+        # must start at column 0 in the extracted script).
+        cat > "$TMP/parse_audit.py" <<'PYEOF'
+        import json, re, sys
+        data = json.load(open(sys.argv[1], encoding="utf-8"))
+        s = data.get("summary", {})
+        def n(k):
+            v = s.get(k, 0)
+            return v if type(v) is int else 0
+        def clean_ver(v):
+            if not v:
+                return ""
+            parts = str(v).split()
+            tok = parts[0] if parts else ""
+            return tok if re.match(r"^[v0-9^~><=*]", tok) else ""
+        props, seen = [], set()
+        for d in data.get("resolved_dependencies", []):
+            name = str(d.get("package_name", "")).strip()
+            ver = clean_ver(d.get("normalized_version"))
+            p = f"{name}@{ver}" if name and ver else name
+            if p and p not in seen:
+                seen.add(p); props.append(p)
+        for d in data.get("unresolved_packages", []):
+            name = str(d.get("package_name", "")).strip()
+            ver = clean_ver(d.get("spec"))
+            p = f"{name}@{ver}" if name and ver else name
+            if p and p not in seen:
+                seen.add(p); props.append(p)
+        open(sys.argv[2], "w", encoding="utf-8").write("\n".join(props) + ("\n" if props else ""))
+        for k in ("total_dependencies","resolved_count","unresolved_count","eol_count",
+                  "license_alert_count","advisory_count","conflict_count"):
+            print(f"{k.upper()}={n(k)}")
+        PYEOF
+        cat > "$TMP/parse_check.py" <<'PYEOF2'
+        import json, sys
+        def fail(msg):
+            print(f"ERROR|{msg}", file=sys.stderr); sys.exit(1)
+        try:
+            data = json.load(open(sys.argv[1], encoding="utf-8"))
+        except Exception as e:
+            fail(e)
+        receipt = data.get("receipt") if isinstance(data, dict) else None
+        counts = receipt.get("counts") if isinstance(receipt, dict) else None
+        if not isinstance(counts, dict) or any(k not in counts for k in ("pass", "block", "unknown")):
+            fail("missing receipt counts")
+        def coerced(k):
+            if isinstance(counts[k], bool):
+                fail(f"non-integer count for {k}: {counts[k]!r}")
+            try:
+                return int(counts[k])
+            except (TypeError, ValueError):
+                fail(f"non-integer count for {k}: {counts[k]!r}")
+        print(f"PASS={coerced('pass')}")
+        print(f"BLOCK={coerced('block')}")
+        print(f"UNKNOWN={coerced('unknown')}")
+        for label, key in (("BLOCKING", "blocking"), ("WARNING", "warnings")):
+            for e in receipt.get(key, []) or []:
+                codes = ",".join(e.get("reason_codes") or [])
+                print(f"{label}|{e.get('name', '')}|{codes}")
+        PYEOF2
+
+        if [ "${#MANIFESTS[@]}" -eq 0 ]; then
+          echo "::error::No manifests found to audit (looked for: ${CANDIDATES[*]:-none})."
+          {
+            echo "## ToolChain dependency firewall"
+            echo ""
+            echo "**Result: FAILED** — no manifests found to audit."
+          } > "$TMP/summary.md"
+          cat "$TMP/summary.md"
+          [ -n "${GITHUB_STEP_SUMMARY:-}" ] && cat "$TMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+        fi
+
+        for m in "${MANIFESTS[@]}"; do
+          AUDIT_JSON="$TMP/audit.json"; PROPS="$TMP/props.txt"; CHECK_JSON="$TMP/check.json"
+          if ! node "$CLI" audit "$WS/$m" --format json "${AUDIT_POLICY[@]}" > "$AUDIT_JSON" 2> "$TMP/audit.err"; then
+            GATE_FAIL=1
+            ROWS_LINE="| \`$m\` | — | — | — | — | — | ❌ audit error |"
+            echo "$ROWS_LINE" >> "$ROWS"
+            echo "- \`$m\`: audit failed: $(head -n 1 "$TMP/audit.err")" >> "$DETAILS"
+            continue
+          fi
+          # Parse audit JSON: emit counts (KEY=int) and firewall proposals
+          # (name[@version]) derived from resolved + unresolved packages.
+          : > "$PROPS"
+          PARSE_AUDIT_OK=1
+          python3 "$TMP/parse_audit.py" "$AUDIT_JSON" "$PROPS" > "$TMP/counts.env" || { PARSE_AUDIT_OK=0; GATE_FAIL=1; }
+          TOTAL_DEPENDENCIES=0; RESOLVED_COUNT=0; UNRESOLVED_COUNT=0; EOL_COUNT=0
+          LICENSE_ALERT_COUNT=0; ADVISORY_COUNT=0; CONFLICT_COUNT=0
+          [ -f "$TMP/counts.env" ] && . "$TMP/counts.env"
+
+          # Firewall verdicts via `catalog check --format json` (receipt counts).
+          # check exits 1 when blocking > 0; capture it, never abort the loop.
+          # Fail closed: missing/unparseable verdict counts set GATE_FAIL.
+          PASS=0; BLOCK=0; UNKNOWN=0; CHECK_FAILED=0
+          if [ "$PARSE_AUDIT_OK" -ne 1 ]; then CHECK_FAILED=1; fi
+          if [ -s "$PROPS" ]; then
+            mapfile -t PROP_ARR < "$PROPS"
+            # Drop proposal names that could be parsed as CLI options or
+            # carry shell/option metacharacters; warn in the summary.
+            SAFE_PROPS=()
+            for p in "${PROP_ARR[@]}"; do
+              if [[ "$p" =~ ^[A-Za-z0-9@][A-Za-z0-9@/._~-]*$ ]]; then
+                SAFE_PROPS+=("$p")
+              else
+                echo "::warning::Dropped invalid proposal name: $p"
+                echo "- \`$m\`: dropped invalid proposal \`$p\` (name failed validation; not sent to firewall check)" >> "$DETAILS"
+              fi
+            done
+            if [ "${#SAFE_PROPS[@]}" -eq 0 ]; then
+              CHECK_FAILED=1; GATE_FAIL=1
+              echo "- \`$m\`: no valid proposals to firewall-check; failing closed." >> "$DETAILS"
+            else
+              if node "$CLI" check --format json "${CHECK_POLICY[@]}" -- "${SAFE_PROPS[@]}" > "$CHECK_JSON" 2> "$TMP/check.err"; then
+                :
+              else
+                echo "- \`$m\`: firewall check reported blocking verdicts (see below)." >> "$DETAILS"
+              fi
+              VERDICT_OK=1
+              python3 "$TMP/parse_check.py" "$CHECK_JSON" > "$TMP/verdicts.txt" 2> "$TMP/verdicts.err" || VERDICT_OK=0
+              grep -E '^(PASS|BLOCK|UNKNOWN)=[0-9]+$' "$TMP/verdicts.txt" > "$TMP/verdict-counts.env" 2>/dev/null || VERDICT_OK=0
+              for k in PASS BLOCK UNKNOWN; do
+                grep -qE "^${k}=[0-9]+$" "$TMP/verdict-counts.env" 2>/dev/null || VERDICT_OK=0
+              done
+              if [ "$VERDICT_OK" -ne 1 ]; then
+                CHECK_FAILED=1; GATE_FAIL=1
+                echo "- \`$m\`: firewall verdicts unavailable (check output missing or unparseable); failing closed." >> "$DETAILS"
+              else
+                . "$TMP/verdict-counts.env"
+                grep -E '^(BLOCKING|WARNING)\|' "$TMP/verdicts.txt" 2>/dev/null | while IFS='|' read -r kind name codes; do
+                  if [ "$kind" = "BLOCKING" ]; then
+                    echo "- ⛔ \`$m\` — \`$name\` blocked (${codes})" >> "$DETAILS"
+                  else
+                    echo "- ⚠️ \`$m\` — \`$name\` unknown (${codes}); unknown is not safe" >> "$DETAILS"
+                  fi
+                done
+              fi
+            fi
+          fi
+
+          AUDITED=$((AUDITED + 1))
+          TOTAL_PASS=$((TOTAL_PASS + PASS)); TOTAL_BLOCK=$((TOTAL_BLOCK + BLOCK)); TOTAL_UNKNOWN=$((TOTAL_UNKNOWN + UNKNOWN))
+          VERDICT="✅ pass"
+          if [ "$CHECK_FAILED" -eq 1 ]; then VERDICT="❌ verdict unavailable"; GATE_FAIL=1
+          elif [ "$BLOCK" -gt 0 ]; then VERDICT="⛔ blocked"; GATE_FAIL=1
+          elif [ "$UNKNOWN" -gt 0 ] && [ "$FAIL_ON" = "block-unknown" ]; then VERDICT="❌ unknown verdicts"; GATE_FAIL=1
+          elif [ "$UNKNOWN" -gt 0 ]; then VERDICT="⚠️ unknown (not failing)"; fi
+          echo "| \`$m\` | $TOTAL_DEPENDENCIES | $RESOLVED_COUNT | $UNRESOLVED_COUNT | $EOL_COUNT | $PASS / $BLOCK / $UNKNOWN | $VERDICT |" >> "$ROWS"
+          if [ "$LICENSE_ALERT_COUNT" -gt 0 ] || [ "$ADVISORY_COUNT" -gt 0 ] || [ "$CONFLICT_COUNT" -gt 0 ]; then
+            echo "- \`$m\`: license alerts=$LICENSE_ALERT_COUNT advisories=$ADVISORY_COUNT stack conflicts=$CONFLICT_COUNT (see audit output in job log)" >> "$DETAILS"
+          fi
+          cp "$AUDIT_JSON" "$TMP/audit-$(echo "$m" | tr '/.' '__').json" 2>/dev/null || true
+        done
+
+        echo "blocked-count=$TOTAL_BLOCK" >> "$GITHUB_OUTPUT"
+        echo "unknown-count=$TOTAL_UNKNOWN" >> "$GITHUB_OUTPUT"
+        echo "audited-manifests=$AUDITED" >> "$GITHUB_OUTPUT"
+
+        RESULT="✅ PASSED"
+        [ "$GATE_FAIL" -eq 0 ] || RESULT="❌ FAILED"
+        {
+          echo "## ToolChain dependency firewall"
+          echo ""
+          echo "**Result: $RESULT** (fail-on: \`$FAIL_ON\`)"
+          echo ""
+          echo "| Manifest | Dependencies | Resolved | Unresolved | EOL | Firewall pass/block/unknown | Verdict |"
+          echo "| :--- | ---: | ---: | ---: | ---: | :---: | :--- |"
+          cat "$ROWS"
+          echo ""
+          echo "Totals: pass=$TOTAL_PASS block=$TOTAL_BLOCK unknown=$TOTAL_UNKNOWN. Unknown means unverified in the catalog, not safe."
+          if [ -s "$DETAILS" ]; then
+            echo ""
+            echo "### Findings"
+            echo ""
+            head -n 50 "$DETAILS"
+            EXTRA=$(( $(wc -l < "$DETAILS") - 50 ))
+            [ "$EXTRA" -gt 0 ] && echo "- … and $EXTRA more finding(s)"
+          fi
+        } > "$TMP/summary.md"
+        cat "$TMP/summary.md"
+        [ -n "${GITHUB_STEP_SUMMARY:-}" ] && cat "$TMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+        exit "$GATE_FAIL"

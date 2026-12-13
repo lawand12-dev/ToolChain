@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.18.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.18.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.18.3", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-02-21"}, {major: "2", status: "unknown", released_at: "2012-10-30"}, {major: "3", status: "current", released_at: "2014-12-01"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Powerful, flexible toolkit for building Web APIs on Django with serializers, views and auth."
@@ -44,8 +44,24 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists djangorestframework version 3.18.3 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/djangorestframework/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.18.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 30,902,062 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/djangorestframework", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "requires tie to tech:django documented: Django REST Framework requirements list Django (5.2, 6.0, 6.1) as required, with matching Python versions.", "source_url": "https://www.django-rest-framework.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:djangorestframework: versions.tracked_majors (source: https://pypi.org/pypi/djangorestframework/json).'
+    source_url: https://pypi.org/pypi/djangorestframework/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:djangorestframework: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/encode/django-rest-framework).'
+    source_url: https://github.com/encode/django-rest-framework
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: encode
+  type: company
+  url: https://github.com/encode
 ---
 
 # Django REST Framework

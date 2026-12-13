@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@amplitude/analytics-node", github_repo: "amplitude/Amplitude-TypeScript"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/amplitude/Amplitude-TypeScript
   repository: null
   changelog: null
   pricing: null
@@ -37,13 +37,29 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @amplitude/analytics-node version 1.6.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@amplitude%2fanalytics-node", "source_tier": "tier2_registry_advisory", "version_scope": "1.6.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,855,372 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@amplitude/analytics-node", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40amplitude%2Fanalytics-node", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @amplitude/analytics-node module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40amplitude%2Fanalytics-node","source_tier":"tier2_registry_advisory","version_scope":"1.6.3","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:amplitude-analytics-node: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40amplitude%2Fanalytics-node).'
+    source_url: https://registry.npmjs.org/%40amplitude%2Fanalytics-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:amplitude-analytics-node: npm registry dependencies of @amplitude/analytics-node@1.6.3: ^2.4.1 (source: https://registry.npmjs.org/%40amplitude%2Fanalytics-node).'
+    source_url: https://registry.npmjs.org/%40amplitude%2Fanalytics-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +67,9 @@ spec:
   package_name: "@amplitude/analytics-node"
   install_command: "npm install @amplitude/analytics-node"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: curtisbliu
+  type: unknown
 ---
 
 # Analytics Node

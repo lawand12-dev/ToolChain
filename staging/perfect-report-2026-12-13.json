@@ -1,0 +1,8232 @@
+{
+  "as_of": "2026-12-13",
+  "records": 3226,
+  "tiers": {
+    "thin": 1886,
+    "core_or_above": 1340,
+    "strict_or_above": 1002,
+    "elite": 149,
+    "strict_plus_tracked": 285
+  },
+  "gap_counts": {
+    "missing_tracked_majors": 2780,
+    "relationships_lt_3": 2707,
+    "evidence_not_all_tier1": 2087,
+    "missing_docs_link": 1468,
+    "missing_maintainer": 1092,
+    "no_relationships": 965,
+    "evidence_lt_3": 598,
+    "missing_repo_link": 582,
+    "missing_license_spdx": 526,
+    "pricing_missing_tiers": 420,
+    "version_unpinned": 196,
+    "missing_spec": 194,
+    "pricing_unknown": 71
+  },
+  "top_targets": [
+    {
+      "rank": 1,
+      "id": "tech:postgresql",
+      "tier": "elite",
+      "priority_score": 40,
+      "popularity": {
+        "collections": 8,
+        "playbooks": 7,
+        "evals": 2
+      },
+      "gaps": []
+    },
+    {
+      "rank": 2,
+      "id": "tech:drizzle-orm",
+      "tier": "strict",
+      "priority_score": 17,
+      "popularity": {
+        "collections": 3,
+        "playbooks": 3,
+        "evals": 2
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "tech:vitest",
+      "tier": "strict",
+      "priority_score": 17,
+      "popularity": {
+        "collections": 4,
+        "playbooks": 1,
+        "evals": 3
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "tech:playwright",
+      "tier": "elite",
+      "priority_score": 15,
+      "popularity": {
+        "collections": 3,
+        "playbooks": 2,
+        "evals": 2
+      },
+      "gaps": []
+    },
+    {
+      "rank": 5,
+      "id": "mcp:upstash-context7",
+      "tier": "elite",
+      "priority_score": 12,
+      "popularity": {
+        "collections": 3,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 6,
+      "id": "tech:nextjs",
+      "tier": "elite",
+      "priority_score": 14,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 3,
+        "evals": 2
+      },
+      "gaps": []
+    },
+    {
+      "rank": 7,
+      "id": "tech:github-actions",
+      "tier": "thin",
+      "priority_score": 13,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 3,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "tech:docker",
+      "tier": "elite",
+      "priority_score": 13,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 3,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 9,
+      "id": "tech:ollama",
+      "tier": "strict",
+      "priority_score": 11,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 2,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 10,
+      "id": "tech:trivy",
+      "tier": "strict",
+      "priority_score": 11,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 2,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 11,
+      "id": "tech:vllm",
+      "tier": "strict",
+      "priority_score": 11,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 2,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 12,
+      "id": "tech:better-auth",
+      "tier": "elite",
+      "priority_score": 11,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 1,
+        "evals": 3
+      },
+      "gaps": []
+    },
+    {
+      "rank": 13,
+      "id": "tech:langfuse",
+      "tier": "elite",
+      "priority_score": 11,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 2,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 14,
+      "id": "tech:together-ai",
+      "tier": "thin",
+      "priority_score": 10,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 2,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 15,
+      "id": "tech:supabase",
+      "tier": "strict",
+      "priority_score": 10,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 2,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 16,
+      "id": "tech:kind",
+      "tier": "strict",
+      "priority_score": 9,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 2,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 17,
+      "id": "tech:duckdb",
+      "tier": "elite",
+      "priority_score": 9,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 18,
+      "id": "tech:osv-scanner",
+      "tier": "elite",
+      "priority_score": 9,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 19,
+      "id": "tech:biome",
+      "tier": "elite",
+      "priority_score": 8,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 0,
+        "evals": 2
+      },
+      "gaps": []
+    },
+    {
+      "rank": 20,
+      "id": "tech:browserbase",
+      "tier": "thin",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 21,
+      "id": "mcp:github-mcp-server",
+      "tier": "core",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link"
+      ]
+    },
+    {
+      "rank": 22,
+      "id": "mcp:oraios-serena",
+      "tier": "core",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_docs_link"
+      ]
+    },
+    {
+      "rank": 23,
+      "id": "skill:samber-caveman",
+      "tier": "core",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 24,
+      "id": "skill:samber-ponytail",
+      "tier": "core",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 25,
+      "id": "tech:context-dev",
+      "tier": "strict",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 26,
+      "id": "skill:toolchain-catalog-research",
+      "tier": "strict",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 27,
+      "id": "tech:anthropic-api",
+      "tier": "thin",
+      "priority_score": 8,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 2,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 28,
+      "id": "tech:stripe-node",
+      "tier": "thin",
+      "priority_score": 8,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers"
+      ]
+    },
+    {
+      "rank": 29,
+      "id": "tech:trino",
+      "tier": "thin",
+      "priority_score": 8,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 30,
+      "id": "tech:prowler",
+      "tier": "strict",
+      "priority_score": 8,
+      "popularity": {
+        "collections": 2,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 31,
+      "id": "tech:kubernetes",
+      "tier": "elite",
+      "priority_score": 8,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 2,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 32,
+      "id": "tech:nmap",
+      "tier": "thin",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 33,
+      "id": "tech:openai-api",
+      "tier": "thin",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 2,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 34,
+      "id": "tech:openrouter",
+      "tier": "thin",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 35,
+      "id": "tech:stable-diffusion",
+      "tier": "thin",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 36,
+      "id": "tech:mem0",
+      "tier": "strict",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 37,
+      "id": "tech:sigstore",
+      "tier": "strict",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 38,
+      "id": "tech:tailwindcss",
+      "tier": "elite",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 2
+      },
+      "gaps": []
+    },
+    {
+      "rank": 39,
+      "id": "tech:bigquery",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 40,
+      "id": "tech:coreweave",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 41,
+      "id": "tech:db2",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 42,
+      "id": "tech:flux",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 43,
+      "id": "tech:lambda-labs",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 44,
+      "id": "tech:mssql",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 45,
+      "id": "tech:oracle",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 46,
+      "id": "tech:redshift",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 47,
+      "id": "tech:runpod",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 48,
+      "id": "tech:sap-hana",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 49,
+      "id": "tech:snowflake",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 50,
+      "id": "tech:unity",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 51,
+      "id": "tech:unsloth",
+      "tier": "thin",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 52,
+      "id": "tech:docker-compose",
+      "tier": "core",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 53,
+      "id": "tech:koboldcpp",
+      "tier": "core",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 54,
+      "id": "tech:angularjs",
+      "tier": "strict",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 55,
+      "id": "tech:argo-cd",
+      "tier": "strict",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 56,
+      "id": "tech:backbone",
+      "tier": "strict",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 57,
+      "id": "tech:clickhouse",
+      "tier": "strict",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 58,
+      "id": "tech:knockout",
+      "tier": "strict",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 59,
+      "id": "tech:kubectl",
+      "tier": "strict",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 60,
+      "id": "tech:stagehand",
+      "tier": "strict",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 61,
+      "id": "tech:temporal",
+      "tier": "strict",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 62,
+      "id": "tech:turborepo",
+      "tier": "strict",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 63,
+      "id": "tech:cosign",
+      "tier": "elite",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 64,
+      "id": "tech:meilisearch",
+      "tier": "elite",
+      "priority_score": 6,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 65,
+      "id": "resource:cyclonedx-specification",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "version_unpinned",
+        "no_relationships",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 66,
+      "id": "tech:amazon-bedrock",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 67,
+      "id": "tech:baseten",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 68,
+      "id": "tech:braintrust",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 69,
+      "id": "tech:clippy",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 70,
+      "id": "tech:dojo",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 71,
+      "id": "tech:gcloud",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 72,
+      "id": "tech:groq",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 73,
+      "id": "tech:helicone",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 74,
+      "id": "tech:lm-studio",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 75,
+      "id": "tech:modal",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 76,
+      "id": "tech:openssf-scorecard",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 77,
+      "id": "tech:slsa",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 78,
+      "id": "tech:teradata",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 79,
+      "id": "tech:vertex-ai",
+      "tier": "thin",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 80,
+      "id": "tech:azure-cli",
+      "tier": "core",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 81,
+      "id": "tech:jan",
+      "tier": "core",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 82,
+      "id": "tech:kokoro",
+      "tier": "core",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_docs_link",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 83,
+      "id": "tech:llama-cpp",
+      "tier": "core",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_docs_link",
+        "evidence_lt_3",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 84,
+      "id": "tech:owasp-zap",
+      "tier": "core",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_lt_3",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 85,
+      "id": "tech:aws-cli",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 86,
+      "id": "tech:babylonjs",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 87,
+      "id": "tech:browser-use",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 88,
+      "id": "tech:capacitor",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 89,
+      "id": "tech:cordova",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 90,
+      "id": "tech:doris",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 91,
+      "id": "tech:fluxcd",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 92,
+      "id": "tech:godot",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 93,
+      "id": "tech:helm",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 94,
+      "id": "tech:k3s",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 95,
+      "id": "tech:nikto",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 96,
+      "id": "tech:phaser",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 97,
+      "id": "tech:polymer",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 98,
+      "id": "tech:presto",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 99,
+      "id": "tech:ragas",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 100,
+      "id": "tech:resend",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 101,
+      "id": "tech:rust",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 102,
+      "id": "tech:skyvern",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 103,
+      "id": "tech:sqlmap",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 104,
+      "id": "tech:steel-browser",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 105,
+      "id": "tech:threejs",
+      "tier": "strict",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 106,
+      "id": "tech:kafka",
+      "tier": "elite",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 107,
+      "id": "tech:nuclei",
+      "tier": "elite",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 108,
+      "id": "tech:opentelemetry",
+      "tier": "elite",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 2
+      },
+      "gaps": []
+    },
+    {
+      "rank": 109,
+      "id": "tech:syft",
+      "tier": "elite",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 110,
+      "id": "mcp:databricks-mcp",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 111,
+      "id": "mcp:oracle-mcp",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 112,
+      "id": "mcp:snowflake-mcp",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 113,
+      "id": "tech:amazon-ec2",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 114,
+      "id": "tech:amazon-s3",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 115,
+      "id": "tech:anchor-browser",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 116,
+      "id": "tech:aqua-security",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 117,
+      "id": "tech:aws-lambda",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 118,
+      "id": "tech:cargo",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "missing_docs_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 119,
+      "id": "tech:ffmpeg",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 120,
+      "id": "tech:greptile",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 121,
+      "id": "tech:highcharts",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 122,
+      "id": "tech:hyperbrowser",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 123,
+      "id": "tech:livekit",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 124,
+      "id": "tech:materialize",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 125,
+      "id": "tech:medusa",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 126,
+      "id": "tech:metasploit",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 127,
+      "id": "tech:openssh",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 128,
+      "id": "tech:openssl",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 129,
+      "id": "tech:orca-security",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 130,
+      "id": "tech:prisma-cloud",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 131,
+      "id": "tech:rsync",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 132,
+      "id": "tech:saleor",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 133,
+      "id": "tech:shopify",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 134,
+      "id": "tech:spanner",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 135,
+      "id": "tech:tiptap",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 136,
+      "id": "tech:webrtc",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 137,
+      "id": "tech:wiz",
+      "tier": "thin",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 138,
+      "id": "mcp:microsoft-playwright",
+      "tier": "core",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 139,
+      "id": "tech:aflplusplus",
+      "tier": "core",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 140,
+      "id": "tech:faster-whisper",
+      "tier": "core",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 141,
+      "id": "tech:jazzer",
+      "tier": "core",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 142,
+      "id": "tech:libfuzzer",
+      "tier": "core",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 143,
+      "id": "tech:oss-fuzz",
+      "tier": "core",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 144,
+      "id": "tech:pydantic-ai",
+      "tier": "core",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link"
+      ]
+    },
+    {
+      "rank": 145,
+      "id": "tech:wget",
+      "tier": "core",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 146,
+      "id": "tech:chart-js",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 147,
+      "id": "tech:curl",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 148,
+      "id": "tech:delta-lake",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 149,
+      "id": "tech:echarts",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 150,
+      "id": "tech:ffuf",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 151,
+      "id": "tech:firecrawl",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 152,
+      "id": "tech:flink",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 153,
+      "id": "tech:gorm",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 154,
+      "id": "tech:iceberg",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 155,
+      "id": "tech:imagemagick",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 156,
+      "id": "tech:lexical",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 157,
+      "id": "tech:mastra",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 158,
+      "id": "tech:posthog",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 159,
+      "id": "tech:quill",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 160,
+      "id": "tech:ruff",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 161,
+      "id": "tech:uv",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 162,
+      "id": "tech:woocommerce",
+      "tier": "strict",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 163,
+      "id": "tech:bun",
+      "tier": "elite",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 164,
+      "id": "tech:claude-code",
+      "tier": "elite",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 165,
+      "id": "tech:opentofu",
+      "tier": "elite",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 166,
+      "id": "tech:sqlite",
+      "tier": "elite",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 167,
+      "id": "tech:tauri",
+      "tier": "elite",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 168,
+      "id": "tech:valkey",
+      "tier": "elite",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 169,
+      "id": "mcp:airtable-mcp",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 170,
+      "id": "mcp:asana-mcp",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 171,
+      "id": "mcp:datadog-mcp",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 172,
+      "id": "mcp:figma-mcp",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 173,
+      "id": "mcp:google-workspace-mcp",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 174,
+      "id": "mcp:hubspot-mcp",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 175,
+      "id": "mcp:intercom-mcp",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 176,
+      "id": "mcp:salesforce-mcp",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 177,
+      "id": "mcp:slack-mcp",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 178,
+      "id": "mcp:vercel-mcp",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 179,
+      "id": "tech:acyclic-labs",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_unknown",
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 180,
+      "id": "tech:adobe-commerce",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 181,
+      "id": "tech:ag-grid",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 182,
+      "id": "tech:agent-relay",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_unknown",
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 183,
+      "id": "tech:agentmail",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 184,
+      "id": "tech:agentweb",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 185,
+      "id": "tech:agnost",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 186,
+      "id": "tech:amazon-eks",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 187,
+      "id": "tech:antinuous",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 188,
+      "id": "tech:archil",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 189,
+      "id": "tech:ardent",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 190,
+      "id": "tech:aurora",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 191,
+      "id": "tech:autosana",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 192,
+      "id": "tech:blacksmith",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 193,
+      "id": "tech:boxes-dev",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 194,
+      "id": "tech:burp",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 195,
+      "id": "tech:cactus-compute",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "version_unpinned",
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 196,
+      "id": "tech:cargo-test",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "version_unpinned",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 197,
+      "id": "tech:caution",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 198,
+      "id": "tech:cekura",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 199,
+      "id": "tech:cloudflare-kv",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 200,
+      "id": "tech:cloudflare-pages",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 201,
+      "id": "tech:cobol",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "missing_docs_link",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 202,
+      "id": "tech:codag",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 203,
+      "id": "tech:confident-ai",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 204,
+      "id": "tech:coval",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 205,
+      "id": "tech:cubic",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 206,
+      "id": "tech:current",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 207,
+      "id": "tech:databuddy",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 208,
+      "id": "tech:dedalus-labs",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 209,
+      "id": "tech:dynamodb",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 210,
+      "id": "tech:elevenlabs",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 211,
+      "id": "tech:ellipsis",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 212,
+      "id": "tech:expanse",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 213,
+      "id": "tech:extend",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 214,
+      "id": "tech:extjs",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 215,
+      "id": "tech:fireworks",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 216,
+      "id": "tech:flashdrive",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 217,
+      "id": "tech:fluid",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 218,
+      "id": "tech:foreman",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 219,
+      "id": "tech:gbrain",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 220,
+      "id": "tech:gcs",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 221,
+      "id": "tech:gitcafe",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 222,
+      "id": "tech:gke",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 223,
+      "id": "tech:go-fuzz",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "version_unpinned",
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 224,
+      "id": "tech:graphide",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 225,
+      "id": "tech:grav",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 226,
+      "id": "tech:herdr",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 227,
+      "id": "tech:heygen",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 228,
+      "id": "tech:hoplite",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 229,
+      "id": "tech:hue",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 230,
+      "id": "tech:hyperprobe",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 231,
+      "id": "tech:interfaze",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 232,
+      "id": "tech:ipxe",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 233,
+      "id": "tech:isoquant",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 234,
+      "id": "tech:kernel",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 235,
+      "id": "tech:keystone",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 236,
+      "id": "tech:lightsprint",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 237,
+      "id": "tech:limrun",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 238,
+      "id": "tech:luma",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 239,
+      "id": "tech:luminal",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 240,
+      "id": "tech:manufact",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 241,
+      "id": "tech:mapbox",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 242,
+      "id": "tech:memory-store",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 243,
+      "id": "tech:mintlify",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 244,
+      "id": "tech:mirrors",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 245,
+      "id": "tech:momentic",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 246,
+      "id": "tech:neptune",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 247,
+      "id": "tech:nodus-compute",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 248,
+      "id": "tech:obsessiondb",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 249,
+      "id": "tech:onecli",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 250,
+      "id": "tech:onlook",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 251,
+      "id": "tech:opencrawl",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 252,
+      "id": "tech:openhack",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 253,
+      "id": "tech:openwork",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 254,
+      "id": "tech:papaya",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 255,
+      "id": "tech:paradedb",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 256,
+      "id": "tech:paradev",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 257,
+      "id": "tech:probe",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 258,
+      "id": "tech:promptless",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 259,
+      "id": "tech:pubsub",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 260,
+      "id": "tech:reducto",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 261,
+      "id": "tech:relvy",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 262,
+      "id": "tech:respan",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 263,
+      "id": "tech:revyl",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 264,
+      "id": "tech:routerplus",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 265,
+      "id": "tech:runway",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 266,
+      "id": "tech:rystic",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 267,
+      "id": "tech:ryvn",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 268,
+      "id": "tech:screenpipe",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 269,
+      "id": "tech:silmaril",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 270,
+      "id": "tech:simulithic",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 271,
+      "id": "tech:sparkles",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 272,
+      "id": "tech:spur",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 273,
+      "id": "tech:sqs",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 274,
+      "id": "tech:stacktrace",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 275,
+      "id": "tech:stardog",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 276,
+      "id": "tech:strapi",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 277,
+      "id": "tech:superglue",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 278,
+      "id": "tech:superlog",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 279,
+      "id": "tech:synthesia",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 280,
+      "id": "tech:terminusdb",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 281,
+      "id": "tech:thunder-compute",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 282,
+      "id": "tech:tilion",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_docs_link",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 283,
+      "id": "tech:tolmo",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 284,
+      "id": "tech:traceforce",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 285,
+      "id": "tech:tracer",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_unknown",
+        "no_relationships",
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 286,
+      "id": "tech:vespin",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_unknown",
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 287,
+      "id": "tech:vorflux",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "no_relationships",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 288,
+      "id": "tech:wakeshift",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 289,
+      "id": "tech:zep",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 290,
+      "id": "tech:zilliz",
+      "tier": "thin",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 291,
+      "id": "mcp:shopify-mcp",
+      "tier": "core",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_repo_link",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 292,
+      "id": "mcp:storytold-craft-anything",
+      "tier": "core",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_docs_link"
+      ]
+    },
+    {
+      "rank": 293,
+      "id": "tech:aider",
+      "tier": "core",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_docs_link",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 294,
+      "id": "tech:assistant-ui",
+      "tier": "core",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 295,
+      "id": "tech:clang",
+      "tier": "core",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 296,
+      "id": "tech:codex",
+      "tier": "core",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_docs_link",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 297,
+      "id": "tech:gitnexus",
+      "tier": "core",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 298,
+      "id": "mcp:chrome-devtools-mcp",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 299,
+      "id": "skill:anthropic-skills",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 300,
+      "id": "resource:owasp-asvs",
+      "tier": "core",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 2,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 301,
+      "id": "resource:mcp-specification",
+      "tier": "elite",
+      "priority_score": 5,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 2,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 302,
+      "id": "resource:agents-md",
+      "tier": "core",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 303,
+      "id": "tech:axolotl",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 304,
+      "id": "tech:checkov",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 305,
+      "id": "tech:clerk",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 306,
+      "id": "tech:cognee",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 307,
+      "id": "tech:detox",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 308,
+      "id": "tech:diffusers",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 309,
+      "id": "tech:e2e",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 310,
+      "id": "tech:echo",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 311,
+      "id": "tech:esp-idf",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 312,
+      "id": "tech:executor",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 313,
+      "id": "tech:expo",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 314,
+      "id": "tech:fastapi",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 315,
+      "id": "tech:fiber",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 316,
+      "id": "tech:firebird",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 317,
+      "id": "tech:flutter",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 318,
+      "id": "tech:freertos",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 319,
+      "id": "tech:gh-cli",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 320,
+      "id": "tech:graphify",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 321,
+      "id": "tech:hatchet",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 322,
+      "id": "tech:hono",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 323,
+      "id": "tech:hummingbird",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 324,
+      "id": "tech:kitura",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 325,
+      "id": "tech:leaflet",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 326,
+      "id": "tech:letta",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 327,
+      "id": "tech:lingo-dev",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 328,
+      "id": "tech:localai",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 329,
+      "id": "tech:loco",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 330,
+      "id": "tech:maas",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 331,
+      "id": "tech:maestro",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 332,
+      "id": "tech:mediasoup",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 333,
+      "id": "tech:notte",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 334,
+      "id": "tech:nx",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 335,
+      "id": "tech:payload",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 336,
+      "id": "tech:percona",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 337,
+      "id": "tech:pnpm",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 338,
+      "id": "tech:polars",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 339,
+      "id": "tech:pytorch",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 340,
+      "id": "tech:react-hook-form",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 341,
+      "id": "tech:sqlc",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 342,
+      "id": "tech:terraform",
+      "tier": "elite",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 2,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 343,
+      "id": "tech:salvo",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 344,
+      "id": "tech:semgrep",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 345,
+      "id": "tech:talos",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 346,
+      "id": "tech:testify",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 347,
+      "id": "tech:tide",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 348,
+      "id": "tech:traceroot",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 349,
+      "id": "tech:vapor",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 350,
+      "id": "tech:warp-rs",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 351,
+      "id": "tech:wasmtime",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 352,
+      "id": "tech:zephyr",
+      "tier": "strict",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 353,
+      "id": "tech:caddy",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 354,
+      "id": "tech:gin",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 355,
+      "id": "tech:go",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 356,
+      "id": "tech:goose",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 357,
+      "id": "tech:hermes-agent",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 358,
+      "id": "tech:openhands",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 359,
+      "id": "tech:pi-coding-agent",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 360,
+      "id": "tech:python",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 361,
+      "id": "tech:vercel-ai-sdk",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 362,
+      "id": "tech:vite",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 363,
+      "id": "tech:zed",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 1,
+        "playbooks": 0,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 364,
+      "id": "tech:prisma",
+      "tier": "elite",
+      "priority_score": 7,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 3,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 365,
+      "id": "tech:qdrant",
+      "tier": "elite",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 2
+      },
+      "gaps": []
+    },
+    {
+      "rank": 366,
+      "id": "tech:react",
+      "tier": "elite",
+      "priority_score": 4,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 2,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 367,
+      "id": "tech:langgraph",
+      "tier": "elite",
+      "priority_score": 3,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 1
+      },
+      "gaps": []
+    },
+    {
+      "rank": 368,
+      "id": "tech:arduino",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 369,
+      "id": "tech:aws",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 370,
+      "id": "tech:azure",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 371,
+      "id": "tech:daytona",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 2
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 372,
+      "id": "tech:defold",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 373,
+      "id": "tech:directus",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 374,
+      "id": "tech:gcp",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 375,
+      "id": "tech:ghost",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 376,
+      "id": "tech:neon",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 2
+      },
+      "gaps": [
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 377,
+      "id": "tech:openbmc",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 378,
+      "id": "tech:proxmox",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 379,
+      "id": "tech:sanity",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 380,
+      "id": "tech:sqlx",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 381,
+      "id": "tech:statamic",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 382,
+      "id": "tech:unreal",
+      "tier": "thin",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 383,
+      "id": "resource:openapi-specification",
+      "tier": "core",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_lt_3"
+      ]
+    },
+    {
+      "rank": 384,
+      "id": "tech:accelerate",
+      "tier": "core",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_docs_link",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 385,
+      "id": "tech:exllamav2",
+      "tier": "core",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 386,
+      "id": "tech:podman",
+      "tier": "core",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_lt_3",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 387,
+      "id": "tech:react-native",
+      "tier": "core",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_lt_3"
+      ]
+    },
+    {
+      "rank": 388,
+      "id": "tech:trl",
+      "tier": "core",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_lt_3",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 389,
+      "id": "tech:actix-web",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 390,
+      "id": "tech:axum",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 391,
+      "id": "tech:bevy",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 392,
+      "id": "tech:chaos-mesh",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 393,
+      "id": "tech:chrome-devtools",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 394,
+      "id": "tech:cloudflare-workers",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 395,
+      "id": "tech:deepspeed",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 396,
+      "id": "tech:diesel",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 397,
+      "id": "tech:hibernate",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 398,
+      "id": "tech:llamafactory",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 399,
+      "id": "tech:love2d",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 400,
+      "id": "tech:platformio",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 401,
+      "id": "tech:rolldown",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 2
+      },
+      "gaps": [
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 402,
+      "id": "tech:wordpress",
+      "tier": "strict",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": [
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 403,
+      "id": "tech:cypress",
+      "tier": "elite",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 404,
+      "id": "tech:e2b",
+      "tier": "elite",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 2
+      },
+      "gaps": []
+    },
+    {
+      "rank": 405,
+      "id": "tech:peft",
+      "tier": "elite",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 406,
+      "id": "tech:puppeteer",
+      "tier": "elite",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 407,
+      "id": "tech:swift",
+      "tier": "elite",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 408,
+      "id": "tech:transformers",
+      "tier": "elite",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 409,
+      "id": "tech:typescript",
+      "tier": "elite",
+      "priority_score": 2,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 1,
+        "evals": 0
+      },
+      "gaps": []
+    },
+    {
+      "rank": 410,
+      "id": "resource:coco",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "missing_docs_link",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 411,
+      "id": "resource:imagenet",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 412,
+      "id": "resource:open-images",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 413,
+      "id": "resource:wmt",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "missing_docs_link",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 414,
+      "id": "tech:100ms",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 415,
+      "id": "tech:ada",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 416,
+      "id": "tech:adyen",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 417,
+      "id": "tech:apify",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 418,
+      "id": "tech:artichoke",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 419,
+      "id": "tech:assembly",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 420,
+      "id": "tech:augment-code",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 421,
+      "id": "tech:auth0",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 422,
+      "id": "tech:awk",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 423,
+      "id": "tech:binary-ninja",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 424,
+      "id": "tech:braintree",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 425,
+      "id": "tech:browserless",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 426,
+      "id": "tech:chocolatey",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 427,
+      "id": "tech:coq",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_unknown",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 428,
+      "id": "tech:daily",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 429,
+      "id": "tech:datadog",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 430,
+      "id": "tech:datagrip",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 431,
+      "id": "tech:datomic",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 432,
+      "id": "tech:dbeaver",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 433,
+      "id": "tech:devin",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 434,
+      "id": "tech:druid",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 435,
+      "id": "tech:equinix-metal",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 436,
+      "id": "tech:ghidra",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "missing_docs_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 437,
+      "id": "tech:glommio",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 438,
+      "id": "tech:gremlin",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_docs_link",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 439,
+      "id": "tech:hangfire",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 440,
+      "id": "tech:ida-pro",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 441,
+      "id": "tech:isabelle",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 442,
+      "id": "tech:javalin",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 443,
+      "id": "tech:javascriptcore",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 444,
+      "id": "tech:jetty",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 445,
+      "id": "tech:jules",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 446,
+      "id": "tech:k6",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "no_relationships",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 447,
+      "id": "tech:laminas",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 448,
+      "id": "tech:latitude",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 449,
+      "id": "tech:launchdarkly",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "no_relationships",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 450,
+      "id": "tech:lens",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 451,
+      "id": "tech:lisp",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 452,
+      "id": "tech:lmdb",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 453,
+      "id": "tech:luajit",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 454,
+      "id": "tech:mojo",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 455,
+      "id": "tech:mongodb-compass",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 456,
+      "id": "tech:mongoose-c",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 457,
+      "id": "tech:mybatis",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 458,
+      "id": "tech:ninja",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 459,
+      "id": "tech:obsidian",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 460,
+      "id": "tech:pagerduty",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 461,
+      "id": "tech:pascal",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 462,
+      "id": "tech:paypal",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 463,
+      "id": "tech:perplexity",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 464,
+      "id": "tech:pubnub",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 465,
+      "id": "tech:qt",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 466,
+      "id": "tech:ravendb",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 467,
+      "id": "tech:redis-insight",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 468,
+      "id": "tech:risingwave",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 469,
+      "id": "tech:scheme",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_unknown",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 470,
+      "id": "tech:scrapingbee",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 471,
+      "id": "tech:sendgrid",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 472,
+      "id": "tech:sidekiq",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 473,
+      "id": "tech:smalltalk",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_unknown",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 474,
+      "id": "tech:spark",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 475,
+      "id": "tech:spidermonkey",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 476,
+      "id": "tech:tlaplus",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_unknown",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 477,
+      "id": "tech:truffleruby",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 478,
+      "id": "tech:typesense",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "pricing_missing_tiers",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 479,
+      "id": "tech:vertx",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "version_unpinned",
+        "evidence_lt_3",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 480,
+      "id": "tech:windsurf",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "version_unpinned",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 481,
+      "id": "tech:workos",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 482,
+      "id": "tech:zoom",
+      "tier": "thin",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_license_spdx",
+        "pricing_missing_tiers",
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 483,
+      "id": "tech:axios",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 484,
+      "id": "tech:bark",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 485,
+      "id": "tech:beego",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 486,
+      "id": "tech:centrifugo",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 487,
+      "id": "tech:clip",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 488,
+      "id": "tech:freeswitch",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 489,
+      "id": "tech:fzf",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 490,
+      "id": "tech:gdscript",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_repo_link",
+        "evidence_lt_3",
+        "missing_tracked_majors",
+        "relationships_lt_3"
+      ]
+    },
+    {
+      "rank": 491,
+      "id": "tech:gitleaks",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 492,
+      "id": "tech:grounding-dino",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 493,
+      "id": "tech:jdbi",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 494,
+      "id": "tech:koa",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 495,
+      "id": "tech:macaron",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 496,
+      "id": "tech:martini",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 497,
+      "id": "tech:parler-tts",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 498,
+      "id": "tech:pgvector",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors"
+      ]
+    },
+    {
+      "rank": 499,
+      "id": "tech:phpstan",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    },
+    {
+      "rank": 500,
+      "id": "tech:pino",
+      "tier": "core",
+      "priority_score": 1,
+      "popularity": {
+        "collections": 0,
+        "playbooks": 0,
+        "evals": 1
+      },
+      "gaps": [
+        "missing_docs_link",
+        "missing_tracked_majors",
+        "relationships_lt_3",
+        "evidence_not_all_tier1"
+      ]
+    }
+  ]
+}

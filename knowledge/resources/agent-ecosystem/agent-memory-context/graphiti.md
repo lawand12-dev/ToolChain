@@ -44,9 +44,12 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 0.32.1
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-08-27"
 fit:
   use_when:
   - statement: Your agents need facts that change over time tracked with validity windows, provenance to source episodes, and historical queries.

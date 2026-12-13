@@ -58,7 +58,10 @@ versions:
   latest_stable: "0.10.0"
   recommended_version: "0.10.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2025-02-12"
 fit:
   use_when:
   - statement: Your agent needs schema discovery and analytics queries against ClickHouse via MCP.

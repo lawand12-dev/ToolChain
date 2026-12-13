@@ -13,7 +13,7 @@ external_ids: {npm_package: "@swc/cli", github_repo: "swc-project/pkgs"}
 links:
   official_site: null
   documentation: null
-  repository: null
+  repository: https://github.com/swc-project/pkgs
   changelog: null
   pricing: null
   security_advisories: null
@@ -42,8 +42,18 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @swc/cli version 0.8.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@swc%2fcli", "source_tier": "tier2_registry_advisory", "version_scope": "0.8.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 8,890,336 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@swc%2Fcli", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:swc-cli: links.repository (source: https://github.com/swc-project/pkgs).'
+    source_url: https://github.com/swc-project/pkgs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: swc-project
+  type: company
+  url: https://github.com/swc-project
 ---
 
 # @swc/cli

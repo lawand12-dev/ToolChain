@@ -48,6 +48,10 @@ fit:
 relationships:
   - {target_id: "tech:vite", relation: "works_with", status: "conditional", conditions: "Vite serves and bundles Phaser applications with HMR during development.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", status: "verified", conditions: "Phaser ships TypeScript definitions used by TypeScript game code.", evidence_ids: ["ev-002"]}
+  - target_id: tech:eventemitter3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -60,6 +64,12 @@ evidence:
   - {"id":"ev-003","claim":"npm registry confirms phaser latest stable version 4.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/phaser","source_tier":"tier2_registry_advisory","version_scope":"4.3.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/phaser", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/phaser", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:eventemitter3 for tech:phaser: npm registry dependencies of phaser@4.3.0: ^5.0.4 (source: https://registry.npmjs.org/phaser).'
+    source_url: https://registry.npmjs.org/phaser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Phaser releases."
   - "Phaser 4 availability and API changes per release were not pinned in this revision."

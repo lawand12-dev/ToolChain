@@ -1,0 +1,398 @@
+{
+  "_meta": {
+    "as_of": "2026-12-13",
+    "generated_at": "2026-12-13T11:38:16.958Z",
+    "label": "advisory-exposure draft — not a per-version verdict",
+    "limitations": [
+      "Advisory-exposure draft, not a per-version verdict: querybatch is sent without version, so OSV returns every vuln ever recorded for the package name, including vulns fixed before any catalog-tracked version.",
+      "querybatch slim results carry only vuln id + modified (no severity[]), so max_severity is \"unknown\" unless a fuller vuln shape with CVSS scores is present; per-vuln detail fetching is future work and must stay bounded by total vuln count.",
+      "Full offline OSV database bundling is NOT in this prototype (database size); this writes a bounded staging snapshot only and is not wired into the catalog SQLite build.",
+      "Selection is bounded (--limit, default 50, cap 1000 records) and prioritized by collection membership then id, so the snapshot is a sample, not full catalog coverage.",
+      "Ecosystem+package dedup: npm compared exactly, PyPI compared lowercased (simple prototype normalization, not full PEP 503)."
+    ],
+    "prototype": true,
+    "source": "https://api.osv.dev/v1/querybatch"
+  },
+  "records": [
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "ag-grid-community",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:ag-grid",
+      "vuln_count": 2,
+      "vuln_ids": [
+        "GHSA-328p-362g-r48j",
+        "GHSA-876p-c77m-x2hc"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "angular",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:angularjs",
+      "vuln_count": 15,
+      "vuln_ids": [
+        "GHSA-28hp-fgcr-2r4h",
+        "GHSA-2qqx-w9hr-q5gx",
+        "GHSA-2vrf-hf26-jrp5",
+        "GHSA-4w4v-5hc9-xrr2",
+        "GHSA-5cp4-xmrw-59wf",
+        "GHSA-7x27-g8rg-x87w",
+        "GHSA-89mq-4x47-5v83",
+        "GHSA-j58c-ww9w-pwp5",
+        "GHSA-m2h2-264f-f486",
+        "GHSA-m9gf-397r-hwpg",
+        "GHSA-mhp6-pxh8-r675",
+        "GHSA-mqm9-c95h-x2p6",
+        "GHSA-prc3-vjfx-vhm9",
+        "GHSA-qwqh-hm9m-p5hr",
+        "GHSA-r5fx-8r73-v86c"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "@assistant-ui/react",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:assistant-ui",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "@babylonjs/core",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:babylonjs",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "backbone",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:backbone",
+      "vuln_count": 1,
+      "vuln_ids": [
+        "GHSA-j6p2-cx3w-6jcp"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "better-auth",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:better-auth",
+      "vuln_count": 26,
+      "vuln_ids": [
+        "GHSA-2vg6-77g8-24mp",
+        "GHSA-36rg-gfq2-3h56",
+        "GHSA-392p-2q2v-4372",
+        "GHSA-44jh-23m7-hpcf",
+        "GHSA-569q-mpph-wgww",
+        "GHSA-7w99-5wm4-3g79",
+        "GHSA-86j7-9j95-vpqj",
+        "GHSA-8jhw-6pjj-8723",
+        "GHSA-965c-763c-88jm",
+        "GHSA-99h5-pjcv-gr6v",
+        "GHSA-9h47-pqcx-hjr4",
+        "GHSA-9x4v-xfq5-m8x5",
+        "GHSA-cq3f-vc6p-68fh",
+        "GHSA-fmh4-wcc4-5jm3",
+        "GHSA-g38m-r43w-p2q7",
+        "GHSA-hjpm-7mrm-26w8",
+        "GHSA-p6v2-xcpg-h6xw",
+        "GHSA-pw9m-5jxm-xr6h",
+        "GHSA-q84f-53jg-9ppm",
+        "GHSA-qq9h-g4jm-xgf3",
+        "GHSA-r4xp-prcw-77qf",
+        "GHSA-vp58-j275-797x",
+        "GHSA-wmjr-v86c-m9jj",
+        "GHSA-wxw3-q3m9-c3jr",
+        "GHSA-x732-6j76-qmhm",
+        "GHSA-xg6x-h9c9-2m83"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "max_severity": "unknown",
+      "package_name": "browser-use",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:browser-use",
+      "vuln_count": 2,
+      "vuln_ids": [
+        "GHSA-x39x-9qw5-ghrf",
+        "PYSEC-2026-300"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "max_severity": "unknown",
+      "package_name": "cactus-compute",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:cactus-compute",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "chart.js",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:chart-js",
+      "vuln_count": 1,
+      "vuln_ids": [
+        "GHSA-h68q-55jf-x68w"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "drizzle-orm",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:drizzle-orm",
+      "vuln_count": 1,
+      "vuln_ids": [
+        "GHSA-gpj5-g38j-94v9"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "echarts",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:echarts",
+      "vuln_count": 1,
+      "vuln_ids": [
+        "GHSA-fgmj-fm8m-jvvx"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "max_severity": "unknown",
+      "package_name": "faster-whisper",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:faster-whisper",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "highcharts",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:highcharts",
+      "vuln_count": 9,
+      "vuln_ids": [
+        "GHSA-35rr-xwfh-x789",
+        "GHSA-5793-x2q3-c3q7",
+        "GHSA-65hg-cf3f-5m39",
+        "GHSA-8j65-4pcq-xq95",
+        "GHSA-gfvx-2c2g-38wq",
+        "GHSA-gr4j-r575-g665",
+        "GHSA-mw4f-gj5x-6xr4",
+        "GHSA-rmqc-xvr3-v46c",
+        "GHSA-xmc8-cjfr-phx3"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "knockout",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:knockout",
+      "vuln_count": 1,
+      "vuln_ids": [
+        "GHSA-vcjj-xf2r-mwvc"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "max_severity": "unknown",
+      "package_name": "kokoro",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:kokoro",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "leaflet",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:leaflet",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "lexical",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:lexical",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "mediasoup",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:mediasoup",
+      "vuln_count": 1,
+      "vuln_ids": [
+        "GHSA-p7x2-g5cq-fhmq"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "max_severity": "unknown",
+      "package_name": "mem0ai",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:mem0",
+      "vuln_count": 10,
+      "vuln_ids": [
+        "GHSA-5324-3w58-qpp2",
+        "GHSA-7587-9684-52r6",
+        "GHSA-cgx8-qgvr-f7vf",
+        "GHSA-gq6f-qwv9-rf4j",
+        "GHSA-jfv9-68m5-gjjr",
+        "GHSA-xqxw-r767-67m7",
+        "PYSEC-2026-2633",
+        "PYSEC-2026-2634",
+        "PYSEC-2026-2635",
+        "PYSEC-2026-2636"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "phaser",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:phaser",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "PyPI",
+      "max_severity": "unknown",
+      "package_name": "polars",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:polars",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "@polymer/polymer",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:polymer",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "quill",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:quill",
+      "vuln_count": 3,
+      "vuln_ids": [
+        "GHSA-4943-9vgg-gr5r",
+        "GHSA-588m-9qg5-35pq",
+        "GHSA-v3m3-f69x-jf25"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "max_severity": "unknown",
+      "package_name": "ragas",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:ragas",
+      "vuln_count": 4,
+      "vuln_ids": [
+        "GHSA-95ww-475f-pr4f",
+        "GHSA-v2xr-wvrv-p969",
+        "PYSEC-2026-3046",
+        "PYSEC-2026-3047"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "react-hook-form",
+      "query_time": "2026-12-13T11:38:15.874Z",
+      "record_id": "tech:react-hook-form",
+      "vuln_count": 1,
+      "vuln_ids": [
+        "MAL-2026-2853"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "@browserbasehq/stagehand",
+      "query_time": "2026-12-13T11:38:15.874Z",
+      "record_id": "tech:stagehand",
+      "vuln_count": 1,
+      "vuln_ids": [
+        "MAL-2025-191198"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "stripe",
+      "query_time": "2026-12-13T11:38:14.917Z",
+      "record_id": "tech:stripe-node",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "tailwindcss",
+      "query_time": "2026-12-13T11:38:15.874Z",
+      "record_id": "tech:tailwindcss",
+      "vuln_count": 0,
+      "vuln_ids": []
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "three",
+      "query_time": "2026-12-13T11:38:15.874Z",
+      "record_id": "tech:threejs",
+      "vuln_count": 1,
+      "vuln_ids": [
+        "GHSA-fq6p-x6j3-cmmq"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "max_severity": "unknown",
+      "package_name": "@tiptap/core",
+      "query_time": "2026-12-13T11:38:15.874Z",
+      "record_id": "tech:tiptap",
+      "vuln_count": 2,
+      "vuln_ids": [
+        "GHSA-cp6q-959q-f8rh",
+        "GHSA-j95f-988m-3j2f"
+      ]
+    }
+  ],
+  "summary": {
+    "records_failed": 0,
+    "records_queried": 30,
+    "records_selected": 30,
+    "records_with_at_least_one_vuln": 18,
+    "records_with_max_severity_gte_9": 0,
+    "records_with_unknown_max_severity": 30,
+    "total_vuln_ids": 82,
+    "unique_queries": 30
+  }
+}

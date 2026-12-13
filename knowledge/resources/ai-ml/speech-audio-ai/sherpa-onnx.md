@@ -47,7 +47,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.0.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2023-11-21"
+    - major: '2'
+      status: current
+      released_at: "2026-10-23"
 fit:
   use_when:
     - {"statement": "You need offline or streaming ASR/TTS/diarisation on desktop, mobile, web, or embedded targets via ONNX models.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +76,12 @@ evidence:
   - {"id": "ev-001", "claim": "The k2-fsa/sherpa-onnx repository is Apache-2.0 licensed and presents sherpa-onnx as an ONNX Runtime speech toolkit installable via PyPI.", "source_url": "https://github.com/k2-fsa/sherpa-onnx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "sherpa-onnx documentation covers pip installation and offline/streaming ASR and TTS usage with ONNX models.", "source_url": "https://k2-fsa.github.io/sherpa/onnx/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms sherpa-onnx latest stable version 2.0.4 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/sherpa-onnx/json","source_tier":"tier2_registry_advisory","version_scope":"2.0.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sherpa-onnx: versions.tracked_majors (source: https://pypi.org/pypi/sherpa-onnx/json).'
+    source_url: https://pypi.org/pypi/sherpa-onnx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported model families, export formats, and per-language APIs vary by release; pin sherpa-onnx with the exact ONNX model exports you benchmark."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

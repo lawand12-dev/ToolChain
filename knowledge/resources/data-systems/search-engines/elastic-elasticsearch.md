@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.6.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.6.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.6.1", lts: null, tracked_majors: [{major: "5", status: "unknown", released_at: "2019-05-09"}, {major: "6", status: "unknown", released_at: "2019-05-09"}, {major: "7", status: "unknown", released_at: "2019-05-09"}, {major: "8", status: "unknown", released_at: "2022-02-11"}, {major: "9", status: "current", released_at: "2025-04-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The official Elasticsearch client for Node.js."
@@ -37,12 +37,28 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @elastic/elasticsearch version 9.6.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@elastic%2felasticsearch", "source_tier": "tier2_registry_advisory", "version_scope": "9.6.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 3,259,179 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@elastic%2Felasticsearch", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @elastic/elasticsearch module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40elastic%2Felasticsearch","source_tier":"tier2_registry_advisory","version_scope":"9.6.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:elastic-elasticsearch: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40elastic%2Felasticsearch).'
+    source_url: https://registry.npmjs.org/%40elastic%2Felasticsearch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:elastic-elasticsearch: npm registry dependencies of @elastic/elasticsearch@9.6.1: ^2.4.0 (source: https://registry.npmjs.org/%40elastic%2Felasticsearch).'
+    source_url: https://registry.npmjs.org/%40elastic%2Felasticsearch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +66,9 @@ spec:
   package_name: "@elastic/elasticsearch"
   install_command: "npm install @elastic/elasticsearch"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: gtback
+  type: unknown
 ---
 
 # Elasticsearch JS Client

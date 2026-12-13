@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.16.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.16.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "15.16.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-04-29"}, {major: "1", status: "unknown", released_at: "2016-04-22"}, {major: "2", status: "unknown", released_at: "2016-05-21"}, {major: "3", status: "unknown", released_at: "2016-07-13"}, {major: "4", status: "unknown", released_at: "2016-08-08"}, {major: "5", status: "unknown", released_at: "2017-01-13"}, {major: "6", status: "unknown", released_at: "2017-11-08"}, {major: "7", status: "unknown", released_at: "2018-09-15"}, {major: "8", status: "unknown", released_at: "2018-10-19"}, {major: "9", status: "unknown", released_at: "2019-01-14"}, {major: "10", status: "unknown", released_at: "2020-01-04"}, {major: "11", status: "unknown", released_at: "2020-01-18"}, {major: "12", status: "unknown", released_at: "2020-03-04"}, {major: "13", status: "unknown", released_at: "2022-08-17"}, {major: "14", status: "unknown", released_at: "2023-11-14"}, {major: "15", status: "current", released_at: "2024-02-26"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: SVG rendering library for React Native apps."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists react-native-svg version 15.16.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-native-svg", "source_tier": "tier2_registry_advisory", "version_scope": "15.16.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 14,740,807 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-native-svg", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms react-native-svg module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-native-svg","source_tier":"tier2_registry_advisory","version_scope":"15.16.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:react-native-svg: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-native-svg).'
+    source_url: https://registry.npmjs.org/react-native-svg
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "react-native-svg"
   install_command: "npm install react-native-svg"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: jake7
+  type: unknown
 ---
 
 # React Native Svg

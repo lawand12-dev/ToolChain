@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.4.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.4.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "10.4.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-05-30"}, {major: "4", status: "unknown", released_at: "2019-05-30"}, {major: "5", status: "unknown", released_at: "2019-05-30"}, {major: "6", status: "unknown", released_at: "2019-08-09"}, {major: "7", status: "unknown", released_at: "2020-03-12"}, {major: "8", status: "unknown", released_at: "2021-06-23"}, {major: "9", status: "unknown", released_at: "2023-02-16"}, {major: "10", status: "current", released_at: "2024-04-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Simple and complete DOM testing utilities that encourage good testing practices."
@@ -37,12 +37,28 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:picocolors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @testing-library/dom version 10.4.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@testing-library%2fdom", "source_tier": "tier2_registry_advisory", "version_scope": "10.4.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 133,782,064 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@testing-library/dom", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @testing-library/dom module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40testing-library%2Fdom","source_tier":"tier2_registry_advisory","version_scope":"10.4.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:testing-library-dom: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40testing-library%2Fdom).'
+    source_url: https://registry.npmjs.org/%40testing-library%2Fdom
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:picocolors for tech:testing-library-dom: npm registry dependencies of @testing-library/dom@10.4.2: 1.1.1 (source: https://registry.npmjs.org/%40testing-library%2Fdom).'
+    source_url: https://registry.npmjs.org/%40testing-library%2Fdom
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +66,9 @@ spec:
   package_name: "@testing-library/dom"
   install_command: "npm install @testing-library/dom"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: testing-library-bot
+  type: unknown
 ---
 
 # @testing-library/dom

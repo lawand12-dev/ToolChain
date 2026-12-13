@@ -5887,7 +5887,7 @@
       ],
       "summary": "ANTLR 4.13.2 runtime for Python 3.",
       "latest_stable": "4.13.2",
-      "license_spdx": null,
+      "license_spdx": "BSD",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -6786,7 +6786,7 @@
         "cross-platform"
       ],
       "summary": "Cross-language in-memory columnar format and compute libraries exchanging analytical data between systems without serialization cost.",
-      "latest_stable": null,
+      "latest_stable": "26.0.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -10594,7 +10594,7 @@
         "y-combinator"
       ],
       "summary": "Apache-2.0 on-device AI inference framework and small models (Needle, Whistle, Mirage) running text, voice, and vision inference locally on consumer hardware without a server.",
-      "latest_stable": null,
+      "latest_stable": "4.3.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -24454,7 +24454,7 @@
         "rag"
       ],
       "summary": "Open-source Python framework for building temporal knowledge graphs for AI agents, tracking facts with validity windows and provenance over ingested episodes.",
-      "latest_stable": null,
+      "latest_stable": "0.32.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -27587,7 +27587,7 @@
         "routing"
       ],
       "summary": "Library for building single-page apps from server-driven monoliths by serving page props and components over Inertia requests without REST APIs.",
-      "latest_stable": null,
+      "latest_stable": "3.11.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -39189,7 +39189,7 @@
         "extensible"
       ],
       "summary": "Vendor-agnostic open standard and SDKs defining a common feature-flag evaluation API so application code talks to any flag provider without vendor lock-in.",
-      "latest_stable": null,
+      "latest_stable": "1.6.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
@@ -40874,7 +40874,7 @@
       ],
       "summary": "Local-first desktop workspace for running many CLI coding agents in parallel, each in its own Git worktree, with diff/PR review and optional cloud workspaces and automations.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -53329,7 +53329,7 @@
         "typed"
       ],
       "summary": "Rust SQL toolkit providing compile-time checked queries, async connections, and typed rows for PostgreSQL, MySQL, and SQLite.",
-      "latest_stable": null,
+      "latest_stable": "0.9.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -59360,7 +59360,7 @@
       ],
       "summary": "Implementation of RFC 6570 URI Templates.",
       "latest_stable": "4.2.0",
-      "license_spdx": null,
+      "license_spdx": "BSD 3-Clause OR Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"

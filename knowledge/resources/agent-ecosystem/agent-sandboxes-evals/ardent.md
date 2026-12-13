@@ -15,7 +15,7 @@ maintainer:
   url: "https://www.tryardent.com"
 links:
   official_site: "https://www.tryardent.com"
-  documentation: null
+  documentation: https://docs.tryardent.com/
   repository: null
   changelog: null
   pricing: "https://www.tryardent.com/pricing"
@@ -101,6 +101,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ardent: links.documentation (source: https://docs.tryardent.com/).'
+    source_url: https://docs.tryardent.com/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "API/SDK surface, exact auth methods, regions, and docs portal were not pinned here; check official docs before integrating."
   - "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."

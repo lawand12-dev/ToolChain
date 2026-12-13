@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "9.75.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-06-28"
+    - major: '9'
+      status: current
+      released_at: "2022-06-28"
 fit:
   use_when:
     - {statement: "You build React or web-component apps that should follow Microsoft's Fluent design system.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "Fluent UI web components are distributed under the MIT License in the microsoft/fluentui repository on GitHub.", source_url: "https://github.com/microsoft/fluentui/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Fluent UI site and Microsoft developer pages describe Fluent UI React (v9), React v8, and Web Components packages.", source_url: "https://developer.microsoft.com/en-us/fluentui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @fluentui/react-components latest stable version 9.75.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@fluentui%2freact-components","source_tier":"tier2_registry_advisory","version_scope":"9.75.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:fluentui: versions.tracked_majors (source: https://registry.npmjs.org/%40fluentui%2Freact-components).'
+    source_url: https://registry.npmjs.org/%40fluentui%2Freact-components
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch versions per Fluent generation (v8 vs v9) were not verified in this revision."
   - "Font and icon licensing boundaries beyond the MIT code license were not pinned in this revision."

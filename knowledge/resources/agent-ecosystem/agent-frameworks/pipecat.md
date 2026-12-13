@@ -45,7 +45,13 @@ versions:
   scheme: semver
   latest_stable: "1.18.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-05-13"
+    - major: '1'
+      status: current
+      released_at: "2026-04-14"
 fit:
   use_when:
   - statement: You are building a realtime voice or multimodal agent as a composable pipeline of frames and services in Python.

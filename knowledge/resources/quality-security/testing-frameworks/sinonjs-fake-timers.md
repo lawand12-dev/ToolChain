@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.5.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "15.5.0", lts: null, tracked_majors: [{major: "6", status: "unknown", released_at: "2020-02-04"}, {major: "7", status: "unknown", released_at: "2021-01-12"}, {major: "8", status: "unknown", released_at: "2021-09-15"}, {major: "9", status: "unknown", released_at: "2022-01-28"}, {major: "10", status: "unknown", released_at: "2022-11-08"}, {major: "11", status: "unknown", released_at: "2023-06-12"}, {major: "12", status: "unknown", released_at: "2024-08-24"}, {major: "13", status: "unknown", released_at: "2024-08-25"}, {major: "14", status: "unknown", released_at: "2024-12-10"}, {major: "15", status: "current", released_at: "2025-09-18"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Fake JavaScript timers."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @sinonjs/fake-timers version 15.5.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@sinonjs%2ffake-timers", "source_tier": "tier2_registry_advisory", "version_scope": "15.5.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 97,215,260 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@sinonjs/fake-timers", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @sinonjs/fake-timers module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40sinonjs%2Ffake-timers","source_tier":"tier2_registry_advisory","version_scope":"15.5.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sinonjs-fake-timers: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40sinonjs%2Ffake-timers).'
+    source_url: https://registry.npmjs.org/%40sinonjs%2Ffake-timers
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "@sinonjs/fake-timers"
   install_command: "npm install @sinonjs/fake-timers"
   module_formats: ["cjs"]
+maintainer:
+  name: mrgnrdrck
+  type: unknown
 ---
 
 # @sinonjs/fake-timers

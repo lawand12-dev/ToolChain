@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.2.14 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "11.2.14", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "11.2.14", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-10-07"}, {major: "1", status: "unknown", released_at: "2018-01-31"}, {major: "2", status: "unknown", released_at: "2019-02-02"}, {major: "3", status: "unknown", released_at: "2019-04-17"}, {major: "4", status: "unknown", released_at: "2019-09-11"}, {major: "5", status: "unknown", released_at: "2019-10-30"}, {major: "6", status: "unknown", released_at: "2020-03-03"}, {major: "7", status: "unknown", released_at: "2020-06-10"}, {major: "8", status: "unknown", released_at: "2020-11-17"}, {major: "9", status: "unknown", released_at: "2021-03-19"}, {major: "10", status: "unknown", released_at: "2023-04-17"}, {major: "11", status: "current", released_at: "2025-11-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Create immutable state by writing simpler mutating-style code against a draft proxy."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 101,134,457 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/immer", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:redux-toolkit documented: Redux Toolkit's createReducer automatically uses the immer library to let reducers write simpler immutable updates with mutative code.", "source_url": "https://redux.js.org/toolkit/introduction/getting-started", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms immer module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/immer","source_tier":"tier2_registry_advisory","version_scope":"11.2.14","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:immer: maintainer.name, maintainer.type (source: https://registry.npmjs.org/immer).'
+    source_url: https://registry.npmjs.org/immer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "immer"
   install_command: "npm install immer"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: mweststrate
+  type: unknown
 ---
 
 # Immer

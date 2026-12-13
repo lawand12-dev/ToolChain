@@ -47,7 +47,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.21.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-03-06"
+    - major: '1'
+      status: current
+      released_at: "2021-07-22"
 fit:
   use_when:
     - {"statement": "You run production TensorFlow pipelines and need integrated data validation, training, evaluation, and model deployment stages.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +76,12 @@ evidence:
   - {"id": "ev-001", "claim": "The tensorflow/tfx repository is Apache-2.0 licensed and presents TensorFlow Extended (TFX) as a production ML pipelines platform.", "source_url": "https://github.com/tensorflow/tfx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "TFX documentation covers pipelines and components for data validation, training, model evaluation, and deployment orchestration.", "source_url": "https://www.tensorflow.org/tfx/guide", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms tfx latest stable version 1.21.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tfx/json","source_tier":"tier2_registry_advisory","version_scope":"1.21.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tfx: versions.tracked_majors (source: https://pypi.org/pypi/tfx/json).'
+    source_url: https://pypi.org/pypi/tfx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Orchestrators (local/Kubernetes/Vertex), component APIs, and TensorFlow version coupling evolve; pin tfx with TensorFlow and confirm upstream maintenance guidance."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

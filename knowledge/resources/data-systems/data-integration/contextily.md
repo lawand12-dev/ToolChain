@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.7.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.7.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.7.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-09-18"}, {major: "1", status: "current", released_at: "2020-04-08"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Context geo-tiles in Python."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists contextily version 1.7.1 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/contextily/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.7.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 635,961 PyPI downloads last month (pypistats.org); named in 2026 geospatial library roundups (docodehere.com, geoapify.com).", "source_url": "https://pypistats.org/packages/contextily", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms contextily module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/contextily/json","source_tier":"tier2_registry_advisory","version_scope":"1.7.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:contextily: maintainer.name, maintainer.type (source: https://pypi.org/pypi/contextily/json).'
+    source_url: https://pypi.org/pypi/contextily/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "contextily"
   install_command: "pip install contextily"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: contextily contributors
+  type: unknown
 ---
 
 # contextily

@@ -47,6 +47,12 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/picomatch", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "alternative_to tie to tech:micromatch documented: Picomatch is a blazing-fast glob matcher for patterns and strings, while micromatch is a glob-matching library for JavaScript and Node.js.", "source_url": "https://github.com/micromatch/picomatch", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms picomatch module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/picomatch","source_tier":"tier2_registry_advisory","version_scope":"4.0.7","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:picomatch: maintainer.name, maintainer.type (source: https://registry.npmjs.org/picomatch).'
+    source_url: https://registry.npmjs.org/picomatch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +60,9 @@ spec:
   package_name: "picomatch"
   install_command: "npm install picomatch"
   module_formats: ["cjs"]
+maintainer:
+  name: mrmlnc
+  type: unknown
 ---
 
 # picomatch

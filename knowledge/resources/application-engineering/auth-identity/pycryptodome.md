@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.7.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.7.0", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2014-06-24"}, {major: "4", status: "current", released_at: "2026-10-14"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Self-contained cryptographic library for Python, classical and post-quantum."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pycryptodome version 4.7.0 under license BSD-2-Clause AND Unlicense AND MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pycryptodome/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.7.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 87,690,207 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pycryptodome", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms pycryptodome module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pycryptodome/json","source_tier":"tier2_registry_advisory","version_scope":"4.7.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pycryptodome: versions.tracked_majors (source: https://pypi.org/pypi/pycryptodome/json).'
+    source_url: https://pypi.org/pypi/pycryptodome/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:pycryptodome: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Legrandin/pycryptodome).'
+    source_url: https://github.com/Legrandin/pycryptodome
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "pycryptodome"
   install_command: "pip install pycryptodome"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Legrandin
+  type: unknown
+  url: https://github.com/Legrandin
 ---
 
 # pycryptodome

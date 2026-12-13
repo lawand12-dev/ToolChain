@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.2.12 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.2.12", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.2.12", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2011-07-20"}, {major: "2", status: "unknown", released_at: "2013-07-11"}, {major: "3", status: "unknown", released_at: "2014-06-02"}, {major: "4", status: "current", released_at: "2015-06-27"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A drop-in replacement for fs, making various improvements."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 333,674,411 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/graceful-fs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Graceful-fs functions as a drop-in replacement for Node's fs module with incremental backoff on EMFILE errors.", "source_url": "https://github.com/isaacs/node-graceful-fs", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms graceful-fs module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/graceful-fs","source_tier":"tier2_registry_advisory","version_scope":"4.2.12","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:graceful-fs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/graceful-fs).'
+    source_url: https://registry.npmjs.org/graceful-fs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "graceful-fs"
   install_command: "npm install graceful-fs"
   module_formats: ["cjs"]
+maintainer:
+  name: isaacs
+  type: unknown
 ---
 
 # graceful-fs

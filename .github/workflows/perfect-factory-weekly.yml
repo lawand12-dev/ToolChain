@@ -1,0 +1,209 @@
+name: Perfect Factory Weekly
+
+# Weekly perfect-record factory: build the catalog, run report:perfect,
+# then run the explicit allowlist of draft batch scripts below into staging/.
+# No runtime glob discovery: a script runs only if it is named in a step here.
+# v1 NEVER auto-commits or opens a PR (permissions are contents: read):
+# drafts are for human review first, and weekly-freshness.yml already owns
+# the draft-PR pattern.
+# TODO(future): open a draft review PR over staging/ once draft quality
+# is trusted, mirroring weekly-freshness.yml.
+
+on:
+  schedule:
+    # Wed 07:15 UTC — distinct from weekly-freshness.yml (Mon 06:00 UTC).
+    - cron: "15 7 * * 3"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max records per draft batch script"
+        required: false
+        type: number
+        default: 20
+      dry_run:
+        description: "Dry-run draft scripts (no source writes; staging drafts only)"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perfect-factory-weekly
+  cancel-in-progress: false
+
+jobs:
+  perfect-factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Resolve inputs (schedule defaults to limit 20, dry-run)
+        id: meta
+        env:
+          LIMIT_INPUT: ${{ inputs.limit }}
+          DRY_RUN_INPUT: ${{ inputs.dry_run }}
+        run: |
+          LIMIT="${LIMIT_INPUT:-20}"
+          case "$LIMIT" in
+            ''|*[!0-9]*) LIMIT=20 ;;
+          esac
+          if [ "$LIMIT" -lt 1 ]; then LIMIT=20; fi
+          if [ "$DRY_RUN_INPUT" = "false" ]; then DRY_RUN=false; else DRY_RUN=true; fi
+          DATE_STAMP="$(date -u +%Y-%m-%d)"
+          {
+            echo "limit=$LIMIT"
+            echo "dry_run=$DRY_RUN"
+            echo "date=$DATE_STAMP"
+          } >> "$GITHUB_OUTPUT"
+          echo "limit=$LIMIT dry_run=$DRY_RUN date=$DATE_STAMP"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      # generated/catalog.json is NOT committed (gitignored; only some
+      # generated/indexes/* files are), and report:perfect reads
+      # generated/catalog.json — so the catalog must be built here.
+      # build:packages first, mirroring weekly-freshness.yml, for any
+      # build:catalog sub-step that loads built package dist.
+      - name: Build packages and catalog
+        run: npm run build:packages && npm run build:catalog
+
+      - name: Run perfect-record report
+        env:
+          REPORT_JSON: staging/perfect-report-${{ steps.meta.outputs.date }}.json
+        run: |
+          mkdir -p staging
+          npm run report:perfect -- --json "$REPORT_JSON"
+          echo "report:perfect wrote $REPORT_JSON" >> "$GITHUB_STEP_SUMMARY"
+
+      # Draft batch scripts (explicit allowlist — no runtime discovery):
+      # each guarded by an existence check and continue-on-error, each
+      # summarising its own outcome. A future script runs only when a
+      # dedicated step naming it is added to this workflow.
+      #
+      # draft-registry-backfill.ts: accepts --limit; writes ONLY under
+      # staging/registry-backfill/ (never source records), so it is safe
+      # to run under dry_run; it has no --dry-run flag.
+      - name: Draft - registry backfill
+        continue-on-error: true
+        env:
+          LIMIT: ${{ steps.meta.outputs.limit }}
+        run: |
+          SCRIPT=scripts/draft-registry-backfill.ts
+          if [ ! -f "$SCRIPT" ]; then
+            echo "draft-registry-backfill: skipped (absent)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if npx tsx "$SCRIPT" --limit "$LIMIT"; then
+            echo "draft-registry-backfill: ran (--limit $LIMIT, staging-only)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "draft-registry-backfill: FAILED (see log)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      # draft-lock-in.ts: accepts NO --limit/--dry-run flags (a positional
+      # arg selects the catalog path), so it is run bare. Writes only
+      # staging/lock-in-drafts.json.
+      - name: Draft - lock-in suggestions
+        continue-on-error: true
+        run: |
+          SCRIPT=scripts/draft-lock-in.ts
+          if [ ! -f "$SCRIPT" ]; then
+            echo "draft-lock-in: skipped (absent)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if npx tsx "$SCRIPT"; then
+            echo "draft-lock-in: ran (no --limit/--dry-run supported; staging-only)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "draft-lock-in: FAILED (see log)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      # draft-version-deltas.ts: accepts --limit, no --dry-run flag; writes
+      # only staging/version-drafts-auto/, never the catalog.
+      - name: Draft - version deltas
+        continue-on-error: true
+        env:
+          LIMIT: ${{ steps.meta.outputs.limit }}
+        run: |
+          SCRIPT=scripts/draft-version-deltas.ts
+          if [ ! -f "$SCRIPT" ]; then
+            echo "draft-version-deltas: skipped (absent)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if npx tsx "$SCRIPT" --limit "$LIMIT"; then
+            echo "draft-version-deltas: ran (--limit $LIMIT, staging-only)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "draft-version-deltas: FAILED (see log)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      # backfill-spec.ts: accepts --limit; dry-run is its DEFAULT, and
+      # --apply (source-record writes) is added only when dry_run=false.
+      # v1 never commits, so even applied writes stay in the runner and
+      # surface only in the uploaded diff artifact.
+      - name: Draft - spec backfill
+        continue-on-error: true
+        env:
+          LIMIT: ${{ steps.meta.outputs.limit }}
+          DRY_RUN: ${{ steps.meta.outputs.dry_run }}
+        run: |
+          SCRIPT=scripts/backfill-spec.ts
+          if [ ! -f "$SCRIPT" ]; then
+            echo "backfill-spec: skipped (absent)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          ARGS=(--limit "$LIMIT")
+          if [ "$DRY_RUN" = "false" ]; then ARGS+=(--apply); fi
+          if npx tsx "$SCRIPT" "${ARGS[@]}"; then
+            echo "backfill-spec: ran (--limit $LIMIT, dry_run=$DRY_RUN)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "backfill-spec: FAILED (see log)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Summarize run
+        if: always()
+        continue-on-error: true
+        env:
+          LIMIT: ${{ steps.meta.outputs.limit }}
+          DRY_RUN: ${{ steps.meta.outputs.dry_run }}
+          DATE_STAMP: ${{ steps.meta.outputs.date }}
+        run: |
+          {
+            echo "## Perfect Factory Weekly ($DATE_STAMP)"
+            echo "limit=$LIMIT dry_run=$DRY_RUN"
+            echo "staging changes:"
+            git status --porcelain -- staging/ || true
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Capture the staging (+ any knowledge/) diff, including untracked
+      # staging outputs via intent-to-add. generated/ is deliberately
+      # excluded (rebuild noise); the report JSON lives in staging/.
+      - name: Capture staging diff
+        if: always()
+        continue-on-error: true
+        run: |
+          git add -N staging || true
+          git diff -- staging knowledge > perfect-factory-diff.patch || true
+
+      - name: Upload report and staging drafts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perfect-factory-${{ steps.meta.outputs.date }}
+          path: |
+            staging/
+            perfect-factory-diff.patch
+          retention-days: 30
+          if-no-files-found: warn

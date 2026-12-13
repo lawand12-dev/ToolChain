@@ -42,7 +42,13 @@ versions:
   scheme: semver
   latest_stable: "1.1.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-03-29"
+    - major: '1'
+      status: current
+      released_at: "2026-02-08"
 fit:
   use_when:
     - {statement: "Asyncio Python services wanting Django-style models and relations without synchronous ORM calls.", evidence_ids: ["ev-002"]}
@@ -67,6 +73,12 @@ evidence:
   - {id: ev-001, claim: "Tortoise ORM GitHub repository publishes Tortoise ORM under the Apache License 2.0.", source_url: https://github.com/tortoise/tortoise-orm, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Tortoise ORM documentation covers models, querysets, relations, transactions, and migrations.", source_url: https://tortoise.github.io/en/latest/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms tortoise/tortoise-orm latest stable version 1.1.9 (accessed 2026-12-12).","source_url":"https://github.com/tortoise/tortoise-orm/releases/tag/1.1.9","source_tier":"tier2_registry_advisory","version_scope":"1.1.9","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tortoise-orm: versions.tracked_majors (source: https://pypi.org/pypi/tortoise-orm/json).'
+    source_url: https://pypi.org/pypi/tortoise-orm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Tortoise ORM backend compatibility and aerich migration behaviour per version were not verified in this record."

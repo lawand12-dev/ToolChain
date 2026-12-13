@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "ccxt", github_repo: "ccxt/ccxt"}
 links:
   official_site: "https://ccxt.com"
-  documentation: null
+  documentation: https://github.com/ccxt/ccxt/wiki
   repository: "https://github.com/ccxt/ccxt"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.5.97 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.5.97", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.5.97", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2017-07-12"}, {major: "2", status: "unknown", released_at: "2022-10-12"}, {major: "3", status: "unknown", released_at: "2023-03-13"}, {major: "4", status: "current", released_at: "2023-07-01"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A cryptocurrency trading API with more than 100 exchanges in JavaScript / TypeScript / Python / C# / PHP / Go."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists ccxt version 4.5.97 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ccxt/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.5.97", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 2,577,024 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/ccxt", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms ccxt module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ccxt/json","source_tier":"tier2_registry_advisory","version_scope":"4.5.97","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ccxt: links.documentation (source: https://pypi.org/pypi/ccxt/json).'
+    source_url: https://pypi.org/pypi/ccxt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:ccxt: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/ccxt/ccxt).'
+    source_url: https://github.com/ccxt/ccxt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "ccxt"
   install_command: "pip install ccxt"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: ccxt
+  type: company
+  url: https://github.com/ccxt
 ---
 
 # ccxt

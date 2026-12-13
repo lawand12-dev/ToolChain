@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "3.0.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2019-06-16"
+    - major: '2'
+      status: unknown
+      released_at: "2023-12-08"
+    - major: '3'
+      status: current
+      released_at: "2026-11-05"
 fit:
   use_when:
     - {statement: "You create 2D retro games in Python and want built-in sprite, tilemap, sound, and music editors.", evidence_ids: ["ev-002"]}
@@ -58,6 +67,12 @@ evidence:
   - {id: "ev-001", claim: "Pyxel is distributed under the MIT License in the kitao/pyxel repository.", source_url: "https://github.com/kitao/pyxel/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Pyxel site and repository describe a Python retro game engine with pixel-art, tilemap, sound, and music editors and desktop and browser delivery.", source_url: "https://pyxel.dev", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms pyxel latest stable version 3.0.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyxel/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pyxel: versions.tracked_majors (source: https://pypi.org/pypi/pyxel/json).'
+    source_url: https://pypi.org/pypi/pyxel/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Pyxel releases."
   - "Current supported Python and platform packaging specifics were not pinned in this revision."

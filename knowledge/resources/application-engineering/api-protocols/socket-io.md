@@ -51,6 +51,14 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "requires", conditions: "Socket.IO server runs on Node.js and attaches to an HTTP server.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:redis", relation: "works_with", conditions: "The Socket.IO Redis adapter shares room/event state across multiple server instances.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: tech:cors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -80,6 +88,18 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cors for tech:socket-io: npm registry dependencies of socket.io@4.8.4: ~2.8.5 (source: https://registry.npmjs.org/socket.io).'
+    source_url: https://registry.npmjs.org/socket.io
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:socket-io: npm registry dependencies of socket.io@4.8.4: ~4.4.1 (source: https://registry.npmjs.org/socket.io).'
+    source_url: https://registry.npmjs.org/socket.io
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Exact latest Socket.IO patch was not verified in this revision; check the official Socket.IO releases."]
 spec:
   package_ecosystem: "npm"

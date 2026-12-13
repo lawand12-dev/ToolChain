@@ -6,6 +6,27 @@ Update the status column only with a live listing URL as proof.
 
 Directories in scope: official MCP Registry, Smithery, Glama, mcp.so.
 
+## Prerequisite — namespace verification (official MCP Registry)
+
+Before any MCP Registry submit for `run.toolchain/catalog`, prove control of
+the `run.toolchain` namespace. GitHub authentication (including `github-oidc`
+in `publish.yml`) only grants `io.github.<user|org>/*` namespaces, so the
+current name needs one of:
+
+- [ ] **DNS auth (keep `run.toolchain/catalog`):** publish an MCPv1 TXT record
+      at the apex of `toolchain.run` (`v=MCPv1; k=ed25519; p=<base64-pubkey>`)
+      and log in with the DNS flow (`mcp-publisher login dns`); or
+- [ ] **HTTP auth (keep `run.toolchain/catalog`):** serve the proof record at
+      `/.well-known/mcp-registry-auth` (HTTP 200, plain text, no redirects or
+      bot/WAF challenge); or
+- [ ] **Rename alternative:** change the `server.json` name (and the npm
+      `mcpName`, requiring a new npm version) to
+      `io.github.lawand12-dev/catalog` and use GitHub auth.
+
+As of 2026-12-13 neither proof exists: no MCPv1 apex TXT record on
+`toolchain.run` and `/.well-known/mcp-registry-auth` returns 404. Evidence:
+[distribution research](../research/distribution-harness-2026-12-13.md).
+
 ## Canonical listing fields (reuse everywhere)
 
 Source of truth: [`server.json`](../../server.json) at the repo root, served at
@@ -33,14 +54,13 @@ Source of truth: [`server.json`](../../server.json) at the repo root, served at
 
 ## Ownership proof
 
-- [ ] **Official MCP Registry:** prove control of the `run.toolchain` namespace and
-      the GitHub repo. Preferred path: publish from GitHub Actions with
-      `npx -y @modelcontextprotocol/publisher login github-oidc`, then
-      `npx -y @modelcontextprotocol/publisher publish` (already wired in
-      `publish.yml`, gated by the `ENABLE_MCP_REGISTRY_PUBLISH` repo variable).
-      Domain-namespace proof, if challenged: serve the server card at
-      `https://toolchain.run/.well-known/mcp/server-card.json` and link the repo
-      from `toolchain.run`.
+- [ ] **Official MCP Registry:** satisfy namespace verification (see
+      "Prerequisite" above) first — `run.toolchain` needs DNS or HTTP auth,
+      while `github-oidc` only grants `io.github.lawand12-dev/*` — then
+      validate and publish with the matching `mcp-publisher login` flow. The
+      `github-oidc` step already wired in `publish.yml` (gated by the
+      `ENABLE_MCP_REGISTRY_PUBLISH` repo variable) only works if the server
+      is renamed to `io.github.lawand12-dev/catalog`.
 - [ ] **Smithery:** submit the server, then claim/verify the listing with the
       GitHub repo owner account (`lawand12-dev`) and link `toolchain.run`.
 - [ ] **Glama:** submit via the Glama MCP directory form with the same canonical

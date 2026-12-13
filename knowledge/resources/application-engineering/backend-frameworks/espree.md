@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "espree", github_repo: "eslint/js"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/eslint/js/blob/main/packages/espree/README.md
   repository: "https://github.com/eslint/js"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "11.2.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "11.2.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2014-12-06"}, {major: "2", status: "unknown", released_at: "2015-04-04"}, {major: "3", status: "unknown", released_at: "2016-01-20"}, {major: "4", status: "unknown", released_at: "2018-06-21"}, {major: "5", status: "unknown", released_at: "2018-12-05"}, {major: "6", status: "unknown", released_at: "2019-06-22"}, {major: "7", status: "unknown", released_at: "2020-05-07"}, {major: "8", status: "unknown", released_at: "2021-06-30"}, {major: "9", status: "unknown", released_at: "2021-09-10"}, {major: "10", status: "unknown", released_at: "2024-01-26"}, {major: "11", status: "current", released_at: "2025-11-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: An Esprima-compatible JavaScript parser built on Acorn."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 240,284,546 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/espree", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "requires tie to tech:acorn documented: Espree's documentation states espree is now built on top of Acorn.", "source_url": "https://github.com/eslint/js/tree/main/packages/espree", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms espree module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/espree","source_tier":"tier2_registry_advisory","version_scope":"11.2.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:espree: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/espree).'
+    source_url: https://registry.npmjs.org/espree
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +59,9 @@ spec:
   package_name: "espree"
   install_command: "npm install espree"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: openjsfoundation
+  type: unknown
 ---
 
 # espree

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.8.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.8.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.8.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-01-22"}, {major: "1", status: "unknown", released_at: "2015-10-25"}, {major: "2", status: "unknown", released_at: "2018-09-18"}, {major: "3", status: "unknown", released_at: "2022-07-20"}, {major: "4", status: "unknown", released_at: "2023-06-29"}, {major: "5", status: "current", released_at: "2023-09-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: JavaScript client SDK for bidirectional communication with Centrifugo and Centrifuge-based server from browser, NodeJS and React Native."
@@ -37,12 +37,28 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:protobufjs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists centrifuge version 5.8.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/centrifuge", "source_tier": "tier2_registry_advisory", "version_scope": "5.8.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 2,743,475 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/centrifuge", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms centrifuge module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/centrifuge","source_tier":"tier2_registry_advisory","version_scope":"5.8.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:centrifuge: maintainer.name, maintainer.type (source: https://registry.npmjs.org/centrifuge).'
+    source_url: https://registry.npmjs.org/centrifuge
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:protobufjs for tech:centrifuge: npm registry dependencies of centrifuge@5.8.0: ^7.6.0 (source: https://registry.npmjs.org/centrifuge).'
+    source_url: https://registry.npmjs.org/centrifuge
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +66,9 @@ spec:
   package_name: "centrifuge"
   install_command: "npm install centrifuge"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: fzambia
+  type: unknown
 ---
 
 # Centrifuge JS Client

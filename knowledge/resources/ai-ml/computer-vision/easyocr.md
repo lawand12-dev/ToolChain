@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.7.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2020-04-23"
 fit:
   use_when:
     - {"statement": "You need local OCR text with bounding boxes/confidence from photos/scans without training a model.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +73,12 @@ evidence:
   - {"id": "ev-001", "claim": "The JaidedAI/EasyOCR repository is Apache-2.0 licensed and presents EasyOCR, a ready-to-use OCR.", "source_url": "https://github.com/JaidedAI/EasyOCR", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The EasyOCR README documents Reader usage, supported languages, and model downloads.", "source_url": "https://github.com/JaidedAI/EasyOCR#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms easyocr latest stable version 1.7.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/easyocr/json","source_tier":"tier2_registry_advisory","version_scope":"1.7.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:easyocr: versions.tracked_majors (source: https://pypi.org/pypi/easyocr/json).'
+    source_url: https://pypi.org/pypi/easyocr/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported languages/scripts, model files, and GPU behaviour vary by release; pin easyocr and downloaded models together."
   - "Latest stable version is not asserted here; pin the version from the official releases page at adoption time."

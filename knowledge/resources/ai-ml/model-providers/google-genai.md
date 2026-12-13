@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.9.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.9.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2025-03-11"}, {major: "1", status: "unknown", released_at: "2025-05-19"}, {major: "2", status: "unknown", released_at: "2026-05-07"}, {major: "3", status: "current", released_at: "2026-11-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: [![NPM Downloads](https://img.shields.io/npm/dw/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai) [![Node."
@@ -47,6 +47,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 39,694,818 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@google/genai", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:gemini-api documented: The Google Gen AI JavaScript SDK is designed for building applications powered by Gemini through the Gemini Developer API.", "source_url": "https://github.com/googleapis/js-genai", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @google/genai module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40google%2Fgenai","source_tier":"tier2_registry_advisory","version_scope":"3.9.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:google-genai: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40google%2Fgenai).'
+    source_url: https://registry.npmjs.org/%40google%2Fgenai
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +60,9 @@ spec:
   package_name: "@google/genai"
   install_command: "npm install @google/genai"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: google-wombot
+  type: unknown
 ---
 
 # @google/genai

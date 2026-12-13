@@ -564,7 +564,7 @@ Every canonical resource file begins with YAML frontmatter validated against `kn
             "required": ["major", "status"],
             "properties": {
               "major": { "type": "string" },
-              "status": { "enum": ["current", "supported", "maintenance", "eol"] },
+              "status": { "enum": ["current", "supported", "maintenance", "eol", "unknown"] },
               "released_at": { "type": ["string", "null"], "format": "date" },
               "eol_at": { "type": ["string", "null"], "format": "date" },
               "snapshot_path": { "type": ["string", "null"] },

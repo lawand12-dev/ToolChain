@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.4.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.4.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2014-01-06"}, {major: "2", status: "current", released_at: "2024-09-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Node.js body parsing middleware."
@@ -40,6 +40,14 @@ fit:
 relationships:
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Body-parser is Node.js body parsing middleware that parses incoming request bodies before handlers.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:express", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Body-parser is listed on expressjs.com as Express middleware parsing incoming request bodies in a middleware before handlers.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:qs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists body-parser version 2.4.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/body-parser", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.0", "observed_at": "2026-12-12"}
@@ -47,6 +55,24 @@ evidence:
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Body-parser is Node.js body parsing middleware that parses incoming request bodies before handlers.", "source_url": "https://github.com/expressjs/body-parser", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:express documented: Body-parser is listed on expressjs.com as Express middleware parsing incoming request bodies in a middleware before handlers.", "source_url": "https://github.com/expressjs/expressjs.com/blob/main/src/content/pages/en/resources/middleware/body-parser.mdx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms body-parser module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/body-parser","source_tier":"tier2_registry_advisory","version_scope":"2.4.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:body-parser: maintainer.name, maintainer.type (source: https://registry.npmjs.org/body-parser).'
+    source_url: https://registry.npmjs.org/body-parser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:body-parser: npm registry dependencies of body-parser@2.4.0: ^4.4.3 (source: https://registry.npmjs.org/body-parser).'
+    source_url: https://registry.npmjs.org/body-parser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:qs for tech:body-parser: npm registry dependencies of body-parser@2.4.0: ^6.16.1 (source: https://registry.npmjs.org/body-parser).'
+    source_url: https://registry.npmjs.org/body-parser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +80,9 @@ spec:
   package_name: "body-parser"
   install_command: "npm install body-parser"
   module_formats: ["cjs"]
+maintainer:
+  name: ulisesgascon
+  type: unknown
 ---
 
 # body-parser

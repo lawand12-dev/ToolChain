@@ -57,7 +57,16 @@ versions:
   latest_stable: "2026.12.5"
   recommended_version: "2026.12.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-11-29"
+    - major: '2025'
+      status: unknown
+      released_at: "2025-07-01"
+    - major: '2026'
+      status: current
+      released_at: "2026-01-27"
 fit:
   use_when:
   - statement: Your agent must schedule, convert timezones, or reason about current dates reliably.

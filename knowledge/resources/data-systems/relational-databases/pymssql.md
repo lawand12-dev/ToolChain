@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.4.7 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.4.7", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.4.7", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: null}, {major: "1", status: "unknown", released_at: "2009-01-30"}, {major: "2", status: "current", released_at: "2013-10-25"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: DB-API interface to Microsoft SQL Server for Python."
@@ -51,6 +51,18 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies LGPL-2.1-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/pymssql/pymssql/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states LGPL-2.1 license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/pymssql/pymssql", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms pymssql module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pymssql/json","source_tier":"tier2_registry_advisory","version_scope":"2.4.7","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:pymssql: versions.tracked_majors (source: https://pypi.org/pypi/pymssql/json).'
+    source_url: https://pypi.org/pypi/pymssql/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:pymssql: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pymssql/pymssql).'
+    source_url: https://github.com/pymssql/pymssql
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +71,10 @@ spec:
   package_name: "pymssql"
   install_command: "pip install pymssql"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: pymssql
+  type: company
+  url: https://github.com/pymssql
 ---
 
 # pymssql

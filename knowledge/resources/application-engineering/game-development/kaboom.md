@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "3000.1.17"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-05-11"
+    - major: '2000'
+      status: unknown
+      released_at: "2021-10-20"
+    - major: '2001'
+      status: unknown
+      released_at: "2022-01-23"
+    - major: '3000'
+      status: current
+      released_at: "2023-05-25"
 fit:
   use_when:
     - {statement: "You maintain an existing Kaboom game/jam prototype and need its kaboom() API, scenes, and components preserved.", evidence_ids: ["ev-002"]}
@@ -58,6 +70,12 @@ evidence:
   - {id: "ev-001", claim: "Kaboom is distributed under the MIT License in the replit/kaboom repository on GitHub.", source_url: "https://github.com/replit/kaboom/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kaboom site presents Kaboom.js as a JavaScript game programming library and states it is no longer maintained.", source_url: "https://kaboomjs.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms kaboom latest stable version 3000.1.17 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/kaboom","source_tier":"tier2_registry_advisory","version_scope":"3000.1.17","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:kaboom: versions.tracked_majors (source: https://registry.npmjs.org/kaboom).'
+    source_url: https://registry.npmjs.org/kaboom
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Kaboom releases."
   - "Any successor maintenance fork's status was not pinned in this revision."

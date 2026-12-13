@@ -47,7 +47,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.6.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-09-23"
+    - major: '1'
+      status: current
+      released_at: "2022-05-31"
 fit:
   use_when:
     - {"statement": "You need privacy-conscious dataset profiles for drift/data-quality monitoring of production ML inputs.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +76,12 @@ evidence:
   - {"id": "ev-001", "claim": "The whylabs/whylogs repository is Apache-2.0 licensed and presents WhyLogs data logging.", "source_url": "https://github.com/whylabs/whylogs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "WhyLogs documentation covers profiling datasets and tracking drift over time.", "source_url": "https://whylogs.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms whylogs latest stable version 1.6.4 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/whylogs/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:whylogs: versions.tracked_majors (source: https://pypi.org/pypi/whylogs/json).'
+    source_url: https://pypi.org/pypi/whylogs/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Profiling APIs and profile formats evolve across majors; pin whylogs and snapshot expected profile schemas."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.13.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.13.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.13.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-11-02"}, {major: "1", status: "unknown", released_at: "2024-02-20"}, {major: "2", status: "unknown", released_at: "2024-11-20"}, {major: "3", status: "current", released_at: "2025-07-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A Node.js SDK that you can use to integrate Paddle Billing with applications written in server-side JavaScript."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 309,020 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@paddle%2Fpaddle-node-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:paddle-paddle-js documented: The SDK README states that for working with Paddle in the frontend you use Paddle.js while this package works with Paddle Billing on the server side.", "source_url": "https://github.com/PaddleHQ/paddle-node-sdk", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @paddle/paddle-node-sdk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40paddle%2Fpaddle-node-sdk","source_tier":"tier2_registry_advisory","version_scope":"3.13.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:paddle-paddle-node-sdk: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40paddle%2Fpaddle-node-sdk).'
+    source_url: https://registry.npmjs.org/%40paddle%2Fpaddle-node-sdk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +59,9 @@ spec:
   package_name: "@paddle/paddle-node-sdk"
   install_command: "npm install @paddle/paddle-node-sdk"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: paddle.com
+  type: unknown
 ---
 
 # @paddle/paddle-node-sdk

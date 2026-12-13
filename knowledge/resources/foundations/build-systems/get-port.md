@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.2.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.2.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-04-06"}, {major: "1", status: "unknown", released_at: "2014-08-13"}, {major: "2", status: "unknown", released_at: "2015-10-26"}, {major: "3", status: "unknown", released_at: "2017-03-11"}, {major: "4", status: "unknown", released_at: "2018-07-24"}, {major: "5", status: "unknown", released_at: "2019-04-05"}, {major: "6", status: "unknown", released_at: "2021-10-03"}, {major: "7", status: "current", released_at: "2023-06-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Get an available port."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists get-port version 7.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/get-port", "source_tier": "tier2_registry_advisory", "version_scope": "7.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 38,061,649 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/get-port", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms get-port module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/get-port","source_tier":"tier2_registry_advisory","version_scope":"7.2.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:get-port: maintainer.name, maintainer.type (source: https://registry.npmjs.org/get-port).'
+    source_url: https://registry.npmjs.org/get-port
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "get-port"
   install_command: "npm install get-port"
   module_formats: ["esm"]
+maintainer:
+  name: sindresorhus
+  type: unknown
 ---
 
 # get-port

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeTestRecord } from "./make-test-record.js";
-import { getVersionDelta } from "./version.js";
+import { checkVersionStatus, getVersionDelta } from "./version.js";
 
 const record = makeTestRecord({
   id: "tech:demo",
@@ -24,6 +24,31 @@ const record = makeTestRecord({
       path: "knowledge/versions/tech-demo/2.md",
     },
   ],
+});
+
+describe("checkVersionStatus with tracked-major status unknown", () => {
+  const unknownRecord = makeTestRecord({
+    id: "tech:demo-unknown",
+    versions: {
+      scheme: "semver",
+      latest_stable: "2.3.0",
+      tracked_majors: [
+        { major: "1", status: "unknown" },
+        { major: "2", status: "unknown" },
+      ],
+    },
+  });
+
+  it("reports unknown without treating it as current or eol", () => {
+    const report = checkVersionStatus(unknownRecord, "2.1.0");
+    expect(report.installed_status).toBe("unknown");
+    expect(report.upgrade_recommended).toBe(false);
+    expect(report.advisory).toContain("status is unknown");
+    expect(report.advisory).not.toContain("End of Life");
+    const older = checkVersionStatus(unknownRecord, "1.4.0");
+    expect(older.installed_status).toBe("unknown");
+    expect(older.upgrade_recommended).toBe(true);
+  });
 });
 
 describe("getVersionDelta", () => {

@@ -41,7 +41,22 @@ versions:
   scheme: semver
   latest_stable: "4.4.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-08-08"
+    - major: '1'
+      status: unknown
+      released_at: "2018-02-14"
+    - major: '2'
+      status: unknown
+      released_at: "2019-11-30"
+    - major: '3'
+      status: unknown
+      released_at: "2021-11-09"
+    - major: '4'
+      status: current
+      released_at: "2026-10-16"
 fit:
   use_when:
     - {statement: "A Node.js app already uses Knex and wants model classes with relations on top of it.", evidence_ids: ["ev-002"]}
@@ -53,6 +68,14 @@ fit:
 relationships:
   - {target_id: tech:knex, relation: works_with, status: conditional, conditions: "Objection.js is built on top of Knex as its query builder and connection layer.", evidence_ids: ["ev-002"]}
   - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "Objection models commonly map to PostgreSQL tables through Knex.", evidence_ids: ["ev-002"]}
+  - target_id: tech:ajv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:ajv-formats
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -67,6 +90,24 @@ evidence:
   - {id: ev-002, claim: "Official Objection.js guide describes models, relations, eager loading, and Knex integration.", source_url: "https://vincit.github.io/objection.js/guide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 4.4.6 confirmed via npm registry dist-tag latest for objection = 4.4.6 (npm metadata repository field now points to ditojs/objection, the successor org to the record's Vincit/objection.js link). (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/objection/latest", "source_tier": "tier1_official_primary", "version_scope": "4.4.6", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 4.4.6 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12).", "source_url": "https://www.npmjs.com/package/objection", "source_tier": "tier1_official_primary", "version_scope": "4.4.6", "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:objection: versions.tracked_majors (source: https://registry.npmjs.org/objection).'
+    source_url: https://registry.npmjs.org/objection
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:objection: npm registry dependencies of objection@4.4.6: ^8.17.1 (source: https://registry.npmjs.org/objection).'
+    source_url: https://registry.npmjs.org/objection
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:ajv-formats for tech:objection: npm registry dependencies of objection@4.4.6: ^3.0.1 (source: https://registry.npmjs.org/objection).'
+    source_url: https://registry.npmjs.org/objection
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Knex and Objection.js version pairing was not verified in this record."

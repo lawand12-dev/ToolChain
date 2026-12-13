@@ -46,7 +46,34 @@ versions:
   scheme: "semver"
   latest_stable: "10.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2014-08-11"
+    - major: '3'
+      status: unknown
+      released_at: "2015-06-29"
+    - major: '4'
+      status: unknown
+      released_at: "2016-02-03"
+    - major: '5'
+      status: unknown
+      released_at: "2018-12-21"
+    - major: '6'
+      status: unknown
+      released_at: "2020-03-26"
+    - major: '7'
+      status: unknown
+      released_at: "2021-02-09"
+    - major: '8'
+      status: unknown
+      released_at: "2022-12-01"
+    - major: '9'
+      status: unknown
+      released_at: "2024-08-15"
+    - major: '10'
+      status: current
+      released_at: "2026-10-05"
 fit:
   use_when:
     - statement: "A JavaScript/TypeScript team needs WebDriver-standard browser automation, including legacy browsers or Selenium Grid."
@@ -72,6 +99,14 @@ relationships:
     conditions: "Compare WebdriverIO WebDriver protocol coverage with Playwright browser automation."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: tech:types-node
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:cheerio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -97,6 +132,24 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "10.2.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:webdriverio: versions.tracked_majors (source: https://registry.npmjs.org/webdriverio).'
+    source_url: https://registry.npmjs.org/webdriverio
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:types-node for tech:webdriverio: npm registry dependencies of webdriverio@10.2.0: ^22.20.4 (source: https://registry.npmjs.org/webdriverio).'
+    source_url: https://registry.npmjs.org/webdriverio
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:cheerio for tech:webdriverio: npm registry dependencies of webdriverio@10.2.0: ^1.0.0-rc.12 (source: https://registry.npmjs.org/webdriverio).'
+    source_url: https://registry.npmjs.org/webdriverio
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable WebdriverIO major was not pinned in this entry; check releases before pinning (v8/v9 APIs differ)."
   - "Whether to run browsers locally, via Selenium Grid, or a cloud provider needs per-environment verification."

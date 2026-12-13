@@ -47,7 +47,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.9.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-11-22"
+    - major: '1'
+      status: unknown
+      released_at: "2021-04-18"
+    - major: '2'
+      status: current
+      released_at: "2022-04-20"
 fit:
   use_when:
     - {"statement": "You suspect label errors/outliers in training data and want confident-learning diagnostics.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +79,12 @@ evidence:
   - {"id": "ev-001", "claim": "The cleanlab/cleanlab repository is Apache-2.0 licensed and presents Cleanlab for data-centric AI.", "source_url": "https://github.com/cleanlab/cleanlab", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cleanlab documentation covers finding label errors and assessing dataset health.", "source_url": "https://docs.cleanlab.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms cleanlab latest stable version 2.9.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cleanlab/json","source_tier":"tier2_registry_advisory","version_scope":"2.9.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cleanlab: versions.tracked_majors (source: https://pypi.org/pypi/cleanlab/json).'
+    source_url: https://pypi.org/pypi/cleanlab/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Issue-detection APIs and supported task types evolve across majors; pin cleanlab and snapshot expected issue formats."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

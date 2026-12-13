@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "4.1.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-12-06"
+    - major: '1'
+      status: unknown
+      released_at: "2016-09-30"
+    - major: '2'
+      status: unknown
+      released_at: "2016-09-30"
+    - major: '3'
+      status: unknown
+      released_at: "2017-10-11"
+    - major: '4'
+      status: current
+      released_at: "2021-02-02"
 fit:
   use_when:
     - {statement: "You maintain an existing Vue 2 or Vue 3 application whose store uses Vuex modules, mutations, and actions.", evidence_ids: ["ev-002"]}
@@ -59,6 +74,12 @@ evidence:
   - {id: "ev-001", claim: "Vuex is distributed under the MIT License in the vuejs/vuex repository on GitHub.", source_url: "https://github.com/vuejs/vuex/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vuex documentation states Pinia is now the default and Vuex 3 and 4 will still be maintained without likely new functionality.", source_url: "https://vuex.vuejs.org/guide", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms vuex latest stable version 4.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/vuex","source_tier":"tier2_registry_advisory","version_scope":"4.1.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:vuex: versions.tracked_majors (source: https://registry.npmjs.org/vuex).'
+    source_url: https://registry.npmjs.org/vuex
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Vuex releases."
   - "The end-of-support horizon for Vuex 3 and 4 maintenance was not pinned in this revision."

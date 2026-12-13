@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.17.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.17.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.17.0", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2017-04-05"}, {major: "3", status: "unknown", released_at: "2018-03-05"}, {major: "4", status: "unknown", released_at: "2018-09-28"}, {major: "5", status: "unknown", released_at: "2020-06-13"}, {major: "6", status: "current", released_at: "2023-02-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Ethers.js complete Ethereum wallet and contract library."
@@ -37,12 +37,48 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:types-node
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:ws
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists ethers version 6.17.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/ethers", "source_tier": "tier2_registry_advisory", "version_scope": "6.17.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 5,296,033 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/ethers", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms ethers module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ethers","source_tier":"tier2_registry_advisory","version_scope":"6.17.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ethers: maintainer.name, maintainer.type (source: https://registry.npmjs.org/ethers).'
+    source_url: https://registry.npmjs.org/ethers
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:types-node for tech:ethers: npm registry dependencies of ethers@6.17.0: 22.7.5 (source: https://registry.npmjs.org/ethers).'
+    source_url: https://registry.npmjs.org/ethers
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:ethers: npm registry dependencies of ethers@6.17.0: 2.7.0 (source: https://registry.npmjs.org/ethers).'
+    source_url: https://registry.npmjs.org/ethers
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:ws for tech:ethers: npm registry dependencies of ethers@6.17.0: 8.21.0 (source: https://registry.npmjs.org/ethers).'
+    source_url: https://registry.npmjs.org/ethers
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +86,9 @@ spec:
   package_name: "ethers"
   install_command: "npm install ethers"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: ricmoo
+  type: unknown
 ---
 
 # Ethers.js

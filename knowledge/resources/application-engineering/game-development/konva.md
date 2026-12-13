@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.14.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.14.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "10.14.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-01-28"}, {major: "1", status: "unknown", released_at: "2016-07-05"}, {major: "2", status: "unknown", released_at: "2018-03-15"}, {major: "3", status: "unknown", released_at: "2019-02-25"}, {major: "4", status: "unknown", released_at: "2019-08-05"}, {major: "5", status: "unknown", released_at: "2020-04-21"}, {major: "6", status: "unknown", released_at: "2020-05-08"}, {major: "7", status: "unknown", released_at: "2020-06-23"}, {major: "8", status: "unknown", released_at: "2021-05-21"}, {major: "9", status: "unknown", released_at: "2023-04-14"}, {major: "10", status: "current", released_at: "2025-09-05"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Canvas 2D library with node-based scene graph for interactive graphics."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists konva version 10.14.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/konva", "source_tier": "tier2_registry_advisory", "version_scope": "10.14.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 3,898,158 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/konva", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms konva module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/konva","source_tier":"tier2_registry_advisory","version_scope":"10.14.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:konva: maintainer.name, maintainer.type (source: https://registry.npmjs.org/konva).'
+    source_url: https://registry.npmjs.org/konva
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "konva"
   install_command: "npm install konva"
   module_formats: ["esm"]
+maintainer:
+  name: lavrton
+  type: unknown
 ---
 
 # Konva

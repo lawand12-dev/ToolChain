@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.18.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.18.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.18.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2018-04-17"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Parse Python docstrings in reST, Google and Numpydoc format."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists docstring-parser version 0.18.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/docstring-parser/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.18.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 349,527,884 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/docstring-parser", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms docstring-parser module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/docstring-parser/json","source_tier":"tier2_registry_advisory","version_scope":"0.18.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:docstring-parser: versions.tracked_majors (source: https://pypi.org/pypi/docstring-parser/json).'
+    source_url: https://pypi.org/pypi/docstring-parser/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:docstring-parser: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/rr-/docstring_parser).'
+    source_url: https://github.com/rr-/docstring_parser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "docstring-parser"
   install_command: "pip install docstring-parser"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: rr-
+  type: unknown
+  url: https://github.com/rr-
 ---
 
 # docstring-parser

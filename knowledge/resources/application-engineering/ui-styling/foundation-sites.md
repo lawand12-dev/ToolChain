@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "6.9.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '5'
+      status: unknown
+      released_at: "2015-04-30"
+    - major: '6'
+      status: current
+      released_at: "2015-11-19"
 fit:
   use_when:
     - {statement: "You maintain an existing Foundation Sites project and need its grid, Sass settings, and jQuery plugin behaviour preserved.", evidence_ids: ["ev-002"]}
@@ -59,6 +65,12 @@ evidence:
   - {id: "ev-001", claim: "Foundation Sites is distributed under the MIT License in the zurb/foundation-sites repository on GitHub.", source_url: "https://github.com/zurb/foundation-sites/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Foundation Sites documentation describes the grid, components, JavaScript plugins, and Sass customisation.", source_url: "https://get.foundation/sites/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms foundation-sites latest stable version 6.9.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/foundation-sites","source_tier":"tier2_registry_advisory","version_scope":"6.9.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:foundation-sites: versions.tracked_majors (source: https://registry.npmjs.org/foundation-sites).'
+    source_url: https://registry.npmjs.org/foundation-sites
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Foundation Sites releases."
   - "The maintenance release cadence and support horizon for Foundation Sites were not pinned in this revision."

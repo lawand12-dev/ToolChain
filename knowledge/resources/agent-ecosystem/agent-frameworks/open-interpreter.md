@@ -45,7 +45,10 @@ versions:
   scheme: semver
   latest_stable: "0.4.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-07-14"
 fit:
   use_when:
   - statement: You want a ready terminal agent that turns natural-language requests into code and shell commands on your own machine.

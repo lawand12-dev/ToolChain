@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "5.1.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2022-05-17"
+    - major: '2'
+      status: unknown
+      released_at: "2023-11-06"
+    - major: '3'
+      status: unknown
+      released_at: "2025-03-04"
+    - major: '4'
+      status: unknown
+      released_at: "2026-01-28"
+    - major: '5'
+      status: current
+      released_at: "2026-08-21"
 fit:
   use_when:
     - {statement: "You build with Tailwind CSS and want Preline components with hs-* JavaScript behaviours.", evidence_ids: ["ev-002"]}
@@ -47,6 +62,10 @@ fit:
     - {statement: "Preline provides a large Tailwind component set with framework guides, traded against HTML behaviour wiring and a paid Pro tier.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:tailwindcss", relation: "works_with", status: "verified", conditions: "Preline components are styled with Tailwind CSS utility classes.", evidence_ids: ["ev-002"]}
+  - target_id: tech:culori
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,6 +76,18 @@ evidence:
   - {id: "ev-001", claim: "The htmlstreamofficial/preline repository distributes Preline core under the MIT License.", source_url: "https://github.com/htmlstreamofficial/preline", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Preline site presents a free Tailwind CSS component library with Pro blocks, templates, and framework guides.", source_url: "https://preline.co", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms preline latest stable version 5.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/preline","source_tier":"tier2_registry_advisory","version_scope":"5.1.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:preline: versions.tracked_majors (source: https://registry.npmjs.org/preline).'
+    source_url: https://registry.npmjs.org/preline
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:culori for tech:preline: npm registry dependencies of preline@5.1.0: ^4.0.2 (source: https://registry.npmjs.org/preline).'
+    source_url: https://registry.npmjs.org/preline
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Preline UI version was not verified in this revision; check official Preline UI releases."
   - "Exact Preline Pro pricing and Fair Use licence limits were not verified in this revision."

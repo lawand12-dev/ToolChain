@@ -43,8 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists aiogram version 3.34.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/aiogram/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.34.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 3,235,121 PyPI downloads last month (pypistats.org); bot-framework territory surfaced via Context.dev web-search (python-telegram-bot PyPI/docs).", "source_url": "https://pypistats.org/packages/aiogram", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiogram/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:aiogram: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/aiogram/aiogram).'
+    source_url: https://github.com/aiogram/aiogram
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: aiogram
+  type: company
+  url: https://github.com/aiogram
 ---
 
 # aiogram

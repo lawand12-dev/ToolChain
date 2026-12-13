@@ -20,6 +20,19 @@ pricing:
   summary: "Shopify is a paid subscription SaaS with plan, app, and transaction costs; confirm current plan pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Basic
+      price_usd_month: 39
+      summary: Full-featured online store, unlimited products, 10 inventory locations, no additional staff accounts, 1% back on sales up to $5,000
+    - name: Grow
+      price_usd_month: 105
+      summary: Full-featured online store, unlimited products, 10 inventory locations, 5 additional staff accounts, 1% back on sales up to $7,500
+    - name: Advanced
+      price_usd_month: 399
+      summary: Full-featured online store, unlimited products, 10 inventory locations, 15 additional staff accounts, 1% back on sales up to $10,000
+    - name: Plus
+      price_usd_month: 2300
+      summary: Full-featured online store, unlimited products, 200 inventory locations, unlimited staff accounts, unlimited catalogs, custom checkout and API limits
 platforms: ["cloud", "browser"]
 languages: ["Liquid", "JavaScript", "GraphQL"]
 software_status:
@@ -56,6 +69,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Shopify presents its hosted commerce platform and pricing on shopify.com as a proprietary subscription SaaS product.", source_url: "https://www.shopify.com/pricing", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Shopify developer documentation covers Admin and Storefront APIs, themes and Liquid, apps, checkout and payments integrations, and webhooks.", source_url: "https://shopify.dev/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: context draft applied to tech:shopify: pricing.tiers (source: https://www.shopify.com/pricing).'
+    source_url: https://www.shopify.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current plan prices, transaction fees, and app charges were not verified in this revision; check shopify.com/pricing."
   - "Exact API version deprecation schedule in force was not pinned in this revision; check Shopify developer changelog."

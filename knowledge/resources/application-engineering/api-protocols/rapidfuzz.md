@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.14.7 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.14.7", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.14.7", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-03-18"}, {major: "1", status: "unknown", released_at: "2021-02-12"}, {major: "2", status: "unknown", released_at: "2022-02-09"}, {major: "3", status: "current", released_at: "2023-04-17"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: rapid fuzzy string matching."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists rapidfuzz version 3.14.7 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/rapidfuzz/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.14.7", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 150,228,975 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/rapidfuzz", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms rapidfuzz module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rapidfuzz/json","source_tier":"tier2_registry_advisory","version_scope":"3.14.7","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:rapidfuzz: versions.tracked_majors (source: https://pypi.org/pypi/rapidfuzz/json).'
+    source_url: https://pypi.org/pypi/rapidfuzz/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:rapidfuzz: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/rapidfuzz/RapidFuzz).'
+    source_url: https://github.com/rapidfuzz/RapidFuzz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "rapidfuzz"
   install_command: "pip install rapidfuzz"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: rapidfuzz
+  type: company
+  url: https://github.com/rapidfuzz
 ---
 
 # RapidFuzz

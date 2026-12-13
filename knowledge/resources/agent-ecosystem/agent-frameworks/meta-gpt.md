@@ -56,7 +56,10 @@ versions:
   scheme: semver
   latest_stable: "0.8.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-07-13"
 fit:
   use_when:
   - statement: You want several role-specialized LLM agents to cooperate through a structured software-development workflow from a requirement prompt.

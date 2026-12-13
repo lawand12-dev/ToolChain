@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.3.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.3.2", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2011-04-22"}, {major: "4", status: "unknown", released_at: "2015-07-24"}, {major: "5", status: "current", released_at: "2021-04-02"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Decorators for Humans."
@@ -51,6 +51,18 @@ evidence:
   - {"id": "ev-003", "claim": "Official pricing page states: README says released under a two-clauses BSD license; repo states BSD-2-Clause; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/micheles/decorator", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Registry metadata (PyPI) lists BSD-2-Clause for this package (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/decorator/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms decorator module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/decorator/json","source_tier":"tier2_registry_advisory","version_scope":"5.3.2","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:decorator: versions.tracked_majors (source: https://pypi.org/pypi/decorator/json).'
+    source_url: https://pypi.org/pypi/decorator/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:decorator: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/micheles/decorator).'
+    source_url: https://github.com/micheles/decorator
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +71,10 @@ spec:
   package_name: "decorator"
   install_command: "pip install decorator"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: micheles
+  type: unknown
+  url: https://github.com/micheles
 ---
 
 # decorator

@@ -46,7 +46,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.48.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2020-05-16"
+    - major: '2'
+      status: current
+      released_at: "2021-08-01"
 fit:
   use_when:
     - statement: "A Python team wants code-defined load scenarios with weighted tasks, custom metrics, and a live dashboard or headless CI runs."
@@ -90,6 +96,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.48.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:locust: versions.tracked_majors (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Locust version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Maximum practical RPS per worker depends on scenario cost and hardware and needs local benchmarking."

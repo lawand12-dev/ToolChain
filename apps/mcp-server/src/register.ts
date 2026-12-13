@@ -275,10 +275,8 @@ const RESOLVE_ENTITY_OUT = z.looseObject({
   reason: z.string().optional(),
 });
 
-export const MCP_CACHE_HINTS = {
-  ttlMs: 300_000,
-  cacheScope: "public" as const,
-};
+/** Cache hints now live with the renderer that emits them (`format.ts`). */
+export { MCP_CACHE_HINTS } from "./format";
 
 /** Deterministic SHA-256 fingerprint of the read-only MCP tool catalog contract (rug-pull check). */
 export function computeToolCatalogFingerprint(): string {
@@ -378,7 +376,7 @@ export function registerTools(
         exclude_pricing_models: z.array(z.string()).optional(),
         exclude_ids: z.array(z.string()).optional(),
         version_status_in: z
-          .array(z.enum(["current", "supported", "maintenance", "eol"]))
+          .array(z.enum(["current", "supported", "maintenance", "eol", "unknown"]))
           .optional(),
         spec_equals: z.record(z.string(), z.unknown()).optional(),
         exclude_advisory_severity: z
@@ -537,19 +535,34 @@ export function registerTools(
         fields: z.array(z.string()).optional(),
         include_evidence: z.boolean().optional(),
         state: z.string().optional(),
+        offset: z.number().int().min(0).optional(),
+        limit: z.number().int().min(1).max(10).optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
-      const out = getResources(source, args.ids, {
-        detail: args.section ? "section" : (args.detail ?? "summary"),
-        section: args.section,
-        knownSectionHashes: args.known_section_hashes,
-        includeEvidence: args.include_evidence,
-        state: args.state,
-      });
-      let projected: ReturnType<typeof getResources>;
+      // Page over the requested ids before the token budget, so a dropped
+      // tail is recoverable by re-calling with the returned next_offset.
+      const offset = args.offset ?? 0;
+      const pageIds = args.limit
+        ? args.ids.slice(offset, offset + args.limit)
+        : args.ids.slice(offset);
+      const out = {
+        ...getResources(source, pageIds, {
+          detail: args.section ? "section" : (args.detail ?? "summary"),
+          section: args.section,
+          knownSectionHashes: args.known_section_hashes,
+          includeEvidence: args.include_evidence,
+          state: args.state,
+        }),
+        total_count: args.ids.length,
+        offset,
+        ...(offset + pageIds.length < args.ids.length
+          ? { next_offset: offset + pageIds.length }
+          : {}),
+      };
+      let projected: Record<string, unknown>;
       try {
         projected = projectFields(out, args.fields);
       } catch (error) {
@@ -1041,6 +1054,8 @@ export function registerTools(
         slug: z.string().optional(),
         query: z.string().optional(),
         detail: z.enum(["summary", "steps", "full"]).optional(),
+        offset: z.number().int().min(0).optional(),
+        limit: z.number().int().min(1).max(100).optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
@@ -1051,11 +1066,27 @@ export function registerTools(
         query: args.query,
         detail: args.detail,
       });
-      return {
-        ...("found" in out && out.found === false
-          ? renderErrorPayload(out)
-          : finish(out, catalog, args.max_tokens)),
-      };
+      if ("found" in out && out.found === false) return { ...renderErrorPayload(out) };
+      if ("playbooks" in out) {
+        // Index page: slice before the token budget so the dropped tail is
+        // recoverable via next_offset instead of silently lost.
+        const offset = args.offset ?? 0;
+        const allPlaybooks = out.playbooks ?? [];
+        const total = out.total ?? allPlaybooks.length;
+        const page = args.limit
+          ? allPlaybooks.slice(offset, offset + args.limit)
+          : allPlaybooks.slice(offset);
+        const paged = {
+          ...out,
+          playbooks: page,
+          count: page.length,
+          total_count: total,
+          offset,
+          ...(offset + page.length < total ? { next_offset: offset + page.length } : {}),
+        };
+        return { ...finish(paged, catalog, args.max_tokens) };
+      }
+      return { ...finish(out, catalog, args.max_tokens) };
     },
   );
 

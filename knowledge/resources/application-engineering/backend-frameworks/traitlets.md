@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.16.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.16.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.16.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-12-07"}, {major: "4", status: "unknown", released_at: "2015-06-19"}, {major: "5", status: "current", released_at: "2020-08-31"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Traitlets Python configuration system."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists traitlets version 5.16.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/traitlets/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.16.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 155,579,631 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/traitlets", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms traitlets module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/traitlets/json","source_tier":"tier2_registry_advisory","version_scope":"5.16.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:traitlets: versions.tracked_majors (source: https://pypi.org/pypi/traitlets/json).'
+    source_url: https://pypi.org/pypi/traitlets/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:traitlets: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/ipython/traitlets).'
+    source_url: https://github.com/ipython/traitlets
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "traitlets"
   install_command: "pip install traitlets"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: ipython
+  type: company
+  url: https://github.com/ipython
 ---
 
 # traitlets

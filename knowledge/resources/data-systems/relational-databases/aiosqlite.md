@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 90,922,986 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/aiosqlite", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiosqlite/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"PyPI registry confirms aiosqlite module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/aiosqlite/json","source_tier":"tier2_registry_advisory","version_scope":"0.22.1","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:aiosqlite: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/omnilib/aiosqlite).'
+    source_url: https://github.com/omnilib/aiosqlite
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +57,10 @@ spec:
   package_name: "aiosqlite"
   install_command: "pip install aiosqlite"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: omnilib
+  type: company
+  url: https://github.com/omnilib
 ---
 
 # aiosqlite

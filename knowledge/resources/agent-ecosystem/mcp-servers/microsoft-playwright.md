@@ -20,7 +20,7 @@ external_ids:
   github_repo: "microsoft/playwright-mcp"
 links:
   official_site: "https://playwright.dev"
-  documentation: null
+  documentation: https://playwright.dev/mcp/introduction
   repository: "https://github.com/microsoft/playwright-mcp"
   changelog: "https://github.com/microsoft/playwright-mcp/releases"
   security_advisories: "https://github.com/microsoft/playwright-mcp/security/advisories"
@@ -125,6 +125,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to mcp:microsoft-playwright: links.documentation (source: https://playwright.dev/mcp/introduction).'
+    source_url: https://playwright.dev/mcp/introduction
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Pre-1.0 CLI flags and extension capabilities may change between 0.0.x releases."
 spec:

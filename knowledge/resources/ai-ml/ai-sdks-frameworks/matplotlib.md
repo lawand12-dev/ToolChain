@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.11.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.11.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.11.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2006-01-09"}, {major: "1", status: "unknown", released_at: "2011-08-15"}, {major: "2", status: "unknown", released_at: "2017-01-17"}, {major: "3", status: "current", released_at: "2018-09-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Comprehensive 2D plotting library and foundational Python visualization toolkit."
@@ -53,6 +53,12 @@ evidence:
   - {"id": "ev-004", "claim": "Official pricing page states: LICENSE agreement for matplotlib 1.3.0+ grants a nonexclusive, royalty-free, worldwide license, per official repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/matplotlib/matplotlib/main/LICENSE/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms matplotlib license PSF-2.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/matplotlib/json","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id":"ev-006","claim":"PyPI registry confirms matplotlib module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/matplotlib/json","source_tier":"tier2_registry_advisory","version_scope":"3.11.2","observed_at":"2026-12-12"}
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:matplotlib: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/matplotlib/json).'
+    source_url: https://pypi.org/pypi/matplotlib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -61,6 +67,9 @@ spec:
   package_name: "matplotlib"
   install_command: "pip install matplotlib"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: John D. Hunter, Michael Droettboom
+  type: unknown
 ---
 
 # matplotlib

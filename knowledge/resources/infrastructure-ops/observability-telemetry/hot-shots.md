@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 18.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "18.0.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "18.0.2", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-09-24"}, {major: "2", status: "unknown", released_at: "2015-10-22"}, {major: "3", status: "unknown", released_at: "2016-04-27"}, {major: "4", status: "unknown", released_at: "2016-05-09"}, {major: "5", status: "unknown", released_at: "2017-11-09"}, {major: "6", status: "unknown", released_at: "2018-12-15"}, {major: "7", status: "unknown", released_at: "2020-02-19"}, {major: "8", status: "unknown", released_at: "2020-09-24"}, {major: "9", status: "unknown", released_at: "2021-10-31"}, {major: "10", status: "unknown", released_at: "2023-02-03"}, {major: "11", status: "unknown", released_at: "2025-06-20"}, {major: "12", status: "unknown", released_at: "2025-12-20"}, {major: "13", status: "unknown", released_at: "2026-01-19"}, {major: "14", status: "unknown", released_at: "2026-02-15"}, {major: "15", status: "unknown", released_at: "2026-05-29"}, {major: "16", status: "unknown", released_at: "2026-06-09"}, {major: "17", status: "unknown", released_at: "2026-07-11"}, {major: "18", status: "current", released_at: "2026-10-31"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Node.js client for StatsD, DogStatsD, and Telegraf."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists hot-shots version 18.0.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/hot-shots", "source_tier": "tier2_registry_advisory", "version_scope": "18.0.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 5,869,026 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/hot-shots", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms hot-shots module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/hot-shots","source_tier":"tier2_registry_advisory","version_scope":"18.0.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hot-shots: maintainer.name, maintainer.type (source: https://registry.npmjs.org/hot-shots).'
+    source_url: https://registry.npmjs.org/hot-shots
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "hot-shots"
   install_command: "npm install hot-shots"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: bdeitte
+  type: unknown
 ---
 
 # hot-shots

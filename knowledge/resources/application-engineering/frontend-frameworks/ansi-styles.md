@@ -47,6 +47,12 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/ansi-styles", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:nodejs documented: Ansi-styles provides ANSI escape codes for styling terminal strings in a package whose repository requires Node.js 22.", "source_url": "https://github.com/chalk/ansi-styles", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms ansi-styles module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ansi-styles","source_tier":"tier2_registry_advisory","version_scope":"7.0.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:ansi-styles: maintainer.name, maintainer.type (source: https://registry.npmjs.org/ansi-styles).'
+    source_url: https://registry.npmjs.org/ansi-styles
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +60,9 @@ spec:
   package_name: "ansi-styles"
   install_command: "npm install ansi-styles"
   module_formats: ["esm"]
+maintainer:
+  name: sindresorhus
+  type: unknown
 ---
 
 # ansi-styles

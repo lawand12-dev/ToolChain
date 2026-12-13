@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.9.9 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.9.9", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.9.9", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-02-09"}, {major: "1", status: "current", released_at: "2022-02-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Format click help output nicely with rich."
@@ -51,6 +51,18 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/ewels/rich-click/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: License section: project is licensed under the MIT license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/ewels/rich-click", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms rich-click module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rich-click/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.9","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:rich-click: versions.tracked_majors (source: https://pypi.org/pypi/rich-click/json).'
+    source_url: https://pypi.org/pypi/rich-click/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:rich-click: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/ewels/rich-click).'
+    source_url: https://github.com/ewels/rich-click
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +71,10 @@ spec:
   package_name: "rich-click"
   install_command: "pip install rich-click"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: ewels
+  type: unknown
+  url: https://github.com/ewels
 ---
 
 # rich-click

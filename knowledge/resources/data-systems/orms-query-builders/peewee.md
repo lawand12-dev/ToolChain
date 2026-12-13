@@ -42,7 +42,22 @@ versions:
   scheme: semver
   latest_stable: "4.5.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2010-10-18"
+    - major: '1'
+      status: unknown
+      released_at: "2012-08-26"
+    - major: '2'
+      status: unknown
+      released_at: "2012-10-08"
+    - major: '3'
+      status: unknown
+      released_at: "2018-01-29"
+    - major: '4'
+      status: current
+      released_at: "2026-02-20"
 fit:
   use_when:
     - {statement: "Python services and scripts needing a small ORM with explicit models and a fluent query API on SQLite, PostgreSQL, or MySQL.", evidence_ids: ["ev-002"]}
@@ -67,6 +82,12 @@ evidence:
   - {id: ev-001, claim: "Peewee GitHub repository publishes Peewee under the MIT License.", source_url: https://github.com/coleifer/peewee, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Peewee documentation covers models, queries, transactions, and schema migrations (playhouse).", source_url: https://peewee.readthedocs.io/en/latest/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms coleifer/peewee latest stable version 4.5.3 (accessed 2026-12-12).","source_url":"https://github.com/coleifer/peewee/releases/tag/4.5.3","source_tier":"tier2_registry_advisory","version_scope":"4.5.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:peewee: versions.tracked_majors (source: https://pypi.org/pypi/peewee/json).'
+    source_url: https://pypi.org/pypi/peewee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Peewee playhouse extension availability and version upgrade guidance were not verified in this record."

@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.26.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.26.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.26.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2013-11-25"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A utility library for mocking out the `requests` Python library."
@@ -50,9 +50,18 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 76,956,450 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/responses", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/getsentry/responses/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states Apache-2.0 license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/getsentry/responses", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:responses: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/responses/json).'
+    source_url: https://pypi.org/pypi/responses/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+maintainer:
+  name: David Cramer
+  type: unknown
 ---
 
 # responses

@@ -13,7 +13,7 @@ external_ids: {npm_package: "@typescript-eslint/eslint-plugin", github_repo: "ty
 links:
   official_site: "https://typescript-eslint.io/packages/eslint-plugin/"
   documentation: null
-  repository: null
+  repository: https://github.com/typescript-eslint/typescript-eslint
   changelog: null
   pricing: null
   security_advisories: null
@@ -42,8 +42,18 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @typescript-eslint/eslint-plugin version 8.75.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@typescript-eslint%2feslint-plugin", "source_tier": "tier2_registry_advisory", "version_scope": "8.75.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 187,634,590 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@typescript-eslint/eslint-plugin", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:typescript-eslint-eslint-plugin: links.repository (source: https://github.com/typescript-eslint/typescript-eslint).'
+    source_url: https://github.com/typescript-eslint/typescript-eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: typescript-eslint
+  type: company
+  url: https://github.com/typescript-eslint
 ---
 
 # @typescript-eslint/eslint-plugin

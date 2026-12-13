@@ -47,6 +47,10 @@ fit:
     - {statement: "Angular Material is the official Material system for Angular, but its design defaults are strong and bundle/themes must be managed.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:angular", relation: "requires", status: "verified", conditions: "Angular Material packages (@angular/material, @angular/cdk) are Angular libraries.", evidence_ids: ["ev-002"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -58,6 +62,12 @@ evidence:
   - {id: "ev-002", claim: "Official Angular Material getting-started guide covers installing @angular/material and @angular/cdk, theming, and component use.", source_url: "https://material.angular.io/guide/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @angular/material latest stable version 22.3.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@angular%2fmaterial","source_tier":"tier2_registry_advisory","version_scope":"22.3.3","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (21, 22) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://angular.dev/reference/releases", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:angular-material: npm registry dependencies of @angular/material@22.3.3: ^2.3.0 (source: https://registry.npmjs.org/%40angular%2Fmaterial).'
+    source_url: https://registry.npmjs.org/%40angular%2Fmaterial
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Angular releases."
 spec:

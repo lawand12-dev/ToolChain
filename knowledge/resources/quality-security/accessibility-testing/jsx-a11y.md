@@ -45,7 +45,28 @@ versions:
   scheme: "semver"
   latest_stable: "6.10.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-02-29"
+    - major: '1'
+      status: unknown
+      released_at: "2016-04-19"
+    - major: '2'
+      status: unknown
+      released_at: "2016-07-12"
+    - major: '3'
+      status: unknown
+      released_at: "2016-11-07"
+    - major: '4'
+      status: unknown
+      released_at: "2017-02-04"
+    - major: '5'
+      status: unknown
+      released_at: "2017-05-05"
+    - major: '6'
+      status: current
+      released_at: "2017-06-27"
 fit:
   use_when:
     - statement: "React/JSX codebases wanting accessibility lint failures in the editor and CI lint gate, complementing axe-core runtime tests."
@@ -103,6 +124,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "6.10.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:jsx-a11y: versions.tracked_majors (source: https://registry.npmjs.org/eslint-plugin-jsx-a11y).'
+    source_url: https://registry.npmjs.org/eslint-plugin-jsx-a11y
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable eslint-plugin-jsx-a11y version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Rule coverage versus full WCAG conformance is partial by design; manual/screen-reader testing still required."

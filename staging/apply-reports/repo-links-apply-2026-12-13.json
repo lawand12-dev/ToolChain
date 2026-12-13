@@ -1,0 +1,968 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/repo-links/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:cargo-test",
+      "path": "quality-security/testing-frameworks/cargo-test.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/rust-lang/cargo"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/rust-lang/cargo",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "plugin:opencode-plugins",
+      "path": "agent-ecosystem/agent-plugins/opencode-plugins.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/anomalyco/opencode"
+        }
+      ],
+      "evidence": null,
+      "evidence_skipped_reason": "evidence append unsupported: \"evidence\" block is not a sequence"
+    },
+    {
+      "record_id": "resource:create-expo-app",
+      "path": "engineering-resources/starter-templates/create-expo-app.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/expo/expo"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/expo/expo",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:azure-storage-blob",
+      "path": "infrastructure-ops/cloud-hosting/azure-storage-blob.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/Azure/azure-sdk-for-js"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/Azure/azure-sdk-for-js",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:bufbuild-protoc-gen-es",
+      "path": "application-engineering/api-protocols/bufbuild-protoc-gen-es.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/bufbuild/protobuf-es"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/bufbuild/protobuf-es",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:deck-gl-layers",
+      "path": "application-engineering/frontend-frameworks/deck-gl-layers.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/visgl/deck"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/visgl/deck",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:fullcalendar-react",
+      "path": "application-engineering/frontend-frameworks/fullcalendar-react.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/fullcalendar/fullcalendar"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/fullcalendar/fullcalendar",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:go-testing",
+      "path": "quality-security/testing-frameworks/go-testing.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/golang/go"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/golang/go",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:modelcontextprotocol-client",
+      "path": "agent-ecosystem/mcp-servers/modelcontextprotocol-client.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/modelcontextprotocol/typescript-sdk"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/modelcontextprotocol/typescript-sdk",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:modelcontextprotocol-server",
+      "path": "agent-ecosystem/mcp-servers/modelcontextprotocol-server.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/modelcontextprotocol/typescript-sdk"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/modelcontextprotocol/typescript-sdk",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:moderngl-window",
+      "path": "application-engineering/game-development/moderngl-window.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/moderngl/moderngl"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/moderngl/moderngl",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:nivo-bar",
+      "path": "application-engineering/frontend-frameworks/nivo-bar.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/plouc/nivo"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/plouc/nivo",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:nivo-line",
+      "path": "application-engineering/frontend-frameworks/nivo-line.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/plouc/nivo"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/plouc/nivo",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:openapi-fetch",
+      "path": "application-engineering/api-protocols/openapi-fetch.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/openapi-ts/openapi-typescript"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/openapi-ts/openapi-typescript",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:poetry-core",
+      "path": "foundations/build-systems/poetry-core.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/python-poetry/poetry"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/python-poetry/poetry",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:react-intl",
+      "path": "application-engineering/frontend-frameworks/react-intl.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/formatjs/formatjs"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/formatjs/formatjs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:react-native-worklets",
+      "path": "application-engineering/mobile-frameworks/react-native-worklets.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/software-mansion/react-native-reanimated"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/software-mansion/react-native-reanimated",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-bottom-tabs",
+      "path": "application-engineering/mobile-frameworks/react-navigation-bottom-tabs.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/react-navigation/react-navigation"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/react-navigation/react-navigation",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-drawer",
+      "path": "application-engineering/mobile-frameworks/react-navigation-drawer.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/react-navigation/react-navigation"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/react-navigation/react-navigation",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-native-stack",
+      "path": "application-engineering/mobile-frameworks/react-navigation-native-stack.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/react-navigation/react-navigation"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/react-navigation/react-navigation",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-stack",
+      "path": "application-engineering/mobile-frameworks/react-navigation-stack.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/react-navigation/react-navigation"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/react-navigation/react-navigation",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:sentry-browser",
+      "path": "infrastructure-ops/observability-telemetry/sentry-browser.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/getsentry/sentry-javascript"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/getsentry/sentry-javascript",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:sentry-react",
+      "path": "infrastructure-ops/observability-telemetry/sentry-react.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/getsentry/sentry-javascript"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/getsentry/sentry-javascript",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:simplewebauthn-browser",
+      "path": "application-engineering/auth-identity/simplewebauthn-browser.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/MasterKale/SimpleWebAuthn"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/MasterKale/SimpleWebAuthn",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:swc-cli",
+      "path": "foundations/build-systems/swc-cli.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/swc-project/pkgs"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/swc-project/pkgs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:temporalio-worker",
+      "path": "data-systems/messaging-pipelines/temporalio-worker.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/temporalio/sdk-typescript"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/temporalio/sdk-typescript",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:testcontainers-postgresql",
+      "path": "quality-security/testing-frameworks/testcontainers-postgresql.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/testcontainers/testcontainers-node"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/testcontainers/testcontainers-node",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:types-express",
+      "path": "quality-security/static-analysis-typing/types-express.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:types-react",
+      "path": "quality-security/static-analysis-typing/types-react.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:types-react-dom",
+      "path": "quality-security/static-analysis-typing/types-react-dom.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:typescript-eslint-eslint-plugin",
+      "path": "quality-security/linting-formatting/typescript-eslint-eslint-plugin.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/typescript-eslint/typescript-eslint"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:typescript-eslint-parser",
+      "path": "quality-security/linting-formatting/typescript-eslint-parser.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/typescript-eslint/typescript-eslint"
+        }
+      ],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:visx-responsive",
+      "path": "application-engineering/frontend-frameworks/visx-responsive.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/airbnb/visx"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/airbnb/visx",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:visx-shape",
+      "path": "application-engineering/frontend-frameworks/visx-shape.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/airbnb/visx"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/airbnb/visx",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:wagmi",
+      "path": "application-engineering/api-protocols/wagmi.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/wevm/wagmi"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/wevm/wagmi",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "resource:aider-polyglot-benchmark",
+      "path": "engineering-resources/curated-datasets-benchmarks/aider-polyglot-benchmark.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/Aider-AI/aider"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/Aider-AI/aider",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:aws-sdk-client-s3",
+      "path": "infrastructure-ops/cloud-hosting/aws-sdk-client-s3.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/aws/aws-sdk-js-v3"
+        }
+      ],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/aws/aws-sdk-js-v3",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:aws-sdk-credential-providers",
+      "path": "infrastructure-ops/cloud-hosting/aws-sdk-credential-providers.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/aws/aws-sdk-js-v3"
+        }
+      ],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/aws/aws-sdk-js-v3",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:aws-sdk-s3-request-presigner",
+      "path": "infrastructure-ops/cloud-hosting/aws-sdk-s3-request-presigner.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/aws/aws-sdk-js-v3"
+        }
+      ],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/aws/aws-sdk-js-v3",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:azure-keyvault-secrets",
+      "path": "infrastructure-ops/cloud-hosting/azure-keyvault-secrets.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/Azure/azure-sdk-for-js"
+        }
+      ],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/Azure/azure-sdk-for-js",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:azure-service-bus",
+      "path": "infrastructure-ops/cloud-hosting/azure-service-bus.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/Azure/azure-sdk-for-js"
+        }
+      ],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/Azure/azure-sdk-for-js",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:google-cloud-storage",
+      "path": "infrastructure-ops/cloud-hosting/google-cloud-storage.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/googleapis/google-cloud-node"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/googleapis/google-cloud-node",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:grpc-proto-loader",
+      "path": "application-engineering/api-protocols/grpc-proto-loader.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/grpc/grpc-node"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/grpc/grpc-node",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:huggingface-transformers",
+      "path": "ai-ml/ai-sdks-frameworks/huggingface-transformers.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/huggingface/transformers"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/huggingface/transformers",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:langchain-openai",
+      "path": "ai-ml/ai-sdks-frameworks/langchain-openai.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/langchain-ai/langchainjs"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/langchain-ai/langchainjs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:launchdarkly-js-client-sdk",
+      "path": "infrastructure-ops/observability-telemetry/launchdarkly-js-client-sdk.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/launchdarkly/js-core"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/launchdarkly/js-core",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:opentelemetry-auto-instrumentations-node",
+      "path": "infrastructure-ops/observability-telemetry/opentelemetry-auto-instrumentations-node.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/open-telemetry/opentelemetry-js-contrib"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/open-telemetry/opentelemetry-js-contrib",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:opentelemetry-instrumentation-http",
+      "path": "infrastructure-ops/observability-telemetry/opentelemetry-instrumentation-http.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/open-telemetry/opentelemetry-js"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/open-telemetry/opentelemetry-js",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:oxlint",
+      "path": "quality-security/linting-formatting/oxlint.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/oxc-project/oxc"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/oxc-project/oxc",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:rollup-pluginutils",
+      "path": "application-engineering/backend-frameworks/rollup-pluginutils.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/rollup/plugins"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/rollup/plugins",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 50,
+    "applied_records": 50,
+    "applied_fields": 50,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 49
+  }
+}

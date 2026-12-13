@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.8 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.0.8", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.0.8", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-11-25"}, {major: "1", status: "unknown", released_at: "2014-12-28"}, {major: "2", status: "unknown", released_at: "2015-03-06"}, {major: "3", status: "unknown", released_at: "2017-05-29"}, {major: "4", status: "current", released_at: "2019-04-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Glob matching for javascript/node.js."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 224,486,324 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/micromatch", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:minimatch documented: Micromatch describes itself as a faster drop-in replacement to minimatch for wildcard and glob matching.", "source_url": "https://github.com/micromatch/micromatch", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms micromatch module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/micromatch","source_tier":"tier2_registry_advisory","version_scope":"4.0.8","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:micromatch: maintainer.name, maintainer.type (source: https://registry.npmjs.org/micromatch).'
+    source_url: https://registry.npmjs.org/micromatch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +59,9 @@ spec:
   package_name: "micromatch"
   install_command: "npm install micromatch"
   module_formats: ["cjs"]
+maintainer:
+  name: jonschlinkert
+  type: unknown
 ---
 
 # micromatch

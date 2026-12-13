@@ -41,8 +41,18 @@ relationships: []
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists tsx version 4.23.15 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/tsx", "source_tier": "tier2_registry_advisory", "version_scope": "4.23.15", "observed_at": "2026-12-12"}
+  - id: ev-002
+    claim: 'Staging draft evidence: registry draft applied to tech:tsx: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/privatenumber/tsx).'
+    source_url: https://github.com/privatenumber/tsx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: privatenumber
+  type: unknown
+  url: https://github.com/privatenumber
 ---
 
 # tsx

@@ -55,6 +55,30 @@ describe("v2.0.0 schema validation", () => {
     expect(res.errors).toEqual([]);
   });
 
+  it("accepts tracked-major status unknown and rejects deprecated", () => {
+    const withUnknown = {
+      ...validV2Mcp,
+      versions: {
+        scheme: "semver",
+        latest_stable: "2.0.0",
+        tracked_majors: [
+          { major: "1", status: "unknown", released_at: "2020-01-01" },
+          { major: "2", status: "current", released_at: "2024-01-01" },
+        ],
+      },
+    };
+    expect(validateResourceV2(withUnknown).valid).toBe(true);
+    const withDeprecated = {
+      ...validV2Mcp,
+      versions: {
+        scheme: "semver",
+        latest_stable: "2.0.0",
+        tracked_majors: [{ major: "1", status: "deprecated" }],
+      },
+    };
+    expect(validateResourceV2(withDeprecated).valid).toBe(false);
+  });
+
   it("rejects invalid kind-specific spec fields", () => {
     const bad = {
       ...validV2Mcp,

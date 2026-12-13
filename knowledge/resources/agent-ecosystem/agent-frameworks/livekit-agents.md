@@ -45,7 +45,13 @@ versions:
   scheme: semver
   latest_stable: "1.9.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-11-14"
+    - major: '1'
+      status: current
+      released_at: "2025-04-10"
 fit:
   use_when:
   - statement: You are building a realtime voice agent that talks over WebRTC with speech-to-text, LLM, and text-to-speech stages.

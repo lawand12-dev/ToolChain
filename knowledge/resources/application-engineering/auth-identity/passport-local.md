@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 1.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-10-23"}, {major: "1", status: "current", released_at: "2014-03-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Local username and password authentication strategy for Passport."
@@ -51,6 +51,12 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/jaredhanson/passport-local/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo License section states The MIT License; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/jaredhanson/passport-local", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms passport-local module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/passport-local","source_tier":"tier2_registry_advisory","version_scope":"1.0.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:passport-local: maintainer.name, maintainer.type (source: https://registry.npmjs.org/passport-local).'
+    source_url: https://registry.npmjs.org/passport-local
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +65,9 @@ spec:
   package_name: "passport-local"
   install_command: "npm install passport-local"
   module_formats: ["cjs"]
+maintainer:
+  name: jaredhanson
+  type: unknown
 ---
 
 # passport-local

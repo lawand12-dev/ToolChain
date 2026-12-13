@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.2.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.2.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-10-12"}, {major: "1", status: "current", released_at: "2017-11-13"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python bindings for the Brotli compression library."
@@ -51,6 +51,12 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/google/brotli/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: README states Brotli is open-sourced under the MIT License; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/google/brotli", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms brotli module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/brotli/json","source_tier":"tier2_registry_advisory","version_scope":"1.2.1","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:brotli: maintainer.name, maintainer.type (source: https://pypi.org/pypi/brotli/json).'
+    source_url: https://pypi.org/pypi/brotli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +65,9 @@ spec:
   package_name: "brotli"
   install_command: "pip install brotli"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: The Brotli Authors
+  type: unknown
 ---
 
 # brotli

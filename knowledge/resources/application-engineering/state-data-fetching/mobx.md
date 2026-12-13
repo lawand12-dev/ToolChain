@@ -47,7 +47,28 @@ versions:
   scheme: "semver"
   latest_stable: "7.1.8"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-02-19"
+    - major: '2'
+      status: unknown
+      released_at: "2016-02-26"
+    - major: '3'
+      status: unknown
+      released_at: "2017-01-09"
+    - major: '4'
+      status: unknown
+      released_at: "2018-03-12"
+    - major: '5'
+      status: unknown
+      released_at: "2018-06-07"
+    - major: '6'
+      status: unknown
+      released_at: "2020-09-30"
+    - major: '7'
+      status: current
+      released_at: "2026-07-30"
 fit:
   use_when:
     - {statement: "Your models are naturally object graphs that should react transparently when mutated through actions.", evidence_ids: ["ev-002"]}
@@ -70,6 +91,12 @@ evidence:
   - {id: "ev-001", claim: "MobX is distributed under the MIT License in the mobxjs/mobx repository on GitHub.", source_url: "https://github.com/mobxjs/mobx/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for MobX describes its purpose, installation, and core APIs at the official site.", source_url: "https://mobx.js.org/getting-started.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms mobx latest stable version 7.1.8 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mobx","source_tier":"tier2_registry_advisory","version_scope":"7.1.8","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mobx: versions.tracked_majors (source: https://registry.npmjs.org/mobx).'
+    source_url: https://registry.npmjs.org/mobx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

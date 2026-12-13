@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.5.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.5.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.5.2", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2017-02-01"}, {major: "2", status: "unknown", released_at: "2017-08-16"}, {major: "3", status: "unknown", released_at: "2019-07-09"}, {major: "4", status: "unknown", released_at: "2021-04-27"}, {major: "5", status: "unknown", released_at: "2021-11-17"}, {major: "6", status: "unknown", released_at: "2023-07-24"}, {major: "7", status: "current", released_at: "2024-09-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Lottie animation rendering for React Native apps."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists lottie-react-native version 7.5.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/lottie-react-native", "source_tier": "tier2_registry_advisory", "version_scope": "7.5.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 2,398,006 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/lottie-react-native", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms lottie-react-native module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lottie-react-native","source_tier":"tier2_registry_advisory","version_scope":"7.5.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lottie-react-native: maintainer.name, maintainer.type (source: https://registry.npmjs.org/lottie-react-native).'
+    source_url: https://registry.npmjs.org/lottie-react-native
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "lottie-react-native"
   install_command: "npm install lottie-react-native"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: airbnbeng
+  type: unknown
 ---
 
 # Lottie React Native

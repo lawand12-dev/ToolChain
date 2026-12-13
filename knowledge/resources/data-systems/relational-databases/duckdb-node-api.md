@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.0.1-r.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.0.1-r.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.0.1-r.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2024-10-23"}, {major: "2", status: "unknown", released_at: "2026-10-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: An API for using DuckDB in Node."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 4,877,736 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@duckdb%2Fnode-api", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:duckdb documented: The repository describes Node bindings to the DuckDB C API plus a friendly API for using DuckDB in Node applications, published as @duckdb/node-api.", "source_url": "https://github.com/duckdb/duckdb-node-neo", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @duckdb/node-api module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40duckdb%2Fnode-api","source_tier":"tier2_registry_advisory","version_scope":"2.0.1-r.1","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:duckdb-node-api: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40duckdb%2Fnode-api).'
+    source_url: https://registry.npmjs.org/%40duckdb%2Fnode-api
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +59,9 @@ spec:
   package_name: "@duckdb/node-api"
   install_command: "npm install @duckdb/node-api"
   module_formats: ["cjs"]
+maintainer:
+  name: duckdb_admin
+  type: unknown
 ---
 
 # @duckdb/node-api

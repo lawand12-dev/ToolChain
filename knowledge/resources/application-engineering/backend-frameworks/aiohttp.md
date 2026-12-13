@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.14.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2013-10-25"
+    - major: '1'
+      status: unknown
+      released_at: "2016-09-16"
+    - major: '2'
+      status: unknown
+      released_at: "2017-03-20"
+    - major: '3'
+      status: current
+      released_at: "2018-02-12"
 fit:
   use_when:
     - {statement: "You need concurrent async HTTP in Python — both client calls and/or a server — built on asyncio.", evidence_ids: ["ev-002"]}
@@ -58,6 +70,12 @@ evidence:
   - {id: "ev-001", claim: "aiohttp is distributed under the Apache License 2.0 in the aio-libs/aiohttp repository LICENSE.txt.", source_url: "https://github.com/aio-libs/aiohttp/blob/master/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official aiohttp README/docs present aiohttp as an async HTTP client/server framework supporting both client and server use on asyncio.", source_url: "https://docs.aiohttp.org/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms aio-libs/aiohttp latest stable version 3.14.5 (accessed 2026-12-12).","source_url":"https://github.com/aio-libs/aiohttp/releases/tag/v3.14.5","source_tier":"tier2_registry_advisory","version_scope":"3.14.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:aiohttp: versions.tracked_majors (source: https://pypi.org/pypi/aiohttp/json).'
+    source_url: https://pypi.org/pypi/aiohttp/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable aiohttp version was not verified in this revision; check the official aiohttp releases/changelog."
   - "Exact Python version floor for the adopted aiohttp release was not pinned in this revision."

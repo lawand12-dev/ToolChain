@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 14.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "14.2.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "14.2.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-05-26"}, {major: "1", status: "unknown", released_at: "2021-01-21"}, {major: "2", status: "unknown", released_at: "2021-02-05"}, {major: "3", status: "unknown", released_at: "2021-04-18"}, {major: "4", status: "unknown", released_at: "2021-08-27"}, {major: "5", status: "unknown", released_at: "2022-04-02"}, {major: "6", status: "unknown", released_at: "2022-08-17"}, {major: "7", status: "unknown", released_at: "2023-01-05"}, {major: "8", status: "unknown", released_at: "2023-08-22"}, {major: "9", status: "unknown", released_at: "2024-01-21"}, {major: "10", status: "unknown", released_at: "2024-04-12"}, {major: "11", status: "unknown", released_at: "2024-10-13"}, {major: "12", status: "unknown", released_at: "2024-11-25"}, {major: "13", status: "unknown", released_at: "2024-12-09"}, {major: "14", status: "current", released_at: "2026-09-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: SimpleWebAuthn server library for WebAuthn registration."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @simplewebauthn/server version 14.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@simplewebauthn%2fserver", "source_tier": "tier2_registry_advisory", "version_scope": "14.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 14,606,347 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@simplewebauthn/server", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @simplewebauthn/server module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40simplewebauthn%2Fserver","source_tier":"tier2_registry_advisory","version_scope":"14.2.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:simplewebauthn-server: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40simplewebauthn%2Fserver).'
+    source_url: https://registry.npmjs.org/%40simplewebauthn%2Fserver
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "@simplewebauthn/server"
   install_command: "npm install @simplewebauthn/server"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: iamkale
+  type: unknown
 ---
 
 # Server

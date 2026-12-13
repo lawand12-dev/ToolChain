@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.14.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.14.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.14.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2022-12-15"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: tiktoken is a fast BPE tokeniser for use with OpenAI's models."
@@ -51,6 +51,12 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/openai/tiktoken/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo states MIT license and calls it 'The open source version of tiktoken'; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/openai/tiktoken", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms tiktoken module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tiktoken/json","source_tier":"tier2_registry_advisory","version_scope":"0.14.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:tiktoken: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/tiktoken/json).'
+    source_url: https://pypi.org/pypi/tiktoken/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +65,9 @@ spec:
   package_name: "tiktoken"
   install_command: "pip install tiktoken"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Shantanu Jain
+  type: unknown
 ---
 
 # tiktoken

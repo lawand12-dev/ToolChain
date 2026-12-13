@@ -17,7 +17,7 @@ external_ids:
   github_repo: "AFLplusplus/AFLplusplus"
 links:
   official_site: "https://aflplus.plus"
-  documentation: null
+  documentation: https://aflplus.plus/docs/
   repository: "https://github.com/AFLplusplus/AFLplusplus"
   changelog: null
   pricing: null
@@ -103,6 +103,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "5.03c"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:aflplusplus: links.documentation (source: https://aflplus.plus/docs/).'
+    source_url: https://aflplus.plus/docs/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable AFL++ version was not pinned in this entry; check GitHub releases before pinning."
   - "Which files fall under Apache-2.0 versus AGPL-3.0-or-later varies inside the tree; check per-file headers before redistributing parts."

@@ -46,7 +46,28 @@ versions:
   scheme: "semver"
   latest_stable: "13.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '7'
+      status: unknown
+      released_at: "2020-12-21"
+    - major: '8'
+      status: unknown
+      released_at: "2022-04-06"
+    - major: '9'
+      status: unknown
+      released_at: "2023-02-27"
+    - major: '10'
+      status: unknown
+      released_at: "2023-10-09"
+    - major: '11'
+      status: unknown
+      released_at: "2024-09-05"
+    - major: '12'
+      status: unknown
+      released_at: "2025-07-13"
+    - major: '13'
+      status: current
+      released_at: "2026-06-02"
 fit:
   use_when:
     - statement: "A JavaScript/TypeScript team wants business-readable acceptance scenarios in Gherkin executed against real code."
@@ -65,6 +86,46 @@ relationships:
     conditions: "Compare Cucumber Gherkin acceptance tests with RSpec BDD-style examples."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:figures
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:is-installed-globally
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:luxon
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:supports-color
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:type-fest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:yup
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -90,6 +151,72 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "13.3.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cucumber: versions.tracked_majors (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: ^15.0.0 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: ^4.3.4 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:figures for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: ^6.0.0 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:is-installed-globally for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: ^1.0.0 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:luxon for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: 3.7.2 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: 7.8.5 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: ^11.0.0 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:type-fest for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: ^5.0.0 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: ^2.2.2 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:yup for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: 1.7.1 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable cucumber-js version was not pinned in this entry; check GitHub releases before pinning."
   - "This entry covers the JavaScript implementation only; other official Cucumber implementations (JVM, Ruby) use separate packages."

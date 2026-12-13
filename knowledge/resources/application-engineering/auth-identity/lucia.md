@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.2.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-08-24"
+    - major: '1'
+      status: unknown
+      released_at: "2023-06-12"
+    - major: '2'
+      status: unknown
+      released_at: "2023-07-26"
+    - major: '3'
+      status: current
+      released_at: "2024-01-27"
 fit:
   use_when:
     - {statement: "You maintain a Lucia v3 app and need its session API while planning migration.", evidence_ids: ["ev-002"]}
@@ -58,6 +70,12 @@ evidence:
   - {id: "ev-001", claim: "The lucia-auth/lucia repository distributes Lucia under MIT terms and records its March 2025 deprecation.", source_url: "https://github.com/lucia-auth/lucia", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Lucia documentation describes a TypeScript auth library abstracting server-side session handling with your database.", source_url: "https://v3.lucia-auth.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms lucia latest stable version 3.2.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lucia","source_tier":"tier2_registry_advisory","version_scope":"3.2.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lucia: versions.tracked_majors (source: https://registry.npmjs.org/lucia).'
+    source_url: https://registry.npmjs.org/lucia
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact migration path from Lucia v3 to the single-file replacement was not pinned per framework here."
   - "Exact final lucia npm version was not pinned in this revision; check the repository."

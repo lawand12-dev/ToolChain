@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 6.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.1.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.1.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-04-13"}, {major: "2", status: "unknown", released_at: "2015-09-21"}, {major: "3", status: "unknown", released_at: "2016-01-08"}, {major: "4", status: "unknown", released_at: "2016-04-13"}, {major: "5", status: "unknown", released_at: "2017-03-07"}, {major: "6", status: "current", released_at: "2020-09-06"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Pure-Python HTTP/2 framing."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists hyperframe version 6.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/hyperframe/json", "source_tier": "tier2_registry_advisory", "version_scope": "6.1.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 205,731,846 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/hyperframe", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms hyperframe module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/hyperframe/json","source_tier":"tier2_registry_advisory","version_scope":"6.1.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hyperframe: versions.tracked_majors (source: https://pypi.org/pypi/hyperframe/json).'
+    source_url: https://pypi.org/pypi/hyperframe/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:hyperframe: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-hyper/hyperframe).'
+    source_url: https://github.com/python-hyper/hyperframe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "hyperframe"
   install_command: "pip install hyperframe"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: python-hyper
+  type: company
+  url: https://github.com/python-hyper
 ---
 
 # hyperframe

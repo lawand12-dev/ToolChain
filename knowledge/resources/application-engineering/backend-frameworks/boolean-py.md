@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2016-04-06"}, {major: "2", status: "unknown", released_at: "2016-05-11"}, {major: "3", status: "unknown", released_at: "2016-12-19"}, {major: "4", status: "unknown", released_at: "2022-05-05"}, {major: "5", status: "current", released_at: "2025-04-03"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Define boolean algebras, create and parse boolean expressions and create custom boolean DSL."
@@ -51,6 +51,12 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-2-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/bastikr/boolean.py/HEAD/LICENSE.txt", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: License section gives SPDX-License-Identifier BSD-2-Clause; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/bastikr/boolean.py", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms boolean-py module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/boolean-py/json","source_tier":"tier2_registry_advisory","version_scope":"5.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:boolean-py: maintainer.name, maintainer.type (source: https://pypi.org/pypi/boolean-py/json).'
+    source_url: https://pypi.org/pypi/boolean-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +65,9 @@ spec:
   package_name: "boolean-py"
   install_command: "pip install boolean-py"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Sebastian Kraemer
+  type: unknown
 ---
 
 # boolean.py

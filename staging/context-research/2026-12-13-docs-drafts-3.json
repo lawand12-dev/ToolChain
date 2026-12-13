@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 3 docs: next targets ranks 25-30 from staging/context-research/2026-12-13-batch2-report.md (tech:current, tech:dedalus-labs, tech:ellipsis, tech:extend, tech:flashdrive, tech:gitnexus), rechecked in generated/catalog.json — links.documentation still null and links.official_site present for all 6. One Context.dev web-search per target (responseMode=compact, numResults=3, includeDomains=[official domain], query '<name> official documentation site:<official domain>'). Accept only https URLs on the official_site domain/subdomain distinct from official_site/repository; confidence high only for direct official docs pages. No web-scrapes spent on docs in this batch. requests_used counts confirmed returned requests in this file (6 search).",
+  "requests_used": 6,
+  "drafts": [
+    {
+      "record_id": "tech:dedalus-labs",
+      "documentation_url_draft": "https://docs.dedaluslabs.ai/",
+      "source_url": "https://docs.dedaluslabs.ai/",
+      "confidence": "high",
+      "review_note": "Search result #1 on docs subdomain of dedaluslabs.ai; title 'Dedalus Labs', description 'Dedalus gives AI agents a persistent environment to run code... Start with Dedalus Machines, then use the CLI, SDKs, or HTTP API'. Distinct from official_site https://www.dedaluslabs.ai. Request f7cba2fe-ec58-4ef0-ba97-eb0d2f3098f2."
+    },
+    {
+      "record_id": "tech:ellipsis",
+      "documentation_url_draft": "https://www.ellipsis.dev/docs",
+      "source_url": "https://www.ellipsis.dev/docs",
+      "confidence": "high",
+      "review_note": "Search result #1 on official domain path /docs; title 'What is Ellipsis? | Ellipsis Docs'. Distinct from official_site https://ellipsis.dev. Request c699fe9e-66f1-4c07-866d-3888f61a7e88."
+    },
+    {
+      "record_id": "tech:extend",
+      "documentation_url_draft": "https://docs.extend.ai/",
+      "source_url": "https://docs.extend.ai/",
+      "confidence": "high",
+      "review_note": "Search result #2, docs subdomain root 'Developer Guides, API Reference & SDKs | Extend Documentation'. Result #1 (https://docs.extend.ai/overview.md) is the .md rendering of the same docs; the root is the canonical landing. Distinct from official_site https://extend.ai. Request 2a8eaeef-52b4-43ad-8375-b64d1a97e54a."
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:current",
+      "reason": "Only result on joincurrent.io is the homepage itself (https://joincurrent.io/, == official_site). No distinct documentation page returned; rejected rather than duplicating official_site under the documentation label. Request d8c1ac9e-7a68-4176-846e-a1c5fcc38e7d."
+    },
+    {
+      "record_id": "tech:flashdrive",
+      "reason": "Top 3 results on flashdrive.com are the homepage (== official_site), /roadmap/, and /pricing/ — no documentation page. Rejected. Request ad7efea4-2e85-4441-a9a7-7012e2adaea0."
+    },
+    {
+      "record_id": "tech:gitnexus",
+      "reason": "Top 3 results restricted to akonlabs.com are the homepage (== official_site), /nexus-agent (product page), and app.akonlabs.com (the product app, title 'GitNexus') — none is a documentation site. Rejected rather than drafting a marketing/app URL as documentation. Request 59c0daf6-856a-4116-9ca2-88b6dc7f83c7."
+    }
+  ]
+}

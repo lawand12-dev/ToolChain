@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@octokit/plugin-paginate-rest", github_repo: "octokit/plugin-paginate-rest"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/octokit/plugin-paginate-rest.js#readme
   repository: "https://github.com/octokit/plugin-paginate-rest"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 16.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "16.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "16.0.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2019-11-03"}, {major: "2", status: "unknown", released_at: "2020-02-01"}, {major: "3", status: "unknown", released_at: "2022-07-08"}, {major: "4", status: "unknown", released_at: "2022-08-15"}, {major: "5", status: "unknown", released_at: "2022-10-13"}, {major: "6", status: "unknown", released_at: "2023-01-20"}, {major: "7", status: "unknown", released_at: "2023-06-03"}, {major: "8", status: "unknown", released_at: "2023-07-10"}, {major: "9", status: "unknown", released_at: "2023-09-23"}, {major: "10", status: "unknown", released_at: "2024-03-04"}, {major: "11", status: "unknown", released_at: "2024-04-06"}, {major: "12", status: "unknown", released_at: "2025-04-10"}, {major: "13", status: "unknown", released_at: "2025-05-20"}, {major: "14", status: "unknown", released_at: "2025-10-31"}, {major: "15", status: "unknown", released_at: "2026-08-01"}, {major: "16", status: "current", released_at: "2026-09-28"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Octokit plugin to paginate REST API endpoint responses."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 54,402,080 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@octokit/plugin-paginate-rest", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:octokit-core documented: The paginate plugin adds an octokit.paginate() method accepting the same parameters as octokit.request on an Octokit client.", "source_url": "https://github.com/octokit/plugin-paginate-rest.js", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @octokit/plugin-paginate-rest module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40octokit%2Fplugin-paginate-rest","source_tier":"tier2_registry_advisory","version_scope":"16.0.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:octokit-plugin-paginate-rest: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40octokit%2Fplugin-paginate-rest).'
+    source_url: https://registry.npmjs.org/%40octokit%2Fplugin-paginate-rest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "@octokit/plugin-paginate-rest"
   install_command: "npm install @octokit/plugin-paginate-rest"
   module_formats: ["esm"]
+maintainer:
+  name: octokitbot
+  type: unknown
 ---
 
 # @octokit/plugin-paginate-rest

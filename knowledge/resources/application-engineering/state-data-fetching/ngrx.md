@@ -48,6 +48,10 @@ fit:
 relationships:
   - {target_id: "tech:angular", relation: "works_with", status: "verified", conditions: "NgRx store/effects integrate with Angular applications and dependency injection.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:rxjs", relation: "requires", status: "verified", conditions: "NgRx is built on RxJS observables for actions, effects, and selectors.", evidence_ids: ["ev-002"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -60,6 +64,12 @@ evidence:
   - {"id":"ev-003","claim":"npm registry confirms @ngrx/store latest stable version 22.0.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@ngrx%2fstore","source_tier":"tier2_registry_advisory","version_scope":"22.0.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (22) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40ngrx%2Fstore", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (22) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40ngrx%2Fstore", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:ngrx: npm registry dependencies of @ngrx/store@22.0.1: ^2.0.0 (source: https://registry.npmjs.org/%40ngrx%2Fstore).'
+    source_url: https://registry.npmjs.org/%40ngrx%2Fstore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official NgRx releases."
 spec:

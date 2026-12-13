@@ -41,7 +41,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 0.9.1
   lts: null
   tracked_majors: []
 fit:
@@ -68,6 +68,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "SQLx GitHub repository publishes SQLx under Apache-2.0 and MIT license files.", source_url: "https://github.com/launchbadge/sqlx", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official SQLx documentation covers compile-time checked queries, pools, transactions, and database drivers.", source_url: "https://docs.rs/sqlx/latest/sqlx/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:sqlx: versions.latest_stable (source: https://crates.io/api/v1/crates/sqlx).'
+    source_url: https://crates.io/api/v1/crates/sqlx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "SQLx offline-mode datasets and driver feature parity were not verified in this record."

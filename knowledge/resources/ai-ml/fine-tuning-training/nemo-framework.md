@@ -47,7 +47,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-09-19"
+    - major: '1'
+      status: unknown
+      released_at: "2021-06-03"
+    - major: '2'
+      status: unknown
+      released_at: "2024-11-14"
+    - major: '3'
+      status: current
+      released_at: "2026-08-07"
 fit:
   use_when:
     - {"statement": "You are training or fine-tuning large LLMs/multimodal models on multi-GPU NVIDIA clusters at scale.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +82,12 @@ evidence:
   - {"id": "ev-001", "claim": "The NVIDIA/NeMo repository is Apache-2.0 licensed and presents NeMo for large-scale model training.", "source_url": "https://github.com/NVIDIA/NeMo", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NVIDIA NeMo Framework documentation covers its training collections and deployment workflows.", "source_url": "https://docs.nvidia.com/nemo-framework/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms nemo_toolkit latest stable version 3.0.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nemo_toolkit/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:nemo-framework: versions.tracked_majors (source: https://pypi.org/pypi/nemo_toolkit/json).'
+    source_url: https://pypi.org/pypi/nemo_toolkit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Collection APIs (LLM, ASR, vision) and container pins move across releases; pin nemo_toolkit with its NVIDIA container version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

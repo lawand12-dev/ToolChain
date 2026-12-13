@@ -56,7 +56,22 @@ versions:
   scheme: semver
   latest_stable: "4.9.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-03-23"
+    - major: '1'
+      status: unknown
+      released_at: "2024-10-31"
+    - major: '2'
+      status: unknown
+      released_at: "2024-12-24"
+    - major: '3'
+      status: unknown
+      released_at: "2025-12-31"
+    - major: '4'
+      status: current
+      released_at: "2026-01-30"
 fit:
   use_when:
   - statement: You want to prototype Python multi-agent workflows quickly from agent/task definitions or a CLI.

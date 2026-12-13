@@ -27,7 +27,7 @@ platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Official server SDK for the Braintree gateway (a PayPal service); hosted processing terms govern transactions."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.41.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.41.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-05-01"}, {major: "1", status: "unknown", released_at: "2012-02-10"}, {major: "2", status: "unknown", released_at: "2017-02-09"}, {major: "3", status: "current", released_at: "2020-09-15"}]}
 fit:
   use_when:
     - {statement: "Checkouts that want Drop-in/Hosted Fields plus PayPal, Venmo, and Apple Pay acceptance behind one gateway tokenization flow.", evidence_ids: ["ev-002"]}
@@ -40,6 +40,10 @@ fit:
 relationships:
   - {target_id: "tech:stripe-node", relation: "alternative_to", status: "conditional", conditions: "Both process online payments from Node; Braintree is strongest when PayPal/Venmo/Apple Pay wallet acceptance is required through Drop-in.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nodejs", relation: "works_with", status: "verified", conditions: "The Braintree Node SDK runs in Node.js server applications to tokenize-adjacent flows and create transactions.", evidence_ids: ["ev-002"]}
+  - target_id: tech:xml2js
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -50,6 +54,18 @@ evidence:
   - {id: "ev-001", claim: "The braintree/braintree_node repository is the official Braintree Node.js library for server-side payment processing.", source_url: "https://github.com/braintree/braintree_node", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Braintree official developer docs describe Drop-in/Hosted Fields tokenization, transactions, webhooks, and sandbox testing.", source_url: "https://developer.paypal.com/braintree/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms braintree latest stable version 3.41.1 and license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/braintree","source_tier":"tier2_registry_advisory","version_scope":"3.41.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:braintree: versions.tracked_majors (source: https://registry.npmjs.org/braintree).'
+    source_url: https://registry.npmjs.org/braintree
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:xml2js for tech:braintree: npm registry dependencies of braintree@3.41.1: 0.5.0 (source: https://registry.npmjs.org/braintree).'
+    source_url: https://registry.npmjs.org/braintree
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact SDK licence text in the repository was not pinned in this revision; hosted Braintree terms govern processing."
   - "Current per-transaction and gateway fee schedules were not pinned; verify on the official Braintree site."

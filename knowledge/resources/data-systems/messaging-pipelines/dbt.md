@@ -42,7 +42,13 @@ versions:
   scheme: semver
   latest_stable: "2.0.15"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-03-21"
+    - major: '1'
+      status: current
+      released_at: "2021-12-03"
 fit:
   use_when:
     - {statement: "Analytics logic belongs in version-controlled SQL models tested and deployed like application code.", evidence_ids: ["ev-002"]}
@@ -67,6 +73,12 @@ evidence:
   - {id: ev-001, claim: "dbt Core GitHub repository publishes dbt Core under the Apache License 2.0.", source_url: "https://github.com/dbt-labs/dbt-core", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official dbt documentation describes models, refs, tests, documentation, and adapters for warehouse transformations.", source_url: "https://docs.getdbt.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms dbt-labs/dbt-core latest stable version 2.0.15 (accessed 2026-12-12).","source_url":"https://github.com/dbt-labs/dbt-core/releases/tag/v2.0.15","source_tier":"tier2_registry_advisory","version_scope":"2.0.15","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dbt: versions.tracked_majors (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "dbt Cloud pricing and edition feature boundaries were not verified in this record."

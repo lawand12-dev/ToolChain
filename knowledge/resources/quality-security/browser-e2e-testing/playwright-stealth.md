@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.0.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.0.3", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2020-12-22"}, {major: "2", status: "current", released_at: "2025-06-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Make your playwright instance stealthy."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists playwright-stealth version 2.0.3 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/playwright-stealth/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 3,291,353 PyPI downloads last month (pypistats.org); named in 2026 web-scraping library roundups (pythonguides.com, webscraping.ai).", "source_url": "https://pypistats.org/packages/playwright-stealth", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms playwright-stealth module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/playwright-stealth/json","source_tier":"tier2_registry_advisory","version_scope":"2.0.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:playwright-stealth: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/playwright-stealth/json).'
+    source_url: https://pypi.org/pypi/playwright-stealth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "playwright-stealth"
   install_command: "pip install playwright-stealth"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Mattwmaster58
+  type: unknown
 ---
 
 # playwright-stealth

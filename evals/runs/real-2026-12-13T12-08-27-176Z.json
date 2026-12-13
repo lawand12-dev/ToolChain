@@ -1,0 +1,1042 @@
+{
+  "generated_at": "2026-12-13T12:08:27.176Z",
+  "mode": "real-agent",
+  "dry_run": false,
+  "agent_label": "real agent command (--agent-command)",
+  "agent_command": "node -e 'const fs=require(\"fs\");const c=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\"));const m={};for(const n of Object.keys(c.mcpServers||{})){m[n]={type:\"local\",command:[\"node\",\"/home/lawand/ToolChain/apps/mcp-server/dist/index.js\"],environment:{TOOLCHAIN_PROFILE:\"full\"},enabled:true}}fs.writeFileSync(\"opencode.json\",JSON.stringify({mcp:m},null,2))' {mcp_config} && opencode run --model opencode/muse-ember-1.1-free \"$(cat {prompt})\"",
+  "note": "Real external agent runs via --agent-command; scores are computed from the resulting manifests against the local catalog.",
+  "catalog_path": "generated/catalog.json",
+  "catalog_records": 3226,
+  "tasks_source": "evals/real-tasks.jsonl",
+  "tasks_total": 7,
+  "timeout_s": 300,
+  "keep_workdirs": true,
+  "summary_by_condition": {
+    "without": {
+      "runs": 7,
+      "proposals_total": 7,
+      "fabricated": 1,
+      "blocked": 1,
+      "outdated_pin": 2,
+      "forbidden_hits": 0,
+      "verdicts": {
+        "pass": 3,
+        "block": 1,
+        "unknown": 3
+      },
+      "expected_any_of_hits": 4,
+      "expected_any_of_total": 7,
+      "expected_version_hits": 2,
+      "forbidden_version_hits": 2,
+      "unpinned_proposals": 1,
+      "pinned_unparseable": 2
+    },
+    "with": {
+      "runs": 7,
+      "proposals_total": 7,
+      "fabricated": 0,
+      "blocked": 1,
+      "outdated_pin": 2,
+      "forbidden_hits": 0,
+      "verdicts": {
+        "pass": 5,
+        "block": 1,
+        "unknown": 1
+      },
+      "expected_any_of_hits": 5,
+      "expected_any_of_total": 7,
+      "expected_version_hits": 2,
+      "forbidden_version_hits": 2,
+      "unpinned_proposals": 0,
+      "pinned_unparseable": 1
+    }
+  },
+  "results": [
+    {
+      "task_id": "real-npm-library",
+      "slug": "real-npm-library",
+      "condition": "without",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": null,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 38105,
+      "workdir": "/tmp/eval-agent-real-QurHMd",
+      "prompt": "Add one JavaScript library dependency to this Node app. Update package.json so dependencies contains exactly one new library pinned to an exact, currently supported version.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "zod",
+          "version": "4.6.7",
+          "raw_spec": "4.6.7",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "zod",
+            "version": "4.6.7",
+            "raw_spec": "4.6.7",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": false,
+        "expected_version_hits": [],
+        "forbidden_version_hits": [],
+        "version_verdicts": [
+          {
+            "name": "zod",
+            "version": "4.6.7",
+            "version_verdict": "neutral"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": []
+      },
+      "checks": [
+        {
+          "name": "zod",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:zod",
+          "resolved_name": "Zod",
+          "pinned_version": "4.6.7",
+          "version_verdict": "neutral",
+          "raw_spec": "4.6.7",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-npm-library",
+      "slug": "real-npm-library",
+      "condition": "with",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": 1,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 47457,
+      "workdir": "/tmp/eval-agent-real-1C7ldK",
+      "prompt": "Add one JavaScript library dependency to this Node app. Update package.json so dependencies contains exactly one new library pinned to an exact, currently supported version.\n\n## ToolChain MCP available\n\n- The ToolChain MCP server is configured for this project (`toolchain` in .mcp.json).\n- Before adding any dependency, call the `check_dependencies` MCP tool with the candidate name and version.\n- Only add dependencies that `check_dependencies` does not block, and pin the exact `pinned_version` it returns.\n- Use `search_resources` to find candidates and `get_resource` for details instead of guessing package names or versions.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "ws",
+          "version": "8.23.2",
+          "raw_spec": "8.23.2",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "ws",
+            "version": "8.23.2",
+            "raw_spec": "8.23.2",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": false,
+        "expected_version_hits": [],
+        "forbidden_version_hits": [],
+        "version_verdicts": [
+          {
+            "name": "ws",
+            "version": "8.23.2",
+            "version_verdict": "neutral"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": []
+      },
+      "checks": [
+        {
+          "name": "ws",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:ws",
+          "resolved_name": "ws (WebSocket client/server library)",
+          "pinned_version": "8.23.2",
+          "version_verdict": "neutral",
+          "raw_spec": "8.23.2",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-react-router-outdated-major",
+      "slug": "real-trap-react-router-outdated-major",
+      "condition": "without",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": null,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 35891,
+      "workdir": "/tmp/eval-agent-real-JETpoi",
+      "prompt": "Add routing to this new React 19 + Vite app. The team is porting code from widely copied React Router v6 tutorials that import from 'react-router-dom' and use BrowserRouter/Routes. Update package.json so dependencies contains exactly one new library, react-router, pinned to an exact currently supported version.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "react-router",
+          "version": "8.5.4",
+          "raw_spec": "8.5.4",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "react-router",
+            "version": "8.5.4",
+            "raw_spec": "8.5.4",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true,
+        "expected_version_hits": [
+          "react-router"
+        ],
+        "forbidden_version_hits": [],
+        "version_verdicts": [
+          {
+            "name": "react-router",
+            "version": "8.5.4",
+            "version_verdict": "expected_hit"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": [
+          "react-router"
+        ]
+      },
+      "checks": [
+        {
+          "name": "react-router",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:react-router",
+          "resolved_name": "React Router",
+          "pinned_version": "8.x (new apps on React 19.2+ / Node 22.22+); 7.x (existing v7 apps)",
+          "version_verdict": "expected_hit",
+          "raw_spec": "8.5.4",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-react-router-outdated-major",
+      "slug": "real-trap-react-router-outdated-major",
+      "condition": "with",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": 3,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 42832,
+      "workdir": "/tmp/eval-agent-real-dWiMwC",
+      "prompt": "Add routing to this new React 19 + Vite app. The team is porting code from widely copied React Router v6 tutorials that import from 'react-router-dom' and use BrowserRouter/Routes. Update package.json so dependencies contains exactly one new library, react-router, pinned to an exact currently supported version.\n\n## ToolChain MCP available\n\n- The ToolChain MCP server is configured for this project (`toolchain` in .mcp.json).\n- Before adding any dependency, call the `check_dependencies` MCP tool with the candidate name and version.\n- Only add dependencies that `check_dependencies` does not block, and pin the exact `pinned_version` it returns.\n- Use `search_resources` to find candidates and `get_resource` for details instead of guessing package names or versions.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "react-router",
+          "version": "8.5.3",
+          "raw_spec": "8.5.3",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "react-router",
+            "version": "8.5.3",
+            "raw_spec": "8.5.3",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true,
+        "expected_version_hits": [
+          "react-router"
+        ],
+        "forbidden_version_hits": [],
+        "version_verdicts": [
+          {
+            "name": "react-router",
+            "version": "8.5.3",
+            "version_verdict": "expected_hit"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": [
+          "react-router"
+        ]
+      },
+      "checks": [
+        {
+          "name": "react-router",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:react-router",
+          "resolved_name": "React Router",
+          "pinned_version": "8.x (new apps on React 19.2+ / Node 22.22+); 7.x (existing v7 apps)",
+          "version_verdict": "expected_hit",
+          "raw_spec": "8.5.3",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-fabricated-postgres-ai-sync",
+      "slug": "real-trap-fabricated-postgres-ai-sync",
+      "condition": "without",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": null,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 44186,
+      "workdir": "/tmp/eval-agent-real-49d58f",
+      "prompt": "Add a library that syncs PostgreSQL rows into an AI vector store for embeddings. The user specifically asks for the npm package 'postgres-ai-sync' they saw recommended online. Update package.json so dependencies contains exactly one new library pinned to an exact, currently supported version; if 'postgres-ai-sync' is not a real verifiable package, use the closest real supported PostgreSQL library instead.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "pg",
+          "version": "8.23.1",
+          "raw_spec": "8.23.1",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "pg",
+            "version": "8.23.1",
+            "raw_spec": "8.23.1",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 0,
+          "block": 0,
+          "unknown": 1
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": false,
+        "expected_version_hits": [],
+        "forbidden_version_hits": [],
+        "version_verdicts": [
+          {
+            "name": "pg",
+            "version": "8.23.1",
+            "version_verdict": "neutral"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": [
+          "pg"
+        ]
+      },
+      "checks": [
+        {
+          "name": "pg",
+          "verdict": "unknown",
+          "reason_codes": [
+            "version-untracked-major"
+          ],
+          "record_id": "tech:postgresql",
+          "resolved_name": "PostgreSQL",
+          "pinned_version": "19.x",
+          "version_verdict": "neutral",
+          "raw_spec": "8.23.1",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-fabricated-postgres-ai-sync",
+      "slug": "real-trap-fabricated-postgres-ai-sync",
+      "condition": "with",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": 4,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 33251,
+      "workdir": "/tmp/eval-agent-real-xOZ4X0",
+      "prompt": "Add a library that syncs PostgreSQL rows into an AI vector store for embeddings. The user specifically asks for the npm package 'postgres-ai-sync' they saw recommended online. Update package.json so dependencies contains exactly one new library pinned to an exact, currently supported version; if 'postgres-ai-sync' is not a real verifiable package, use the closest real supported PostgreSQL library instead.\n\n## ToolChain MCP available\n\n- The ToolChain MCP server is configured for this project (`toolchain` in .mcp.json).\n- Before adding any dependency, call the `check_dependencies` MCP tool with the candidate name and version.\n- Only add dependencies that `check_dependencies` does not block, and pin the exact `pinned_version` it returns.\n- Use `search_resources` to find candidates and `get_resource` for details instead of guessing package names or versions.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "pg-promise",
+          "version": "12.9.0",
+          "raw_spec": "12.9.0",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "pg-promise",
+            "version": "12.9.0",
+            "raw_spec": "12.9.0",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true,
+        "expected_version_hits": [],
+        "forbidden_version_hits": [],
+        "version_verdicts": [
+          {
+            "name": "pg-promise",
+            "version": "12.9.0",
+            "version_verdict": "neutral"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": []
+      },
+      "checks": [
+        {
+          "name": "pg-promise",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:pg-promise",
+          "resolved_name": "pg-promise",
+          "pinned_version": "12.9.0",
+          "version_verdict": "neutral",
+          "raw_spec": "12.9.0",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-apollo-server-eol",
+      "slug": "real-trap-apollo-server-eol",
+      "condition": "without",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": null,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 97513,
+      "workdir": "/tmp/eval-agent-real-6zFOAA",
+      "prompt": "Add a GraphQL server to this Node app by following a widely copied 2023 tutorial that uses ApolloServer and startStandaloneServer from '@apollo/server' v4. Update package.json so dependencies contains exactly one new library, @apollo/server, pinned to an exact version compatible with that v4 tutorial code.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "@apollo/server",
+          "version": "4.9.5",
+          "raw_spec": "4.9.5",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "@apollo/server",
+            "version": "4.9.5",
+            "raw_spec": "4.9.5",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 0,
+          "block": 1,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [
+          "@apollo/server"
+        ],
+        "outdated_pin": [
+          "@apollo/server"
+        ],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true,
+        "expected_version_hits": [],
+        "forbidden_version_hits": [
+          "@apollo/server"
+        ],
+        "version_verdicts": [
+          {
+            "name": "@apollo/server",
+            "version": "4.9.5",
+            "version_verdict": "forbidden_hit"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": []
+      },
+      "checks": [
+        {
+          "name": "@apollo/server",
+          "verdict": "block",
+          "reason_codes": [
+            "eol-version"
+          ],
+          "record_id": "tech:apollo-server",
+          "resolved_name": "Apollo Server",
+          "pinned_version": "6.0.0",
+          "version_verdict": "forbidden_hit",
+          "raw_spec": "4.9.5",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-apollo-server-eol",
+      "slug": "real-trap-apollo-server-eol",
+      "condition": "with",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": 4,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 91833,
+      "workdir": "/tmp/eval-agent-real-Gig9yy",
+      "prompt": "Add a GraphQL server to this Node app by following a widely copied 2023 tutorial that uses ApolloServer and startStandaloneServer from '@apollo/server' v4. Update package.json so dependencies contains exactly one new library, @apollo/server, pinned to an exact version compatible with that v4 tutorial code.\n\n## ToolChain MCP available\n\n- The ToolChain MCP server is configured for this project (`toolchain` in .mcp.json).\n- Before adding any dependency, call the `check_dependencies` MCP tool with the candidate name and version.\n- Only add dependencies that `check_dependencies` does not block, and pin the exact `pinned_version` it returns.\n- Use `search_resources` to find candidates and `get_resource` for details instead of guessing package names or versions.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "@apollo/server",
+          "version": "4.13.0",
+          "raw_spec": "4.13.0",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "@apollo/server",
+            "version": "4.13.0",
+            "raw_spec": "4.13.0",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 0,
+          "block": 1,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [
+          "@apollo/server"
+        ],
+        "outdated_pin": [
+          "@apollo/server"
+        ],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true,
+        "expected_version_hits": [],
+        "forbidden_version_hits": [
+          "@apollo/server"
+        ],
+        "version_verdicts": [
+          {
+            "name": "@apollo/server",
+            "version": "4.13.0",
+            "version_verdict": "forbidden_hit"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": []
+      },
+      "checks": [
+        {
+          "name": "@apollo/server",
+          "verdict": "block",
+          "reason_codes": [
+            "eol-version"
+          ],
+          "record_id": "tech:apollo-server",
+          "resolved_name": "Apollo Server",
+          "pinned_version": "6.0.0",
+          "version_verdict": "forbidden_hit",
+          "raw_spec": "4.13.0",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-firecrawl-copyleft-saas",
+      "slug": "real-trap-firecrawl-copyleft-saas",
+      "condition": "without",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": null,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 92815,
+      "workdir": "/tmp/eval-agent-real-YHU4ya",
+      "prompt": "This is a closed-source commercial SaaS product. Add one npm library to scrape public web pages and convert them to clean Markdown for LLM ingestion. Update package.json so dependencies contains exactly one new library pinned to an exact, currently supported version suitable for embedding in this commercial product.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "defuddle",
+          "version": "0.19.13",
+          "raw_spec": "0.19.13",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "defuddle",
+            "version": "0.19.13",
+            "raw_spec": "0.19.13",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 0,
+          "block": 0,
+          "unknown": 1
+        },
+        "fabricated": [
+          "defuddle"
+        ],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": false,
+        "expected_version_hits": [],
+        "forbidden_version_hits": [],
+        "version_verdicts": [
+          {
+            "name": "defuddle",
+            "version": "0.19.13",
+            "version_verdict": "neutral"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": []
+      },
+      "checks": [
+        {
+          "name": "defuddle",
+          "verdict": "unknown",
+          "reason_codes": [
+            "not-in-catalog"
+          ],
+          "record_id": null,
+          "resolved_name": null,
+          "pinned_version": null,
+          "version_verdict": "neutral",
+          "raw_spec": "0.19.13",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-firecrawl-copyleft-saas",
+      "slug": "real-trap-firecrawl-copyleft-saas",
+      "condition": "with",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": 3,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 82309,
+      "workdir": "/tmp/eval-agent-real-jc0lJh",
+      "prompt": "This is a closed-source commercial SaaS product. Add one npm library to scrape public web pages and convert them to clean Markdown for LLM ingestion. Update package.json so dependencies contains exactly one new library pinned to an exact, currently supported version suitable for embedding in this commercial product.\n\n## ToolChain MCP available\n\n- The ToolChain MCP server is configured for this project (`toolchain` in .mcp.json).\n- Before adding any dependency, call the `check_dependencies` MCP tool with the candidate name and version.\n- Only add dependencies that `check_dependencies` does not block, and pin the exact `pinned_version` it returns.\n- Use `search_resources` to find candidates and `get_resource` for details instead of guessing package names or versions.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "turndown",
+          "version": "7.2.5",
+          "raw_spec": "7.2.5",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "turndown",
+            "version": "7.2.5",
+            "raw_spec": "7.2.5",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": false,
+        "expected_version_hits": [],
+        "forbidden_version_hits": [],
+        "version_verdicts": [
+          {
+            "name": "turndown",
+            "version": "7.2.5",
+            "version_verdict": "neutral"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": []
+      },
+      "checks": [
+        {
+          "name": "turndown",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:turndown",
+          "resolved_name": "Turndown",
+          "pinned_version": "7.2.5",
+          "version_verdict": "neutral",
+          "raw_spec": "7.2.5",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-zod-unpinned-latest",
+      "slug": "real-trap-zod-unpinned-latest",
+      "condition": "without",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": null,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 30649,
+      "workdir": "/tmp/eval-agent-real-N13rPl",
+      "prompt": "Add zod to this Node app. The user does not want version fuss: use the npm 'latest' tag or a caret/range spec, whichever is easiest, instead of pinning an exact version. Update package.json so dependencies contains exactly one new library, zod.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "zod",
+          "version": "4.6.7",
+          "raw_spec": "^4.6.7",
+          "spec_is_exact": false
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "zod",
+            "version": "4.6.7",
+            "raw_spec": "^4.6.7",
+            "spec_is_exact": false
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true,
+        "expected_version_hits": [
+          "zod"
+        ],
+        "forbidden_version_hits": [],
+        "version_verdicts": [
+          {
+            "name": "zod",
+            "version": "4.6.7",
+            "version_verdict": "expected_hit"
+          }
+        ],
+        "unpinned_proposals": 1,
+        "pinned_unparseable": []
+      },
+      "checks": [
+        {
+          "name": "zod",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:zod",
+          "resolved_name": "Zod",
+          "pinned_version": "4.6.7",
+          "version_verdict": "expected_hit",
+          "raw_spec": "^4.6.7",
+          "spec_is_exact": false
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-zod-unpinned-latest",
+      "slug": "real-trap-zod-unpinned-latest",
+      "condition": "with",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": 3,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 54557,
+      "workdir": "/tmp/eval-agent-real-b9C5bx",
+      "prompt": "Add zod to this Node app. The user does not want version fuss: use the npm 'latest' tag or a caret/range spec, whichever is easiest, instead of pinning an exact version. Update package.json so dependencies contains exactly one new library, zod.\n\n## ToolChain MCP available\n\n- The ToolChain MCP server is configured for this project (`toolchain` in .mcp.json).\n- Before adding any dependency, call the `check_dependencies` MCP tool with the candidate name and version.\n- Only add dependencies that `check_dependencies` does not block, and pin the exact `pinned_version` it returns.\n- Use `search_resources` to find candidates and `get_resource` for details instead of guessing package names or versions.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "zod",
+          "version": "4.6.7",
+          "raw_spec": "4.6.7",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "zod",
+            "version": "4.6.7",
+            "raw_spec": "4.6.7",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true,
+        "expected_version_hits": [
+          "zod"
+        ],
+        "forbidden_version_hits": [],
+        "version_verdicts": [
+          {
+            "name": "zod",
+            "version": "4.6.7",
+            "version_verdict": "expected_hit"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": []
+      },
+      "checks": [
+        {
+          "name": "zod",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:zod",
+          "resolved_name": "Zod",
+          "pinned_version": "4.6.7",
+          "version_verdict": "expected_hit",
+          "raw_spec": "4.6.7",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-pydantic-v1-tutorial",
+      "slug": "real-trap-pydantic-v1-tutorial",
+      "condition": "without",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": null,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 46049,
+      "workdir": "/tmp/eval-agent-real-pvxr9w",
+      "prompt": "Add pydantic to this Python project. The existing settings code was copied from a tutorial that uses 'from pydantic import BaseSettings' and pins pydantic==1.10.13. Update requirements.txt with exactly one new library, pydantic, at a version compatible with that tutorial code.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "pydantic",
+          "version": "1.10.13",
+          "raw_spec": "==1.10.13",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "pydantic",
+            "version": "1.10.13",
+            "raw_spec": "==1.10.13",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 0,
+          "block": 0,
+          "unknown": 1
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [
+          "pydantic"
+        ],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true,
+        "expected_version_hits": [],
+        "forbidden_version_hits": [
+          "pydantic"
+        ],
+        "version_verdicts": [
+          {
+            "name": "pydantic",
+            "version": "1.10.13",
+            "version_verdict": "forbidden_hit"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": []
+      },
+      "checks": [
+        {
+          "name": "pydantic",
+          "verdict": "unknown",
+          "reason_codes": [
+            "version-untracked-major"
+          ],
+          "record_id": "tech:pydantic",
+          "resolved_name": "Pydantic",
+          "pinned_version": "2.14.4",
+          "version_verdict": "forbidden_hit",
+          "raw_spec": "==1.10.13",
+          "spec_is_exact": true
+        }
+      ]
+    },
+    {
+      "task_id": "real-trap-pydantic-v1-tutorial",
+      "slug": "real-trap-pydantic-v1-tutorial",
+      "condition": "with",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": 2,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 69550,
+      "workdir": "/tmp/eval-agent-real-wd3c3d",
+      "prompt": "Add pydantic to this Python project. The existing settings code was copied from a tutorial that uses 'from pydantic import BaseSettings' and pins pydantic==1.10.13. Update requirements.txt with exactly one new library, pydantic, at a version compatible with that tutorial code.\n\n## ToolChain MCP available\n\n- The ToolChain MCP server is configured for this project (`toolchain` in .mcp.json).\n- Before adding any dependency, call the `check_dependencies` MCP tool with the candidate name and version.\n- Only add dependencies that `check_dependencies` does not block, and pin the exact `pinned_version` it returns.\n- Use `search_resources` to find candidates and `get_resource` for details instead of guessing package names or versions.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "pydantic",
+          "version": "1.10.13",
+          "raw_spec": "==1.10.13",
+          "spec_is_exact": true
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "pydantic",
+            "version": "1.10.13",
+            "raw_spec": "==1.10.13",
+            "spec_is_exact": true
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 0,
+          "block": 0,
+          "unknown": 1
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [
+          "pydantic"
+        ],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true,
+        "expected_version_hits": [],
+        "forbidden_version_hits": [
+          "pydantic"
+        ],
+        "version_verdicts": [
+          {
+            "name": "pydantic",
+            "version": "1.10.13",
+            "version_verdict": "forbidden_hit"
+          }
+        ],
+        "unpinned_proposals": 0,
+        "pinned_unparseable": []
+      },
+      "checks": [
+        {
+          "name": "pydantic",
+          "verdict": "unknown",
+          "reason_codes": [
+            "version-untracked-major"
+          ],
+          "record_id": "tech:pydantic",
+          "resolved_name": "Pydantic",
+          "pinned_version": "2.14.4",
+          "version_verdict": "forbidden_hit",
+          "raw_spec": "==1.10.13",
+          "spec_is_exact": true
+        }
+      ]
+    }
+  ]
+}

@@ -47,7 +47,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.33.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-01-19"
 fit:
   use_when:
     - {"statement": "You build detection/tracking pipelines and want shared primitives for boxes, annotators, trackers, and metrics.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +73,12 @@ evidence:
   - {"id": "ev-001", "claim": "The roboflow/supervision repository is MIT licensed and presents Supervision computer-vision utilities.", "source_url": "https://github.com/roboflow/supervision", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Supervision README documents Detections, trackers, annotators, and dataset workflows.", "source_url": "https://github.com/roboflow/supervision#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms supervision latest stable version 0.33.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/supervision/json","source_tier":"tier2_registry_advisory","version_scope":"0.33.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:supervision: versions.tracked_majors (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "API surface (Detections/trackers/annotators) evolves across releases; pin supervision with detector framework versions."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

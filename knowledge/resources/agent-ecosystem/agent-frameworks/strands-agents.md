@@ -58,7 +58,13 @@ versions:
   scheme: semver
   latest_stable: "1.69.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2025-05-14"
+    - major: '1'
+      status: current
+      released_at: "2025-07-15"
 fit:
   use_when:
   - statement: You want an AWS-maintained agent SDK in Python or TypeScript with tool use and pluggable model providers.

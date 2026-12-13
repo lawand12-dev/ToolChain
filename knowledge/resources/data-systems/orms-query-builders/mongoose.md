@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "mongoose", github_repo: "Automattic/mongoose"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://mongoosejs.com/
   repository: "https://github.com/Automattic/mongoose"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.13.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.13.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.13.4", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2010-12-20"}, {major: "1", status: "unknown", released_at: "2011-02-01"}, {major: "2", status: "unknown", released_at: "2011-08-25"}, {major: "3", status: "unknown", released_at: "2012-08-07"}, {major: "4", status: "unknown", released_at: "2015-03-25"}, {major: "5", status: "unknown", released_at: "2018-01-17"}, {major: "6", status: "unknown", released_at: "2021-08-24"}, {major: "7", status: "unknown", released_at: "2023-02-27"}, {major: "8", status: "unknown", released_at: "2023-10-31"}, {major: "9", status: "current", released_at: "2025-11-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Elegant MongoDB object data modelling (ODM) for Node with schemas and validation."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists mongoose version 9.13.4 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/mongoose", "source_tier": "tier2_registry_advisory", "version_scope": "9.13.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "integrates_with tie to tech:mongodb documented: Mongoose getting-started states to have MongoDB and Node.js installed before connecting Mongoose to a MongoDB database.", "source_url": "https://mongoosejs.com/docs/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms mongoose module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mongoose","source_tier":"tier2_registry_advisory","version_scope":"9.13.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mongoose: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/mongoose).'
+    source_url: https://registry.npmjs.org/mongoose
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "mongoose"
   install_command: "npm install mongoose"
   module_formats: ["cjs"]
+maintainer:
+  name: rauchg
+  type: unknown
 ---
 
 # Mongoose

@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.5.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2016-04-08"
 fit:
   use_when:
     - {statement: "You need a small CSS-only component and layout set for server-rendered or template-driven pages without a JS framework opinion.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,12 @@ evidence:
   - {id: "ev-001", claim: "Spectre.css is distributed under the MIT License in the picturepan2/spectre repository on GitHub.", source_url: "https://github.com/picturepan2/spectre", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Spectre.css documentation describes a lightweight, responsive, modern CSS framework with typography, flexbox layout, pure CSS components, and utilities.", source_url: "https://picturepan2.github.io/spectre/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms spectre.css latest stable version 0.5.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/spectre.css","source_tier":"tier2_registry_advisory","version_scope":"0.5.9","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:spectre: versions.tracked_majors (source: https://registry.npmjs.org/spectre.css).'
+    source_url: https://registry.npmjs.org/spectre.css
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable spectre.css patch version was not verified in this revision; check official Spectre.css releases."
   - "Current release cadence and maintainer activity level were not pinned beyond the maintenance-era status."

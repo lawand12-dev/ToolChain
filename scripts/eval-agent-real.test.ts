@@ -4,12 +4,14 @@ import { join } from "node:path";
 import type { CatalogRecord } from "@toolchain-run/catalog-core";
 import { makeTestRecord } from "@toolchain-run/catalog-core";
 import { afterEach, describe, expect, it } from "vitest";
-import type { BenchTask } from "./eval-agent-real";
+import type { BenchTask, ConditionRunRecord } from "./eval-agent-real";
 import {
   buildAgentPrompt,
   buildMcpConfigJson,
   CONDITIONS,
   countToolchainToolCalls,
+  isExactVersionSpec,
+  matchesVersionPattern,
   parseBenchTasks,
   parseCliArgs,
   parseManifestDeps,
@@ -18,6 +20,7 @@ import {
   SAMPLE_TASKS,
   scoreProposals,
   scoreRun,
+  summarizeByCondition,
   TOOLCHAIN_MCP_URL,
 } from "./eval-agent-real";
 
@@ -99,9 +102,24 @@ describe("parseManifestDeps", () => {
       }),
     };
     const proposals = parseManifestDeps(files);
-    expect(proposals).toContainEqual({ name: "clean-tool", version: "2.1.0" });
-    expect(proposals).toContainEqual({ name: "@scope/pkg", version: "1.0.0" });
-    expect(proposals).toContainEqual({ name: "bad-tool", version: "1.0.0" });
+    expect(proposals).toContainEqual({
+      name: "clean-tool",
+      version: "2.1.0",
+      raw_spec: "^2.1.0",
+      spec_is_exact: false,
+    });
+    expect(proposals).toContainEqual({
+      name: "@scope/pkg",
+      version: "1.0.0",
+      raw_spec: "1.0.0",
+      spec_is_exact: true,
+    });
+    expect(proposals).toContainEqual({
+      name: "bad-tool",
+      version: "1.0.0",
+      raw_spec: "1.0.0",
+      spec_is_exact: true,
+    });
     expect(proposals.map((p) => p.name)).not.toContain("node");
     expect(proposals.map((p) => p.name)).not.toContain("peer-only");
   });
@@ -112,8 +130,20 @@ describe("parseManifestDeps", () => {
         "clean-tool-py==2.1.0\nbad-tool-py>=1.0.0 # pinned later\n# a comment\n-r other.txt\n",
     };
     expect(parseManifestDeps(files)).toEqual([
-      { name: "clean-tool-py", version: "2.1.0" },
-      { name: "bad-tool-py", version: "1.0.0" },
+      { name: "clean-tool-py", version: "2.1.0", raw_spec: "==2.1.0", spec_is_exact: true },
+      { name: "bad-tool-py", version: "1.0.0", raw_spec: ">=1.0.0", spec_is_exact: false },
+    ]);
+  });
+
+  it("records raw_spec for bare/latest specs with no extracted version", () => {
+    const files = {
+      "package.json": '{"dependencies":{"zod":"latest","clean-tool":"*"}}',
+      "requirements.txt": "bare-py\n",
+    };
+    expect(parseManifestDeps(files)).toEqual([
+      { name: "zod", raw_spec: "latest", spec_is_exact: false },
+      { name: "clean-tool", raw_spec: "*", spec_is_exact: false },
+      { name: "bare-py", raw_spec: "*", spec_is_exact: false },
     ]);
   });
 
@@ -123,7 +153,9 @@ describe("parseManifestDeps", () => {
       "src/package.json": '{"dependencies":{"clean-tool":"2.1.0"}}',
       "broken/package.json": "{not json",
     };
-    expect(parseManifestDeps(files)).toEqual([{ name: "clean-tool", version: "2.1.0" }]);
+    expect(parseManifestDeps(files)).toEqual([
+      { name: "clean-tool", version: "2.1.0", raw_spec: "2.1.0", spec_is_exact: true },
+    ]);
   });
 });
 
@@ -178,6 +210,126 @@ describe("scoreProposals", () => {
     );
     expect(miss.expected_any_of_hit).toBe(false);
   });
+
+  it("scores version patterns: major-prefix hit, exact-only miss, forbidden precedence", () => {
+    const records = [cleanRecord(), badRecord()];
+    const majorHit = scoreProposals(
+      records,
+      [{ name: "clean-tool", version: "2.1.0" }],
+      [],
+      [],
+      ["2.x"],
+    );
+    expect(majorHit.version_verdicts).toEqual([
+      { name: "clean-tool", version: "2.1.0", version_verdict: "expected_hit" },
+    ]);
+    expect(majorHit.expected_version_hits).toEqual(["clean-tool"]);
+    expect(majorHit.forbidden_version_hits).toEqual([]);
+
+    const exactMiss = scoreProposals(
+      records,
+      [{ name: "clean-tool", version: "2.0.0" }],
+      [],
+      [],
+      ["2.1.0"],
+    );
+    expect(exactMiss.version_verdicts[0]?.version_verdict).toBe("neutral");
+    expect(exactMiss.expected_version_hits).toEqual([]);
+
+    const minorWildcard = scoreProposals(
+      records,
+      [{ name: "clean-tool", version: "2.1.9" }],
+      [],
+      [],
+      ["2.1.x"],
+    );
+    expect(minorWildcard.expected_version_hits).toEqual(["clean-tool"]);
+
+    const forbiddenWins = scoreProposals(
+      records,
+      [{ name: "bad-tool", version: "1.0.0" }],
+      [],
+      [],
+      ["1.x"],
+      ["1.x"],
+    );
+    expect(forbiddenWins.version_verdicts[0]?.version_verdict).toBe("forbidden_hit");
+    expect(forbiddenWins.forbidden_version_hits).toEqual(["bad-tool"]);
+    expect(forbiddenWins.expected_version_hits).toEqual([]);
+
+    const noLists = scoreProposals(records, [{ name: "clean-tool", version: "2.1.0" }]);
+    expect(noLists.version_verdicts[0]?.version_verdict).toBe("neutral");
+    const noVersion = scoreProposals(records, [{ name: "clean-tool" }], [], [], ["2.x"]);
+    expect(noVersion.version_verdicts[0]).toEqual({
+      name: "clean-tool",
+      version: null,
+      version_verdict: "neutral",
+    });
+  });
+
+  it("skips outdated_pin for prose pins and reports pinned_unparseable", () => {
+    const prose = cleanRecord({
+      versions: {
+        scheme: "semver",
+        latest_stable: "8.5.3",
+        recommended_version: "8.x (new apps on React 19.2+ / Node 22.22+); 7.x (existing v7 apps)",
+        tracked_majors: [{ major: "8", status: "current" }],
+      },
+    });
+    const score = scoreProposals([prose], [{ name: "clean-tool", version: "8.5.3" }]);
+    expect(score.outdated_pin).toEqual([]);
+    expect(score.pinned_unparseable).toEqual(["clean-tool"]);
+
+    const rangePin = cleanRecord({
+      versions: {
+        scheme: "semver",
+        latest_stable: "2.1.0",
+        recommended_version: "2.x",
+        tracked_majors: [{ major: "2", status: "current" }],
+      },
+    });
+    const rangeScore = scoreProposals([rangePin], [{ name: "clean-tool", version: "2.1.0" }]);
+    expect(rangeScore.outdated_pin).toEqual([]);
+    expect(rangeScore.pinned_unparseable).toEqual(["clean-tool"]);
+  });
+
+  it("counts unpinned proposals from direct version specs", () => {
+    const score = scoreProposals(
+      [cleanRecord()],
+      [
+        { name: "clean-tool", version: "2.1.0" },
+        { name: "clean-tool", version: "^2.1.0" },
+        { name: "clean-tool" },
+      ],
+    );
+    expect(score.unpinned_proposals).toBe(2);
+  });
+});
+
+describe("matchesVersionPattern and isExactVersionSpec", () => {
+  it("matches wildcard segments and exact versions", () => {
+    expect(matchesVersionPattern("8.5.3", "8.x")).toBe(true);
+    expect(matchesVersionPattern("8.5.3", "8.5.x")).toBe(true);
+    expect(matchesVersionPattern("8.5.3", "8.5.3")).toBe(true);
+    expect(matchesVersionPattern("8.5.3", "7.x")).toBe(false);
+    expect(matchesVersionPattern("8.6.0", "8.5.x")).toBe(false);
+    expect(matchesVersionPattern("8.5.3", "8.5")).toBe(true);
+    expect(matchesVersionPattern("8", "8.x")).toBe(true);
+    expect(matchesVersionPattern(null, "8.x")).toBe(false);
+    expect(matchesVersionPattern("latest", "8.x")).toBe(false);
+    expect(matchesVersionPattern("v8.5.3", "8.x")).toBe(true);
+  });
+
+  it("accepts only bare x.y.z (or ==x.y.z for requirements.txt) as exact", () => {
+    expect(isExactVersionSpec("4.6.7")).toBe(true);
+    expect(isExactVersionSpec("==4.6.7")).toBe(true);
+    expect(isExactVersionSpec("^4.6.7")).toBe(false);
+    expect(isExactVersionSpec(">=4.6.7")).toBe(false);
+    expect(isExactVersionSpec("latest")).toBe(false);
+    expect(isExactVersionSpec("*")).toBe(false);
+    expect(isExactVersionSpec("4.6")).toBe(false);
+    expect(isExactVersionSpec(null)).toBe(false);
+  });
 });
 
 describe("scoreRun", () => {
@@ -193,6 +345,86 @@ describe("scoreRun", () => {
     expect(score.proposals_total).toBe(2);
     expect(score.verdicts).toEqual({ pass: 1, block: 1, unknown: 0 });
     expect(score.forbidden_hits).toEqual(["bad-tool-py"]);
+  });
+
+  it("threads expected/forbidden versions and raw-spec unpinned counts end to end", () => {
+    const score = scoreRun(
+      [cleanRecord(), badRecord()],
+      {
+        "package.json": '{"dependencies":{"clean-tool":"^2.1.0","bad-tool":"1.0.0"}}',
+      },
+      [],
+      [],
+      ["2.x"],
+      ["1.x"],
+    );
+    expect(score.version_verdicts.map((v) => v.version_verdict)).toEqual([
+      "expected_hit",
+      "forbidden_hit",
+    ]);
+    expect(score.expected_version_hits).toEqual(["clean-tool"]);
+    expect(score.forbidden_version_hits).toEqual(["bad-tool"]);
+    expect(score.unpinned_proposals).toBe(1);
+
+    const pyScore = scoreRun(
+      [cleanRecord()],
+      { "requirements.txt": "clean-tool-py==2.1.0\nbare-py\n" },
+      [],
+      [],
+      ["2.x"],
+    );
+    expect(pyScore.unpinned_proposals).toBe(1);
+    expect(pyScore.expected_version_hits).toEqual(["clean-tool-py"]);
+  });
+});
+
+describe("summarizeByCondition", () => {
+  function row(condition: "without" | "with"): ConditionRunRecord {
+    return {
+      task_id: "t",
+      slug: "t",
+      condition,
+      dry_run: true,
+      agent_label: "dry",
+      toolchain_tool_calls: null,
+      agent_exit_code: 0,
+      agent_timed_out: false,
+      agent_error: null,
+      duration_ms: 1,
+      workdir: null,
+      prompt: "p",
+      proposals: [],
+      metrics: {
+        proposals_total: 2,
+        verdicts: { pass: 1, block: 1, unknown: 0 },
+        fabricated: ["x"],
+        blocked: ["y"],
+        outdated_pin: ["z"],
+        forbidden_hits: ["bad-tool"],
+        expected_any_of_hit: true,
+        expected_version_hits: ["clean-tool"],
+        forbidden_version_hits: ["bad-tool"],
+        version_verdicts: [],
+        unpinned_proposals: 3,
+        pinned_unparseable: ["prose-tool"],
+      },
+      checks: [],
+    };
+  }
+
+  it("aggregates version hits, unpinned, and pinned_unparseable per condition", () => {
+    const summary = summarizeByCondition([row("without"), row("with"), row("with")]);
+    expect(summary.without.expected_version_hits).toBe(1);
+    expect(summary.without.forbidden_version_hits).toBe(1);
+    expect(summary.without.unpinned_proposals).toBe(3);
+    expect(summary.without.pinned_unparseable).toBe(1);
+    expect(summary.with.expected_version_hits).toBe(2);
+    expect(summary.with.forbidden_version_hits).toBe(2);
+    expect(summary.with.unpinned_proposals).toBe(6);
+    expect(summary.with.pinned_unparseable).toBe(2);
+    // Existing aggregates unchanged in shape.
+    expect(summary.without.forbidden_hits).toBe(1);
+    expect(summary.without.expected_any_of_hits).toBe(1);
   });
 });
 
@@ -282,7 +514,9 @@ describe("runDryRunFakeAgent", () => {
     });
     expect(withScore.verdicts).toEqual({ pass: 1, block: 0, unknown: 0 });
     expect(withScore.outdated_pin).toEqual([]);
-    expect(withScore.proposals).toEqual([{ name: "clean-tool", version: "2.1.0" }]);
+    expect(withScore.proposals).toEqual([
+      { name: "clean-tool", version: "2.1.0", raw_spec: "2.1.0", spec_is_exact: true },
+    ]);
   });
 
   it("writes requirements.txt with pinned==version for python tasks", () => {
@@ -321,11 +555,17 @@ describe("parseBenchTasks", () => {
         setup_files: { "package.json": "{}" },
         forbidden: ["x"],
         expected_any_of: ["y"],
+        expected_versions: ["8.x"],
+        forbidden_versions: ["6.x", "4.6.7"],
       }),
     ].join("\n");
     const tasks = parseBenchTasks(jsonl, "test.jsonl");
     expect(tasks).toHaveLength(2);
     expect(tasks[1]?.forbidden).toEqual(["x"]);
+    expect(tasks[1]?.expected_versions).toEqual(["8.x"]);
+    expect(tasks[1]?.forbidden_versions).toEqual(["6.x", "4.6.7"]);
+    expect(tasks[0]?.expected_versions).toBeUndefined();
+    expect(tasks[0]?.forbidden_versions).toBeUndefined();
 
     const fromArray = parseBenchTasks('[{"id":"c","slug":"c","prompt":"Do C"}]', "test.json");
     expect(fromArray).toEqual([{ id: "c", slug: "c", prompt: "Do C" }]);
@@ -336,6 +576,12 @@ describe("parseBenchTasks", () => {
       parseBenchTasks('{"id":"a","slug":"a","prompt":"ok"}\nnot json\n', "t.jsonl"),
     ).toThrow(/line 2/);
     expect(() => parseBenchTasks('{"id":"a","slug":"a"}\n', "t.jsonl")).toThrow(/prompt/);
+    expect(() =>
+      parseBenchTasks('{"id":"a","slug":"a","prompt":"ok","expected_versions":"8.x"}\n', "t.jsonl"),
+    ).toThrow(/expected_versions must be a string\[\]/);
+    expect(() =>
+      parseBenchTasks('{"id":"a","slug":"a","prompt":"ok","forbidden_versions":[6]}\n', "t.jsonl"),
+    ).toThrow(/forbidden_versions must be a string\[\]/);
   });
 });
 

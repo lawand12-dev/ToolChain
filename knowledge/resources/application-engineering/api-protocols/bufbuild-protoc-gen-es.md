@@ -13,7 +13,7 @@ external_ids: {npm_package: "@bufbuild/protoc-gen-es", github_repo: "bufbuild/pr
 links:
   official_site: "https://protobufes.com/"
   documentation: null
-  repository: null
+  repository: https://github.com/bufbuild/protobuf-es
   changelog: null
   pricing: null
   security_advisories: null
@@ -45,8 +45,18 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @bufbuild/protoc-gen-es version 2.17.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@bufbuild%2fprotoc-gen-es", "source_tier": "tier2_registry_advisory", "version_scope": "2.17.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 4,923,257 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@bufbuild%2Fprotoc-gen-es", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:bufbuild-protobuf documented: The repository describes @bufbuild/protoc-gen-es as the standard Protobuf plugin for TypeScript and JavaScript generation for the @bufbuild/protobuf runtime listed alongside it.", "source_url": "https://github.com/bufbuild/protobuf-es", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:bufbuild-protoc-gen-es: links.repository (source: https://github.com/bufbuild/protobuf-es).'
+    source_url: https://github.com/bufbuild/protobuf-es
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: bufbuild
+  type: company
+  url: https://github.com/bufbuild
 ---
 
 # @bufbuild/protoc-gen-es

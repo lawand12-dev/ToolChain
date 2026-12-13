@@ -13,7 +13,7 @@ maintainer: {name: "RustWasm community", type: "community", url: "https://rustwa
 external_ids: {github_repo: "wasm-bindgen/wasm-bindgen", crates_crate: "wasm-bindgen"}
 links:
   official_site: "https://rustwasm.github.io/wasm-bindgen/"
-  documentation: null
+  documentation: https://docs.rs/wasm-bindgen
   repository: "https://github.com/wasm-bindgen/wasm-bindgen"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The wasm-bindgen/wasm-bindgen repository LICENSE-APACHE file states the project is also distributed under the MIT licence in LICENSE-MIT, dual-licensed.", "source_url": "https://github.com/wasm-bindgen/wasm-bindgen/blob/main/LICENSE-APACHE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "wasm-bindgen documentation describes generating JavaScript bindings for Rust WebAssembly modules.", "source_url": "https://rustwasm.github.io/wasm-bindgen/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms wasm-bindgen/wasm-bindgen latest stable version 0.2.130 (accessed 2026-12-12).","source_url":"https://github.com/wasm-bindgen/wasm-bindgen/releases/tag/0.2.130","source_tier":"tier2_registry_advisory","version_scope":"0.2.130","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:wasm-bindgen: links.documentation (source: https://crates.io/api/v1/crates/wasm-bindgen).'
+    source_url: https://crates.io/api/v1/crates/wasm-bindgen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable wasm-bindgen 0.2.x minor was not recorded; check the crate page before pinning a version."
   - "Whether your bundler targets browser, Node, or Deno WebAssembly hosts was not recorded."

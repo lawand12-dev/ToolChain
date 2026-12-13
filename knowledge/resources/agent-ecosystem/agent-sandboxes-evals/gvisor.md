@@ -46,7 +46,13 @@ versions:
   scheme: "date_based"
   latest_stable: "20261207.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2026-07-13"
+    - major: '2026'
+      status: current
+      released_at: "2026-10-08"
 fit:
   use_when:
     - statement: "You run untrusted agent-generated code in containers and need kernel-level isolation stronger than runc namespaces alone."
@@ -121,6 +127,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "20261207.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:gvisor: versions.tracked_majors (source: https://pypi.org/pypi/gvisor/json).'
+    source_url: https://pypi.org/pypi/gvisor/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact syscall and kernel-feature compatibility gaps for a specific workload should be checked against the release notes of the pinned dated release before rollout."
 spec:

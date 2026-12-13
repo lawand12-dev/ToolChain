@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "4.35.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-08-26"
+    - major: '1'
+      status: unknown
+      released_at: "2020-03-31"
+    - major: '2'
+      status: unknown
+      released_at: "2020-07-01"
+    - major: '3'
+      status: unknown
+      released_at: "2021-01-14"
+    - major: '4'
+      status: current
+      released_at: "2025-06-10"
 fit:
   use_when:
     - {statement: "You have an OpenAPI or GraphQL schema and want generated property-based tests that hunt edge cases in a running API.", evidence_ids: ["ev-002"]}
@@ -59,6 +74,12 @@ evidence:
   - {id: "ev-001", claim: "Schemathesis is licensed under the MIT License in the schemathesis/schemathesis repository on GitHub.", source_url: "https://github.com/schemathesis/schemathesis", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Schemathesis documentation describes generating property-based tests from OpenAPI and GraphQL schemas, validating responses, and chaining operations into workflows via CLI, pytest, and CI.", source_url: "https://schemathesis.readthedocs.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms schemathesis latest stable version 4.35.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/schemathesis/json","source_tier":"tier2_registry_advisory","version_scope":"4.35.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:schemathesis: versions.tracked_majors (source: https://pypi.org/pypi/schemathesis/json).'
+    source_url: https://pypi.org/pypi/schemathesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable schemathesis patch version was not verified in this revision; check official Schemathesis releases."
   - "Exact supported OpenAPI minor versions and gRPC scope in the current release were not pinned beyond official documentation."

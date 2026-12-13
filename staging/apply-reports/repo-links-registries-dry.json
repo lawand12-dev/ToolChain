@@ -1,0 +1,254 @@
+{
+  "mode": "dry-run",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/repo-links-registries/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "resource:create-remix",
+      "path": "engineering-resources/starter-templates/create-remix.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/remix-run/remix"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/create-remix",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://registry.npmjs.org/create-remix",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:codesandbox-sdk",
+      "path": "agent-ecosystem/agent-sandboxes-evals/codesandbox-sdk.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/codesandbox/codesandbox-sdk"
+        }
+      ],
+      "edges": [],
+      "evidence": null,
+      "evidences": [],
+      "evidence_skipped_reason": "evidence append unsupported: \"evidence\" block is not a sequence"
+    },
+    {
+      "record_id": "tech:cranelift",
+      "path": "foundations/compilers-toolchains/cranelift.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/bytecodealliance/wasmtime"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://crates.io/api/v1/crates/cranelift-codegen",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://crates.io/api/v1/crates/cranelift-codegen",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:docutils",
+      "path": "developer-tools/docs-authoring/docutils.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://sourceforge.net/p/docutils/code"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/docutils/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": false
+      },
+      "evidences": []
+    },
+    {
+      "record_id": "tech:openpyxl",
+      "path": "developer-tools/docs-authoring/openpyxl.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://foss.heptapod.net/openpyxl/openpyxl"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/openpyxl/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": false
+      },
+      "evidences": []
+    },
+    {
+      "record_id": "tech:prosemirror-model",
+      "path": "developer-tools/docs-authoring/prosemirror-model.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://code.haverbeke.berlin/prosemirror/prosemirror-model"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/prosemirror-model",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": false
+      },
+      "evidences": []
+    },
+    {
+      "record_id": "tech:prosemirror-view",
+      "path": "developer-tools/docs-authoring/prosemirror-view.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://code.haverbeke.berlin/prosemirror/prosemirror-view"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/prosemirror-view",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": false
+      },
+      "evidences": []
+    },
+    {
+      "record_id": "tech:python-socketio",
+      "path": "application-engineering/realtime-communication/python-socketio.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://code.miguelgrinberg.com/miguelgrinberg/python-socketio"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/python-socketio/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": false
+      },
+      "evidences": []
+    },
+    {
+      "record_id": "tech:ruamel-yaml",
+      "path": "application-engineering/api-protocols/ruamel-yaml.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://pypi.org/pypi/ruamel-yaml/json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": false
+      },
+      "evidences": []
+    },
+    {
+      "record_id": "tech:typescript-compiler",
+      "path": "quality-security/static-analysis-typing/typescript-compiler.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/microsoft/TypeScript"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/typescript",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://registry.npmjs.org/typescript",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 10,
+    "applied_records": 10,
+    "applied_fields": 10,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 3
+  }
+}

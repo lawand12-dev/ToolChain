@@ -120,7 +120,7 @@ export {
 } from "./mcp-contract.js";
 export type { ModelFitCandidate, ModelFitResult, ModelTaskClass } from "./model-fit.js";
 export { fitModelsForTask } from "./model-fit.js";
-export type { OnboardingStarterKit } from "./onboarding.js";
+export type { OnboardingStarterKit, ToolchainLockToolPin } from "./onboarding.js";
 export {
   buildOnboardingStarterKit,
   formatAgentsMd,
@@ -128,6 +128,22 @@ export {
   formatStackAdr,
   formatToolchainLockJson,
 } from "./onboarding.js";
+export type {
+  PerfectTarget,
+  PerfectTier,
+  PopularityCounts,
+  RecordClassification,
+} from "./perfect.js";
+export {
+  buildPopularity,
+  classifyRecord,
+  countPerfectGaps,
+  countPerfectTiers,
+  isPerfectTier,
+  PERFECT_TIERS,
+  parseCliArgs,
+  rankTargets,
+} from "./perfect.js";
 export type {
   NeverUseForOptions,
   NeverUseItem,
@@ -234,10 +250,14 @@ export type {
 } from "./version.js";
 export { checkVersionStatus, extractMajorVersion, getVersionDelta } from "./version.js";
 export type {
+  BuildLockToolPinsOptions,
   LockToolPin,
   PublisherMatch,
   PublisherVerdict,
   ToolCollision,
+  ToolDescriptionDimension,
+  ToolDescriptionDimensionName,
+  ToolDimensionStatus,
   ToolHashFn,
   ToolLike,
   ToolNameServer,
@@ -248,9 +268,12 @@ export type {
   VetMcpVerdict,
 } from "./vet-mcp.js";
 export {
+  buildLockToolPins,
   canonicalToolFingerprint,
   canonicalToolJson,
+  checkToolDimensions,
   checkToolPinning,
+  MIN_TOOL_DESCRIPTION_LENGTH,
   publisherMatch,
   sha256Hex,
   toolFingerprints,

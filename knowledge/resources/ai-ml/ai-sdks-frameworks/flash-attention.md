@@ -47,7 +47,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.8.3.post2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-11-15"
+    - major: '1'
+      status: unknown
+      released_at: "2023-04-12"
+    - major: '2'
+      status: unknown
+      released_at: "2023-07-24"
 fit:
   use_when:
     - {"statement": "Your PyTorch training/inference is attention-bound and you run supported Nvidia GPUs with matching CUDA builds.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +79,12 @@ evidence:
   - {"id": "ev-001", "claim": "The Dao-AILab/flash-attention repository is BSD-3-Clause licensed and presents FlashAttention kernels.", "source_url": "https://github.com/Dao-AILab/flash-attention", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The FlashAttention README documents installation requirements and using its attention functions from PyTorch.", "source_url": "https://github.com/Dao-AILab/flash-attention#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms flash-attn latest stable version 2.8.3.post2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flash-attn/json","source_tier":"tier2_registry_advisory","version_scope":"2.8.3.post2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:flash-attention: versions.tracked_majors (source: https://pypi.org/pypi/flash-attn/json).'
+    source_url: https://pypi.org/pypi/flash-attn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported GPU generations, CUDA/PyTorch pairings, and dtype/feature coverage vary by release; pin the exact wheel."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

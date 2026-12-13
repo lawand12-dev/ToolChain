@@ -263,14 +263,45 @@ function findArrays(value: unknown, path: string, out: ArraySlot[]): void {
   }
 }
 
+/** Last `.`-segment of an array path, minus any `[i]` index suffix. */
+function arrayKeyOf(path: string): string {
+  const seg = path.split(".").pop() ?? "";
+  return seg.replace(/\[\d+\]$/, "");
+}
+
+function singularToken(token: string): string {
+  return token.length > 2 && token.endsWith("s") && !token.endsWith("ss")
+    ? token.slice(0, -1)
+    : token;
+}
+
+/**
+ * Name affinity between a count field and an array key: `pitfall_count`
+ * matches `pitfalls`, `summary.lock_drift_count` matches `lock_findings`,
+ * `resolved_count` matches `resolved_dependencies`. Token-based (after
+ * singularizing), so coincidental length equality alone never suffices.
+ */
+function countMatchesArray(field: string, arrayKey: string): boolean {
+  const base = field.replace(/_(count|total)$/, "");
+  const baseTokens = base.split("_").map(singularToken);
+  const arrTokens = arrayKey.split("_").map(singularToken);
+  if (baseTokens.join("_") === arrTokens.join("_")) return true;
+  return baseTokens.some((token) => token.length > 2 && arrTokens.includes(token));
+}
+
 /**
  * Trim array tails until the payload fits the token budget.
  *
  * Trimming whole array items keeps the JSON valid, unlike cutting text.
  * Arrays aligned with a top-level `ids` list are trimmed together so the
- * payload never claims more IDs than values. The result records `truncated`
- * and per-array `dropped` counts, and `over_budget` when even one item per
+ * payload never claims more IDs than values. The result records `truncated`,
+ * per-array `dropped` counts, and a `truncation` summary (`dropped` total
+ * plus a recovery hint; `next_offset` when the payload carries an offset and
+ * a top-level array lost its tail), and `over_budget` when even one item per
  * array cannot fit. Metadata arrays are the last resort, not the first.
+ * Top-level `count`/`total` fields that equalled a dropped array's original
+ * length are rewritten to the surviving length, preserving the pre-trim
+ * value as `total_count` when the caller did not already supply one.
  */
 export function enforceBudget<T extends Record<string, unknown>>(
   out: T,
@@ -278,6 +309,18 @@ export function enforceBudget<T extends Record<string, unknown>>(
 ): { payload: T; truncated: boolean } {
   const estimate = (value: unknown) => estimateTokens(JSON.stringify(value));
   if (estimate(out) <= maxTokens) return { payload: out, truncated: false };
+
+  const originalArrayLengths = new Map<string, number>();
+  for (const [key, value] of Object.entries(out)) {
+    if (Array.isArray(value)) originalArrayLengths.set(key, value.length);
+  }
+  const outMeta =
+    out["meta"] && typeof out["meta"] === "object" && !Array.isArray(out["meta"])
+      ? (out["meta"] as Record<string, unknown>)
+      : undefined;
+  const outMetaReturned =
+    typeof outMeta?.["returned"] === "number" ? outMeta["returned"] : undefined;
+  const outMetaOffset = typeof outMeta?.["offset"] === "number" ? outMeta["offset"] : undefined;
 
   const current = structuredClone(out);
   const dropped: Record<string, number> = {};
@@ -337,14 +380,168 @@ export function enforceBudget<T extends Record<string, unknown>>(
     dropFrom(largest.slot, Math.max(1, Math.ceil(excess / Math.max(1, largest.avg))));
   }
 
-  const overBudget = estimate(current) > maxTokens;
   const truncated = Object.keys(dropped).length > 0;
+
+  // Honest counts: a top-level count/total that originally equalled a
+  // dropped array's length must report the surviving length, with the
+  // pre-trim value preserved as total_count (unless the caller already
+  // supplied the full total there, e.g. a paged payload).
+  const record = current as Record<string, unknown>;
+  const survivingLength = (key: string) =>
+    Array.isArray(record[key]) ? (record[key] as unknown[]).length : undefined;
+  const arrayForCount = (value: unknown): string | undefined => {
+    if (typeof value !== "number") return undefined;
+    const candidates = [...originalArrayLengths.entries()]
+      .filter(([key, length]) => length === value && (dropped[key] ?? 0) > 0)
+      .map(([key]) => key);
+    return (
+      ["items", "playbooks", "results", "selected", "resources", "records", "collections"].find(
+        (key) => candidates.includes(key),
+      ) ?? candidates[0]
+    );
+  };
+  let countArray: string | undefined;
+  if (truncated) {
+    countArray = arrayForCount(out["count"]);
+    if (countArray) {
+      record["count"] = survivingLength(countArray);
+      if (typeof record["total_count"] !== "number") record["total_count"] = out["count"];
+    }
+    const totalArray = arrayForCount(out["total"]);
+    if (totalArray) {
+      record["total"] = survivingLength(totalArray);
+      if (typeof record["total_count"] !== "number") record["total_count"] = out["total"];
+    }
+    // Search pages carry meta.returned beside a grand-total meta.total (and
+    // meta.offset); only returned follows the surviving page.
+    const meta = record["meta"];
+    if (
+      meta &&
+      typeof meta === "object" &&
+      !Array.isArray(meta) &&
+      typeof outMetaReturned === "number" &&
+      originalArrayLengths.get("items") === outMetaReturned &&
+      (dropped["items"] ?? 0) > 0
+    ) {
+      (meta as Record<string, unknown>)["returned"] = survivingLength("items");
+    }
+
+    // Nested counts: any numeric field whose name affinity-matches a
+    // dropped array and whose value equalled that array's original length
+    // (e.g. `pitfall_count` beside `pitfalls`, `summary.resolved_count`
+    // beside top-level `resolved_dependencies`) is rewritten to the
+    // surviving length, preserving the original as `<field>_total`.
+    // Grand-total fields (`total*`, `*_total` preservation slots, bare
+    // `count`/`total`) never follow a dropped array. Ambiguous candidates
+    // (several affinity-matching dropped arrays with different surviving
+    // lengths) leave the field untouched.
+    const originalSlots: ArraySlot[] = [];
+    findArrays(out, "", originalSlots);
+    const survivingList: ArraySlot[] = [];
+    findArrays(current, "", survivingList);
+    const survivingSlots = new Map(survivingList.map((slot) => [slot.path, slot.array]));
+    const droppedArrays = originalSlots
+      .filter((slot) => (dropped[slot.path] ?? 0) > 0)
+      .map((slot) => ({
+        path: slot.path,
+        key: arrayKeyOf(slot.path),
+        original: slot.array.length,
+        surviving: survivingSlots.get(slot.path)?.length,
+      }))
+      .filter((entry) => entry.surviving !== undefined && entry.surviving !== entry.original);
+    if (droppedArrays.length > 0) {
+      const reconcileCounts = (orig: unknown, curr: unknown, path: string): void => {
+        if (Array.isArray(orig) && Array.isArray(curr)) {
+          orig.forEach((item, index) => {
+            reconcileCounts(item, curr[index], `${path}[${index}]`);
+          });
+          return;
+        }
+        if (
+          !orig ||
+          typeof orig !== "object" ||
+          Array.isArray(orig) ||
+          !curr ||
+          typeof curr !== "object" ||
+          Array.isArray(curr)
+        ) {
+          return;
+        }
+        const origRecord = orig as Record<string, unknown>;
+        const currRecord = curr as Record<string, unknown>;
+        for (const [key, origValue] of Object.entries(origRecord)) {
+          const fieldPath = path ? `${path}.${key}` : key;
+          const currValue = currRecord[key];
+          if (
+            typeof origValue === "number" &&
+            typeof currValue === "number" &&
+            key !== "count" &&
+            key !== "total" &&
+            key !== "total_count" &&
+            !key.endsWith("_total") &&
+            !key.startsWith("total_")
+          ) {
+            const parentOf = (p: string): string => {
+              const dot = p.lastIndexOf(".");
+              return dot < 0 ? "" : p.slice(0, dot);
+            };
+            const matching = droppedArrays.filter(
+              (entry) => entry.original === origValue && countMatchesArray(key, entry.key),
+            );
+            const sameParent = matching.filter((entry) => parentOf(entry.path) === path);
+            const candidates = sameParent.length > 0 ? sameParent : matching;
+            const survivingValues = new Set(candidates.map((entry) => entry.surviving));
+            if (survivingValues.size === 1) {
+              const surviving = [...survivingValues][0] as number;
+              if (surviving !== origValue) {
+                currRecord[key] = surviving;
+                if (typeof currRecord[`${key}_total`] !== "number") {
+                  currRecord[`${key}_total`] = origValue;
+                }
+              }
+            }
+          }
+          reconcileCounts(origValue, currRecord[key], fieldPath);
+        }
+      };
+      reconcileCounts(out, current, "");
+    }
+  }
+
+  const overBudget = estimate(current) > maxTokens;
   if (!truncated && !overBudget) return { payload: out, truncated: false };
+
+  // Recoverable truncation: when the payload itself carries an offset (a
+  // paged list) and a top-level array lost its tail, the first dropped item
+  // sits at offset + surviving length.
+  const offsetBase = typeof out["offset"] === "number" ? out["offset"] : outMetaOffset;
+  const recoverArray =
+    countArray ??
+    arrayForCount(out["total"]) ??
+    Object.keys(dropped).find((key) => originalArrayLengths.has(key));
+  const nextOffset =
+    truncated && typeof offsetBase === "number" && recoverArray
+      ? offsetBase + (survivingLength(recoverArray) ?? 0)
+      : undefined;
+  const totalDropped = Object.values(dropped).reduce((sum, n) => sum + n, 0);
+  const hint =
+    nextOffset !== undefined
+      ? `Dropped items are recoverable: call again with offset=${nextOffset} (same filters) or raise max_tokens.`
+      : overBudget && !truncated
+        ? "Payload still exceeds max_tokens with one item per array; narrow the request or raise the budget."
+        : "Payload exceeded max_tokens; raise it or narrow the request for the dropped items.";
+  const truncation = {
+    dropped: totalDropped,
+    hint,
+    ...(nextOffset !== undefined ? { next_offset: nextOffset } : {}),
+  };
 
   return {
     payload: {
       ...current,
       ...(truncated ? { truncated: true, dropped } : {}),
+      ...(truncated || overBudget ? { truncation } : {}),
+      ...(nextOffset !== undefined ? { next_offset: nextOffset } : {}),
       ...(overBudget ? { over_budget: true, max_tokens: maxTokens } : {}),
       note: overBudget
         ? "Payload still exceeds max_tokens with one item per array; narrow the request or raise the budget."

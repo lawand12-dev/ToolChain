@@ -1,4 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { makeTestRecord } from "@toolchain-run/catalog-core";
+import type { PlaybookRecord } from "@toolchain-run/catalog-schema/types";
 import { describe, expect, it } from "vitest";
 import {
   CORE_TOOL_NAMES,
@@ -206,5 +208,157 @@ describe("audit_project_manifest register handler (multi-manifest)", () => {
     expect(() =>
       manifests?.parse([{ filename: "x".repeat(201), dependencies: { react: "^19.0.0" } }]),
     ).toThrow();
+  });
+});
+
+function playbookFixture(slug: string, summary: string): PlaybookRecord {
+  return {
+    schema_version: "1.0.0",
+    slug,
+    title: `Playbook ${slug}`,
+    domain: "quality",
+    summary,
+    symptoms: [],
+    pitfalls: [],
+    recommended_patterns: [],
+    related_resource_ids: [],
+    verification_checklist: [],
+    sources: [],
+    last_reviewed_at: "2026-12-01",
+    body: "",
+    path: `knowledge/problems/${slug}.md`,
+  };
+}
+
+function pagedSource() {
+  const playbooks = Array.from({ length: 6 }, (_, i) =>
+    playbookFixture(`pb-${i}`, `Summary ${i} ${"x".repeat(600)}`),
+  );
+  const records = Array.from({ length: 10 }, (_, i) =>
+    makeTestRecord({
+      id: `lib:r${i}`,
+      name: `R${i}`,
+      summary: `Resource ${i} ${"x".repeat(300)}`,
+    }),
+  );
+  return jsonSource({
+    records,
+    taxonomy: [],
+    collections: [],
+    playbooks,
+    redirects: new Map(),
+    redirectsRegistry: { schema_version: "1.0.0", redirects: [] },
+    skillMarkdown: "",
+  });
+}
+
+type PagedResult = {
+  structuredContent: {
+    playbooks?: { slug: string }[];
+    items?: { id: string }[];
+    total?: number;
+    count?: number;
+    total_count?: number;
+    offset?: number;
+    next_offset?: number;
+    truncation?: { dropped: number; hint: string; next_offset?: number };
+    dropped?: Record<string, number>;
+  };
+};
+
+function pagedHandlers() {
+  const { server, handlers } = capturingServer();
+  registerTools(server, pagedSource(), { env: { TOOLCHAIN_PROFILE: "full" } });
+  const get = (name: string) => {
+    const handler = handlers.get(name);
+    if (!handler) throw new Error(`${name} handler not registered`);
+    return handler as (args: Record<string, unknown>) => Promise<PagedResult>;
+  };
+  return { getPlaybook: get("get_playbook"), getResources: get("get_resources") };
+}
+
+describe("get_playbook/get_resources pagination and honest truncation", () => {
+  it("pages the playbook index with offset/limit before the budget", async () => {
+    const { getPlaybook } = pagedHandlers();
+    const page1 = await getPlaybook({ limit: 2, max_tokens: 20000 });
+    const sc1 = page1.structuredContent;
+    expect(sc1.playbooks?.map((p) => p.slug)).toEqual(["pb-0", "pb-1"]);
+    expect(sc1.count).toBe(2);
+    expect(sc1.total_count).toBe(6);
+    expect(sc1.total).toBe(6);
+    expect(sc1.offset).toBe(0);
+    expect(sc1.next_offset).toBe(2);
+    expect(sc1.truncation).toBeUndefined();
+
+    const page3 = await getPlaybook({ offset: 4, limit: 2, max_tokens: 20000 });
+    expect(page3.structuredContent.playbooks?.map((p) => p.slug)).toEqual(["pb-4", "pb-5"]);
+    expect(page3.structuredContent.next_offset).toBeUndefined();
+    expect(page3.structuredContent.count).toBe(2);
+    expect(page3.structuredContent.total_count).toBe(6);
+  });
+
+  it("makes a budget-truncated playbook index recoverable via next_offset", async () => {
+    const { getPlaybook } = pagedHandlers();
+    const capped = await getPlaybook({ max_tokens: 500 });
+    const sc = capped.structuredContent;
+    const returned = sc.playbooks?.length ?? 0;
+    expect(returned).toBeGreaterThan(0);
+    expect(returned).toBeLessThan(6);
+    expect(sc.total).toBe(returned);
+    expect(sc.total_count).toBe(6);
+    expect(sc.count).toBe(returned);
+    expect(sc.dropped?.["playbooks"]).toBe(6 - returned);
+    expect(sc.truncation?.dropped).toBe(6 - returned);
+    expect(sc.truncation?.next_offset).toBe(returned);
+    expect(sc.truncation?.hint).toContain("offset=");
+
+    const rest = await getPlaybook({
+      offset: sc.truncation?.next_offset,
+      max_tokens: 20000,
+    });
+    const restSlugs = rest.structuredContent.playbooks?.map((p) => p.slug) ?? [];
+    expect(restSlugs).toHaveLength(6 - returned);
+    expect(new Set([...(sc.playbooks?.map((p) => p.slug) ?? []), ...restSlugs]).size).toBe(6);
+  });
+
+  it("pages get_resources over the requested ids with offset/limit", async () => {
+    const { getResources } = pagedHandlers();
+    const ids = Array.from({ length: 10 }, (_, i) => `lib:r${i}`);
+    const page = await getResources({ ids, offset: 8, limit: 2, max_tokens: 20000 });
+    const sc = page.structuredContent;
+    expect(sc.items?.map((item) => item.id)).toEqual(["lib:r8", "lib:r9"]);
+    expect(sc.count).toBe(2);
+    expect(sc.total_count).toBe(10);
+    expect(sc.offset).toBe(8);
+    expect(sc.next_offset).toBeUndefined();
+
+    const first = await getResources({ ids, limit: 3, max_tokens: 20000 });
+    expect(first.structuredContent.items).toHaveLength(3);
+    expect(first.structuredContent.next_offset).toBe(3);
+    expect(first.structuredContent.total_count).toBe(10);
+  });
+
+  it("never claims 10 when a budget-truncated get_resources returns fewer", async () => {
+    const { getResources } = pagedHandlers();
+    const ids = Array.from({ length: 10 }, (_, i) => `lib:r${i}`);
+    const capped = await getResources({ ids, max_tokens: 500 });
+    const sc = capped.structuredContent;
+    const returned = sc.items?.length ?? 0;
+    expect(returned).toBeGreaterThan(0);
+    expect(returned).toBeLessThan(10);
+    expect(sc.count).toBe(returned);
+    expect(sc.total_count).toBe(10);
+    expect(sc.truncation?.dropped).toBe(10 - returned);
+    expect(sc.truncation?.next_offset).toBe(returned);
+
+    const rest = await getResources({
+      ids,
+      offset: sc.truncation?.next_offset,
+      max_tokens: 20000,
+    });
+    const restIds = rest.structuredContent.items?.map((item) => item.id) ?? [];
+    expect(restIds).toHaveLength(10 - returned);
+    const all = new Set([...(sc.items?.map((item) => item.id) ?? []), ...restIds]);
+    expect(all.size).toBe(10);
   });
 });

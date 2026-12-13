@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 1.91.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.91.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.91.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-12-02"}, {major: "1", status: "current", released_at: "2026-03-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React wrapper around the Lucide open-source icon set drawn with consistent stroke styling."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 150,840,258 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/lucide-react", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:react documented: Lucide provides a React component library where each icon is a standalone React component rendering an inline SVG.", "source_url": "https://lucide.dev/guide/react/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms lucide-react module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lucide-react","source_tier":"tier2_registry_advisory","version_scope":"1.91.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:lucide-react: maintainer.name, maintainer.type (source: https://registry.npmjs.org/lucide-react).'
+    source_url: https://registry.npmjs.org/lucide-react
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "lucide-react"
   install_command: "npm install lucide-react"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: ericfennis
+  type: unknown
 ---
 
 # Lucide

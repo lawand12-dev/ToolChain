@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.2.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.2.0", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2022-06-28"}, {major: "3", status: "current", released_at: "2024-12-25"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A Python wrapper for the Discord API forked from discord.py."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists nextcord version 3.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/nextcord/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 27,925 PyPI downloads last month (pypistats.org); bot-framework territory surfaced via Context.dev web-search (python-telegram-bot PyPI/docs).", "source_url": "https://pypistats.org/packages/nextcord", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms nextcord module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nextcord/json","source_tier":"tier2_registry_advisory","version_scope":"3.2.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:nextcord: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/nextcord/json).'
+    source_url: https://pypi.org/pypi/nextcord/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "nextcord"
   install_command: "pip install nextcord"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Nextcord Developers
+  type: unknown
 ---
 
 # nextcord

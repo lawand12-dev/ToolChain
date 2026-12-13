@@ -18,7 +18,7 @@ external_ids:
   crates_crate: "mistralrs"
 links:
   official_site: null
-  documentation: null
+  documentation: https://docs.rs/mistralrs
   repository: "https://github.com/exo-ml/mistral.rs"
   changelog: "https://github.com/exo-ml/mistral.rs/releases"
   pricing: null
@@ -70,6 +70,12 @@ evidence:
   - {"id": "ev-001", "claim": "mistral.rs repository is MIT-licensed and describes a Rust LLM inference engine with server and library usage.", "source_url": "https://github.com/exo-ml/mistral.rs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "mistral.rs releases page lists versioned Rust server releases for local and server deployment.", "source_url": "https://github.com/exo-ml/mistral.rs/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.8.1 confirmed via crates.io API: mistralrs crate max_stable_version = 0.8.1. (accessed 2026-12-12).", "source_url": "https://crates.io/api/v1/crates/mistralrs", "source_tier": "tier1_official_primary", "version_scope": "0.8.1", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mistral-rs: links.documentation (source: https://crates.io/api/v1/crates/mistralrs).'
+    source_url: https://crates.io/api/v1/crates/mistralrs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported architectures, quantisation formats, and GPU backends change per release and were not pinned here."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

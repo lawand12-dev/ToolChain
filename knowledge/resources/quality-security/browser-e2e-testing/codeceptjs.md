@@ -45,7 +45,22 @@ versions:
   scheme: "semver"
   latest_stable: "4.2.10"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-11-22"
+    - major: '1'
+      status: unknown
+      released_at: "2017-07-24"
+    - major: '2'
+      status: unknown
+      released_at: "2018-12-26"
+    - major: '3'
+      status: unknown
+      released_at: "2020-09-30"
+    - major: '4'
+      status: current
+      released_at: "2026-05-21"
 fit:
   use_when:
     - statement: "Teams wanting one Scenario/Page Object style across swappable browser drivers (Playwright vs WebDriver)."
@@ -78,6 +93,86 @@ relationships:
     conditions: "Compare CodeceptJS actor/driver abstraction with TestCafe's built-in test controller model."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: tech:modelcontextprotocol-sdk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:acorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:vercel-ai-sdk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:axios
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:cheerio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:cross-spawn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:escape-string-regexp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:figures
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:fuse-js
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:inquirer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:mkdirp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:mocha
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:multer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:parse5
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:uuid
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -103,6 +198,132 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.2.10"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:codeceptjs: versions.tracked_majors (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-sdk for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^1.26.0 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:acorn for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 8.15.0 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:vercel-ai-sdk for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 7.0.132 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:axios for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^1.20.0 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 4.1.2 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:cheerio for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^1.0.0 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^5.0.0 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 15.0.0 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 7.1.2 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:escape-string-regexp for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 4.0.0 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:figures for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 3.2.0 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 11.4.1 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:fuse-js for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^7.0.0 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:glob for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: >=9.0.0 <14 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:inquirer for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^8.2.7 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:mkdirp for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 3.0.1 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:mocha for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^12.0.3 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:multer for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^2.0.2 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:parse5 for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 7.3.0 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:uuid for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 11.1.0 (source: https://registry.npmjs.org/codeceptjs).'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable CodeceptJS version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Helper/driver compatibility (Playwright/WebDriverIO versions) changes per release; verify the pinned combination."

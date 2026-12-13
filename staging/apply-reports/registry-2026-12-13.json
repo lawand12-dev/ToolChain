@@ -1,0 +1,3033 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/registry-backfill/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [
+    "versions.tracked_majors",
+    "versions.latest_stable"
+  ],
+  "applied": [
+    {
+      "record_id": "tech:cacheable",
+      "path": "data-systems/caching-kv/cacheable.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "jaredwray"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/cacheable",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cohere-ai",
+      "path": "ai-ml/ai-sdks-frameworks/cohere-ai.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "knajjars"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://registry.npmjs.org/cohere-ai",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:coinbase-wallet-sdk",
+      "path": "application-engineering/api-protocols/coinbase-wallet-sdk.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "coinbase-owner"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40coinbase%2Fwallet-sdk",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:colord",
+      "path": "application-engineering/frontend-frameworks/colord.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "omgovich"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/colord",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:colorette",
+      "path": "developer-tools/terminal-shells/colorette.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "jorgebucaran"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/colorette",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:commander",
+      "path": "developer-tools/terminal-shells/commander.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "shadowspawn"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/tj/commander.js#readme"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/commander",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:commonmark",
+      "path": "application-engineering/frontend-frameworks/commonmark.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "fiddlosopher"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/commonmark",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:compare-versions",
+      "path": "data-systems/lakehouse-formats/compare-versions.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "omichelsen"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/compare-versions",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:compressorjs",
+      "path": "application-engineering/frontend-frameworks/compressorjs.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "chenfengyuan"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/compressorjs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:conf",
+      "path": "foundations/build-systems/conf.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sindresorhus"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/conf",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:confluentinc-kafka-javascript",
+      "path": "data-systems/messaging-pipelines/confluentinc-kafka-javascript.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "confluent-npm"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/%40confluentinc%2Fkafka-javascript",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:connectrpc-connect",
+      "path": "application-engineering/api-protocols/connectrpc-connect.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "jdailey_buf"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40connectrpc%2Fconnect",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:connectrpc-connect-node",
+      "path": "application-engineering/api-protocols/connectrpc-connect-node.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "jdailey_buf"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/connectrpc/connect-es#readme"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/%40connectrpc%2Fconnect-node",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:consola",
+      "path": "infrastructure-ops/observability-telemetry/consola.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "atinux"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/consola",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:constructs",
+      "path": "infrastructure-ops/iac-provisioning/constructs.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "amzn-oss"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/constructs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:contentful-management",
+      "path": "application-engineering/cms-content-platforms/contentful-management.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "contentful-ecosystem"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/contentful-management",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cookie",
+      "path": "application-engineering/frontend-frameworks/cookie.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "ulisesgascon"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/cookie",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:coral-xyz-anchor",
+      "path": "application-engineering/api-protocols/coral-xyz-anchor.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "armaniferrante"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40coral-xyz%2Fanchor",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cors",
+      "path": "application-engineering/backend-frameworks/cors.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "dougwilson"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/cors",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cosmiconfig",
+      "path": "foundations/build-systems/cosmiconfig.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "davidtheclark"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/cosmiconfig",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cron",
+      "path": "application-engineering/backend-frameworks/cron.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "ncb000gt"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/cron",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cron-parser",
+      "path": "application-engineering/backend-frameworks/cron-parser.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "harrisiirak"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/cron-parser",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cropperjs",
+      "path": "application-engineering/frontend-frameworks/cropperjs.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "chenfengyuan"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/cropperjs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cross-spawn",
+      "path": "developer-tools/terminal-shells/cross-spawn.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "satazor"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/cross-spawn",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:crossws",
+      "path": "application-engineering/api-protocols/crossws.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "pi0"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/crossws",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:crypto-js",
+      "path": "application-engineering/auth-identity/crypto-js.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "evanvosberg"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/crypto-js",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:csv-parse",
+      "path": "data-systems/data-integration/csv-parse.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "david"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/csv-parse",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:culori",
+      "path": "application-engineering/frontend-frameworks/culori.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "danburzo"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/culori",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:currency-js",
+      "path": "application-engineering/frontend-frameworks/currency-js.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "scurker"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/currency.js",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:cytoscape",
+      "path": "application-engineering/frontend-frameworks/cytoscape.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "maxkfranz"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/cytoscape",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:d3",
+      "path": "application-engineering/frontend-frameworks/d3.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "mbostock"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/d3",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:d3-dsv",
+      "path": "data-systems/data-integration/d3-dsv.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "mbostock"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/d3-dsv",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:daily-co-daily-js",
+      "path": "application-engineering/realtime-communication/daily-co-daily-js.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "ruthless_daily"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40daily-co%2Fdaily-js",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:datadog-browser-logs",
+      "path": "infrastructure-ops/observability-telemetry/datadog-browser-logs.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "datadog"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/DataDog/browser-sdk#readme"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40datadog%2Fbrowser-logs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:datadog-browser-rum",
+      "path": "infrastructure-ops/observability-telemetry/datadog-browser-rum.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "datadog"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40datadog%2Fbrowser-rum",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:date-fns-tz",
+      "path": "application-engineering/frontend-frameworks/date-fns-tz.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "marnusw"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/date-fns-tz",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dd-trace",
+      "path": "infrastructure-ops/observability-telemetry/dd-trace.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "datadog"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/dd-trace",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:debounce",
+      "path": "application-engineering/frontend-frameworks/debounce.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sindresorhus"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/debounce",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:debug",
+      "path": "developer-tools/debugging-profiling/debug.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "qix"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/debug",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:decimal-js",
+      "path": "ai-ml/ai-sdks-frameworks/decimal-js.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "mikemcl"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/MikeMcl/decimal.js#readme"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/decimal.js",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:deck-gl-core",
+      "path": "application-engineering/frontend-frameworks/deck-gl-core.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "pessimistress"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40deck.gl%2Fcore",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:deck-gl-layers",
+      "path": "application-engineering/frontend-frameworks/deck-gl-layers.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "pessimistress"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40deck.gl%2Flayers",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dedent",
+      "path": "data-systems/lakehouse-formats/dedent.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "dmnd"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/dedent",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:deep-equal",
+      "path": "application-engineering/frontend-frameworks/deep-equal.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "ljharb"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/deep-equal",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:deepgram-sdk",
+      "path": "ai-ml/ai-sdks-frameworks/deepgram-sdk.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "deepgramai"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40deepgram%2Fsdk",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:deepmerge",
+      "path": "application-engineering/frontend-frameworks/deepmerge.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "tehshrike"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/deepmerge",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:default-browser",
+      "path": "foundations/build-systems/default-browser.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sindresorhus"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/default-browser",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:deno-shim-deno",
+      "path": "foundations/runtimes/deno-shim-deno.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "ry"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/%40deno%2Fshim-deno",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:devalue",
+      "path": "application-engineering/frontend-frameworks/devalue.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "rich_harris"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/devalue",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dexie",
+      "path": "data-systems/nosql-databases/dexie.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "anders.ekdahl"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/dexie",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dnd-kit-core",
+      "path": "application-engineering/frontend-frameworks/dnd-kit-core.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "clauderic"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40dnd-kit%2Fcore",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dnd-kit-sortable",
+      "path": "application-engineering/frontend-frameworks/dnd-kit-sortable.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "clauderic"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/clauderic/dnd-kit#readme"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40dnd-kit%2Fsortable",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dockerode",
+      "path": "infrastructure-ops/containers-orchestration/dockerode.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "apocas"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/dockerode",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:docx",
+      "path": "application-engineering/frontend-frameworks/docx.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "dolanmiu"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/docx",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dompurify",
+      "path": "quality-security/appsec-scanning/dompurify.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "cure53"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://registry.npmjs.org/dompurify",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dot-prop",
+      "path": "foundations/build-systems/dot-prop.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sindresorhus"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/dot-prop",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dotenv",
+      "path": "infrastructure-ops/secrets-config/dotenv.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "scottmotte"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/dotenv",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:dotenv-expand",
+      "path": "infrastructure-ops/secrets-config/dotenv-expand.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "motdotla"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/dotenv-expand",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:draco3d",
+      "path": "application-engineering/game-development/draco3d.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "zhafang"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/draco3d",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:duckdb-node-api",
+      "path": "data-systems/relational-databases/duckdb-node-api.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "duckdb_admin"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/%40duckdb%2Fnode-api",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:echarts-for-react",
+      "path": "application-engineering/frontend-frameworks/echarts-for-react.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "atool"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/echarts-for-react",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:ejs",
+      "path": "data-systems/lakehouse-formats/ejs.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "mde"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/ejs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:elastic-elasticsearch",
+      "path": "data-systems/search-engines/elastic-elasticsearch.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "gtback"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/%40elastic%2Felasticsearch",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:electric-sql-pglite",
+      "path": "developer-tools/database-dev-tools/electric-sql-pglite.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "thruflo"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/%40electric-sql%2Fpglite",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:emittery",
+      "path": "application-engineering/frontend-frameworks/emittery.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sindresorhus"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/emittery",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:empathic",
+      "path": "application-engineering/backend-frameworks/empathic.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "lukeed"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/empathic",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:enquirer",
+      "path": "developer-tools/terminal-shells/enquirer.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "jonschlinkert"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/enquirer",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:entities",
+      "path": "application-engineering/frontend-frameworks/entities.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "fb55"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/entities",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:env-paths",
+      "path": "foundations/build-systems/env-paths.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sindresorhus"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/env-paths",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:es-module-lexer",
+      "path": "application-engineering/backend-frameworks/es-module-lexer.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "guybedford"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/es-module-lexer",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:escape-string-regexp",
+      "path": "application-engineering/frontend-frameworks/escape-string-regexp.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "sindresorhus"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/escape-string-regexp",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:escodegen",
+      "path": "application-engineering/backend-frameworks/escodegen.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "michaelficarra"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/escodegen",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:espree",
+      "path": "application-engineering/backend-frameworks/espree.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "openjsfoundation"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/eslint/js/blob/main/packages/espree/README.md"
+        }
+      ],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://registry.npmjs.org/espree",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:esprima",
+      "path": "application-engineering/backend-frameworks/esprima.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "ariya"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://registry.npmjs.org/esprima",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "record_id": "tech:cacheable",
+      "path": "data-systems/caching-kv/cacheable.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:cacheable",
+      "path": "data-systems/caching-kv/cacheable.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:cohere-ai",
+      "path": "ai-ml/ai-sdks-frameworks/cohere-ai.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:cohere-ai",
+      "path": "ai-ml/ai-sdks-frameworks/cohere-ai.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:coinbase-wallet-sdk",
+      "path": "application-engineering/api-protocols/coinbase-wallet-sdk.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:coinbase-wallet-sdk",
+      "path": "application-engineering/api-protocols/coinbase-wallet-sdk.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:colord",
+      "path": "application-engineering/frontend-frameworks/colord.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:colord",
+      "path": "application-engineering/frontend-frameworks/colord.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:colorette",
+      "path": "developer-tools/terminal-shells/colorette.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:colorette",
+      "path": "developer-tools/terminal-shells/colorette.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:commander",
+      "path": "developer-tools/terminal-shells/commander.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:commander",
+      "path": "developer-tools/terminal-shells/commander.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:commonmark",
+      "path": "application-engineering/frontend-frameworks/commonmark.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:commonmark",
+      "path": "application-engineering/frontend-frameworks/commonmark.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:compare-versions",
+      "path": "data-systems/lakehouse-formats/compare-versions.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:compare-versions",
+      "path": "data-systems/lakehouse-formats/compare-versions.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:compressorjs",
+      "path": "application-engineering/frontend-frameworks/compressorjs.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:compressorjs",
+      "path": "application-engineering/frontend-frameworks/compressorjs.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:conf",
+      "path": "foundations/build-systems/conf.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:conf",
+      "path": "foundations/build-systems/conf.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:confluentinc-kafka-javascript",
+      "path": "data-systems/messaging-pipelines/confluentinc-kafka-javascript.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:confluentinc-kafka-javascript",
+      "path": "data-systems/messaging-pipelines/confluentinc-kafka-javascript.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:connectrpc-connect",
+      "path": "application-engineering/api-protocols/connectrpc-connect.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:connectrpc-connect",
+      "path": "application-engineering/api-protocols/connectrpc-connect.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:connectrpc-connect-node",
+      "path": "application-engineering/api-protocols/connectrpc-connect-node.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:connectrpc-connect-node",
+      "path": "application-engineering/api-protocols/connectrpc-connect-node.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:consola",
+      "path": "infrastructure-ops/observability-telemetry/consola.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:consola",
+      "path": "infrastructure-ops/observability-telemetry/consola.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:constructs",
+      "path": "infrastructure-ops/iac-provisioning/constructs.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:constructs",
+      "path": "infrastructure-ops/iac-provisioning/constructs.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:contentful-management",
+      "path": "application-engineering/cms-content-platforms/contentful-management.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:contentful-management",
+      "path": "application-engineering/cms-content-platforms/contentful-management.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:cookie",
+      "path": "application-engineering/frontend-frameworks/cookie.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:cookie",
+      "path": "application-engineering/frontend-frameworks/cookie.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:coral-xyz-anchor",
+      "path": "application-engineering/api-protocols/coral-xyz-anchor.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:coral-xyz-anchor",
+      "path": "application-engineering/api-protocols/coral-xyz-anchor.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:cors",
+      "path": "application-engineering/backend-frameworks/cors.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:cors",
+      "path": "application-engineering/backend-frameworks/cors.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:cosmiconfig",
+      "path": "foundations/build-systems/cosmiconfig.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:cosmiconfig",
+      "path": "foundations/build-systems/cosmiconfig.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:cron",
+      "path": "application-engineering/backend-frameworks/cron.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:cron",
+      "path": "application-engineering/backend-frameworks/cron.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:cron-parser",
+      "path": "application-engineering/backend-frameworks/cron-parser.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:cron-parser",
+      "path": "application-engineering/backend-frameworks/cron-parser.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:cropperjs",
+      "path": "application-engineering/frontend-frameworks/cropperjs.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:cropperjs",
+      "path": "application-engineering/frontend-frameworks/cropperjs.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:cross-spawn",
+      "path": "developer-tools/terminal-shells/cross-spawn.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:cross-spawn",
+      "path": "developer-tools/terminal-shells/cross-spawn.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:crossws",
+      "path": "application-engineering/api-protocols/crossws.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:crossws",
+      "path": "application-engineering/api-protocols/crossws.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:crypto-js",
+      "path": "application-engineering/auth-identity/crypto-js.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:crypto-js",
+      "path": "application-engineering/auth-identity/crypto-js.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:csv-parse",
+      "path": "data-systems/data-integration/csv-parse.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:csv-parse",
+      "path": "data-systems/data-integration/csv-parse.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:culori",
+      "path": "application-engineering/frontend-frameworks/culori.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:culori",
+      "path": "application-engineering/frontend-frameworks/culori.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:currency-js",
+      "path": "application-engineering/frontend-frameworks/currency-js.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:currency-js",
+      "path": "application-engineering/frontend-frameworks/currency-js.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:cytoscape",
+      "path": "application-engineering/frontend-frameworks/cytoscape.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:cytoscape",
+      "path": "application-engineering/frontend-frameworks/cytoscape.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:d3",
+      "path": "application-engineering/frontend-frameworks/d3.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:d3",
+      "path": "application-engineering/frontend-frameworks/d3.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:d3-dsv",
+      "path": "data-systems/data-integration/d3-dsv.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:d3-dsv",
+      "path": "data-systems/data-integration/d3-dsv.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:daily-co-daily-js",
+      "path": "application-engineering/realtime-communication/daily-co-daily-js.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:daily-co-daily-js",
+      "path": "application-engineering/realtime-communication/daily-co-daily-js.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:datadog-browser-logs",
+      "path": "infrastructure-ops/observability-telemetry/datadog-browser-logs.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:datadog-browser-logs",
+      "path": "infrastructure-ops/observability-telemetry/datadog-browser-logs.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:datadog-browser-rum",
+      "path": "infrastructure-ops/observability-telemetry/datadog-browser-rum.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:datadog-browser-rum",
+      "path": "infrastructure-ops/observability-telemetry/datadog-browser-rum.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:date-fns-tz",
+      "path": "application-engineering/frontend-frameworks/date-fns-tz.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:date-fns-tz",
+      "path": "application-engineering/frontend-frameworks/date-fns-tz.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:dd-trace",
+      "path": "infrastructure-ops/observability-telemetry/dd-trace.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:dd-trace",
+      "path": "infrastructure-ops/observability-telemetry/dd-trace.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:debounce",
+      "path": "application-engineering/frontend-frameworks/debounce.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:debounce",
+      "path": "application-engineering/frontend-frameworks/debounce.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:debug",
+      "path": "developer-tools/debugging-profiling/debug.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:debug",
+      "path": "developer-tools/debugging-profiling/debug.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:decimal-js",
+      "path": "ai-ml/ai-sdks-frameworks/decimal-js.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:decimal-js",
+      "path": "ai-ml/ai-sdks-frameworks/decimal-js.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:deck-gl-core",
+      "path": "application-engineering/frontend-frameworks/deck-gl-core.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:deck-gl-core",
+      "path": "application-engineering/frontend-frameworks/deck-gl-core.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:deck-gl-layers",
+      "path": "application-engineering/frontend-frameworks/deck-gl-layers.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:deck-gl-layers",
+      "path": "application-engineering/frontend-frameworks/deck-gl-layers.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:dedent",
+      "path": "data-systems/lakehouse-formats/dedent.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:dedent",
+      "path": "data-systems/lakehouse-formats/dedent.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:deep-equal",
+      "path": "application-engineering/frontend-frameworks/deep-equal.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:deep-equal",
+      "path": "application-engineering/frontend-frameworks/deep-equal.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:deepgram-sdk",
+      "path": "ai-ml/ai-sdks-frameworks/deepgram-sdk.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:deepgram-sdk",
+      "path": "ai-ml/ai-sdks-frameworks/deepgram-sdk.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:deepmerge",
+      "path": "application-engineering/frontend-frameworks/deepmerge.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:deepmerge",
+      "path": "application-engineering/frontend-frameworks/deepmerge.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:default-browser",
+      "path": "foundations/build-systems/default-browser.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:default-browser",
+      "path": "foundations/build-systems/default-browser.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:deno-shim-deno",
+      "path": "foundations/runtimes/deno-shim-deno.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:deno-shim-deno",
+      "path": "foundations/runtimes/deno-shim-deno.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:devalue",
+      "path": "application-engineering/frontend-frameworks/devalue.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:devalue",
+      "path": "application-engineering/frontend-frameworks/devalue.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:dexie",
+      "path": "data-systems/nosql-databases/dexie.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:dexie",
+      "path": "data-systems/nosql-databases/dexie.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:dnd-kit-core",
+      "path": "application-engineering/frontend-frameworks/dnd-kit-core.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:dnd-kit-core",
+      "path": "application-engineering/frontend-frameworks/dnd-kit-core.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:dnd-kit-sortable",
+      "path": "application-engineering/frontend-frameworks/dnd-kit-sortable.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:dnd-kit-sortable",
+      "path": "application-engineering/frontend-frameworks/dnd-kit-sortable.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:dockerode",
+      "path": "infrastructure-ops/containers-orchestration/dockerode.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:dockerode",
+      "path": "infrastructure-ops/containers-orchestration/dockerode.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:docx",
+      "path": "application-engineering/frontend-frameworks/docx.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:docx",
+      "path": "application-engineering/frontend-frameworks/docx.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:dompurify",
+      "path": "quality-security/appsec-scanning/dompurify.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:dompurify",
+      "path": "quality-security/appsec-scanning/dompurify.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:dot-prop",
+      "path": "foundations/build-systems/dot-prop.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:dot-prop",
+      "path": "foundations/build-systems/dot-prop.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:dotenv",
+      "path": "infrastructure-ops/secrets-config/dotenv.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:dotenv",
+      "path": "infrastructure-ops/secrets-config/dotenv.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:dotenv-expand",
+      "path": "infrastructure-ops/secrets-config/dotenv-expand.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:dotenv-expand",
+      "path": "infrastructure-ops/secrets-config/dotenv-expand.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:draco3d",
+      "path": "application-engineering/game-development/draco3d.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:draco3d",
+      "path": "application-engineering/game-development/draco3d.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:echarts-for-react",
+      "path": "application-engineering/frontend-frameworks/echarts-for-react.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:echarts-for-react",
+      "path": "application-engineering/frontend-frameworks/echarts-for-react.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:ejs",
+      "path": "data-systems/lakehouse-formats/ejs.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:ejs",
+      "path": "data-systems/lakehouse-formats/ejs.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:elastic-elasticsearch",
+      "path": "data-systems/search-engines/elastic-elasticsearch.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:elastic-elasticsearch",
+      "path": "data-systems/search-engines/elastic-elasticsearch.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:electric-sql-pglite",
+      "path": "developer-tools/database-dev-tools/electric-sql-pglite.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:electric-sql-pglite",
+      "path": "developer-tools/database-dev-tools/electric-sql-pglite.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:elf-state",
+      "path": "application-engineering/state-data-fetching/elf-state.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:elf-state",
+      "path": "application-engineering/state-data-fetching/elf-state.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:elf-state",
+      "path": "application-engineering/state-data-fetching/elf-state.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=2, conflicts=1, invalid=0, user-skipped=2)"
+    },
+    {
+      "record_id": "tech:emittery",
+      "path": "application-engineering/frontend-frameworks/emittery.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:emittery",
+      "path": "application-engineering/frontend-frameworks/emittery.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:empathic",
+      "path": "application-engineering/backend-frameworks/empathic.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:empathic",
+      "path": "application-engineering/backend-frameworks/empathic.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:enquirer",
+      "path": "developer-tools/terminal-shells/enquirer.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:enquirer",
+      "path": "developer-tools/terminal-shells/enquirer.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:entities",
+      "path": "application-engineering/frontend-frameworks/entities.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:entities",
+      "path": "application-engineering/frontend-frameworks/entities.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:env-paths",
+      "path": "foundations/build-systems/env-paths.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:env-paths",
+      "path": "foundations/build-systems/env-paths.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:es-module-lexer",
+      "path": "application-engineering/backend-frameworks/es-module-lexer.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:es-module-lexer",
+      "path": "application-engineering/backend-frameworks/es-module-lexer.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:escape-string-regexp",
+      "path": "application-engineering/frontend-frameworks/escape-string-regexp.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:escape-string-regexp",
+      "path": "application-engineering/frontend-frameworks/escape-string-regexp.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:escodegen",
+      "path": "application-engineering/backend-frameworks/escodegen.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:escodegen",
+      "path": "application-engineering/backend-frameworks/escodegen.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:espree",
+      "path": "application-engineering/backend-frameworks/espree.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:espree",
+      "path": "application-engineering/backend-frameworks/espree.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    },
+    {
+      "record_id": "tech:esprima",
+      "path": "application-engineering/backend-frameworks/esprima.md",
+      "kind": "registry",
+      "field": "versions.tracked_majors",
+      "reason": "--skip-fields excludes versions.tracked_majors"
+    },
+    {
+      "record_id": "tech:esprima",
+      "path": "application-engineering/backend-frameworks/esprima.md",
+      "kind": "registry",
+      "field": "versions.latest_stable",
+      "reason": "--skip-fields excludes versions.latest_stable"
+    }
+  ],
+  "conflicts": [
+    {
+      "record_id": "tech:elf-state",
+      "path": "application-engineering/state-data-fetching/elf-state.md",
+      "field": "maintainer",
+      "subfield": "name",
+      "before": "NGNEAT contributors",
+      "draft_after": "netanel-ngneat",
+      "reason": "record already has a non-empty differing value"
+    }
+  ],
+  "summary": {
+    "drafts_processed": 75,
+    "applied_records": 74,
+    "applied_fields": 154,
+    "skipped_entries": 149,
+    "skipped_fields": 148,
+    "conflict_fields": 1,
+    "evidence_appended": 74
+  }
+}

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 14.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "14.0.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "14.0.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-12-08"}, {major: "2", status: "unknown", released_at: "2018-10-12"}, {major: "3", status: "unknown", released_at: "2019-01-07"}, {major: "4", status: "unknown", released_at: "2019-01-30"}, {major: "5", status: "unknown", released_at: "2019-02-01"}, {major: "6", status: "unknown", released_at: "2019-05-16"}, {major: "7", status: "unknown", released_at: "2019-08-30"}, {major: "8", status: "unknown", released_at: "2019-12-16"}, {major: "9", status: "unknown", released_at: "2020-03-17"}, {major: "10", status: "unknown", released_at: "2020-05-26"}, {major: "11", status: "unknown", released_at: "2020-11-24"}, {major: "12", status: "unknown", released_at: "2023-04-01"}, {major: "13", status: "unknown", released_at: "2023-06-10"}, {major: "14", status: "current", released_at: "2026-06-20"}, {major: "15", status: "unknown", released_at: "2026-07-05"}, {major: "16", status: "unknown", released_at: "2026-07-11"}, {major: "17", status: "unknown", released_at: "2026-11-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: WebView component for React Native embedding web content."
@@ -37,12 +37,28 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:escape-string-regexp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists react-native-webview version 14.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-native-webview", "source_tier": "tier2_registry_advisory", "version_scope": "14.0.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 9,292,450 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-native-webview", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms react-native-webview module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-native-webview","source_tier":"tier2_registry_advisory","version_scope":"14.0.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:react-native-webview: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-native-webview).'
+    source_url: https://registry.npmjs.org/react-native-webview
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:escape-string-regexp for tech:react-native-webview: npm registry dependencies of react-native-webview@14.0.1: ^4.0.0 (source: https://registry.npmjs.org/react-native-webview).'
+    source_url: https://registry.npmjs.org/react-native-webview
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +66,9 @@ spec:
   package_name: "react-native-webview"
   install_command: "npm install react-native-webview"
   module_formats: ["cjs"]
+maintainer:
+  name: react-native-community-bot
+  type: unknown
 ---
 
 # React Native Webview

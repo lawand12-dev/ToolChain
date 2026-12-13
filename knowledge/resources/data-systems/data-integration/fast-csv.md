@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.0.8 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.0.8", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.0.8", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2012-09-12"}, {major: "1", status: "unknown", released_at: "2016-01-05"}, {major: "2", status: "unknown", released_at: "2016-04-28"}, {major: "3", status: "unknown", released_at: "2019-06-11"}, {major: "4", status: "unknown", released_at: "2019-12-26"}, {major: "5", status: "current", released_at: "2024-01-13"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: CSV parser and writer."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists fast-csv version 5.0.8 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/fast-csv", "source_tier": "tier2_registry_advisory", "version_scope": "5.0.8", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 33,894,317 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/fast-csv", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms fast-csv module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/fast-csv","source_tier":"tier2_registry_advisory","version_scope":"5.0.8","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:fast-csv: maintainer.name, maintainer.type (source: https://registry.npmjs.org/fast-csv).'
+    source_url: https://registry.npmjs.org/fast-csv
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "fast-csv"
   install_command: "npm install fast-csv"
   module_formats: ["cjs"]
+maintainer:
+  name: dustinsmith1024
+  type: unknown
 ---
 
 # fast-csv

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 6.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.3.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.3.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-07-25"}, {major: "1", status: "unknown", released_at: "2021-03-18"}, {major: "2", status: "unknown", released_at: "2021-06-24"}, {major: "3", status: "unknown", released_at: "2024-05-28"}, {major: "4", status: "unknown", released_at: "2025-03-26"}, {major: "5", status: "unknown", released_at: "2025-07-01"}, {major: "6", status: "current", released_at: "2026-08-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Embeddings and semantic search with transformer models for sentences and images."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists sentence-transformers version 6.3.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/sentence-transformers/json", "source_tier": "tier2_registry_advisory", "version_scope": "6.3.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 22,548,617 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/sentence-transformers", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms sentence-transformers module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/sentence-transformers/json","source_tier":"tier2_registry_advisory","version_scope":"6.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sentence-transformers: versions.tracked_majors (source: https://pypi.org/pypi/sentence-transformers/json).'
+    source_url: https://pypi.org/pypi/sentence-transformers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:sentence-transformers: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/huggingface/sentence-transformers).'
+    source_url: https://github.com/huggingface/sentence-transformers
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "sentence-transformers"
   install_command: "pip install sentence-transformers"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: huggingface
+  type: company
+  url: https://github.com/huggingface
 ---
 
 # sentence-transformers

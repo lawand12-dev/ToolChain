@@ -13,7 +13,7 @@ external_ids: {npm_package: "@types/express", github_repo: "DefinitelyTyped/Defi
 links:
   official_site: null
   documentation: null
-  repository: null
+  repository: https://github.com/DefinitelyTyped/DefinitelyTyped
   changelog: null
   pricing: null
   security_advisories: null
@@ -42,8 +42,18 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @types/express version 5.0.6 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@types%2fexpress", "source_tier": "tier2_registry_advisory", "version_scope": "5.0.6", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 101,406,346 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@types%2Fexpress", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:types-express: links.repository (source: https://github.com/DefinitelyTyped/DefinitelyTyped).'
+    source_url: https://github.com/DefinitelyTyped/DefinitelyTyped
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: DefinitelyTyped
+  type: company
+  url: https://github.com/DefinitelyTyped
 ---
 
 # @types/express

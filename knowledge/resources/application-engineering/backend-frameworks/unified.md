@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.0.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "11.0.5", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "11.0.5", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-07-31"}, {major: "2", status: "unknown", released_at: "2015-09-16"}, {major: "3", status: "unknown", released_at: "2016-02-13"}, {major: "4", status: "unknown", released_at: "2016-05-24"}, {major: "5", status: "unknown", released_at: "2016-08-21"}, {major: "6", status: "unknown", released_at: "2017-02-23"}, {major: "7", status: "unknown", released_at: "2018-05-10"}, {major: "8", status: "unknown", released_at: "2019-06-25"}, {major: "9", status: "unknown", released_at: "2020-03-30"}, {major: "10", status: "unknown", released_at: "2021-07-15"}, {major: "11", status: "current", released_at: "2023-08-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: parse, inspect, transform, and serialize content through syntax trees."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists unified version 11.0.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/unified", "source_tier": "tier2_registry_advisory", "version_scope": "11.0.5", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 103,856,224 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/unified", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms unified module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/unified","source_tier":"tier2_registry_advisory","version_scope":"11.0.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:unified: maintainer.name, maintainer.type (source: https://registry.npmjs.org/unified).'
+    source_url: https://registry.npmjs.org/unified
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "unified"
   install_command: "npm install unified"
   module_formats: ["esm"]
+maintainer:
+  name: remcohaszing
+  type: unknown
 ---
 
 # unified

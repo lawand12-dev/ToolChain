@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.38.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.38.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.38.0", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2023-01-05"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Temporal.io Python SDK."
@@ -42,8 +42,24 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists temporalio version 1.38.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/temporalio/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.38.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 49,972,666 PyPI downloads last month (pypistats.org); workflow territory surfaced via Context.dev web-search (docs.composio.dev providers list).", "source_url": "https://pypistats.org/packages/temporalio", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:temporalio: versions.tracked_majors (source: https://pypi.org/pypi/temporalio/json).'
+    source_url: https://pypi.org/pypi/temporalio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:temporalio: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/temporalio/sdk-python).'
+    source_url: https://github.com/temporalio/sdk-python
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: temporalio
+  type: company
+  url: https://github.com/temporalio
 ---
 
 # temporalio

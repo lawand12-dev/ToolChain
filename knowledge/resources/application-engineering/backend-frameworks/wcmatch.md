@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 13.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "13.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "13.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2018-06-06"}, {major: "2", status: "unknown", released_at: "2018-08-25"}, {major: "3", status: "unknown", released_at: "2019-04-28"}, {major: "4", status: "unknown", released_at: "2019-05-04"}, {major: "5", status: "unknown", released_at: "2019-10-12"}, {major: "6", status: "unknown", released_at: "2020-03-15"}, {major: "7", status: "unknown", released_at: "2020-07-27"}, {major: "8", status: "unknown", released_at: "2021-01-21"}, {major: "9", status: "unknown", released_at: "2024-08-03"}, {major: "10", status: "unknown", released_at: "2024-09-26"}, {major: "11", status: "unknown", released_at: "2026-07-10"}, {major: "12", status: "unknown", released_at: "2026-11-03"}, {major: "13", status: "current", released_at: "2026-12-01"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Wildcard/glob file name matcher."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists wcmatch version 13.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/wcmatch/json", "source_tier": "tier2_registry_advisory", "version_scope": "13.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 64,116,536 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/wcmatch", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms wcmatch module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/wcmatch/json","source_tier":"tier2_registry_advisory","version_scope":"13.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:wcmatch: versions.tracked_majors (source: https://pypi.org/pypi/wcmatch/json).'
+    source_url: https://pypi.org/pypi/wcmatch/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:wcmatch: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/facelessuser/wcmatch).'
+    source_url: https://github.com/facelessuser/wcmatch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "wcmatch"
   install_command: "pip install wcmatch"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: facelessuser
+  type: unknown
+  url: https://github.com/facelessuser
 ---
 
 # wcmatch

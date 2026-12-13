@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "4.18.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2012-04-23"
+    - major: '1'
+      status: unknown
+      released_at: "2013-08-31"
+    - major: '2'
+      status: unknown
+      released_at: "2013-09-14"
+    - major: '3'
+      status: unknown
+      released_at: "2015-01-26"
+    - major: '4'
+      status: current
+      released_at: "2016-01-12"
 fit:
   use_when:
     - {statement: "You need reliable, well-tested helpers for deep cloning, grouping, debouncing, merging, or collection transforms that native APIs lack.", evidence_ids: ["ev-002"]}
@@ -57,6 +72,12 @@ evidence:
   - {id: "ev-001", claim: "Lodash is distributed under the MIT License in the lodash/lodash repository on GitHub.", source_url: "https://github.com/lodash/lodash/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Lodash documentation describes utility methods for arrays, collections, functions, objects, strings, and chaining.", source_url: "https://lodash.com/docs/4.17.15", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms lodash latest stable version 4.18.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lodash","source_tier":"tier2_registry_advisory","version_scope":"4.18.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lodash: versions.tracked_majors (source: https://registry.npmjs.org/lodash).'
+    source_url: https://registry.npmjs.org/lodash
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Lodash releases."
   - "The lodash-es ESM variant follows separate versioning and was not pinned in this revision."

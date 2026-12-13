@@ -47,7 +47,19 @@ versions:
   scheme: "semver"
   latest_stable: "4.6.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2023-08-02"
+    - major: '2'
+      status: unknown
+      released_at: "2024-04-15"
+    - major: '3'
+      status: unknown
+      released_at: "2024-12-20"
+    - major: '4'
+      status: current
+      released_at: "2026-03-03"
 fit:
   use_when:
     - {"statement": "You want a broad CLI fine-tuning framework supporting many open LLMs/multimodal models and methods (SFT, LoRA, DPO).", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +83,12 @@ evidence:
   - {"id": "ev-001", "claim": "MS-SWIFT repository is Apache-2.0 licensed and describes a ModelScope fine-tuning framework for LLMs and multimodal models.", "source_url": "https://github.com/modelscope/ms-swift", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MS-SWIFT releases page lists versioned framework releases covering training and deployment workflows.", "source_url": "https://github.com/modelscope/ms-swift/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms ms-swift latest stable version 4.6.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ms-swift/json","source_tier":"tier2_registry_advisory","version_scope":"4.6.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ms-swift: versions.tracked_majors (source: https://pypi.org/pypi/ms-swift/json).'
+    source_url: https://pypi.org/pypi/ms-swift/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "CLI flags, supported model lists, and dataset formats change rapidly between releases and were not pinned here."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

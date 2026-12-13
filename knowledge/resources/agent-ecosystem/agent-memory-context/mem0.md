@@ -46,7 +46,16 @@ versions:
   scheme: semver
   latest_stable: "2.2.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-05-18"
+    - major: '1'
+      status: unknown
+      released_at: "2025-10-16"
+    - major: '2'
+      status: current
+      released_at: "2026-04-16"
 fit:
   use_when:
   - statement: Your LLM application needs to extract and recall user or agent memories across sessions without building a memory pipeline from scratch.

@@ -1,0 +1,630 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "external_ids.github_repo (generated catalog)",
+  "generated_by": "scripts/draft-repo-links.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 200,
+    "selected": 50,
+    "drafted": {
+      "links_repository": 50
+    },
+    "skipped_malformed": 524,
+    "skipped_dupes": 8
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 200,
+      "selected": 50,
+      "drafted": {
+        "links_repository": 50
+      },
+      "skipped_malformed": 524,
+      "skipped_dupes": 8
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:cargo-test",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/rust-lang/cargo",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/rust-lang/cargo",
+          "evidence_note": "external_ids.github_repo: rust-lang/cargo"
+        }
+      }
+    },
+    {
+      "record_id": "plugin:opencode-plugins",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/anomalyco/opencode",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/anomalyco/opencode",
+          "evidence_note": "external_ids.github_repo: anomalyco/opencode"
+        }
+      }
+    },
+    {
+      "record_id": "resource:create-expo-app",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/expo/expo",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/expo/expo",
+          "evidence_note": "external_ids.github_repo: expo/expo"
+        }
+      }
+    },
+    {
+      "record_id": "tech:azure-storage-blob",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Azure/azure-sdk-for-js",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/Azure/azure-sdk-for-js",
+          "evidence_note": "external_ids.github_repo: Azure/azure-sdk-for-js"
+        }
+      }
+    },
+    {
+      "record_id": "tech:bufbuild-protoc-gen-es",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/bufbuild/protobuf-es",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/bufbuild/protobuf-es",
+          "evidence_note": "external_ids.github_repo: bufbuild/protobuf-es"
+        }
+      }
+    },
+    {
+      "record_id": "tech:deck-gl-layers",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/visgl/deck",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/visgl/deck",
+          "evidence_note": "external_ids.github_repo: visgl/deck"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fullcalendar-react",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/fullcalendar/fullcalendar",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/fullcalendar/fullcalendar",
+          "evidence_note": "external_ids.github_repo: fullcalendar/fullcalendar"
+        }
+      }
+    },
+    {
+      "record_id": "tech:go-testing",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/golang/go",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/golang/go",
+          "evidence_note": "external_ids.github_repo: golang/go"
+        }
+      }
+    },
+    {
+      "record_id": "tech:modelcontextprotocol-client",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/modelcontextprotocol/typescript-sdk",
+          "evidence_note": "external_ids.github_repo: modelcontextprotocol/typescript-sdk"
+        }
+      }
+    },
+    {
+      "record_id": "tech:modelcontextprotocol-server",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/modelcontextprotocol/typescript-sdk",
+          "evidence_note": "external_ids.github_repo: modelcontextprotocol/typescript-sdk"
+        }
+      }
+    },
+    {
+      "record_id": "tech:moderngl-window",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/moderngl/moderngl",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/moderngl/moderngl",
+          "evidence_note": "external_ids.github_repo: moderngl/moderngl"
+        }
+      }
+    },
+    {
+      "record_id": "tech:nivo-bar",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/plouc/nivo",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/plouc/nivo",
+          "evidence_note": "external_ids.github_repo: plouc/nivo"
+        }
+      }
+    },
+    {
+      "record_id": "tech:nivo-line",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/plouc/nivo",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/plouc/nivo",
+          "evidence_note": "external_ids.github_repo: plouc/nivo"
+        }
+      }
+    },
+    {
+      "record_id": "tech:openapi-fetch",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/openapi-ts/openapi-typescript",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/openapi-ts/openapi-typescript",
+          "evidence_note": "external_ids.github_repo: openapi-ts/openapi-typescript"
+        }
+      }
+    },
+    {
+      "record_id": "tech:poetry-core",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-poetry/poetry",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/python-poetry/poetry",
+          "evidence_note": "external_ids.github_repo: python-poetry/poetry"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-intl",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/formatjs/formatjs",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/formatjs/formatjs",
+          "evidence_note": "external_ids.github_repo: formatjs/formatjs"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-native-worklets",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/software-mansion/react-native-reanimated",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/software-mansion/react-native-reanimated",
+          "evidence_note": "external_ids.github_repo: software-mansion/react-native-reanimated"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-bottom-tabs",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/react-navigation/react-navigation",
+          "evidence_note": "external_ids.github_repo: react-navigation/react-navigation"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-drawer",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/react-navigation/react-navigation",
+          "evidence_note": "external_ids.github_repo: react-navigation/react-navigation"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-native-stack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/react-navigation/react-navigation",
+          "evidence_note": "external_ids.github_repo: react-navigation/react-navigation"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-stack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/react-navigation/react-navigation",
+          "evidence_note": "external_ids.github_repo: react-navigation/react-navigation"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sentry-browser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/getsentry/sentry-javascript",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/getsentry/sentry-javascript",
+          "evidence_note": "external_ids.github_repo: getsentry/sentry-javascript"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sentry-react",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/getsentry/sentry-javascript",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/getsentry/sentry-javascript",
+          "evidence_note": "external_ids.github_repo: getsentry/sentry-javascript"
+        }
+      }
+    },
+    {
+      "record_id": "tech:simplewebauthn-browser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/MasterKale/SimpleWebAuthn",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/MasterKale/SimpleWebAuthn",
+          "evidence_note": "external_ids.github_repo: MasterKale/SimpleWebAuthn"
+        }
+      }
+    },
+    {
+      "record_id": "tech:swc-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/swc-project/pkgs",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/swc-project/pkgs",
+          "evidence_note": "external_ids.github_repo: swc-project/pkgs"
+        }
+      }
+    },
+    {
+      "record_id": "tech:temporalio-worker",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/temporalio/sdk-typescript",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/temporalio/sdk-typescript",
+          "evidence_note": "external_ids.github_repo: temporalio/sdk-typescript"
+        }
+      }
+    },
+    {
+      "record_id": "tech:testcontainers-postgresql",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testcontainers/testcontainers-node",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/testcontainers/testcontainers-node",
+          "evidence_note": "external_ids.github_repo: testcontainers/testcontainers-node"
+        }
+      }
+    },
+    {
+      "record_id": "tech:types-express",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+          "evidence_note": "external_ids.github_repo: DefinitelyTyped/DefinitelyTyped"
+        }
+      }
+    },
+    {
+      "record_id": "tech:types-react",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+          "evidence_note": "external_ids.github_repo: DefinitelyTyped/DefinitelyTyped"
+        }
+      }
+    },
+    {
+      "record_id": "tech:types-react-dom",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+          "evidence_note": "external_ids.github_repo: DefinitelyTyped/DefinitelyTyped"
+        }
+      }
+    },
+    {
+      "record_id": "tech:typescript-eslint-eslint-plugin",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/typescript-eslint/typescript-eslint",
+          "evidence_note": "external_ids.github_repo: typescript-eslint/typescript-eslint"
+        }
+      }
+    },
+    {
+      "record_id": "tech:typescript-eslint-parser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/typescript-eslint/typescript-eslint",
+          "evidence_note": "external_ids.github_repo: typescript-eslint/typescript-eslint"
+        }
+      }
+    },
+    {
+      "record_id": "tech:visx-responsive",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/airbnb/visx",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/airbnb/visx",
+          "evidence_note": "external_ids.github_repo: airbnb/visx"
+        }
+      }
+    },
+    {
+      "record_id": "tech:visx-shape",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/airbnb/visx",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/airbnb/visx",
+          "evidence_note": "external_ids.github_repo: airbnb/visx"
+        }
+      }
+    },
+    {
+      "record_id": "tech:wagmi",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/wevm/wagmi",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/wevm/wagmi",
+          "evidence_note": "external_ids.github_repo: wevm/wagmi"
+        }
+      }
+    },
+    {
+      "record_id": "resource:aider-polyglot-benchmark",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Aider-AI/aider",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/Aider-AI/aider",
+          "evidence_note": "external_ids.github_repo: Aider-AI/aider"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aws-sdk-client-s3",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/aws/aws-sdk-js-v3",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/aws/aws-sdk-js-v3",
+          "evidence_note": "external_ids.github_repo: aws/aws-sdk-js-v3"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aws-sdk-credential-providers",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/aws/aws-sdk-js-v3",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/aws/aws-sdk-js-v3",
+          "evidence_note": "external_ids.github_repo: aws/aws-sdk-js-v3"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aws-sdk-s3-request-presigner",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/aws/aws-sdk-js-v3",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/aws/aws-sdk-js-v3",
+          "evidence_note": "external_ids.github_repo: aws/aws-sdk-js-v3"
+        }
+      }
+    },
+    {
+      "record_id": "tech:azure-keyvault-secrets",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Azure/azure-sdk-for-js",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/Azure/azure-sdk-for-js",
+          "evidence_note": "external_ids.github_repo: Azure/azure-sdk-for-js"
+        }
+      }
+    },
+    {
+      "record_id": "tech:azure-service-bus",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Azure/azure-sdk-for-js",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/Azure/azure-sdk-for-js",
+          "evidence_note": "external_ids.github_repo: Azure/azure-sdk-for-js"
+        }
+      }
+    },
+    {
+      "record_id": "tech:google-cloud-storage",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/googleapis/google-cloud-node",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/googleapis/google-cloud-node",
+          "evidence_note": "external_ids.github_repo: googleapis/google-cloud-node"
+        }
+      }
+    },
+    {
+      "record_id": "tech:grpc-proto-loader",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/grpc/grpc-node",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/grpc/grpc-node",
+          "evidence_note": "external_ids.github_repo: grpc/grpc-node"
+        }
+      }
+    },
+    {
+      "record_id": "tech:huggingface-transformers",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/huggingface/transformers",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/huggingface/transformers",
+          "evidence_note": "external_ids.github_repo: huggingface/transformers"
+        }
+      }
+    },
+    {
+      "record_id": "tech:langchain-openai",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/langchain-ai/langchainjs",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/langchain-ai/langchainjs",
+          "evidence_note": "external_ids.github_repo: langchain-ai/langchainjs"
+        }
+      }
+    },
+    {
+      "record_id": "tech:launchdarkly-js-client-sdk",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/launchdarkly/js-core",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/launchdarkly/js-core",
+          "evidence_note": "external_ids.github_repo: launchdarkly/js-core"
+        }
+      }
+    },
+    {
+      "record_id": "tech:opentelemetry-auto-instrumentations-node",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/open-telemetry/opentelemetry-js-contrib",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/open-telemetry/opentelemetry-js-contrib",
+          "evidence_note": "external_ids.github_repo: open-telemetry/opentelemetry-js-contrib"
+        }
+      }
+    },
+    {
+      "record_id": "tech:opentelemetry-instrumentation-http",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/open-telemetry/opentelemetry-js",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/open-telemetry/opentelemetry-js",
+          "evidence_note": "external_ids.github_repo: open-telemetry/opentelemetry-js"
+        }
+      }
+    },
+    {
+      "record_id": "tech:oxlint",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/oxc-project/oxc",
+          "evidence_note": "external_ids.github_repo: oxc-project/oxc"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rollup-pluginutils",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/rollup/plugins",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/rollup/plugins",
+          "evidence_note": "external_ids.github_repo: rollup/plugins"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

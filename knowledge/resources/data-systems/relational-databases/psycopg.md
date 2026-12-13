@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.3.10 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.3.10", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.3.10", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: null}, {major: "3", status: "current", released_at: "2021-10-12"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: PostgreSQL adapter for Python 3 with async support (Psycopg 3)."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists psycopg version 3.3.10 under license LGPL-3.0-only (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/psycopg/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.10", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 247,373,357 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/psycopg", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms psycopg module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/psycopg/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.10","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:psycopg: versions.tracked_majors (source: https://pypi.org/pypi/psycopg/json).'
+    source_url: https://pypi.org/pypi/psycopg/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:psycopg: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/psycopg/psycopg).'
+    source_url: https://github.com/psycopg/psycopg
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "psycopg"
   install_command: "pip install psycopg"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: psycopg
+  type: company
+  url: https://github.com/psycopg
 ---
 
 # psycopg

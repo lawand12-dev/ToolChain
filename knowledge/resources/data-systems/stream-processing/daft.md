@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.7.26 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.7.26", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.7.26", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2012-09-22"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Distributed Dataframes for Multimodal Data."
@@ -51,6 +51,18 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/Eventual-Inc/Daft/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: README License section: 'Daft has an Apache 2.0 license'; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/Eventual-Inc/Daft", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms daft module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/daft/json","source_tier":"tier2_registry_advisory","version_scope":"0.7.26","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:daft: versions.tracked_majors (source: https://pypi.org/pypi/daft/json).'
+    source_url: https://pypi.org/pypi/daft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:daft: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Eventual-Inc/Daft).'
+    source_url: https://github.com/Eventual-Inc/Daft
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +71,10 @@ spec:
   package_name: "daft"
   install_command: "pip install daft"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Eventual-Inc
+  type: company
+  url: https://github.com/Eventual-Inc
 ---
 
 # daft

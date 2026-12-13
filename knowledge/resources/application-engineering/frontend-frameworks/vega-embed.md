@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.5.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.5.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-08-19"}, {major: "2", status: "unknown", released_at: "2015-12-15"}, {major: "3", status: "unknown", released_at: "2018-01-26"}, {major: "4", status: "unknown", released_at: "2019-03-24"}, {major: "5", status: "unknown", released_at: "2019-08-29"}, {major: "6", status: "unknown", released_at: "2019-10-09"}, {major: "7", status: "current", released_at: "2025-03-28"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Embeds Vega and Vega-Lite visualizations into web pages."
@@ -37,12 +37,38 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists vega-embed version 7.5.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/vega-embed", "source_tier": "tier2_registry_advisory", "version_scope": "7.5.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,723,686 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/vega-embed", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms vega-embed module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/vega-embed","source_tier":"tier2_registry_advisory","version_scope":"7.5.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:vega-embed: maintainer.name, maintainer.type (source: https://registry.npmjs.org/vega-embed).'
+    source_url: https://registry.npmjs.org/vega-embed
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:vega-embed: npm registry dependencies of vega-embed@7.5.0: ^7.8.5 (source: https://registry.npmjs.org/vega-embed).'
+    source_url: https://registry.npmjs.org/vega-embed
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:vega-embed: npm registry dependencies of vega-embed@7.5.0: ^2.8.1 (source: https://registry.npmjs.org/vega-embed).'
+    source_url: https://registry.npmjs.org/vega-embed
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +76,9 @@ spec:
   package_name: "vega-embed"
   install_command: "npm install vega-embed"
   module_formats: ["esm"]
+maintainer:
+  name: domoritz
+  type: unknown
 ---
 
 # Vega Embed

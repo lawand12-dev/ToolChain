@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.17.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.17.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.17.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-02-04"}, {major: "1", status: "unknown", released_at: "2014-08-04"}, {major: "2", status: "unknown", released_at: "2014-08-25"}, {major: "3", status: "unknown", released_at: "2015-05-22"}, {major: "4", status: "unknown", released_at: "2015-07-02"}, {major: "5", status: "unknown", released_at: "2015-08-27"}, {major: "6", status: "current", released_at: "2015-11-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Query string parser and stringifier supporting nested objects beyond the Node standard library."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 294,965,200 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/qs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Qs is a querystring parsing and stringifying library with nesting support beyond Node's flat node:querystring parser.", "source_url": "https://github.com/ljharb/qs", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms qs module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/qs","source_tier":"tier2_registry_advisory","version_scope":"6.17.2","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:qs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/qs).'
+    source_url: https://registry.npmjs.org/qs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +58,9 @@ spec:
   package_name: "qs"
   install_command: "npm install qs"
   module_formats: ["cjs"]
+maintainer:
+  name: nlf
+  type: unknown
 ---
 
 # qs

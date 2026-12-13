@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.5.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.5.1", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2013-09-12"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Utilities for writing pandoc filters in python."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pandocfilters version 1.5.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pandocfilters/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.5.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 63,258,156 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pandocfilters", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms pandocfilters module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pandocfilters/json","source_tier":"tier2_registry_advisory","version_scope":"1.5.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pandocfilters: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pandocfilters/json).'
+    source_url: https://pypi.org/pypi/pandocfilters/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "pandocfilters"
   install_command: "pip install pandocfilters"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: John MacFarlane
+  type: unknown
 ---
 
 # pandocfilters

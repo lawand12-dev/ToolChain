@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.5.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2021-11-27"
+    - major: '2'
+      status: current
+      released_at: "2022-05-12"
 fit:
   use_when:
     - {statement: "Your TypeScript or Angular app wants RxJS stores, entities, and plugins without Redux boilerplate.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "The ngneat/elf repository distributes Elf under the MIT License.", source_url: "https://github.com/ngneat/elf", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The ngneat/elf repository describes Elf as a reactive state management library built on RxJS with stores and entities.", source_url: "https://github.com/ngneat/elf", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @ngneat/elf latest stable version 2.5.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@ngneat%2felf","source_tier":"tier2_registry_advisory","version_scope":"2.5.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:elf-state: versions.tracked_majors (source: https://registry.npmjs.org/%40ngneat%2Felf).'
+    source_url: https://registry.npmjs.org/%40ngneat%2Felf
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Elf version was not verified in this revision; check official Elf releases."
   - "Exact latest stable @ngneat/elf version was not verified in this revision; check npm and the ngneat/elf releases."

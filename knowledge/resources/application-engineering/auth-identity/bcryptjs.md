@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "bcryptjs", github_repo: "dcodeIO/bcrypt"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/dcodeIO/bcrypt.js#readme
   repository: "https://github.com/dcodeIO/bcrypt"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: bcrypt.js is a pure-JavaScript bcrypt implementation whose documented compatibility notes cover the C++ binding on Node.js.", "source_url": "https://github.com/dcodeIO/bcrypt.js", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/bcryptjs", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms bcryptjs module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/bcryptjs","source_tier":"tier2_registry_advisory","version_scope":"3.0.3","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:bcryptjs: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/bcryptjs).'
+    source_url: https://registry.npmjs.org/bcryptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +59,9 @@ spec:
   package_name: "bcryptjs"
   install_command: "npm install bcryptjs"
   module_formats: ["esm"]
+maintainer:
+  name: dcode
+  type: unknown
 ---
 
 # bcryptjs

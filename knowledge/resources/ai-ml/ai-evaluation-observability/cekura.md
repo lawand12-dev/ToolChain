@@ -15,7 +15,7 @@ maintainer:
   url: "https://cekura.ai"
 links:
   official_site: "https://cekura.ai"
-  documentation: null
+  documentation: https://docs.cekura.ai/documentation/introduction
   repository: null
   changelog: null
   pricing: "https://cekura.ai/pricing"
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cekura: links.documentation (source: https://docs.cekura.ai/documentation/introduction).'
+    source_url: https://docs.cekura.ai/documentation/introduction
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact included credits/minutes per plan change over time; check the official pricing page."
   - "Compliance certifications beyond pricing-page claims are not independently verified here."

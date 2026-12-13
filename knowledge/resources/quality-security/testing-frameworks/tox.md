@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "4.68.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2010-07-12"
+    - major: '1'
+      status: unknown
+      released_at: "2011-05-28"
+    - major: '2'
+      status: unknown
+      released_at: "2015-05-12"
+    - major: '3'
+      status: unknown
+      released_at: "2018-04-02"
+    - major: '4'
+      status: current
+      released_at: "2022-12-07"
 fit:
   use_when:
     - statement: "Python projects needing reproducible test/lint/build matrices across several Python versions and environments, defined once in tox.ini or pyproject.toml and run identically in CI."
@@ -59,6 +74,12 @@ evidence:
   - {id: "ev-001", claim: "tox is released on GitHub under the MIT license.", source_url: "https://github.com/tox-dev/tox", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official tox documentation describes isolated environments, tox.ini/pyproject.toml configuration, and running test commands across environments locally and in CI.", source_url: "https://tox.wiki/en/latest/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms tox-dev/tox latest stable version 4.68.3 (accessed 2026-12-12).","source_url":"https://github.com/tox-dev/tox/releases/tag/4.68.3","source_tier":"tier2_registry_advisory","version_scope":"4.68.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tox: versions.tracked_majors (source: https://pypi.org/pypi/tox/json).'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable tox version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Configuration keys and plugin APIs evolve between tox majors; verify testenv options for the pinned version."

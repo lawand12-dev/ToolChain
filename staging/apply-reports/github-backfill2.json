@@ -1,0 +1,949 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/github-backfill2/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:vitejs-plugin-react",
+      "path": "foundations/build-systems/vitejs-plugin-react.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "vitejs"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/vitejs"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/vitejs/vite-plugin-react",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/vitejs/vite-plugin-react",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vitejs-plugin-vue",
+      "path": "foundations/build-systems/vitejs-plugin-vue.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "vitejs"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/vitejs"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/vitejs/vite-plugin-vue",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/vitejs/vite-plugin-vue",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vscode-vsce",
+      "path": "developer-tools/ides-editors/vscode-vsce.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "microsoft"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/microsoft"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/microsoft/vscode-vsce",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/microsoft/vscode-vsce",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:w3lib",
+      "path": "application-engineering/backend-frameworks/w3lib.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "scrapy"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/scrapy"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/scrapy/w3lib",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/scrapy/w3lib",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wait-on",
+      "path": "developer-tools/terminal-shells/wait-on.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "jeffbski"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/jeffbski"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/jeffbski/wait-on",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/jeffbski/wait-on",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:watchfiles",
+      "path": "application-engineering/backend-frameworks/watchfiles.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "samuelcolvin"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/samuelcolvin"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/samuelcolvin/watchfiles",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/samuelcolvin/watchfiles",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:watchpack",
+      "path": "foundations/build-systems/watchpack.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "webpack"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/webpack"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/webpack/watchpack",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/webpack/watchpack",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wcmatch",
+      "path": "application-engineering/backend-frameworks/wcmatch.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "facelessuser"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/facelessuser"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/facelessuser/wcmatch",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/facelessuser/wcmatch",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wcwidth",
+      "path": "application-engineering/backend-frameworks/wcwidth.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "jquast"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/jquast"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/jquast/wcwidth",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/jquast/wcwidth",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:webpack-cli",
+      "path": "foundations/build-systems/webpack-cli.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "webpack"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/webpack"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/webpack/webpack-cli",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/webpack/webpack-cli",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:webpack-dev-server",
+      "path": "foundations/build-systems/webpack-dev-server.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "webpack"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/webpack"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/webpack/webpack-dev-server",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/webpack/webpack-dev-server",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:webpack-merge",
+      "path": "foundations/build-systems/webpack-merge.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "survivejs"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/survivejs"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/survivejs/webpack-merge",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/survivejs/webpack-merge",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:websockets",
+      "path": "application-engineering/realtime-communication/websockets.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "python-websockets"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/python-websockets"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/python-websockets/websockets",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/python-websockets/websockets",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:werkzeug",
+      "path": "application-engineering/backend-frameworks/werkzeug.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "pallets"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/pallets"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/pallets/werkzeug",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/pallets/werkzeug",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wheel",
+      "path": "foundations/build-systems/wheel.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "pypa"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/pypa"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/pypa/wheel",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/pypa/wheel",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:why-is-node-running",
+      "path": "developer-tools/debugging-profiling/why-is-node-running.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "mafintosh"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/mafintosh"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/mafintosh/why-is-node-running",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/mafintosh/why-is-node-running",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wsproto",
+      "path": "application-engineering/api-protocols/wsproto.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "python-hyper"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/python-hyper"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/python-hyper/wsproto",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/python-hyper/wsproto",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:xarray",
+      "path": "data-systems/data-integration/xarray.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "pydata"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/pydata"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/pydata/xarray",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/pydata/xarray",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:xlsxwriter",
+      "path": "developer-tools/docs-authoring/xlsxwriter.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "jmcnamara"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/jmcnamara"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/jmcnamara/XlsxWriter",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/jmcnamara/XlsxWriter",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:yfinance",
+      "path": "data-systems/data-integration/yfinance.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "ranaroussi"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/ranaroussi"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/ranaroussi/yfinance",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/ranaroussi/yfinance",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:yo",
+      "path": "developer-tools/terminal-shells/yo.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "yeoman"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "company"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/yeoman"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/yeoman/yo",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/yeoman/yo",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:zstandard",
+      "path": "application-engineering/backend-frameworks/zstandard.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "maintainer",
+          "subfield": "name",
+          "before": null,
+          "draft_after": "indygreg"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "type",
+          "before": null,
+          "draft_after": "unknown"
+        },
+        {
+          "field": "maintainer",
+          "subfield": "url",
+          "before": null,
+          "draft_after": "https://github.com/indygreg"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/indygreg/python-zstandard",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/indygreg/python-zstandard",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 22,
+    "applied_records": 22,
+    "applied_fields": 66,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 22
+  }
+}

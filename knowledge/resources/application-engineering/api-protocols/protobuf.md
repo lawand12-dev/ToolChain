@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.37.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.37.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.37.0", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2008-12-05"}, {major: "3", status: "unknown", released_at: "2016-07-29"}, {major: "4", status: "unknown", released_at: "2022-05-26"}, {major: "5", status: "unknown", released_at: "2024-03-13"}, {major: "6", status: "unknown", released_at: "2025-03-05"}, {major: "7", status: "current", released_at: "2026-02-27"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Protocol Buffers Python runtime for serializing structured data."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists protobuf version 7.37.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/protobuf/json", "source_tier": "tier2_registry_advisory", "version_scope": "7.37.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: ~788M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms protobuf module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/protobuf/json","source_tier":"tier2_registry_advisory","version_scope":"7.37.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:protobuf: versions.tracked_majors (source: https://pypi.org/pypi/protobuf/json).'
+    source_url: https://pypi.org/pypi/protobuf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

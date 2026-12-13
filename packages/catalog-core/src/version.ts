@@ -1,6 +1,12 @@
 import type { CatalogRecord, TrackedMajor, VersionSnapshot } from "@toolchain-run/catalog-schema";
 
-export type InstalledMajorStatus = "current" | "supported" | "maintenance" | "eol" | "untracked";
+export type InstalledMajorStatus =
+  | "current"
+  | "supported"
+  | "maintenance"
+  | "eol"
+  | "unknown"
+  | "untracked";
 
 export type VersionStatusReport = {
   resource_id: string;
@@ -126,6 +132,8 @@ export function checkVersionStatus(
     advisory = `Installed version ${installed} (major ${installedMajor}) is still supported for updates; latest stable is ${latestStable ?? "unknown"}.`;
   } else if (installedStatus === "current") {
     advisory = `Installed version ${installed} matches the current major line (latest stable ${latestStable ?? "unknown"}).`;
+  } else if (installedStatus === "unknown") {
+    advisory = `Installed version ${installed} (major ${installedMajor}) is a tracked major whose support status is unknown; latest stable is ${latestStable ?? "unknown"}.`;
   } else {
     advisory = `Installed version ${installed} is not explicitly tracked in tracked_majors; latest verified stable is ${latestStable ?? "unknown"}.`;
   }

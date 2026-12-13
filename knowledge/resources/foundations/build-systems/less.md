@@ -42,8 +42,18 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists less version 4.9.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/less", "source_tier": "tier2_registry_advisory", "version_scope": "4.9.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 15,427,976 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/less", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:less: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/less/less.js).'
+    source_url: https://github.com/less/less.js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: less
+  type: company
+  url: https://github.com/less
 ---
 
 # less

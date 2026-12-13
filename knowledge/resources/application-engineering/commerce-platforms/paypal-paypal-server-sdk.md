@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.5.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.5.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2024-09-09"}, {major: "1", status: "unknown", released_at: "2025-03-24"}, {major: "2", status: "current", released_at: "2025-11-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: PayPal's SDK for interacting with the REST APIs."
@@ -39,12 +39,28 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:paypal", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are PayPal server SDKs for Node.js backends, with this TypeScript SDK providing Orders, Payments and Subscriptions controllers for the PayPal REST APIs per the evidence and the PayPal catalog record describing a server SDK library…", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @paypal/paypal-server-sdk version 2.5.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@paypal%2fpaypal-server-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "2.5.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 197,615 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@paypal%2Fpaypal-server-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:paypal documented: Both are PayPal server SDKs for Node.js backends, with this TypeScript SDK providing Orders, Payments and Subscriptions controllers for the PayPal REST APIs per the evidence and the PayPal catalog record…", "source_url": "https://github.com/paypal/PayPal-TypeScript-Server-SDK", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @paypal/paypal-server-sdk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40paypal%2Fpaypal-server-sdk","source_tier":"tier2_registry_advisory","version_scope":"2.5.0","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:paypal-paypal-server-sdk: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40paypal%2Fpaypal-server-sdk).'
+    source_url: https://registry.npmjs.org/%40paypal%2Fpaypal-server-sdk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:paypal-paypal-server-sdk: npm registry dependencies of @paypal/paypal-server-sdk@2.5.0: ^2.5.0 (source: https://registry.npmjs.org/%40paypal%2Fpaypal-server-sdk).'
+    source_url: https://registry.npmjs.org/%40paypal%2Fpaypal-server-sdk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +68,9 @@ spec:
   package_name: "@paypal/paypal-server-sdk"
   install_command: "npm install @paypal/paypal-server-sdk"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: sdk-integrations-npm
+  type: unknown
 ---
 
 # @paypal/paypal-server-sdk

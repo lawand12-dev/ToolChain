@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.1.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "15.1.1", lts: null, tracked_majors: [{major: "4", status: "unknown", released_at: "2017-03-03"}, {major: "5", status: "unknown", released_at: "2017-05-17"}, {major: "6", status: "unknown", released_at: "2017-10-22"}, {major: "8", status: "unknown", released_at: "2018-10-03"}, {major: "9", status: "unknown", released_at: "2019-01-04"}, {major: "10", status: "unknown", released_at: "2019-03-13"}, {major: "11", status: "unknown", released_at: "2020-04-25"}, {major: "12", status: "unknown", released_at: "2020-12-02"}, {major: "13", status: "unknown", released_at: "2022-04-20"}, {major: "14", status: "unknown", released_at: "2024-01-05"}, {major: "15", status: "current", released_at: "2025-08-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Expo vector icon fonts and components for React Native."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @expo/vector-icons version 15.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@expo%2fvector-icons", "source_tier": "tier2_registry_advisory", "version_scope": "15.1.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 8,119,040 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@expo/vector-icons", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @expo/vector-icons module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40expo%2Fvector-icons","source_tier":"tier2_registry_advisory","version_scope":"15.1.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:expo-vector-icons: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40expo%2Fvector-icons).'
+    source_url: https://registry.npmjs.org/%40expo%2Fvector-icons
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "@expo/vector-icons"
   install_command: "npm install @expo/vector-icons"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: ide
+  type: unknown
 ---
 
 # Vector Icons

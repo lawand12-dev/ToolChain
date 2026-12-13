@@ -43,8 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @angular/cli version 22.3.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@angular%2fcli", "source_tier": "tier2_registry_advisory", "version_scope": "22.3.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 8,203,385 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@angular%2Fcli", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (21, 22) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://angular.dev/reference/releases", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:angular-cli: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/angular/angular-cli).'
+    source_url: https://github.com/angular/angular-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: angular
+  type: company
+  url: https://github.com/angular
 ---
 
 # Angular CLI

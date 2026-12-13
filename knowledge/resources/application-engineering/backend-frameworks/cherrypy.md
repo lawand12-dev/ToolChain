@@ -35,7 +35,61 @@ versions:
   scheme: "semver"
   latest_stable: "18.10.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-03-24"
+    - major: '2'
+      status: unknown
+      released_at: "2005-12-15"
+    - major: '3'
+      status: unknown
+      released_at: "2013-03-18"
+    - major: '4'
+      status: unknown
+      released_at: "2015-12-20"
+    - major: '5'
+      status: unknown
+      released_at: "2016-02-04"
+    - major: '6'
+      status: unknown
+      released_at: "2016-06-06"
+    - major: '7'
+      status: unknown
+      released_at: "2016-07-24"
+    - major: '8'
+      status: unknown
+      released_at: "2016-09-02"
+    - major: '9'
+      status: unknown
+      released_at: "2017-01-19"
+    - major: '10'
+      status: unknown
+      released_at: "2017-01-20"
+    - major: '11'
+      status: unknown
+      released_at: "2017-07-08"
+    - major: '12'
+      status: unknown
+      released_at: "2017-11-18"
+    - major: '13'
+      status: unknown
+      released_at: "2017-12-05"
+    - major: '14'
+      status: unknown
+      released_at: "2018-02-04"
+    - major: '15'
+      status: unknown
+      released_at: "2018-05-11"
+    - major: '16'
+      status: unknown
+      released_at: "2018-06-16"
+    - major: '17'
+      status: unknown
+      released_at: "2018-07-13"
+    - major: '18'
+      status: current
+      released_at: "2018-09-01"
 fit:
   use_when:
     - {statement: "You expose Python objects as web endpoints and want CherryPy's object dispatch and built-in server model.", evidence_ids: ["ev-002"]}
@@ -58,6 +112,12 @@ evidence:
   - {id: "ev-001", claim: "CherryPy is distributed under the BSD 3-Clause License in the cherrypy/cherrypy repository.", source_url: "https://github.com/cherrypy/cherrypy", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CherryPy documentation covers the engine, object dispatch, configuration, tools, sessions, caching, and deployment.", source_url: "https://docs.cherrypy.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms cherrypy latest stable version 18.10.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cherrypy/json","source_tier":"tier2_registry_advisory","version_scope":"18.10.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cherrypy: versions.tracked_majors (source: https://pypi.org/pypi/cherrypy/json).'
+    source_url: https://pypi.org/pypi/cherrypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official CherryPy releases."
   - "Current release cadence was not pinned in this revision."

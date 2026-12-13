@@ -13,7 +13,7 @@ external_ids: {npm_package: "@grpc/proto-loader", github_repo: "grpc/grpc-node"}
 links:
   official_site: "https://grpc.io/"
   documentation: null
-  repository: null
+  repository: https://github.com/grpc/grpc-node
   changelog: null
   pricing: null
   security_advisories: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 0.8.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.8.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.8.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2018-04-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: gRPC utility library for loading .proto files."
@@ -46,6 +46,18 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 122,503,806 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@grpc/proto-loader", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:grpc-grpc-js documented: The usage example loads a package definition with @grpc/proto-loader and passes it to loadPackageDefinition on @grpc/grpc-js.", "source_url": "https://github.com/grpc/grpc-node/tree/master/packages/proto-loader", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"npm registry confirms @grpc/proto-loader module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40grpc%2Fproto-loader","source_tier":"tier2_registry_advisory","version_scope":"0.8.1","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:grpc-proto-loader: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40grpc%2Fproto-loader).'
+    source_url: https://registry.npmjs.org/%40grpc%2Fproto-loader
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:grpc-proto-loader: links.repository (source: https://github.com/grpc/grpc-node).'
+    source_url: https://github.com/grpc/grpc-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +65,9 @@ spec:
   package_name: "@grpc/proto-loader"
   install_command: "npm install @grpc/proto-loader"
   module_formats: ["cjs"]
+maintainer:
+  name: murgatroid99
+  type: unknown
 ---
 
 # @grpc/proto-loader

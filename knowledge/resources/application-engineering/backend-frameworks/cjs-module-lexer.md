@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.3.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.3.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-05-14"}, {major: "1", status: "unknown", released_at: "2020-11-02"}, {major: "2", status: "current", released_at: "2025-01-31"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Lexes CommonJS modules, returning their named exports metadata."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists cjs-module-lexer version 2.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/cjs-module-lexer", "source_tier": "tier2_registry_advisory", "version_scope": "2.3.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 172,560,929 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cjs-module-lexer", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms cjs-module-lexer module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/cjs-module-lexer","source_tier":"tier2_registry_advisory","version_scope":"2.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cjs-module-lexer: maintainer.name, maintainer.type (source: https://registry.npmjs.org/cjs-module-lexer).'
+    source_url: https://registry.npmjs.org/cjs-module-lexer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "cjs-module-lexer"
   install_command: "npm install cjs-module-lexer"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: guybedford
+  type: unknown
 ---
 
 # cjs-module-lexer

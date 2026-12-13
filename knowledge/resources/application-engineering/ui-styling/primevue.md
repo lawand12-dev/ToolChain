@@ -35,7 +35,25 @@ versions:
   scheme: "semver"
   latest_stable: "5.0.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-12-04"
+    - major: '1'
+      status: unknown
+      released_at: "2020-01-13"
+    - major: '2'
+      status: unknown
+      released_at: "2020-07-06"
+    - major: '3'
+      status: unknown
+      released_at: "2020-10-11"
+    - major: '4'
+      status: unknown
+      released_at: "2024-07-03"
+    - major: '5'
+      status: current
+      released_at: "2026-07-15"
 fit:
   use_when:
     - {statement: "You build a Vue app and want PrimeTek themed components including data tables, dialogs, menus, and form controls.", evidence_ids: ["ev-002"]}
@@ -59,6 +77,12 @@ evidence:
   - {id: "ev-001", claim: "Existing PrimeVue versions published under MIT remain MIT; the primefaces/primevue repository states security fixes only and development continuing at PrimeUI.", source_url: "https://github.com/primefaces/primevue", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official PrimeVue site describes a Vue UI component library with 90+ components installed via the primevue npm package.", source_url: "https://primevue.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms primevue latest stable version 5.0.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/primevue","source_tier":"tier2_registry_advisory","version_scope":"5.0.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:primevue: versions.tracked_majors (source: https://registry.npmjs.org/primevue).'
+    source_url: https://registry.npmjs.org/primevue
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable primevue version was not pinned in this revision; check official PrimeVue and PrimeUI releases."
   - "Exact current PrimeUI licence and migration terms were not pinned in this revision."

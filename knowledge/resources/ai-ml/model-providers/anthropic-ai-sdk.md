@@ -40,6 +40,10 @@ fit:
 relationships:
   - {"target_id": "tech:anthropic-api", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The repository describes access to Anthropic's language model APIs in TypeScript through this official SDK.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:openai-api", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are official SDK-backed hosted LLM APIs, with this SDK providing TypeScript access to Anthropic models per the evidence and the OpenAI API catalog record describing a hosted multimodal LLM platform with official TypeScript and…", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: tech:opentelemetry-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @anthropic-ai/sdk version 1.20.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@anthropic-ai%2fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "1.20.0", "observed_at": "2026-12-12"}
@@ -47,6 +51,18 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40anthropic-ai%2Fsdk", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "integrates_with tie to tech:anthropic-api documented: The repository describes access to Anthropic's language model APIs in TypeScript through this official SDK.", "source_url": "https://github.com/anthropics/anthropic-sdk-typescript", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms @anthropic-ai/sdk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40anthropic-ai%2Fsdk","source_tier":"tier2_registry_advisory","version_scope":"1.20.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:anthropic-ai-sdk: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40anthropic-ai%2Fsdk).'
+    source_url: https://registry.npmjs.org/%40anthropic-ai%2Fsdk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:anthropic-ai-sdk: npm registry dependencies of @anthropic-ai/sdk@1.20.0: ^1.4.1 (source: https://registry.npmjs.org/%40anthropic-ai%2Fsdk).'
+    source_url: https://registry.npmjs.org/%40anthropic-ai%2Fsdk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +70,9 @@ spec:
   package_name: "@anthropic-ai/sdk"
   install_command: "npm install @anthropic-ai/sdk"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: zak-anthropic
+  type: unknown
 ---
 
 # @anthropic-ai/sdk

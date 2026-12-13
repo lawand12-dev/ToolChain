@@ -18,7 +18,7 @@ external_ids:
 links:
   official_site: "https://expo.dev/"
   documentation: "https://docs.expo.dev/more/create-expo/"
-  repository: null
+  repository: https://github.com/expo/expo
 license:
   spdx: "MIT"
   status: "verified"
@@ -60,6 +60,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official expo/expo repository contains the create-expo package, including support for Expo and third-party GitHub templates via --template.", source_url: "https://github.com/expo/expo/tree/main/packages/create-expo", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Expo documentation pages for create-expo-app describe scaffolding a new Expo application.", source_url: "https://docs.expo.dev/more/create-expo/", source_tier: "tier1_official_primary", version_scope: "current docs", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to resource:create-expo-app: links.repository (source: https://github.com/expo/expo).'
+    source_url: https://github.com/expo/expo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable release number and default template set were not pinned for this record on 2026-12-11; confirm the Expo SDK version your scaffold targets."
 spec:

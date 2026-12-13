@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.9.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.9.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.9.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-01-04"}, {major: "1", status: "current", released_at: "2021-05-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: WebSocket client for Python with low level API options."
@@ -51,6 +51,12 @@ evidence:
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/websocket-client/websocket-client/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the Apache-2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/websocket-client/websocket-client", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms websocket-client module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/websocket-client/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.2","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:websocket-client: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/websocket-client/json).'
+    source_url: https://pypi.org/pypi/websocket-client/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -59,6 +65,9 @@ spec:
   package_name: "websocket-client"
   install_command: "pip install websocket-client"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: engn33r
+  type: unknown
 ---
 
 # websocket-client

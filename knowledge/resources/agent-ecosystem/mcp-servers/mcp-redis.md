@@ -58,7 +58,10 @@ versions:
   latest_stable: "0.5.1"
   recommended_version: "0.5.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2025-08-20"
 fit:
   use_when:
   - statement: Your agent needs to read or curate Redis keys/structures through MCP tools.

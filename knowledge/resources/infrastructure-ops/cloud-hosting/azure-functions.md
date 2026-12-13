@@ -40,6 +40,10 @@ fit:
 relationships:
   - {"target_id": "tech:azure", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The repository describes the Node.js programming model for the Azure Functions runtime on Microsoft Azure.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:aws-lambda", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are serverless function platforms, with @azure/functions authoring functions for the Azure Functions runtime per the evidence and the AWS Lambda catalog record describing event-driven functions without provisioning servers.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: tech:cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @azure/functions version 4.17.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@azure%2ffunctions", "source_tier": "tier2_registry_advisory", "version_scope": "4.17.1", "observed_at": "2026-12-12"}
@@ -47,6 +51,18 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40azure%2Ffunctions", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "integrates_with tie to tech:azure documented: The repository describes the Node.js programming model for the Azure Functions runtime on Microsoft Azure.", "source_url": "https://github.com/Azure/azure-functions-nodejs-library", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"npm registry confirms @azure/functions module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40azure%2Ffunctions","source_tier":"tier2_registry_advisory","version_scope":"4.17.1","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:azure-functions: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40azure%2Ffunctions).'
+    source_url: https://registry.npmjs.org/%40azure%2Ffunctions
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:azure-functions: npm registry dependencies of @azure/functions@4.17.1: ^0.7.0 (source: https://registry.npmjs.org/%40azure%2Ffunctions).'
+    source_url: https://registry.npmjs.org/%40azure%2Ffunctions
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -54,6 +70,9 @@ spec:
   package_name: "@azure/functions"
   install_command: "npm install @azure/functions"
   module_formats: ["cjs"]
+maintainer:
+  name: pgopa
+  type: unknown
 ---
 
 # @azure/functions

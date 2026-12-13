@@ -27,7 +27,7 @@ platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "Official server-side SDK for PayPal Checkout; the payment service itself is hosted by PayPal."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.0.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.0.3", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2019-02-04"}]}
 fit:
   use_when:
     - {statement: "Node.js backends offering PayPal Checkout (PayPal balance, cards, and local payment methods) with server-side order capture.", evidence_ids: ["ev-002"]}
@@ -50,6 +50,12 @@ evidence:
   - {id: "ev-001", claim: "PayPal official Checkout API documentation describes creating, approving, and capturing orders and verifying webhook events server-side.", source_url: "https://developer.paypal.com/docs/api/checkout/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "PayPal developer site provides the Checkout Node.js SDK repository and integration guides for server-side order capture.", source_url: "https://github.com/paypal/CheckoutNodeJs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @paypal/checkout-server-sdk latest stable version 1.0.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@paypal%2fcheckout-server-sdk","source_tier":"tier2_registry_advisory","version_scope":"1.0.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:paypal: versions.tracked_majors (source: https://registry.npmjs.org/%40paypal%2Fcheckout-server-sdk).'
+    source_url: https://registry.npmjs.org/%40paypal%2Fcheckout-server-sdk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact SDK repository licence text was not pinned in this revision; the hosted PayPal service terms govern processing."
   - "Country-specific merchant fee schedules were not pinned; verify on official PayPal business pricing."

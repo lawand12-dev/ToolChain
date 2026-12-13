@@ -35,7 +35,28 @@ versions:
   scheme: "semver"
   latest_stable: "6.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-11-14"
+    - major: '1'
+      status: unknown
+      released_at: "2018-01-05"
+    - major: '2'
+      status: unknown
+      released_at: "2022-03-28"
+    - major: '3'
+      status: unknown
+      released_at: "2022-11-15"
+    - major: '4'
+      status: unknown
+      released_at: "2023-06-05"
+    - major: '5'
+      status: unknown
+      released_at: "2023-10-16"
+    - major: '6'
+      status: current
+      released_at: "2026-10-22"
 fit:
   use_when:
     - {statement: "You serve a GraphQL API and want a batteries-included server that runs on Node.js or edge runtimes.", evidence_ids: ["ev-002"]}
@@ -48,6 +69,14 @@ fit:
 relationships:
   - {target_id: "tech:graphql", relation: "works_with", status: "verified", conditions: "GraphQL Yoga serves GraphQL schemas defined by the GraphQL.js execution model.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:apollo-server", relation: "alternative_to", status: "conditional", conditions: "Apollo Server is the alternative batteries-included GraphQL server with its own plugin ecosystem.", evidence_ids: ["ev-002"]}
+  - target_id: tech:lru-cache
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -58,6 +87,24 @@ evidence:
   - {id: "ev-001", claim: "GraphQL Yoga is distributed under the MIT License in the dotansimha/graphql-yoga repository on GitHub.", source_url: "https://github.com/dotansimha/graphql-yoga/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GraphQL Yoga documentation (The Guild) covers creating schema/server, transports, and deployment runtimes.", source_url: "https://www.the-guild.dev/graphql/yoga-server/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms graphql-yoga latest stable version 6.2.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/graphql-yoga","source_tier":"tier2_registry_advisory","version_scope":"6.2.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:graphql-yoga: versions.tracked_majors (source: https://registry.npmjs.org/graphql-yoga).'
+    source_url: https://registry.npmjs.org/graphql-yoga
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:graphql-yoga: npm registry dependencies of graphql-yoga@6.2.0: ^10.0.0 (source: https://registry.npmjs.org/graphql-yoga).'
+    source_url: https://registry.npmjs.org/graphql-yoga
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:graphql-yoga: npm registry dependencies of graphql-yoga@6.2.0: ^2.8.1 (source: https://registry.npmjs.org/graphql-yoga).'
+    source_url: https://registry.npmjs.org/graphql-yoga
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official GraphQL Yoga releases."
 spec:

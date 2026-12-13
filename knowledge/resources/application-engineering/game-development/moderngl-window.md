@@ -13,7 +13,7 @@ external_ids: {pypi_package: "moderngl-window", github_repo: "moderngl/moderngl"
 links:
   official_site: "https://moderngl-window.readthedocs.io"
   documentation: null
-  repository: null
+  repository: https://github.com/moderngl/moderngl
   changelog: null
   pricing: null
   security_advisories: null
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.1.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.1.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2019-08-03"}, {major: "2", status: "unknown", released_at: "2019-11-10"}, {major: "3", status: "current", released_at: "2024-11-30"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A cross platform helper library for ModernGL making window creation and resource loading simple."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists moderngl-window version 3.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/moderngl-window/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 409,884 PyPI downloads last month (pypistats.org); game-dev territory surfaced via Context.dev web-search (pyglet/moderngl PyPI pages).", "source_url": "https://pypistats.org/packages/moderngl-window", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms moderngl-window module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/moderngl-window/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:moderngl-window: links.repository (source: https://github.com/moderngl/moderngl).'
+    source_url: https://github.com/moderngl/moderngl
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:moderngl-window: versions.tracked_majors (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "moderngl-window"
   install_command: "pip install moderngl-window"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: moderngl
+  type: company
+  url: https://github.com/moderngl
 ---
 
 # moderngl-window

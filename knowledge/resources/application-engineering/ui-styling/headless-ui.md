@@ -49,6 +49,10 @@ relationships:
   - {target_id: "tech:react", relation: "requires", status: "verified", conditions: "This record's primary package @headlessui/react provides React components; a separate Vue package also exists.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tailwindcss", relation: "works_with", status: "conditional", conditions: "Unstyled Headless UI components are commonly styled with Tailwind CSS utility classes from the same maker.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:radix-ui", relation: "alternative_to", status: "conditional", conditions: "Radix UI is another headless accessible primitive set for React with per-package versions and different APIs.", evidence_ids: ["ev-002"]}
+  - target_id: tech:tanstack-react-virtual
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -61,6 +65,12 @@ evidence:
   - {"id":"ev-003","claim":"npm registry confirms @headlessui/react latest stable version 2.2.10 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@headlessui%2freact","source_tier":"tier2_registry_advisory","version_scope":"2.2.10","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40headlessui%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40headlessui%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:tanstack-react-virtual for tech:headless-ui: npm registry dependencies of @headlessui/react@2.2.10: ^3.13.9 (source: https://registry.npmjs.org/%40headlessui%2Freact).'
+    source_url: https://registry.npmjs.org/%40headlessui%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable @headlessui/react and @headlessui/vue versions were not pinned in this revision; check official releases."
   - "Exact behaviour parity between the React and Vue packages per release was not verified in this revision."

@@ -47,7 +47,13 @@ versions:
   scheme: "semver"
   latest_stable: "3.54.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-07-04"
+    - major: '3'
+      status: current
+      released_at: "2020-10-01"
 fit:
   use_when:
     - {statement: "You need complex accessible widgets whose keyboard, focus, and ARIA behaviour must be correct by construction.", evidence_ids: ["ev-002"]}
@@ -60,6 +66,10 @@ fit:
     - {statement: "Unstyled output keeps design control but requires you to supply complete visual states yourself.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "requires", status: "verified", conditions: "React Aria hooks are React hooks used inside React components.", evidence_ids: ["ev-002"]}
+  - target_id: tech:clsx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -70,6 +80,18 @@ evidence:
   - {id: "ev-001", claim: "React Aria is distributed under the Apache-2.0 License in the adobe/react-spectrum repository on GitHub.", source_url: "https://github.com/adobe/react-spectrum/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for React Aria describes its purpose, installation, and core APIs at the official site.", source_url: "https://react-spectrum.adobe.com/react-aria/getting-started.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms react-aria latest stable version 3.54.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-aria","source_tier":"tier2_registry_advisory","version_scope":"3.54.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:react-aria: versions.tracked_majors (source: https://registry.npmjs.org/react-aria).'
+    source_url: https://registry.npmjs.org/react-aria
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:react-aria: npm registry dependencies of react-aria@3.54.0: ^2.0.0 (source: https://registry.npmjs.org/react-aria).'
+    source_url: https://registry.npmjs.org/react-aria
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

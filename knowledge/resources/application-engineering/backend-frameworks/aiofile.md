@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 106,680,387 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/aiofile", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiofile/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"PyPI registry confirms aiofile module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/aiofile/json","source_tier":"tier2_registry_advisory","version_scope":"3.12.3","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:aiofile: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/mosquito/aiofile).'
+    source_url: https://github.com/mosquito/aiofile
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +57,10 @@ spec:
   package_name: "aiofile"
   install_command: "pip install aiofile"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: mosquito
+  type: unknown
+  url: https://github.com/mosquito
 ---
 
 # aiofile

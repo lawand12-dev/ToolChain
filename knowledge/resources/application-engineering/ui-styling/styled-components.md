@@ -47,7 +47,31 @@ versions:
   scheme: "semver"
   latest_stable: "6.7.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-08-16"
+    - major: '1'
+      status: unknown
+      released_at: "2016-10-13"
+    - major: '2'
+      status: unknown
+      released_at: "2017-05-25"
+    - major: '3'
+      status: unknown
+      released_at: "2018-01-22"
+    - major: '4'
+      status: unknown
+      released_at: "2018-10-15"
+    - major: '5'
+      status: unknown
+      released_at: "2020-01-13"
+    - major: '6'
+      status: current
+      released_at: "2023-06-28"
+    - major: '7'
+      status: unknown
+      released_at: "2026-05-11"
 fit:
   use_when:
     - {statement: "You are maintaining an existing React codebase built around styled-components and its component-scoped styling model.", evidence_ids: ["ev-002"]}
@@ -70,6 +94,12 @@ evidence:
   - {id: "ev-001", claim: "styled-components is distributed under the MIT License in the styled-components/styled-components repository on GitHub.", source_url: "https://github.com/styled-components/styled-components/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for styled-components describes its purpose, installation, and core APIs at the official site.", source_url: "https://styled-components.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms styled-components latest stable version 6.7.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/styled-components","source_tier":"tier2_registry_advisory","version_scope":"6.7.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:styled-components: versions.tracked_majors (source: https://registry.npmjs.org/styled-components).'
+    source_url: https://registry.npmjs.org/styled-components
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

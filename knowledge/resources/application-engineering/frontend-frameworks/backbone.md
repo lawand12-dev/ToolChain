@@ -49,6 +49,10 @@ fit:
 relationships:
   - {target_id: "tech:emberjs", relation: "alternative_to", status: "conditional", conditions: "Ember.js is a batteries-included framework; Backbone.js is a minimal MV* core you assemble yourself.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vue", relation: "alternative_to", status: "conditional", conditions: "Vue provides reactive components and templates; Backbone provides models, views, and REST sync without a renderer.", evidence_ids: ["ev-002"]}
+  - target_id: tech:underscore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -61,6 +65,12 @@ evidence:
   - {"id":"ev-003","claim":"npm registry confirms backbone latest stable version 1.6.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/backbone","source_tier":"tier2_registry_advisory","version_scope":"1.6.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/backbone", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/backbone", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:underscore for tech:backbone: npm registry dependencies of backbone@1.6.1: >=1.8.3 (source: https://registry.npmjs.org/backbone).'
+    source_url: https://registry.npmjs.org/backbone
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Backbone.js releases."
   - "Current release cadence and maintainer activity level were not pinned in this revision."

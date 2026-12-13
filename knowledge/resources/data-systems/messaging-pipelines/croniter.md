@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2010-01-24"}, {major: "1", status: "unknown", released_at: "2021-01-06"}, {major: "2", status: "unknown", released_at: "2023-10-10"}, {major: "3", status: "unknown", released_at: "2024-07-23"}, {major: "4", status: "unknown", released_at: "2024-10-28"}, {major: "5", status: "unknown", released_at: "2024-10-29"}, {major: "6", status: "unknown", released_at: "2024-12-17"}, {major: "7", status: "current", released_at: "2026-11-09"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: croniter provides iteration for datetime object with cron like format."
@@ -43,6 +43,18 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists croniter version 7.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/croniter/json", "source_tier": "tier2_registry_advisory", "version_scope": "7.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 98,232,660 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/croniter", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms croniter module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/croniter/json","source_tier":"tier2_registry_advisory","version_scope":"7.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:croniter: versions.tracked_majors (source: https://pypi.org/pypi/croniter/json).'
+    source_url: https://pypi.org/pypi/croniter/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:croniter: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pallets-eco/croniter).'
+    source_url: https://github.com/pallets-eco/croniter
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +62,10 @@ spec:
   package_name: "croniter"
   install_command: "pip install croniter"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: pallets-eco
+  type: company
+  url: https://github.com/pallets-eco
 ---
 
 # croniter

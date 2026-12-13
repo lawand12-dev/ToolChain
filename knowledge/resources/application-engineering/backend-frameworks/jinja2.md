@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.1.6 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.1.6", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.1.6", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2008-07-17"}, {major: "3", status: "current", released_at: "2021-05-11"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Fast, expressive template engine used by Flask and many Python web/documentation stacks."
@@ -45,6 +45,18 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: ~702M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:flask documented: Flask documentation states Flask leverages Jinja as its template engine and that Jinja must be installed to run Flask itself.", "source_url": "https://flask.palletsprojects.com/en/stable/templating/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"PyPI registry confirms jinja2 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jinja2/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.6","observed_at":"2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:jinja2: versions.tracked_majors (source: https://pypi.org/pypi/jinja2/json).'
+    source_url: https://pypi.org/pypi/jinja2/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:jinja2: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pallets/jinja).'
+    source_url: https://github.com/pallets/jinja
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -52,6 +64,10 @@ spec:
   package_name: "jinja2"
   install_command: "pip install jinja2"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: pallets
+  type: company
+  url: https://github.com/pallets
 ---
 
 # Jinja2

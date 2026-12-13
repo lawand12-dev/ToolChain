@@ -56,7 +56,10 @@ versions:
   scheme: semver
   latest_stable: "0.71.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-07-14"
 fit:
   use_when:
   - statement: You build Python multi-agent systems and want agent-to-agent task delegation expressed in ordinary Python.

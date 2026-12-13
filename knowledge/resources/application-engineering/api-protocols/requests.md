@@ -11,7 +11,7 @@ subcategory: "api-protocols"
 tags: ["open-source", "python", "api-client"]
 maintainer: {name: "PSF Requests contributors", type: "community", url: "https://github.com/psf/requests"}
 external_ids: {context7_id: "/psf/requests", pypi_package: "requests", purl: "pkg:pypi/requests", github_repo: "psf/requests"}
-links: {official_site: "https://requests.readthedocs.io/en/stable/", documentation: null, repository: "https://github.com/psf/requests", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://requests.readthedocs.io/en/stable/", documentation: "https://requests.readthedocs.io/", repository: "https://github.com/psf/requests", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"
@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.34.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2011-02-14"
+    - major: '1'
+      status: unknown
+      released_at: "2012-12-17"
+    - major: '2'
+      status: current
+      released_at: "2013-09-24"
 fit:
   use_when:
     - {statement: "You write synchronous Python scripts or services needing a simple HTTP API with sessions, pooling, and streaming.", evidence_ids: ["ev-002"]}
@@ -57,6 +66,12 @@ evidence:
   - {id: "ev-001", claim: "Requests is distributed under the Apache License 2.0 in the psf/requests repository on GitHub.", source_url: "https://github.com/psf/requests/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Requests documentation describes Requests as an elegant, simple HTTP library for Python with sessions, pooling, streaming, and auth support.", source_url: "https://requests.readthedocs.io/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms requests latest stable version 2.34.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/requests/json","source_tier":"tier2_registry_advisory","version_scope":"2.34.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:requests: links.documentation (source: https://pypi.org/pypi/requests/json).'
+    source_url: https://pypi.org/pypi/requests/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Requests releases."
   - "Minimum supported Python versions per Requests release were not pinned in this revision."

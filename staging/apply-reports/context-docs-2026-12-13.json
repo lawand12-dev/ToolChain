@@ -1,0 +1,94 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/context-docs-registry-shape.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "mcp:microsoft-playwright",
+      "path": "agent-ecosystem/mcp-servers/microsoft-playwright.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://playwright.dev/mcp/introduction"
+        }
+      ],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://playwright.dev/mcp/introduction",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:aflplusplus",
+      "path": "quality-security/fuzzing/aflplusplus.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://aflplus.plus/docs/"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://aflplus.plus/docs/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:greptile",
+      "path": "developer-tools/git-code-review/greptile.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://www.greptile.com/docs/introduction"
+        }
+      ],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://www.greptile.com/docs/introduction",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      }
+    },
+    {
+      "record_id": "tech:aider",
+      "path": "developer-tools/ai-coding-agents/aider.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://aider.chat/docs/"
+        }
+      ],
+      "evidence": null,
+      "evidence_skipped_reason": "evidence append unsupported: \"evidence\" block is not a sequence"
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 4,
+    "applied_records": 4,
+    "applied_fields": 4,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 3
+  }
+}

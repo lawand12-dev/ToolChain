@@ -26,7 +26,7 @@ external_ids:
   context7_id: /Aider-AI/aider
 links:
   official_site: https://aider.chat/
-  documentation: null
+  documentation: https://aider.chat/docs/
   repository: https://github.com/Aider-AI/aider
   changelog: https://github.com/Aider-AI/aider/releases
   security_advisories: https://github.com/Aider-AI/aider/security/advisories

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.23.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.23.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "5.23.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-05-04"}, {major: "1", status: "unknown", released_at: "2021-07-08"}, {major: "2", status: "unknown", released_at: "2023-05-15"}, {major: "3", status: "unknown", released_at: "2023-11-29"}, {major: "4", status: "unknown", released_at: "2025-05-05"}, {major: "5", status: "current", released_at: "2026-03-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Deepgram TypeScript SDK for speech-to-text APIs."
@@ -39,11 +39,27 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:groq-sdk", relation: "alternative_to", status: "conditional", conditions: "Deepgram SDK is the TypeScript SDK for Deepgram speech-to-text APIs, while Groq SDK is the official TypeScript library for the Groq API.", evidence_ids: ["ev-001"]}
+  - target_id: tech:ws
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @deepgram/sdk version 5.23.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@deepgram%2fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "5.23.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,358,984 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@deepgram%2Fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms @deepgram/sdk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40deepgram%2Fsdk","source_tier":"tier2_registry_advisory","version_scope":"5.23.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:deepgram-sdk: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40deepgram%2Fsdk).'
+    source_url: https://registry.npmjs.org/%40deepgram%2Fsdk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:ws for tech:deepgram-sdk: npm registry dependencies of @deepgram/sdk@5.23.0: ^8.20.0 (source: https://registry.npmjs.org/%40deepgram%2Fsdk).'
+    source_url: https://registry.npmjs.org/%40deepgram%2Fsdk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -51,6 +67,9 @@ spec:
   package_name: "@deepgram/sdk"
   install_command: "npm install @deepgram/sdk"
   module_formats: ["esm", "cjs"]
+maintainer:
+  name: deepgramai
+  type: unknown
 ---
 
 # Deepgram SDK

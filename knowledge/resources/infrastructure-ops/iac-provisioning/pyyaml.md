@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 6.0.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.0.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.0.4", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2011-07-01"}, {major: "5", status: "unknown", released_at: "2019-03-13"}, {major: "6", status: "current", released_at: "2021-10-13"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: YAML 1.1 parser and emitter for Python configuration and data files."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pyyaml version 6.0.4 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyyaml/json", "source_tier": "tier2_registry_advisory", "version_scope": "6.0.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: ~1.30B PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"PyPI registry confirms pyyaml module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyyaml/json","source_tier":"tier2_registry_advisory","version_scope":"6.0.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pyyaml: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pyyaml/json).'
+    source_url: https://pypi.org/pypi/pyyaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "pyyaml"
   install_command: "pip install pyyaml"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Kirill Simonov
+  type: unknown
 ---
 
 # PyYAML

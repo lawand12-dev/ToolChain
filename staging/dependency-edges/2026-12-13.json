@@ -1,0 +1,1010 @@
+{
+  "_meta": {
+    "spec_dependencies_field_exists": false,
+    "library_spec_schema": "knowledge/schemas/kinds/library.schema.json",
+    "notes": [
+      "relation_candidate \"requires\" and status_candidate \"unknown\" verified against catalog-schema Relation/CompatibilityStatus enums and the v2 base schema relationships enum; \"depends_on\" is not a valid schema relation",
+      "library spec schema has additionalProperties:false and no dependencies property; no spec.dependencies drafts emitted (would fail validation)",
+      "staging only: no apply step maps relationships yet; needs human review before any edge is added"
+    ]
+  },
+  "observed_at": "2026-12-13",
+  "source": "npm registry (registry.npmjs.org) latest stable version dependencies",
+  "generated_by": "scripts/draft-dependency-edges.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 100,
+    "selected": 100,
+    "succeeded": 100,
+    "failed": 0,
+    "records_with_edges": 37,
+    "edges_total": 85,
+    "dependencies_seen": 453,
+    "ambiguous_skipped": 0,
+    "unmatched_dependencies": 368,
+    "self_skipped": 0,
+    "existing_skipped": 0,
+    "duplicate_skipped": 0,
+    "capped_skipped": 0,
+    "top_hubs": [
+      {
+        "target_id": "tech:tslib",
+        "edges": 8
+      },
+      {
+        "target_id": "tech:eventemitter3",
+        "edges": 3
+      },
+      {
+        "target_id": "tech:lodash",
+        "edges": 3
+      },
+      {
+        "target_id": "tech:semver",
+        "edges": 3
+      },
+      {
+        "target_id": "tech:zod",
+        "edges": 3
+      },
+      {
+        "target_id": "tech:ajv",
+        "edges": 2
+      },
+      {
+        "target_id": "tech:chalk",
+        "edges": 2
+      },
+      {
+        "target_id": "tech:classnames",
+        "edges": 2
+      },
+      {
+        "target_id": "tech:cron-parser",
+        "edges": 2
+      },
+      {
+        "target_id": "tech:debug",
+        "edges": 2
+      }
+    ]
+  },
+  "edges": [
+    {
+      "record_id": "tech:adyen-adyen-web",
+      "target_id": "tech:classnames",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @adyen/adyen-web@6.50.0: 2.5.1",
+      "source_url": "https://registry.npmjs.org/%40adyen%2Fadyen-web",
+      "package_name": "@adyen/adyen-web",
+      "dependency_name": "classnames",
+      "dependency_range": "2.5.1"
+    },
+    {
+      "record_id": "tech:adyen-adyen-web",
+      "target_id": "tech:preact",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @adyen/adyen-web@6.50.0: 10.29.8",
+      "source_url": "https://registry.npmjs.org/%40adyen%2Fadyen-web",
+      "package_name": "@adyen/adyen-web",
+      "dependency_name": "preact",
+      "dependency_range": "10.29.8"
+    },
+    {
+      "record_id": "tech:agenda",
+      "target_id": "tech:cron-parser",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of agenda@6.2.9: ^5.5.0",
+      "source_url": "https://registry.npmjs.org/agenda",
+      "package_name": "agenda",
+      "dependency_name": "cron-parser",
+      "dependency_range": "^5.5.0"
+    },
+    {
+      "record_id": "tech:agenda",
+      "target_id": "tech:debug",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of agenda@6.2.9: ^4.4.3",
+      "source_url": "https://registry.npmjs.org/agenda",
+      "package_name": "agenda",
+      "dependency_name": "debug",
+      "dependency_range": "^4.4.3"
+    },
+    {
+      "record_id": "tech:agenda",
+      "target_id": "tech:luxon",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of agenda@6.2.9: ^3.7.2",
+      "source_url": "https://registry.npmjs.org/agenda",
+      "package_name": "agenda",
+      "dependency_name": "luxon",
+      "dependency_range": "^3.7.2"
+    },
+    {
+      "record_id": "tech:ajv",
+      "target_id": "tech:fast-deep-equal",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of ajv@8.20.0: ^3.1.3",
+      "source_url": "https://registry.npmjs.org/ajv",
+      "package_name": "ajv",
+      "dependency_name": "fast-deep-equal",
+      "dependency_range": "^3.1.3"
+    },
+    {
+      "record_id": "tech:ajv",
+      "target_id": "tech:json-schema-traverse",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of ajv@8.20.0: ^1.0.0",
+      "source_url": "https://registry.npmjs.org/ajv",
+      "package_name": "ajv",
+      "dependency_name": "json-schema-traverse",
+      "dependency_range": "^1.0.0"
+    },
+    {
+      "record_id": "tech:amplitude-analytics-node",
+      "target_id": "tech:tslib",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @amplitude/analytics-node@1.6.3: ^2.4.1",
+      "source_url": "https://registry.npmjs.org/%40amplitude%2Fanalytics-node",
+      "package_name": "@amplitude/analytics-node",
+      "dependency_name": "tslib",
+      "dependency_range": "^2.4.1"
+    },
+    {
+      "record_id": "tech:apollo-client",
+      "target_id": "tech:graphql-tag",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @apollo/client@4.3.11: ^2.13.0",
+      "source_url": "https://registry.npmjs.org/%40apollo%2Fclient",
+      "package_name": "@apollo/client",
+      "dependency_name": "graphql-tag",
+      "dependency_range": "^2.13.0"
+    },
+    {
+      "record_id": "tech:apollo-client",
+      "target_id": "tech:tslib",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @apollo/client@4.3.11: ^2.3.0",
+      "source_url": "https://registry.npmjs.org/%40apollo%2Fclient",
+      "package_name": "@apollo/client",
+      "dependency_name": "tslib",
+      "dependency_range": "^2.3.0"
+    },
+    {
+      "record_id": "tech:apollo-server",
+      "target_id": "tech:body-parser",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @apollo/server@6.0.0: ^2.2.2",
+      "source_url": "https://registry.npmjs.org/%40apollo%2Fserver",
+      "package_name": "@apollo/server",
+      "dependency_name": "body-parser",
+      "dependency_range": "^2.2.2"
+    },
+    {
+      "record_id": "tech:apollo-server",
+      "target_id": "tech:cors",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @apollo/server@6.0.0: ^2.8.5",
+      "source_url": "https://registry.npmjs.org/%40apollo%2Fserver",
+      "package_name": "@apollo/server",
+      "dependency_name": "cors",
+      "dependency_range": "^2.8.5"
+    },
+    {
+      "record_id": "tech:apollo-server",
+      "target_id": "tech:lru-cache",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @apollo/server@6.0.0: ^11.1.0",
+      "source_url": "https://registry.npmjs.org/%40apollo%2Fserver",
+      "package_name": "@apollo/server",
+      "dependency_name": "lru-cache",
+      "dependency_range": "^11.1.0"
+    },
+    {
+      "record_id": "tech:assistant-ui",
+      "target_id": "tech:zod",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @assistant-ui/react@0.15.40: ^4.6.7",
+      "source_url": "https://registry.npmjs.org/%40assistant-ui%2Freact",
+      "package_name": "@assistant-ui/react",
+      "dependency_name": "zod",
+      "dependency_range": "^4.6.7"
+    },
+    {
+      "record_id": "tech:assistant-ui",
+      "target_id": "tech:zustand",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @assistant-ui/react@0.15.40: ^5.1.0",
+      "source_url": "https://registry.npmjs.org/%40assistant-ui%2Freact",
+      "package_name": "@assistant-ui/react",
+      "dependency_name": "zustand",
+      "dependency_range": "^5.1.0"
+    },
+    {
+      "record_id": "tech:async-mutex",
+      "target_id": "tech:tslib",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of async-mutex@0.5.0: ^2.4.0",
+      "source_url": "https://registry.npmjs.org/async-mutex",
+      "package_name": "async-mutex",
+      "dependency_name": "tslib",
+      "dependency_range": "^2.4.0"
+    },
+    {
+      "record_id": "tech:aws-amplify",
+      "target_id": "tech:tslib",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of aws-amplify@6.22.2: ^2.5.0",
+      "source_url": "https://registry.npmjs.org/aws-amplify",
+      "package_name": "aws-amplify",
+      "dependency_name": "tslib",
+      "dependency_range": "^2.5.0"
+    },
+    {
+      "record_id": "tech:aws-amplify-ui-react",
+      "target_id": "tech:lodash",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @aws-amplify/ui-react@6.15.8: 4.18.1",
+      "source_url": "https://registry.npmjs.org/%40aws-amplify%2Fui-react",
+      "package_name": "@aws-amplify/ui-react",
+      "dependency_name": "lodash",
+      "dependency_range": "4.18.1"
+    },
+    {
+      "record_id": "tech:aws-amplify-ui-react",
+      "target_id": "tech:tslib",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @aws-amplify/ui-react@6.15.8: ^2.5.2",
+      "source_url": "https://registry.npmjs.org/%40aws-amplify%2Fui-react",
+      "package_name": "@aws-amplify/ui-react",
+      "dependency_name": "tslib",
+      "dependency_range": "^2.5.2"
+    },
+    {
+      "record_id": "tech:azure-identity",
+      "target_id": "tech:open",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @azure/identity@4.14.1: ^11.0.0",
+      "source_url": "https://registry.npmjs.org/%40azure%2Fidentity",
+      "package_name": "@azure/identity",
+      "dependency_name": "open",
+      "dependency_range": "^11.0.0"
+    },
+    {
+      "record_id": "tech:azure-identity",
+      "target_id": "tech:tslib",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @azure/identity@4.14.1: ^2.2.0",
+      "source_url": "https://registry.npmjs.org/%40azure%2Fidentity",
+      "package_name": "@azure/identity",
+      "dependency_name": "tslib",
+      "dependency_range": "^2.2.0"
+    },
+    {
+      "record_id": "tech:azure-storage-blob",
+      "target_id": "tech:tslib",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @azure/storage-blob@12.34.0: ^2.8.1",
+      "source_url": "https://registry.npmjs.org/%40azure%2Fstorage-blob",
+      "package_name": "@azure/storage-blob",
+      "dependency_name": "tslib",
+      "dependency_range": "^2.8.1"
+    },
+    {
+      "record_id": "tech:backbone",
+      "target_id": "tech:underscore",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of backbone@1.6.1: >=1.8.3",
+      "source_url": "https://registry.npmjs.org/backbone",
+      "package_name": "backbone",
+      "dependency_name": "underscore",
+      "dependency_range": ">=1.8.3"
+    },
+    {
+      "record_id": "tech:better-auth",
+      "target_id": "tech:jose",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of better-auth@1.7.30: ^6.2.3",
+      "source_url": "https://registry.npmjs.org/better-auth",
+      "package_name": "better-auth",
+      "dependency_name": "jose",
+      "dependency_range": "^6.2.3"
+    },
+    {
+      "record_id": "tech:better-auth",
+      "target_id": "tech:kysely",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of better-auth@1.7.30: ^0.28.17 || ^0.29.0",
+      "source_url": "https://registry.npmjs.org/better-auth",
+      "package_name": "better-auth",
+      "dependency_name": "kysely",
+      "dependency_range": "^0.28.17 || ^0.29.0"
+    },
+    {
+      "record_id": "tech:better-auth",
+      "target_id": "tech:nanostores",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of better-auth@1.7.30: ^1.3.0",
+      "source_url": "https://registry.npmjs.org/better-auth",
+      "package_name": "better-auth",
+      "dependency_name": "nanostores",
+      "dependency_range": "^1.3.0"
+    },
+    {
+      "record_id": "tech:better-auth",
+      "target_id": "tech:zod",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of better-auth@1.7.30: ^4.6.6",
+      "source_url": "https://registry.npmjs.org/better-auth",
+      "package_name": "better-auth",
+      "dependency_name": "zod",
+      "dependency_range": "^4.6.6"
+    },
+    {
+      "record_id": "tech:bip32",
+      "target_id": "tech:valibot",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of bip32@5.0.1: ^1.2.0",
+      "source_url": "https://registry.npmjs.org/bip32",
+      "package_name": "bip32",
+      "dependency_name": "valibot",
+      "dependency_range": "^1.2.0"
+    },
+    {
+      "record_id": "tech:bitcoinjs-lib",
+      "target_id": "tech:valibot",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of bitcoinjs-lib@7.0.5: ^1.2.0",
+      "source_url": "https://registry.npmjs.org/bitcoinjs-lib",
+      "package_name": "bitcoinjs-lib",
+      "dependency_name": "valibot",
+      "dependency_range": "^1.2.0"
+    },
+    {
+      "record_id": "tech:boxen",
+      "target_id": "tech:chalk",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of boxen@9.0.0: ^6.0.0",
+      "source_url": "https://registry.npmjs.org/boxen",
+      "package_name": "boxen",
+      "dependency_name": "chalk",
+      "dependency_range": "^6.0.0"
+    },
+    {
+      "record_id": "tech:boxen",
+      "target_id": "tech:string-width",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of boxen@9.0.0: ^8.2.2",
+      "source_url": "https://registry.npmjs.org/boxen",
+      "package_name": "boxen",
+      "dependency_name": "string-width",
+      "dependency_range": "^8.2.2"
+    },
+    {
+      "record_id": "tech:boxen",
+      "target_id": "tech:type-fest",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of boxen@9.0.0: ^5.10.0",
+      "source_url": "https://registry.npmjs.org/boxen",
+      "package_name": "boxen",
+      "dependency_name": "type-fest",
+      "dependency_range": "^5.10.0"
+    },
+    {
+      "record_id": "tech:boxen",
+      "target_id": "tech:wrap-ansi",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of boxen@9.0.0: ^10.0.2",
+      "source_url": "https://registry.npmjs.org/boxen",
+      "package_name": "boxen",
+      "dependency_name": "wrap-ansi",
+      "dependency_range": "^10.0.2"
+    },
+    {
+      "record_id": "tech:braintree",
+      "target_id": "tech:xml2js",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of braintree@3.41.1: 0.5.0",
+      "source_url": "https://registry.npmjs.org/braintree",
+      "package_name": "braintree",
+      "dependency_name": "xml2js",
+      "dependency_range": "0.5.0"
+    },
+    {
+      "record_id": "tech:bull",
+      "target_id": "tech:cron-parser",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of bull@4.16.5: ^4.9.0",
+      "source_url": "https://registry.npmjs.org/bull",
+      "package_name": "bull",
+      "dependency_name": "cron-parser",
+      "dependency_range": "^4.9.0"
+    },
+    {
+      "record_id": "tech:bull",
+      "target_id": "tech:get-port",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of bull@4.16.5: ^5.1.1",
+      "source_url": "https://registry.npmjs.org/bull",
+      "package_name": "bull",
+      "dependency_name": "get-port",
+      "dependency_range": "^5.1.1"
+    },
+    {
+      "record_id": "tech:bull",
+      "target_id": "tech:ioredis",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of bull@4.16.5: ^5.3.2",
+      "source_url": "https://registry.npmjs.org/bull",
+      "package_name": "bull",
+      "dependency_name": "ioredis",
+      "dependency_range": "^5.3.2"
+    },
+    {
+      "record_id": "tech:bull",
+      "target_id": "tech:lodash",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of bull@4.16.5: ^4.17.21",
+      "source_url": "https://registry.npmjs.org/bull",
+      "package_name": "bull",
+      "dependency_name": "lodash",
+      "dependency_range": "^4.17.21"
+    },
+    {
+      "record_id": "tech:bull",
+      "target_id": "tech:msgpackr",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of bull@4.16.5: ^1.11.2",
+      "source_url": "https://registry.npmjs.org/bull",
+      "package_name": "bull",
+      "dependency_name": "msgpackr",
+      "dependency_range": "^1.11.2"
+    },
+    {
+      "record_id": "tech:bull",
+      "target_id": "tech:semver",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of bull@4.16.5: ^7.5.2",
+      "source_url": "https://registry.npmjs.org/bull",
+      "package_name": "bull",
+      "dependency_name": "semver",
+      "dependency_range": "^7.5.2"
+    },
+    {
+      "record_id": "tech:bull",
+      "target_id": "tech:uuid",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of bull@4.16.5: ^8.3.0",
+      "source_url": "https://registry.npmjs.org/bull",
+      "package_name": "bull",
+      "dependency_name": "uuid",
+      "dependency_range": "^8.3.0"
+    },
+    {
+      "record_id": "tech:bundle-name",
+      "target_id": "tech:run-applescript",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of bundle-name@4.1.1: ^7.0.0",
+      "source_url": "https://registry.npmjs.org/bundle-name",
+      "package_name": "bundle-name",
+      "dependency_name": "run-applescript",
+      "dependency_range": "^7.0.0"
+    },
+    {
+      "record_id": "tech:bunyan",
+      "target_id": "tech:moment",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of bunyan@1.8.15: ^2.19.3",
+      "source_url": "https://registry.npmjs.org/bunyan",
+      "package_name": "bunyan",
+      "dependency_name": "moment",
+      "dependency_range": "^2.19.3"
+    },
+    {
+      "record_id": "tech:cacheable",
+      "target_id": "tech:keyv",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of cacheable@2.5.0: ^5.6.0",
+      "source_url": "https://registry.npmjs.org/cacheable",
+      "package_name": "cacheable",
+      "dependency_name": "keyv",
+      "dependency_range": "^5.6.0"
+    },
+    {
+      "record_id": "tech:carbon",
+      "target_id": "tech:classnames",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @carbon/react@1.122.1: 2.5.1",
+      "source_url": "https://registry.npmjs.org/%40carbon%2Freact",
+      "package_name": "@carbon/react",
+      "dependency_name": "classnames",
+      "dependency_range": "2.5.1"
+    },
+    {
+      "record_id": "tech:carbon",
+      "target_id": "tech:flatpickr",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @carbon/react@1.122.1: 4.6.13",
+      "source_url": "https://registry.npmjs.org/%40carbon%2Freact",
+      "package_name": "@carbon/react",
+      "dependency_name": "flatpickr",
+      "dependency_range": "4.6.13"
+    },
+    {
+      "record_id": "tech:carbon",
+      "target_id": "tech:motion",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @carbon/react@1.122.1: ^14.0.0",
+      "source_url": "https://registry.npmjs.org/%40carbon%2Freact",
+      "package_name": "@carbon/react",
+      "dependency_name": "motion",
+      "dependency_range": "^14.0.0"
+    },
+    {
+      "record_id": "tech:centrifuge",
+      "target_id": "tech:protobufjs",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of centrifuge@5.8.0: ^7.6.0",
+      "source_url": "https://registry.npmjs.org/centrifuge",
+      "package_name": "centrifuge",
+      "dependency_name": "protobufjs",
+      "dependency_range": "^7.6.0"
+    },
+    {
+      "record_id": "tech:cheerio",
+      "target_id": "tech:htmlparser2",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of cheerio@1.2.0: ^10.1.0",
+      "source_url": "https://registry.npmjs.org/cheerio",
+      "package_name": "cheerio",
+      "dependency_name": "htmlparser2",
+      "dependency_range": "^10.1.0"
+    },
+    {
+      "record_id": "tech:cheerio",
+      "target_id": "tech:parse5",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of cheerio@1.2.0: ^7.3.0",
+      "source_url": "https://registry.npmjs.org/cheerio",
+      "package_name": "cheerio",
+      "dependency_name": "parse5",
+      "dependency_range": "^7.3.0"
+    },
+    {
+      "record_id": "tech:cheerio",
+      "target_id": "tech:undici",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of cheerio@1.2.0: ^7.19.0",
+      "source_url": "https://registry.npmjs.org/cheerio",
+      "package_name": "cheerio",
+      "dependency_name": "undici",
+      "dependency_range": "^7.19.0"
+    },
+    {
+      "record_id": "tech:coinbase-wallet-sdk",
+      "target_id": "tech:clsx",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @coinbase/wallet-sdk@4.4.0: ^1.2.1",
+      "source_url": "https://registry.npmjs.org/%40coinbase%2Fwallet-sdk",
+      "package_name": "@coinbase/wallet-sdk",
+      "dependency_name": "clsx",
+      "dependency_range": "^1.2.1"
+    },
+    {
+      "record_id": "tech:coinbase-wallet-sdk",
+      "target_id": "tech:eventemitter3",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @coinbase/wallet-sdk@4.4.0: ^5.0.1",
+      "source_url": "https://registry.npmjs.org/%40coinbase%2Fwallet-sdk",
+      "package_name": "@coinbase/wallet-sdk",
+      "dependency_name": "eventemitter3",
+      "dependency_range": "^5.0.1"
+    },
+    {
+      "record_id": "tech:coinbase-wallet-sdk",
+      "target_id": "tech:preact",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @coinbase/wallet-sdk@4.4.0: ^10.24.2",
+      "source_url": "https://registry.npmjs.org/%40coinbase%2Fwallet-sdk",
+      "package_name": "@coinbase/wallet-sdk",
+      "dependency_name": "preact",
+      "dependency_range": "^10.24.2"
+    },
+    {
+      "record_id": "tech:coinbase-wallet-sdk",
+      "target_id": "tech:viem",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @coinbase/wallet-sdk@4.4.0: ^2.27.2",
+      "source_url": "https://registry.npmjs.org/%40coinbase%2Fwallet-sdk",
+      "package_name": "@coinbase/wallet-sdk",
+      "dependency_name": "viem",
+      "dependency_range": "^2.27.2"
+    },
+    {
+      "record_id": "tech:conf",
+      "target_id": "tech:ajv",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of conf@16.0.0: ^8.20.0",
+      "source_url": "https://registry.npmjs.org/conf",
+      "package_name": "conf",
+      "dependency_name": "ajv",
+      "dependency_range": "^8.20.0"
+    },
+    {
+      "record_id": "tech:conf",
+      "target_id": "tech:ajv-formats",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of conf@16.0.0: ^3.0.1",
+      "source_url": "https://registry.npmjs.org/conf",
+      "package_name": "conf",
+      "dependency_name": "ajv-formats",
+      "dependency_range": "^3.0.1"
+    },
+    {
+      "record_id": "tech:conf",
+      "target_id": "tech:dot-prop",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of conf@16.0.0: ^10.2.0",
+      "source_url": "https://registry.npmjs.org/conf",
+      "package_name": "conf",
+      "dependency_name": "dot-prop",
+      "dependency_range": "^10.2.0"
+    },
+    {
+      "record_id": "tech:conf",
+      "target_id": "tech:env-paths",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of conf@16.0.0: ^4.0.0",
+      "source_url": "https://registry.npmjs.org/conf",
+      "package_name": "conf",
+      "dependency_name": "env-paths",
+      "dependency_range": "^4.0.0"
+    },
+    {
+      "record_id": "tech:conf",
+      "target_id": "tech:semver",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of conf@16.0.0: ^7.8.5",
+      "source_url": "https://registry.npmjs.org/conf",
+      "package_name": "conf",
+      "dependency_name": "semver",
+      "dependency_range": "^7.8.5"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:ajv",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^8.6.3",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "ajv",
+      "dependency_range": "^8.6.3"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:bunyan",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^1.8.12",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "bunyan",
+      "dependency_range": "^1.8.12"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:chalk",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^4.0.0",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "chalk",
+      "dependency_range": "^4.0.0"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:execa",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^5.1.1",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "execa",
+      "dependency_range": "^5.1.1"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:fs-extra",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^11.0.0",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "fs-extra",
+      "dependency_range": "^11.0.0"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:glob",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^8.0.3",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "glob",
+      "dependency_range": "^8.0.3"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:ini",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^1.3.4",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "ini",
+      "dependency_range": "^1.3.4"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:lodash",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^4.17.11",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "lodash",
+      "dependency_range": "^4.17.11"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:semver",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^7.0.0",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "semver",
+      "dependency_range": "^7.0.0"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:strip-ansi",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^6.0.1",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "strip-ansi",
+      "dependency_range": "^6.0.1"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:which",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^1.3.1",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "which",
+      "dependency_range": "^1.3.1"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:ws",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^7.0.0",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "ws",
+      "dependency_range": "^7.0.0"
+    },
+    {
+      "record_id": "tech:detox",
+      "target_id": "tech:yargs",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of detox@20.51.4: ^17.0.0",
+      "source_url": "https://registry.npmjs.org/detox",
+      "package_name": "detox",
+      "dependency_name": "yargs",
+      "dependency_range": "^17.0.0"
+    },
+    {
+      "record_id": "tech:echarts",
+      "target_id": "tech:tslib",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of echarts@6.1.0: 2.3.0",
+      "source_url": "https://registry.npmjs.org/echarts",
+      "package_name": "echarts",
+      "dependency_name": "tslib",
+      "dependency_range": "2.3.0"
+    },
+    {
+      "record_id": "tech:mediasoup",
+      "target_id": "tech:debug",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of mediasoup@3.34.1: ^4.4.3",
+      "source_url": "https://registry.npmjs.org/mediasoup",
+      "package_name": "mediasoup",
+      "dependency_name": "debug",
+      "dependency_range": "^4.4.3"
+    },
+    {
+      "record_id": "tech:mediasoup",
+      "target_id": "tech:node-fetch",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of mediasoup@3.34.1: ^3.3.2",
+      "source_url": "https://registry.npmjs.org/mediasoup",
+      "package_name": "mediasoup",
+      "dependency_name": "node-fetch",
+      "dependency_range": "^3.3.2"
+    },
+    {
+      "record_id": "tech:mediasoup",
+      "target_id": "tech:supports-color",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of mediasoup@3.34.1: ^11.0.0",
+      "source_url": "https://registry.npmjs.org/mediasoup",
+      "package_name": "mediasoup",
+      "dependency_name": "supports-color",
+      "dependency_range": "^11.0.0"
+    },
+    {
+      "record_id": "tech:phaser",
+      "target_id": "tech:eventemitter3",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of phaser@4.3.0: ^5.0.4",
+      "source_url": "https://registry.npmjs.org/phaser",
+      "package_name": "phaser",
+      "dependency_name": "eventemitter3",
+      "dependency_range": "^5.0.4"
+    },
+    {
+      "record_id": "tech:pino",
+      "target_id": "tech:safe-stable-stringify",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of pino@10.4.0: ^2.3.1",
+      "source_url": "https://registry.npmjs.org/pino",
+      "package_name": "pino",
+      "dependency_name": "safe-stable-stringify",
+      "dependency_range": "^2.3.1"
+    },
+    {
+      "record_id": "tech:prisma",
+      "target_id": "tech:mysql2",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of prisma@7.10.1: 3.24.4",
+      "source_url": "https://registry.npmjs.org/prisma",
+      "package_name": "prisma",
+      "dependency_name": "mysql2",
+      "dependency_range": "3.24.4"
+    },
+    {
+      "record_id": "tech:quill",
+      "target_id": "tech:eventemitter3",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of quill@2.0.3: ^5.0.1",
+      "source_url": "https://registry.npmjs.org/quill",
+      "package_name": "quill",
+      "dependency_name": "eventemitter3",
+      "dependency_range": "^5.0.1"
+    },
+    {
+      "record_id": "tech:stagehand",
+      "target_id": "tech:opentelemetry-api",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @browserbasehq/stagehand@4.5.0: 1.9.1",
+      "source_url": "https://registry.npmjs.org/%40browserbasehq%2Fstagehand",
+      "package_name": "@browserbasehq/stagehand",
+      "dependency_name": "@opentelemetry/api",
+      "dependency_range": "1.9.1"
+    },
+    {
+      "record_id": "tech:stagehand",
+      "target_id": "tech:zod",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @browserbasehq/stagehand@4.5.0: 4.6.6",
+      "source_url": "https://registry.npmjs.org/%40browserbasehq%2Fstagehand",
+      "package_name": "@browserbasehq/stagehand",
+      "dependency_name": "zod",
+      "dependency_range": "4.6.6"
+    },
+    {
+      "record_id": "tech:winston",
+      "target_id": "tech:safe-stable-stringify",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of winston@3.19.0: ^2.3.1",
+      "source_url": "https://registry.npmjs.org/winston",
+      "package_name": "winston",
+      "dependency_name": "safe-stable-stringify",
+      "dependency_range": "^2.3.1"
+    },
+    {
+      "record_id": "tech:yup",
+      "target_id": "tech:type-fest",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of yup@1.7.1: ^2.19.0",
+      "source_url": "https://registry.npmjs.org/yup",
+      "package_name": "yup",
+      "dependency_name": "type-fest",
+      "dependency_range": "^2.19.0"
+    }
+  ],
+  "errors": []
+}

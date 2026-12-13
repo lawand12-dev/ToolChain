@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.0.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2016-10-21"}, {major: "2", status: "unknown", released_at: "2018-04-26"}, {major: "3", status: "unknown", released_at: "2018-12-12"}, {major: "4", status: "unknown", released_at: "2019-03-11"}, {major: "5", status: "unknown", released_at: "2021-11-03"}, {major: "6", status: "unknown", released_at: "2023-08-24"}, {major: "7", status: "unknown", released_at: "2025-08-21"}, {major: "8", status: "unknown", released_at: "2026-03-26"}, {major: "9", status: "current", released_at: "2026-11-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Retry a promise-returning or async function."
@@ -43,6 +43,12 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists p-retry version 9.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/p-retry", "source_tier": "tier2_registry_advisory", "version_scope": "9.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 87,175,381 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/p-retry", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id":"ev-003","claim":"npm registry confirms p-retry module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/p-retry","source_tier":"tier2_registry_advisory","version_scope":"9.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:p-retry: maintainer.name, maintainer.type (source: https://registry.npmjs.org/p-retry).'
+    source_url: https://registry.npmjs.org/p-retry
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -50,6 +56,9 @@ spec:
   package_name: "p-retry"
   install_command: "npm install p-retry"
   module_formats: ["esm"]
+maintainer:
+  name: sindresorhus
+  type: unknown
 ---
 
 # p-retry

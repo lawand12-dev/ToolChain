@@ -25,6 +25,8 @@ import {
   fitModelsForTask,
   formatAuditMarkdown,
   formatBlueprintMarkdown,
+  isPerfectTier,
+  PERFECT_TIERS,
   parseRepoPolicy,
   prepareProjectBlueprint,
   resolveEntity,
@@ -58,6 +60,12 @@ import {
 } from "./commands";
 import { buildCompletion, type CompletionShell } from "./completion";
 import { type AgentTarget, agentInstall } from "./init";
+import {
+  buildPerfectPayload,
+  formatPerfectHuman,
+  loadEvalEntries,
+  parsePerfectLimit,
+} from "./perfect";
 import { fetchLatestVersion, PACKAGE_NAME } from "./update-check";
 import { allOk, verifyDirectory, verifySignature } from "./verify";
 
@@ -232,7 +240,7 @@ program
   .option("--exclude-id <id...>", "Exclude resource ID(s) (repeatable)", collectRepeatable, [])
   .option(
     "--version-status <status...>",
-    "Filter by tracked-major status: current | supported | maintenance | eol (repeatable)",
+    "Filter by tracked-major status: current | supported | maintenance | eol | unknown (repeatable)",
     collectRepeatable,
     [],
   )
@@ -781,6 +789,55 @@ program
       out(result.note);
     },
   );
+
+program
+  .command("perfect")
+  .description(
+    "Tier catalog records by decision readiness and rank backfill targets by popularity (collections, playbooks, evals)",
+  )
+  .option("-n, --limit <n>", "Max targets (1-500)", "20")
+  .option("--format <fmt>", "Output format: human | json", "human")
+  .option("--tier <tier>", "Only targets in tier: thin | core | strict | elite")
+  .action((opts: { limit: string; format: string; tier?: string }) => {
+    if (opts.format !== "human" && opts.format !== "json") {
+      process.stderr.write(`Invalid --format: ${opts.format}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    if (opts.tier !== undefined && !isPerfectTier(opts.tier)) {
+      process.stderr.write(
+        `Invalid --tier: ${opts.tier} (expected one of: ${PERFECT_TIERS.join(", ")})\n`,
+      );
+      process.exitCode = 1;
+      return;
+    }
+    let limit: number;
+    try {
+      limit = parsePerfectLimit(opts.limit);
+    } catch (e) {
+      process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    const c = db();
+    const records = allRecords(c);
+    const collections = storeListCollections(c);
+    const playbooks = storeListPlaybooks(c);
+    c.db.close();
+    const payload = buildPerfectPayload({
+      records,
+      collections,
+      playbooks,
+      evalEntries: loadEvalEntries(),
+      limit,
+      ...(opts.tier !== undefined ? { tier: opts.tier } : {}),
+    });
+    if (opts.format === "json") {
+      out(json(payload));
+      return;
+    }
+    out(formatPerfectHuman(payload));
+  });
 
 program
   .command("taxonomy")

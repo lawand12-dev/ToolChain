@@ -47,7 +47,19 @@ versions:
   scheme: "semver"
   latest_stable: "4.1.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2022-04-07"
+    - major: '2'
+      status: unknown
+      released_at: "2022-10-03"
+    - major: '3'
+      status: unknown
+      released_at: "2023-10-27"
+    - major: '4'
+      status: current
+      released_at: "2024-10-09"
 fit:
   use_when:
     - {"statement": "You need to turn Python/ML logic into a data-driven web app or scenario-comparison tool without a separate frontend stack.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +82,12 @@ evidence:
   - {"id": "ev-001", "claim": "The Avaiga/taipy repository is Apache-2.0 licensed and presents Taipy for data-driven web applications.", "source_url": "https://github.com/Avaiga/taipy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Taipy documentation covers Taipy GUI pages/controls and Taipy Core data nodes and scenarios.", "source_url": "https://docs.taipy.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms taipy latest stable version 4.1.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/taipy/json","source_tier":"tier2_registry_advisory","version_scope":"4.1.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:taipy: versions.tracked_majors (source: https://pypi.org/pypi/taipy/json).'
+    source_url: https://pypi.org/pypi/taipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The boundary between the Apache-2.0 open-source packages and Taipy Enterprise features was not pinned here; verify which edition your app needs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -15,7 +15,7 @@ maintainer:
   url: "https://blacksmith.sh"
 links:
   official_site: "https://blacksmith.sh"
-  documentation: null
+  documentation: https://docs.blacksmith.sh/
   repository: null
   changelog: null
   pricing: "https://blacksmith.sh/pricing"
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:blacksmith: links.documentation (source: https://docs.blacksmith.sh/).'
+    source_url: https://docs.blacksmith.sh/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact per-minute rates by machine type are not pinned here; check the official pricing page."
   - "Supported runner images/labels and compliance certifications are not verified in this entry."
