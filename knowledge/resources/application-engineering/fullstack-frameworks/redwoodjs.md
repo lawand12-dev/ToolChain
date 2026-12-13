@@ -35,7 +35,34 @@ versions:
   scheme: "semver"
   latest_stable: "8.9.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-04-23"
+    - major: '1'
+      status: unknown
+      released_at: "2022-04-04"
+    - major: '2'
+      status: unknown
+      released_at: "2022-06-17"
+    - major: '3'
+      status: unknown
+      released_at: "2022-09-14"
+    - major: '4'
+      status: unknown
+      released_at: "2023-01-30"
+    - major: '5'
+      status: unknown
+      released_at: "2023-04-27"
+    - major: '6'
+      status: unknown
+      released_at: "2023-07-28"
+    - major: '7'
+      status: unknown
+      released_at: "2024-02-20"
+    - major: '8'
+      status: current
+      released_at: "2024-09-04"
 fit:
   use_when:
     - {statement: "You maintain an existing RedwoodJS app built on cells/services/GraphQL and Prisma.", evidence_ids: ["ev-002"]}
@@ -59,6 +86,12 @@ evidence:
   - {id: "ev-001", claim: "RedwoodJS is distributed under the MIT License in the redwoodjs/redwood repository on GitHub.", source_url: "https://github.com/redwoodjs/redwood/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official RedwoodJS quick-start documentation covers creating apps, cells, services, and GraphQL APIs.", source_url: "https://redwoodjs.com/docs/quick-start", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms redwoodjs/redwood latest stable version 8.9.0 (accessed 2026-12-12).","source_url":"https://github.com/redwoodjs/redwood/releases/tag/v8.9.0","source_tier":"tier2_registry_advisory","version_scope":"8.9.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:redwoodjs: versions.tracked_majors (source: https://github.com/redwoodjs/redwood/releases).'
+    source_url: https://github.com/redwoodjs/redwood/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official RedwoodJS releases."
   - "The maintained successor path (RedwoodSDK versus renamed GraphQL line) needs project-specific verification before new adoption."

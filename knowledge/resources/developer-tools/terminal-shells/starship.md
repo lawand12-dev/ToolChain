@@ -40,7 +40,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.28.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-07-15"
+    - major: '1'
+      status: current
+      released_at: "2021-11-09"
 fit:
   use_when:
     - {statement: "You work across several shells/login hosts and want the same informative prompt everywhere from one config.", evidence_ids: ["ev-002"]}
@@ -61,6 +67,12 @@ evidence:
   - {id: "ev-001", claim: "The official starship/starship repository publishes Starship under the ISC licence.", source_url: "https://github.com/starship/starship", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Starship documentation covers init commands per shell and the TOML module configuration format.", source_url: "https://starship.rs/config/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms starship/starship latest stable version 1.28.0 (accessed 2026-12-12).","source_url":"https://github.com/starship/starship/releases/tag/v1.28.0","source_tier":"tier2_registry_advisory","version_scope":"1.28.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:starship: versions.tracked_majors (source: https://github.com/starship/starship/releases).'
+    source_url: https://github.com/starship/starship/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

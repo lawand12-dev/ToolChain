@@ -61,7 +61,25 @@ versions:
   scheme: "semver"
   latest_stable: "2026.11.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2016-10-07"
+    - major: '2022'
+      status: unknown
+      released_at: "2022-06-01"
+    - major: '2023'
+      status: unknown
+      released_at: "2023-01-10"
+    - major: '2024'
+      status: unknown
+      released_at: "2024-01-09"
+    - major: '2025'
+      status: unknown
+      released_at: "2025-01-08"
+    - major: '2026'
+      status: current
+      released_at: "2026-01-22"
 fit:
   use_when:
     - statement: "You want encrypted vault/secrets storage for people and applications (Secrets Manager projects, access policies, CLI/API retrieval) in hosted cloud or self-hosted form."
@@ -118,6 +136,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:bitwarden: versions.tracked_majors (source: https://github.com/bitwarden/server/releases).'
+    source_url: https://github.com/bitwarden/server/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current plan pricing/limits per product (Passwords, Secrets Manager, enterprise) and latest server release are not pinned here; check official Bitwarden pricing/help and bitwarden/server releases."
 spec:

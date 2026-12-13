@@ -1,0 +1,85 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/craft-tracked/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:nmap",
+      "path": "quality-security/appsec-scanning/nmap.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "1999-02-08"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2002-07-31"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2006-01-31"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2009-07-16"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2012-05-21"
+            },
+            {
+              "major": "7",
+              "status": "current",
+              "released_at": "2015-11-19"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://nmap.org/changelog",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://nmap.org/changelog",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 1,
+    "applied_records": 1,
+    "applied_fields": 1,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 1
+  }
+}

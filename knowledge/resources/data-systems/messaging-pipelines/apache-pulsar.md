@@ -43,7 +43,22 @@ versions:
   scheme: semver
   latest_stable: "5.0.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2016-08-31"
+    - major: '2'
+      status: unknown
+      released_at: "2018-10-26"
+    - major: '3'
+      status: unknown
+      released_at: "2023-05-03"
+    - major: '4'
+      status: unknown
+      released_at: "2024-10-21"
+    - major: '5'
+      status: current
+      released_at: "2026-10-05"
 fit:
   use_when:
     - {statement: "You need pub/sub plus queueing semantics with per-message acknowledgement and multi-tenancy.", evidence_ids: ["ev-002"]}
@@ -68,6 +83,12 @@ evidence:
   - {id: ev-001, claim: "Apache Pulsar GitHub repository publishes Pulsar under the Apache License 2.0.", source_url: "https://github.com/apache/pulsar", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Pulsar documentation describes topics, subscriptions, BookKeeper storage, geo-replication, and tiered storage.", source_url: "https://pulsar.apache.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms apache/pulsar latest stable version 5.0.1 (accessed 2026-12-12).","source_url":"https://github.com/apache/pulsar/releases/tag/v5.0.1","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:apache-pulsar: versions.tracked_majors (source: https://github.com/apache/pulsar/releases).'
+    source_url: https://github.com/apache/pulsar/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Pulsar standalone image tags and managed service versions should be confirmed at install time."

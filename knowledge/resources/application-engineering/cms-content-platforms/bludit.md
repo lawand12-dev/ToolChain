@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.22.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-09-14"
+    - major: '1'
+      status: unknown
+      released_at: "2016-01-24"
+    - major: '2'
+      status: unknown
+      released_at: "2017-10-16"
+    - major: '3'
+      status: current
+      released_at: "2018-09-21"
 fit:
   use_when:
     - {statement: "Building lightweight blogs, portfolios, and documentation-style sites that want an admin panel with no database to operate.", evidence_ids: ["ev-002"]}
@@ -59,6 +71,12 @@ evidence:
   - {id: "ev-001", claim: "Bludit is distributed under the MIT License in the bludit/bludit repository on GitHub.", source_url: "https://github.com/bludit/bludit/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Bludit documentation covers installation, themes, plugins, content management, and configuration.", source_url: "https://docs.bludit.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms bludit/bludit latest stable version 3.22.0 (accessed 2026-12-12).","source_url":"https://github.com/bludit/bludit/releases/tag/3.22.0","source_tier":"tier2_registry_advisory","version_scope":"3.22.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:bludit: versions.tracked_majors (source: https://github.com/bludit/bludit/releases).'
+    source_url: https://github.com/bludit/bludit/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Bludit releases."
   - "Bludit plugin ecosystem maintenance per plugin was not pinned here."

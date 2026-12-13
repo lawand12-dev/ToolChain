@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-06-11"
+    - major: '1'
+      status: current
+      released_at: "2020-10-12"
 fit:
   use_when:
     - statement: "A C++/Java/Kotlin codebase wants interprocedural bug-finding (null derefs, leaks, race-prone patterns) beyond compiler warnings."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.3.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:infer: versions.tracked_majors (source: https://github.com/facebook/infer/releases).'
+    source_url: https://github.com/facebook/infer/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Infer version was not pinned in this entry; check GitHub releases before pinning."
   - "Checker/language coverage varies across Infer releases and platforms; verify supported languages for your pinned version."

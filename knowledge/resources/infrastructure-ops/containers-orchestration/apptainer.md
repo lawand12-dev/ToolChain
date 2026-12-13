@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.6.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-12-10"
+    - major: '1'
+      status: current
+      released_at: "2022-03-03"
 fit:
   use_when:
     - statement: "You run containerised HPC/research workloads (MPI, GPU, shared filesystems) on Linux clusters where containers must execute as the invoking user."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.6.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:apptainer: versions.tracked_majors (source: https://github.com/apptainer/apptainer/releases).'
+    source_url: https://github.com/apptainer/apptainer/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Apptainer release number is not pinned here; check apptainer/apptainer releases before pinning on clusters."
 spec:

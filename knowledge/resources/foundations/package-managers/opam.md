@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "opam continues to release versions anchoring the OCaml package ecosystem."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "2.6.1", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.6.1", "lts": null, "tracked_majors": [{major: "1", status: "unknown", released_at: "2013-07-03"}, {major: "2", status: "current", released_at: "2018-09-18"}]}
 fit:
   use_when:
     - statement: "You develop OCaml libraries or applications needing pinned compiler and library versions per project switch."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The ocaml/opam repository LICENSE states opam is distributed under the GNU Lesser General Public License version 2.1 or later.", "source_url": "https://github.com/ocaml/opam", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "opam documentation describes opam as a source-based package manager for OCaml with switch environments for isolated toolchains.", "source_url": "https://opam.ocaml.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.6.1 confirmed via GitHub releases/latest redirects to tag 2.6.1 in official ocaml/opam repo. (accessed 2026-12-12).", "source_url": "https://github.com/ocaml/opam/releases/tag/2.6.1", "source_tier": "tier1_official_primary", "version_scope": "2.6.1", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:opam: versions.tracked_majors (source: https://github.com/ocaml/opam/releases).'
+    source_url: https://github.com/ocaml/opam/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable opam release was not recorded; check opam.ocaml.org before pinning CI images."
   - "Which OCaml compiler version your project pins in its switch was not recorded."

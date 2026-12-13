@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.1.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-10-23"
+    - major: '1'
+      status: unknown
+      released_at: "2021-06-08"
+    - major: '2'
+      status: unknown
+      released_at: "2023-01-31"
+    - major: '3'
+      status: current
+      released_at: "2026-05-28"
 fit:
   use_when:
     - statement: "You already run Grafana/Prometheus/Loki and need cheap, long-retention trace storage queryable by exemplars, trace ID, and TraceQL."
@@ -103,6 +115,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.1.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tempo: versions.tracked_majors (source: https://github.com/grafana/tempo/releases).'
+    source_url: https://github.com/grafana/tempo/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Tempo release number is not pinned in this entry; check grafana/tempo releases before pinning."
 spec:

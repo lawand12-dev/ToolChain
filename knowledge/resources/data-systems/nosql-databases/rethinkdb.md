@@ -42,7 +42,13 @@ versions:
   scheme: semver
   latest_stable: "2.4.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2013-07-02"
+    - major: '2'
+      status: current
+      released_at: "2015-04-14"
 fit:
   use_when:
     - {statement: "Realtime applications needing JSON documents, secondary indexes, and changefeed push updates to subscribed clients.", evidence_ids: ["ev-002"]}
@@ -69,6 +75,12 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms rethinkdb/rethinkdb latest stable version 2.4.4 (accessed 2026-12-12).","source_url":"https://github.com/rethinkdb/rethinkdb/releases/tag/v2.4.4","source_tier":"tier2_registry_advisory","version_scope":"2.4.4","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/rethinkdb/rethinkdb/HEAD/COPYRIGHT", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Licensing section: RethinkDB is licensed under the open-source Apache 2.0 license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/rethinkdb/rethinkdb", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:rethinkdb: versions.tracked_majors (source: https://github.com/rethinkdb/rethinkdb/releases).'
+    source_url: https://github.com/rethinkdb/rethinkdb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."

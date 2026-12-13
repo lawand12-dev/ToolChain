@@ -45,7 +45,310 @@ versions:
   scheme: "semver"
   latest_stable: "101.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2023-09-16"
+    - major: '2'
+      status: unknown
+      released_at: "2023-09-28"
+    - major: '3'
+      status: unknown
+      released_at: "2023-10-05"
+    - major: '4'
+      status: unknown
+      released_at: "2023-10-12"
+    - major: '5'
+      status: unknown
+      released_at: "2023-10-19"
+    - major: '6'
+      status: unknown
+      released_at: "2023-11-02"
+    - major: '7'
+      status: unknown
+      released_at: "2023-11-16"
+    - major: '8'
+      status: unknown
+      released_at: "2023-11-30"
+    - major: '9'
+      status: unknown
+      released_at: "2023-12-07"
+    - major: '10'
+      status: unknown
+      released_at: "2023-12-14"
+    - major: '11'
+      status: unknown
+      released_at: "2023-12-21"
+    - major: '12'
+      status: unknown
+      released_at: "2024-01-11"
+    - major: '13'
+      status: unknown
+      released_at: "2024-01-18"
+    - major: '14'
+      status: unknown
+      released_at: "2024-01-25"
+    - major: '15'
+      status: unknown
+      released_at: "2024-02-01"
+    - major: '16'
+      status: unknown
+      released_at: "2024-02-22"
+    - major: '17'
+      status: unknown
+      released_at: "2024-02-29"
+    - major: '18'
+      status: unknown
+      released_at: "2024-03-14"
+    - major: '19'
+      status: unknown
+      released_at: "2024-03-19"
+    - major: '20'
+      status: unknown
+      released_at: "2024-03-28"
+    - major: '21'
+      status: unknown
+      released_at: "2024-04-11"
+    - major: '22'
+      status: unknown
+      released_at: "2024-04-18"
+    - major: '23'
+      status: unknown
+      released_at: "2024-06-13"
+    - major: '24'
+      status: unknown
+      released_at: "2024-06-20"
+    - major: '25'
+      status: unknown
+      released_at: "2024-06-27"
+    - major: '26'
+      status: unknown
+      released_at: "2024-07-11"
+    - major: '27'
+      status: unknown
+      released_at: "2024-07-18"
+    - major: '28'
+      status: unknown
+      released_at: "2024-08-15"
+    - major: '29'
+      status: unknown
+      released_at: "2024-08-20"
+    - major: '30'
+      status: unknown
+      released_at: "2024-08-29"
+    - major: '31'
+      status: unknown
+      released_at: "2024-09-05"
+    - major: '32'
+      status: unknown
+      released_at: "2024-09-12"
+    - major: '33'
+      status: unknown
+      released_at: "2024-09-19"
+    - major: '34'
+      status: unknown
+      released_at: "2024-10-03"
+    - major: '35'
+      status: unknown
+      released_at: "2024-10-10"
+    - major: '36'
+      status: unknown
+      released_at: "2024-10-17"
+    - major: '37'
+      status: unknown
+      released_at: "2024-10-24"
+    - major: '38'
+      status: unknown
+      released_at: "2024-10-31"
+    - major: '39'
+      status: unknown
+      released_at: "2024-11-07"
+    - major: '40'
+      status: unknown
+      released_at: "2024-11-14"
+    - major: '41'
+      status: unknown
+      released_at: "2024-11-21"
+    - major: '42'
+      status: unknown
+      released_at: "2024-11-28"
+    - major: '43'
+      status: unknown
+      released_at: "2024-12-10"
+    - major: '44'
+      status: unknown
+      released_at: "2024-12-19"
+    - major: '45'
+      status: unknown
+      released_at: "2025-01-08"
+    - major: '46'
+      status: unknown
+      released_at: "2025-01-16"
+    - major: '47'
+      status: unknown
+      released_at: "2025-01-23"
+    - major: '48'
+      status: unknown
+      released_at: "2025-01-27"
+    - major: '49'
+      status: unknown
+      released_at: "2025-01-30"
+    - major: '50'
+      status: unknown
+      released_at: "2025-02-06"
+    - major: '51'
+      status: unknown
+      released_at: "2025-02-10"
+    - major: '52'
+      status: unknown
+      released_at: "2025-02-20"
+    - major: '53'
+      status: unknown
+      released_at: "2025-03-06"
+    - major: '54'
+      status: unknown
+      released_at: "2025-03-13"
+    - major: '55'
+      status: unknown
+      released_at: "2025-03-20"
+    - major: '56'
+      status: unknown
+      released_at: "2025-04-15"
+    - major: '57'
+      status: unknown
+      released_at: "2025-04-24"
+    - major: '58'
+      status: unknown
+      released_at: "2025-05-08"
+    - major: '59'
+      status: unknown
+      released_at: "2025-05-12"
+    - major: '60'
+      status: unknown
+      released_at: "2025-06-05"
+    - major: '61'
+      status: unknown
+      released_at: "2025-06-12"
+    - major: '62'
+      status: unknown
+      released_at: "2025-07-03"
+    - major: '63'
+      status: unknown
+      released_at: "2025-07-17"
+    - major: '64'
+      status: unknown
+      released_at: "2025-07-24"
+    - major: '65'
+      status: unknown
+      released_at: "2025-07-31"
+    - major: '66'
+      status: unknown
+      released_at: "2025-08-05"
+    - major: '67'
+      status: unknown
+      released_at: "2025-09-04"
+    - major: '68'
+      status: unknown
+      released_at: "2025-09-10"
+    - major: '69'
+      status: unknown
+      released_at: "2025-09-25"
+    - major: '70'
+      status: unknown
+      released_at: "2025-10-07"
+    - major: '71'
+      status: unknown
+      released_at: "2025-10-27"
+    - major: '72'
+      status: unknown
+      released_at: "2025-11-21"
+    - major: '73'
+      status: unknown
+      released_at: "2025-12-11"
+    - major: '74'
+      status: unknown
+      released_at: "2025-12-18"
+    - major: '75'
+      status: unknown
+      released_at: "2026-01-08"
+    - major: '76'
+      status: unknown
+      released_at: "2026-01-15"
+    - major: '77'
+      status: unknown
+      released_at: "2026-01-22"
+    - major: '78'
+      status: unknown
+      released_at: "2026-01-29"
+    - major: '79'
+      status: unknown
+      released_at: "2026-02-12"
+    - major: '80'
+      status: unknown
+      released_at: "2026-02-26"
+    - major: '81'
+      status: unknown
+      released_at: "2026-03-05"
+    - major: '82'
+      status: unknown
+      released_at: "2026-03-09"
+    - major: '83'
+      status: unknown
+      released_at: "2026-03-26"
+    - major: '84'
+      status: unknown
+      released_at: "2026-04-16"
+    - major: '85'
+      status: unknown
+      released_at: "2026-04-30"
+    - major: '86'
+      status: unknown
+      released_at: "2026-05-10"
+    - major: '87'
+      status: unknown
+      released_at: "2026-05-14"
+    - major: '88'
+      status: unknown
+      released_at: "2026-06-04"
+    - major: '89'
+      status: unknown
+      released_at: "2026-06-11"
+    - major: '90'
+      status: unknown
+      released_at: "2026-07-02"
+    - major: '91'
+      status: unknown
+      released_at: "2026-07-06"
+    - major: '92'
+      status: unknown
+      released_at: "2026-07-31"
+    - major: '93'
+      status: unknown
+      released_at: "2026-09-10"
+    - major: '94'
+      status: unknown
+      released_at: "2026-09-17"
+    - major: '95'
+      status: unknown
+      released_at: "2026-10-01"
+    - major: '96'
+      status: unknown
+      released_at: "2026-10-08"
+    - major: '97'
+      status: unknown
+      released_at: "2026-10-15"
+    - major: '98'
+      status: unknown
+      released_at: "2026-11-05"
+    - major: '99'
+      status: unknown
+      released_at: "2026-11-12"
+    - major: '100'
+      status: unknown
+      released_at: "2026-12-03"
+    - major: '101'
+      status: current
+      released_at: "2026-12-10"
 fit:
   use_when:
     - statement: "A release process needs licence-copyright inventory, dependency analysis, vulnerability advisories, and policy evaluations in one report pipeline."
@@ -96,6 +399,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "101.0.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:oss-review-toolkit: versions.tracked_majors (source: https://github.com/oss-review-toolkit/ort/releases).'
+    source_url: https://github.com/oss-review-toolkit/ort/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable ORT version was not pinned in this entry; check GitHub releases before pinning."
   - "Analyser/package-manager support and advisor services vary by release; verify per ecosystem."

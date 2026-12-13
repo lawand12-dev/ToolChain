@@ -42,7 +42,22 @@ versions:
   scheme: semver
   latest_stable: "8.2.0.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: unknown
+      released_at: "2022-04-05"
+    - major: '5'
+      status: unknown
+      released_at: "2022-03-31"
+    - major: '6'
+      status: unknown
+      released_at: "2022-04-27"
+    - major: '7'
+      status: unknown
+      released_at: "2023-11-15"
+    - major: '8'
+      status: current
+      released_at: "2025-01-23"
 fit:
   use_when:
     - {statement: "Applications need sub-millisecond key-value reads and writes replicated across a cluster with predictable latency.", evidence_ids: ["ev-002"]}
@@ -67,6 +82,12 @@ evidence:
   - {id: ev-001, claim: "Aerospike server GitHub repository publishes the server under the AGPL-3.0 license for the community edition.", source_url: "https://github.com/aerospike/aerospike-server", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Aerospike documentation covers clusters, namespaces, indexes, replication, and client APIs.", source_url: "https://aerospike.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms aerospike/aerospike-server latest stable version 8.2.0.1 (accessed 2026-12-12).","source_url":"https://github.com/aerospike/aerospike-server/releases/tag/8.2.0.1","source_tier":"tier2_registry_advisory","version_scope":"8.2.0.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:aerospike: versions.tracked_majors (source: https://github.com/aerospike/aerospike-server/releases).'
+    source_url: https://github.com/aerospike/aerospike-server/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Aerospike enterprise feature boundaries and managed pricing were not verified in this record."

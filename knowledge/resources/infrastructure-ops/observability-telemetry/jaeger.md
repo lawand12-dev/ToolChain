@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.23.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-07-01"
+    - major: '1'
+      status: unknown
+      released_at: "2017-12-06"
+    - major: '2'
+      status: current
+      released_at: "2026-01-02"
 fit:
   use_when:
     - statement: "You instrument services with OpenTelemetry and need span storage, trace search, and latency/dependency visualisation."
@@ -89,6 +98,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.23.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:jaeger: versions.tracked_majors (source: https://github.com/jaegertracing/jaeger/releases).'
+    source_url: https://github.com/jaegertracing/jaeger/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Jaeger release number (including the v1-to-v2 transition state) is not pinned in this entry; check jaegertracing/jaeger releases."
 spec:

@@ -44,7 +44,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.36"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2020-03-26"
 fit:
   use_when:
     - statement: "You want upstream Kubernetes as a single snap install on Ubuntu workstations, appliances, or edge devices with opinionated addons."
@@ -95,6 +98,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.36"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:microk8s: versions.tracked_majors (source: https://github.com/canonical/microk8s/releases).'
+    source_url: https://github.com/canonical/microk8s/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current snap channel/Kubernetes version mapping is not pinned here; check official MicroK8s docs and snap channels before pinning."
 spec:

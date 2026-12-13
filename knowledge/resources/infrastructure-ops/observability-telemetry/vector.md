@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.63.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-07-02"
 fit:
   use_when:
     - statement: "You need one high-performance agent/aggregator pipeline for logs/metrics/traces with typed transforms (VRL), schema enforcement, and many cloud/store sinks."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.63.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:vector: versions.tracked_majors (source: https://github.com/vectordotdev/vector/releases).'
+    source_url: https://github.com/vectordotdev/vector/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Vector release and per-source/sink support status are not pinned here; check vectordotdev/vector releases/docs and pin Vector versions per fleet."
 spec:

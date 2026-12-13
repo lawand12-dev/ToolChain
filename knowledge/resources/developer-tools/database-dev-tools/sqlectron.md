@@ -40,7 +40,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.39.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-11-10"
+    - major: '1'
+      status: current
+      released_at: "2015-12-02"
 fit:
   use_when:
     - {statement: "You query several database engines from one free desktop client on Linux, macOS, or Windows.", evidence_ids: ["ev-002"]}
@@ -61,6 +67,12 @@ evidence:
   - {id: "ev-001", claim: "The official sqlectron/sqlectron-gui repository describes Sqlectron GUI as an Electron SQL client published under MIT licence terms.", source_url: "https://github.com/sqlectron/sqlectron-gui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Sqlectron site documents a cross-platform SQL client for multiple database engines.", source_url: "https://sqlectron.github.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms sqlectron/sqlectron-gui latest stable version 1.39.0 (accessed 2026-12-12).","source_url":"https://github.com/sqlectron/sqlectron-gui/releases/tag/v1.39.0","source_tier":"tier2_registry_advisory","version_scope":"1.39.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sqlectron: versions.tracked_majors (source: https://github.com/sqlectron/sqlectron-gui/releases).'
+    source_url: https://github.com/sqlectron/sqlectron-gui/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Connector support varies by database engine version; test your target engine and auth method before standardising."

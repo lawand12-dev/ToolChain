@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Native compiler plus bytecode interpreter; opam manages switches and packages.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "5.5.2", lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "5.5.2", lts: null, tracked_majors: [{major: "4", status: "current", released_at: "2018-06-12"}, {major: "5", status: "unknown", released_at: "2022-12-16"}]}
 fit:
   use_when:
     - statement: You build parsers, compilers, static analysis, or type-heavy domain logic and want ML inference with native speed.
@@ -45,6 +45,12 @@ evidence:
   - {id: ev-001, claim: 'The ocaml/ocaml LICENSE states the OCaml compiler and standard library are distributed under the GNU LGPL 2.1 or later, with an exception for linking.', source_url: 'https://github.com/ocaml/ocaml/blob/trunk/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Official OCaml documentation describes OCaml as a functional language with type inference, objects, and a native-code compiler.', source_url: 'https://ocaml.org/docs/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
   - {"id":"ev-003","claim":"GitHub latest release confirms ocaml/ocaml latest stable version 5.5.2 (accessed 2026-12-12).","source_url":"https://github.com/ocaml/ocaml/releases/tag/5.5.2","source_tier":"tier2_registry_advisory","version_scope":"5.5.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ocaml: versions.tracked_majors (source: https://github.com/ocaml/ocaml/releases).'
+    source_url: https://github.com/ocaml/ocaml/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - The exact SPDX expression for OCaml's LGPL plus linking exception was not recorded; read the LICENSE exception text before redistribution.
   - The exact latest stable OCaml minor release was not recorded; check ocaml.org/releases before pinning.

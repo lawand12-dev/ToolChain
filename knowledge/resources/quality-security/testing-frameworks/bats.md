@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.14.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2018-06-08"
 fit:
   use_when:
     - statement: "Shell/Bash scripts and installers need regression tests with setup/teardown and TAP output in CI."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.14.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:bats: versions.tracked_majors (source: https://github.com/bats-core/bats-core/releases).'
+    source_url: https://github.com/bats-core/bats-core/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Bats version was not pinned in this entry; check GitHub releases before pinning."
   - "Helper libraries (bats-support, bats-assert, bats-file) are separate projects; verify their pinned versions."

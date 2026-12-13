@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Default JS engine in React Native; compiles JavaScript to bytecode ahead of time for mobile CPUs."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "0.13.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.13.0", "lts": null, "tracked_majors": [{major: "0", status: "current", released_at: "2019-07-06"}]}
 fit:
   use_when:
     - statement: "You ship React Native apps and want faster startup and lower memory on mid-range Android devices than a JIT engine provides."
@@ -48,6 +48,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:hermes: versions.latest_stable (source: https://github.com/meta/hermes/releases/tag/v0.13.0).'
     source_url: https://github.com/meta/hermes/releases/tag/v0.13.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hermes: versions.tracked_majors (source: https://github.com/facebook/hermes/releases).'
+    source_url: https://github.com/facebook/hermes/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

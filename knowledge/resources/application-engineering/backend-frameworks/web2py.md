@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "3.1.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2020-03-21"
+    - major: '3'
+      status: current
+      released_at: "2025-12-22"
 fit:
   use_when:
     - {statement: "You maintain or extend a database-driven web2py application with its DAL, templates, and admin interface.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "The web2py/web2py repository distributes web2py under LGPL-3.0-only terms and notes support for Python 3.9+.", source_url: "https://github.com/web2py/web2py", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official web2py site and book present web2py as a full-stack framework for secure database-driven Python web applications.", source_url: "https://www.web2py.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms web2py/web2py latest stable version 3.1.1 (accessed 2026-12-12).","source_url":"https://github.com/web2py/web2py/releases/tag/v3.1.1","source_tier":"tier2_registry_advisory","version_scope":"3.1.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:web2py: versions.tracked_majors (source: https://github.com/web2py/web2py/releases).'
+    source_url: https://github.com/web2py/web2py/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable web2py version was not pinned in this revision; check official web2py releases."
   - "Exact PyDAL release paired with a given web2py version was not pinned; check the bundled submodule."

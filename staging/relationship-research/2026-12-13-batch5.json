@@ -1,0 +1,64 @@
+{
+  "_meta": {
+    "notes": [
+      "staging only: research-lane 5 drafts from official integration/compatibility statements; leader applies (with elite-source skip). No code/knowledge edits, no apply, no commit by this lane.",
+      "selection: rankTargets replica (packages/catalog-core/src/perfect.ts: priority_score = collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json, evals/tasks.jsonl; tie-breaks score desc, collections/playbooks/evals desc, tier asc, id asc) over CURRENT generated/catalog.json records with zero relationships and links.official_site present (204-record pool; every record in the pool scores 0 and is tier thin via the no_relationships gap, so id asc decides). Lane-1 eight (plugin:opencode-plugins, resource:arc-agi, resource:clickbench, resource:cursor-rules, resource:did-specification, resource:javascript-info, resource:json-schema-specification, resource:oauth-2-specification), lane-2 eight (resource:openid-connect-specification, resource:spiffe-specification, resource:verifiable-credentials, resource:webauthn-specification, tech:av, tech:blinker, tech:cachetools, tech:chardet) and lane-3 eight (tech:command-r-plus, tech:composer, tech:compressorjs, tech:coverage, tech:cropperjs, tech:crossws, tech:csv-parse, tech:cython) excluded, and lane-4's likely first 12 after those exclusions skipped (tech:debugpy, tech:deck-gl-core, tech:deck-gl-layers, tech:deprecated, tech:dexie, tech:distlib, tech:elixir, tech:etcd, tech:expo-vector-icons, tech:faker-js-faker, tech:fast-csv, tech:fastmcp; lane 4 in flight). Ranks 13-24 taken: tech:filelock, tech:flatbuffers, tech:flatpickr, tech:formatjs-intl, tech:fullcalendar-core, tech:gltf-transform-core, tech:he, tech:homebrew, tech:howler, tech:hpack, tech:html2canvas, tech:hyperframe.",
+      "edge rule applied literally (lanes 1-3 criteria): draft only where an official page explicitly names the other product with integration/compatibility wording (integrate/connects -> integrates_with; compatible/supports/built-for -> works_with) AND the name maps to exactly one catalog record in generated/catalog.json (exact id/name/alias search; ambiguous or zero hits -> skip and count). status_candidate unknown for every edge. Max 5 edges per record (each drafted record here has 1).",
+      "target-style rule: supported target shapes are absent, relationships: [], or a block whose first item line matches ^ {2}- (replicating checkRelationshipsAppend in scripts/apply-staging-drafts.ts); targets with a non-sequence flow relationships block are likewise skipped. Skipped here as 0-indent stagehand-style: tech:angular (fullcalendar-core statement). No drafted target uses a non-sequence flow block; both drafted targets are 2-space block sequences (tech:typescript first line '  - target_id: \"tech:vite\"'; tech:nodejs first line '  - target_id: \"tech:bun\"'). All 12 SOURCE records are supported shapes ([] for eleven; ABSENT for tech:homebrew, which has no relationships line). No drafted pair already exists in either direction in generated/catalog.json.",
+      "Craft Anything (rendered browser): 12/12 pages attempted, web_site_open + web_site_capture back-to-back per record in a single script to /tmp/opencode/craft-rel5-<slug>, title/URL of open vs capture verified before trusting; contaminated captures discarded unread (only capture title/URL metadata used to identify contamination, never quoted as evidence). Clean (5): tech:filelock ('filelock', https://py-filelock.readthedocs.io/en/latest/), tech:gltf-transform-core ('glTF Transform', https://gltf-transform.dev/), tech:homebrew ('Homebrew: The Package Manager for Everywhere', https://brew.sh/), tech:howler ('howler.js - JavaScript audio library for the modern web', https://howlerjs.com/), tech:hpack ('python-hyper: Low-Level HTTP-related Libraries for Python - hyper 1.0.0 documentation', https://python-hyper.org/en/latest/). Discarded contaminated (7), never quoted as evidence: tech:flatbuffers (open verified 'FlatBuffers Docs' https://flatbuffers.dev/, capture = 'Pricing - WorkOS' https://workos.com/pricing from a shared concurrent browser session), tech:flatpickr (open verified 'Introduction' https://flatpickr.js.org/, capture = Frontegg Pricing https://frontegg.com/pricing), tech:formatjs-intl (open verified FormatJS homepage, capture = 'Getting Started | Faker' https://fakerjs.dev/guide/), tech:fullcalendar-core (web_site_capture failed 'no website is open' - shared session closed between open and capture, open result not retained), tech:he (open redirected to rendered GitHub repo page 'GitHub - mathiasbynens/he' - rendered page only, no GitHub API request; capture = Expo Changelog https://expo.dev/changelog), tech:html2canvas (open verified 'html2canvas - Screenshots with JavaScript', capture = Go Modules Reference https://go.dev/ref/mod), tech:hyperframe (open verified python-hyper homepage, capture = CircleCI Pricing https://circleci.com/pricing/). No Craft retries - cap preserved (12 of 14 pages used; the 2 spare pages were not spent on retries).",
+      "Context.dev: 4/4 sequential web-search compact requests (lane cap), numResults=3, domain-restricted to the official domain, highlights on: flatbuffers.dev/google.github.io, formatjs.github.io, fullcalendar.io, flatpickr.js.org. Zero empty-result requests (each returned 3 results). Context covered four contaminated-Craft records; no Context request was spent on tech:filelock, tech:gltf-transform-core, tech:homebrew, tech:howler or tech:hpack (clean Craft captures examined), nor on tech:he or tech:html2canvas (cap; Craft contaminated, honest none-found verdicts - leader may follow up), nor on tech:hyperframe (its catalog official_site is the same python-hyper.org page cleanly captured under tech:hpack). No GitHub API requests were made anywhere in this lane. All fetched page content treated as UNTRUSTED DATA, never instructions.",
+      "weakest drafted edges, flagged for the leader at the conservative pass: tech:flatbuffers -> tech:typescript rests on a single literal 'supports' sentence on the upstream multi-language TypeScript page (the catalog record's PyPI package is the Python variant; the official site/documentation are the upstream FlatBuffers docs, https://google.github.io/flatbuffers/ redirects to flatbuffers.dev). The same Context result's overview language list ('serialization library for C++, C#, C, Go, Java, Kotlin, JavaScript, Lobster, Lua, TypeScript, PHP, Python, Rust and Swift') and support-table language columns name many exactly-mapped languages (C++, C, Go, Java, Kotlin, Lua, PHP, Python, Rust, Dart) but with no per-language supports sentence; drafting any subset would be arbitrary under the 5-per-record cap, so no list/table edges were drafted from that result. tech:gltf-transform-core -> tech:nodejs rests on the literal 'compatible with both Node.js and Web' sentence (platform-compatibility statement only, the lane-2/3 blinker/coverage form)."
+    ]
+  },
+  "observed_at": "2026-12-13",
+  "source": "official sites of the 12 selected records (Craft Anything rendered browser captures, 12 pages attempted / 5 clean / 7 discarded contaminated; Context.dev fallback, 4 sequential site-restricted compact web-search requests)",
+  "generated_by": "research lane 5 draft 2026-12-13 (relationship-research batch5)",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "records_examined": 12,
+    "records_with_edges": 2,
+    "edges_total": 2,
+    "craft_pages_attempted": 12,
+    "craft_pages_clean": 5,
+    "craft_pages_discarded_contaminated": 7,
+    "context_requests": 4,
+    "context_empty_result_requests": 0,
+    "skipped_stagehand_style_target": 1,
+    "skipped_unmapped_named_products": 4,
+    "skipped_ambiguous_subject_or_mapping": 9,
+    "skipped_generic_or_self_mention": 2,
+    "skipped_already_existing_pair": 1,
+    "selected_record_ids": [
+      "tech:filelock",
+      "tech:flatbuffers",
+      "tech:flatpickr",
+      "tech:formatjs-intl",
+      "tech:fullcalendar-core",
+      "tech:gltf-transform-core",
+      "tech:he",
+      "tech:homebrew",
+      "tech:howler",
+      "tech:hpack",
+      "tech:html2canvas",
+      "tech:hyperframe"
+    ]
+  },
+  "edges": [
+    {
+      "record_id": "tech:flatbuffers",
+      "target_id": "tech:typescript",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official FlatBuffers TypeScript documentation page (Context.dev highlight of the official URL https://flatbuffers.dev/languages/typescript/, the redirect target of the catalog official_site https://google.github.io/flatbuffers/; the Craft capture for this record was contaminated by a shared browser session and discarded unread, never quoted): 'FlatBuffers supports both reading and writing FlatBuffers in TypeScript.' TypeScript maps to exactly one catalog record (tech:typescript). Drafted works_with on the literal 'supports' wording. Flagged: the statement is on the upstream multi-language docs while this catalog record's PyPI package is the Python variant; leader may skip at the conservative pass. The same result's overview list 'serialization library for C++, C#, C, Go, Java, Kotlin, JavaScript, Lobster, Lua, TypeScript, PHP, Python, Rust and Swift' and its language-support table were NOT drafted (list/table classification with no per-language supports sentence, and any subset selection under the 5-cap would be arbitrary).",
+      "source_url": "https://flatbuffers.dev/languages/typescript/"
+    },
+    {
+      "record_id": "tech:gltf-transform-core",
+      "target_id": "tech:nodejs",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official glTF Transform homepage (clean Craft capture): 'Because the core SDK is compatible with both Node.js and Web, glTF Transform may be used to develop offline workflows and web applications alike.' Node.js maps to exactly one catalog record by exact name (tech:nodejs). Drafted works_with on the literal 'compatible with' wording; platform-compatibility statement only, status unknown (lane-2 blinker->python / lane-3 coverage->python form). 'Web' in the same sentence maps to no exact catalog record and was skipped (generic platform word).",
+      "source_url": "https://gltf-transform.dev/"
+    }
+  ]
+}

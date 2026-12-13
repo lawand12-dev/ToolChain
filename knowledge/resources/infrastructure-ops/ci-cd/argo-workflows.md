@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "4.1.7"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2020-07-02"
+    - major: '3'
+      status: unknown
+      released_at: "2021-03-30"
+    - major: '4'
+      status: current
+      released_at: "2026-02-04"
 fit:
   use_when:
     - statement: "You run data/ML/batch pipelines on Kubernetes and want DAG retries, artifacts, cron schedules, and a visual execution UI."
@@ -96,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.1.7"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:argo-workflows: versions.tracked_majors (source: https://github.com/argoproj/argo-workflows/releases).'
+    source_url: https://github.com/argoproj/argo-workflows/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Argo Workflows release number is not pinned in this entry; check argoproj/argo-workflows releases before pinning."
 spec:

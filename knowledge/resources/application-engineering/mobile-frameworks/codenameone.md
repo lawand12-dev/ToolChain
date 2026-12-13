@@ -21,6 +21,22 @@ pricing:
   summary: "Open-source framework under GPLv2 with classpath exception; paid plans add build and support features, with current prices not verified here."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: '$0: 100 build credits/month (8 per iOS cloud build), 4 MB user JAR limit, JavaScript cloud/local web builds; framework GPLv2 classpath exception, no royalties'
+    - name: Basic
+      price_usd_month: 25
+      summary: '$25/month billed annually ($300/year; annual prices are monthly equivalents): unlimited build credits, native sources, 50 MB JAR, 5,000 pushes/mo, 5 automated submissions/mo'
+    - name: Pro
+      price_usd_month: 85
+      summary: '$85/month billed annually ($1,020/year): everything in Basic plus concurrent builds, Crash Protection to GitHub Issues, 1M pushes/mo, email support'
+    - name: Enterprise
+      price_usd_month: 450
+      summary: '$450/month billed annually ($5,400/year): everything in Pro plus high-priority builds/CI, on-device tests, 10M pushes/mo, phone support, annual invoicing'
+    - name: Corporate
+      price_usd_month: null
+      summary: 'Starts at $25,000 USD/year scoped per deployment: private/on-prem Codename One cloud, dedicated isolated stack; talk to us in site chat (annual figure, no monthly price extracted)'
 platforms: ["ios", "android", "linux", "macos", "windows"]
 languages: ["Java"]
 software_status:
@@ -76,6 +92,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:codenameone: versions.tracked_majors (source: https://github.com/codenameone/CodenameOne/releases).'
     source_url: https://github.com/codenameone/CodenameOne/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:codenameone: pricing.tiers (source: https://www.codenameone.com/pricing.html).'
+    source_url: https://www.codenameone.com/pricing.html
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

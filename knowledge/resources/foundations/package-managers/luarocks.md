@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "LuaRocks continues to release versions for Lua 5.x module packaging."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "3.13.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "3.13.0", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2025-06-27"}, {major: "1", status: "unknown", released_at: "2025-06-27"}, {major: "2", status: "unknown", released_at: "2025-06-27"}, {major: "3", status: "current", released_at: "2025-06-27"}]}
 fit:
   use_when:
     - statement: "You distribute or install Lua modules (including C extensions) with reproducible rockspec versions."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The luarocks/luarocks repository LICENSE states LuaRocks is distributed under the MIT license.", "source_url": "https://github.com/luarocks/luarocks", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LuaRocks presents itself as the package manager for Lua modules, installing rocks with versioned dependencies.", "source_url": "https://luarocks.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 3.13.0 confirmed via Official GitHub luarocks/luarocks release 'LuaRocks 3.13.0' (2026-01-28). (accessed 2026-12-12).", "source_url": "https://github.com/luarocks/luarocks/releases/tag/v3.13.0", "source_tier": "tier1_official_primary", "version_scope": "3.13.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:luarocks: versions.tracked_majors (source: https://github.com/luarocks/luarocks/releases).'
+    source_url: https://github.com/luarocks/luarocks/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable LuaRocks release was not recorded; check luarocks.org before pinning."
   - "Which Lua version (5.1 to 5.4 or LuaJIT) your rocks target was not recorded."

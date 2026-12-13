@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "gunicorn", github_repo: "benoitc/gunicorn"}
 links:
   official_site: "https://gunicorn.org"
-  documentation: null
+  documentation: https://gunicorn.org/quickstart/
   repository: "https://github.com/benoitc/gunicorn"
   changelog: null
   pricing: null
@@ -152,6 +152,12 @@ evidence:
   - id: ev-014
     claim: 'Staging draft evidence: relationship requires tech:httpx for tech:gunicorn: PyPI requires_dist of gunicorn@27.0.1: httpx[http2]>=0.23.0; extra == "testing" (source: https://pypi.org/pypi/gunicorn/json).'
     source_url: https://pypi.org/pypi/gunicorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: registry draft applied to tech:gunicorn: links.documentation (source: https://gunicorn.org/quickstart/).'
+    source_url: https://gunicorn.org/quickstart/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

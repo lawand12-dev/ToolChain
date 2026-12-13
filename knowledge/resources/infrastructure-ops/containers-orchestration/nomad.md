@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.1.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-08-22"
+    - major: '1'
+      status: unknown
+      released_at: "2020-12-08"
+    - major: '2'
+      status: current
+      released_at: "2026-04-21"
 fit:
   use_when:
     - statement: "You need a simpler multi-harness scheduler for containers, binaries, and batch jobs across on-prem or cloud hosts, integrated with Consul/Vault."
@@ -96,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.1.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:nomad: versions.tracked_majors (source: https://github.com/hashicorp/nomad/releases).'
+    source_url: https://github.com/hashicorp/nomad/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Whether a specific embedded/hosted use falls outside the BUSL Additional Use Grant requires legal review of the exact LICENSE text."
   - "Latest stable Nomad release number is not pinned in this entry; check hashicorp/nomad releases."

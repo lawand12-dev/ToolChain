@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.11.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2017-04-10"
 fit:
   use_when:
     - statement: "Teams running parallel Selenium/WebDriver suites locally or in CI without operating a full Selenium Grid."
@@ -59,6 +62,12 @@ evidence:
   - {"id": "ev-001", "claim": "Selenoid is released on GitHub under the Apache-2.0 license.", "source_url": "https://github.com/aerokube/selenoid", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Selenoid documentation describes Docker-based browser launching, sessions, configuration, and video recording.", "source_url": "https://aerokube.com/selenoid/latest/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms aerokube/selenoid latest stable version 1.11.3 (accessed 2026-12-12).","source_url":"https://github.com/aerokube/selenoid/releases/tag/1.11.3","source_tier":"tier2_registry_advisory","version_scope":"1.11.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:selenoid: versions.tracked_majors (source: https://github.com/aerokube/selenoid/releases).'
+    source_url: https://github.com/aerokube/selenoid/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Selenoid version was not pinned in this entry; check GitHub releases before pinning."
   - "Supported browser image tags and Docker versions vary by release; pin hub and browser images together."

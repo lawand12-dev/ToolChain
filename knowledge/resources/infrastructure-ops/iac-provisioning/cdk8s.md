@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "2.70.131"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-02-12"
 fit:
   use_when:
     - statement: "Your team writes Kubernetes apps in TypeScript (or Python/Go/Java) and wants typed constructs, imports of CRDs/APIs, and unit tests synthesising manifests instead of string-heavy YAML/Helm templating."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "2.70.131"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cdk8s: versions.tracked_majors (source: https://github.com/cdk8s-team/cdk8s/releases).'
+    source_url: https://github.com/cdk8s-team/cdk8s/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable CDK8s release and supported Kubernetes API versions are not pinned here; check cdk8s-team/cdk8s releases and pin construct/library versions per repo."
 spec:

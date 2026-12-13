@@ -1,0 +1,175 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/pricing13-final.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:nhost",
+      "path": "infrastructure-ops/cloud-hosting/nhost.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Starter",
+              "price_usd_month": 0,
+              "summary": "$0/month: limit of 1 project (paused after 1 week inactivity); 1 GB database, 1 GB storage, 5 GB egress, functions, realtime APIs, IaC, community support"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": 25,
+              "summary": "From $25/month: everything in Starter plus 10 GB database, 50 GB storage/egress, automated backups, point-in-time recovery, email support; $15 compute credits incl."
+            },
+            {
+              "name": "Team",
+              "price_usd_month": 599,
+              "summary": "From $599/month: everything in Pro plus SOC 2 Type II, email support SLA, dedicated Discord, external databases, advanced GraphQL; $15 compute credits incl."
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom/contact us: everything in Team plus SLAs, dedicated technical account manager, dedicated clusters (add-on); no fixed price extracted"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://nhost.io/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://nhost.io/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:codenameone",
+      "path": "application-engineering/mobile-frameworks/codenameone.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "$0: 100 build credits/month (8 per iOS cloud build), 4 MB user JAR limit, JavaScript cloud/local web builds; framework GPLv2 classpath exception, no royalties"
+            },
+            {
+              "name": "Basic",
+              "price_usd_month": 25,
+              "summary": "$25/month billed annually ($300/year; annual prices are monthly equivalents): unlimited build credits, native sources, 50 MB JAR, 5,000 pushes/mo, 5 automated submissions/mo"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": 85,
+              "summary": "$85/month billed annually ($1,020/year): everything in Basic plus concurrent builds, Crash Protection to GitHub Issues, 1M pushes/mo, email support"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": 450,
+              "summary": "$450/month billed annually ($5,400/year): everything in Pro plus high-priority builds/CI, on-device tests, 10M pushes/mo, phone support, annual invoicing"
+            },
+            {
+              "name": "Corporate",
+              "price_usd_month": null,
+              "summary": "Starts at $25,000 USD/year scoped per deployment: private/on-prem Codename One cloud, dedicated isolated stack; talk to us in site chat (annual figure, no monthly price extracted)"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://www.codenameone.com/pricing.html",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://www.codenameone.com/pricing.html",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:circleci",
+      "path": "infrastructure-ops/ci-cd/circleci.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "$0/month, no credit card: up to 6,000 build minutes (small Docker), up to 5 active users/month, 30x concurrency; 30,000 free credits/month in plan comparison"
+            },
+            {
+              "name": "Performance",
+              "price_usd_month": 15,
+              "summary": "Starting at $15/month, pay only for what you use (credits): 30,000 credits included free, 5 active users, add users $15/mo, 80x concurrency; larger resources"
+            },
+            {
+              "name": "Scale",
+              "price_usd_month": null,
+              "summary": "Custom/billed annually, book a demo: customizable plans, enterprise controls, largest resource classes incl. GPU, optional 24/7 support; no monthly figure extracted"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://circleci.com/pricing/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://circleci.com/pricing/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 3,
+    "applied_records": 3,
+    "applied_fields": 3,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 3
+  }
+}

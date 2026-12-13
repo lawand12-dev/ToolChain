@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Parcel 2 is the current line; config-free by default with a plugin system.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "1.12.5", lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "1.12.5", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2021-10-13"}]}
 fit:
   use_when:
     - statement: You want zero-config bundling of HTML/JS/CSS apps and prototypes without writing webpack/Vite configuration.
@@ -223,6 +223,12 @@ evidence:
   - id: ev-021
     claim: 'Staging draft evidence: relationship requires tech:ws for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: ws ^5.1.1 (source: https://registry.npmjs.org/parcel-bundler).'
     source_url: https://registry.npmjs.org/parcel-bundler
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: registry draft applied to tech:parcel: versions.tracked_majors (source: https://github.com/parcel-bundler/parcel/releases).'
+    source_url: https://github.com/parcel-bundler/parcel/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "3.3.7"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2022-02-06"
 fit:
   use_when:
     - statement: "Authorised DAST audits of web applications you own or are contracted to assess, including staging environments, looking for injection and file-inclusion flaws."
@@ -59,6 +62,12 @@ evidence:
   - {id: "ev-001", claim: "Wapiti is released under the GNU General Public License version 2 (official site and LICENSE file in the official repository).", source_url: "https://wapiti-scanner.github.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Wapiti documentation describes it as a free and open-source web application vulnerability scanner (DAST) auditing for flaws including XSS, SQL/XPath injection, file inclusion, command execution, and XXE.", source_url: "https://wapiti-scanner.github.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms wapiti-scanner/wapiti latest stable version 3.3.7 (accessed 2026-12-12).","source_url":"https://github.com/wapiti-scanner/wapiti/releases/tag/3.3.7","source_tier":"tier2_registry_advisory","version_scope":"3.3.7","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:wapiti: versions.tracked_majors (source: https://github.com/wapiti-scanner/wapiti/releases).'
+    source_url: https://github.com/wapiti-scanner/wapiti/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Wapiti version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Attack-module coverage, crawl behaviour, and CLI flags change between releases; verify options for the pinned version before an engagement."

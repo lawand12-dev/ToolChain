@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.11.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-02-01"
+    - major: '1'
+      status: current
+      released_at: "2021-05-20"
 fit:
   use_when:
     - statement: "You deploy to Kubernetes and need canary/blue-green releases with automated metric analysis and automatic promotion or rollback per step."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.11.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:argo-rollouts: versions.tracked_majors (source: https://github.com/argoproj/argo-rollouts/releases).'
+    source_url: https://github.com/argoproj/argo-rollouts/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Argo Rollouts release number is not pinned here; check argoproj/argo-rollouts releases before pinning controller images."
 spec:

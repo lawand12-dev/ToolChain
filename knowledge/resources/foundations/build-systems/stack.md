@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Stack reads stack.yaml snapshots (LTS/Nightly) to select a GHC and a fixed dependency set, then builds and runs Haskell projects reproducibly."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.11.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.11.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-06-23"}, {major: "1", status: "unknown", released_at: "2015-12-24"}, {major: "2", status: "unknown", released_at: "2019-05-26"}, {major: "3", status: "current", released_at: "2024-07-28"}]}
 fit:
   use_when:
     - statement: "You build Haskell projects and want reproducible GHC/dependency snapshots with one tool for build, test, REPL, and scripts."
@@ -46,6 +46,12 @@ evidence:
   - {id: "ev-001", claim: "The commercialhaskell/stack repository LICENSE states Stack is distributed under the BSD 3-Clause license.", source_url: "https://github.com/commercialhaskell/stack/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Stack documentation describes Stack as a cross-platform build tool for Haskell using stack.yaml snapshots to pin GHC and dependencies.", source_url: "https://docs.haskellstack.org/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms commercialhaskell/stack latest stable version 3.11.1 (accessed 2026-12-12).","source_url":"https://github.com/commercialhaskell/stack/releases/tag/v3.11.1","source_tier":"tier2_registry_advisory","version_scope":"3.11.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:stack: versions.tracked_majors (source: https://github.com/commercialhaskell/stack/releases).'
+    source_url: https://github.com/commercialhaskell/stack/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Stack minor was not recorded; check docs.haskellstack.org before pinning."
 spec:

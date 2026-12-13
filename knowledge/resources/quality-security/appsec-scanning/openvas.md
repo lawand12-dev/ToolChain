@@ -45,7 +45,28 @@ versions:
   scheme: "semver"
   latest_stable: "23.53.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '5'
+      status: unknown
+      released_at: "2018-03-07"
+    - major: '6'
+      status: unknown
+      released_at: "2019-04-05"
+    - major: '7'
+      status: unknown
+      released_at: "2019-10-11"
+    - major: '20'
+      status: unknown
+      released_at: "2020-08-11"
+    - major: '21'
+      status: unknown
+      released_at: "2021-04-15"
+    - major: '22'
+      status: unknown
+      released_at: "2022-07-18"
+    - major: '23'
+      status: current
+      released_at: "2024-03-13"
 fit:
   use_when:
     - statement: "Self-hosted vulnerability assessment of owned estates where a commercial scanner's cost/model does not fit."
@@ -96,6 +117,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "23.53.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openvas: versions.tracked_majors (source: https://github.com/greenbone/openvas-scanner/releases).'
+    source_url: https://github.com/greenbone/openvas-scanner/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable OpenVAS/GVM component versions were not pinned in this entry; check Greenbone releases before pinning."
   - "Licence terms vary across GVM components/feeds and were not pinned here; verify per component."

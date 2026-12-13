@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.26.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-03-05"
+    - major: '1'
+      status: unknown
+      released_at: "2019-11-07"
+    - major: '2'
+      status: current
+      released_at: "2022-10-20"
 fit:
   use_when:
     - statement: "You develop services on local or shared Kubernetes and want one command to build, push, deploy, watch files, and stream logs."
@@ -96,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.26.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:skaffold: versions.tracked_majors (source: https://github.com/GoogleContainerTools/skaffold/releases).'
+    source_url: https://github.com/GoogleContainerTools/skaffold/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Skaffold release and current skaffold.yaml schema version are not pinned here; check releases and `skaffold diagnose` before pinning."
 spec:

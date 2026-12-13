@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.17.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2021-11-09"
 fit:
   use_when:
     - statement: "You have many Terraform/OpenTofu stacks and want generated glue, dependency/change-impact detection, and ordered runs so CI only executes stacks a PR actually touches."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.17.4"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:terramate: versions.tracked_majors (source: https://github.com/terramate-io/terramate/releases).'
+    source_url: https://github.com/terramate-io/terramate/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Terramate release, supported Terraform/OpenTofu versions, and current commercial/cloud feature split are not pinned here; check official docs/releases."
 spec:

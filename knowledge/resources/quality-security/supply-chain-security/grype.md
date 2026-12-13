@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.122.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-09-29"
 fit:
   use_when:
     - statement: "CI/release pipelines need image/filesystem/SBOM vulnerability scans with severity gates and JSON/SARIF output."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.122.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:grype: versions.tracked_majors (source: https://github.com/anchore/grype/releases).'
+    source_url: https://github.com/anchore/grype/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Grype version was not pinned in this entry; check GitHub releases before pinning."
   - "Vulnerability DB schema/coverage changes across releases; pin DB snapshots for reproducible CI gates."

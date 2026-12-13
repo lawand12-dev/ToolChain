@@ -35,7 +35,28 @@ versions:
   scheme: "semver"
   latest_stable: "9.1.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-04-28"
+    - major: '1'
+      status: unknown
+      released_at: "2015-04-29"
+    - major: '2'
+      status: unknown
+      released_at: "2016-04-27"
+    - major: '3'
+      status: unknown
+      released_at: "2017-05-22"
+    - major: '4'
+      status: unknown
+      released_at: "2018-04-12"
+    - major: '6'
+      status: current
+      released_at: "2019-07-17"
+    - major: '7'
+      status: unknown
+      released_at: "2020-09-03"
 fit:
   use_when:
     - {statement: "You want truly native iOS/Android controls and direct platform API access from one TypeScript codebase.", evidence_ids: ["ev-002"]}
@@ -226,6 +247,12 @@ evidence:
   - id: ev-020
     claim: 'Staging draft evidence: relationship requires tech:yargs for tech:nativescript: npm registry dependencies of nativescript@9.1.2: yargs 17.7.2 (source: https://registry.npmjs.org/nativescript).'
     source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: registry draft applied to tech:nativescript: versions.tracked_majors (source: https://github.com/NativeScript/NativeScript/releases).'
+    source_url: https://github.com/NativeScript/NativeScript/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

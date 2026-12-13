@@ -39,7 +39,16 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "4.9.3"
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2013-09-01"
+    - major: '3'
+      status: unknown
+      released_at: "2018-12-28"
+    - major: '4'
+      status: current
+      released_at: "2025-02-27"
 fit:
   use_when:
     - {statement: "You want a pleasant interactive shell with autosuggestions and highlighting out of the box and minimal dotfile tuning.", evidence_ids: ["ev-002"]}
@@ -60,6 +69,12 @@ evidence:
   - {id: "ev-001", claim: "The official fish-shell/fish-shell repository publishes Fish under GPLv2 licence terms.", source_url: "https://github.com/fish-shell/fish-shell", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Fish documentation covers interactive features, syntax, scripting, and configuration for the shell.", source_url: "https://fishshell.com/docs/current/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms fish-shell/fish-shell latest stable version 4.9.3 (accessed 2026-12-12).","source_url":"https://github.com/fish-shell/fish-shell/releases/tag/4.9.3","source_tier":"tier2_registry_advisory","version_scope":"4.9.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:fish: versions.tracked_majors (source: https://github.com/fish-shell/fish-shell/releases).'
+    source_url: https://github.com/fish-shell/fish-shell/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Third-party Fisher plugins carry their own licences and maintenance status; vet them separately."

@@ -41,7 +41,10 @@ versions:
   scheme: "major_minor"
   latest_stable: "4.36.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: current
+      released_at: "2023-09-08"
 fit:
   use_when:
     - {statement: "You must prove safety-critical software or mathematics correct: dependent types let specifications and proofs live beside executable functional code.", evidence_ids: ["ev-002"]}
@@ -64,6 +67,12 @@ evidence:
   - {id: "ev-001", claim: "The official leanprover/lean4 repository describes Lean 4 as a programming language and theorem prover under the Apache-2.0 licence.", source_url: "https://github.com/leanprover/lean4", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Lean site describes Lean as a functional language compiling to native code whose dependent type system states and proves specifications.", source_url: "https://lean-lang.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms leanprover/lean4 latest stable version 4.36.0 (accessed 2026-12-12).","source_url":"https://github.com/leanprover/lean4/releases/tag/v4.36.0","source_tier":"tier2_registry_advisory","version_scope":"4.36.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lean: versions.tracked_majors (source: https://github.com/leanprover/lean4/releases).'
+    source_url: https://github.com/leanprover/lean4/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Lean 4 minor release was not pinned in this record; check the official releases page before pinning a toolchain version."
   - "Library coverage and long-term maintenance vary across the community Lean ecosystem; verify each package you depend on."

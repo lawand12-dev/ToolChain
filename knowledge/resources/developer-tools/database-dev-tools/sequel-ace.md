@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "6.1.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2020-06-15"
 fit:
   use_when:
     - {statement: "You administer MySQL or MariaDB from a Mac and want a fast native GUI for queries, schema browsing, and data editing.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "The official Sequel-Ace/Sequel-Ace repository publishes Sequel Ace under MIT licence terms in its LICENSE file.", source_url: "https://github.com/Sequel-Ace/Sequel-Ace", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sequel Ace site documents it as a MySQL and MariaDB database management application for macOS.", source_url: "https://sequel-ace.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 6.1.0 confirmed via Official Sequel Ace GitHub releases: '6.1.0 (20117) Latest'. Bonus find beyond the first-50 ranked workable set. (accessed 2026-12-12).", "source_url": "https://github.com/Sequel-Ace/Sequel-Ace/releases", "source_tier": "tier1_official_primary", "version_scope": "6.1.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sequel-ace: versions.tracked_majors (source: https://github.com/Sequel-Ace/Sequel-Ace/releases).'
+    source_url: https://github.com/Sequel-Ace/Sequel-Ace/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check sequel-ace.com before citing one."
   - "The Homebrew cask is community maintained rather than official; prefer GitHub releases or the Mac App Store build."

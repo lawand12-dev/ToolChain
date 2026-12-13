@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.25.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-05-03"
+    - major: '1'
+      status: current
+      released_at: "2022-01-26"
 fit:
   use_when:
     - statement: "You develop Kubernetes workloads locally and want one desktop app providing a local cluster plus container build/run (dockerd/moby or containerd) without a cloud VM."
@@ -103,6 +109,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.25.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:rancher-desktop: versions.tracked_majors (source: https://github.com/rancher-sandbox/rancher-desktop/releases).'
+    source_url: https://github.com/rancher-sandbox/rancher-desktop/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Rancher Desktop release and its bundled Kubernetes/containerd versions are not pinned here; check rancher-sandbox/rancher-desktop releases and docs before pinning team setups."
 spec:

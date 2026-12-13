@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "9.6.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '6'
+      status: unknown
+      released_at: "2019-06-20"
+    - major: '7'
+      status: unknown
+      released_at: "2019-06-25"
+    - major: '8'
+      status: unknown
+      released_at: "2022-02-10"
+    - major: '9'
+      status: current
+      released_at: "2025-04-15"
 fit:
   use_when:
     - statement: "You run an Elastic/OpenSearch log stack and need a mature aggregator pipeline (Beats/file inputs, grok/JSON/DNS filters, enrichment) shipping to Elasticsearch at scale."
@@ -96,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "9.6.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:logstash: versions.tracked_majors (source: https://github.com/elastic/logstash/releases).'
+    source_url: https://github.com/elastic/logstash/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact Apache-2.0 vs Elastic-License boundary per artifact/x-pack feature, latest stable Logstash release, and plugin compatibility are not pinned here; check official Elastic licensing/docs."
 spec:

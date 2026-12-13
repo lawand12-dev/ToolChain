@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.40.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2022-07-07"
 fit:
   use_when:
     - statement: "You want a tiny self-hosted backend (auth, CRUD collections, files, realtime) as one binary plus SQLite, with an admin UI and JS SDKs, for a small/medium app or prototype."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.40.6"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pocketbase: versions.tracked_majors (source: https://github.com/pocketbase/pocketbase/releases).'
+    source_url: https://github.com/pocketbase/pocketbase/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable PocketBase release number is not pinned here; check pocketbase/pocketbase releases before pinning a binary in production."
 spec:

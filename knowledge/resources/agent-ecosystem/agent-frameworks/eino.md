@@ -54,7 +54,10 @@ versions:
   scheme: semver
   latest_stable: "0.9.23"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-12-13"
 fit:
   use_when:
   - statement: Your Go team is building LLM agents or workflows and wants composable model, tool, and retrieval components.

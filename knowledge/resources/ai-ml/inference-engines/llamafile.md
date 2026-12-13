@@ -46,7 +46,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.10.7"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-11-20"
 fit:
   use_when:
     - {"statement": "You want to run or share one LLM as a single executable file with no runtime installation on the target machine.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -69,6 +72,12 @@ evidence:
   - {"id": "ev-001", "claim": "The mozilla-ai/llamafile repository is Apache-2.0 licensed and presents llamafile as a single-file LLM executable.", "source_url": "https://github.com/mozilla-ai/llamafile", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The llamafile README documents running a .llamafile model directly and starting its local server mode.", "source_url": "https://github.com/mozilla-ai/llamafile#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms mozilla-ai/llamafile latest stable version 0.10.7 (accessed 2026-12-12).","source_url":"https://github.com/mozilla-ai/llamafile/releases/tag/0.10.7","source_tier":"tier2_registry_advisory","version_scope":"0.10.7","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:llamafile: versions.tracked_majors (source: https://github.com/mozilla-ai/llamafile/releases).'
+    source_url: https://github.com/mozilla-ai/llamafile/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Bundled models, chat templates, and server flags vary per llamafile release; pin the exact file and verify its model licence before redistribution."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

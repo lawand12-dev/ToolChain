@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.45.2"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2016-05-17"
 fit:
   use_when:
     - {statement: "You run containers/Kubernetes and want host-level detection of anomalous behaviour (shells in containers, privilege escalation, sensitive-file access).", evidence_ids: ["ev-002"]}
@@ -60,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "The official falcosecurity/falco repository publishes Falco under the Apache-2.0 licence as a runtime security tool for containers and hosts.", source_url: "https://github.com/falcosecurity/falco", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Falco documentation documents Falco's official product/documentation surface.", source_url: "https://falco.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms falcosecurity/falco latest stable version 0.45.2 (accessed 2026-12-12).","source_url":"https://github.com/falcosecurity/falco/releases/tag/0.45.2","source_tier":"tier2_registry_advisory","version_scope":"0.45.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:falco: versions.tracked_majors (source: https://github.com/falcosecurity/falco/releases).'
+    source_url: https://github.com/falcosecurity/falco/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check falco.org or GitHub releases before citing one."
   - "Driver vs modern eBPF probe support varies by kernel; verify your kernel support path before fleet rollout."

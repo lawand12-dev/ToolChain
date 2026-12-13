@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.66.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2016-11-27"
 fit:
   use_when:
     - statement: "Terraform codebases that want fast, credential-free lint of HCL and provider best-practice rules before `terraform plan` in CI."
@@ -59,6 +62,12 @@ evidence:
   - {id: "ev-001", claim: "TFLint is released on GitHub under the Mozilla Public License 2.0 (LICENSE file in the official repository).", source_url: "https://github.com/terraform-linters/tflint", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official TFLint documentation describes rulesets/plugins, .tflint.hcl configuration, and CLI/CI usage.", source_url: "https://terraform-linters.github.io/tflint/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms terraform-linters/tflint latest stable version 0.66.0 (accessed 2026-12-12).","source_url":"https://github.com/terraform-linters/tflint/releases/tag/v0.66.0","source_tier":"tier2_registry_advisory","version_scope":"0.66.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tflint: versions.tracked_majors (source: https://github.com/terraform-linters/tflint/releases).'
+    source_url: https://github.com/terraform-linters/tflint/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable TFLint version was not pinned in this entry; check GitHub releases before pinning."
   - "Plugin rulesets are versioned separately from TFLint core; verify plugin compatibility for the pinned pair."

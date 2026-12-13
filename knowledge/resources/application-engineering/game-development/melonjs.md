@@ -35,7 +35,70 @@ versions:
   scheme: "semver"
   latest_stable: "20.19.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-05-29"
+    - major: '1'
+      status: unknown
+      released_at: "2014-05-29"
+    - major: '2'
+      status: unknown
+      released_at: "2014-11-18"
+    - major: '3'
+      status: unknown
+      released_at: "2015-11-03"
+    - major: '4'
+      status: unknown
+      released_at: "2016-11-29"
+    - major: '5'
+      status: unknown
+      released_at: "2017-12-01"
+    - major: '6'
+      status: unknown
+      released_at: "2018-08-13"
+    - major: '7'
+      status: unknown
+      released_at: "2019-03-26"
+    - major: '8'
+      status: unknown
+      released_at: "2020-08-12"
+    - major: '9'
+      status: unknown
+      released_at: "2021-09-24"
+    - major: '10'
+      status: unknown
+      released_at: "2021-10-25"
+    - major: '11'
+      status: unknown
+      released_at: "2022-06-23"
+    - major: '12'
+      status: unknown
+      released_at: "2022-06-27"
+    - major: '13'
+      status: unknown
+      released_at: "2022-07-18"
+    - major: '14'
+      status: unknown
+      released_at: "2022-10-11"
+    - major: '15'
+      status: unknown
+      released_at: "2023-03-18"
+    - major: '16'
+      status: unknown
+      released_at: "2024-02-03"
+    - major: '17'
+      status: unknown
+      released_at: "2024-03-05"
+    - major: '18'
+      status: unknown
+      released_at: "2026-03-10"
+    - major: '19'
+      status: unknown
+      released_at: "2026-04-14"
+    - major: '20'
+      status: current
+      released_at: "2026-08-21"
 fit:
   use_when:
     - {statement: "You are building a 2D browser game in vanilla JavaScript/TypeScript and want entities, tilemaps, physics, and WebAudio in one framework.", evidence_ids: ["ev-002"]}
@@ -58,6 +121,12 @@ evidence:
   - {id: "ev-001", claim: "MelonJS is distributed under the MIT License in the melonjs/melonJS repository on GitHub.", source_url: "https://github.com/melonjs/melonJS", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official MelonJS material describes an open-source HTML5 game engine with sprite and entity systems, tilemaps, physics, WebGL and Canvas rendering, and WebAudio support.", source_url: "https://melonjs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms melonjs latest stable version 20.19.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/melonjs","source_tier":"tier2_registry_advisory","version_scope":"20.19.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:melonjs: versions.tracked_majors (source: https://github.com/melonjs/melonJS/releases).'
+    source_url: https://github.com/melonjs/melonJS/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable melonjs patch version was not verified in this revision; check official MelonJS releases."
   - "Current release cadence was not pinned beyond the maintenance-era status recorded for this revision."

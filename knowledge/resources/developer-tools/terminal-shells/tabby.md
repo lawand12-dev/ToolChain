@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.0.238"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2018-11-28"
 fit:
   use_when:
     - {statement: "You juggle many shell, SSH, and serial sessions and want profiles, tabs, and splits managed in one GUI.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "The official Eugeny/tabby repository publishes Tabby under the MIT licence as a terminal emulator with SSH and serial support.", source_url: "https://github.com/Eugeny/tabby", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tabby site documents Tabby's official product/documentation surface.", source_url: "https://tabby.sh/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms Eugeny/tabby latest stable version 1.0.238 (accessed 2026-12-12).","source_url":"https://github.com/Eugeny/tabby/releases/tag/v1.0.238","source_tier":"tier2_registry_advisory","version_scope":"1.0.238","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tabby: versions.tracked_majors (source: https://github.com/Eugeny/tabby/releases).'
+    source_url: https://github.com/Eugeny/tabby/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check tabby.sh or GitHub releases before citing one."
   - "Serial and SSH profile details are local app state; teams should document connection settings outside the tool."

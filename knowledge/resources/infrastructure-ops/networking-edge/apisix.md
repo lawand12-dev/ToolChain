@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.21.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-06-04"
+    - major: '1'
+      status: unknown
+      released_at: "2020-01-15"
+    - major: '2'
+      status: unknown
+      released_at: "2020-10-28"
+    - major: '3'
+      status: current
+      released_at: "2022-11-02"
 fit:
   use_when:
     - statement: "You need a dynamic API gateway with hot-reload routing, rich plugins (auth, rate limiting, observability), and Admin API or declarative config."
@@ -96,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.21.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:apisix: versions.tracked_majors (source: https://github.com/apache/apisix/releases).'
+    source_url: https://github.com/apache/apisix/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Apache APISIX release number is not pinned here; check apache/apisix releases before pinning images/charts."
 spec:

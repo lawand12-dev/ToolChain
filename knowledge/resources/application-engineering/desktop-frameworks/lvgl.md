@@ -35,7 +35,28 @@ versions:
   scheme: "semver"
   latest_stable: "9.6.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2017-01-08"
+    - major: '4'
+      status: unknown
+      released_at: "2017-05-19"
+    - major: '5'
+      status: unknown
+      released_at: "2017-12-21"
+    - major: '6'
+      status: unknown
+      released_at: "2019-06-30"
+    - major: '7'
+      status: unknown
+      released_at: "2020-05-19"
+    - major: '8'
+      status: unknown
+      released_at: "2021-06-01"
+    - major: '9'
+      status: current
+      released_at: "2024-01-22"
 fit:
   use_when:
     - {statement: "You build a graphical interface for a microcontroller, display, or embedded Linux/Wasm target with limited resources.", evidence_ids: ["ev-002"]}
@@ -57,6 +78,12 @@ evidence:
   - {id: "ev-001", claim: "LVGL is distributed under the MIT License in the lvgl/lvgl repository.", source_url: "https://github.com/lvgl/lvgl", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LVGL documentation covers getting started, widgets, layouts, styles and themes, input devices, displays, and supported platforms and boards.", source_url: "https://docs.lvgl.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms lvgl/lvgl latest stable version 9.6.0 (accessed 2026-12-12).","source_url":"https://github.com/lvgl/lvgl/releases/tag/v9.6.0","source_tier":"tier2_registry_advisory","version_scope":"9.6.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lvgl: versions.tracked_majors (source: https://github.com/lvgl/lvgl/releases).'
+    source_url: https://github.com/lvgl/lvgl/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official LVGL releases."
   - "Recommended memory and framebuffer sizes per board were not pinned in this revision."

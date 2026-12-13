@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "3.8.8"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2025-03-27"
 fit:
   use_when:
     - {statement: "You are building a 2D or 3D game or interactive content app for mobile, web, desktop, or mini-game platforms.", evidence_ids: ["ev-002"]}
@@ -59,6 +62,12 @@ evidence:
   - {id: "ev-001", claim: "The Cocos engine is distributed under the MIT License in the cocos/cocos-engine repository on GitHub.", source_url: "https://github.com/cocos/cocos-engine/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Cocos Creator documentation describes the editor, scenes, components, TypeScript scripting, and publishing targets.", source_url: "https://docs.cocos.com/creator/manual/en", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms cocos/cocos-engine latest stable version 3.8.8 (accessed 2026-12-12).","source_url":"https://github.com/cocos/cocos-engine/releases/tag/3.8.8","source_tier":"tier2_registry_advisory","version_scope":"3.8.8","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cocos: versions.tracked_majors (source: https://github.com/cocos/cocos-engine/releases).'
+    source_url: https://github.com/cocos/cocos-engine/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Creator/engine version was not verified in this revision; check the official Cocos releases."
   - "Creator editor licensing and revenue terms per release were not pinned in this revision."

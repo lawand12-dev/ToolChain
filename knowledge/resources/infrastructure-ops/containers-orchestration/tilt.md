@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.38.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2018-10-24"
 fit:
   use_when:
     - statement: "You develop multiple services on local Kubernetes and want automatic rebuild/redeploy, dependency-aware ordering, and one log view."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.38.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tilt: versions.tracked_majors (source: https://github.com/tilt-dev/tilt/releases).'
+    source_url: https://github.com/tilt-dev/tilt/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Tilt release number is not pinned in this entry; check tilt-dev/tilt releases before pinning a version."
 spec:

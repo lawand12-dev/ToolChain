@@ -250,153 +250,153 @@ evidence:
     version_scope: null
     observed_at: '2026-12-12'
   - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: torch<2.15.0,>=2.13.0 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares torch>=2.13.0,<2.15.0 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: packaging==26.0 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares packaging==26.0 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: huggingface_hub>=1.31.0 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares huggingface_hub>=1.31.0 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: peft==0.21.2 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares peft==0.21.2 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: tokenizers==0.23.3 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares tokenizers==0.23.3 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: transformers==5.20.1 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares transformers==5.20.1 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: accelerate==1.15.0 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares accelerate==1.15.0 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: datasets==5.0.1 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares datasets==5.0.1 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:trl for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: trl==1.14.1 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares trl==1.14.1 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:gradio for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: gradio==6.29.1 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares gradio==6.29.1 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: pydantic==2.13.5 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares pydantic==2.13.5 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:fire for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: fire (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares fire as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: PyYAML==6.0.3 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares PyYAML==6.0.3 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: requests (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares requests as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: colorama (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares colorama as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:numba for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: numba<1.0,>=0.63.1 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares numba>=0.63.1,<1.0 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: numpy<3.0,>=2.1 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares numpy>=2.1,<3.0 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: typer==0.25.1 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares typer==0.25.1 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: scipy (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares scipy as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: python-dotenv==1.0.1 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares python-dotenv==1.0.1 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: s3fs==2025.10.0 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares s3fs==2025.10.0 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: zstandard==0.22.0 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares zstandard==0.22.0 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:antlr4-python3-runtime for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: antlr4-python3-runtime==4.13.2 (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares antlr4-python3-runtime==4.13.2 as a core dependency."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: boto3>=1.35; extra == "coreweave" (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares boto3>=1.35 under extra \"coreweave\"."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-031
-    claim: 'Staging draft evidence: relationship requires tech:deepspeed for tech:axolotl: PyPI requires_dist of axolotl@0.21.1: deepspeed<0.20.0,>=0.18.6; extra == "deepspeed" (source: https://pypi.org/pypi/axolotl/json).'
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares deepspeed>=0.18.6,<0.20.0 under extra \"deepspeed\"."
+    source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

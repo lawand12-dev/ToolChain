@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "45.30.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '44'
+      status: unknown
+      released_at: "2026-11-01"
+    - major: '45'
+      status: current
+      released_at: "2026-11-26"
 fit:
   use_when:
     - statement: "A team on any Git forge (or air-gapped constraints) wants configurable dependency/container/IaC update PRs they operate themselves."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "45.30.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:renovate: versions.tracked_majors (source: https://github.com/renovatebot/renovate/releases).'
+    source_url: https://github.com/renovatebot/renovate/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Renovate version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Hosted Mend Renovate terms differ from the open-source self-hosted tool; confirm separately."

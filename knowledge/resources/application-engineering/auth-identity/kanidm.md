@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.12.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2024-05-01"
 fit:
   use_when:
     - {statement: "You want a self-hosted Rust identity server offering LDAP and OIDC to your apps.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,12 @@ evidence:
   - {id: "ev-001", claim: "The kanidm/kanidm repository distributes Kanidm under the MPL-2.0 License.", source_url: "https://github.com/kanidm/kanidm", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kanidm documentation covers the server, LDAP and OAuth2/OIDC integration, and Unix account tooling.", source_url: "https://kanidm.github.io/kanidm_docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms kanidm/kanidm latest stable version 1.12.3 (accessed 2026-12-12).","source_url":"https://github.com/kanidm/kanidm/releases/tag/v1.12.3","source_tier":"tier2_registry_advisory","version_scope":"1.12.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:kanidm: versions.tracked_majors (source: https://github.com/kanidm/kanidm/releases).'
+    source_url: https://github.com/kanidm/kanidm/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Kanidm version was not verified in this revision; check official Kanidm releases."
   - "Exact latest stable Kanidm version was not verified in this revision; check the Kanidm releases."

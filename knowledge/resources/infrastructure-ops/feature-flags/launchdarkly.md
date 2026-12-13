@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary SaaS priced by contexts, seats, and product add-ons; current prices belong on official LaunchDarkly pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Developer
+      price_usd_month: 0
+      summary: '$0/mo forever, no credit card: unlimited seats/flags; free each month incl. 5 service connections, 1K client-side MAU, 5K AI runs, 5K session replays/errors, 10M trace spans/log lines'
+    - name: Foundation
+      price_usd_month: null
+      summary: 'Pay-as-you-go, $0 base: all Developer plus approval requests, unlimited projects/envs; past free amounts $10/service connection/mo billed yearly ($12 monthly), $8.33/1K MAU yearly ($10 monthly)'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom pricing / contact sales: all Foundation plus SCIM/IdP sync, custom roles + unlimited audit history, required approvals/workflows, bulk targeting, CSM + premium support; volume discounts in contract'
 platforms: ["linux", "macos", "windows", "browser", "ios", "android", "cloud"]
 software_status:
   state: "active"
@@ -73,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:launchdarkly: pricing.tiers (source: https://launchdarkly.com/pricing/).'
+    source_url: https://launchdarkly.com/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current context allowances and prices change over time; check official LaunchDarkly pricing before budgeting."
 spec:

@@ -38,7 +38,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "2.1.8"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2021-03-20"
+    - major: '2'
+      status: current
+      released_at: "2021-08-17"
 fit:
   use_when:
     - {statement: "You want a tiny, fast GUI editor that starts instantly and is configured entirely in Lua.", evidence_ids: ["ev-002"]}
@@ -59,6 +65,12 @@ evidence:
   - {id: "ev-001", claim: "The official lite-xl/lite-xl repository publishes Lite XL under the MIT licence as a lightweight text editor written in C and Lua.", source_url: "https://github.com/lite-xl/lite-xl", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Lite XL's official site presents the editor as a lightweight, fast, Lua-configured code editor descended from Lite Editor.", source_url: "https://lite-xl.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms lite-xl/lite-xl latest stable version 2.1.8 (accessed 2026-12-12).","source_url":"https://github.com/lite-xl/lite-xl/releases/tag/v2.1.8","source_tier":"tier2_registry_advisory","version_scope":"2.1.8","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lite-xl: versions.tracked_majors (source: https://github.com/lite-xl/lite-xl/releases).'
+    source_url: https://github.com/lite-xl/lite-xl/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check lite-xl.com downloads before citing one."
   - "Plugin maturity varies by community plugin; core editor support does not imply every plugin is maintained."

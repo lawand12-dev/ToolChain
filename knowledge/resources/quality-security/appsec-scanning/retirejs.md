@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "6.1.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2015-04-07"
+    - major: '4'
+      status: unknown
+      released_at: "2023-05-02"
+    - major: '5'
+      status: unknown
+      released_at: "2024-05-29"
+    - major: '6'
+      status: current
+      released_at: "2026-10-06"
 fit:
   use_when:
     - statement: "Legacy front-end estates with vendored JS files that lockfile scanners (npm audit/OSV) cannot see."
@@ -96,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "6.1.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:retirejs: versions.tracked_majors (source: https://github.com/RetireJS/retire.js/releases).'
+    source_url: https://github.com/RetireJS/retire.js/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Retire.js version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Vulnerability repository freshness/coverage changes over time; pin or stamp the data version used in CI."

@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "2.16.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2025-11-24"
 fit:
   use_when:
     - statement: "You run many clusters (cloud, on-prem, edge, K3s/RKE2) and want one UI/API for provisioning, upgrades, RBAC, and policy."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.16.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:rancher: versions.tracked_majors (source: https://github.com/rancher/rancher/releases).'
+    source_url: https://github.com/rancher/rancher/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Rancher Manager release number is not pinned in this entry; check rancher/rancher releases and upgrade paths before pinning."
 spec:

@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.29.8"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2021-06-14"
 fit:
   use_when:
     - statement: "You want a private WireGuard mesh (tailnet) with official Tailscale clients but a self-hosted control plane for sovereignty/cost/compliance."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.29.8"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:headscale: versions.tracked_majors (source: https://github.com/juanfont/headscale/releases).'
+    source_url: https://github.com/juanfont/headscale/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Headscale release number is not pinned here; check juanfont/headscale releases before pinning server images."
 spec:

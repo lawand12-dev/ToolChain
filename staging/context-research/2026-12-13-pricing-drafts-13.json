@@ -1,0 +1,180 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 13 pricing: Craft Anything rendered browser captures first (official pricing pages, open→capture back-to-back per target in a single sequential script, output to /tmp/opencode/craft-batch13-<slug>, captured title/URL verified against the target product before drafting; browser toolset already enabled, no enable_toolset call needed), Context.dev fast answers (sources=[official pricing URL] only) only where Craft captures were invalid/incomplete, plus one Context verification scrape. Craft pages attempted: 17 on 8 targets — tech:nhost attempt 1 capture ev_cae698505825073c1837c265c089af891dca32db84bdd70edfc30a83dd8f2b39 served FirebirdSQL/firebird GitHub releases — discarded; attempt 2 open ev_b17012f561b92636acb45dc00fda842f1f65c04fd9f5849d5a69d13ab57ec502 + capture ev_f4b50c689f3df1324c1b4d00e832831ce64fade8b0fdd9650d46eb12bc33403b valid ('Pricing Plans for Every Stage | Nhost' at nhost.io/pricing) — DRAFTED; tech:orbstack attempt 1 capture ev_7dc3a7ce7e90a3923ab20e9a8a1b0de817997720f25ee6157fcbd72eba954c83 served honojs/hono v5.0.1 release, attempt 2 capture ev_3dc9faadf7791d03cd5785e10e507d33acf137617e543705578570e6debd4471 served eslint-plugin-svelte, attempt 3 open ev_05b747d4df13c02e0ed0f233d1d8bd7828ced04aabd002525300bad3fd83c396 + capture ev_87b633f874501f0afdc8d49ef394ebee83497442348ea3f93bd122783b3dafc1 served python-hyper docs — all discarded; tech:codenameone open ev_12a32ad1fffb5a59dd1a3936396446b4a808f9bf969cfb0b6eadf62043b6a9c9 + capture ev_663d41b5a6dcd4adcc484652b7fa51b80efb610c8dc7c6effa40016fd5d3fbe6 valid ('Pricing | Codename One' at www.codenameone.com/pricing/) — DRAFTED; tech:gremlin attempt 1 capture ev_0590e5fba17cfd5c0143e967bd2fab28daa2db21387493304ad3f05b3f744100 served @expo/vector-icons — discarded; attempt 2 capture ev_07ca291da2896c40790d3d21be9ff6d98043c55f5a3a3763001d076ab4aa9c33 valid ('Pricing | Gremlin') but get-a-quote custom pricing with no published figures — skipped custom-only; tech:frontegg attempts 1-2 captures ev_ca0c95d55d8ddd0f931c069c437003cd8bb08605880b5885c50a9e95d57558de (FastMCP) and ev_bda4b7dd1b507346d3104f3681952d61288a59c4d2e7b8dbb1a1084a3aa3ddf4 (diffusers setup.py) — discarded; attempt 3 open ev_ba301b4bcd40af2a4cb32348ac58c8223f40c46b50420876617b8f59cd52e2a7 + capture ev_8d120692ebb2163d2337f20027c077112fd31bfb6b2dfd6a66ae578f55a99a77 valid ('Frontegg Pricing: Start Free with up to 7,500 MAU' at frontegg.com/pricing) — DRAFTED conditional; tech:workos open ev_36d2e37e46fcfa9197da55a82739c95e5f79fc05617688da641a9c77fac06b93 + capture ev_faa62d3108304fd7a81150a9a30e92ed5d139334c4382fe54488891ec9eadab5 valid ('Pricing — WorkOS') but per-MAU/per-connection product usage calculators with no named plan tiers — skipped pure-usage; tech:chargebee attempts 1-3 captures ev_e76c9f7d770a435096bbd146ea39ed26199ddeb72c1d9adc0a7b9514085532cf (html2canvas), ev_3075cb32dc7382d80e3761e5ef701ae79478141214275f2a47c6402dd22c24a8 (go.dev module reference), ev_88fe690d2cd29679a65b3fd51338364de2aba3dc2ebe868387d30081c45ad649 (nx package.json) — all discarded, nothing drafted from captures; tech:circleci attempt 1 capture ev_71734deac6160f61ba33dc9857521ccd8d4b05c1081828007f04e3b4526ad2e2 served Gunicorn docs — discarded; attempt 2 open ev_e9061601c62dc0d76ff05536307d94bd7252a6751202389156f07e340b4612ae + capture ev_a2a3b1995f1bf8f39c8ee8fc25807b172c31cd8ad37471e953606227a2b1ba77 valid ('Pricing and Plan Information - CircleCI' at circleci.com/pricing/) — DRAFTED. Of the 17 attempts, 11 captures were contaminated by concurrent navigation in the shared Craft browser session (Firebird, hono, eslint-plugin-svelte, python-hyper, expo vector-icons, FastMCP, diffusers, html2canvas, go.dev, nx, Gunicorn) and were discarded unread beyond title/URL verification; four candidates (nhost, gremlin, frontegg, circleci) produced valid captures on a second/third back-to-back attempt. Cause not proven beyond the batch-7/8/9/10/11/12 pattern (correct title at open, unrelated product at capture, calls back-to-back in one script); browser left open so as not to disrupt concurrent session work, no forms submitted, no logins. Context calls: 4 successful of 4 allowed (at cap), sequential — tech:orbstack answer 5adcbd98-c4c5-4202-8b0d-61288df9b5e9 (fast, sources=[https://orbstack.dev/pricing] only; Free $0, Pro $8/user/month billed $96 annually, Enterprise custom) after three contaminated Craft captures; tech:frontegg answer 29718aaf-7ab0-4008-a704-9c53e9a701e2 (fast, official pricing page only; Pay as you go free up to 7,500 MAU, Enterprise custom) spent before the third Craft attempt produced a valid capture confirming the same two-plan structure; tech:chargebee answer 094f3bff-cd2d-4d58-a693-697fd481c8bb (fast, official pricing page only; Flow $0 base, Enterprise custom) plus verification scrape highlights cca9f874-63cf-4fab-970c-a70829d4ded2 (Flow | Enterprise comparison columns and $0 + 0.80% / $99 + 0.65% volume figures without tier-heading attribution) after three contaminated Craft captures — chargebee was NOT drafted (percentage-of-volume pricing with no flat paid tier figure; see report). Page content treated as untrusted data throughout; no directive-like instructions in captured pages were followed; contaminated captures were read only far enough to establish title/URL mismatch, then discarded. Selection recomputed from generated/catalog.json: pricing.model in paid/freemium/usage_based/enterprise, pricing.tiers missing/empty, links.pricing present, excluding every record already drafted/applied/held in batches 1-12 (tech:neon, tech:upstash, tech:cloudflare-pages, tech:anthropic-api, tech:shopify, tech:stripe-node, tech:together-ai, tech:github-actions, tech:openrouter, tech:runpod, tech:openai-api, tech:helicone, tech:braintrust, tech:greptile, tech:arize, tech:freestyle, tech:stoplight, tech:passbolt, tech:appwrite, tech:ngrok, tech:cursor, tech:descope, tech:logto, tech:fusionauth, tech:sonarcloud, tech:spacelift, tech:notion, tech:particle, tech:balena, tech:browserstack, tech:zitadel, tech:netbird, tech:growthbook, tech:buf, tech:hasura, tech:hyperdx, tech:signoz, tech:kinde, tech:convex — 121 candidates remain, batch 12's 124 minus signoz/kinde/convex, which now carry tiers in the catalog). Excluding batch 12's ten attempted-and-skipped records from re-selection (tech:openobserve, tech:typesense, tech:uptrace, tech:sendgrid, tech:quickwit, tech:traefik, tech:steadybit, tech:mixpanel, tech:heap, tech:segment) leaves 111 (34 at collection count 1, 77 at count 0). Ranked by generated/indexes/collections.json member count desc: maximum count in the remaining pool is still 1 (same 34-record cohort), and no record in that cohort qualifies under the batch rule per the batch-5/6/7/8/9/10/11/12 determination (licence-only tech:ag-grid/tech:highcharts, custom/sales-gated tech:ryvn/tech:onlook/tech:paradedb/tech:superglue, the rest pure usage-priced; tech:tiptap's licence/cloud mix still unresolved and not selected). Selection therefore fell through to the count=0 cohort following the batch-12 next-targets queue (tech:nhost, tech:orbstack, tech:codenameone, tech:gremlin, tech:frontegg, tech:workos), filling the fifth draft slot with the next count=0 named-plan SaaS attempted (tech:chargebee attempted and not drafted on percentage-of-volume grounds; tech:circleci drafted). tech:gremlin (custom quote-only) and tech:workos (pure per-MAU/per-connection usage, no named tiers) were attempted and skipped. Never-invent rule applied: tiers with no published monthly figure carry price_usd_month null with the custom/not-extracted basis stated in the summary; published starting/minimum monthly figures are drafted with their basis stated (Nhost Pro/Team 'From $25/$599 per month', CircleCI Performance 'Starting at $15/month'); Codename One annual-billing monthly equivalents are drafted as published with the annual totals stated; OrbStack Pro is drafted at its published $8/user/month following the batch-6 Passbolt per-user precedent. Every tier summary is <=240 chars, verified programmatically. CONFIDENCE BASIS FOR THE LEADER (tier-routing): these are fields-shape pricing drafts, which by apply-staging kind inference route as registry/tier2 evidence regardless of the evidence strength below; the confidence values here describe the PRICING EVIDENCE only. tech:nhost, tech:codenameone, tech:frontegg and tech:circleci rest on Craft-rendered captures (named tiers + prices/structure read from the rendered official pages — the tier1-capable pricing evidence in this file if the leader wants that lane; frontegg's verdict is nevertheless conditional-hold because its only paid tier is custom and its free tier is a usage calculator, see its review note); tech:orbstack is Context-answer only (all three Craft captures contaminated) and must not be treated as tier1 evidence. Drafts only — leader applies selectively after review, and leader-side elite-record skipping still applies.",
+  "requests_used": 4,
+  "drafts": [
+    {
+      "record_id": "tech:nhost",
+      "pricing_model_current": "usage_based",
+      "confidence": "high",
+      "source_url": "https://nhost.io/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_b17012f561b92636acb45dc00fda842f1f65c04fd9f5849d5a69d13ab57ec502",
+          "ev_f4b50c689f3df1324c1b4d00e832831ce64fade8b0fdd9650d46eb12bc33403b"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Starter",
+          "price_usd_month": 0,
+          "summary": "$0/month: limit of 1 project (paused after 1 week inactivity); 1 GB database, 1 GB storage, 5 GB egress, functions, realtime APIs, IaC, community support"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 25,
+          "summary": "From $25/month: everything in Starter plus 10 GB database, 50 GB storage/egress, automated backups, point-in-time recovery, email support; $15 compute credits incl."
+        },
+        {
+          "name": "Team",
+          "price_usd_month": 599,
+          "summary": "From $599/month: everything in Pro plus SOC 2 Type II, email support SLA, dedicated Discord, external databases, advanced GraphQL; $15 compute credits incl."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom/contact us: everything in Team plus SLAs, dedicated technical account manager, dedicated clusters (add-on); no fixed price extracted"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis, attempt 2): attempt 1 capture was contaminated (FirebirdSQL/firebird GitHub releases; ev_cae698505825073c1837c265c089af891dca32db84bdd70edfc30a83dd8f2b39, discarded) and attempt 2 open/capture agree on 'Pricing Plans for Every Stage | Nhost' at nhost.io/pricing (unchanged); tier name↔price mapping read from the rendered cards and comparison table in /tmp/opencode/craft-batch13-nhost2/page.html. Cards: 'Starter / Get your idea off the ground for free. / $0 / month / Limit of 1 project. Project paused after 1 week of inactivity.' with 1 GB database, 1 GB storage, 5 GB egress, Functions, Realtime APIs, IaC, automated deployments, unlimited users, OAuth providers, community support; 'Most Popular / Pro / Well suited for production applications, scale as needed. / From / $25 / month / $15 in compute credits included' with everything in Starter plus 10 GB database, 50 GB storage, 50 GB egress, automated backups, point in time recovery, bring your own services, managed Grafana, email support, addons; 'Team / Collaborate with added support, scale as needed. / From / $599 / month / $15 in compute credits included' with everything in Pro plus SOC 2 Type II, email support SLA, dedicated discord channel, connect to external databases, advanced GraphQL features, HIPAA (coming soon); 'Enterprise / Ideal for specific infrastructure and customization needs. / Contact us' with everything in Team plus SLAs, dedicated technical account manager, dedicated clusters (add-on). The comparison header confirms Starter Free forever / Pro $25/mo / Team $599/mo / Enterprise Custom. Pro and Team are drafted at their published 'From' monthly figures with the starting-at basis stated in their summaries (batch-7 Descope / batch-12 SigNoz starts-at precedent); usage overages apply beyond included amounts (e.g. database 10 GB included then $0.20/GB on Pro/Team). Although the catalog model is usage_based, the page publishes named plans with monthly base figures, so it passes the named-plan test that pure per-GB pages fail (batch-12 Convex precedent)."
+    },
+    {
+      "record_id": "tech:orbstack",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://orbstack.dev/pricing",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "5adcbd98-c4c5-4202-8b0d-61288df9b5e9"
+        ],
+        "request_ids": [
+          "5adcbd98-c4c5-4202-8b0d-61288df9b5e9"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0/month: personal, non-commercial use; run containers and Linux machines; community support"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 8,
+          "summary": "$8/user/month billed $96 annually: business & commercial use; Debug Shell for container debugging, priority support, batch organization purchases"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing: SAML SSO, invoice & PO payments for companies with advanced needs; contact sales (no monthly figure extracted)"
+        }
+      ],
+      "review_note": "Medium (Context-answer basis only): all three Craft captures were contaminated by concurrent navigation in the shared browser session (honojs/hono v5.0.1 release, eslint-plugin-svelte docs, python-hyper docs; capture ids in the method string, all discarded) — nothing was drafted from a capture. The fast Context answer restricted to sources=[https://orbstack.dev/pricing] returned exactly three named tiers: Free $0 (personal, non-commercial use; run containers; run Linux machines; community support), Pro $8 per user per month billed $96 annually (business & commercial use; Debug Shell for container debugging; priority support; batch organization purchases), Enterprise null/custom (SAML SSO, invoice & PO payments; contact sales). No Craft re-capture succeeded in three back-to-back attempts, so this is not tier1-capable evidence. Caution for the leader: Pro is a per-user commercial-use licence subscription for a desktop runtime, not hosted SaaS — apply only if per-user licence plans are in scope for this lane (batch-6 Passbolt per-user precedent), otherwise hold as licence-only. A Craft re-capture in an uncontended session would upgrade this to high and confirm the annual-billing basis."
+    },
+    {
+      "record_id": "tech:codenameone",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://www.codenameone.com/pricing.html",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_12a32ad1fffb5a59dd1a3936396446b4a808f9bf969cfb0b6eadf62043b6a9c9",
+          "ev_663d41b5a6dcd4adcc484652b7fa51b80efb610c8dc7c6effa40016fd5d3fbe6"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0: 100 build credits/month (8 per iOS cloud build), 4 MB user JAR limit, JavaScript cloud/local web builds; framework GPLv2 classpath exception, no royalties"
+        },
+        {
+          "name": "Basic",
+          "price_usd_month": 25,
+          "summary": "$25/month billed annually ($300/year; annual prices are monthly equivalents): unlimited build credits, native sources, 50 MB JAR, 5,000 pushes/mo, 5 automated submissions/mo"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 85,
+          "summary": "$85/month billed annually ($1,020/year): everything in Basic plus concurrent builds, Crash Protection to GitHub Issues, 1M pushes/mo, email support"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": 450,
+          "summary": "$450/month billed annually ($5,400/year): everything in Pro plus high-priority builds/CI, on-device tests, 10M pushes/mo, phone support, annual invoicing"
+        },
+        {
+          "name": "Corporate",
+          "price_usd_month": null,
+          "summary": "Starts at $25,000 USD/year scoped per deployment: private/on-prem Codename One cloud, dedicated isolated stack; talk to us in site chat (annual figure, no monthly price extracted)"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis): open and capture title/URL both 'Pricing | Codename One' at www.codenameone.com/pricing/ (catalog URL .../pricing.html redirects to /pricing/); tier name↔price mapping read from the rendered cards/FAQ in /tmp/opencode/craft-batch13-codenameone/page.html. Page states: 'Open source. No royalties.' and 'The framework does not charge per application, per install, or as a share of revenue... Your subscription pays for Codename One cloud and support services, not permission to distribute your application.' Free card: '100 build credits each month, 8 credits per iOS cloud build, 4 MB user JAR limit, JavaScript cloud and local web builds'. Paid-plans section header: 'Annual / Monthly / Annual billing selected. Prices shown are monthly equivalents with yearly billing.' — the capture renders the annual-billing state, so Basic $25 USD/month billed annually at $300/year (unlimited build credits, native platform sources, 50 MB build JAR size, 5,000 push notifications/month, 5 automated submissions/month beta, two weeks versioning, Commerce validation up to $10,000/month), Pro $85 USD/month billed annually at $1,020/year (everything in Basic, concurrent cloud builds, Crash Protection with GitHub Issues, 1 million push notifications/month, email support, 14-day trial), Enterprise $450 USD/month billed annually at $5,400/year (everything in Pro, high-priority builds and CI, on-device unit tests, 10 million push notifications/month, phone support during office hours, annual invoicing). Corporate section: 'Starts at $25,000 USD / year / Scoped per deployment / Talk to us in site chat' for a private/on-premises Codename One cloud — drafted null because only an annual starting figure is published, with that figure stated in its summary. Footnote: 'Per developer seat / Plans are not priced per application.' Monthly-toggle prices were not rendered in the capture; the drafted monthly figures are the published annual-billing monthly equivalents with the annual totals stated in each summary. The GPLv2-with-classpath-exception framework itself carries no royalty; the drafted tiers are the Codename One cloud-build/service plans."
+    },
+    {
+      "record_id": "tech:frontegg",
+      "pricing_model_current": "usage_based",
+      "confidence": "high",
+      "source_url": "https://frontegg.com/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_ba301b4bcd40af2a4cb32348ac58c8223f40c46b50420876617b8f59cd52e2a7",
+          "ev_8d120692ebb2163d2337f20027c077112fd31bfb6b2dfd6a66ae578f55a99a77"
+        ],
+        "request_ids": [
+          "29718aaf-7ab0-4008-a704-9c53e9a701e2"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Pay as you go",
+          "price_usd_month": 0,
+          "summary": "$0 at free allowance: up to 7,500 MAU, 5 SSO/SCIM connections, unlimited orgs/seats, custom domain, hosted login; calculator bills beyond allowance (rates not extracted)"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom/contact sales: everything in Pay as you go plus multiple environments, advanced fraud protection, 99.99% uptime SLA, premium support; no fixed price extracted"
+        }
+      ],
+      "review_note": "High confidence in structure, CONDITIONAL-HOLD verdict (Craft-rendered basis, attempt 3): attempts 1-2 captures were contaminated (FastMCP homepage; huggingface/diffusers setup.py — discarded), and a Context answer (29718aaf-7ab0-4008-a704-9c53e9a701e2, sources=[official pricing page]) was spent before attempt 3 produced a valid capture agreeing on 'Frontegg Pricing: Start Free with up to 7,500 MAU' at frontegg.com/pricing; tier structure read from the rendered cards, calculator and FAQ in /tmp/opencode/craft-batch13-frontegg3/page.html. Cards: 'Pay as you go / Perfect for opening up your first set of APIs / $ 0 /month' with 'Always included: Fully Customized Hosted Login, 7,500 Monthly Active Users, 5 Enterprise Connections (SSO/SCIM), Unlimited Organizations, Custom Domain'; 'Enterprise / For large-scale applications with custom needs / Popular / Custom / Contact sales / Includes everything from PAYG, plus Add-ons Available, Multiple Environments, Advanced Fraud Protection, 99.99% Uptime SLA, Premium Support'. Page header: 'CIAM pricing: start free, scale as you grow... Pay only for what you use, starting free up to 7,500 users' with B2B/B2C calculator sliders (MAU, enterprise connections, M2M tokens); FAQ confirms 'The Pay as you go plan is $0 a month for up to 7,500 monthly active users and 5 enterprise SSO/SCIM connections... No credit card is needed' and 'Both plans include unlimited team seats and unlimited organizations', and Enterprise adds custom roles/permissions, entitlements, per-tenant MFA, unlimited environments, audit log streaming, private deployment, 99.99% SLA, premium support, HIPAA BAAs with 'Pricing is custom'. CONDITIONAL-HOLD because there is no published paid monthly figure anywhere: Pay as you go is a usage calculator free only up to the stated allowance (per-unit rates beyond the allowance are calculator-bound and were not extracted from the rendered HTML), and Enterprise is custom/contact-sales — the batch-12 heap/steadybit custom-only pattern. The two tiers are drafted only because page structure confirms both tier names exist; leader should hold/skip this record unless a $0-free-allowance + custom-enterprise pair is wanted, or re-capture with calculator states exercised."
+    },
+    {
+      "record_id": "tech:circleci",
+      "pricing_model_current": "usage_based",
+      "confidence": "high",
+      "source_url": "https://circleci.com/pricing/",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_e9061601c62dc0d76ff05536307d94bd7252a6751202389156f07e340b4612ae",
+          "ev_a2a3b1995f1bf8f39c8ee8fc25807b172c31cd8ad37471e953606227a2b1ba77"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0/month, no credit card: up to 6,000 build minutes (small Docker), up to 5 active users/month, 30x concurrency; 30,000 free credits/month in plan comparison"
+        },
+        {
+          "name": "Performance",
+          "price_usd_month": 15,
+          "summary": "Starting at $15/month, pay only for what you use (credits): 30,000 credits included free, 5 active users, add users $15/mo, 80x concurrency; larger resources"
+        },
+        {
+          "name": "Scale",
+          "price_usd_month": null,
+          "summary": "Custom/billed annually, book a demo: customizable plans, enterprise controls, largest resource classes incl. GPU, optional 24/7 support; no monthly figure extracted"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis, attempt 2): attempt 1 capture was contaminated (Gunicorn docs; ev_71734deac6160f61ba33dc9857521ccd8d4b05c1081828007f04e3b4526ad2e2, discarded) and attempt 2 open/capture agree on 'Pricing and Plan Information - CircleCI' at circleci.com/pricing/ (unchanged); tier name↔price mapping read from the rendered cards, comparison and FAQ in /tmp/opencode/craft-batch13-circleci2/page.html. Cards: 'Free / All our premium features. For free. / No credit card required. / $0 /month' with up to 6,000 build minutes (small Docker resource class), up to 5 active users/month, Docker/Windows/Linux/Arm/macOS/self-hosted runners, 30x concurrency; 'Performance / Our most flexible plan. Pay only for what you use. / Starting at / $15 /month / Option to purchase bulk credits at a discount.' with 30,000 credits included free, 5 active users, 'Add additional users for $15/month', larger resources, 80x concurrency, optional 8x5 support add-on; 'Scale / Enterprise-level power. Built for unlimited scale. / Billed annually. / Get in touch / Book a demo' with customizable plans, enterprise controls, largest resource classes, all environments even GPU, optional 24/7 support add-on. Comparison/FAQ: credits are the currency (30,000 free credits/month on Free and Performance; Performance users purchase additional credits at $15 per every 25,000 credits, paid credits roll over up to 12 months; credits spend on active users, compute by resource, premium features, storage/network beyond thresholds at 420 credits/GB). Performance is drafted at its published 'Starting at $15/month' figure with the starting-at/pay-for-use basis stated in its summary (batch-12 SigNoz minimum precedent) — it is a credit-purchase starting point, not a flat unlimited price. Although the catalog model is usage_based and consumption is credit-metered on every tier, the page publishes named plans with monthly figures ($0 and starting-at $15), so it passes the named-plan test per the batch-12 Convex precedent; Scale carries no published monthly figure and is drafted null. Leader may still hold Performance as pure credit-usage if the stricter batch-12 openobserve/uptrace line is preferred."
+    }
+  ]
+}

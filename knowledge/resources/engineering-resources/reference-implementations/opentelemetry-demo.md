@@ -65,7 +65,16 @@ versions:
   scheme: semver
   latest_stable: 3.1.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2022-10-24"
+    - major: '2'
+      status: unknown
+      released_at: "2025-02-19"
+    - major: '3'
+      status: current
+      released_at: "2026-07-24"
 fit:
   use_when:
     - statement: You want a working, vendor-neutral reference architecture showing idiomatic OpenTelemetry Collector pipelines, trace propagation, Prometheus metrics, and Grafana dashboards.
@@ -139,6 +148,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 3.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:opentelemetry-demo: versions.tracked_majors (source: https://github.com/open-telemetry/opentelemetry-demo/releases).'
+    source_url: https://github.com/open-telemetry/opentelemetry-demo/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Individual microservice SDK versions inside the polyglot demo update asynchronously across sub-releases.
 spec:

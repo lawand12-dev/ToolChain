@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Offers Cranelift/JIT, LLVM, and singlepass engines plus Wasmer Edge/serverless hosting."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "7.6.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "7.6.0", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2018-11-23"}, {major: "1", status: "unknown", released_at: "2021-01-05"}, {major: "2", status: "unknown", released_at: "2021-06-16"}, {major: "3", status: "unknown", released_at: "2022-11-20"}, {major: "4", status: "unknown", released_at: "2023-06-22"}, {major: "5", status: "unknown", released_at: "2024-10-29"}, {major: "6", status: "unknown", released_at: "2025-04-24"}, {major: "7", status: "current", released_at: "2026-01-28"}]}
 fit:
   use_when:
     - statement: "You embed or run WebAssembly workloads at the edge or in plugins and want multiple engines, WASI, and a batteries-included CLI/server."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The wasmerio/wasmer repository LICENSE states Wasmer is distributed under the MIT License.", "source_url": "https://github.com/wasmerio/wasmer/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Wasmer documentation describes Wasmer as a universal WebAssembly runtime for cloud, edge, and embedded execution with WASI support.", "source_url": "https://docs.wasmer.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 7.6.0 confirmed via Official Wasmer GitHub releases: 'Release v7.6.0' marked Latest (tag v7.6.0). (accessed 2026-12-12).", "source_url": "https://github.com/wasmerio/wasmer/releases", "source_tier": "tier1_official_primary", "version_scope": "7.6.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:wasmer: versions.tracked_majors (source: https://github.com/wasmerio/wasmer/releases).'
+    source_url: https://github.com/wasmerio/wasmer/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Wasmer release minor was not recorded; check wasmer.io/docs or GitHub releases before pinning a runtime version."
 spec:

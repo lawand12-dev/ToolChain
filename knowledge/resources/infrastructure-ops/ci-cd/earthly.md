@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.8.16"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-03-12"
 fit:
   use_when:
     - statement: "You want the same build/test/package pipeline to run identically locally and in any CI, defined once in an Earthfile with containerised, cached steps."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.8.16"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:earthly: versions.tracked_majors (source: https://github.com/earthly/earthly/releases).'
+    source_url: https://github.com/earthly/earthly/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Earthly release number is not pinned here; check earthly/earthly releases before pinning CI installer versions."
 spec:

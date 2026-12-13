@@ -45,7 +45,25 @@ versions:
   scheme: "semver"
   latest_stable: "13.5.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '8'
+      status: unknown
+      released_at: "2024-07-10"
+    - major: '9'
+      status: unknown
+      released_at: "2024-07-10"
+    - major: '10'
+      status: unknown
+      released_at: "2024-07-03"
+    - major: '11'
+      status: unknown
+      released_at: "2024-06-20"
+    - major: '12'
+      status: unknown
+      released_at: "2025-02-07"
+    - major: '13'
+      status: current
+      released_at: "2026-02-06"
 fit:
   use_when:
     - statement: "A PHP codebase needs a standard xUnit runner with data providers, mock objects, and coverage reporting in CI."
@@ -89,6 +107,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "13.5.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:phpunit: versions.tracked_majors (source: https://github.com/sebastianbergmann/phpunit/releases).'
+    source_url: https://github.com/sebastianbergmann/phpunit/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable PHPUnit version was not pinned in this entry; confirm the major matching your PHP version before installing."
   - "Exact PHP version floor per PHPUnit major needs checking against the release you select."

@@ -42,7 +42,16 @@ versions:
   scheme: semver
   latest_stable: "3.4.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2015-08-18"
+    - major: '2'
+      status: unknown
+      released_at: "2020-12-18"
+    - major: '3'
+      status: current
+      released_at: "2025-04-22"
 fit:
   use_when:
     - {statement: "Batch data pipelines need scheduled, retryable, observable DAG runs defined in Python.", evidence_ids: ["ev-002"]}
@@ -67,6 +76,12 @@ evidence:
   - {id: ev-001, claim: "Apache Airflow GitHub repository publishes Airflow under the Apache License 2.0.", source_url: "https://github.com/apache/airflow", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Airflow documentation describes DAG-based workflow authoring, scheduling, and monitoring.", source_url: "https://airflow.apache.org/docs/apache-airflow/stable/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms apache/airflow latest stable version 3.4.0 (accessed 2026-12-12).","source_url":"https://github.com/apache/airflow/releases/tag/3.4.0","source_tier":"tier2_registry_advisory","version_scope":"3.4.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:airflow: versions.tracked_majors (source: https://github.com/apache/airflow/releases).'
+    source_url: https://github.com/apache/airflow/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed Airflow pricing and supported hosting options were not verified in this record."

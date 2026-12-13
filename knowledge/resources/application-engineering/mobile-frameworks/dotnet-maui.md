@@ -35,7 +35,25 @@ versions:
   scheme: "semver"
   latest_stable: "11.0.20"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '6'
+      status: unknown
+      released_at: "2022-05-23"
+    - major: '7'
+      status: unknown
+      released_at: "2022-11-07"
+    - major: '8'
+      status: unknown
+      released_at: "2023-11-14"
+    - major: '9'
+      status: unknown
+      released_at: "2024-11-12"
+    - major: '10'
+      status: unknown
+      released_at: "2025-11-11"
+    - major: '11'
+      status: current
+      released_at: "2026-11-10"
 fit:
   use_when:
     - {statement: "Your team writes C# and wants native iOS, Android, macOS, and Windows apps from one project.", evidence_ids: ["ev-002"]}
@@ -58,6 +76,12 @@ evidence:
   - {id: "ev-001", claim: "The dotnet/maui repository distributes .NET MAUI under the MIT License.", source_url: "https://github.com/dotnet/maui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official .NET MAUI documentation covers single-project apps, XAML, Shell navigation, and iOS/Android/macOS/Windows targets.", source_url: "https://learn.microsoft.com/dotnet/maui/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms dotnet/maui latest stable version 11.0.20 (accessed 2026-12-12).","source_url":"https://github.com/dotnet/maui/releases/tag/11.0.20","source_tier":"tier2_registry_advisory","version_scope":"11.0.20","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dotnet-maui: versions.tracked_majors (source: https://github.com/dotnet/maui/releases).'
+    source_url: https://github.com/dotnet/maui/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable .NET MAUI version was not verified in this revision; check official .NET MAUI releases."
   - "Exact workload versions per .NET release were not pinned; install workloads for the .NET SDK you use."

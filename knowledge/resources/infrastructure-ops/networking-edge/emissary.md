@@ -45,7 +45,22 @@ versions:
   scheme: "semver"
   latest_stable: "4.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-07-18"
+    - major: '1'
+      status: unknown
+      released_at: "2020-01-15"
+    - major: '2'
+      status: unknown
+      released_at: "2021-10-19"
+    - major: '3'
+      status: unknown
+      released_at: "2022-06-28"
+    - major: '4'
+      status: current
+      released_at: "2026-03-26"
 fit:
   use_when:
     - statement: "You run microservices on Kubernetes and want Envoy-backed ingress/API-gateway routing (mappings/CRDs, TLS, auth, ratelimit, canary headers) declared from the cluster itself."
@@ -96,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.2.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:emissary: versions.tracked_majors (source: https://github.com/emissary-ingress/emissary/releases).'
+    source_url: https://github.com/emissary-ingress/emissary/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Emissary-ingress release, supported Kubernetes/Envoy versions, and OSS-vs-Ambassador-commercial feature boundaries are not pinned here; check official docs/releases."
 spec:

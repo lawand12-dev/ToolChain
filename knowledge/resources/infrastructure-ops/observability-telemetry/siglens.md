@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.0.57"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-11-08"
+    - major: '1'
+      status: current
+      released_at: "2024-11-07"
 fit:
   use_when:
     - statement: "You ingest high-volume logs (and metrics) and want a self-hosted, single-binary analytics store with fast search/query and Elasticsearch/OTLP ingestion instead of a managed log SaaS bill."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.0.57"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:siglens: versions.tracked_majors (source: https://github.com/siglens/siglens/releases).'
+    source_url: https://github.com/siglens/siglens/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable SigLens release and clustering/retention limits for your volume are not pinned here; check siglens/siglens releases/docs and load-test ingestion/query before replacing a log stack."
 spec:

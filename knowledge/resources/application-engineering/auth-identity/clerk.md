@@ -163,17 +163,17 @@ evidence:
     version_scope: null
     observed_at: 2026-12-11
   - id: ev-006
-    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40clerk%2Fnextjs
-    source_tier: tier2_registry_advisory
+    claim: "Official clerk/javascript GitHub release @clerk/nextjs@7.0.0 published 2026-03-03 confirms tracked major 7 released_at 2026-03-03."
+    source_url: https://github.com/clerk/javascript/releases/tag/%40clerk%2Fnextjs%407.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-007
-    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40clerk%2Fnextjs
-    source_tier: tier2_registry_advisory
+    claim: "Official clerk/javascript GitHub release @clerk/nextjs@7.0.0 published 2026-03-03 confirms tracked major 7 released_at 2026-03-03."
+    source_url: https://github.com/clerk/javascript/releases/tag/%40clerk%2Fnextjs%407.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
 unknowns:
   - Exact MAU pricing thresholds and enterprise SAML add-on rates are subject to vendor plan updates.
 spec:

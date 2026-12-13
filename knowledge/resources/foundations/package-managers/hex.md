@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Installed as a Mix archive (`mix local.hex`); hex.pm is the public repository, with private mirrors supported."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.8.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.8.0", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2018-01-16"}, {major: "1", status: "unknown", released_at: "2021-12-13"}, {major: "2", status: "current", released_at: "2022-10-30"}]}
 fit:
   use_when:
     - statement: "You build Elixir/Erlang projects with Mix and need to fetch deps from hex.pm, publish packages, or run a private Hex repository."
@@ -47,6 +47,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:hex: versions.latest_stable (source: https://github.com/hexpm/hex/releases/tag/v2.8.0).'
     source_url: https://github.com/hexpm/hex/releases/tag/v2.8.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hex: versions.tracked_majors (source: https://github.com/hexpm/hex/releases).'
+    source_url: https://github.com/hexpm/hex/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

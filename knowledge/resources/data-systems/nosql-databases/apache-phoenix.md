@@ -42,7 +42,13 @@ versions:
   scheme: semver
   latest_stable: "5.3.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: unknown
+      released_at: "2021-05-21"
+    - major: '5'
+      status: current
+      released_at: "2021-06-07"
 fit:
   use_when:
     - {statement: "Existing HBase wide-column tables need SQL querying, joins, and secondary indexes without a separate serving store.", evidence_ids: ["ev-002"]}
@@ -67,6 +73,12 @@ evidence:
   - {id: ev-001, claim: "Apache Phoenix GitHub repository publishes Phoenix under the Apache License 2.0.", source_url: "https://github.com/apache/phoenix", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Apache Phoenix site states Phoenix compiles SQL queries into HBase scans and produces JDBC result sets.", source_url: "https://phoenix.apache.org/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms apache/phoenix latest stable version 5.3.2 (accessed 2026-12-12).","source_url":"https://github.com/apache/phoenix/releases/tag/5.3.2","source_tier":"tier2_registry_advisory","version_scope":"5.3.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:apache-phoenix: versions.tracked_majors (source: https://github.com/apache/phoenix/releases).'
+    source_url: https://github.com/apache/phoenix/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact ACID transaction scope and supported HBase version combinations were not verified in this record."

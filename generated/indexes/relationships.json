@@ -60157,7 +60157,16 @@
     "incoming": []
   },
   "tech:fast-csv": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:exceljs",
@@ -60657,6 +60666,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:fastmcp",
+        "target_id": "tech:fastapi",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -61619,7 +61637,16 @@
     "incoming": []
   },
   "tech:fastmcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:fastapi",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:beartype",
@@ -70651,7 +70678,16 @@
     "incoming": []
   },
   "tech:gltf-transform-core": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:gluon": {
@@ -114042,6 +114078,15 @@
         ]
       },
       {
+        "source_id": "tech:fast-csv",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:fast-deep-equal",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -114121,6 +114166,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:gltf-transform-core",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {

@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.64.8"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-11-19"
 fit:
   use_when:
     - statement: "Swift projects wanting automatic, deterministic formatting (indentation, wrapping, import organisation) enforced by a CI --lint check."
@@ -59,6 +62,12 @@ evidence:
   - {id: "ev-001", claim: "SwiftFormat is released on GitHub under the MIT license.", source_url: "https://github.com/nicklockwood/SwiftFormat", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official SwiftFormat documentation describes its formatting rules, CLI options, and .swiftformat configuration file.", source_url: "https://github.com/nicklockwood/SwiftFormat", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms nicklockwood/SwiftFormat latest stable version 0.64.8 (accessed 2026-12-12).","source_url":"https://github.com/nicklockwood/SwiftFormat/releases/tag/0.64.8","source_tier":"tier2_registry_advisory","version_scope":"0.64.8","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:swiftformat: versions.tracked_majors (source: https://github.com/nicklockwood/SwiftFormat/releases).'
+    source_url: https://github.com/nicklockwood/SwiftFormat/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable SwiftFormat version was not pinned in this entry; check GitHub releases before pinning."
   - "Rule names and defaults evolve between releases; verify flags for the pinned version."

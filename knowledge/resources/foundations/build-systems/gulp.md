@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Gulp 5 line; still widely used in legacy asset pipelines while newer projects favour bundlers and npm scripts."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "5.0.1", lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "5.0.1", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2014-01-17"}, {major: "4", status: "unknown", released_at: "2018-01-01"}, {major: "5", status: "current", released_at: "2024-03-29"}]}
 fit:
   use_when:
     - statement: "You automate asset copying, transpilation, or multi-step file pipelines in Node.js with streaming transforms."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The gulpjs/gulp repository LICENSE states Gulp is distributed under the MIT License.", "source_url": "https://github.com/gulpjs/gulp", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Gulp homepage and getting-started docs describe Gulp as a toolkit to automate tedious workflows based on streams, run from a gulpfile.", "source_url": "https://gulpjs.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms gulpjs/gulp latest stable version 5.0.1 (accessed 2026-12-12).","source_url":"https://github.com/gulpjs/gulp/releases/tag/v5.0.1","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:gulp: versions.tracked_majors (source: https://github.com/gulpjs/gulp/releases).'
+    source_url: https://github.com/gulpjs/gulp/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Gulp minor was not recorded; check gulpjs.com docs before pinning plugins."
   - "Compatibility of older gulp plugins with current Node.js LTS was not recorded."

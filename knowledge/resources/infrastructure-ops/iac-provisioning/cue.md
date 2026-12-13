@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.18.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2021-07-03"
 fit:
   use_when:
     - statement: "You need one schema-rich source of truth to validate and generate Kubernetes/IaC configuration (JSON/YAML) per environment instead of templating strings."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.18.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cue: versions.tracked_majors (source: https://github.com/cue-lang/cue/releases).'
+    source_url: https://github.com/cue-lang/cue/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable CUE release/module ecosystem state is not pinned here; check cue-lang/cue releases and pin CUE/module versions per project."
 spec:

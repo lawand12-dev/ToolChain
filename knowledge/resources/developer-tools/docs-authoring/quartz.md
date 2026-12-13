@@ -39,7 +39,16 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "5.5.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2022-01-03"
+    - major: '4'
+      status: unknown
+      released_at: "2023-08-21"
+    - major: '5'
+      status: current
+      released_at: "2026-11-09"
 fit:
   use_when:
     - {statement: "You keep notes in Markdown with wikilinks/backlinks and want to publish them as a fast, linked website.", evidence_ids: ["ev-002"]}
@@ -60,6 +69,12 @@ evidence:
   - {id: "ev-001", claim: "The official jackyzha0/quartz repository publishes Quartz under the MIT licence as a fast static site generator for Markdown notes.", source_url: "https://github.com/jackyzha0/quartz", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Quartz documentation documents Quartz's official product/documentation surface.", source_url: "https://quartz.jzhao.xyz/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms jackyzha0/quartz latest stable version 5.5.0 (accessed 2026-12-12).","source_url":"https://github.com/jackyzha0/quartz/releases/tag/v5.5.0","source_tier":"tier2_registry_advisory","version_scope":"5.5.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:quartz: versions.tracked_majors (source: https://github.com/jackyzha0/quartz/releases).'
+    source_url: https://github.com/jackyzha0/quartz/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check quartz.jzhao.xyz or GitHub releases before citing one."
   - "Plugin and transformer APIs evolve between majors; pin Quartz and plugins when publishing long-lived gardens."

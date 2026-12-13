@@ -45,7 +45,22 @@ versions:
   scheme: "semver"
   latest_stable: "11.0.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '7'
+      status: unknown
+      released_at: "2025-12-17"
+    - major: '8'
+      status: unknown
+      released_at: "2025-12-17"
+    - major: '9'
+      status: unknown
+      released_at: "2025-06-10"
+    - major: '10'
+      status: unknown
+      released_at: "2025-10-28"
+    - major: '11'
+      status: current
+      released_at: "2026-12-01"
 fit:
   use_when:
     - statement: "A UI team wants isolated component development, visual review, documentation, and addon-based a11y/interaction testing."
@@ -89,6 +104,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "11.0.5"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:storybook: versions.tracked_majors (source: https://github.com/storybookjs/storybook/releases).'
+    source_url: https://github.com/storybookjs/storybook/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Storybook version was not pinned in this entry; check the current major and renderer compatibility matrix."
   - "Package layout changed across Storybook majors (for example addon package names); verify per-major migration notes."

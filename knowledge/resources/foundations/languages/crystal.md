@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Syntax and many libraries mirror Ruby, but types are inferred statically and code compiles ahead of time."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "1.22.3", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.22.3", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2014-09-28"}, {major: "1", status: "current", released_at: "2021-03-22"}]}
 fit:
   use_when:
     - statement: "You love Ruby's syntax and productivity but need statically typed, compiled native performance for services, CLIs, or parsers."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The crystal-lang/crystal repository LICENSE states Crystal is distributed under the Apache License 2.0.", "source_url": "https://github.com/crystal-lang/crystal/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Crystal reference describes Crystal as an object-oriented language with Ruby-like syntax, static type checking, and type inference.", "source_url": "https://crystal-lang.org/reference/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.22.3 confirmed via Official crystal-lang/crystal GitHub latest release tag 1.22.3. (accessed 2026-12-12).", "source_url": "https://github.com/crystal-lang/crystal/releases/tag/1.22.3", "source_tier": "tier1_official_primary", "version_scope": "1.22.3", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:crystal: versions.tracked_majors (source: https://github.com/crystal-lang/crystal/releases).'
+    source_url: https://github.com/crystal-lang/crystal/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Crystal release was not recorded; check crystal-lang.org/install before pinning a compiler version."
 spec:

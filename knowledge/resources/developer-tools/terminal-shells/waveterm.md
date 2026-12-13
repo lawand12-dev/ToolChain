@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.14.5"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-09-08"
 fit:
   use_when:
     - {statement: "You switch constantly between terminal output, file previews, docs, and dashboards and want them in one workspace.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "The official wavetermdev/waveterm repository publishes Wave Terminal under the Apache License 2.0 terms.", source_url: "https://github.com/wavetermdev/waveterm", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Wave Terminal documentation covers blocks, widgets, previews, connections, and the wsh helper.", source_url: "https://docs.waveterm.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms wavetermdev/waveterm latest stable version 0.14.5 (accessed 2026-12-12).","source_url":"https://github.com/wavetermdev/waveterm/releases/tag/v0.14.5","source_tier":"tier2_registry_advisory","version_scope":"0.14.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:waveterm: versions.tracked_majors (source: https://github.com/wavetermdev/waveterm/releases).'
+    source_url: https://github.com/wavetermdev/waveterm/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "AI-assistant features may require a configured model provider; confirm data handling for any enabled provider before use."

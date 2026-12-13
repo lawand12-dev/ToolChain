@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.7.11"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-06-03"
+    - major: '1'
+      status: unknown
+      released_at: "2019-11-20"
+    - major: '2'
+      status: unknown
+      released_at: "2020-10-26"
+    - major: '3'
+      status: current
+      released_at: "2024-04-08"
 fit:
   use_when:
     - statement: "You need cheap, horizontally scalable log storage/querying by labels with LogQL, integrated with Grafana dashboards."
@@ -89,6 +101,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.7.11"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:loki: versions.tracked_majors (source: https://github.com/grafana/loki/releases).'
+    source_url: https://github.com/grafana/loki/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Loki release number is not pinned in this entry; check grafana/loki releases before pinning."
 spec:

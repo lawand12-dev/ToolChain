@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.42.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2018-09-18"
 fit:
   use_when:
     - statement: "You run multiple Prometheus clusters and need HA querying, global PromQL federation, long-term object-storage retention, and downsampling/compaction you operate yourself."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.42.5"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:thanos: versions.tracked_majors (source: https://github.com/thanos-io/thanos/releases).'
+    source_url: https://github.com/thanos-io/thanos/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Thanos release and Prometheus compatibility matrix are not pinned here; check thanos-io/thanos releases and official docs before upgrading."
 spec:

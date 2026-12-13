@@ -35,7 +35,34 @@ versions:
   scheme: "semver"
   latest_stable: "9.0.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2013-09-04"
+    - major: '1'
+      status: unknown
+      released_at: "2013-09-05"
+    - major: '3'
+      status: unknown
+      released_at: "2014-12-22"
+    - major: '4'
+      status: unknown
+      released_at: "2015-09-21"
+    - major: '5'
+      status: unknown
+      released_at: "2020-07-04"
+    - major: '6'
+      status: unknown
+      released_at: "2025-01-27"
+    - major: '7'
+      status: unknown
+      released_at: "2025-10-11"
+    - major: '8'
+      status: unknown
+      released_at: "2026-02-19"
+    - major: '9'
+      status: current
+      released_at: "2026-08-26"
 fit:
   use_when:
     - statement: "Python projects whose import order churns in review and who want deterministic sections enforced in CI."
@@ -59,6 +86,12 @@ evidence:
   - {"id": "ev-001", "claim": "isort is released on GitHub under the MIT license.", "source_url": "https://github.com/PyCQA/isort", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official isort documentation describes configuration, profiles, sections, and command-line usage.", "source_url": "https://pycqa.github.io/isort/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms PyCQA/isort latest stable version 9.0.2 (accessed 2026-12-12).","source_url":"https://github.com/PyCQA/isort/releases/tag/9.0.2","source_tier":"tier2_registry_advisory","version_scope":"9.0.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:isort: versions.tracked_majors (source: https://github.com/PyCQA/isort/releases).'
+    source_url: https://github.com/PyCQA/isort/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable isort version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Profile and section behaviour changes between majors; verify the pinned profile against your formatter settings."

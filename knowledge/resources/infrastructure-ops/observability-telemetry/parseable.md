@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.2.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-09-02"
+    - major: '1'
+      status: unknown
+      released_at: "2024-04-25"
+    - major: '2'
+      status: unknown
+      released_at: "2025-04-02"
+    - major: '3'
+      status: current
+      released_at: "2026-08-10"
 fit:
   use_when:
     - statement: "You want self-hosted log analytics on your own object storage with simple HTTP/OTLP ingestion, SQL querying, and Grafana dashboards instead of per-GB log SaaS pricing."
@@ -96,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.2.9"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:parseable: versions.tracked_majors (source: https://github.com/parseablehq/parseable/releases).'
+    source_url: https://github.com/parseablehq/parseable/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact SPDX licence expression, latest stable Parseable release, and HA/scaling limits are not pinned here; check official Parseable docs/repository licence before redistribution or large deployments."
 spec:

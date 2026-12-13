@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "26.10.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-04-04"
+    - major: '1'
+      status: current
+      released_at: "2020-03-09"
 fit:
   use_when:
     - {"statement": "You run ML on Kubernetes and need pipelines, notebooks, experiment tracking, and serving integrations in one platform.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -69,6 +75,12 @@ evidence:
   - {"id": "ev-001", "claim": "The kubeflow/kubeflow repository is Apache-2.0 licensed and describes Kubeflow as a Kubernetes-native ML platform.", "source_url": "https://github.com/kubeflow/kubeflow", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Kubeflow documentation covers Pipelines, Notebooks, and platform installation on Kubernetes.", "source_url": "https://www.kubeflow.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 26.10.0 confirmed via Kubeflow manifests releases redirect to kubeflow/community-distribution releases: 'Kubeflow Community Distribution 26.10.0 Latest'. (accessed 2026-12-12).", "source_url": "https://github.com/kubeflow/community-distribution/releases", "source_tier": "tier1_official_primary", "version_scope": "26.10.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:kubeflow: versions.tracked_majors (source: https://github.com/kubeflow/kubeflow/releases).'
+    source_url: https://github.com/kubeflow/kubeflow/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Component versions and install profiles differ per Kubeflow release; pin the full manifest set for one release together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

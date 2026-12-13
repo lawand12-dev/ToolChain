@@ -39,7 +39,19 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "4.7.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2017-09-07"
+    - major: '2'
+      status: unknown
+      released_at: "2020-01-29"
+    - major: '3'
+      status: unknown
+      released_at: "2023-01-24"
+    - major: '4'
+      status: current
+      released_at: "2024-10-05"
 fit:
   use_when:
     - {statement: "You want the same lint/format/check suite to run locally on every commit and again in CI, declared in one YAML file.", evidence_ids: ["ev-002"]}
@@ -59,6 +71,12 @@ evidence:
   - {id: "ev-001", claim: "The official pre-commit/pre-commit repository publishes pre-commit under the MIT licence as a framework for managing pre-commit hooks.", source_url: "https://github.com/pre-commit/pre-commit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official pre-commit documentation documents pre-commit's official product/documentation surface.", source_url: "https://pre-commit.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms pre-commit/pre-commit latest stable version 4.7.0 (accessed 2026-12-12).","source_url":"https://github.com/pre-commit/pre-commit/releases/tag/v4.7.0","source_tier":"tier2_registry_advisory","version_scope":"4.7.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pre-commit: versions.tracked_majors (source: https://github.com/pre-commit/pre-commit/releases).'
+    source_url: https://github.com/pre-commit/pre-commit/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check pre-commit.com or GitHub releases before citing one."
   - "First run downloads hook environments per repository revision; air-gapped setups need a prepared cache/mirror."

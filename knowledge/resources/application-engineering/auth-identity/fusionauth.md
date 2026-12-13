@@ -20,6 +20,19 @@ pricing:
   summary: "Cloud and self-hosted editions with free/community and paid tiers; confirm current FusionAuth pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Community
+      price_usd_month: 0
+      summary: '$0 self-hosted: Free/unlimited core authentication edition on own infrastructure, Community support (forums/GitHub); separate from paid Cloud tiers'
+    - name: Starter
+      price_usd_month: 162
+      summary: '$162/mo starting price at default 1,000 MAUs (slider default), billed annually: Premium features incl. advanced MFA, breached password detection, app theming, basic hosting'
+    - name: Essentials
+      price_usd_month: 240
+      summary: '$240/mo starting price at default 1,000 MAUs (slider default), billed annually: advanced connectivity/MFA, custom OAuth scopes, business hosting, email support (24-48h)'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom: card displays ''Starting at $ Contact us/mo, billed annually'' at default 1,000 MAUs — contact sales, no displayed fixed monthly price'
 platforms: ["cloud", "browser", "linux", "macos", "windows"]
 software_status:
   state: "active"
@@ -54,6 +67,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "FusionAuth presents FusionAuth on fusionauth.io as its customer identity and auth platform for cloud and self-hosted use.", source_url: "https://fusionauth.io/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official FusionAuth documentation covers OAuth/OIDC setup, users, applications, MFA, webhooks, and SDK/deployment options.", source_url: "https://fusionauth.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:fusionauth: pricing.tiers (source: https://fusionauth.io/pricing).'
+    source_url: https://fusionauth.io/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact/latest version and edition feature matrix were not pinned in this revision; check official FusionAuth releases/docs."
   - "FusionAuth pricing, user limits, and community-versus-paid edition boundaries were not verified in this revision."

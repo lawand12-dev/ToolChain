@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "3.6.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2013-08-27"
+    - major: '2'
+      status: unknown
+      released_at: "2017-09-12"
+    - major: '3'
+      status: current
+      released_at: "2024-01-11"
 fit:
   use_when:
     - statement: "You want a small self-hosted trace collector/UI for Zipkin-format spans (Brave or OTel Zipkin exporter) without running Jaeger/Tempo."
@@ -96,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.6.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:zipkin: versions.tracked_majors (source: https://github.com/openzipkin/zipkin/releases).'
+    source_url: https://github.com/openzipkin/zipkin/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Zipkin server release number is not pinned here; check openzipkin/zipkin releases before pinning container images."
 spec:

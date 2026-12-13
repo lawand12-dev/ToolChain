@@ -42,7 +42,37 @@ versions:
   scheme: semver
   latest_stable: "32.1.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2017-10-17"
+    - major: '3'
+      status: unknown
+      released_at: "2019-05-09"
+    - major: '4'
+      status: unknown
+      released_at: "2021-09-21"
+    - major: '5'
+      status: unknown
+      released_at: "2022-05-18"
+    - major: '6'
+      status: unknown
+      released_at: "2023-02-08"
+    - major: '7'
+      status: unknown
+      released_at: "2025-01-30"
+    - major: '9'
+      status: unknown
+      released_at: "2025-03-28"
+    - major: '10'
+      status: unknown
+      released_at: "2025-06-10"
+    - major: '13'
+      status: unknown
+      released_at: "2025-07-08"
+    - major: '27'
+      status: current
+      released_at: "2026-06-19"
 fit:
   use_when:
     - {statement: "You need full-text search with a SQL interface and real-time indexing.", evidence_ids: ["ev-002"]}
@@ -67,6 +97,12 @@ evidence:
   - {id: ev-001, claim: "Manticore Search GitHub LICENSE publishes the search database under GPL version 3.", source_url: "https://github.com/manticoresoftware/manticoresearch/blob/main/LICENSE", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Manticore manual describes SQL-created indexes, full-text and vector search, and real-time indexing.", source_url: "https://manual.manticoresearch.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 32.1.3 confirmed via Official GitHub manticoresoftware/manticoresearch release 'Manticore Search 32.1.3' (2026-11-20). (accessed 2026-12-12).", "source_url": "https://github.com/manticoresoftware/manticoresearch/releases/tag/release-32.1.3", "source_tier": "tier1_official_primary", "version_scope": "32.1.3", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:manticoresearch: versions.tracked_majors (source: https://github.com/manticoresoftware/manticoresearch/releases).'
+    source_url: https://github.com/manticoresoftware/manticoresearch/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact GPL obligations for a specific distribution model were not verified in this record."

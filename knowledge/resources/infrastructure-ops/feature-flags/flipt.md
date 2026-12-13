@@ -51,7 +51,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.14.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-02-16"
+    - major: '1'
+      status: unknown
+      released_at: "2020-10-31"
+    - major: '2'
+      status: current
+      released_at: "2025-08-12"
 fit:
   use_when:
     - statement: "You want feature flags as Git-managed code with REST/gRPC evaluation and real-time updates, self-hosted or on the hosted Pro tier."
@@ -101,6 +110,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.14.2"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:flipt: versions.tracked_majors (source: https://github.com/flipt-io/flipt/releases).'
+    source_url: https://github.com/flipt-io/flipt/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Hosted Pro plan limits beyond the pricing-page summary were not pinned here."
   - "Only-vs-or-later GPL grant wording beyond the GPLv3 LICENSE text was not pinned here."

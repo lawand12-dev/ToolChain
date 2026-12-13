@@ -49,6 +49,16 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "4.22.0"
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2024-08-29"
+    - major: '3'
+      status: unknown
+      released_at: "2025-05-02"
+    - major: '4'
+      status: current
+      released_at: "2025-07-31"
 fit:
   use_when:
     - {statement: "You need a multi-tenant identity platform (OIDC/SAML, organizations, passkeys/MFA) that you can run as managed cloud or self-hosted with the same codebase.", evidence_ids: ["ev-002"]}
@@ -88,6 +98,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:zitadel: pricing.tiers (source: https://zitadel.com/pricing).'
     source_url: https://zitadel.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:zitadel: versions.tracked_majors (source: https://github.com/zitadel/zitadel/releases).'
+    source_url: https://github.com/zitadel/zitadel/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

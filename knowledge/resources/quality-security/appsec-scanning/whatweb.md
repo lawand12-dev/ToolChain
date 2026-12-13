@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.6.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2017-11-23"
 fit:
   use_when:
     - statement: "Authorised web-technology inventory of staging/owned sites before vulnerability prioritisation or migration planning."
@@ -60,6 +63,12 @@ evidence:
   - {"id": "ev-002", "claim": "Official WhatWeb documentation/repository describes plugins, aggression levels, and usage.", "source_url": "https://github.com/urbanadventurer/WhatWeb", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms urbanadventurer/WhatWeb latest stable version 0.6.4 and license GPL-2.0 (accessed 2026-12-12).","source_url":"https://github.com/urbanadventurer/WhatWeb/releases/tag/v0.6.4","source_tier":"tier2_registry_advisory","version_scope":"0.6.4","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "GitHub repository license metadata lists GPL-2.0 for this project (accessed 2026-12-12).", "source_url": "https://github.com/urbanadventurer/WhatWeb", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:whatweb: versions.tracked_majors (source: https://github.com/urbanadventurer/WhatWeb/releases).'
+    source_url: https://github.com/urbanadventurer/WhatWeb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable WhatWeb version was not pinned in this entry; check GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

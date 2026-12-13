@@ -55,7 +55,13 @@ versions:
   scheme: semver
   latest_stable: "2.1.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2025-08-08"
+    - major: '2'
+      status: current
+      released_at: "2026-06-12"
 fit:
   use_when:
   - statement: Your Java or Spring Boot team is adding LLM features such as chat, tool calling, or retrieval.

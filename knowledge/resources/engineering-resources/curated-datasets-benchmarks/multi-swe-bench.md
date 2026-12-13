@@ -40,7 +40,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.0.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2025-06-05"
 fit:
   use_when:
     - {statement: "You evaluate coding agents on real multilingual issues (Java, Go, Rust, C/C++, JS/TS) rather than Python alone.", evidence_ids: ["ev-002"]}
@@ -62,6 +65,12 @@ evidence:
   - {id: "ev-002", claim: "The Multi-SWE-bench README documents multilingual issue instances, Docker environments, and running agents against the benchmark.", source_url: "https://github.com/multi-swe-bench/multi-swe-bench/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms multi-swe-bench/multi-swe-bench latest stable version 1.0.0 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/multi-swe-bench/multi-swe-bench/releases/tag/v1.0.0","source_tier":"tier2_registry_advisory","version_scope":"1.0.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo states data, code and container images are fully open source and the project is licensed under Apache License 2.0, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/multi-swe-bench/multi-swe-bench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:multi-swe-bench: versions.tracked_majors (source: https://github.com/multi-swe-bench/multi-swe-bench/releases).'
+    source_url: https://github.com/multi-swe-bench/multi-swe-bench/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact licence expression for benchmark code and per-language data was not verified for this record on 2026-12-11; confirm in the repository."
   - "Latest stable release, instance counts per language, and harness command surface were not pinned for this record; cite the version you ran."

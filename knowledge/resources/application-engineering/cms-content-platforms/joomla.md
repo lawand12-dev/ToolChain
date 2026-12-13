@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "6.2.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2021-08-17"
+    - major: '4'
+      status: unknown
+      released_at: "2021-08-17"
+    - major: '5'
+      status: unknown
+      released_at: "2023-10-17"
+    - major: '6'
+      status: current
+      released_at: "2025-10-14"
 fit:
   use_when:
     - {statement: "You want a GPL PHP CMS platform with administration, extensions, templates, and user management for websites or intranets.", evidence_ids: ["ev-002"]}
@@ -58,6 +70,12 @@ evidence:
   - {id: "ev-001", claim: "Joomla CMS is distributed under the GNU General Public License v2.0 or later in the joomla/joomla-cms repository on GitHub.", source_url: "https://github.com/joomla/joomla-cms/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Joomla documentation covers installation, administration, templates, extensions, users, and content workflows.", source_url: "https://docs.joomla.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms joomla/joomla-cms latest stable version 6.2.2 (accessed 2026-12-12).","source_url":"https://github.com/joomla/joomla-cms/releases/tag/6.2.2","source_tier":"tier2_registry_advisory","version_scope":"6.2.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:joomla: versions.tracked_majors (source: https://github.com/joomla/joomla-cms/releases).'
+    source_url: https://github.com/joomla/joomla-cms/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Joomla releases."
   - "Joomla extension ecosystem maintenance per extension was not pinned here."

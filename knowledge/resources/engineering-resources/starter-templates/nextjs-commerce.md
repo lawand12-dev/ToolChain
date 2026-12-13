@@ -42,7 +42,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2023-04-18"
 fit:
   use_when:
     - {statement: "You maintain or fork an existing Next.js Commerce storefront built from the archived vercel/commerce template.", evidence_ids: ["ev-001", "ev-002"]}
@@ -63,6 +66,12 @@ evidence:
   - {id: "ev-001", claim: "The official vercel/commerce repository states it is archived and the template deprecated, with development moved to vercel/shop; the repository is MIT-licensed.", source_url: "https://github.com/vercel/commerce", source_tier: "tier1_official_primary", version_scope: "archived", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Next.js Commerce README describes a template using React Server Components, Server Actions, Suspense, and useOptimistic, run locally after linking Vercel and pulling environment variables.", source_url: "https://github.com/vercel/commerce/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "archived", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1 confirmed via Official vercel/commerce GitHub releases: /releases/latest redirects to the sole release tag 'v1' (archived template; ls-remote shows v1 is the only tag). (accessed 2026-12-12).", "source_url": "https://github.com/vercel/commerce/releases/tag/v1", "source_tier": "tier1_official_primary", "version_scope": "1", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:nextjs-commerce: versions.tracked_majors (source: https://github.com/vercel/commerce/releases).'
+    source_url: https://github.com/vercel/commerce/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact dependency and environment-variable set must be taken from the archived commit you fork; upstream no longer updates the template."
   - "Migration path to the successor vercel/shop template was not pinned for this record; follow the archived README pointer for new storefronts."

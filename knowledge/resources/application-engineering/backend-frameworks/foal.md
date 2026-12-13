@@ -35,7 +35,25 @@ versions:
   scheme: "semver"
   latest_stable: "5.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-11-01"
+    - major: '1'
+      status: unknown
+      released_at: "2019-07-11"
+    - major: '2'
+      status: unknown
+      released_at: "2020-11-27"
+    - major: '3'
+      status: unknown
+      released_at: "2022-10-28"
+    - major: '4'
+      status: unknown
+      released_at: "2023-09-06"
+    - major: '5'
+      status: current
+      released_at: "2025-05-27"
 fit:
   use_when:
     - {statement: "You are building a TypeScript REST API on Node.js and want controllers, hooks, and schema validation in one framework.", evidence_ids: ["ev-002"]}
@@ -96,6 +114,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:morgan for tech:foal: npm registry dependencies of @foal/core@5.3.0: morgan ~1.11.0 (source: https://registry.npmjs.org/%40foal%2Fcore).'
     source_url: https://registry.npmjs.org/%40foal%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:foal: versions.tracked_majors (source: https://github.com/foalts/foal/releases).'
+    source_url: https://github.com/foalts/foal/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

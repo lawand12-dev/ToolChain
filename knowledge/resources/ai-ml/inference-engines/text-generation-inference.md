@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.3.7"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-02-03"
+    - major: '1'
+      status: unknown
+      released_at: "2023-07-28"
+    - major: '2'
+      status: unknown
+      released_at: "2024-04-12"
+    - major: '3'
+      status: current
+      released_at: "2024-12-09"
 fit:
   use_when:
     - {"statement": "You want a production-ready Hugging Face-native server for an open-weight LLM with batching and quantization options.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -69,6 +81,12 @@ evidence:
   - {"id": "ev-001", "claim": "TGI repository is Apache-2.0 licensed and distributes production inference as Docker images for GPU serving.", "source_url": "https://github.com/huggingface/text-generation-inference", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Hugging Face TGI documentation describes continuous batching, quantization, and OpenAI-compatible serving endpoints.", "source_url": "https://huggingface.co/docs/text-generation-inference/index", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms huggingface/text-generation-inference latest stable version 3.3.7 (accessed 2026-12-12).","source_url":"https://github.com/huggingface/text-generation-inference/releases/tag/v3.3.7","source_tier":"tier2_registry_advisory","version_scope":"3.3.7","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:text-generation-inference: versions.tracked_majors (source: https://github.com/huggingface/text-generation-inference/releases).'
+    source_url: https://github.com/huggingface/text-generation-inference/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported models, quantisation formats, and hardware backends change per release; check the release notes for your model."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

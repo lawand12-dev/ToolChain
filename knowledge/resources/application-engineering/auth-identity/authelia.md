@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "4.39.28"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2020-01-24"
+    - major: '4'
+      status: current
+      released_at: "2019-12-10"
 fit:
   use_when:
     - {statement: "You self-host apps behind a reverse proxy and need SSO plus MFA via forward auth.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "The authelia/authelia repository distributes Authelia under the Apache-2.0 License.", source_url: "https://github.com/authelia/authelia", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Authelia documentation covers deployment, forward auth, multi-factor authentication, and identity providers.", source_url: "https://www.authelia.com/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms authelia/authelia latest stable version 4.39.28 (accessed 2026-12-12).","source_url":"https://github.com/authelia/authelia/releases/tag/v4.39.28","source_tier":"tier2_registry_advisory","version_scope":"4.39.28","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:authelia: versions.tracked_majors (source: https://github.com/authelia/authelia/releases).'
+    source_url: https://github.com/authelia/authelia/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Authelia version was not verified in this revision; check official Authelia releases."
   - "Exact latest stable Authelia version was not verified in this revision; check the Authelia releases."

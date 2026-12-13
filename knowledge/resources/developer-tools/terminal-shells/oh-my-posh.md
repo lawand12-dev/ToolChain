@@ -40,7 +40,40 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "33.4.2"
-  tracked_majors: []
+  tracked_majors:
+    - major: '23'
+      status: unknown
+      released_at: "2024-10-11"
+    - major: '24'
+      status: unknown
+      released_at: "2024-11-04"
+    - major: '25'
+      status: unknown
+      released_at: "2025-02-27"
+    - major: '26'
+      status: unknown
+      released_at: "2025-05-29"
+    - major: '27'
+      status: unknown
+      released_at: "2025-10-03"
+    - major: '28'
+      status: unknown
+      released_at: "2025-11-23"
+    - major: '29'
+      status: unknown
+      released_at: "2026-01-06"
+    - major: '30'
+      status: unknown
+      released_at: "2026-07-30"
+    - major: '31'
+      status: unknown
+      released_at: "2026-08-30"
+    - major: '32'
+      status: unknown
+      released_at: "2026-11-08"
+    - major: '33'
+      status: current
+      released_at: "2026-11-17"
 fit:
   use_when:
     - {statement: "You want a rich, themeable prompt with Git, language-runtime, and cloud segments in zsh, bash, or PowerShell.", evidence_ids: ["ev-002"]}
@@ -60,6 +93,12 @@ evidence:
   - {id: "ev-001", claim: "The official JanDeDobbeleer/oh-my-posh repository publishes Oh My Posh under the MIT licence.", source_url: "https://github.com/JanDeDobbeleer/oh-my-posh", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Oh My Posh documentation covers installation, themes, segments, and shell integration for supported shells.", source_url: "https://ohmyposh.dev/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms JanDeDobbeleer/oh-my-posh latest stable version 33.4.2 (accessed 2026-12-12).","source_url":"https://github.com/JanDeDobbeleer/oh-my-posh/releases/tag/v33.4.2","source_tier":"tier2_registry_advisory","version_scope":"33.4.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:oh-my-posh: versions.tracked_majors (source: https://github.com/JanDeDobbeleer/oh-my-posh/releases).'
+    source_url: https://github.com/JanDeDobbeleer/oh-my-posh/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

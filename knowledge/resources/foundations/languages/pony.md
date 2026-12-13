@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Pony is maintained by its community with a slower release cadence than mainstream languages."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.78.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.78.2", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2016-08-28"}]}
 fit:
   use_when:
     - statement: "You build concurrent systems software and want actor-model parallelism with compile-time data-race guarantees."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The ponylang/ponyc repository LICENSE states Pony is distributed under the BSD 2-Clause license.", "source_url": "https://github.com/ponylang/ponyc/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Pony website describes Pony as a memory-safe, actor-model, statically typed compiled language.", "source_url": "https://www.ponylang.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms ponylang/ponyc latest stable version 0.78.2 (accessed 2026-12-12).","source_url":"https://github.com/ponylang/ponyc/releases/tag/0.78.2","source_tier":"tier2_registry_advisory","version_scope":"0.78.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pony: versions.tracked_majors (source: https://github.com/ponylang/ponyc/releases).'
+    source_url: https://github.com/ponylang/ponyc/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable ponyc release was not recorded; check the Pony repository before pinning."
   - "Whether your team can absorb Pony's capability-type learning curve was not recorded."

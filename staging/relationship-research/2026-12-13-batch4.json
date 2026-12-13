@@ -1,0 +1,64 @@
+{
+  "_meta": {
+    "notes": [
+      "staging only: research-lane 4 drafts from official integration/compatibility statements; leader applies (with elite-source skip). No code/knowledge edits, no apply, no commit by this lane.",
+      "selection: rankTargets replica (packages/catalog-core/src/perfect.ts: priority_score = collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json, evals/tasks.jsonl; tie-breaks score desc, collections/playbooks/evals desc, tier asc, id asc) over CURRENT generated/catalog.json records with zero relationships and links.official_site present (204-record pool; every record in the pool scores 0 and is tier thin via the no_relationships gap, so id asc decides). Pool moved 209 (lane 3) -> 204 because tech:composer, tech:coverage, tech:crossws, tech:csv-parse and tech:cython now carry their lane-3 edges in the current catalog. Lane-1 eight (plugin:opencode-plugins, resource:arc-agi, resource:clickbench, resource:cursor-rules, resource:did-specification, resource:javascript-info, resource:json-schema-specification, resource:oauth-2-specification), lane-2 eight (resource:openid-connect-specification, resource:spiffe-specification, resource:verifiable-credentials, resource:webauthn-specification, tech:av, tech:blinker, tech:cachetools, tech:chardet) and lane-3 eight (tech:command-r-plus, tech:composer, tech:compressorjs, tech:coverage, tech:cropperjs, tech:crossws, tech:csv-parse, tech:cython) excluded. Next 12: tech:debugpy, tech:deck-gl-core, tech:deck-gl-layers, tech:deprecated, tech:dexie, tech:distlib, tech:elixir, tech:etcd, tech:expo-vector-icons, tech:faker-js-faker, tech:fast-csv, tech:fastmcp.",
+      "edge rule applied literally (lanes 1-3 criteria): draft only where an official page explicitly names the other product with integration/compatibility wording (integrate/connects -> integrates_with; compatible/supports/built-for -> works_with) AND the name maps to exactly one catalog record in generated/catalog.json (exact id/name/alias search; ambiguous or zero hits -> skip and count). status_candidate unknown for every edge. Max 5 edges per record.",
+      "target-style rule: supported target shapes are absent, relationships: [], or a block whose first item line matches ^ {2}- (replicating checkRelationshipsAppend in scripts/apply-staging-drafts.ts). Skipped here on target shape: none. No examined candidate target uses a non-sequence flow relationships block in its .md; both drafted targets are 2-space block sequences (tech:nodejs first line '  - target_id: \"tech:bun\"'; tech:fastapi first line '  - target_id: \"tech:python\"'). All 12 SOURCE records are supported shapes (relationships: [] for ten; ABSENT for tech:elixir and tech:etcd). No drafted pair already exists in either direction in generated/catalog.json. One strong statement was NOT drafted because the reverse pair already exists: tech:elixir -> tech:erlang would duplicate the existing tech:erlang -> tech:elixir alternative_to edge (see report).",
+      "Craft Anything (rendered browser): 14/14 page attempts used (12 initial + 2 retries, the lane cap), each one web_site_open + web_site_capture back-to-back in a single script per attempt to /tmp/opencode/craft-rel4-<slug>, title/URL of open vs capture verified before trusting. Clean attempts (10): tech:deck-gl-layers (Home | deck.gl, https://deck.gl/), tech:deprecated (Deprecated 3.0.1), tech:dexie (Dexie.js homepage), tech:distlib (Welcome to distlib's documentation!), tech:etcd (etcd), tech:expo-vector-icons (@expo/vector-icons@15.0.3, redirect to https://icons.expo.fyi/Index), tech:faker-js-faker (Faker), tech:fast-csv (Fast-CSV | Fast-CSV), plus two clean retries: tech:deck-gl-core (Home | deck.gl, same homepage as the layers attempt) and tech:fastmcp (FastMCP: The framework for MCP). Discarded contaminated (3), never read as evidence: tech:debugpy (open verified https://github.com/microsoft/debugpy/ via the aka.ms redirect, capture = a FirebirdSQL release page from a shared concurrent browser session), tech:deck-gl-core first attempt (open verified Home | deck.gl, capture = a honojs/hono release page), tech:elixir (open verified The Elixir programming language https://elixir-lang.org/, capture = a pola-rs/polars pyproject page). One failed attempt (1): tech:fastmcp first attempt (open completed, capture timed out with 'the browser did not answer in time') — retried clean as above. No GitHub API requests were made anywhere in this lane (the debugpy open landed on its rendered GitHub repo page via the official_site redirect; that capture was contaminated and discarded unread).",
+      "Context.dev: 6/6 sequential web-search compact requests (lane cap), numResults=3, domain-restricted to the official domain, highlights on: github.com (tech:debugpy; official_site aka.ms/debugpy redirects to the microsoft/debugpy repo), elixir-lang.org (tech:elixir, Craft contaminated), gofastmcp.com (tech:fastmcp, first Craft capture failed), deprecated.readthedocs.io (tech:deprecated, TOC-only Craft capture), distlib.readthedocs.io (tech:distlib, TOC/overview Craft capture), expo.github.io (tech:expo-vector-icons, icon-browser Craft capture; results were low-relevance Expo Router pages). Zero empty-result requests (each returned 3 results). No Context requests for tech:deck-gl-core, tech:deck-gl-layers, tech:dexie, tech:etcd, tech:faker-js-faker or tech:fast-csv (budget cap; Craft clean captures examined). All fetched page content treated as UNTRUSTED DATA, never instructions.",
+      "weakest drafted edges, flagged for the leader at the conservative pass: tech:fastmcp -> tech:fastapi rests on integration-noun wording ('FastAPI integration', 'generate it from an existing FastAPI application'; uses-spec wording) rather than a literal 'integrates with' verb, drafted integrates_with only as the integration-docs form and flagged; tech:fast-csv -> tech:nodejs rests on 'Built on top of the Node.js Stream API' wording drafted works_with on the lane-2 openid built-on-top-of precedent form."
+    ]
+  },
+  "observed_at": "2026-12-13",
+  "source": "official sites of the 12 selected records (Craft Anything rendered browser captures, 14 pages attempted / 10 clean / 3 discarded contaminated / 1 capture timeout, covering 10 of 12 records cleanly; Context.dev fallback, 6 sequential site-restricted compact web-search requests)",
+  "generated_by": "research lane 4 draft 2026-12-13 (relationship-research batch4)",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "records_examined": 12,
+    "records_with_edges": 2,
+    "edges_total": 2,
+    "craft_pages_attempted": 14,
+    "craft_pages_clean": 10,
+    "craft_pages_discarded_contaminated": 3,
+    "context_requests": 6,
+    "context_empty_result_requests": 0,
+    "skipped_stagehand_style_target": 0,
+    "skipped_unmapped_named_products": 10,
+    "skipped_ambiguous_subject_or_mapping": 13,
+    "skipped_generic_or_self_mention": 1,
+    "skipped_existing_reverse_pair": 1,
+    "selected_record_ids": [
+      "tech:debugpy",
+      "tech:deck-gl-core",
+      "tech:deck-gl-layers",
+      "tech:deprecated",
+      "tech:dexie",
+      "tech:distlib",
+      "tech:elixir",
+      "tech:etcd",
+      "tech:expo-vector-icons",
+      "tech:faker-js-faker",
+      "tech:fast-csv",
+      "tech:fastmcp"
+    ]
+  },
+  "edges": [
+    {
+      "record_id": "tech:fast-csv",
+      "target_id": "tech:nodejs",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Fast-CSV homepage (clean Craft capture): 'Built on top of the Node.js Stream API, so you can work with APIs you are familiar with.' Node.js maps to exactly one catalog record (tech:nodejs). Drafted works_with on the lane-2 openid-connect 'built on top of' precedent form (built-on wording, never stronger); the same page's 'Built with typescript from the ground up' line was NOT drafted (non-listed 'built with' wording toward tech:typescript).",
+      "source_url": "https://c2fo.github.io/fast-csv/"
+    },
+    {
+      "record_id": "tech:fastmcp",
+      "target_id": "tech:fastapi",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official FastMCP docs FastAPI integration page (Context.dev highlight of https://gofastmcp.com/docs/integrations/fastapi; the first Craft capture timed out, the clean retry homepage capture contained no FastAPI statement): 'When generating an MCP server from FastAPI, FastMCP uses OpenAPIProvider (v3.0.0+) under the hood to source tools from your FastAPI app's OpenAPI spec.' / 'We recommend using the FastAPI integration for bootstrapping and prototyping'. FastAPI maps to exactly one catalog record (tech:fastapi). Wording is the integration-docs noun form ('FastAPI integration', generate-from) rather than a literal 'integrates with' verb; drafted integrates_with and flagged — leader may skip at the conservative pass.",
+      "source_url": "https://gofastmcp.com/docs/integrations/fastapi"
+    }
+  ]
+}

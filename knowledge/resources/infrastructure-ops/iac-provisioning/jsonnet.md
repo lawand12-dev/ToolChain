@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.22.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2015-05-01"
 fit:
   use_when:
     - statement: "You generate repetitive JSON/YAML (e.g. Kubernetes manifests per environment) and want real functions/imports/mixins instead of copy-pasted YAML or string templates."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.22.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:jsonnet: versions.tracked_majors (source: https://github.com/google/jsonnet/releases).'
+    source_url: https://github.com/google/jsonnet/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Jsonnet release and library ecosystem versions are not pinned here; check google/jsonnet releases and pin Jsonnet/library versions per project."
 spec:

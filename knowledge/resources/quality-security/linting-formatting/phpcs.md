@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "3.7.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2013-07-02"
+    - major: '2'
+      status: unknown
+      released_at: "2014-12-05"
+    - major: '3'
+      status: current
+      released_at: "2017-05-04"
 fit:
   use_when:
     - statement: "CI style gates for PHP where PSR-12 (or a documented project standard) must be enforced mechanically."
@@ -96,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.7.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:phpcs: versions.tracked_majors (source: https://github.com/squizlabs/PHP_CodeSniffer/releases).'
+    source_url: https://github.com/squizlabs/PHP_CodeSniffer/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable PHP_CodeSniffer version was not pinned in this entry; check Packagist/GitHub releases before pinning."
   - "Community ruleset packages (e.g. WordPress/Laravel standards) version independently; pin the ruleset package too."

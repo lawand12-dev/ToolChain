@@ -35,7 +35,25 @@ versions:
   scheme: "semver"
   latest_stable: "26.11"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '18'
+      status: unknown
+      released_at: "2018-02-26"
+    - major: '19'
+      status: unknown
+      released_at: "2019-08-07"
+    - major: '20'
+      status: unknown
+      released_at: "2020-01-03"
+    - major: '21'
+      status: unknown
+      released_at: "2021-10-04"
+    - major: '23'
+      status: unknown
+      released_at: "2023-08-14"
+    - major: '26'
+      status: current
+      released_at: "2026-09-03"
 fit:
   use_when:
     - {statement: "You author scenes in Blender and want Armory exports to Krom, HTML5, or native targets.", evidence_ids: ["ev-002"]}
@@ -58,6 +76,12 @@ evidence:
   - {id: "ev-001", claim: "The armory3d/armory repository distributes Armory3D under the MIT License.", source_url: "https://github.com/armory3d/armory", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Armory3D site presents an open-source 3D engine focused on portability and Blender integration.", source_url: "https://armory3d.org/engine/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms armory3d/armory latest stable version 26.11 (accessed 2026-12-12).","source_url":"https://github.com/armory3d/armory/releases/tag/26.11","source_tier":"tier2_registry_advisory","version_scope":"26.11","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:armory3d: versions.tracked_majors (source: https://github.com/armory3d/armory/releases).'
+    source_url: https://github.com/armory3d/armory/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Armory3D version was not verified in this revision; check official Armory3D releases."
   - "Exact latest stable Armory3D SDK release was not verified in this revision; check armory3d.org downloads."

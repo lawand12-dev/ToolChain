@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "4.7.10"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: current
+      released_at: "2026-04-27"
 fit:
   use_when:
     - statement: "You have your own VPS or servers and want Heroku-style Git deployments, databases, preview apps, and env management from one dashboard."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.7.10"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:coolify: versions.tracked_majors (source: https://github.com/coollabsio/coolify/releases).'
+    source_url: https://github.com/coollabsio/coolify/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Coolify release number is not pinned in this entry; check coollabsio/coolify releases before pinning an upgrade."
 spec:

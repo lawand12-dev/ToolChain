@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.9.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2018-08-16"
 fit:
   use_when:
     - statement: "A Python codebase wants a dedicated security lint gate for dangerous calls (subprocess shell=True, pickle, weak hashes, eval)."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.9.4"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:bandit: versions.tracked_majors (source: https://github.com/PyCQA/bandit/releases).'
+    source_url: https://github.com/PyCQA/bandit/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Bandit version was not pinned in this entry; check PyPI releases before pinning."
   - "Overlap and parity with Ruff's S rules change per release and should be compared for your rule set."

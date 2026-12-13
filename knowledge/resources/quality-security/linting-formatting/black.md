@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "26.12.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '22'
+      status: unknown
+      released_at: "2022-01-29"
+    - major: '23'
+      status: unknown
+      released_at: "2023-02-01"
+    - major: '24'
+      status: unknown
+      released_at: "2024-01-26"
+    - major: '25'
+      status: unknown
+      released_at: "2025-01-29"
+    - major: '26'
+      status: current
+      released_at: "2026-01-18"
 fit:
   use_when:
     - statement: "Python projects wanting one deterministic format with no style debates, enforced by a CI check."
@@ -59,6 +74,12 @@ evidence:
   - {"id": "ev-001", "claim": "Black is released on GitHub under the MIT license.", "source_url": "https://github.com/psf/black", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Black documentation describes formatting options, pyproject.toml configuration, and CI check mode.", "source_url": "https://black.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms psf/black latest stable version 26.12.0 (accessed 2026-12-12).","source_url":"https://github.com/psf/black/releases/tag/26.12.0","source_tier":"tier2_registry_advisory","version_scope":"26.12.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:black: versions.tracked_majors (source: https://github.com/psf/black/releases).'
+    source_url: https://github.com/psf/black/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Black version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Preview-style changes between releases can reformat code; pin versions and run a full-format commit on upgrade."

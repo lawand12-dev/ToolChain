@@ -41,7 +41,19 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "8.0.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2017-05-17"
+    - major: '6'
+      status: unknown
+      released_at: "2022-11-02"
+    - major: '7'
+      status: unknown
+      released_at: "2023-11-15"
+    - major: '8'
+      status: current
+      released_at: "2026-09-29"
 fit:
   use_when:
     - {statement: "You start a new Electron desktop app and want an official starter template already wired for packaging and publishing.", evidence_ids: ["ev-002"]}
@@ -65,6 +77,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to resource:electron-forge: links.documentation (source: https://github.com/electron/forge).'
     source_url: https://github.com/electron/forge
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:electron-forge: versions.tracked_majors (source: https://github.com/electron/forge/releases).'
+    source_url: https://github.com/electron/forge/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

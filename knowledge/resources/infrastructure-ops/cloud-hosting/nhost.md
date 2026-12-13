@@ -29,6 +29,19 @@ pricing:
   summary: "Proprietary hosted platform billed by project resources/usage with possible free tier; current limits and prices belong on official Nhost pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Starter
+      price_usd_month: 0
+      summary: '$0/month: limit of 1 project (paused after 1 week inactivity); 1 GB database, 1 GB storage, 5 GB egress, functions, realtime APIs, IaC, community support'
+    - name: Pro
+      price_usd_month: 25
+      summary: 'From $25/month: everything in Starter plus 10 GB database, 50 GB storage/egress, automated backups, point-in-time recovery, email support; $15 compute credits incl.'
+    - name: Team
+      price_usd_month: 599
+      summary: 'From $599/month: everything in Pro plus SOC 2 Type II, email support SLA, dedicated Discord, external databases, advanced GraphQL; $15 compute credits incl.'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom/contact us: everything in Team plus SLAs, dedicated technical account manager, dedicated clusters (add-on); no fixed price extracted'
 platforms: ["browser", "cloud", "linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -88,6 +101,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:nhost: pricing.tiers (source: https://nhost.io/pricing).'
+    source_url: https://nhost.io/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact free/paid tier limits, regions, and current prices change over time; check official Nhost pricing and docs before budgeting or migrating data."
 spec:

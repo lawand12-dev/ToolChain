@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "3.0.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2021-07-22"
+    - major: '2'
+      status: unknown
+      released_at: "2024-09-09"
+    - major: '3'
+      status: current
+      released_at: "2026-06-18"
 fit:
   use_when:
     - {statement: "Building .NET websites or headless content APIs that need modular content parts, themes/modules, recipes, and multi-tenancy on ASP.NET Core.", evidence_ids: ["ev-002"]}
@@ -58,6 +67,12 @@ evidence:
   - {id: "ev-001", claim: "Orchard Core is distributed under the BSD-3-Clause license in the OrchardCMS/OrchardCore repository on GitHub.", source_url: "https://github.com/OrchardCMS/OrchardCore/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Orchard Core documentation covers installation, recipes, content parts, themes/modules, Liquid/Razor templates, APIs, and multi-tenancy.", source_url: "https://docs.orchardcore.net/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms OrchardCMS/OrchardCore latest stable version 3.0.1 (accessed 2026-12-12).","source_url":"https://github.com/OrchardCMS/OrchardCore/releases/tag/v3.0.1","source_tier":"tier2_registry_advisory","version_scope":"3.0.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:orchardcore: versions.tracked_majors (source: https://github.com/OrchardCMS/OrchardCore/releases).'
+    source_url: https://github.com/OrchardCMS/OrchardCore/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Orchard Core releases."
   - "Orchard Core module ecosystem maintenance per module was not pinned here."

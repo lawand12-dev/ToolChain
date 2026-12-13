@@ -44,7 +44,10 @@ versions:
   scheme: semver
   latest_stable: "3.54.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2025-03-19"
 fit:
   use_when:
   - statement: Your team works in VS Code and wants an AI agent extension with switchable modes for chat, edits, and autonomous tasks.

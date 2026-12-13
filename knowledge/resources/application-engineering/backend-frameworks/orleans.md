@@ -35,7 +35,28 @@ versions:
   scheme: "semver"
   latest_stable: "10.4.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2015-02-06"
+    - major: '2'
+      status: unknown
+      released_at: "2018-03-28"
+    - major: '3'
+      status: unknown
+      released_at: "2019-10-26"
+    - major: '7'
+      status: unknown
+      released_at: "2022-11-08"
+    - major: '8'
+      status: unknown
+      released_at: "2024-01-05"
+    - major: '9'
+      status: unknown
+      released_at: "2024-11-14"
+    - major: '10'
+      status: current
+      released_at: "2026-01-20"
 fit:
   use_when:
     - {statement: "You build .NET distributed services whose stateful entities map naturally to grains with clustering, persistence, and timers/reminders.", evidence_ids: ["ev-002"]}
@@ -58,6 +79,12 @@ evidence:
   - {id: "ev-001", claim: "Orleans is distributed under the MIT License in the dotnet/orleans repository on GitHub.", source_url: "https://github.com/dotnet/orleans", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Microsoft Orleans documentation covers grains, silos, clustering, persistence, streaming, hosting, and configuration.", source_url: "https://learn.microsoft.com/en-us/dotnet/orleans/overview", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms dotnet/orleans latest stable version 10.4.2 (accessed 2026-12-12).","source_url":"https://github.com/dotnet/orleans/releases/tag/v10.4.2","source_tier":"tier2_registry_advisory","version_scope":"10.4.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:orleans: versions.tracked_majors (source: https://github.com/dotnet/orleans/releases).'
+    source_url: https://github.com/dotnet/orleans/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Orleans version was not verified in this revision; check the official Orleans releases."
   - "Exact .NET version floor for the adopted Orleans release was not pinned in this revision."

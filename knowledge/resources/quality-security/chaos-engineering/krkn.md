@@ -45,7 +45,22 @@ versions:
   scheme: "semver"
   latest_stable: "5.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2022-08-24"
+    - major: '2'
+      status: unknown
+      released_at: "2024-10-03"
+    - major: '3'
+      status: unknown
+      released_at: "2025-01-31"
+    - major: '4'
+      status: unknown
+      released_at: "2025-07-03"
+    - major: '5'
+      status: current
+      released_at: "2026-02-02"
 fit:
   use_when:
     - statement: "OpenShift/Kubernetes resilience testing where YAML scenarios and CI/game-day automation fit platform testing."
@@ -103,6 +118,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "5.3.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:krkn: versions.tracked_majors (source: https://github.com/krkn-chaos/krkn/releases).'
+    source_url: https://github.com/krkn-chaos/krkn/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Krkn version was not pinned in this entry; check GitHub/container releases before pinning."
   - "OpenShift/Kubernetes version support and scenario schema change per release; verify for the pinned version."

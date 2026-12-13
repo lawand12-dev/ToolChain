@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.10.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2021-09-06"
 fit:
   use_when:
     - statement: "You want an open-source, scriptable local container runtime on macOS/Linux (Docker/Podman/containerd) with optional k3s, without Docker Desktop licensing."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.10.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:colima: versions.tracked_majors (source: https://github.com/abiosoft/colima/releases).'
+    source_url: https://github.com/abiosoft/colima/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Colima/Lima release numbers are not pinned here; check abiosoft/colima releases before pinning versions in dev/CI images."
 spec:

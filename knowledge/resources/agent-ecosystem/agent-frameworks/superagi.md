@@ -44,7 +44,10 @@ versions:
   scheme: semver
   latest_stable: "0.0.14"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-05-24"
 fit:
   use_when:
   - statement: You are building Python autonomous agents that need tools, memory, and workflow orchestration managed as a service.

@@ -45,7 +45,22 @@ versions:
   scheme: "semver"
   latest_stable: "4.6.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-04-07"
+    - major: '1'
+      status: unknown
+      released_at: "2019-06-22"
+    - major: '2'
+      status: unknown
+      released_at: "2020-08-15"
+    - major: '3'
+      status: unknown
+      released_at: "2021-09-24"
+    - major: '4'
+      status: current
+      released_at: "2024-04-16"
 fit:
   use_when:
     - statement: "You run stateful Kubernetes workloads and want LocalPV/hostpath or replicated persistent volumes from cluster nodes via CSI StorageClasses instead of a cloud block-storage dependency."
@@ -96,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.6.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openebs: versions.tracked_majors (source: https://github.com/openebs/openebs/releases).'
+    source_url: https://github.com/openebs/openebs/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable OpenEBS/engine versions and supported Kubernetes matrix are not pinned here; check openebs/openebs releases and official docs before upgrading storage."
 spec:

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "fastmcp", github_repo: "PrefectHQ/fastmcp"}
 links:
   official_site: "https://gofastmcp.com"
-  documentation: null
+  documentation: https://gofastmcp.com/docs/getting-started/welcome
   repository: "https://github.com/PrefectHQ/fastmcp"
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:fastapi
+    relation: integrates_with
+    status: unknown
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists fastmcp version 4.2.9 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/fastmcp/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.2.9", "observed_at": "2026-12-12"}
@@ -45,6 +49,18 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:fastmcp: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/fastmcp/json).'
     source_url: https://pypi.org/pypi/fastmcp/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship integrates_with tech:fastapi for tech:fastmcp: Official FastMCP docs FastAPI integration page (Context.dev highlight of https://gofastmcp.com/docs/integrations/fastapi; the first Craft capture timed out, the clean retry…'
+    source_url: https://gofastmcp.com/docs/integrations/fastapi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:fastmcp: links.documentation (source: https://gofastmcp.com/docs/getting-started/welcome).'
+    source_url: https://gofastmcp.com/docs/getting-started/welcome
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

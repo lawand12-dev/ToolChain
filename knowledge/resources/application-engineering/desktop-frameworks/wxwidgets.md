@@ -36,6 +36,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "3.3.4"
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2015-10-25"
+    - major: '3'
+      status: current
+      released_at: "2015-10-26"
 fit:
   use_when:
     - {statement: "You are building a native C++ desktop application that wants native-looking widgets on Windows, macOS, and Linux without abandoning C++.", evidence_ids: ["ev-002"]}
@@ -70,6 +77,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.3.4"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:wxwidgets: versions.tracked_majors (source: https://github.com/wxWidgets/wxWidgets/releases).'
+    source_url: https://github.com/wxWidgets/wxWidgets/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: []
 spec:
   domain: "cross_platform_desktop"

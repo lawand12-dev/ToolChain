@@ -39,7 +39,16 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "3.7.24"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2020-05-24"
+    - major: '2'
+      status: unknown
+      released_at: "2021-05-15"
+    - major: '3'
+      status: current
+      released_at: "2024-03-21"
 fit:
   use_when:
     - {statement: "You want Markdown notes across desktop and phone with local storage and optional self-hosted or cloud sync.", evidence_ids: ["ev-002"]}
@@ -60,6 +69,12 @@ evidence:
   - {id: "ev-001", claim: "The official laurent22/joplin repository states code is licensed under AGPL-3.0-or-later unless a directory contains its own LICENSE file.", source_url: "https://github.com/laurent22/joplin", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Joplin site documents its cross-platform Markdown notes apps, local storage, synchronisation, and end-to-end encryption options.", source_url: "https://joplinapp.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms laurent22/joplin latest stable version 3.7.24 (accessed 2026-12-12).","source_url":"https://github.com/laurent22/joplin/releases/tag/v3.7.24","source_tier":"tier2_registry_advisory","version_scope":"3.7.24","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:joplin: versions.tracked_majors (source: https://github.com/laurent22/joplin/releases).'
+    source_url: https://github.com/laurent22/joplin/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check joplinapp.org before citing one."
   - "Some sub-directories carry their own licence files instead of the AGPL default; check component licences before redistributing builds."

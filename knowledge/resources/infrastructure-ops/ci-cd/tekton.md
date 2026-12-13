@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.19.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-02-20"
+    - major: '1'
+      status: current
+      released_at: "2025-05-01"
 fit:
   use_when:
     - statement: "You want portable, reusable CI pipelines as Kubernetes CRDs that run identically on any conforming cluster or vendor platform."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.19.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tekton: versions.tracked_majors (source: https://github.com/tektoncd/pipeline/releases).'
+    source_url: https://github.com/tektoncd/pipeline/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Tekton Pipelines release number is not pinned in this entry; check tektoncd/pipeline releases before pinning."
 spec:

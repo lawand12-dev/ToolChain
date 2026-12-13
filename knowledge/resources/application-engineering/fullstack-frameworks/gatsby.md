@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "5.16.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-07-22"
+    - major: '1'
+      status: current
+      released_at: "2017-07-06"
 fit:
   use_when:
     - {statement: "You maintain an existing Gatsby site built on its GraphQL data layer and plugin ecosystem.", evidence_ids: ["ev-002"]}
@@ -256,6 +262,12 @@ evidence:
   - id: ev-023
     claim: 'Staging draft evidence: relationship requires tech:eslint for tech:gatsby: npm registry dependencies of gatsby@5.16.1: eslint ^7.32.0 (source: https://registry.npmjs.org/gatsby).'
     source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: registry draft applied to tech:gatsby: versions.tracked_majors (source: https://github.com/gatsbyjs/gatsby/releases).'
+    source_url: https://github.com/gatsbyjs/gatsby/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

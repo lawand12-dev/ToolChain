@@ -254,33 +254,33 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:cli-spinners for tech:nx: npm registry dependencies of nx@24.1.1: cli-spinners 2.6.1 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares cli-spinners 2.6.1 as a core dependency."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:cliui for tech:nx: npm registry dependencies of nx@24.1.1: cliui 8.0.1 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares cliui ^8.0.1 as a core dependency."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:dotenv for tech:nx: npm registry dependencies of nx@24.1.1: dotenv 16.4.7 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares dotenv ~16.4.5 as a core dependency."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:dotenv-expand for tech:nx: npm registry dependencies of nx@24.1.1: dotenv-expand 12.0.3 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares dotenv-expand ~12.0.3 as a core dependency."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:ejs for tech:nx: npm registry dependencies of nx@24.1.1: ejs 5.0.1 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares ejs 5.0.1 as a core dependency."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-015
@@ -290,15 +290,15 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:figures for tech:nx: npm registry dependencies of nx@24.1.1: figures 3.2.0 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares figures 3.2.0 as a core dependency."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:nx: npm registry dependencies of nx@24.1.1: ignore 7.0.12 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares ignore ^7.0.5 as a core dependency."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-018
@@ -308,9 +308,9 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:nx: npm registry dependencies of nx@24.1.1: minimatch 11.0.8 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares minimatch as a \"catalog:\" core dependency (workspace range not asserted)."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-020
@@ -320,33 +320,33 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:ora for tech:nx: npm registry dependencies of nx@24.1.1: ora 5.4.1 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares ora as a \"catalog:\" core dependency (workspace range not asserted)."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:picocolors for tech:nx: npm registry dependencies of nx@24.1.1: picocolors 1.1.1 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares picocolors as a \"catalog:\" core dependency (workspace range not asserted)."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:nx: npm registry dependencies of nx@24.1.1: semver 7.8.6 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares semver as a \"catalog:\" core dependency (workspace range not asserted)."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:smol-toml for tech:nx: npm registry dependencies of nx@24.1.1: smol-toml 1.9.0 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares smol-toml 1.9.0 as a core dependency."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:string-width for tech:nx: npm registry dependencies of nx@24.1.1: string-width 4.2.3 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares string-width ^4.2.3 as a core dependency."
+    source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-026

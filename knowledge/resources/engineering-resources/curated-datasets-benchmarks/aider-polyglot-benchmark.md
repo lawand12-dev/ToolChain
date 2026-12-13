@@ -40,7 +40,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.86.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-06-07"
 fit:
   use_when:
     - {statement: "You compare LLMs/agents on polyglot code editing where exercises span Python, JS, Go, Rust, Java, and C++.", evidence_ids: ["ev-002"]}
@@ -64,6 +67,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to resource:aider-polyglot-benchmark: links.repository (source: https://github.com/Aider-AI/aider).'
     source_url: https://github.com/Aider-AI/aider
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:aider-polyglot-benchmark: versions.tracked_majors (source: https://github.com/Aider-AI/aider/releases).'
+    source_url: https://github.com/Aider-AI/aider/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "4.37.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2026-03-30"
+    - major: '3'
+      status: unknown
+      released_at: "2026-04-11"
+    - major: '4'
+      status: current
+      released_at: "2026-09-01"
 fit:
   use_when:
     - {statement: "You need a self-hostable IAM with SSO, OAuth2/OIDC, SAML, MFA, organizations, and applications modelled centrally.", evidence_ids: ["ev-002"]}
@@ -59,6 +68,12 @@ evidence:
   - {id: "ev-001", claim: "Casdoor is distributed under the Apache License 2.0 in the casdoor/casdoor repository on GitHub.", source_url: "https://github.com/casdoor/casdoor/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Casdoor documentation describes Casdoor as an IAM/SSO platform covering OAuth2/OIDC, SAML, users, organizations, applications, and providers.", source_url: "https://casdoor.org/docs/overview", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms casdoor/casdoor latest stable version 4.37.0 (accessed 2026-12-12).","source_url":"https://github.com/casdoor/casdoor/releases/tag/v4.37.0","source_tier":"tier2_registry_advisory","version_scope":"4.37.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:casdoor: versions.tracked_majors (source: https://github.com/casdoor/casdoor/releases).'
+    source_url: https://github.com/casdoor/casdoor/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Casdoor releases."
   - "Casdoor Cloud pricing/regions, if used, were not verified in this revision."

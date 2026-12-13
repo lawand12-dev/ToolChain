@@ -1,0 +1,193 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Held-pricing verification lane: Craft Anything rendered browser captures first (official pricing pages, open->capture back-to-back per target in a single sequential script, output to /tmp/opencode/craft-held-<slug>, captured title/URL verified against the target product before drafting; browser toolset already enabled, no enable_toolset call needed), Context.dev fallback only where Craft captures failed (2 sequential requests, cap reached). Craft pages attempted: 8 of 8 allowed, of which 1 valid and 7 failed: tech:fusionauth attempt 1 open ev_a51801879fda537ad91938265754fca5cb2dfecca18ee8113c877036e1323860 + capture ev_05c16f580853cc059b3cf3a8854b637db744182a317ec838a16805af959f6328 served https://gofastmcp.com/ (FastMCP) — discarded; attempt 2 open ev_c1619d7fac2be035f5bc0e4e89c0c0d57af0075203d966f57bf6cfe8765b1eb8 + capture ev_153e892ad167c3306179d3e9351e6427c01cd7e0edaaf4c8d95b9212fab9c104 served https://frontegg.com/pricing (Frontegg) — discarded; attempt 3 open ev_50c20bb76a18f11a5a1650862c363b9b5e6a76d136768e5cb9f76c28f15882c5 + capture ev_1d5114f0f468e3545827b6cdc8b1dd72c2704adf7179143d41168e9755822c7b served https://www.gremlin.com/ (Gremlin) — discarded; attempt 4 open ev_139a99c50273e98e9cfcd8cc1044814e2be3a6ae1688627bd50991a466bf9e63 + capture ev_5318dfd2ec95cbdf5c9c0ece558ffc64fc93072d860ba39141e16e10ff72de1c VALID ('FusionAuth Pricing | Free and Flexible Plans for Your Authentication Needs' at fusionauth.io/pricing, unchanged open->capture, /tmp/opencode/craft-held-fusionauth4) — VERIFIED-APPLY-READY (default-view values only, see review_note). tech:spacelift open ev_12004f34535506b885179e4b049d22ceb4ad7b0648d11e749fa2bedfbf441a6c showed 'Plans and Pricing | Free plan | Spacelift' at spacelift.io/pricing, but capture ev_e6801ac5385cdaf2be59032a90fa1afe6cc3bf8961667c32cb007d767d2653d6 served https://gofastmcp.com/docs/getting-started/welcome (FastMCP) — discarded. tech:balena open ev_29a33757169a9d2b13b056537a76e399447beb17a40c1b655520f4451d2bd4cd showed 'IoT & Edge Device Management Pricing | Balena' at balena.io/pricing, but capture ev_6a659718e7349f314e15a1665ac02d93cb4b4438cb281c6c89388da3aee4b164 served https://github.com/huggingface/diffusers/releases (diffusers) — discarded. tech:browserstack open succeeded but the immediately following capture failed with 'no website is open' (no evidence ids returned; concurrent session navigation/close between open and capture) — no capture, nothing drafted from it. tech:tiptap open ev_76db1c0e82cebcbb67c6a98ea86e07774b7c1cd2e5bb160133ed3f1118db0835 showed 'Tiptap Pricing - Choose your fit' at tiptap.dev/pricing, but capture ev_36bab81f1c837707a865553f96608ad7f042b5bf53a95e9a286abd35d6cdb457 served https://github.com/ipxe/ipxe/releases/tag/v2.0.0 (iPXE) — discarded. All discarded captures were read only far enough to establish title/URL/domain mismatch (curl -L pre-checks: all five catalog pricing URLs return 200 with no redirect, so contamination is the shared-Craft-session concurrent-navigation pattern, not server redirects). Waits of 60s and 90s between attempts did not clear contention (other Craft lanes active throughout). Context calls: 2 successful of 2 allowed, sequential, spent only after Craft failures: tech:spacelift web-answers fast (request_id 4d7e0460-7772-4d26-b80c-1be21a13851a, official page only via controls.sources; returned all four plan prices null, partial=true — no Business/Enterprise figure extracted, nothing drafted from it beyond the prior batch-8 tiers carried below as held context); tech:tiptap web-scrape highlights on https://tiptap.dev/pricing (request_id 81f20346-ef22-4184-a234-35a4ab4e63ab; fragments show '[Tiptap platform pricing]', 'Billed monthly' toggle, annual figures $588/$1,788/$11,988 unattributed to tier names, cloud-document allowances, 'Team' features and '10 developer licenses', and an FAQ stating the editor runs without the Platform while collaboration/comments/history require managed cloud documents — surface identified as the Platform/cloud-documents surface, but no clean name<->monthly-price mapping, and annual figures were NOT converted to monthly). No Context requests were spent on tech:fusionauth (clean Craft capture), tech:balena or tech:browserstack (fallback cap allocated to spacelift/tiptap). Never-invent rule applied: no currency conversion and no annual->monthly conversion beyond what a page states as a monthly figure; custom/contact tiers carry price_usd_month null; FusionAuth non-default MAU brackets were NOT drafted as tiers (only the default slider view, per task scope). Every tier summary is <=240 chars, verified programmatically. CONFIDENCE BASIS FOR THE LEADER (tier-routing): these are fields-shape pricing drafts, which by apply-staging kind inference route as registry/tier2 evidence regardless of the confidence values here; confidence describes the pricing evidence only. tech:fusionauth rests on a clean Craft-rendered capture (tier1-capable pricing evidence if the leader wants that lane); the four STILL-HELD records rest on discarded contaminated captures plus (spacelift/tiptap) single Context calls — not tier1 evidence, do not apply their carried tiers without a clean re-capture in an uncontended session. Drafts only — leader applies selectively after review, and leader-side elite-record skipping still applies.",
+  "requests_used": 2,
+  "craft_pages_attempted": 8,
+  "drafts": [
+    {
+      "record_id": "tech:fusionauth",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "verdict": "VERIFIED-APPLY-READY",
+      "source_url": "https://fusionauth.io/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_139a99c50273e98e9cfcd8cc1044814e2be3a6ae1688627bd50991a466bf9e63",
+          "ev_5318dfd2ec95cbdf5c9c0ece558ffc64fc93072d860ba39141e16e10ff72de1c"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Community",
+          "price_usd_month": 0,
+          "summary": "$0 self-hosted: Free/unlimited core authentication edition on own infrastructure, Community support (forums/GitHub); separate from paid Cloud tiers"
+        },
+        {
+          "name": "Starter",
+          "price_usd_month": 162,
+          "summary": "$162/mo starting price at default 1,000 MAUs (slider default), billed annually: Premium features incl. advanced MFA, breached password detection, app theming, basic hosting"
+        },
+        {
+          "name": "Essentials",
+          "price_usd_month": 240,
+          "summary": "$240/mo starting price at default 1,000 MAUs (slider default), billed annually: advanced connectivity/MFA, custom OAuth scopes, business hosting, email support (24-48h)"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom: card displays 'Starting at $ Contact us/mo, billed annually' at default 1,000 MAUs — contact sales, no displayed fixed monthly price"
+        }
+      ],
+      "review_note": "High, VERIFIED-APPLY-READY (Craft-rendered basis, attempt 4): open and capture title/URL both 'FusionAuth Pricing | Free and Flexible Plans for Your Authentication Needs' at fusionauth.io/pricing (unchanged); tier name<->price mapping read from the rendered cards in /tmp/opencode/craft-held-fusionauth4/page.html. Slider default state is explicit in the rendered page: range input value=0 and read-out '1,000 MAUs' under 'How many monthly active users?' (scale 1K/25K/100K/1M/25M/100M; page script: sliderIndex=0, MAU_STEPS[0]=1000). At that default view the cards display: Community 'Self-hosted: Free' (free and unlimited, core authentication features, Community support); Starter 'Starting at: $162/mo, Billed annually' (Premium features incl. advanced MFA, breached password detection, machine-to-machine, app theming, basic hosting); Essentials 'Starting at: $240/mo, Billed annually' (advanced connectivity/MFA/security, custom OAuth scopes, email support 24-48h business hours, business hosting); Enterprise 'Starting at: $ Contact us/mo, Billed annually' (everything in Essentials plus advanced threat detection, SSO Tenant Manager, 24/7 support, HA hosting) — so Enterprise is custom/contact at the default view, price_usd_month null. Per task scope ONLY the default-view (1,000 MAU) figures are drafted; other MAU brackets are not invented as tiers. Transparency notes for the leader (not drafted): (a) the page's embedded slider script encodes a per-step price table (starter [162,162,162,312,462,687,837,null...], essentials [240,800,1500,2500,null...], enterprise all-null across MAU_STEPS [1000...100000000]) — consistent with the drafted default-view values and with prices rising/contact-only at higher MAU; (b) hidden JSON-LD structured data lists an Enterprise UnitPriceSpecification of 2970 USD/MON per 1000 MAUs, which contradicts the displayed 'Contact us' card — the displayed card governs per task instruction, so 2970 was NOT drafted; (c) the comparison summary repeats Starter at $162/mo ('Billed Monthly or Annually' there vs 'Billed annually' on the card) — the $162/mo figure is the same either way and is drafted with the card's billed-annually basis stated. Attempts 1-3 for this target were contaminated and discarded (FastMCP, Frontegg, Gremlin; see method). Recommendation: apply all four tiers as drafted (Community $0, Starter $162, Essentials $240 at the stated 1,000-MAU default, Enterprise null/custom)."
+    },
+    {
+      "record_id": "tech:spacelift",
+      "pricing_model_current": "freemium",
+      "confidence": "low",
+      "verdict": "STILL-HELD",
+      "source_url": "https://spacelift.io/pricing",
+      "verification": {
+        "method": "craft-rendered-capture-contaminated-discarded+context-answer-incomplete",
+        "evidence_ids": [
+          "ev_12004f34535506b885179e4b049d22ceb4ad7b0648d11e749fa2bedfbf441a6c",
+          "ev_e6801ac5385cdaf2be59032a90fa1afe6cc3bf8961667c32cb007d767d2653d6"
+        ],
+        "request_ids": [
+          "4d7e0460-7772-4d26-b80c-1be21a13851a"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0: free plan listed on the official pricing page; extracted text does not specify its user/worker/stack limits"
+        },
+        {
+          "name": "Starter",
+          "price_usd_month": 399,
+          "summary": "$399/month monthly subscription (FAQ: Starter paid monthly by credit card): 10 users, 2 public workers, OIDC integrations, private module registry, webhooks, Policy as Code, notifications, custom tasks, Day 2 automation"
+        },
+        {
+          "name": "Business",
+          "price_usd_month": null,
+          "summary": "Paid tier listed between Starter and Enterprise on the official page; no fixed monthly price appears in the extracted answer/highlights text — null means not extracted, not confirmed custom-only"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Starts at 5 workers (public or private): concurrent VCS connections, audit trail, SAML SSO, OIDC API keys, MFA, enhanced/gold support; self-hosted/FedRAMP/single-tenant on request; no fixed price extracted"
+        }
+      ],
+      "review_note": "STILL-HELD — exact reason: the only Craft capture attempted this lane was contaminated (open ev_12004f34535506b885179e4b049d22ceb4ad7b0648d11e749fa2bedfbf441a6c showed 'Plans and Pricing | Free plan | Spacelift' at spacelift.io/pricing; capture ev_e6801ac5385cdaf2be59032a90fa1afe6cc3bf8961667c32cb007d767d2653d6 served gofastmcp.com FastMCP docs — discarded unread beyond title/URL), the Craft cap (8/8) was exhausted by shared-session contamination across targets, and the single Context fallback for this record (web-answers fast, official page only, request_id 4d7e0460-7772-4d26-b80c-1be21a13851a) returned partial=true with all four plan prices null — so Business and Enterprise monthly figures remain unextracted and custom-vs-priced remains unconfirmed, exactly the batch-8 held state. Tiers carried above are the batch-8 draft values verbatim for leader context only (Free $0, Starter $399/mo corroborated in batch 8; Business/Enterprise null = not extracted); they are NOT verified by this lane and must not be applied from this file. Resolution path: one clean Craft re-capture of spacelift.io/pricing in an uncontended session (read Business/Enterprise card prices directly; if both cards show contact/custom only, confirm custom and the record can be drafted nulls at high confidence)."
+    },
+    {
+      "record_id": "tech:balena",
+      "pricing_model_current": "freemium",
+      "confidence": "low",
+      "verdict": "STILL-HELD",
+      "source_url": "https://www.balena.io/pricing/",
+      "verification": {
+        "method": "craft-rendered-capture-contaminated-discarded",
+        "evidence_ids": [
+          "ev_29a33757169a9d2b13b056537a76e399447beb17a40c1b655520f4451d2bd4cd",
+          "ev_6a659718e7349f314e15a1665ac02d93cb4b4438cb281c6c89388da3aee4b164"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0: first 10 devices always free, no credit card, no time limit, any supported device type across all fleets; yearly-billing savings apply to the paid plans"
+        },
+        {
+          "name": "Prototype",
+          "price_usd_month": null,
+          "summary": "Includes 30 devices; $3 per extra device/month is the extracted additional-device rate. Bundle subscription price not cleanly extracted ($159/$188 fragments unattributed) — null means not extracted"
+        },
+        {
+          "name": "Pilot",
+          "price_usd_month": null,
+          "summary": "Includes 60 devices; $2 per extra device/month (additional devices: Pilot/Production/Enterprise $2). Bundle subscription price not extracted — null means not extracted, not custom-only"
+        },
+        {
+          "name": "Production",
+          "price_usd_month": null,
+          "summary": "Includes 110 devices; $2 per extra device/month. Bundle subscription price not extracted — null means not extracted, not custom-only; credit discounts on additional devices from Pilot up"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom/contact sales (additional devices at $2/device/month per scrape); $18,000 and $1.50 fragments unattributed and not drafted; no fixed plan price extracted — null means not extracted"
+        }
+      ],
+      "review_note": "STILL-HELD — exact reason: the only Craft capture attempted this lane was contaminated (open ev_29a33757169a9d2b13b056537a76e399447beb17a40c1b655520f4451d2bd4cd showed 'IoT & Edge Device Management Pricing | Balena' at balena.io/pricing; capture ev_6a659718e7349f314e15a1665ac02d93cb4b4438cb281c6c89388da3aee4b164 served github.com/huggingface/diffusers/releases — discarded unread beyond title/URL), the Craft cap (8/8) was exhausted before a retry, and no Context fallback was allocated to this record (2-request cap spent on spacelift/tiptap) — so bundle monthly prices for Prototype (30 devices)/Pilot (60)/Production (110) remain unattributed exactly as in batch 9, and the $159/$188/$1,720 fragments still cannot be assigned to a tier or billing toggle state. Tiers carried above are the batch-9 draft values verbatim for leader context only (Free $0 and per-extra-device rates $3/$2 corroborated in batch 9; bundle prices null = not extracted); NOT verified by this lane, must not be applied from this file. Resolution path: one clean Craft re-capture of balena.io/pricing in an uncontended session, reading bundle card prices in both monthly and yearly toggle states (do not convert annual to monthly unless the page states a monthly-equivalent)."
+    },
+    {
+      "record_id": "tech:browserstack",
+      "pricing_model_current": "paid",
+      "confidence": "low",
+      "verdict": "STILL-HELD",
+      "source_url": "https://www.browserstack.com/pricing",
+      "verification": {
+        "method": "craft-rendered-capture-failed-no-capture",
+        "evidence_ids": [],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Freelancer",
+          "price_usd_month": 19,
+          "summary": "$19/month month-to-month (Freelancer Plan; an annual-billed option exists but its $ amount was not extracted); page title advertises plans from $12.50/month across products"
+        },
+        {
+          "name": "Live Team",
+          "price_usd_month": 150,
+          "summary": "$150/month billed annually: Live manual testing (15+ essential manual testing tools in a Chrome extension per page copy); monthly-billed variant not extracted"
+        },
+        {
+          "name": "Live Team Ultimate",
+          "price_usd_month": 375,
+          "summary": "$375/month on the annual-billed cycle (answer + scrape agree on $375/month): Live manual testing with advanced features over Live Team; monthly variant not extracted"
+        },
+        {
+          "name": "App Automate",
+          "price_usd_month": 1099,
+          "summary": "$1,099/month billed annually per web-answer only (automated mobile app testing on real devices): NOT corroborated in scrape highlights — verify before applying"
+        },
+        {
+          "name": "Volume",
+          "price_usd_month": null,
+          "summary": "Contact-sales tier per web-answer (simplified access for the entire team at lower costs); no fixed price extracted — null means not extracted, not confirmed custom-only"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Contact sales (listed after Live Team Ultimate in the Live comparison): enterprise-grade testing for large teams; no fixed monthly price shown in either extraction"
+        }
+      ],
+      "review_note": "STILL-HELD — exact reason: the only Craft attempt this lane failed before producing any capture (web_site_open succeeded, but the immediately following web_site_capture in the same script errored 'no website is open', no evidence ids returned — the shared browser was navigated/closed by concurrent session work between open and capture), the Craft cap (8/8) was exhausted before a retry, and no Context fallback was allocated to this record (2-request cap spent on spacelift/tiptap) — so App Automate plan name + price + billing basis remain unverified exactly as in batch 9 ($1,099/month billed annually rests on a single web-answer, uncorroborated by scrape highlights, with unattributed $175/$599/$39/$199/$25 fragments from the stacked multi-product page still unassigned). Tiers carried above are the batch-9 draft values verbatim for leader context only; NOT verified by this lane, must not be applied from this file (App Automate $1,099 in particular is answer-only). Resolution path: one clean Craft re-capture of browserstack.com/pricing in an uncontended session, reading the App Automate section/tab specifically and confirming plan name, $/month figure and annual-vs-monthly billing basis exactly as displayed."
+    },
+    {
+      "record_id": "tech:tiptap",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "verdict": "STILL-HELD",
+      "source_url": "https://tiptap.dev/pricing",
+      "verification": {
+        "method": "craft-rendered-capture-contaminated-discarded+context-scrape-highlights",
+        "evidence_ids": [
+          "ev_76db1c0e82cebcbb67c6a98ea86e07774b7c1cd2e5bb160133ed3f1118db0835",
+          "ev_36bab81f1c837707a865553f96608ad7f042b5bf53a95e9a286abd35d6cdb457"
+        ],
+        "request_ids": [
+          "81f20346-ef22-4184-a234-35a4ab4e63ab"
+        ]
+      },
+      "tiers_draft": [],
+      "review_note": "STILL-HELD — exact reason: the only Craft capture attempted this lane was contaminated (open ev_76db1c0e82cebcbb67c6a98ea86e07774b7c1cd2e5bb160133ed3f1118db0835 showed 'Tiptap Pricing - Choose your fit' at tiptap.dev/pricing; capture ev_36bab81f1c837707a865553f96608ad7f042b5bf53a95e9a286abd35d6cdb457 served github.com/ipxe/ipxe/releases/tag/v2.0.0 — discarded unread beyond title/URL) and the Craft cap (8/8) was exhausted before a retry; the single Context fallback (web-scrape highlights on the official page, request_id 81f20346-ef22-4184-a234-35a4ab4e63ab) resolved the product-surface question but not clean tier prices. Surface determination (for the leader): the catalog record (tech:tiptap) describes the MIT-licensed headless editor framework on ProseMirror, with pricing summary 'Core MIT-licensed open-source editor; Tiptap Cloud/collaboration and pro extensions are paid. Verify current cloud pricing on tiptap.dev' and links.pricing=https://tiptap.dev/pricing. The rendered-page highlights identify that pricing URL's surface as '[Tiptap platform pricing]' — managed cloud documents (allowances from 500 up to 500,000 cloud documents across fragments), with a 'Billed monthly / Billed annually' toggle and an FAQ: 'Do all features require managed cloud documents? No. The editor runs without the Platform. However, features like real-time collaboration, comments, and document history require managed cloud documents (in Tiptap Platform or an Enterprise on-prem deployment).' So the pricing page prices the Tiptap Platform / cloud-documents surface (collaboration/cloud), NOT a licence for the MIT editor core itself (which needs no licence to run); pro-extension licensing, if separately priced, is not shown in these fragments. What remains unextracted: tier names mapped to prices — highlights show annual figures $588, $1,788 and $11,988 and fragments including 'Team' features ('All Team features', '5 environments', '10 developer licenses', GDPR/US-EU hosting/SOC 2) but clipped/unattributed, and no monthly-billed amounts; per the never-convert rule annual figures were NOT divided into monthly prices, so no tiers are drafted (tiers_draft empty). Resolution path: one clean Craft re-capture of tiptap.dev/pricing in an uncontended session reading each Platform card's name + monthly price (and annual price only as stated); draft that Platform surface's tiers — the MIT editor core itself carries no priced tier on this page."
+    }
+  ]
+}

@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.61.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2014-08-13"
 fit:
   use_when:
     - statement: "You run containers/Kubernetes nodes and need node-local per-container resource metrics (the metrics kubelet/Prometheus scrape) without a commercial agent."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.61.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cadvisor: versions.tracked_majors (source: https://github.com/google/cadvisor/releases).'
+    source_url: https://github.com/google/cadvisor/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable cAdvisor release and runtime/cgroup-v2 support matrix are not pinned here; check google/cadvisor releases and docs for your node OS/kernel."
 spec:

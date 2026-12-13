@@ -40,7 +40,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "3.13.2"
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2021-12-02"
+    - major: '3'
+      status: current
+      released_at: "2023-08-30"
 fit:
   use_when:
     - {statement: "You integration-test services that call third-party HTTP APIs which are slow, costly, or unavailable in CI.", evidence_ids: ["ev-002"]}
@@ -60,6 +66,12 @@ evidence:
   - {id: "ev-001", claim: "The official wiremock/wiremock repository publishes WireMock under the Apache-2.0 licence.", source_url: "https://github.com/wiremock/wiremock", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WireMock documentation covers stub mappings, matching, verification, standalone server, and Docker usage.", source_url: "https://wiremock.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms wiremock/wiremock latest stable version 3.13.2 (accessed 2026-12-12).","source_url":"https://github.com/wiremock/wiremock/releases/tag/3.13.2","source_tier":"tier2_registry_advisory","version_scope":"3.13.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:wiremock: versions.tracked_majors (source: https://github.com/wiremock/wiremock/releases).'
+    source_url: https://github.com/wiremock/wiremock/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "WireMock 2.x (Java) and 3.x lines differ in packaging; confirm which line your pins use."

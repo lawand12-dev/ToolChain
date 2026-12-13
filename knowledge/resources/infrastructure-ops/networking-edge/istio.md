@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.32.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2021-01-15"
 fit:
   use_when:
     - statement: "Your Kubernetes services need fine-grained traffic control, automatic mTLS, rich telemetry, and authorisation policies without app code changes."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.32.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:istio: versions.tracked_majors (source: https://github.com/istio/istio/releases).'
+    source_url: https://github.com/istio/istio/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Istio release number is not pinned in this entry; check istio/istio releases and upgrade-path docs before pinning."
 spec:

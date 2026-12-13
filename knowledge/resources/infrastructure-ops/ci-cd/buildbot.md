@@ -45,7 +45,22 @@ versions:
   scheme: "semver"
   latest_stable: "4.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-01-02"
+    - major: '1'
+      status: unknown
+      released_at: "2018-02-11"
+    - major: '2'
+      status: unknown
+      released_at: "2019-02-02"
+    - major: '3'
+      status: unknown
+      released_at: "2021-03-08"
+    - major: '4'
+      status: current
+      released_at: "2024-06-24"
 fit:
   use_when:
     - statement: "You want a self-hosted, programmable (Python) CI master/worker system for complex build/test/release matrices across machines you operate."
@@ -96,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.3.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:buildbot: versions.tracked_majors (source: https://github.com/buildbot/buildbot/releases).'
+    source_url: https://github.com/buildbot/buildbot/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Buildbot release numbers are not pinned here; check buildbot/buildbot releases and pin master/worker versions together."
 spec:

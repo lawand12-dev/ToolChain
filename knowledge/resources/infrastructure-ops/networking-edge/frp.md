@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.72.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2016-02-29"
 fit:
   use_when:
     - statement: "A service sits behind NAT/a home firewall and must be reachable publicly: run frpc beside it and frps on a public host to tunnel TCP/UDP/HTTP(S)."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.72.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:frp: versions.tracked_majors (source: https://github.com/fatedier/frp/releases).'
+    source_url: https://github.com/fatedier/frp/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable FRP release number is not pinned here; check fatedier/frp releases before pinning frps/frpc binaries."
 spec:
