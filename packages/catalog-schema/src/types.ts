@@ -143,7 +143,7 @@ export type VerificationInfo = {
 
 export type TrackedMajor = {
   major: string;
-  status: "current" | "supported" | "maintenance" | "eol";
+  status: "current" | "supported" | "maintenance" | "eol" | "unknown";
   released_at?: string | null;
   eol_at?: string | null;
   docs_url?: string | null;
