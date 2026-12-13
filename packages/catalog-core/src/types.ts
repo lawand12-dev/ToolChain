@@ -18,7 +18,7 @@ export type SearchFilters = {
   excludePricingModels?: string[];
   excludeIds?: string[];
   /** Tracked-major status of the record's latest major must be in this set. */
-  versionStatusIn?: Array<"current" | "supported" | "maintenance" | "eol">;
+  versionStatusIn?: Array<"current" | "supported" | "maintenance" | "eol" | "unknown">;
   /** Dotted-path equality over the record (e.g. "spec.read_only": true). */
   specEquals?: Record<string, unknown>;
   /**

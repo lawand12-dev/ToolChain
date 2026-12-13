@@ -48,7 +48,7 @@ export function maxAdvisorySeverity(
 
 function latestMajorStatus(
   r: CatalogRecord,
-): "current" | "supported" | "maintenance" | "eol" | null {
+): "current" | "supported" | "maintenance" | "eol" | "unknown" | null {
   const tracked = r.versions?.tracked_majors ?? [];
   const latest = r.versions?.latest_stable;
   if (!latest || tracked.length === 0) return null;

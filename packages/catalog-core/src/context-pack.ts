@@ -11,7 +11,8 @@
  * acceptance criteria so the agent can check its work against them. The
  * optional budget tally compares an estimate of this pack plus a
  * caller-carried `tokens_used` against a caller-carried `token_budget`; the
- * estimate is UTF-8 bytes / 4 and is not billing data.
+ * estimate is UTF-8 bytes / 4 of the whole returned result and is not
+ * billing data.
  */
 import type { CollectionManifest, PlaybookRecord } from "@toolchain-run/catalog-schema/types";
 import { selectStack } from "./decide.js";
@@ -37,7 +38,7 @@ export type ContextPackOptions = {
   collections?: CollectionManifest[];
   stackIds?: string[];
   lockPins?: LockPinsInput;
-  /** Per-pack maximum estimated tokens; truncates whole sections. */
+  /** Per-pack maximum estimated whole-result tokens; truncates whole sections. */
   budgetTokens?: number;
   licensePolicy?: LicensePolicy;
   /** Optional task title echoed in the intent section; falls back to `task`. */
@@ -53,10 +54,12 @@ export type ContextPackOptions = {
 };
 
 export type ContextPackBudget = {
-  /** Estimated tokens of the returned pack (UTF-8 bytes / 4, ceil). */
+  /** Estimated tokens of the whole returned result (UTF-8 bytes / 4, ceil). */
   estimated_tokens: number;
-  /** Marginal estimated cost of each included section; sums to `estimated_tokens`. */
+  /** Marginal whole-result cost of each included section. */
   section_tokens: Record<string, number>;
+  /** Fixed cost of the non-section fields; section_tokens + overhead = estimated_tokens. */
+  overhead_tokens: number;
   token_budget: number | null;
   tokens_used: number;
   /** Budget left after `tokens_used` and this pack; negative when over. */
@@ -360,10 +363,12 @@ function unknownsSection(unknowns: string[]): string {
  * otherwise the primaries of `selectStack(records, …, { description: task })`.
  * Section priority: never-use, intent (only when `task_title`, `requirements`,
  * or `acceptance_criteria` is supplied), pins, compatibility, pitfalls,
- * unknowns. Sections are included whole while the estimated cost (UTF-8
- * bytes / 4, ceil) fits `budgetTokens` (default 1500); inclusion stops at the
- * first section that does not fit. Dropped sections are listed in both
- * `omitted_sections` and `truncated_sections`.
+ * unknowns. Sections are included whole while the estimated cost of the
+ * whole returned result (UTF-8 bytes / 4, ceil) fits `budgetTokens` (default
+ * 1500); inclusion stops at the first section that does not fit. When the
+ * budget cannot cover even the fixed result fields, the pack is empty and
+ * `tokens_est` honestly reports that overhead cost. Dropped sections are
+ * listed in both `omitted_sections` and `truncated_sections`.
  *
  * `token_budget` / `tokens_used` form a caller-carried tally and never
  * truncate this pack. The returned `budget.warning` appears only when
@@ -391,26 +396,117 @@ export function contextPack(opts: ContextPackOptions): ContextPackResult {
     { name: "unknowns", markdown: unknownsSection(unknowns) },
   );
 
+  const tokenBudget = optionalNonNegativeInt(opts.token_budget);
+  const tokensUsed = toNonNegativeInt(opts.tokens_used, 0);
+
+  // The budget caps the whole returned result, not just the markdown: the
+  // structured fields (selected_ids, unknowns, budget, section lists) ride
+  // along on the wire and were previously outside both budget and estimate.
+  const buildResult = (
+    markdown: string,
+    inc: string[],
+    omit: string[],
+    trunc: string[],
+    sectionTokensFor: Record<string, number>,
+    estimatedTokens: number,
+  ): ContextPackResult => {
+    const remaining = tokenBudget === null ? null : tokenBudget - tokensUsed - estimatedTokens;
+    const overBudget = remaining !== null && remaining < 0;
+    return {
+      pack_markdown: markdown,
+      tokens_est: estimatedTokens,
+      budget_tokens: maxTokens,
+      included_sections: inc,
+      omitted_sections: omit,
+      truncated_sections: trunc,
+      selected_ids: selectedIds,
+      unknowns,
+      budget: {
+        estimated_tokens: estimatedTokens,
+        section_tokens: sectionTokensFor,
+        overhead_tokens: Math.max(
+          0,
+          estimatedTokens - Object.values(sectionTokensFor).reduce((sum, value) => sum + value, 0),
+        ),
+        token_budget: tokenBudget,
+        tokens_used: tokensUsed,
+        remaining,
+        over_budget: overBudget,
+        warning: overBudget
+          ? `Estimated ${estimatedTokens} tokens for this pack plus ${tokensUsed} already used exceeds the ${tokenBudget}-token budget by ${Math.abs(remaining)}; token counts are estimates (UTF-8 bytes / 4), not exact billing.`
+          : null,
+      },
+    };
+  };
+
+  // Converged whole-result estimate: rebuild with the measured estimate
+  // until the estimate embedded in the result stops moving the byte count.
+  const estimateWhole = (
+    markdown: string,
+    inc: string[],
+    omit: string[],
+    trunc: string[],
+    sectionTokensFor: Record<string, number>,
+  ): number => {
+    let estimated = estimateTokens(markdown);
+    for (let pass = 0; pass < 4; pass++) {
+      const next = estimateTokens(
+        JSON.stringify(buildResult(markdown, inc, omit, trunc, sectionTokensFor, estimated)),
+      );
+      if (next === estimated) break;
+      estimated = next;
+    }
+    return estimated;
+  };
+
+  const allNames = sections.map((section) => section.name);
+  const skeletonTokens = estimateWhole("", [], allNames, allNames, {});
+
   const included: string[] = [];
   const omitted: string[] = [];
   const truncated: string[] = [];
   const sectionTokens: Record<string, number> = {};
   let pack = "";
   let stopped = false;
-  let previousEstimate = 0;
-  for (const section of sections) {
+  let previousWhole = skeletonTokens;
+  for (let index = 0; index < sections.length; index++) {
+    const section = sections[index] as (typeof sections)[number];
     if (stopped) {
       omitted.push(section.name);
       truncated.push(section.name);
       continue;
     }
     const candidate = pack ? `${pack}\n\n${section.markdown}` : section.markdown;
-    const candidateEstimate = estimateTokens(candidate);
-    if (candidateEstimate <= maxTokens) {
+    const candidateIncluded = [...included, section.name];
+    const laterNames = sections.slice(index + 1).map((later) => later.name);
+    // The section's own marginal entry changes the byte count being
+    // measured, so iterate the estimate until marginal and whole agree.
+    const candidateTokens: Record<string, number> = { ...sectionTokens, [section.name]: 0 };
+    let whole = estimateWhole(
+      candidate,
+      candidateIncluded,
+      laterNames,
+      laterNames,
+      candidateTokens,
+    );
+    for (let pass = 0; pass < 4; pass++) {
+      candidateTokens[section.name] = Math.max(0, whole - previousWhole);
+      const next = estimateWhole(
+        candidate,
+        candidateIncluded,
+        laterNames,
+        laterNames,
+        candidateTokens,
+      );
+      if (next === whole) break;
+      whole = next;
+    }
+    candidateTokens[section.name] = Math.max(0, whole - previousWhole);
+    if (whole <= maxTokens) {
       pack = candidate;
       included.push(section.name);
-      sectionTokens[section.name] = candidateEstimate - previousEstimate;
-      previousEstimate = candidateEstimate;
+      sectionTokens[section.name] = candidateTokens[section.name] as number;
+      previousWhole = whole;
     } else {
       omitted.push(section.name);
       truncated.push(section.name);
@@ -418,32 +514,6 @@ export function contextPack(opts: ContextPackOptions): ContextPackResult {
     }
   }
 
-  const estimatedTokens = estimateTokens(pack);
-  const tokenBudget = optionalNonNegativeInt(opts.token_budget);
-  const tokensUsed = toNonNegativeInt(opts.tokens_used, 0);
-  const remaining = tokenBudget === null ? null : tokenBudget - tokensUsed - estimatedTokens;
-  const overBudget = remaining !== null && remaining < 0;
-  const warning = overBudget
-    ? `Estimated ${estimatedTokens} tokens for this pack plus ${tokensUsed} already used exceeds the ${tokenBudget}-token budget by ${Math.abs(remaining)}; token counts are estimates (UTF-8 bytes / 4), not exact billing.`
-    : null;
-
-  return {
-    pack_markdown: pack,
-    tokens_est: estimatedTokens,
-    budget_tokens: maxTokens,
-    included_sections: included,
-    omitted_sections: omitted,
-    truncated_sections: truncated,
-    selected_ids: selectedIds,
-    unknowns,
-    budget: {
-      estimated_tokens: estimatedTokens,
-      section_tokens: sectionTokens,
-      token_budget: tokenBudget,
-      tokens_used: tokensUsed,
-      remaining,
-      over_budget: overBudget,
-      warning,
-    },
-  };
+  const estimatedTokens = estimateWhole(pack, included, omitted, truncated, sectionTokens);
+  return buildResult(pack, included, omitted, truncated, sectionTokens, estimatedTokens);
 }

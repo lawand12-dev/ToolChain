@@ -23,10 +23,20 @@
  *   name. Description changes count: descriptions are the LLM's
  *   instructions, so a wording-only change is still drift.
  *
- * Lock integration is deferred: `formatToolchainLockJson` (onboarding.ts)
- * does not yet emit per-tool pins because blueprint candidates carry no
- * observed tool definitions. `LockToolPin` is the intended StackLock v2.1
- * shape once a consented handshake record supplies them.
+ * Description-quality dimensions (TDQS-style, per-dimension only):
+ * `checkToolDimensions` rates `description_presence_and_length`,
+ * `schema_completeness`, `annotation_hygiene`, and `naming_consistency`
+ * as pass/warn/fail with evidence tool names. Dimensions NEVER aggregate
+ * into a single score, and they do not feed the verdict/`reasons` above —
+ * they are reported alongside so callers compose their own policy.
+ *
+ * Lock integration: when observed tools are supplied, `vetMcpServer`
+ * emits `lock_tool_pins` — one `LockToolPin` per tool (fingerprint, exact
+ * version from the resolved record's `recommended_version ??
+ * latest_stable`, else null; source = record id / caller identity, else
+ * null). Pure `buildLockToolPins` produces the same pins for lock writers;
+ * `formatToolchainLockJson` (onboarding.ts) embeds them as `tool_pins`
+ * when supplied.
  */
 import { canonicalJson } from "@toolchain-run/catalog-schema";
 import { buildVetting } from "./firewall.js";
@@ -49,10 +59,49 @@ export type ToolLike = {
  */
 export type ToolHashFn = (canonical: string) => string;
 
-/** Per-tool pin for a future StackLock v2.1 `tools` array (see header). */
+/**
+ * Per-tool pin for a StackLock `tools` array (see header). `fingerprint` is
+ * the per-tool canonical fingerprint (`toolFingerprints`). `version` is the
+ * exact pinned version when known (record `recommended_version ??
+ * latest_stable`, or caller-supplied), else null — never invented; `source`
+ * is the provenance identity (resolved record id or caller identity), else
+ * null. Both fields are optional only for backward compatibility with pins
+ * minted before they existed; `buildLockToolPins` always sets them.
+ */
 export type LockToolPin = {
   name: string;
   fingerprint: string;
+  version?: string | null;
+  source?: string | null;
+};
+
+export type BuildLockToolPinsOptions = {
+  /** Exact pinned version to stamp on every pin; blank/absent becomes null. */
+  version?: string | null;
+  /** Provenance identity to stamp on every pin; blank/absent becomes null. */
+  source?: string | null;
+  /** Hash override; defaults to the built-in synchronous SHA-256. */
+  hashFn?: ToolHashFn;
+};
+
+export type ToolDescriptionDimensionName =
+  | "description_presence_and_length"
+  | "schema_completeness"
+  | "annotation_hygiene"
+  | "naming_consistency";
+
+export type ToolDimensionStatus = "pass" | "warn" | "fail";
+
+/**
+ * One TDQS-style dimension verdict over caller-supplied tool definitions.
+ * `tools` lists offending tool names (empty on pass); `detail` is the
+ * human-readable evidence. There is deliberately no score field anywhere.
+ */
+export type ToolDescriptionDimension = {
+  dimension: ToolDescriptionDimensionName;
+  status: ToolDimensionStatus;
+  detail: string;
+  tools: string[];
 };
 
 export type ToolPinningFindingCode = "lock-tool-added" | "lock-tool-removed" | "lock-tool-changed";
@@ -106,8 +155,16 @@ export type VetMcpResult = {
   vetting: Record<string, unknown> | null;
   collisions: ToolCollision[];
   pinning_findings: ToolPinningFinding[];
+  /**
+   * Per-dimension description-quality results over `configuredTools`, in
+   * fixed dimension order. Empty when no tools were supplied (not
+   * evaluated). Never aggregated into a score; does not affect `verdict`.
+   */
+  dimensions: ToolDescriptionDimension[];
   /** Aggregate fingerprint of `configuredTools`; absent when none supplied. */
   fingerprint?: string;
+  /** Lock-ready per-tool pins for `configuredTools`; absent when none supplied. */
+  lock_tool_pins?: LockToolPin[];
 };
 
 const SHA256_K = new Uint32Array([
@@ -353,6 +410,265 @@ export function toolNameCollisions(servers: ToolNameServer[]): ToolCollision[] {
     .filter(([, ids]) => ids.size > 1)
     .map(([tool, ids]) => ({ tool, server_ids: [...ids].sort(cmpStr) }))
     .sort((a, b) => cmpStr(a.tool, b.tool));
+}
+
+/** Minimum trimmed description length for `description_presence_and_length`. */
+export const MIN_TOOL_DESCRIPTION_LENGTH = 20;
+
+const DESTRUCTIVE_NAME_TOKENS = new Set([
+  "delete",
+  "remove",
+  "drop",
+  "destroy",
+  "purge",
+  "erase",
+  "truncate",
+]);
+
+const MUTATING_NAME_TOKENS = new Set([
+  "write",
+  "update",
+  "create",
+  "insert",
+  "modify",
+  "edit",
+  "upload",
+  "send",
+  "execute",
+  "put",
+  "post",
+  "patch",
+]);
+
+const READONLY_NAME_TOKENS = new Set([
+  "get",
+  "list",
+  "search",
+  "read",
+  "find",
+  "query",
+  "describe",
+  "fetch",
+  "lookup",
+  "check",
+  "view",
+  "show",
+]);
+
+const EXTERNAL_NAME_TOKENS = new Set([
+  "fetch",
+  "http",
+  "https",
+  "request",
+  "web",
+  "browse",
+  "download",
+  "upload",
+  "search",
+  "external",
+  "url",
+  "remote",
+  "send",
+]);
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+/** NFC-normalized tool name; non-string names (untyped callers) become "". */
+function rawToolName(tool: ToolLike): string {
+  const name: unknown = tool?.name;
+  return typeof name === "string" ? name.normalize("NFC") : "";
+}
+
+/** Split a tool name into lowercase tokens on camelCase and non-alphanumerics. */
+function nameTokens(name: string): string[] {
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token !== "");
+}
+
+function quoted(names: readonly string[]): string {
+  return names.map((name) => `"${name}"`).join(", ");
+}
+
+/**
+ * TDQS-style per-dimension description-quality checks over caller-supplied
+ * tool definitions (pure). Each dimension is pass/warn/fail with evidence
+ * (`tools` = offending names, `detail` = why); dimensions are NEVER
+ * aggregated into a score.
+ *
+ * - `description_presence_and_length`: warn per tool with a missing/blank
+ *   description or one shorter than 20 trimmed chars.
+ * - `schema_completeness`: warn per tool with a missing `inputSchema`, no
+ *   `properties`, or empty `properties`.
+ * - `annotation_hygiene`: warn per tool whose annotations contradict name
+ *   hints — destructive-named (delete/remove/…) without `destructiveHint`,
+ *   mutating-named (write/update/…) with `readOnlyHint`, read-named
+ *   (get/list/search/…) with `destructiveHint`, `openWorldHint` without an
+ *   external-facing name token, or `readOnlyHint` + `destructiveHint` both
+ *   true. Name hints are heuristics over camelCase-split name tokens.
+ * - `naming_consistency`: fail on duplicate (NFC-normalized) names or empty
+ *   names; case-distinct names are distinct.
+ *
+ * An empty tool list vacuously passes every dimension — that means "no
+ * offenders found", not a quality endorsement.
+ */
+export function checkToolDimensions(tools: readonly ToolLike[]): ToolDescriptionDimension[] {
+  const names = tools.map((tool) => rawToolName(tool));
+
+  const descOffenders: string[] = [];
+  const descParts: string[] = [];
+  tools.forEach((tool, i) => {
+    const name = names[i] ?? "";
+    const raw: unknown = tool?.description;
+    const trimmed = typeof raw === "string" ? raw.trim() : "";
+    if (trimmed === "") {
+      descOffenders.push(name);
+      descParts.push(`missing description: "${name}"`);
+    } else if (trimmed.length < MIN_TOOL_DESCRIPTION_LENGTH) {
+      descOffenders.push(name);
+      descParts.push(
+        `description too short (${trimmed.length} chars, <${MIN_TOOL_DESCRIPTION_LENGTH}): "${name}"`,
+      );
+    }
+  });
+
+  const schemaOffenders: string[] = [];
+  const schemaParts: string[] = [];
+  tools.forEach((tool, i) => {
+    const name = names[i] ?? "";
+    const schema: unknown = tool?.inputSchema;
+    if (!isPlainObject(schema)) {
+      schemaOffenders.push(name);
+      schemaParts.push(`missing inputSchema: "${name}"`);
+    } else if (!isPlainObject(schema["properties"])) {
+      schemaOffenders.push(name);
+      schemaParts.push(`inputSchema has no properties: "${name}"`);
+    } else if (Object.keys(schema["properties"]).length === 0) {
+      schemaOffenders.push(name);
+      schemaParts.push(`inputSchema has empty properties: "${name}"`);
+    }
+  });
+
+  const annotationOffenders: string[] = [];
+  const annotationParts: string[] = [];
+  tools.forEach((tool, i) => {
+    const name = names[i] ?? "";
+    const tokens = nameTokens(name);
+    const has = (set: ReadonlySet<string>): boolean => tokens.some((token) => set.has(token));
+    const annotations: unknown = tool?.annotations;
+    const ann = isPlainObject(annotations) ? annotations : null;
+    const readOnly = ann?.["readOnlyHint"] === true;
+    const destructive = ann?.["destructiveHint"] === true;
+    const openWorld = ann?.["openWorldHint"] === true;
+    const parts: string[] = [];
+    if (readOnly && destructive) {
+      parts.push(
+        `contradictory annotations (readOnlyHint and destructiveHint both true): "${name}"`,
+      );
+    }
+    if (has(DESTRUCTIVE_NAME_TOKENS) && !destructive) {
+      parts.push(`destructive-named tool without destructiveHint: "${name}"`);
+    }
+    if (has(MUTATING_NAME_TOKENS) && readOnly) {
+      parts.push(`mutating-named tool declares readOnlyHint: "${name}"`);
+    }
+    if (has(READONLY_NAME_TOKENS) && destructive) {
+      parts.push(`read-named tool declares destructiveHint: "${name}"`);
+    }
+    if (openWorld && !has(EXTERNAL_NAME_TOKENS)) {
+      parts.push(`openWorldHint without external-facing name hint: "${name}"`);
+    }
+    if (parts.length > 0) {
+      annotationOffenders.push(name);
+      annotationParts.push(...parts);
+    }
+  });
+
+  const nameCounts = new Map<string, number>();
+  let emptyNameCount = 0;
+  for (const name of names) {
+    if (name.trim() === "") emptyNameCount += 1;
+    else nameCounts.set(name, (nameCounts.get(name) ?? 0) + 1);
+  }
+  const namingOffenders: string[] = [];
+  const namingParts: string[] = [];
+  if (emptyNameCount > 0) {
+    namingOffenders.push("(empty name)");
+    namingParts.push(`empty tool name (×${emptyNameCount})`);
+  }
+  for (const name of [...nameCounts.keys()].sort(cmpStr)) {
+    const count = nameCounts.get(name) ?? 0;
+    if (count > 1) {
+      namingOffenders.push(name);
+      namingParts.push(`duplicate tool name "${name}" ×${count}`);
+    }
+  }
+
+  const passDetail = (label: string): string =>
+    `${label} ok for ${tools.length} tool(s): ${quoted(names)}`;
+  return [
+    {
+      dimension: "description_presence_and_length",
+      status: descOffenders.length > 0 ? "warn" : "pass",
+      detail:
+        descParts.length > 0
+          ? descParts.join("; ")
+          : passDetail(`descriptions present and >=${MIN_TOOL_DESCRIPTION_LENGTH} chars`),
+      tools: descOffenders,
+    },
+    {
+      dimension: "schema_completeness",
+      status: schemaOffenders.length > 0 ? "warn" : "pass",
+      detail:
+        schemaParts.length > 0 ? schemaParts.join("; ") : passDetail("inputSchema properties"),
+      tools: schemaOffenders,
+    },
+    {
+      dimension: "annotation_hygiene",
+      status: annotationOffenders.length > 0 ? "warn" : "pass",
+      detail:
+        annotationParts.length > 0
+          ? annotationParts.join("; ")
+          : passDetail("annotations consistent with name hints"),
+      tools: annotationOffenders,
+    },
+    {
+      dimension: "naming_consistency",
+      status: namingParts.length > 0 ? "fail" : "pass",
+      detail: namingParts.length > 0 ? namingParts.join("; ") : passDetail("names unique"),
+      tools: namingOffenders,
+    },
+  ];
+}
+
+/**
+ * Emit one `LockToolPin` per tool, sorted by name: per-tool fingerprint
+ * (`toolFingerprints` semantics — for duplicate names the canonically last
+ * definition wins; see the `naming_consistency` dimension for flagging
+ * that), plus the caller-supplied exact `version` and `source` (null when
+ * unknown — honest unknown, never invented).
+ */
+export function buildLockToolPins(
+  tools: readonly ToolLike[],
+  opts: BuildLockToolPinsOptions = {},
+): LockToolPin[] {
+  const version =
+    typeof opts.version === "string" && opts.version.trim() ? opts.version.trim() : null;
+  const source = typeof opts.source === "string" && opts.source.trim() ? opts.source.trim() : null;
+  return [...toolFingerprints([...tools], opts.hashFn ?? sha256Hex).entries()]
+    .sort(([a], [b]) => cmpStr(a, b))
+    .map(([name, fingerprint]) => ({ name, fingerprint, version, source }));
+}
+
+/** Exact pinned version from record facts: recommended, else latest stable. */
+function exactRecordVersion(record: CatalogRecord): string | null {
+  const version = record.versions?.recommended_version ?? record.versions?.latest_stable;
+  return typeof version === "string" && version.trim() ? version.trim() : null;
 }
 
 const GENERIC_TOKENS = new Set([
@@ -646,7 +962,11 @@ function resolveMcpRecord(
  * Vet one MCP server against catalog records. See the file header for
  * verdict semantics. Collisions are filtered to those involving this
  * server when its identity is known; pinning is checked only when both
- * `configuredTools` and `pinnedTools` are supplied.
+ * `configuredTools` and `pinnedTools` are supplied. When `configuredTools`
+ * is supplied, the result also carries per-dimension description-quality
+ * results (`dimensions`, never aggregated, verdict-neutral) and lock-ready
+ * per-tool pins (`lock_tool_pins`, exact record version + record-id source
+ * when resolved, else null version + caller identity source).
  */
 export function vetMcpServer(
   records: readonly CatalogRecord[],
@@ -730,9 +1050,15 @@ export function vetMcpServer(
     vetting: record ? buildVetting(record) : null,
     collisions,
     pinning_findings: pinningFindings,
+    dimensions: opts.configuredTools ? checkToolDimensions(opts.configuredTools) : [],
   };
   if (opts.configuredTools) {
     result.fingerprint = canonicalToolFingerprint(opts.configuredTools, hashFn);
+    result.lock_tool_pins = buildLockToolPins(opts.configuredTools, {
+      version: record ? exactRecordVersion(record) : null,
+      source: selfId,
+      hashFn,
+    });
   }
   return result;
 }

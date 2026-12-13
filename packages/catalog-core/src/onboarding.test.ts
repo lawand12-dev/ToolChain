@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { checkLockDrift } from "./audit";
 import { prepareProjectBlueprint } from "./blueprint";
 import { makeTestRecord } from "./make-test-record";
 import {
@@ -8,6 +9,7 @@ import {
   formatStackAdr,
   formatToolchainLockJson,
 } from "./onboarding";
+import { buildLockToolPins, checkToolPinning } from "./vet-mcp";
 
 describe("onboarding starter kit generator", () => {
   const records = [
@@ -166,5 +168,131 @@ describe("onboarding starter kit generator", () => {
     const pin = lock.pins.find((p) => p.id === primary.id);
     expect(pin?.pinned_version).toBeNull();
     expect(pin?.latest_stable).toBeNull();
+  });
+
+  const makeBlueprint = () =>
+    prepareProjectBlueprint(records, [], {
+      description: "TypeScript SaaS web app with PostgreSQL database",
+      languages: ["TypeScript"],
+      constraints: ["open-source-only"],
+      include_mcp: true,
+    });
+
+  it("omits tool_pins unchanged when toolPins is omitted", () => {
+    const bp = makeBlueprint();
+    const lockJson = formatToolchainLockJson(bp);
+    expect(lockJson).not.toContain("tool_pins");
+    expect(Object.keys(JSON.parse(lockJson) as Record<string, unknown>)).toEqual([
+      "schema_version",
+      "generated_at",
+      "catalog",
+      "policy",
+      "pins",
+    ]);
+    expect(formatToolchainLockJson(bp, undefined)).toBe(lockJson);
+  });
+
+  it("embeds supplied tool pins sorted by name with version preserved or null when unknown", () => {
+    const bp = makeBlueprint();
+    const toolPins = [
+      { name: "write_file", fingerprint: "b".repeat(64), version: "2.0.0", source: "mcp:acme-mcp" },
+      { name: "search", fingerprint: "a".repeat(64) },
+      { name: "fetch_docs", fingerprint: "c".repeat(64), version: "  ", source: null },
+    ];
+    const lock = JSON.parse(formatToolchainLockJson(bp, toolPins)) as {
+      pins: { id: string }[];
+      tool_pins: {
+        name: string;
+        fingerprint: string;
+        version: string | null;
+        source: string | null;
+      }[];
+    };
+    expect(lock.pins.map((p) => p.id)).toContain("tech:nextjs");
+    expect(lock.tool_pins).toEqual([
+      { name: "fetch_docs", fingerprint: "c".repeat(64), version: null, source: null },
+      { name: "search", fingerprint: "a".repeat(64), version: null, source: null },
+      { name: "write_file", fingerprint: "b".repeat(64), version: "2.0.0", source: "mcp:acme-mcp" },
+    ]);
+    // Input array is not mutated by sorting.
+    expect(toolPins.map((p) => p.name)).toEqual(["write_file", "search", "fetch_docs"]);
+  });
+
+  it("embeds an empty tool_pins array when an explicit empty list is supplied", () => {
+    const bp = makeBlueprint();
+    const lock = JSON.parse(formatToolchainLockJson(bp, [])) as { tool_pins?: unknown[] };
+    expect(lock.tool_pins).toEqual([]);
+  });
+
+  it("starter kit lock omits tool_pins unchanged when toolPins is omitted", () => {
+    const bp = makeBlueprint();
+    const kit = buildOnboardingStarterKit(bp);
+    expect(kit.toolchain_lock_json).not.toContain("tool_pins");
+    expect(kit.toolchain_lock_json).toBe(formatToolchainLockJson(bp));
+    expect(buildOnboardingStarterKit(bp, undefined).toolchain_lock_json).toBe(
+      kit.toolchain_lock_json,
+    );
+  });
+
+  it("starter kit embeds supplied tool pins sorted by name in the lock JSON", () => {
+    const bp = makeBlueprint();
+    const toolPins = [
+      { name: "write_file", fingerprint: "b".repeat(64), version: "2.0.0", source: "mcp:acme-mcp" },
+      { name: "search", fingerprint: "a".repeat(64) },
+    ];
+    const kit = buildOnboardingStarterKit(bp, toolPins);
+    const lock = JSON.parse(kit.toolchain_lock_json) as {
+      tool_pins: {
+        name: string;
+        fingerprint: string;
+        version: string | null;
+        source: string | null;
+      }[];
+    };
+    expect(lock.tool_pins).toEqual([
+      { name: "search", fingerprint: "a".repeat(64), version: null, source: null },
+      { name: "write_file", fingerprint: "b".repeat(64), version: "2.0.0", source: "mcp:acme-mcp" },
+    ]);
+    // Input array is not mutated by sorting.
+    expect(toolPins.map((p) => p.name)).toEqual(["write_file", "search"]);
+  });
+
+  it("round-trips emitted tool pins through checkToolPinning with no findings", () => {
+    const bp = makeBlueprint();
+    const tools = [
+      {
+        name: "search",
+        description: "Search the docs",
+        inputSchema: {
+          type: "object",
+          properties: { q: { type: "string" } },
+          required: ["q"],
+        },
+        annotations: { readOnlyHint: true },
+      },
+      {
+        name: "write_file",
+        description: "Write a file",
+        inputSchema: {
+          type: "object",
+          properties: { path: { type: "string" }, content: { type: "string" } },
+          required: ["path", "content"],
+        },
+      },
+    ];
+    const pins = buildLockToolPins(tools, { version: "2.0.0", source: "mcp:acme-mcp" });
+    const lockJson = formatToolchainLockJson(bp, [...pins].reverse());
+    const lock = JSON.parse(lockJson) as {
+      tool_pins: {
+        name: string;
+        fingerprint: string;
+        version: string | null;
+        source: string | null;
+      }[];
+    };
+    expect(lock.tool_pins.map((p) => p.name)).toEqual(["search", "write_file"]);
+    expect(checkToolPinning(tools, lock.tool_pins)).toEqual([]);
+    // Existing StackLock parsing (audit.ts parseLockPins) still accepts the lock.
+    expect(checkLockDrift([], lockJson)).toEqual([]);
   });
 });

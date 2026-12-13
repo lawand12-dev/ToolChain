@@ -4,8 +4,10 @@ import { makeTestRecord } from "./make-test-record";
 import type { CatalogRecord } from "./types";
 import type { ToolLike } from "./vet-mcp";
 import {
+  buildLockToolPins,
   canonicalToolFingerprint,
   canonicalToolJson,
+  checkToolDimensions,
   checkToolPinning,
   publisherMatch,
   sha256Hex,
@@ -395,5 +397,355 @@ describe("vetMcpServer verdict matrix", () => {
       transports: ["stdio"],
       auth_methods: ["env_var"],
     });
+  });
+});
+
+function dim(
+  dimensions: ReturnType<typeof checkToolDimensions>,
+  name: string,
+): ReturnType<typeof checkToolDimensions>[number] {
+  const found = dimensions.find((d) => d.dimension === name);
+  if (!found) throw new Error(`missing dimension ${name}`);
+  return found;
+}
+
+const cleanTool: ToolLike = {
+  name: "search_docs",
+  description: "Search the documentation corpus for matching pages",
+  inputSchema: { type: "object", properties: { q: { type: "string" } }, required: ["q"] },
+  annotations: { readOnlyHint: true },
+};
+
+describe("checkToolDimensions", () => {
+  it("returns the four dimensions in fixed order, all pass for clean tools", () => {
+    const dimensions = checkToolDimensions([cleanTool]);
+    expect(dimensions.map((d) => d.dimension)).toEqual([
+      "description_presence_and_length",
+      "schema_completeness",
+      "annotation_hygiene",
+      "naming_consistency",
+    ]);
+    for (const d of dimensions) {
+      expect(d.status).toBe("pass");
+      expect(d.tools).toEqual([]);
+      expect(d.detail).toContain("search_docs");
+    }
+  });
+
+  it("vacuously passes every dimension for an empty tool list", () => {
+    const dimensions = checkToolDimensions([]);
+    expect(dimensions).toHaveLength(4);
+    for (const d of dimensions) {
+      expect(d.status).toBe("pass");
+      expect(d.tools).toEqual([]);
+    }
+  });
+
+  it("never aggregates: dimension objects carry no score-like field", () => {
+    for (const d of checkToolDimensions([cleanTool])) {
+      expect(Object.keys(d).sort()).toEqual(["detail", "dimension", "status", "tools"]);
+    }
+  });
+
+  describe("description_presence_and_length", () => {
+    it("warns on missing description", () => {
+      const tool: ToolLike = {
+        name: "no_desc",
+        inputSchema: { type: "object", properties: { q: { type: "string" } } },
+      };
+      const d = dim(checkToolDimensions([tool]), "description_presence_and_length");
+      expect(d.status).toBe("warn");
+      expect(d.tools).toEqual(["no_desc"]);
+      expect(d.detail).toContain("no_desc");
+      expect(d.detail).toContain("missing");
+    });
+
+    it("warns on null and whitespace-only descriptions", () => {
+      const tools: ToolLike[] = [
+        { name: "null_desc", description: null },
+        { name: "blank_desc", description: "   " },
+      ];
+      const d = dim(checkToolDimensions(tools), "description_presence_and_length");
+      expect(d.status).toBe("warn");
+      expect(d.tools).toEqual(["null_desc", "blank_desc"]);
+      expect(d.detail).toContain("missing");
+    });
+
+    it("warns on descriptions shorter than 20 trimmed chars, with length evidence", () => {
+      const d = dim(
+        checkToolDimensions([{ name: "write_file", description: "Write a file" }]),
+        "description_presence_and_length",
+      );
+      expect(d.status).toBe("warn");
+      expect(d.tools).toEqual(["write_file"]);
+      expect(d.detail).toContain("write_file");
+      expect(d.detail).toContain("12");
+      expect(d.detail).toContain("20");
+    });
+
+    it("passes at exactly 20 trimmed chars", () => {
+      const tool: ToolLike = {
+        name: "exactly_twenty",
+        description: "  12345678901234567890  ",
+      };
+      expect(dim(checkToolDimensions([tool]), "description_presence_and_length").status).toBe(
+        "pass",
+      );
+    });
+  });
+
+  describe("schema_completeness", () => {
+    it("warns on missing inputSchema", () => {
+      const d = dim(
+        checkToolDimensions([{ name: "no_schema", description: cleanTool.description }]),
+        "schema_completeness",
+      );
+      expect(d.status).toBe("warn");
+      expect(d.tools).toEqual(["no_schema"]);
+      expect(d.detail).toContain("missing inputSchema");
+    });
+
+    it("warns on empty properties", () => {
+      const tool: ToolLike = {
+        name: "empty_props",
+        description: cleanTool.description,
+        inputSchema: { type: "object", properties: {} },
+      };
+      const d = dim(checkToolDimensions([tool]), "schema_completeness");
+      expect(d.status).toBe("warn");
+      expect(d.tools).toEqual(["empty_props"]);
+      expect(d.detail).toContain("empty properties");
+    });
+
+    it("warns when properties is absent on a present schema", () => {
+      const tool: ToolLike = {
+        name: "no_props",
+        description: cleanTool.description,
+        inputSchema: { type: "object" },
+      };
+      const d = dim(checkToolDimensions([tool]), "schema_completeness");
+      expect(d.status).toBe("warn");
+      expect(d.detail).toContain("no_props");
+    });
+  });
+
+  describe("annotation_hygiene", () => {
+    const hygiene = (tools: ToolLike[]) => dim(checkToolDimensions(tools), "annotation_hygiene");
+
+    it("warns when a destructive-named tool does not declare destructiveHint", () => {
+      const explicit = hygiene([{ name: "delete_file", annotations: { destructiveHint: false } }]);
+      expect(explicit.status).toBe("warn");
+      expect(explicit.tools).toEqual(["delete_file"]);
+      expect(explicit.detail).toContain("destructiveHint");
+
+      const absent = hygiene([{ name: "purge_cache" }]);
+      expect(absent.status).toBe("warn");
+      expect(absent.tools).toEqual(["purge_cache"]);
+    });
+
+    it("passes when a destructive-named tool declares destructiveHint", () => {
+      const d = hygiene([{ name: "delete_file", annotations: { destructiveHint: true } }]);
+      expect(d.status).toBe("pass");
+      expect(d.tools).toEqual([]);
+    });
+
+    it("warns when a mutating-named tool declares readOnlyHint", () => {
+      const d = hygiene([{ name: "write_file", annotations: { readOnlyHint: true } }]);
+      expect(d.status).toBe("warn");
+      expect(d.tools).toEqual(["write_file"]);
+      expect(d.detail).toContain("readOnlyHint");
+    });
+
+    it("warns when a read-named tool declares destructiveHint", () => {
+      const d = hygiene([{ name: "get_user", annotations: { destructiveHint: true } }]);
+      expect(d.status).toBe("warn");
+      expect(d.tools).toEqual(["get_user"]);
+    });
+
+    it("warns on contradictory readOnlyHint + destructiveHint", () => {
+      const d = hygiene([
+        { name: "calculate", annotations: { readOnlyHint: true, destructiveHint: true } },
+      ]);
+      expect(d.status).toBe("warn");
+      expect(d.detail).toContain("contradictory");
+    });
+
+    it("warns when openWorldHint is set without an external-facing name hint", () => {
+      const d = hygiene([{ name: "local_compute", annotations: { openWorldHint: true } }]);
+      expect(d.status).toBe("warn");
+      expect(d.tools).toEqual(["local_compute"]);
+      expect(d.detail).toContain("openWorldHint");
+    });
+
+    it("tokenizes camelCase names for hint matching", () => {
+      const d = hygiene([{ name: "deleteFile", annotations: {} }]);
+      expect(d.status).toBe("warn");
+      expect(d.tools).toEqual(["deleteFile"]);
+    });
+  });
+
+  describe("naming_consistency", () => {
+    it("fails on duplicate tool names with count evidence", () => {
+      const d = dim(checkToolDimensions([searchTool, { ...searchTool }]), "naming_consistency");
+      expect(d.status).toBe("fail");
+      expect(d.tools).toEqual(["search"]);
+      expect(d.detail).toContain("duplicate");
+      expect(d.detail).toContain("2");
+    });
+
+    it("fails on empty tool names", () => {
+      const d = dim(checkToolDimensions([{ name: "" }]), "naming_consistency");
+      expect(d.status).toBe("fail");
+      expect(d.detail).toContain("empty");
+    });
+
+    it("passes distinct names, including case-distinct names", () => {
+      const d = dim(
+        checkToolDimensions([{ name: "Search" }, { name: "search" }, { name: "write" }]),
+        "naming_consistency",
+      );
+      expect(d.status).toBe("pass");
+    });
+  });
+});
+
+describe("vetMcpServer dimensions integration", () => {
+  const records = [mcpRecord()];
+
+  it("returns per-dimension results alongside existing fields, verdict unchanged", () => {
+    const result = vetMcpServer(records, {
+      id: "mcp:acme-mcp",
+      configuredTools: [searchTool, writeTool],
+    });
+    expect(result.verdict).toBe("pass");
+    expect(result.dimensions.map((d) => [d.dimension, d.status])).toEqual([
+      ["description_presence_and_length", "warn"],
+      ["schema_completeness", "pass"],
+      ["annotation_hygiene", "pass"],
+      ["naming_consistency", "pass"],
+    ]);
+    expect(result.fingerprint).toBe(canonicalToolFingerprint([searchTool, writeTool]));
+  });
+
+  it("returns an empty dimensions array when no tools are supplied", () => {
+    const result = vetMcpServer(records, { id: "mcp:acme-mcp" });
+    expect(result.dimensions).toEqual([]);
+    expect(result.lock_tool_pins).toBeUndefined();
+  });
+
+  it("exposes no aggregate score field anywhere on the result", () => {
+    const result = vetMcpServer(records, {
+      id: "mcp:acme-mcp",
+      configuredTools: [cleanTool],
+    });
+    for (const key of Object.keys(result)) {
+      expect(key.toLowerCase()).not.toContain("score");
+      expect(key.toLowerCase()).not.toContain("aggregate");
+      expect(key.toLowerCase()).not.toContain("overall");
+    }
+  });
+
+  it("flags duplicate names as a failing naming dimension without altering the verdict", () => {
+    const result = vetMcpServer(records, {
+      id: "mcp:acme-mcp",
+      configuredTools: [searchTool, { ...searchTool }],
+    });
+    expect(dim(result.dimensions, "naming_consistency").status).toBe("fail");
+  });
+});
+
+describe("buildLockToolPins / LockToolPin emission", () => {
+  it("emits sorted pins with exact fingerprints, version, and source", () => {
+    const pins = buildLockToolPins([writeTool, searchTool], {
+      version: "1.2.3",
+      source: "mcp:acme-mcp",
+    });
+    expect(pins.map((p) => p.name)).toEqual(["search", "write_file"]);
+    expect(pins[0]?.fingerprint).toBe(canonicalToolFingerprint([searchTool]));
+    expect(pins[1]?.fingerprint).toBe(canonicalToolFingerprint([writeTool]));
+    for (const pin of pins) {
+      expect(pin.version).toBe("1.2.3");
+      expect(pin.source).toBe("mcp:acme-mcp");
+    }
+  });
+
+  it("emits null version/source (honest unknown) when not supplied", () => {
+    const pins = buildLockToolPins([searchTool]);
+    expect(pins).toEqual([
+      {
+        name: "search",
+        fingerprint: canonicalToolFingerprint([searchTool]),
+        version: null,
+        source: null,
+      },
+    ]);
+  });
+
+  it("round-trips: emitted pins satisfy checkToolPinning for the same tools", () => {
+    const tools = [searchTool, writeTool];
+    expect(checkToolPinning(tools, buildLockToolPins(tools, { version: "3.2.1" }))).toEqual([]);
+  });
+
+  it("keeps the canonically-last definition for duplicate names (fingerprint semantics)", () => {
+    const changed: ToolLike = { ...searchTool, description: "Search ALL the docs carefully" };
+    const pins = buildLockToolPins([searchTool, changed]);
+    expect(pins).toHaveLength(1);
+    // toolFingerprints sorts by name, then canonical JSON; the canonical
+    // form of `changed` ("Search ALL…") sorts before `searchTool`
+    // ("Search the…"), so the original definition wins, order-independently.
+    expect(pins[0]?.fingerprint).toBe(canonicalToolFingerprint([searchTool]));
+    expect(buildLockToolPins([changed, searchTool])).toEqual(pins);
+  });
+
+  it("supports an injected hashFn", () => {
+    const pins = buildLockToolPins([searchTool], { hashFn: () => "injected-hash" });
+    expect(pins[0]?.fingerprint).toBe("injected-hash");
+  });
+});
+
+describe("vetMcpServer lock_tool_pins emission", () => {
+  it("pins the exact recommended version from the resolved record, source = record id", () => {
+    const record = mcpRecord({
+      versions: {
+        scheme: "semver",
+        latest_stable: "2.1.0",
+        recommended_version: "2.0.0",
+        tracked_majors: [],
+      },
+    });
+    const result = vetMcpServer([record], {
+      id: "mcp:acme-mcp",
+      configuredTools: [searchTool, writeTool],
+    });
+    expect(result.lock_tool_pins?.map((p) => p.name)).toEqual(["search", "write_file"]);
+    for (const pin of result.lock_tool_pins ?? []) {
+      expect(pin.version).toBe("2.0.0");
+      expect(pin.source).toBe("mcp:acme-mcp");
+      expect(pin.fingerprint).toMatch(/^[a-f0-9]{64}$/);
+    }
+    expect(checkToolPinning([searchTool, writeTool], result.lock_tool_pins ?? [])).toEqual([]);
+  });
+
+  it("falls back to latest_stable when no recommended_version is recorded", () => {
+    const record = mcpRecord({
+      versions: { scheme: "semver", latest_stable: "2.1.0", tracked_majors: [] },
+    });
+    const result = vetMcpServer([record], { id: "mcp:acme-mcp", configuredTools: [searchTool] });
+    expect(result.lock_tool_pins?.[0]?.version).toBe("2.1.0");
+  });
+
+  it("emits null version and the caller-supplied identity as source when unresolved", () => {
+    const result = vetMcpServer([mcpRecord()], {
+      name: "nonexistent-xyz",
+      configuredTools: [searchTool],
+    });
+    expect(result.lock_tool_pins).toEqual([
+      {
+        name: "search",
+        fingerprint: canonicalToolFingerprint([searchTool]),
+        version: null,
+        source: "nonexistent-xyz",
+      },
+    ]);
   });
 });

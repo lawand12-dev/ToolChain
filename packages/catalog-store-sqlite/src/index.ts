@@ -1,12 +1,22 @@
+export type { InsertStatements, PreparedStatement } from "./sql.js";
 export {
   buildSqlDump,
   FTS_POPULATE_SQL,
+  insertBrandAsset,
+  insertBrandAssets,
+  insertCollection,
+  insertPlaybook,
+  insertRecord,
+  insertRedirect,
+  insertResourceFts,
   insertsForBrandAssets,
   insertsForCollections,
   insertsForPlaybooks,
   insertsForRecord,
   insertsForRedirects,
   insertsForTaxonomy,
+  insertTaxonomy,
+  prepareInsertStatements,
   SCHEMA_SQL,
 } from "./sql.js";
 export type {

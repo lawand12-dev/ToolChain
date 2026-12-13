@@ -100,20 +100,74 @@ describe("contextPack", () => {
       lockPins: { "lib:clean-tool": "2.1.0" },
       budgetTokens: 1500,
     });
+    // Whole-result cost of just the never-use section: fixed overhead plus
+    // its marginal cost. Pins on top no longer fit.
+    const tightBudget =
+      generous.budget.overhead_tokens + (generous.budget.section_tokens["never-use"] ?? 0);
     const tight = contextPack({
       records,
       playbooks: [playbook],
       task: "TypeScript testing framework project",
       stackIds: ["lib:clean-tool"],
       lockPins: { "lib:clean-tool": "2.1.0" },
-      budgetTokens: 20,
+      budgetTokens: tightBudget,
     });
-    expect(tight.tokens_est).toBeLessThanOrEqual(20);
     expect(tight.included_sections).toEqual(["never-use"]);
+    expect(tight.tokens_est).toBeLessThanOrEqual(tightBudget);
     expect(tight.omitted_sections).toEqual(["pins", "compatibility", "pitfalls", "unknowns"]);
     expect(generous.included_sections.length).toBeGreaterThan(tight.included_sections.length);
     expect(tight.pack_markdown).toContain("Old Tool");
     expect(tight.pack_markdown).not.toContain("## Pins");
+  });
+
+  it("estimates the whole returned result and caps it at the budget", () => {
+    const base = {
+      records,
+      playbooks: [playbook],
+      task: "TypeScript testing pitfalls",
+      lockPins: ["lib:clean-tool"],
+    };
+    const wholeEstimate = (value: unknown) =>
+      Math.ceil(new TextEncoder().encode(JSON.stringify(value)).length / 4);
+
+    const generous = contextPack({ ...base, budgetTokens: 1500 });
+    expect(generous.tokens_est).toBe(wholeEstimate(generous));
+    expect(generous.budget.estimated_tokens).toBe(generous.tokens_est);
+    expect(generous.tokens_est).toBeLessThanOrEqual(1500);
+
+    const squeezed = contextPack({ ...base, budgetTokens: generous.tokens_est - 10 });
+    expect(squeezed.tokens_est).toBe(wholeEstimate(squeezed));
+    expect(squeezed.tokens_est).toBeLessThanOrEqual(squeezed.budget_tokens);
+    expect(squeezed.omitted_sections).toContain("unknowns");
+
+    const at500 = contextPack({ ...base, budgetTokens: 500 });
+    expect(at500.tokens_est).toBe(wholeEstimate(at500));
+    expect(at500.tokens_est).toBeLessThanOrEqual(500);
+  });
+
+  it("returns an empty pack when the budget cannot cover the result overhead", () => {
+    const tiny = contextPack({
+      records,
+      playbooks: [playbook],
+      task: "TypeScript testing framework project",
+      lockPins: ["lib:clean-tool"],
+      budgetTokens: 20,
+    });
+    expect(tiny.included_sections).toEqual([]);
+    expect(tiny.pack_markdown).toBe("");
+    expect(tiny.omitted_sections).toEqual([
+      "never-use",
+      "pins",
+      "compatibility",
+      "pitfalls",
+      "unknowns",
+    ]);
+    // Honest accounting: the fixed result skeleton alone exceeds 20 tokens,
+    // and tokens_est reports that instead of pretending markdown-only.
+    const wholeEstimate = Math.ceil(new TextEncoder().encode(JSON.stringify(tiny)).length / 4);
+    expect(tiny.tokens_est).toBe(wholeEstimate);
+    expect(tiny.tokens_est).toBeGreaterThan(20);
+    expect(tiny.budget.overhead_tokens).toBe(tiny.tokens_est);
   });
 
   it("surfaces matching playbook pitfall titles in the pitfalls section", () => {
@@ -242,7 +296,7 @@ describe("contextPack", () => {
     expect(untracked.budget.warning).toBeNull();
   });
 
-  it("reports per-section token costs that sum to the pack estimate", () => {
+  it("reports per-section token costs that sum with overhead to the whole estimate", () => {
     const pack = contextPack({
       records,
       playbooks: [playbook],
@@ -256,7 +310,8 @@ describe("contextPack", () => {
       (total, value) => total + value,
       0,
     );
-    expect(sum).toBe(pack.budget.estimated_tokens);
+    expect(sum + pack.budget.overhead_tokens).toBe(pack.budget.estimated_tokens);
+    expect(pack.budget.overhead_tokens).toBeGreaterThan(0);
     expect(pack.budget.estimated_tokens).toBe(pack.tokens_est);
   });
 
@@ -271,6 +326,7 @@ describe("contextPack", () => {
     };
     const generous = contextPack({ ...base, budgetTokens: 5000 });
     const neverUseAndIntent =
+      generous.budget.overhead_tokens +
       (generous.budget.section_tokens["never-use"] ?? 0) +
       (generous.budget.section_tokens["intent"] ?? 0);
     expect(neverUseAndIntent).toBeGreaterThan(0);

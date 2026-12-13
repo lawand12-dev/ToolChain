@@ -1,6 +1,20 @@
+import { DatabaseSync } from "node:sqlite";
+
 import type { CatalogRecord } from "@toolchain-run/catalog-schema";
 import { describe, expect, it } from "vitest";
-import { buildSqlDump, insertsForRecord, SCHEMA_SQL } from "./sql";
+import {
+  buildSqlDump,
+  insertBrandAssets,
+  insertCollection,
+  insertPlaybook,
+  insertRecord,
+  insertRedirect,
+  insertResourceFts,
+  insertsForRecord,
+  insertTaxonomy,
+  prepareInsertStatements,
+  SCHEMA_SQL,
+} from "./sql";
 
 const rec: CatalogRecord = {
   schema_version: "1.0.0",
@@ -74,5 +88,162 @@ describe("SQL generation", () => {
     expect(dump).toContain("PRAGMA foreign_keys = ON;");
     expect(dump).toContain("CREATE TABLE IF NOT EXISTS resources");
     expect(dump).toContain("INSERT INTO resources");
+  });
+});
+
+describe("prepared insert statements", () => {
+  function openDb() {
+    const db = new DatabaseSync(":memory:");
+    db.exec(SCHEMA_SQL);
+    return db;
+  }
+
+  it("inserts a record with bound parameters (quotes preserved)", () => {
+    const db = openDb();
+    const stmts = prepareInsertStatements(db);
+    insertRecord(stmts, rec);
+    const row = db
+      .prepare("SELECT name, primary_category, license_spdx, pricing_model FROM resources")
+      .get();
+    expect(row).toMatchObject({
+      name: "Supa'base",
+      primary_category: "baas",
+      license_spdx: "MIT",
+      pricing_model: "free_tier",
+    });
+    expect(db.prepare("SELECT COUNT(*) AS n FROM categories").get()).toMatchObject({ n: 2 });
+    expect(db.prepare("SELECT COUNT(*) AS n FROM evidence").get()).toMatchObject({ n: 1 });
+    expect(db.prepare("SELECT COUNT(*) AS n FROM sections").get()).toMatchObject({ n: 1 });
+    const compat = db
+      .prepare("SELECT version_constraint, evidence_ids_json FROM compatibility")
+      .get();
+    expect(compat).toMatchObject({ version_constraint: null, evidence_ids_json: "[]" });
+    db.close();
+  });
+
+  it("maps empty-string optionals to NULL, matching sqlStringOrNull", () => {
+    const db = openDb();
+    const stmts = prepareInsertStatements(db);
+    insertRecord(stmts, {
+      ...rec,
+      id: "devtool-empty",
+      primary_category: "",
+      license: { spdx: "", status: "unknown" as const, evidence_ids: [] },
+      links: { official_site: "" },
+      _body: undefined,
+    });
+    const row = db
+      .prepare("SELECT primary_category, license_spdx, official_site, body FROM resources")
+      .get();
+    expect(row).toMatchObject({
+      primary_category: null,
+      license_spdx: null,
+      official_site: null,
+      body: "",
+    });
+    db.close();
+  });
+
+  it("inserts redirect/collection/taxonomy/playbook rows", () => {
+    const db = openDb();
+    const stmts = prepareInsertStatements(db);
+    insertRedirect(stmts, {
+      type: "id_alias",
+      from_id: "",
+      to_id: "devtool-supabase",
+      to_path: "supabase",
+      moved_at: "2026-01-01",
+      reason: "alias",
+    });
+    insertCollection(stmts, {
+      schema_version: "1.0.0",
+      slug: "stack-x",
+      title: "Stack X",
+      collection_type: "use_case",
+      summary: "A stack.",
+      maintained_by: "team",
+      last_reviewed_at: "2026-01-01",
+      members: [],
+    });
+    insertTaxonomy(stmts, {
+      slug: "baas",
+      label: "BaaS",
+      description: "Backends.",
+      include: "",
+      exclude: "",
+      subcategories: [],
+    });
+    insertPlaybook(stmts, {
+      schema_version: "1.0.0",
+      slug: "pb-x",
+      title: "PB X",
+      domain: "dev",
+      summary: "A playbook.",
+      symptoms: [],
+      pitfalls: [],
+      recommended_patterns: [],
+      related_resource_ids: [],
+      verification_checklist: [],
+      sources: [],
+      last_reviewed_at: "2026-01-01",
+      body: "body",
+      path: "pb-x.md",
+    });
+    expect(db.prepare("SELECT from_id FROM redirects").get()).toMatchObject({ from_id: null });
+    expect(db.prepare("SELECT COUNT(*) AS n FROM collections").get()).toMatchObject({ n: 1 });
+    expect(db.prepare("SELECT COUNT(*) AS n FROM taxonomy").get()).toMatchObject({ n: 1 });
+    expect(db.prepare("SELECT COUNT(*) AS n FROM playbooks").get()).toMatchObject({ n: 1 });
+    db.close();
+  });
+
+  it("inserts brand assets in sorted order with registry fallbacks", () => {
+    const db = openDb();
+    const stmts = prepareInsertStatements(db);
+    insertBrandAssets(stmts, {
+      schema_version: "1.1.0",
+      source: "ctx",
+      verified_at: "2026-01-01",
+      icons: {
+        "devtool-supabase": { url: "https://x/icon.png", mode: "opaque" },
+        "aaa-first": {
+          url: "https://x/a.png",
+          mode: "light",
+          source_provider: "",
+          context_dev_request_id: "req-1",
+          verified_at: null,
+        },
+      },
+    });
+    const ids = db
+      .prepare("SELECT resource_id FROM brand_assets ORDER BY rowid")
+      .all()
+      .map((r) => r["resource_id"]);
+    expect(ids).toEqual(["aaa-first", "devtool-supabase"]);
+    // "" provider stays empty -> NULL (no fallback); missing provider falls back to registry source.
+    expect(
+      db
+        .prepare("SELECT provider, verified_at FROM brand_assets WHERE resource_id = 'aaa-first'")
+        .get(),
+    ).toMatchObject({
+      provider: null,
+      verified_at: "2026-01-01",
+    });
+    expect(
+      db.prepare("SELECT provider FROM brand_assets WHERE resource_id = 'devtool-supabase'").get(),
+    ).toMatchObject({ provider: "ctx" });
+    db.close();
+  });
+
+  it("inserts an FTS row keyed by resources.rowid", () => {
+    const db = openDb();
+    const stmts = prepareInsertStatements(db);
+    insertRecord(stmts, rec);
+    const { rowid } = db.prepare("SELECT rowid FROM resources WHERE id = ?").get(rec.id) as {
+      rowid: number;
+    };
+    insertResourceFts(stmts, rowid, rec);
+    const fts = db.prepare("SELECT name, categories FROM resources_fts WHERE rowid = ?").get(rowid);
+    expect(fts).toMatchObject({ name: "Supa'base", categories: "baas open-source" });
+    db.close();
   });
 });

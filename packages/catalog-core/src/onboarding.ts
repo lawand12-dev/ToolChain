@@ -14,13 +14,48 @@ export type OnboardingStarterKit = {
 };
 
 /**
+ * One per-tool MCP pin for the StackLock `tool_pins` array. Structurally
+ * identical to `LockToolPin` in vet-mcp.ts (defined here so onboarding does
+ * not depend on the vetting implementation): `name`/`fingerprint` come from
+ * `buildLockToolPins`; `version` is the exact pinned version (null when
+ * unknown — honest unknown, never invented) and `source` the provenance
+ * identity (null when unknown). Blank/absent `version`/`source` emit null.
+ */
+export type ToolchainLockToolPin = {
+  name: string;
+  fingerprint: string;
+  version?: string | null;
+  source?: string | null;
+};
+
+function cmpString(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function pinTextOrNull(value: string | null | undefined): string | null {
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+/**
  * Deterministic StackLock v2 pin manifest for the selected stack (B10).
  * Versions come only from verified record facts; an unknown version stays
  * `null` (honest unknown, never invented). Drift is checked by
  * `checkLockDrift` in audit.ts. ProjectBlueprint carries no catalog
  * fingerprint, so `catalog.fingerprint` is emitted as `null`.
+ *
+ * When `toolPins` is supplied, MCP tool pins (see `ToolchainLockToolPin`)
+ * are embedded as a `tool_pins` array sorted by name (then fingerprint),
+ * after `pins`; the supplied array is not mutated. Each emitted pin carries
+ * `version`/`source` exactly as supplied (trimmed), or null when absent or
+ * blank. When `toolPins` is omitted (or explicitly `undefined`), the output
+ * is unchanged byte-for-byte. Emitted pins parse back through the existing
+ * StackLock parsers (`checkLockDrift`) and feed directly into
+ * `checkToolPinning` (vet-mcp.ts).
  */
-export function formatToolchainLockJson(bp: ProjectBlueprint): string {
+export function formatToolchainLockJson(
+  bp: ProjectBlueprint,
+  toolPins?: readonly ToolchainLockToolPin[],
+): string {
   const primaries = [
     ...bp.layers.flatMap((layer) => layer.candidates.slice(0, 1)),
     ...bp.mcp_servers,
@@ -42,6 +77,17 @@ export function formatToolchainLockJson(bp: ProjectBlueprint): string {
       license_spdx: c.license_spdx,
       evidence_ids: c.evidence_ids ?? [],
     }));
+  const sortedToolPins =
+    toolPins === undefined
+      ? undefined
+      : [...toolPins]
+          .sort((a, b) => cmpString(a.name, b.name) || cmpString(a.fingerprint, b.fingerprint))
+          .map((pin) => ({
+            name: pin.name,
+            fingerprint: pin.fingerprint,
+            version: pinTextOrNull(pin.version),
+            source: pinTextOrNull(pin.source),
+          }));
   return JSON.stringify(
     {
       schema_version: "2.0.0",
@@ -49,6 +95,7 @@ export function formatToolchainLockJson(bp: ProjectBlueprint): string {
       catalog: { generated_at: bp.generated_at, fingerprint: null },
       policy: { license_policy: "no-copyleft" },
       pins,
+      ...(sortedToolPins ? { tool_pins: sortedToolPins } : {}),
     },
     null,
     2,
@@ -303,12 +350,20 @@ export function formatStackAdr(bp: ProjectBlueprint): string {
   return lines.join("\n");
 }
 
-/** Build the complete starter kit bundle (AGENTS.md, .mcp.json, ADR-001, lock manifest). */
-export function buildOnboardingStarterKit(bp: ProjectBlueprint): OnboardingStarterKit {
+/**
+ * Build the complete starter kit bundle (AGENTS.md, .mcp.json, ADR-001, lock manifest).
+ * When `toolPins` is supplied, the lock JSON embeds them as `tool_pins`
+ * (via `formatToolchainLockJson`); omitted/`undefined` leaves the lock
+ * unchanged byte-for-byte.
+ */
+export function buildOnboardingStarterKit(
+  bp: ProjectBlueprint,
+  toolPins?: readonly ToolchainLockToolPin[],
+): OnboardingStarterKit {
   return {
     agents_md: formatAgentsMd(bp),
     mcp_json: formatMcpJson(bp),
     adr_md: formatStackAdr(bp),
-    toolchain_lock_json: formatToolchainLockJson(bp),
+    toolchain_lock_json: formatToolchainLockJson(bp, toolPins),
   };
 }
