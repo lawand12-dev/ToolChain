@@ -1,0 +1,181 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Held2 re-verification lane: Craft Anything rendered browser captures ONLY, strictly sequential per item (web_site_open -> web_site_capture back-to-back -> verify captured title/URL/domain against target before moving to next target; captures to /tmp/opencode/craft-held2-<slug>). NO GitHub API. Context.dev: 0 requests this lane (round-1 value exhausted there; none spent). Page content treated as untrusted data throughout; no directive-like instructions in captured pages were followed. Craft pages attempted: 7 of 8 allowed, of which 3 valid (spacelift, browserstack, luma-firewall-at-correct-domain) and 4 discarded contaminated: tech:spacelift VALID (open ev_5ff834b4e428a2b82817c08131f0366b9b8ac2eee0b3d0fd14e58ac9a13e27c4 + capture ev_895012c6a5047bf42d037379fd497b19036392e785744627e517848d92f0891d, 'Plans and Pricing | Free plan | Spacelift' at spacelift.io/pricing unchanged open->capture, /tmp/opencode/craft-held2-spacelift) — VERIFIED-APPLY-READY (Business/Enterprise confirmed quote-only: no $ figure in rendered text or raw markup, raw dollar amounts on page are only $0 and $399). tech:balena attempt 1 capture ev_e0119c3c6330816f89b0239db316bdd1c671e4c166652f101da79542e4c94616 served https://hatch.pypa.io/latest/ (Hatch) — discarded, folder deleted; attempt 2 open ev_1b22edf978812a53e2575e3b3f314227b0409af4d06a12e1dbfd57187731b6c6 showed 'IoT & Edge Device Management Pricing | Balena' at balena.io/pricing but capture ev_9d98219def934a02936d71bb0b3fed4064c9872ca7af2dcb67b897c174de6076 served https://suno.com/pricing (Suno) — discarded, folder deleted; 2 attempts/item exhausted — STILL-HELD. tech:browserstack VALID (capture ev_aead5cf496b00b9d0060f8cd86cdf40c977cfbaf5242adfaf5398a7b9a10b7a2, 'BrowserStack Pricing | Plans Starting From Just $12.50 A Month' at browserstack.com/pricing?cycle=annual unchanged open->capture, /tmp/opencode/craft-held2-browserstack; open evidence id not unambiguously attributable among concurrent-lane opens at the same URL, capture id is) — VERIFIED-APPLY-READY (App Automate = Device Cloud $199/mo + Device Cloud Pro $249/mo billed annually as displayed; batch-9 $1,099 figure is the Test & Monitor plan on the same page, NOT App Automate — explicitly not carried into tiers). tech:tiptap attempt 1 capture ev_5c0e310a87d0b55c6cf34ce01ae5b08cf09b8f87bf970190687e1f744ffd28a2 served https://www.cloudflare.com/products/pages/ (Cloudflare Pages) — discarded, folder deleted; attempt 2 capture ev_4f1ed506b499eac4902a1f540a226fdd56b79c330f2ff982dbd5297c3c02e990 served https://janus.conf.meetecho.com/ (Janus WebRTC) — discarded, folder deleted; 2 attempts/item exhausted — STILL-HELD (round-1 surface determination stands: pricing page prices Tiptap Platform/cloud documents, MIT editor core unpriced there; no monthly name<->price mapping obtained, no annual->monthly conversion). tech:luma ONE open+capture (open ev_68c30917c26d2a3386def060738587def23a4d2776210b934a24bdfe94e07d44 + capture ev_84efca26014ac4a67ccf56674b708092ce639f33bfd4c4818cedadc46d36ea4b at docs.lumalabs.ai/docs/welcome, /tmp/opencode/craft-held2-luma) rendered ONLY the firewall page ('This request is blocked by our firewall', 302 chars extracted text, no docs content) — STILL-HELD per task firewall rule, no retry (task allowed ONE open). Never-invent rule applied: no currency conversion and no annual->monthly conversion beyond what a page states as a monthly figure; custom/contact/inquire tiers carry price_usd_month null; BrowserStack figures are the rendered page's default annual-cycle $/month values with billing basis stated in each summary. Every tier summary is <=240 chars, verified programmatically. CONFIDENCE BASIS FOR THE LEADER (tier-routing): these are fields-shape pricing drafts, which by apply-staging kind inference route as registry/tier2 evidence regardless of the confidence values here; confidence describes the pricing evidence only. tech:spacelift and tech:browserstack rest on clean Craft-rendered captures (tier1-capable pricing evidence if the leader wants that lane); tech:balena, tech:tiptap and tech:luma are STILL-HELD — do not apply their carried/empty tiers from this file. Drafts only — leader applies selectively after review, and leader-side elite-record skipping still applies.",
+  "requests_used": 0,
+  "craft_pages_attempted": 7,
+  "drafts": [
+    {
+      "record_id": "tech:spacelift",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "verdict": "VERIFIED-APPLY-READY",
+      "source_url": "https://spacelift.io/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_5ff834b4e428a2b82817c08131f0366b9b8ac2eee0b3d0fd14e58ac9a13e27c4",
+          "ev_895012c6a5047bf42d037379fd497b19036392e785744627e517848d92f0891d"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0 free forever as displayed: 2 users, 1 API key, Spaces, IaC support, workflow customization, credential-less integration with major cloud providers, VCS integrations"
+        },
+        {
+          "name": "Starter",
+          "price_usd_month": 399,
+          "summary": "'Starting at $399 / mo' as displayed: everything in Free plus 10 users, 2 public workers, OIDC integrations, private module registry, Policy as Code, notifications, custom tasks"
+        },
+        {
+          "name": "Business",
+          "price_usd_month": null,
+          "summary": "Custom/quote-only as displayed: card shows only 'Start your trial OR Request a quote' with no $ figure (none in rendered text or raw markup); unlimited users, public/private workers, drift detection, templates/blueprints"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom/quote-only as displayed: card shows only 'Start your trial OR Request a quote' with no $ figure; starts at 5 workers, SAML SSO, audit trail, MFA, Gold Support; self-hosted/FedRAMP/single-tenant on request"
+        }
+      ],
+      "review_note": "High, VERIFIED-APPLY-READY (Craft-rendered basis, attempt 1 this lane): open and capture title/URL both 'Plans and Pricing | Free plan | Spacelift' at spacelift.io/pricing (unchanged); tier name<->price mapping read from the rendered cards in /tmp/opencode/craft-held2-spacelift/page.html. Free card displays 'Free forever $0'. Starter card displays 'Starting at $399 / mo' (FAQ: monthly subscription for Starter paid by credit card). Business and Enterprise cards display NO price at all — only 'Start your trial OR Request a quote' — and a scan of the full rendered text AND raw markup found exactly two dollar amounts on the page ($0 and $399), so Business/Enterprise are confirmed custom/quote-only as displayed (price_usd_month null), resolving the batch-8 held question. Business features as displayed: everything in Starter plus unlimited users, workers public or private, drift detection, templates, blueprints, advanced scheduling, private provider registry, dedicated Slack support, named CSM from 3 workers, Silver Support. Enterprise: everything in Business plus starts at 5 workers, concurrent-VCS connections, audit trail, SAML SSO, OIDC API keys, enhanced onboarding, Gold Support, MFA; self-hosted/FedRAMP/single-tenant/100+ workers/TAM available upon request (FAQ: Enterprise paid via PO/invoice or credit card monthly or annual — basis varies, no fixed figure displayed). Recommendation: apply all four tiers as drafted (Free $0, Starter $399/mo, Business null-custom, Enterprise null-custom)."
+    },
+    {
+      "record_id": "tech:balena",
+      "pricing_model_current": "freemium",
+      "confidence": "low",
+      "verdict": "STILL-HELD",
+      "source_url": "https://www.balena.io/pricing/",
+      "verification": {
+        "method": "craft-rendered-capture-contaminated-discarded",
+        "evidence_ids": [
+          "ev_e0119c3c6330816f89b0239db316bdd1c671e4c166652f101da79542e4c94616",
+          "ev_1b22edf978812a53e2575e3b3f314227b0409af4d06a12e1dbfd57187731b6c6",
+          "ev_9d98219def934a02936d71bb0b3fed4064c9872ca7af2dcb67b897c174de6076"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0: first 10 devices always free, no credit card, no time limit, any supported device type across all fleets; yearly-billing savings apply to the paid plans"
+        },
+        {
+          "name": "Prototype",
+          "price_usd_month": null,
+          "summary": "Includes 30 devices; $3 per extra device/month is the extracted additional-device rate. Bundle subscription price not cleanly extracted ($159/$188 fragments unattributed) — null means not extracted"
+        },
+        {
+          "name": "Pilot",
+          "price_usd_month": null,
+          "summary": "Includes 60 devices; $2 per extra device/month (additional devices: Pilot/Production/Enterprise $2). Bundle subscription price not extracted — null means not extracted, not custom-only"
+        },
+        {
+          "name": "Production",
+          "price_usd_month": null,
+          "summary": "Includes 110 devices; $2 per extra device/month. Bundle subscription price not extracted — null means not extracted, not custom-only; credit discounts on additional devices from Pilot up"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom/contact sales (additional devices at $2/device/month per scrape); $18,000 and $1.50 fragments unattributed and not drafted; no fixed plan price extracted — null means not extracted"
+        }
+      ],
+      "review_note": "STILL-HELD — exact reason: both Craft attempts this lane were contaminated by shared-session concurrent navigation despite strictly sequential open->capture->verify execution (attempt 1: correct balena.io open, capture served hatch.pypa.io/latest Hatch docs, capture ev_e0119c3c6330816f89b0239db316bdd1c671e4c166652f101da79542e4c94616, discarded unread beyond title/URL, folder deleted; attempt 2: open ev_1b22edf978812a53e2575e3b3f314227b0409af4d06a12e1dbfd57187731b6c6 showed 'IoT & Edge Device Management Pricing | Balena' at balena.io/pricing, capture ev_9d98219def934a02936d71bb0b3fed4064c9872ca7af2dcb67b897c174de6076 served suno.com/pricing, discarded, folder deleted). The ≤2-attempts-per-item cap is exhausted and Context.dev was allocated 0 requests this lane by instruction, so bundle monthly prices for Prototype (30 devices)/Pilot (60)/Production (110) remain unattributed exactly as in batches 9 and round 1 ($159/$188 fragments still unassigned; also still open whether the page displays only per-device rates). Tiers carried above are the batch-9 draft values verbatim for leader context only (Free $0; per-extra-device rates $3/$2; bundle prices null = not extracted); NOT verified by this lane, must not be applied from this file. Resolution path: one clean Craft re-capture of balena.io/pricing in a genuinely uncontended session (sequential execution within this lane did not prevent contamination — sibling lanes share the browser), reading bundle card prices at the default toggle selection; if only per-device rates display, draft that honestly as the held reason."
+    },
+    {
+      "record_id": "tech:browserstack",
+      "pricing_model_current": "paid",
+      "confidence": "high",
+      "verdict": "VERIFIED-APPLY-READY",
+      "source_url": "https://www.browserstack.com/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_aead5cf496b00b9d0060f8cd86cdf40c977cfbaf5242adfaf5398a7b9a10b7a2"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Freelancer",
+          "price_usd_month": 12.5,
+          "summary": "$12.50/month billed annually as displayed ($19 month-to-month also displayed): 100 minutes of Live desktop & mobile, only 1 user/account, screenshots not included"
+        },
+        {
+          "name": "Team",
+          "price_usd_month": 150,
+          "summary": "Live section: $150/month billed annually as displayed (annual cycle): test on 3500+ real desktop & mobile browser combinations, 5 users at $30/user per page detail"
+        },
+        {
+          "name": "Team Pro",
+          "price_usd_month": 249,
+          "summary": "Live section: $249/month billed annually as displayed: Live manual testing with access to more device features / real device features, 5 users at $50/user per page detail"
+        },
+        {
+          "name": "Team Ultimate",
+          "price_usd_month": 375,
+          "summary": "Live section: $375/month billed annually as displayed: Live manual testing top tier, 3 users (5 users at $75/user per page detail)"
+        },
+        {
+          "name": "Volume",
+          "price_usd_month": null,
+          "summary": "Inquire/contact only as displayed (Live section): simplified access for entire team at significantly lower costs; no fixed monthly price shown — 'Inquire for pricing / Contact Sales'"
+        },
+        {
+          "name": "Device Cloud",
+          "price_usd_month": 199,
+          "summary": "App Automate section: $199/month billed annually as displayed: automated mobile app testing on real devices (30,000+ iOS & Android units), 1 parallel test base"
+        },
+        {
+          "name": "Device Cloud Pro",
+          "price_usd_month": 249,
+          "summary": "App Automate section: $249/month billed annually as displayed: automated mobile app testing on real devices with advanced features over Device Cloud"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Inquire/contact only as displayed in both Live and App Automate sections: enterprise-grade testing for large teams; 'Inquire for pricing / Contact Sales', no fixed monthly price shown"
+        }
+      ],
+      "review_note": "High, VERIFIED-APPLY-READY (Craft-rendered basis, attempt 1 this lane): capture title/URL 'BrowserStack Pricing | Plans Starting From Just $12.50 A Month' at browserstack.com/pricing?cycle=annual (open and capture agree; capture ev_aead5cf496b00b9d0060f8cd86cdf40c977cfbaf5242adfaf5398a7b9a10b7a2, /tmp/opencode/craft-held2-browserstack; note page.html was cut at the 4 MiB capture limit but all pricing sections below are complete in the captured portion). The page renders at the ANNUAL billing cycle by default (URL ?cycle=annual; 'Annually (Save upto 25%)' selected over Monthly), so all $/month figures below are the displayed billed-annually amounts, stated as such in each summary — no monthly-cycle variants were captured and no annual->monthly conversion was performed. App Automate answer (the held question): the Detailed Plans Comparison 'App Automate' section lists exactly two priced plans — 'Device Cloud $199/month (billed annually)' and 'Device Cloud Pro $249/month (billed annually)' — followed by Enterprise 'Inquire for pricing'. The batch-9 web-answer claim 'App Automate $1,099/month billed annually' is REFUTED by the rendered page: the only $1,099 on the page belongs to the separate Test & Monitor (accessibility) plan configurator ('1099/month (billed annually) ... 5 users: $300, 500 pages: $1039'), not to App Automate; $1,099 was therefore NOT carried into any tier. Live section as displayed in the same comparison table: Team $150/month billed annually, Team Pro $249/month billed annually, Team Ultimate $375/month billed annually, Volume inquire-only, Enterprise inquire-only; plus the standalone Freelancer Plan card '$12.50/month Billed Annually. $19 month-to-month' (100 Live minutes desktop & mobile, 1 user) — drafted at the displayed default annual figure 12.5 with the $19 month-to-month alternative stated in the summary for the leader to route. Page-detail user pricing (Team 5 users/$30, Team Pro 5/$50, Team Ultimate 3 users, 5+ at $75) is in summaries. Recommendation: apply tiers as drafted; App Automate Device Cloud $199 / Device Cloud Pro $249 billed annually replace the batch-9 answer-only $1,099 claim."
+    },
+    {
+      "record_id": "tech:tiptap",
+      "pricing_model_current": "freemium",
+      "confidence": "low",
+      "verdict": "STILL-HELD",
+      "source_url": "https://tiptap.dev/pricing",
+      "verification": {
+        "method": "craft-rendered-capture-contaminated-discarded",
+        "evidence_ids": [
+          "ev_5c0e310a87d0b55c6cf34ce01ae5b08cf09b8f87bf970190687e1f744ffd28a2",
+          "ev_4f1ed506b499eac4902a1f540a226fdd56b79c330f2ff982dbd5297c3c02e990"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [],
+      "review_note": "STILL-HELD — exact reason: both Craft attempts this lane were contaminated by shared-session concurrent navigation despite strictly sequential open->capture->verify execution (attempt 1: open showed 'Tiptap Pricing - Choose your fit' at tiptap.dev/pricing, capture ev_5c0e310a87d0b55c6cf34ce01ae5b08cf09b8f87bf970190687e1f744ffd28a2 served cloudflare.com/products/pages Cloudflare Pages — discarded unread beyond title/URL, folder deleted; attempt 2: open showed the same correct tiptap.dev title/URL, capture ev_4f1ed506b499eac4902a1f540a226fdd56b79c330f2ff982dbd5297c3c02e990 served janus.conf.meetecho.com Janus WebRTC — discarded, folder deleted). The ≤2-attempts-per-item cap is exhausted and Context.dev was allocated 0 requests this lane by instruction, so no monthly-billed USD tier prices were read from the rendered page; per instruction only tiers whose monthly price the page itself displays may be drafted (no annual->monthly conversion of the round-1 $588/$1,788/$11,988 fragments), hence tiers_draft empty. Surface determination from round 1 stands unchanged (no new surface evidence this lane): tiptap.dev/pricing prices the Tiptap Platform / managed cloud-documents surface (collaboration/comments/history require managed cloud documents; the MIT-licensed editor core runs without the Platform and carries no priced tier on that page). Resolution path: one clean Craft re-capture of tiptap.dev/pricing in a genuinely uncontended session, reading each Platform card's name + monthly-billed price exactly as displayed."
+    },
+    {
+      "record_id": "tech:luma",
+      "confidence": "low",
+      "verdict": "STILL-HELD",
+      "source_url": "https://docs.lumalabs.ai/docs/welcome",
+      "verification": {
+        "method": "craft-rendered-capture-firewall",
+        "evidence_ids": [
+          "ev_68c30917c26d2a3386def060738587def23a4d2776210b934a24bdfe94e07d44",
+          "ev_84efca26014ac4a67ccf56674b708092ce639f33bfd4c4818cedadc46d36ea4b"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [],
+      "docs_draft": null,
+      "review_note": "STILL-HELD (docs item, not pricing) — exact reason: the single Craft open+capture this lane (open ev_68c30917c26d2a3386def060738587def23a4d2776210b934a24bdfe94e07d44 + capture ev_84efca26014ac4a67ccf56674b708092ce639f33bfd4c4818cedadc46d36ea4b, /tmp/opencode/craft-held2-luma) landed at the CORRECT final URL https://docs.lumalabs.ai/docs/welcome but rendered ONLY the firewall block page: title 'This request is blocked by our firewall', body 'Our firewall has blocked this request...' — 302 characters of extracted text total, zero docs content. Capture is domain-valid (not contamination) but fails the task's title/content firewall, so no VERIFIED docs entry is drafted (docs_draft null) and no retry was made (task allowed ONE open for this item). Final URL + title for the record: https://docs.lumalabs.ai/docs/welcome / 'This request is blocked by our firewall'. Resolution path: retry from a non-blocked egress/IP or via a path the firewall allows; verify real docs title/content before drafting."
+    }
+  ]
+}

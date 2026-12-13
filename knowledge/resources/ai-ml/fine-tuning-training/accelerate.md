@@ -149,8 +149,8 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Accelerate is Apache-2.0 licensed on GitHub (huggingface/accelerate) as a simple way to launch PyTorch models on almost any device/distributed configuration.", "source_url": "https://github.com/huggingface/accelerate/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Accelerate documentation covers the Accelerator API, mixed precision, distributed training, and checkpointing.", "source_url": "https://huggingface.co/docs/accelerate/index", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms accelerate latest stable version 1.16.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/accelerate/json","source_tier":"tier2_registry_advisory","version_scope":"1.16.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/accelerate/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim": "Official huggingface/accelerate GitHub releases page lists v1.16.0 as its first release block (released 16 Nov), confirming latest stable version 1.16.0 (Latest badge not asserted).","source_url": "https://github.com/huggingface/accelerate/releases","source_tier":"tier1_official_primary","version_scope":"1.16.0","observed_at": "2026-12-13"}
+  - {"id": "ev-004", "claim": "Official huggingface/accelerate GitHub release v1.0.0 published 2024-10-07 confirms tracked major 1 released_at 2024-10-07.", "source_url": "https://github.com/huggingface/accelerate/releases/tag/v1.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:accelerate: links.documentation (source: https://github.com/huggingface/accelerate).'
     source_url: https://github.com/huggingface/accelerate
@@ -158,123 +158,123 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: numpy>=1.17 (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares numpy>=1.17 as a core dependency."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: packaging>=20.0 (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares packaging>=20.0 as a core dependency."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: psutil (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares psutil as a core dependency."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: pyyaml (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares pyyaml as a core dependency."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: torch>=2.6.0 (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares torch>=2.6.0 as a core dependency."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: huggingface_hub>=0.21.0 (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares huggingface_hub>=0.21.0 as a core dependency."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: safetensors>=0.4.3 (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares safetensors>=0.4.3 as a core dependency."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: ruff==0.13.1; extra == "quality" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares ruff==0.13.1 under extra \"quality\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: pytest>=7.2.0; extra == "test-prod" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares pytest>=7.2.0 under extra \"test-prod\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: pytest-xdist; extra == "test-prod" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares pytest-xdist under extra \"test-prod\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: datasets; extra == "test-dev" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares datasets under extra \"test-dev\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:diffusers for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: diffusers; extra == "test-dev" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares diffusers under extra \"test-dev\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: peft; extra == "test-dev" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares peft under extra \"test-dev\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: transformers; extra == "test-dev" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares transformers under extra \"test-dev\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: scipy; extra == "test-dev" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares scipy under extra \"test-dev\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: scikit-learn; extra == "test-dev" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares scikit-learn under extra \"test-dev\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: tqdm; extra == "test-dev" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares tqdm under extra \"test-dev\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:deepspeed for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: deepspeed; extra == "deepspeed" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares deepspeed under extra \"deepspeed\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: rich; extra == "rich" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares rich under extra \"rich\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:accelerate: PyPI requires_dist of accelerate@1.16.0: matplotlib; extra == "test-trackers" (source: https://pypi.org/pypi/accelerate/json).'
-    source_url: https://pypi.org/pypi/accelerate/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares matplotlib under extra \"test-trackers\"."
+    source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns: ["No exact latest-stable version is asserted here; pin accelerate/PyTorch versions together in lockfiles.", "FSDP/DeepSpeed feature parity depends on the backend config you supply; defaults may not fit every model."]

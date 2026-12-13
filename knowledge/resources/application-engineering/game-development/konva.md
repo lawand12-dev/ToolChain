@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:react
+    relation: integrates_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:vue
+    relation: integrates_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:svelte
+    relation: integrates_with
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists konva version 10.14.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/konva", "source_tier": "tier2_registry_advisory", "version_scope": "10.14.0", "observed_at": "2026-12-12"}
@@ -46,6 +58,24 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:konva: maintainer.name, maintainer.type (source: https://registry.npmjs.org/konva).'
     source_url: https://registry.npmjs.org/konva
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship integrates_with tech:react for tech:konva: Official Konva homepage (clean Craft rendered capture, retry attempt; the first attempt''s capture was contaminated and discarded unread): ''Framework integrations - Use Konva with…'
+    source_url: https://konvajs.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:vue for tech:konva: Official Konva homepage (clean Craft rendered capture, retry attempt): ''Framework integrations - Use Konva with JavaScript, React, Vue, Svelte, or Angular.'' Vue maps to exactly one…'
+    source_url: https://konvajs.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:svelte for tech:konva: Official Konva homepage (clean Craft rendered capture, retry attempt): ''Framework integrations - Use Konva with JavaScript, React, Vue, Svelte, or Angular.'' Svelte maps to…'
+    source_url: https://konvajs.org/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

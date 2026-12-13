@@ -1,0 +1,175 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/relationship-research/2026-12-13-batch6.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:jsonref",
+      "path": "application-engineering/api-protocols/jsonref.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:python",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-008",
+          "source_url": "https://jsonref.readthedocs.io/en/latest/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:k6",
+      "path": "quality-security/browser-e2e-testing/k6.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:postman",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:newrelic",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:grafana",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:intellij-idea",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:datadog",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://k6.io/index.html",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://k6.io/index.html",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://k6.io/index.html",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://k6.io/index.html",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://k6.io/index.html",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:konva",
+      "path": "application-engineering/game-development/konva.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:react",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:vue",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:svelte",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://konvajs.org/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://konvajs.org/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://konvajs.org/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 3,
+    "applied_records": 3,
+    "applied_fields": 0,
+    "applied_edges": 9,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 0
+  }
+}

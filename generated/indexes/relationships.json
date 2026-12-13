@@ -44477,6 +44477,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:k6",
+        "target_id": "tech:datadog",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-009"
+        ]
       }
     ]
   },
@@ -73557,6 +73566,15 @@
         ]
       },
       {
+        "source_id": "tech:k6",
+        "target_id": "tech:grafana",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:kibana",
         "target_id": "tech:grafana",
         "relation": "alternative_to",
@@ -83095,6 +83113,15 @@
         ]
       },
       {
+        "source_id": "tech:k6",
+        "target_id": "tech:intellij-idea",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:netbeans",
         "target_id": "tech:intellij-idea",
         "relation": "alternative_to",
@@ -86844,7 +86871,16 @@
     ]
   },
   "tech:jsonref": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:crewai",
@@ -87639,7 +87675,48 @@
     ]
   },
   "tech:k6": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:postman",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:newrelic",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:grafana",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:intellij-idea",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:datadog",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:k9s": {
@@ -89954,7 +90031,32 @@
     ]
   },
   "tech:konva": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:svelte",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:kotest": {
@@ -111649,7 +111751,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:k6",
+        "target_id": "tech:newrelic",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:next-intl": {
     "outgoing": [
@@ -135277,6 +135389,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:k6",
+        "target_id": "tech:postman",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:soapui",
         "target_id": "tech:postman",
         "relation": "alternative_to",
@@ -145716,6 +145837,15 @@
         ]
       },
       {
+        "source_id": "tech:jsonref",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:julia",
         "target_id": "tech:python",
         "relation": "alternative_to",
@@ -151999,6 +152129,15 @@
         "conditions": "React is the actively maintained component-model alternative for new browser UIs; Knockout binds a view model to the DOM.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:konva",
+        "target_id": "tech:react",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -173725,6 +173864,15 @@
         ]
       },
       {
+        "source_id": "tech:konva",
+        "target_id": "tech:svelte",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:ractive",
         "target_id": "tech:svelte",
         "relation": "alternative_to",
@@ -193839,6 +193987,15 @@
         "conditions": "Vue provides actively maintained reactivity and components; Knockout is the legacy observables-and-bindings approach.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:konva",
+        "target_id": "tech:vue",
+        "relation": "integrates_with",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {

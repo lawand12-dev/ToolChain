@@ -29,6 +29,19 @@ pricing:
   summary: "Commercial usage-based plans for the managed platform; exact tiers and rates are on the official pricing page."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: 30 Day Free Trial
+      price_usd_month: null
+      summary: '30-day free trial: all features included for 30 days (request access); no monthly price published'
+    - name: SaaS
+      price_usd_month: null
+      summary: 'Starting at $100K/year (sales-led ''Let''s talk''): 1 SaaS deployment; no monthly figure published'
+    - name: VPC
+      price_usd_month: null
+      summary: 'Starting at $250K/year (sales-led ''Let''s talk''): 1 VPC deployment in any VPC; no monthly figure published'
+    - name: On-prem
+      price_usd_month: null
+      summary: 'Starting at $500K/year (sales-led ''Let''s talk''): 1 on-premise deployment; no monthly figure published'
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:
@@ -66,6 +79,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Vectara documentation describes its RAG platform APIs for indexing corpora and querying with grounded generation.", "source_url": "https://docs.vectara.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Vectara pricing page lists commercial plans for its managed RAG platform.", "source_url": "https://www.vectara.com/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:vectara: pricing.tiers (source: https://www.vectara.com/pricing).'
+    source_url: https://www.vectara.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact API versions/endpoints, plan tiers, and per-usage prices change and were not pinned here."
   - "Data retention, residency, and sub-processor terms must be confirmed in Vectara's enterprise terms for your deployment."

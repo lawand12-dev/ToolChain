@@ -223,17 +223,17 @@ evidence:
     version_scope: null
     observed_at: 2026-12-11
   - id: ev-006
-    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
+    claim: "Official semgrep/semgrep GitHub release v1.0.0 published 2022-12-01 confirms tracked major 1 released_at 2022-12-01."
+    source_url: https://github.com/semgrep/semgrep/releases/tag/v1.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-007
-    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
+    claim: "Official semgrep/semgrep GitHub release v1.0.0 published 2022-12-01 confirms tracked major 1 released_at 2022-12-01."
+    source_url: https://github.com/semgrep/semgrep/releases/tag/v1.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-008
     claim: 'Staging draft evidence: relationship requires tech:attrs for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: attrs>=21.3 (source: https://pypi.org/pypi/semgrep/json).'
     source_url: https://pypi.org/pypi/semgrep/json

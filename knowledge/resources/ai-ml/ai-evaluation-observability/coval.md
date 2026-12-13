@@ -15,7 +15,7 @@ maintainer:
   url: "https://coval.dev"
 links:
   official_site: "https://coval.dev"
-  documentation: null
+  documentation: https://docs.coval.ai/welcome
   repository: null
   changelog: null
   pricing: "https://coval.dev/pricing"
@@ -93,6 +93,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:coval: links.documentation (source: https://docs.coval.ai/welcome).'
+    source_url: https://docs.coval.ai/welcome
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Overage rates and current plan limits should be re-checked on the official pricing page before budgeting."
   - "Independent verification of compliance certifications is out of scope for this entry."
