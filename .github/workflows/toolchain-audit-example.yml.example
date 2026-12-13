@@ -1,0 +1,60 @@
+# Example workflow — rename to .github/workflows/toolchain-audit.yml to enable.
+# Runs the ToolChain dependency firewall gate on pull requests that touch
+# dependency manifests or lockfiles. Not live as shipped (.example suffix):
+# GitHub only loads .yml/.yaml workflow files.
+name: ToolChain dependency firewall
+
+on:
+  pull_request:
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "yarn.lock"
+      - "pnpm-lock.yaml"
+      - "pyproject.toml"
+      - "poetry.lock"
+      - "Pipfile"
+      - "Pipfile.lock"
+      - "requirements.txt"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "go.mod"
+      - "go.sum"
+      - "Gemfile"
+      - "Gemfile.lock"
+      - "pom.xml"
+      - ".toolchain/policy.json" # trigger only; no policy is auto-loaded (see policy-path note below)
+      - ".github/actions/toolchain-audit/**"
+      - ".github/workflows/toolchain-audit.yml.example"
+
+permissions:
+  contents: read
+
+jobs:
+  firewall:
+    runs-on: ubuntu-latest
+    steps:
+      # Caller checks out the repository (required by the composite action).
+      - uses: actions/checkout@v4.2.2
+
+      # In THIS repo: the action lives in the workspace root, so the default
+      # toolchain-path (".") builds the CLI from the checkout above.
+      - uses: ./.github/actions/toolchain-audit
+        with:
+          fail-on: block
+          # No repo policy is auto-loaded: policy-path defaults to empty
+          # (no policy). To enforce one, set policy-path to a TRUSTED copy
+          # only — e.g. a policy checked out from the default/base branch
+          # into a separate path. Never point it at PR-head files: in
+          # pull_request runs the PR author controls the checkout.
+          # policy-path: .trusted-policies/policy.json
+
+      # External-repo variant (uncomment, and delete the step above):
+      # - uses: actions/checkout@v4.2.2
+      #   with:
+      #     repository: lawand12-dev/ToolChain
+      #     path: .toolchain
+      # - uses: lawand12-dev/ToolChain/.github/actions/toolchain-audit@v2.1.0
+      #   with:
+      #     toolchain-path: .toolchain
+      #     fail-on: block

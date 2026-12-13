@@ -27,16 +27,16 @@ Live research across developer directories and MCP registries (Context7, Smither
 
 ## Launch readiness
 
-| Gate                                            | Status | Notes                                                                 |
-| ----------------------------------------------- | ------ | --------------------------------------------------------------------- |
-| `main` matches production                       | ✅     | Production is built from `main`; PRs merge through CI                 |
-| SPA deep links (`/compare`, `/choices`)         | ✅     | Catch-all rewrite plus `npm run check:config` and route smoke tests   |
-| Tests, coverage, typecheck, validation          | ✅     | 605 tests, 3226 records validated                                     |
-| Security automation                             | ✅     | Secret scan, `npm audit`, Dependabot, CodeQL                          |
-| Docs match shipped counts and routes            | ✅     | README, docs hub, getting started, roadmap, security policy           |
-| Git tag + GitHub release                        | ⏳     | Tag `v2.1.0` after the launch PR merges                               |
-| npm packages (`@toolchain-run/mcp-server`, CLI) | ⏳     | Workflow ready; blocked on `NPM_TOKEN` and ownership of the npm scope |
-| Official MCP Registry listing                   | ⏳     | Workflow ready; set `ENABLE_MCP_REGISTRY_PUBLISH=true` and tag        |
+| Gate                                            | Status | Notes                                                                                                                                                                                                                                                                                                             |
+| ----------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `main` matches production                       | ✅     | Production is built from `main`; PRs merge through CI                                                                                                                                                                                                                                                             |
+| SPA deep links (`/compare`, `/choices`)         | ✅     | Catch-all rewrite plus `npm run check:config` and route smoke tests                                                                                                                                                                                                                                               |
+| Tests, coverage, typecheck, validation          | ✅     | 605 tests, 3226 records validated                                                                                                                                                                                                                                                                                 |
+| Security automation                             | ✅     | Secret scan, `npm audit`, Dependabot, CodeQL                                                                                                                                                                                                                                                                      |
+| Docs match shipped counts and routes            | ✅     | README, docs hub, getting started, roadmap, security policy                                                                                                                                                                                                                                                       |
+| Git tag + GitHub release                        | ⏳     | No tag yet — no `v2.1.0` tag exists (verified 2026-12-13); tag + release still pending                                                                                                                                                                                                                            |
+| npm packages (`@toolchain-run/mcp-server`, CLI) | ✅     | Live `2.1.0` since 2026-12-12; verified via `npm view` on 2026-12-13                                                                                                                                                                                                                                              |
+| Official MCP Registry listing                   | ⏳     | Blocked on namespace verification for `run.toolchain/catalog`: add a DNS apex TXT record or serve `/.well-known/mcp-registry-auth` (both absent on 2026-12-13), or rename the `server.json` name to `io.github.lawand12-dev/catalog`; see [distribution research](../research/distribution-harness-2026-12-13.md) |
 
 ## Next milestones
 
@@ -44,7 +44,7 @@ Live research across developer directories and MCP registries (Context7, Smither
 
 - ✅ Deploy `main` to Vercel with `vercel.json` (`npm run build`, `apps/catalog-web/dist`, `api/mcp.mjs` serverless bundle with `includeFiles`).
 - ✅ Verify `https://toolchain.run/api/mcp`, `/server.json`, `/.well-known/mcp/server-card.json`, `/llms.txt`, and `/downloads/latest/catalog.sqlite`.
-- ⏳ Tag `v2.1.0`, create the GitHub release, and register `run.toolchain/catalog` (`server.json`) in the official MCP Registry.
+- ⏳ Tag `v2.1.0` (no tag yet as of 2026-12-13), create the GitHub release, and register `run.toolchain/catalog` (`server.json`) in the official MCP Registry once namespace verification passes (DNS apex TXT or `/.well-known/mcp-registry-auth`; alternative: rename to `io.github.lawand12-dev/catalog`).
 
 ### Milestone 2: Coverage depth & automated freshness
 
@@ -54,9 +54,31 @@ Live research across developer directories and MCP registries (Context7, Smither
 
 ### Milestone 3: Developer & agent ecosystem integrations
 
-- Publish `@toolchain-run/catalog-cli` and `@toolchain-run/mcp-server` packages to npm for one-line `npx` execution (workflow prepared; requires an npm token and scope ownership).
+- ✅ Published `@toolchain-run/catalog-cli` and `@toolchain-run/mcp-server` `2.1.0` to npm for one-line `npx` execution (live since 2026-12-12; verified via `npm view` on 2026-12-13).
 - Expand the frozen evaluation suite in `evals/` to measure agent accuracy with ToolChain MCP vs unassisted coding agents across real stack-selection tasks.
 - Add embeddable verification badges for open-source maintainers (SVG badges already ship at `/badges/<id>.svg`).
+
+### Milestone 4: Perfect-record factory & enforcement wedges (in progress)
+
+Raise schema-valid bulk records to evidence-complete records via a staging-only draft factory (factory behind, product front; runtime stays deterministic and offline), and carry three enforcement wedges on that base: dependency firewall enforcement in CI, a version-delta engine, and MCP vetting via artifact inspection. Drafts land in staging only, every filled field carries evidence, and unknown stays unknown. Full plan: [Perfect-record factory](perfect-record-factory.md).
+
+- Wave A (audit): done — `scripts/report-perfect.ts` landed with predicates locked in the script; baseline report in staging (2026-12-13).
+- Wave B (registry drafts): landed and applied — registry batches plus tracked-majors enum, PyPI and GitHub-API maintainer lanes, dependency edges batches 1–3, and repo-links from registries, all via `scripts/apply-staging-drafts.ts` (see final counts below; npm-spec maintainer/license pool exhausted).
+- Wave C (Context.dev pricing/docs research): batches 2–3 landed and applied selectively — docs links and named-tier pricing only; synthesized tiers (Together AI, RunPod, OpenAI API) left unapplied in staging. The batch runner remains dry-run only and fails closed on execute until the Context.dev REST endpoint shape is verified. Rate cap stays 30 requests per minute.
+- Wave D (REA pilots): pilots landed, scale-up not accepted — 50 version-delta drafts and 10 static MCP-vetting drafts in staging (7 review, 3 low-static-risk); `vet_mcp` gained per-dimension description checks and `LockToolPin` output; no execution of target code, drafts only.
+- Wave E (firewall CI adoption): action + guide landed, adoption pending; real-agent trap-eval landed — composite GitHub Action and adoption guide on disk, weekly perfect-factory workflow uploads staging artifacts only; 6 trap tasks with extended version scoring on disk. Real-agent run 2026-12-13 (n = 7, one sample per cell; `docs/research/trap-eval-real-2026-12-13.md`): pass 5/7 with ToolChain vs 3/7 without, fabricated 0 vs 1, expected package 5/7 vs 4/7; both fail Apollo 4.x EOL and Pydantic 1.x prompt-mandated versions despite tool calls, so CI firewall enforcement is the fix path and advice alone is insufficient.
+
+Drafts are staging-only until applied: unapplied drafts move no counts; tiers move only after drafts are applied, the catalog is rebuilt, and the audit is re-run. Final 2026-12-13 apply waves (re-measured with `npm run check:data`, errors 0, and `npm run report:perfect --silent`): thin 1534, core-or-above 1692, strict-or-above 1060, elite 147; gaps relationships_lt_3 2596, evidence_not_all_tier1 2125, missing_tracked_majors 1688, missing_docs_link 1391, no_relationships 808, missing_license_spdx 523, missing_repo_link 523, evidence_lt_3 424, pricing_missing_tiers 414, missing_spec 194, version_unpinned 190, pricing_unknown 71, missing_maintainer 18; records unchanged at 3226. Landed lanes: tracked-majors enum + npm/PyPI tracked batches, registry `--gaps` follow-ups (npm-spec maintainer/license pool exhausted), GitHub-API maintainer lane (341), dependency edges batches 1–3 (602 edges), repo-links from registries, Context.dev batch 3 (3 docs + OpenRouter pricing applied). Closed without apply: spec backfill (no-format candidates / non-derivable kind fields) and license expressions (pool exhausted).
+
+Perfect-tier baseline measured 2026-12-13 (see the plan for definitions and gap counts; exclusive partition thin 1886, core-only 338, strict-only 853, elite 149):
+
+| Tier           | Count |
+| -------------- | ----: |
+| Schema-valid   |  3226 |
+| Core           |  1340 |
+| Strict         |  1002 |
+| Strict+tracked |   285 |
+| Elite          |   149 |
 
 ## Explicitly out of scope
 
