@@ -60,6 +60,62 @@ fit:
 relationships:
   - {target_id: tech:duckdb, relation: works_with, status: conditional, conditions: "dbt-duckdb runs dbt models against local DuckDB warehouses for development and testing.", evidence_ids: ["ev-002"]}
   - {target_id: tech:clickhouse, relation: works_with, status: conditional, conditions: "A ClickHouse adapter runs dbt models against ClickHouse analytical tables.", evidence_ids: ["ev-002"]}
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:jsonschema
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:mashumaro
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:networkx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pathspec
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytz
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:sqlparse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
 security:
   execution_model: local_code
   osv_ecosystem: "PyPI"
@@ -75,6 +131,90 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms dbt-labs/dbt-core latest stable version 2.0.15 (accessed 2026-12-12).","source_url":"https://github.com/dbt-labs/dbt-core/releases/tag/v2.0.15","source_tier":"tier2_registry_advisory","version_scope":"2.0.15","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:dbt: versions.tracked_majors (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: click<9.0,>=8.3.0 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: jinja2<4,>=3.1.3 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: jsonschema<5.0,>=4.19.1 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:mashumaro for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: mashumaro[msgpack]<3.18,>=3.9 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:networkx for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: networkx<4.0,>=2.3 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: packaging>20.9 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pathspec for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: pathspec<1.1,>=0.9 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: protobuf<8.0,>=6.0 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: pydantic<3 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: python-dotenv>=1.2 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: pytz>=2015.7 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: pyyaml>=6.0 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: requests<3.0.0 (source: https://pypi.org/pypi/dbt-core/json).'
+    source_url: https://pypi.org/pypi/dbt-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:sqlparse for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: sqlparse<0.7.0,>=0.5.5 (source: https://pypi.org/pypi/dbt-core/json).'
     source_url: https://pypi.org/pypi/dbt-core/json
     source_tier: tier2_registry_advisory
     version_scope: null

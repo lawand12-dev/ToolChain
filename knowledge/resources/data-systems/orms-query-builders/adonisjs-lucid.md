@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@adonisjs/lucid", github_repo: "adonisjs/lucid"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://lucid.adonisjs.com/
   repository: "https://github.com/adonisjs/lucid"
   changelog: null
   pricing: null
@@ -101,6 +101,12 @@ evidence:
   - id: ev-011
     claim: 'Staging draft evidence: relationship requires tech:knex for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^3.3.0 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
     source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: registry draft applied to tech:adonisjs-lucid: links.documentation (source: https://github.com/adonisjs/lucid).'
+    source_url: https://github.com/adonisjs/lucid
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

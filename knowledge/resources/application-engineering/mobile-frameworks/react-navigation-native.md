@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:escape-string-regexp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:fast-deep-equal
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:nanoid
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @react-navigation/native version 7.5.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@react-navigation%2fnative", "source_tier": "tier2_registry_advisory", "version_scope": "7.5.3", "observed_at": "2026-12-12"}
@@ -45,6 +57,24 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:react-navigation-native: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/react-navigation/react-navigation).'
     source_url: https://github.com/react-navigation/react-navigation
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:escape-string-regexp for tech:react-navigation-native: npm registry dependencies of @react-navigation/native: escape-string-regexp^4.0.0 (source: https://registry.npmjs.org/%40react-navigation%2Fnative).'
+    source_url: https://registry.npmjs.org/%40react-navigation%2Fnative
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for tech:react-navigation-native: npm registry dependencies of @react-navigation/native@7.5.3: fast-deep-equal ^3.1.3 (source: https://registry.npmjs.org/%40react-navigation%2Fnative).'
+    source_url: https://registry.npmjs.org/%40react-navigation%2Fnative
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:nanoid for tech:react-navigation-native: npm registry dependencies of @react-navigation/native@7.5.3: nanoid ^3.3.20 (source: https://registry.npmjs.org/%40react-navigation%2Fnative).'
+    source_url: https://registry.npmjs.org/%40react-navigation%2Fnative
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

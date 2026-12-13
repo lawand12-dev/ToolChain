@@ -69,6 +69,70 @@ fit:
 relationships:
   - {"target_id": "tech:mlflow", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "MLOps platform alternative adding remote execution/agents to experiment tracking.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:kubeflow", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Lighter self-hostable MLOps alternative to Kubernetes-native pipeline platforms.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:attrs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:jsonschema
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pyparsing
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:python-dateutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pyjwt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:uvicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:websockets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:boto3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "PyPI"
@@ -81,6 +145,102 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms clearml latest stable version 2.4.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/clearml/json","source_tier":"tier2_registry_advisory","version_scope":"2.4.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:clearml: versions.tracked_majors (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:clearml: PyPI requires_dist of clearml@2.4.2: attrs>=18.0 (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:clearml: PyPI requires_dist of clearml@2.4.2: jsonschema>=2.6.0 (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:clearml: PyPI requires_dist of clearml@2.4.2: psutil>=3.4.2 (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pyparsing for tech:clearml: PyPI requires_dist of clearml@2.4.2: pyparsing>=2.0.3 (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:clearml: PyPI requires_dist of clearml@2.4.2: python-dateutil>=2.6.1 (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:clearml: PyPI requires_dist of clearml@2.4.2: pyjwt<3.0.0,>=2.4.0 (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:clearml: PyPI requires_dist of clearml@2.4.2: PyYAML>=3.12 (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:clearml: PyPI requires_dist of clearml@2.4.2: urllib3>=1.21.1 (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:clearml: PyPI requires_dist of clearml@2.4.2: numpy<1.20,>=1.19.5; python_version < "3.7" (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:clearml: PyPI requires_dist of clearml@2.4.2: Pillow>=7.0.0; python_version < "3.8" (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:clearml: PyPI requires_dist of clearml@2.4.2: requests>=2.20.0; python_version < "3.8" (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:clearml: PyPI requires_dist of clearml@2.4.2: fastapi>=0.115.2; extra == "router" (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:clearml: PyPI requires_dist of clearml@2.4.2: uvicorn>=0.31.1; extra == "router" (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:clearml: PyPI requires_dist of clearml@2.4.2: httpx>=0.27.2; extra == "router" (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:clearml: PyPI requires_dist of clearml@2.4.2: websockets>=10.4; extra == "router" (source: https://pypi.org/pypi/clearml/json).'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:clearml: PyPI requires_dist of clearml@2.4.2: boto3>=1.9; extra == "s3" (source: https://pypi.org/pypi/clearml/json).'
     source_url: https://pypi.org/pypi/clearml/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -112,11 +112,11 @@ evidence:
   version_scope: null
   observed_at: '2026-12-11'
 - id: ev-003
-  claim: "PyPI registry confirms mem0ai latest stable version 2.2.1 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/mem0ai/json
-  source_tier: tier2_registry_advisory
+  claim: "Official Mem0 Python SDK release v2.2.1 published 2026-09-25 on the mem0ai/mem0 GitHub releases page."
+  source_url: https://github.com/mem0ai/mem0/releases/tag/v2.2.1
+  source_tier: tier1_official_primary
   version_scope: "2.2.1"
-  observed_at: '2026-12-12'
+  observed_at: '2026-12-13'
 - id: ev-004
   claim: "Official Y Combinator directory page lists this company in the Summer 2024 batch (Active)."
   source_url: https://www.ycombinator.com/companies/mem0

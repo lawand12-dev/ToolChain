@@ -49,6 +49,30 @@ relationships:
   - {target_id: "tech:nodejs", relation: "requires", status: "verified", conditions: "Restify is a Node.js web framework.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:express", relation: "alternative_to", status: "conditional", conditions: "Express composes middleware generically; Restify focuses on REST semantics, serializers, and HTTP correctness.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:hapi", relation: "alternative_to", status: "conditional", conditions: "Hapi provides configuration-driven validation/auth plugins; Restify provides REST-first servers with less built-in structure.", evidence_ids: ["ev-002"]}
+  - target_id: tech:formidable
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:lru-cache
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pino
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:qs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +83,42 @@ evidence:
   - {id: "ev-001", claim: "Restify is distributed under the MIT License in the restify/node-restify repository on GitHub.", source_url: "https://github.com/restify/node-restify/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Restify repository describes Restify as a framework for building semantically correct and performant APIs and services in Node.js.", source_url: "https://restify.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms restify latest stable version 12.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/restify","source_tier":"tier2_registry_advisory","version_scope":"12.1.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:formidable for tech:restify: npm registry dependencies of restify@12.1.0: formidable ^1.2.1 (source: https://registry.npmjs.org/restify).'
+    source_url: https://registry.npmjs.org/restify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:restify: npm registry dependencies of restify@12.1.0: lodash ^4.17.11 (source: https://registry.npmjs.org/restify).'
+    source_url: https://registry.npmjs.org/restify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:restify: npm registry dependencies of restify@12.1.0: lru-cache ^7.14.1 (source: https://registry.npmjs.org/restify).'
+    source_url: https://registry.npmjs.org/restify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pino for tech:restify: npm registry dependencies of restify@12.1.0: pino ^8.7.0 (source: https://registry.npmjs.org/restify).'
+    source_url: https://registry.npmjs.org/restify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:qs for tech:restify: npm registry dependencies of restify@12.1.0: qs ^6.15.2 (source: https://registry.npmjs.org/restify).'
+    source_url: https://registry.npmjs.org/restify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:restify: npm registry dependencies of restify@12.1.0: semver ^7.3.8 (source: https://registry.npmjs.org/restify).'
+    source_url: https://registry.npmjs.org/restify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Restify releases."
   - "The long-term maintenance horizon for Restify was not pinned in this revision."

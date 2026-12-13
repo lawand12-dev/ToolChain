@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 4 docs: targets tech:antinuous (antinuous.com), tech:aqua-security (aquasec.com), tech:cactus-compute (cactuscompute.com), tech:lightsprint (lightsprint.ai), tech:memory-store (mem.store), tech:momentic (momentic.ai), tech:onlook (onlook.com), tech:pydantic-ai (ai.pydantic.dev), rechecked in generated/catalog.json — links.documentation still null and links.official_site present for all 8 before researching (none skipped as filled; batch2 cactus-compute medium draft was never applied, so it is re-drafted here). One Context.dev web-search per target (responseMode=compact, numResults=3, includeDomains=[official domain], query '<name> official documentation site:<official domain>'), sequential. Accept only https URLs on the official_site domain/subdomain distinct from official_site/repository; confidence high only for direct official docs landing/introduction; where result #1 was an older version, deep subpage, homepage dup, or agent/gated endpoint, the canonical docs entry/introduction within the top 3 was drafted instead (batch2/3 precedent) and the deviation noted. Gated/login/homepage-only results rejected. No web-scrapes spent. requests_used counts confirmed returned requests in this file (8 search, including 1 empty result set).",
+  "requests_used": 8,
+  "drafts": [
+    {
+      "record_id": "tech:cactus-compute",
+      "documentation_url_draft": "https://docs.cactuscompute.com/v2.0/",
+      "source_url": "https://docs.cactuscompute.com/v2.0/",
+      "confidence": "medium",
+      "review_note": "Search result #2, versioned docs landing on docs subdomain of cactuscompute.com; title 'Cactus - Cactus Docs'. Result #1 (https://docs.cactuscompute.com/v1.8/) is an older version root and result #3 (https://docs.cactuscompute.com/v2.0/docs/cactus_graph/) is a deep subpage, so the v2.0 root is the canonical entry within the top 3. Medium, not high: v2.0 is only the latest version returned in this top 3 (no unversioned/latest root returned), and batch 2 saw a v2.2.2 path that does not appear here — reviewer must confirm the latest-version docs root before applying. Distinct from official_site https://cactuscompute.com and repository https://github.com/cactus-compute/cactus. Request 4a49af1c-ba49-499d-a241-c57d6ba16bf8."
+    },
+    {
+      "record_id": "tech:momentic",
+      "documentation_url_draft": "https://momentic.ai/docs",
+      "source_url": "https://momentic.ai/docs",
+      "confidence": "high",
+      "review_note": "Search result #1 on official domain path /docs; title 'Welcome to Momentic - Momentic', description 'Learn how repository tests run locally and in CI...'. Distinct from official_site https://momentic.ai. Request 3f303eec-2e85-4e9f-922c-19ed889f363e."
+    },
+    {
+      "record_id": "tech:onlook",
+      "documentation_url_draft": "https://docs.onlook.com/start/welcome",
+      "source_url": "https://docs.onlook.com/start/welcome",
+      "confidence": "high",
+      "review_note": "Search result #1 on docs subdomain of onlook.com; title 'Onlook documentation - Onlook' (welcome/introduction page). Distinct from official_site https://onlook.com and repository https://github.com/onlook-dev/onlook. Request cb3f504d-4635-410e-a19c-c3221f5d844e."
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:antinuous",
+      "reason": "Top 3 results on antinuous.com are the homepage (https://antinuous.com/, == official_site), /platform (product page), and /use-cases/mechanical-engineering — no documentation page. Rejected rather than duplicating official_site or drafting a marketing/use-case page as documentation. Request 64ec5a09-28d1-4edd-8509-468d3f34ece5."
+    },
+    {
+      "record_id": "tech:aqua-security",
+      "reason": "Result #1 (https://docs.aquasec.com/) is a gated sign-in page (title 'Sign In to Aqua Security', description 'Aqua Platform Documentation. Forgot password?'); result #2 (https://cloud.aquasec.com/developers) is a developer portal/API entry page, not a docs landing/introduction, and result #3 (https://avd.aquasec.com/compliance/) is a vulnerability-database page. No clean public documentation landing returned; rejected rather than drafting the gated login URL. Reviewer may revisit the gated docs root or the developers portal. Request df1a29b9-15d4-4a53-a731-6e5035bec26e."
+    },
+    {
+      "record_id": "tech:lightsprint",
+      "reason": "Top 3 results on lightsprint.ai are /skills/tdd (an agent-skills page, not a docs landing/introduction), the homepage (https://lightsprint.ai/, == official_site), and /engineering (product page) — no documentation page. Rejected. Request d1da2449-7882-4afe-9f02-add324597345."
+    },
+    {
+      "record_id": "tech:memory-store",
+      "reason": "Only result on mem.store is the sign-in page (https://app.mem.store/, title 'Sign in · MemStore') — gated/login only, no public documentation page returned. Rejected. Request 51b0bc26-e753-4195-b272-67333648d855."
+    },
+    {
+      "record_id": "tech:pydantic-ai",
+      "reason": "Search restricted to ai.pydantic.dev returned no results (empty result set). Note also that official_site https://ai.pydantic.dev is itself the documentation domain/root, so a root URL would duplicate official_site; a distinct documentation subpath would be needed and none was returned. Rejected; leader may retry with a different query/domain restriction. Request ddb4b85a-c326-4c66-9a0b-6d1ea823eb42."
+    }
+  ]
+}

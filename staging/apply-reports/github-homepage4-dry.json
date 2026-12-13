@@ -1,0 +1,170 @@
+{
+  "mode": "dry-run",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/github-homepage-docs4/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:baichuan",
+      "path": "ai-ml/open-weight-models/baichuan.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://huggingface.co/baichuan-inc"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/baichuan-inc/Baichuan2",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/baichuan-inc/Baichuan2",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:bloodhound",
+      "path": "quality-security/appsec-scanning/bloodhound.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://specterops.io/bloodhound-enterprise/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/SpecterOps/BloodHound",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/SpecterOps/BloodHound",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:bookstack",
+      "path": "developer-tools/docs-authoring/bookstack.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://codeberg.org/bookstack/bookstack"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/BookStackApp/BookStack",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/BookStackApp/BookStack",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:boto3",
+      "path": "infrastructure-ops/cloud-hosting/boto3.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://aws.amazon.com/sdk-for-python/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/boto/boto3",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://github.com/boto/boto3",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:cacheable",
+      "path": "data-systems/caching-kv/cacheable.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://cacheable.org"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/jaredwray/cacheable",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://github.com/jaredwray/cacheable",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 5,
+    "applied_records": 5,
+    "applied_fields": 5,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 5
+  }
+}

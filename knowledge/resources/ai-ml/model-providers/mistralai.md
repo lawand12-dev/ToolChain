@@ -43,7 +43,51 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:python-dateutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:authlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:mcp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:google-auth
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:websockets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:msgpack
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:zstandard
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists mistralai version 3.11.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/mistralai/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.11.0", "observed_at": "2026-12-12"}
@@ -53,6 +97,72 @@ evidence:
   - {"id":"ev-005","claim":"PyPI registry confirms mistralai module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mistralai/json","source_tier":"tier2_registry_advisory","version_scope":"3.11.0","observed_at":"2026-12-12"}
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:mistralai: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/mistralai/json).'
+    source_url: https://pypi.org/pypi/mistralai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: pydantic>=2.11.2 (source: https://pypi.org/pypi/mistralai/json).'
+    source_url: https://pypi.org/pypi/mistralai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: python-dateutil>=2.8.2 (source: https://pypi.org/pypi/mistralai/json).'
+    source_url: https://pypi.org/pypi/mistralai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:authlib for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: authlib<2.0,>=1.9.1; extra == "agents" (source: https://pypi.org/pypi/mistralai/json).'
+    source_url: https://pypi.org/pypi/mistralai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: mcp<3.0,>=2.2.0; extra == "agents" (source: https://pypi.org/pypi/mistralai/json).'
+    source_url: https://pypi.org/pypi/mistralai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:google-auth for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: google-auth>=2.27.0; extra == "gcp" (source: https://pypi.org/pypi/mistralai/json).'
+    source_url: https://pypi.org/pypi/mistralai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: requests>=2.32.3; extra == "gcp" (source: https://pypi.org/pypi/mistralai/json).'
+    source_url: https://pypi.org/pypi/mistralai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: websockets>=13.0; extra == "realtime" (source: https://pypi.org/pypi/mistralai/json).'
+    source_url: https://pypi.org/pypi/mistralai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: numpy<3,>=1.26; extra == "voice-agents" (source: https://pypi.org/pypi/mistralai/json).'
+    source_url: https://pypi.org/pypi/mistralai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: msgpack<2.0.0,>=1.2.3; extra == "workflow-payload-compression" (source: https://pypi.org/pypi/mistralai/json).'
+    source_url: https://pypi.org/pypi/mistralai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: zstandard<0.26,>=0.25.0; extra == "workflow-payload-compression" (source: https://pypi.org/pypi/mistralai/json).'
+    source_url: https://pypi.org/pypi/mistralai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: cryptography<51.0.0,>=50.0.0; extra == "workflow-payload-encryption" (source: https://pypi.org/pypi/mistralai/json).'
     source_url: https://pypi.org/pypi/mistralai/json
     source_tier: tier2_registry_advisory
     version_scope: null

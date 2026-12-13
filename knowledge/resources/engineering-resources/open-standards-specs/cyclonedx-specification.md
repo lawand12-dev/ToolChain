@@ -50,7 +50,27 @@ fit:
     - {statement: "Your regulator/customer mandates SPDX instead; pick one primary SBOM format per exchange.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Rich, tool-supported SBOM interchange (components, dependencies, vulns, services), traded against schema-version variance across producers.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: tech:github-actions
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-003"]
+  - target_id: tech:osv-scanner
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:sigstore
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:trivy
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:cosign
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -58,6 +78,36 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official CycloneDX/cyclonedx-specification repository publishes the CycloneDX specification under the Apache-2.0 licence.", source_url: "https://github.com/CycloneDX/cyclonedx-specification", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CycloneDX documentation describes SBOM structure: metadata, components (incl. purl/hash), dependencies, vulnerabilities, and document formats.", source_url: "https://cyclonedx.org/docs/", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship works_with tech:github-actions for resource:cyclonedx-specification: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
+    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship works_with tech:osv-scanner for resource:cyclonedx-specification: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
+    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:sigstore for resource:cyclonedx-specification: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
+    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:trivy for resource:cyclonedx-specification: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
+    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:cosign for resource:cyclonedx-specification: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
+    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable spec version number was not pinned for this record on 2026-12-11; check the official docs/releases and record the version your documents declare."
   - "Tool/vocabulary adoption varies by spec version; validate generated SBOMs against the declared specVersion."

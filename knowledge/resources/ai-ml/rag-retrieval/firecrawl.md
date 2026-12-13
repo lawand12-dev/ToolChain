@@ -123,6 +123,42 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:websockets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:nest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:axios
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
 security:
   execution_model: remote_api
   osv_ecosystem: npm
@@ -174,6 +210,60 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: requests (source: https://pypi.org/pypi/firecrawl/json).'
+    source_url: https://pypi.org/pypi/firecrawl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: httpx (source: https://pypi.org/pypi/firecrawl/json).'
+    source_url: https://pypi.org/pypi/firecrawl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: python-dotenv (source: https://pypi.org/pypi/firecrawl/json).'
+    source_url: https://pypi.org/pypi/firecrawl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: websockets (source: https://pypi.org/pypi/firecrawl/json).'
+    source_url: https://pypi.org/pypi/firecrawl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:nest-asyncio for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: nest-asyncio (source: https://pypi.org/pypi/firecrawl/json).'
+    source_url: https://pypi.org/pypi/firecrawl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: pydantic>=2.0 (source: https://pypi.org/pypi/firecrawl/json).'
+    source_url: https://pypi.org/pypi/firecrawl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: aiohttp (source: https://pypi.org/pypi/firecrawl/json).'
+    source_url: https://pypi.org/pypi/firecrawl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:axios for tech:firecrawl: npm registry dependencies of @mendable/firecrawl-js@4.59.0: axios 1.20.0 (source: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js).'
+    source_url: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:zod for tech:firecrawl: npm registry dependencies of @mendable/firecrawl-js@4.59.0: zod ^3.25.28 || ^4.6.6 (source: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js).'
+    source_url: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact current repository LICENSE text (AGPL-3.0 vs MIT) and self-host feature parity require direct re-check.
   - Enterprise pricing stability beyond current credit tiers.

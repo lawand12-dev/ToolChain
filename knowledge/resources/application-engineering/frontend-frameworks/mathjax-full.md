@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "mathjax-full", github_repo: "mathjax/Mathjax-src"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.mathjax.org/
   repository: "https://github.com/mathjax/Mathjax-src"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:mathjax-full: maintainer.name, maintainer.type (source: https://registry.npmjs.org/mathjax-full).'
     source_url: https://registry.npmjs.org/mathjax-full
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:mathjax-full: links.documentation (source: https://github.com/mathjax/MathJax-src).'
+    source_url: https://github.com/mathjax/MathJax-src
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

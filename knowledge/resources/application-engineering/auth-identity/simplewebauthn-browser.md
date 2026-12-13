@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@simplewebauthn/browser", github_repo: "MasterKale/SimpleWebAuthn"}
 links:
   official_site: "https://github.com/MasterKale/SimpleWebAuthn/tree/master/packages/browser#readme"
-  documentation: null
+  documentation: https://simplewebauthn.dev
   repository: https://github.com/MasterKale/SimpleWebAuthn
   changelog: null
   pricing: null

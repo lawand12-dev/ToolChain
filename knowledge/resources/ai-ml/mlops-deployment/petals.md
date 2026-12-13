@@ -69,6 +69,58 @@ fit:
 relationships:
   - {"target_id": "tech:vllm", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Single-host/cluster GPU serving alternative to volunteer swarm inference.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Petals exposes Hugging Face Transformers-compatible models over its DHT pipeline.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:accelerate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:tokenizers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:async-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:peft
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pytest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -81,6 +133,84 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms petals latest stable version 2.2.0.post1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/petals/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.0.post1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:petals: versions.tracked_majors (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:petals: PyPI requires_dist of petals@2.2.0.post1: torch >=1.12 (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:petals: PyPI requires_dist of petals@2.2.0.post1: accelerate >=0.22.0 (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:petals: PyPI requires_dist of petals@2.2.0.post1: huggingface-hub <1.0.0,>=0.11.1 (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:petals: PyPI requires_dist of petals@2.2.0.post1: tokenizers >=0.13.3 (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:petals: PyPI requires_dist of petals@2.2.0.post1: transformers <4.35.0,>=4.32.0 (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:petals: PyPI requires_dist of petals@2.2.0.post1: pydantic <2.0,>=1.10 (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:async-timeout for tech:petals: PyPI requires_dist of petals@2.2.0.post1: async-timeout >=4.0.2 (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:petals: PyPI requires_dist of petals@2.2.0.post1: packaging >=20.9 (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:peft for tech:petals: PyPI requires_dist of petals@2.2.0.post1: peft ==0.5.0 (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:petals: PyPI requires_dist of petals@2.2.0.post1: safetensors >=0.3.1 (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:petals: PyPI requires_dist of petals@2.2.0.post1: pytest ==6.2.5 ; extra == ''dev'' (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:petals: PyPI requires_dist of petals@2.2.0.post1: pytest-asyncio ==0.16.0 ; extra == ''dev'' (source: https://pypi.org/pypi/petals/json).'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:petals: PyPI requires_dist of petals@2.2.0.post1: psutil ; extra == ''dev'' (source: https://pypi.org/pypi/petals/json).'
     source_url: https://pypi.org/pypi/petals/json
     source_tier: tier2_registry_advisory
     version_scope: null

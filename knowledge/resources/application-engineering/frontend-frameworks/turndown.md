@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "turndown", github_repo: "mixmark-io/turndown"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://mixmark-io.github.io/turndown
   repository: "https://github.com/mixmark-io/turndown"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:turndown: maintainer.name, maintainer.type (source: https://registry.npmjs.org/turndown).'
     source_url: https://registry.npmjs.org/turndown
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:turndown: links.documentation (source: https://github.com/mixmark-io/turndown).'
+    source_url: https://github.com/mixmark-io/turndown
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

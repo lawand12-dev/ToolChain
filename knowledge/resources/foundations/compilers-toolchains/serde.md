@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "The standard Rust serialization framework; data-format crates such as serde_json implement Serde traits."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "1.0.230", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.0.230", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2014-12-05"}, {major: "1", status: "current", released_at: "2017-04-20"}]}
 fit:
   use_when:
     - statement: "You need Rust types to convert to and from JSON, YAML, TOML, or another data format without handwritten reflection-based serializers."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The serde-rs/serde repository contains LICENSE-MIT and LICENSE-APACHE files, and states Serde is licensed under either the Apache License 2.0 or the MIT license at your option.", "source_url": "https://github.com/serde-rs/serde/blob/master/LICENSE-MIT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Serde docs describe serializing/deserializing Rust data structures via Serialize/Deserialize traits or derive, for any supported data format.", "source_url": "https://serde.rs/derive.html", "source_tier": "tier1_official_primary", "version_scope": "1.x", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.0.230 confirmed via crates.io API: serde crate max_stable_version = 1.0.230 (GitHub v1.0.230 agrees). (accessed 2026-12-12).", "source_url": "https://crates.io/api/v1/crates/serde", "source_tier": "tier1_official_primary", "version_scope": "1.0.230", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:serde: versions.tracked_majors (source: https://crates.io/api/v1/crates/serde/versions).'
+    source_url: https://crates.io/api/v1/crates/serde/versions
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable serde 1.x minor was not recorded; pin the serde crate version and features in Cargo.lock before production."
   - "Which concrete data-format crates (serde_json, YAML, TOML) a project needs was not recorded; each format is a separate crate."

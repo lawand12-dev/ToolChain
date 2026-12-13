@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@testing-library/svelte", github_repo: "testing-library/svelte-testing-library"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://testing-library.com/docs/svelte-testing-library/intro
   repository: "https://github.com/testing-library/svelte-testing-library"
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:testing-library-dom
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @testing-library/svelte version 5.4.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@testing-library%2fsvelte", "source_tier": "tier2_registry_advisory", "version_scope": "5.4.2", "observed_at": "2026-12-12"}
@@ -45,6 +49,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:testing-library-svelte: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/testing-library/svelte-testing-library).'
     source_url: https://github.com/testing-library/svelte-testing-library
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:testing-library-dom for tech:testing-library-svelte: npm registry dependencies of @testing-library/svelte: @testing-library/dom9.x.x || 10.x.x (source: https://registry.npmjs.org/%40testing-library%2Fsvelte).'
+    source_url: https://registry.npmjs.org/%40testing-library%2Fsvelte
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

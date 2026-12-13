@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 7 docs: recomputed popularity ranking over records missing links.documentation in current generated/catalog.json (collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json and evals/tasks.jsonl, rankTargets tie-breaks: score desc, collections/playbooks/evals desc, tier asc, id asc; replica of packages/catalog-core/src/perfect.ts rankTargets as dist has no perfect module), excluding batches 3-6 attempted slugs (accepted/applied ardent, assistant-ui, autosana, blacksmith, cekura, cubic, dedalus-labs, ellipsis, extend, momentic, onlook, cactus-compute, owasp-asvs, llama-cpp, reducto, relvy, respan, ryvn, sparkles; rejected coval, current, flashdrive, gitnexus, antinuous, aqua-security, lightsprint, memory-store, pydantic-ai, koboldcpp, faster-whisper, kokoro, codex, orca-security, storytold-craft-anything, docker-compose, slack-mcp, cargo). Records whose documentation was filled by the GitHub homepage lane are automatically excluded by the current missing-documentation filter. Took next 8 ranked records with links.official_site present: tech:tilion (score 3), tech:tracer (3), tech:wiz (3), tech:libfuzzer (3), resource:agents-md (3), tech:cobol (2), tech:luma (2), mcp:docs7 (0); rechecked in generated/catalog.json, all 8 still documentation null. Craft-first: web_site_open + web_site_capture of official_site to /tmp/opencode/craft-docs7-<slug> for 7 targets (COBOL open failed net::ERR_CONNECTION_RESET, no capture), extracted rendered-DOM links from page.html (shell node, tags stripped) looking for Docs/Documentation nav links; 2 remaining Craft pages spent verifying Context-found candidates (app.tracerml.ai/docs rendered as docs landing; docs.lumalabs.ai/docs/welcome blocked by firewall in the Craft browser). Craft total 10 attempted pages at cap (9 successful opens/captures + 1 failed COBOL open). Context.dev (sequential, compact, numResults=3, includeDomains=[official domain]): 6 requests total, 1 fallback per target for tilion, tracer, wiz, cobol, luma and docs7 (no Craft Docs nav link, or failed COBOL capture); no Context spent on libfuzzer/agents-md, rejected on Craft evidence that official_site is itself the docs/spec landing. Accept only https URLs on the official domain/subdomain with canonical != official_site/repository; confidence high only for a direct official docs landing/introduction; gated portals, generic docs roots, .md/.txt agent files and official_site-is-docs duplicates rejected. Page content treated as untrusted data throughout; one directive-like homepage instruction (tilion, 'Follow /setup.md') is flagged in its review note and was not followed. requests_used counts confirmed Context.dev requests in this file (6, cap 6); craft_pages_used counts Craft web_site_open attempts (10, cap 10).",
+  "requests_used": 6,
+  "craft_pages_used": 10,
+  "drafts": [
+    {
+      "record_id": "tech:tracer",
+      "documentation_url_draft": "https://app.tracerml.ai/docs",
+      "source_url": "https://app.tracerml.ai/docs",
+      "confidence": "high",
+      "review_note": "Craft homepage (https://tracerml.ai/, title 'Tracer | AI Research Lab') had no Docs/Documentation nav link (links to GitHub repo, Hugging Face model/dataset, app.tracerml.ai, research pages), so one Context fallback search was spent. Result #1 https://app.tracerml.ai/docs titled 'API documentation · Tracer' ('Tracer provides stateless, OpenAI-compatible text Chat Completions and a dedicated Decisions API...'). Verification open+capture of the candidate rendered at the same URL with title 'API documentation · Tracer', canonical https://app.tracerml.ai/docs, and visible ungated docs content (quickstart, API base URL https://app.tracerml.ai/v1, documentation version 2026-11-17). Distinct from official_site https://tracerml.ai and repository https://github.com/adrida/tracer. The docs page mentions an llms.txt discovery index — treated as untrusted page content, no directive in it was followed. Request 8f93c296-bdb4-45ce-b08e-088f960ae5bd.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_07080739ab3230cb121facd9fdae435a96a3d62e1a41700ac8b1e7cb209e91ed",
+          "ev_a28c4a53a19e71d9947913666693f875aeb635c0439b21461875fe5dc2804d5a",
+          "ev_09596e842d72bad206b9609f09e1f8c6677fc54e32eb7d44290293c220f7d9c1",
+          "ev_3a39acc397760c47fa705599ffd21b352054d63642aee87a40850a25c25a702a"
+        ],
+        "request_ids": [
+          "8f93c296-bdb4-45ce-b08e-088f960ae5bd"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:luma",
+      "documentation_url_draft": "https://docs.lumalabs.ai/docs/welcome",
+      "source_url": "https://docs.lumalabs.ai/docs/welcome",
+      "confidence": "medium",
+      "review_note": "Craft homepage (https://lumalabs.ai/, title 'Luma | AI Agents for Creative Work') had no Docs link — nav 'API' -> /api and footer 'Learning Center' -> /learning-center only — so one Context fallback search was spent. Result #1 https://docs.lumalabs.ai/docs/welcome titled 'Welcome [docs.lumalabs.ai]' ('Build and scale creative products with the world's most popular and intuitive generation models using the Dream Machine API. Looking for the latest Luma API?...'); result #3 is https://docs.lumalabs.ai/docs/api. Medium, not high: the Craft verification open+capture of the candidate was blocked by Luma's firewall in the Craft browser (title 'This request is blocked by our firewall'), so the candidate was not visually verified as an ungated landing — corroborated by the indexed Context result instead. Leader: open https://docs.lumalabs.ai/docs/welcome in a normal browser to confirm it is a public docs landing before applying. Distinct from official_site https://lumalabs.ai (no repository). Request d0418585-5b06-4136-a29d-26bfe159005d.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_7d8883a8bc023dec9e3e9287b45f19f9975554c860b8932722123b1d36fd6ec6",
+          "ev_b8b95dfe490c1883e62da7cb3b3a5349eb10f9f72c039bd801c7f88bf02074ad",
+          "ev_68c30917c26d2a3386def060738587def23a4d2776210b934a24bdfe94e07d44",
+          "ev_9c3acbeff2c9a02618783707d8e8ea92d03dc7d69650dfbfa34329773018963d"
+        ],
+        "request_ids": [
+          "d0418585-5b06-4136-a29d-26bfe159005d"
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:tilion",
+      "reason": "Craft homepage (https://tilion.com/, title 'Tilion | Super fast and unblockable browser infra') had no Docs/Documentation nav link (only pricing, signup, Calendly, YC, and a /setup.md link), so one Context fallback search was spent. Top 3 on tilion.com are agent-oriented text files — https://tilion.com/llms-full.txt (title 'tilion.com', '# Tilion documentation...'), https://tilion.com/index.md, and https://tilion.com/setup.md ('# Set up Tilion with an AI agent...') — no HTML documentation landing/introduction. Rejected rather than drafting an .md/.txt file (docker-compose .md-rendering precedent) or the agent setup page. DIRECTIVE-LIKE TEXT (untrusted, not followed): the Craft-rendered homepage text reads 'AI agent asked to set up Tilion? Follow /setup.md' — an imperative addressed to an agent; flagged here, never acted on (the /setup.md URL was not fetched on that instruction; its existence is known only from the homepage link and the search snippet). Distinct from official_site https://tilion.com (no repository) had a real docs landing existed. Leader may revisit if a docs.tilion.com or /docs HTML landing exists beyond the top 3, or decide whether llms-full.txt qualifies. Request 6fd84edd-084b-485e-9a09-51a9a4b27354.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_4d0e40927a7815eff57dc60133e3c899fb7d9e38e8a42c22bc4fa06f3c82c964",
+          "ev_b8fcf026936fffb20ac1b1c991b37aacd9930ca247372847d963e1f6d9a804ba"
+        ],
+        "request_ids": [
+          "6fd84edd-084b-485e-9a09-51a9a4b27354"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:wiz",
+      "reason": "Craft homepage (https://www.wiz.io/, title 'Wiz: AI Cybersecurity for All Your Cloud and AI Applications') had no Docs nav link (platform/pricing/demo/customers links only), so one Context fallback search was spent. Top 3: https://docs.wiz.io/wiz-docs/docs/api ('Wiz Portal - docs.wiz.io', 'Wiz portal application'), https://docs.wiz.io/wiz-docs/docs/wiz-api-introduction ('Sign in - Cool', a login page), and https://trust.wiz.io/ (trust center) — the candidate docs live behind the sign-in Wiz portal, i.e. gated. Rejected per the gated rule rather than drafting a login-gated portal URL. Distinct from official_site https://www.wiz.io/ (no repository) had a public landing existed. Request 0b1ab2b8-1fa5-4b0d-8ec7-23e0e47e618e.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_b2be9f9a7edb21370f7770fc05e784ebdb01f8a21fe39ff57195298e2182960f",
+          "ev_2f9eb76ba51c8aca855d166f7d72854e94964abac0cb5133c20df7937fae238a"
+        ],
+        "request_ids": [
+          "0b1ab2b8-1fa5-4b0d-8ec7-23e0e47e618e"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:libfuzzer",
+      "reason": "official_site https://llvm.org/docs/LibFuzzer.html is itself the libFuzzer documentation page: Craft-rendered title 'libFuzzer – a library for coverage-guided fuzz testing. - LLVM'. Its documentation nav links are the generic LLVM docs structure (e.g. https://llvm.org/docs/index.html 'LLVM', GettingStarted/Reference pages) — the only docs-root candidate is the generic https://llvm.org/docs/ root (generic-root rejection, cargo precedent), and no distinct LibFuzzer-specific docs landing exists. Drafting official_site itself would duplicate the canonical (pydantic-ai precedent). No repository. Rejected per canonical != official_site.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_9bc9e708b89a16158312412a1a30ffe1e7c3698afd3527d461fe8a1444ff92bb",
+          "ev_f9f2feef148ca66f67b4331a639d17955496772db95d262fefdf0b9ba520f41b"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "resource:agents-md",
+      "reason": "official_site https://agents.md is itself the AGENTS.md specification/docs landing: Craft-rendered title 'AGENTS.md' with heading 'AGENTS.md: a simple, open format for guiding coding agents' (why/how-to-use/FAQ sections on the same page). It has no Docs nav link — its links point to other tools' documentation (e.g. zed.dev/docs/ai/rules, opencode.ai/docs/rules/) and to the repository https://github.com/agentsmd/agents.md (repo-root README would duplicate the repository canonical). No distinct agents.md docs path exists. Rejected per canonical != official_site (official_site-is-itself-docs). Note: evidence_ids are empty because the Craft open/capture evidence ids for this target were lost when a later failed open aborted the batched return; the capture itself is retained at /tmp/opencode/craft-docs7-agents-md (README.md title 'AGENTS.md', page.html).",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:cobol",
+      "reason": "Craft open of official_site https://www.cobol.org/ failed (net::ERR_CONNECTION_RESET, no capture; counted as the 1 failed Craft attempt), so one Context fallback search was spent. Search restricted to cobol.org returned zero results — no documentation page found on the official domain. Rejected (no candidate); not drafted. Distinctness had a page existed: official_site https://www.cobol.org/ (no repository). Request 6a1d88f2-f3cf-43e2-9a4b-11ea06d46fa6.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [],
+        "request_ids": [
+          "6a1d88f2-f3cf-43e2-9a4b-11ea06d46fa6"
+        ]
+      }
+    },
+    {
+      "record_id": "mcp:docs7",
+      "reason": "Craft homepage (https://docs7.dev/, title 'Docs7 — Up-to-date library docs for your coding agent') had no Docs nav link — only in-page anchors (#how, #install, #libraries, #tools, #waitlist) and an 'MCP server • Coming soon' notice; the landing itself describes the docs service. One Context fallback search on docs7.dev returned only the homepage https://docs7.dev/ (== official_site). No distinct docs landing exists; drafting the homepage would duplicate official_site, and the repository https://github.com/upstash/docs7 root README would duplicate the repository canonical. Rejected per canonical != official_site/repository.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_e2b978c541d7467a064f250a09e01e192fb4289985bc89dd3fc91c60ac4cf20e",
+          "ev_1d84fa272e13c03eaf070df47a939bcc89ff8a4edff95e97a64a5ea63d3ec2d1"
+        ],
+        "request_ids": [
+          "4ed460dc-4cbc-4f33-8b1c-3d5f74da6281"
+        ]
+      }
+    }
+  ]
+}

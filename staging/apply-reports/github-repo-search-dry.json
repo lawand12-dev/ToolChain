@@ -1,0 +1,83 @@
+{
+  "mode": "dry-run",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/github-repo-search/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:azure-cli",
+      "path": "infrastructure-ops/cloud-hosting/azure-cli.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/Azure/azure-cli"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/Azure/azure-cli",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/Azure/azure-cli",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sap-hana",
+      "path": "data-systems/relational-databases/sap-hana.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/sap-architecture/sap-hana"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/sap-architecture/sap-hana",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/sap-architecture/sap-hana",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 2,
+    "applied_records": 2,
+    "applied_fields": 2,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 2
+  }
+}

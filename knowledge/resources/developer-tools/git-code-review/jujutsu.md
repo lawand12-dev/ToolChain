@@ -62,7 +62,10 @@ versions:
   scheme: semver
   latest_stable: 0.47.1
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-07-16"
 fit:
   use_when:
     - statement: You work heavily with stacked pull requests, frequent rebases, or parallel experiments and want instant `jj undo` and conflict-tolerant rebases on top of existing Git remotes.
@@ -138,6 +141,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.47.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:jujutsu: versions.tracked_majors (source: https://crates.io/api/v1/crates/jj-cli/versions).'
+    source_url: https://crates.io/api/v1/crates/jj-cli/versions
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact timeline to 1.0 stability and full Git submodule/LFS feature parity remains under active development.
 spec:

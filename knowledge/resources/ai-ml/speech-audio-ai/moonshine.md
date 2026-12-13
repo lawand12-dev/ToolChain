@@ -63,6 +63,54 @@ fit:
 relationships:
   - {"target_id": "tech:whisper", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Low-latency on-device ASR alternative to Whisper's chunk-based transcription.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:speechbrain", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Embedded real-time voice toolkit alternative to trainable speech toolkits.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:filelock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:platformdirs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:onnx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -75,6 +123,78 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms moonshine-voice latest stable version 0.1.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/moonshine-voice/json","source_tier":"tier2_registry_advisory","version_scope":"0.1.6","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:moonshine: versions.tracked_majors (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: numpy (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: requests (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: tqdm (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: filelock (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:platformdirs for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: platformdirs (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: torch; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: transformers>=5.15; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: safetensors; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: pyarrow; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: scipy; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: huggingface_hub; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
+    source_url: https://pypi.org/pypi/moonshine-voice/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: onnx; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
     source_url: https://pypi.org/pypi/moonshine-voice/json
     source_tier: tier2_registry_advisory
     version_scope: null

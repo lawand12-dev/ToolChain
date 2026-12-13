@@ -58,7 +58,27 @@ fit:
   tradeoffs:
     - statement: "Verifiable typed output and included sandbox/browser/caching, traded against per-token pricing and provider-specific task semantics."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:posthog
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:supabase
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:unsloth
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:archil
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:assistant-ui
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -84,6 +104,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship works_with tech:posthog for tech:interfaze: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:supabase for tech:interfaze: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:unsloth for tech:interfaze: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:archil for tech:interfaze: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:assistant-ui for tech:interfaze: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Licence terms differ per model (1.1 Lite weights combine models under separate licences); check the Hugging Face licence before self-hosting."
 spec:

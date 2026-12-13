@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "arg", github_repo: "vercel/arg"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://npmjs.com/arg
   repository: "https://github.com/vercel/arg"
   changelog: null
   pricing: null
@@ -48,6 +48,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:arg: maintainer.name, maintainer.type (source: https://registry.npmjs.org/arg).'
     source_url: https://registry.npmjs.org/arg
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:arg: links.documentation (source: https://github.com/vercel/arg).'
+    source_url: https://github.com/vercel/arg
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

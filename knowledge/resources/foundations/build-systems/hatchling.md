@@ -39,6 +39,22 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:setuptools", relation: "alternative_to", status: "conditional", conditions: "Hatchling is a modern extensible Python build backend, while Setuptools is a Python build backend with support for C and C++ extension modules.", evidence_ids: ["ev-001"]}
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pathspec
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:tomli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:tomlkit
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists hatchling version 1.33.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/hatchling/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.33.0", "observed_at": "2026-12-12"}
@@ -52,6 +68,30 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:hatchling: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pypa/hatch).'
     source_url: https://github.com/pypa/hatch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:hatchling: PyPI requires_dist of hatchling@1.33.0: packaging>=24.2 (source: https://pypi.org/pypi/hatchling/json).'
+    source_url: https://pypi.org/pypi/hatchling/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pathspec for tech:hatchling: PyPI requires_dist of hatchling@1.33.0: pathspec>=0.10.1 (source: https://pypi.org/pypi/hatchling/json).'
+    source_url: https://pypi.org/pypi/hatchling/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:hatchling: PyPI requires_dist of hatchling@1.33.0: tomli>=1.2.2; python_version < "3.11" (source: https://pypi.org/pypi/hatchling/json).'
+    source_url: https://pypi.org/pypi/hatchling/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tomlkit for tech:hatchling: PyPI requires_dist of hatchling@1.33.0: tomlkit>=0.11.1 (source: https://pypi.org/pypi/hatchling/json).'
+    source_url: https://pypi.org/pypi/hatchling/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

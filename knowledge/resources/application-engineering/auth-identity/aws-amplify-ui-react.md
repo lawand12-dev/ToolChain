@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@aws-amplify/ui-react", github_repo: "aws-amplify/amplify-ui"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://ui.docs.amplify.aws
   repository: "https://github.com/aws-amplify/amplify-ui"
   changelog: null
   pricing: null
@@ -67,6 +67,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:tslib for tech:aws-amplify-ui-react: npm registry dependencies of @aws-amplify/ui-react@6.15.8: ^2.5.2 (source: https://registry.npmjs.org/%40aws-amplify%2Fui-react).'
     source_url: https://registry.npmjs.org/%40aws-amplify%2Fui-react
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:aws-amplify-ui-react: links.documentation (source: https://github.com/aws-amplify/amplify-ui).'
+    source_url: https://github.com/aws-amplify/amplify-ui
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

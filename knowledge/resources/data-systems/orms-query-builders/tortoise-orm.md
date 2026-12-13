@@ -60,6 +60,46 @@ fit:
 relationships:
   - {target_id: tech:sqlalchemy, relation: alternative_to, status: conditional, conditions: "Both map Python to SQL databases; Tortoise ORM mimics Django models for asyncio while SQLAlchemy offers Core and async ORM at broader scale.", evidence_ids: ["ev-002"]}
   - {target_id: tech:fastapi, relation: works_with, status: conditional, conditions: "Tortoise ORM is commonly paired with FastAPI async services, with schemas and routing handled by the web framework.", evidence_ids: ["ev-002"]}
+  - target_id: tech:aiosqlite
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:anyio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:tomlkit
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:ipython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:nest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:uvloop
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:asyncpg
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:aiomysql
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:psycopg
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -75,6 +115,66 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms tortoise/tortoise-orm latest stable version 1.1.9 (accessed 2026-12-12).","source_url":"https://github.com/tortoise/tortoise-orm/releases/tag/1.1.9","source_tier":"tier2_registry_advisory","version_scope":"1.1.9","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:tortoise-orm: versions.tracked_majors (source: https://pypi.org/pypi/tortoise-orm/json).'
+    source_url: https://pypi.org/pypi/tortoise-orm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: aiosqlite<1.0.0,>=0.16.0 (source: https://pypi.org/pypi/tortoise-orm/json).'
+    source_url: https://pypi.org/pypi/tortoise-orm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: anyio (source: https://pypi.org/pypi/tortoise-orm/json).'
+    source_url: https://pypi.org/pypi/tortoise-orm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tomlkit for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: tomlkit<1.0.0,>=0.11.4; python_version < "3.11" (source: https://pypi.org/pypi/tortoise-orm/json).'
+    source_url: https://pypi.org/pypi/tortoise-orm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: ipython; extra == "ipython" (source: https://pypi.org/pypi/tortoise-orm/json).'
+    source_url: https://pypi.org/pypi/tortoise-orm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:nest-asyncio for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: nest-asyncio>=1.6.0; extra == "ipython" (source: https://pypi.org/pypi/tortoise-orm/json).'
+    source_url: https://pypi.org/pypi/tortoise-orm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:tortoise-orm: PyPI requires_dist of tortoise-orm: uvloop (source: https://pypi.org/pypi/tortoise-orm/json).'
+    source_url: https://pypi.org/pypi/tortoise-orm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: orjson; extra == "accel" (source: https://pypi.org/pypi/tortoise-orm/json).'
+    source_url: https://pypi.org/pypi/tortoise-orm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:asyncpg for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: asyncpg; extra == "asyncpg" (source: https://pypi.org/pypi/tortoise-orm/json).'
+    source_url: https://pypi.org/pypi/tortoise-orm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:aiomysql for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: aiomysql; extra == "aiomysql" (source: https://pypi.org/pypi/tortoise-orm/json).'
+    source_url: https://pypi.org/pypi/tortoise-orm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:psycopg for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: psycopg[binary,pool]<4.0.0,>=3.0.12; extra == "psycopg" (source: https://pypi.org/pypi/tortoise-orm/json).'
     source_url: https://pypi.org/pypi/tortoise-orm/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@adonisjs/auth", github_repo: "adonisjs/auth"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://docs.adonisjs.com/guides/authentication/introduction
   repository: "https://github.com/adonisjs/auth"
   changelog: null
   pricing: null
@@ -59,6 +59,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:basic-auth for tech:adonisjs-auth: npm registry dependencies of @adonisjs/auth@10.1.1: ^2.0.1 (source: https://registry.npmjs.org/%40adonisjs%2Fauth).'
     source_url: https://registry.npmjs.org/%40adonisjs%2Fauth
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:adonisjs-auth: links.documentation (source: https://github.com/adonisjs/auth).'
+    source_url: https://github.com/adonisjs/auth
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

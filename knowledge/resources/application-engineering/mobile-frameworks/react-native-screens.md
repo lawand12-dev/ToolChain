@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-native-screens", github_repo: "software-mansion/react-native-screens"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://docs.swmansion.com/react-native-screens/
   repository: "https://github.com/software-mansion/react-native-screens"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:react-native-screens: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-native-screens).'
     source_url: https://registry.npmjs.org/react-native-screens
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-native-screens: links.documentation (source: https://github.com/software-mansion/react-native-screens).'
+    source_url: https://github.com/software-mansion/react-native-screens
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

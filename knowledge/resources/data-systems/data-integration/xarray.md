@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "xarray", github_repo: "pydata/xarray"}
 links:
   official_site: "https://docs.xarray.dev"
-  documentation: null
+  documentation: https://xarray.dev
   repository: "https://github.com/pydata/xarray"
   changelog: null
   pricing: null

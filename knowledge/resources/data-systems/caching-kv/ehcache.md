@@ -40,9 +40,12 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 3.10.8
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2016-04-15"
 fit:
   use_when:
     - {statement: "JVM applications needing an in-process cache with tiered heap and off-heap storage and fine-grained eviction policies.", evidence_ids: ["ev-002"]}
@@ -66,6 +69,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Ehcache GitHub repository publishes Ehcache under the Apache License 2.0.", source_url: https://github.com/ehcache/ehcache, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Ehcache documentation covers configuration, tiers, eviction, clustering, and JCache integration.", source_url: https://www.ehcache.org/documentation/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:ehcache: versions.tracked_majors, versions.latest_stable (source: https://search.maven.org/solrsearch/select?q=g:org.ehcache+AND+a:ehcache&core=gav&rows=200&wt=json).'
+    source_url: https://search.maven.org/solrsearch/select?q=g:org.ehcache+AND+a:ehcache&core=gav&rows=200&wt=json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Ehcache clustering tier terms and version upgrade guidance were not verified in this record."

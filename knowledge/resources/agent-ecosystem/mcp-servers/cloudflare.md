@@ -113,6 +113,26 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:undici
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:which
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: "npm"
@@ -146,6 +166,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.2.0"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:chalk for mcp:cloudflare: npm registry dependencies of @cloudflare/mcp-server-cloudflare@0.2.0: chalk ^5.3.0 (source: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare).'
+    source_url: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:dotenv for mcp:cloudflare: npm registry dependencies of @cloudflare/mcp-server-cloudflare@0.2.0: dotenv ^16.4.5 (source: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare).'
+    source_url: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:undici for mcp:cloudflare: npm registry dependencies of @cloudflare/mcp-server-cloudflare@0.2.0: undici ^5.28.4 (source: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare).'
+    source_url: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:which for mcp:cloudflare: npm registry dependencies of @cloudflare/mcp-server-cloudflare@0.2.0: which ^5.0.0 (source: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare).'
+    source_url: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:zod for mcp:cloudflare: npm registry dependencies of @cloudflare/mcp-server-cloudflare@0.2.0: zod ^3.23.8 (source: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare).'
+    source_url: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The recommended Cloudflare API MCP server is maintained in the separate cloudflare/mcp repository; track both for changes."
 spec:

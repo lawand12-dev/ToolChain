@@ -40,6 +40,14 @@ fit:
 relationships:
   - {"target_id": "tech:requests", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Urllib3's documentation states it is a dependency of popular Python packages like Requests.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:pip", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Urllib3's documentation states it is a dependency of popular Python packages like Pip.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:brotli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:h2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists urllib3 version 2.8.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/urllib3/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.8.0", "observed_at": "2026-12-12"}
@@ -55,6 +63,18 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:urllib3: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/urllib3/urllib3).'
     source_url: https://github.com/urllib3/urllib3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:urllib3: PyPI requires_dist of urllib3@2.8.0: brotli>=1.2.0; platform_python_implementation == "CPython" and extra == "brotli" (source: https://pypi.org/pypi/urllib3/json).'
+    source_url: https://pypi.org/pypi/urllib3/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:h2 for tech:urllib3: PyPI requires_dist of urllib3@2.8.0: h2<5,>=4; extra == "h2" (source: https://pypi.org/pypi/urllib3/json).'
+    source_url: https://pypi.org/pypi/urllib3/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

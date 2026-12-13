@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "boto3", github_repo: "boto/boto3"}
 links:
   official_site: "https://docs.aws.amazon.com/boto3/latest/"
-  documentation: null
+  documentation: https://aws.amazon.com/sdk-for-python/
   repository: "https://github.com/boto/boto3"
   changelog: null
   pricing: null
@@ -39,6 +39,10 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:aws", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "Boto3 requires AWS account authentication credentials via IAM or the AWS CLI before making calls to AWS services.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:jmespath
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists boto3 version 1.44.23 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/boto3/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.44.23", "observed_at": "2026-12-12"}
@@ -48,6 +52,18 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:boto3: maintainer.name, maintainer.type (source: https://pypi.org/pypi/boto3/json).'
     source_url: https://pypi.org/pypi/boto3/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:jmespath for tech:boto3: PyPI requires_dist of boto3@1.44.23: jmespath<2.0.0,>=0.7.1 (source: https://pypi.org/pypi/boto3/json).'
+    source_url: https://pypi.org/pypi/boto3/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:boto3: links.documentation (source: https://github.com/boto/boto3).'
+    source_url: https://github.com/boto/boto3
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

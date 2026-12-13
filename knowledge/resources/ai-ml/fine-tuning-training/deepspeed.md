@@ -58,6 +58,86 @@ fit:
     - {"statement": "DeepSpeed init/config complexity and CUDA/op build requirements add setup overhead and failure modes.", "evidence_ids": ["ev-002"]}
 relationships:
   - {"target_id": "tech:axolotl", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Axolotl training configs can select DeepSpeed ZeRO strategies for multi-GPU runs.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:msgpack
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:docutils
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:accelerate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:importlib-metadata
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:tabulate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:xgboost
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:diffusers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -70,6 +150,126 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms deepspeed latest stable version 0.20.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deepspeed/json","source_tier":"tier2_registry_advisory","version_scope":"0.20.3","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/deepspeed/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/deepspeed/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: msgpack (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: numpy (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: packaging>=20.0 (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: psutil (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: pydantic>=2.0.0 (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: torch>=2.0.0 (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: tqdm (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: docutils<0.18; extra == "readthedocs" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: accelerate; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: importlib-metadata>=4; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: pytest<8.4.0,>=7.2.0; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: pytest-xdist; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: sphinx; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: transformers>=4.51.3; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: tabulate; extra == "autotuning" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:xgboost for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: xgboost; extra == "autotuning-ml" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: protobuf; extra == "inf" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: safetensors; extra == "inf" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:diffusers for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: diffusers>=0.25.0; extra == "sd" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: scipy; extra == "deepcompile" (source: https://pypi.org/pypi/deepspeed/json).'
+    source_url: https://pypi.org/pypi/deepspeed/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["No exact latest-stable version is asserted here; pin the DeepSpeed build matched to your PyTorch/CUDA versions.", "Optimal ZeRO stage and offload settings are workload/hardware specific and must be benchmarked."]
 spec:
   package_ecosystem: "PyPI"

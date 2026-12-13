@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "csv-parse", github_repo: "adaltas/node-csv"}
 links:
   official_site: "https://csv.js.org/parse"
-  documentation: null
+  documentation: https://csv.js.org
   repository: "https://github.com/adaltas/node-csv"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:csv-parse: maintainer.name, maintainer.type (source: https://registry.npmjs.org/csv-parse).'
     source_url: https://registry.npmjs.org/csv-parse
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:csv-parse: links.documentation (source: https://github.com/adaltas/node-csv).'
+    source_url: https://github.com/adaltas/node-csv
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

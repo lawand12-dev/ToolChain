@@ -37,13 +37,53 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:omegaconf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:antlr4-python3-runtime
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:importlib-resources
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists hydra-core version 1.3.8 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/hydra-core/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.3.8", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 19,187,503 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/hydra-core", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:hydra-core: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/hydra-core/json).'
+    source_url: https://pypi.org/pypi/hydra-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:hydra-core: PyPI requires_dist of hydra-core@1.3.8: omegaconf<2.4,>=2.2 (source: https://pypi.org/pypi/hydra-core/json).'
+    source_url: https://pypi.org/pypi/hydra-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:antlr4-python3-runtime for tech:hydra-core: PyPI requires_dist of hydra-core@1.3.8: antlr4-python3-runtime==4.9.* (source: https://pypi.org/pypi/hydra-core/json).'
+    source_url: https://pypi.org/pypi/hydra-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:importlib-resources for tech:hydra-core: PyPI requires_dist of hydra-core@1.3.8: importlib-resources; python_version < "3.9" (source: https://pypi.org/pypi/hydra-core/json).'
+    source_url: https://pypi.org/pypi/hydra-core/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:hydra-core: PyPI requires_dist of hydra-core@1.3.8: packaging (source: https://pypi.org/pypi/hydra-core/json).'
     source_url: https://pypi.org/pypi/hydra-core/json
     source_tier: tier2_registry_advisory
     version_scope: null

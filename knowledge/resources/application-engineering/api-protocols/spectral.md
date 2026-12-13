@@ -48,6 +48,26 @@ fit:
 relationships:
   - {target_id: "resource:openapi-specification", relation: "works_with", status: "verified", conditions: "Spectral lints OpenAPI documents conforming to the OpenAPI Specification.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:redocly", relation: "alternative_to", status: "conditional", conditions: "Redocly CLI lints and bundles OpenAPI documents with its own rulesets; Spectral focuses on configurable linting for OpenAPI and AsyncAPI.", evidence_ids: ["ev-002"]}
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:fast-glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -60,6 +80,36 @@ evidence:
   - {"id":"ev-003","claim":"npm registry confirms @stoplight/spectral-cli latest stable version 6.17.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@stoplight%2fspectral-cli","source_tier":"tier2_registry_advisory","version_scope":"6.17.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40stoplight%2Fspectral-cli", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40stoplight%2Fspectral-cli", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:spectral: npm registry dependencies of @stoplight/spectral-cli@6.17.1: chalk 4.1.2 (source: https://registry.npmjs.org/%40stoplight%2Fspectral-cli).'
+    source_url: https://registry.npmjs.org/%40stoplight%2Fspectral-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:fast-glob for tech:spectral: npm registry dependencies of @stoplight/spectral-cli@6.17.1: fast-glob ~3.2.12 (source: https://registry.npmjs.org/%40stoplight%2Fspectral-cli).'
+    source_url: https://registry.npmjs.org/%40stoplight%2Fspectral-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:spectral: npm registry dependencies of @stoplight/spectral-cli@6.17.1: lodash ^4.18.1 (source: https://registry.npmjs.org/%40stoplight%2Fspectral-cli).'
+    source_url: https://registry.npmjs.org/%40stoplight%2Fspectral-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:spectral: npm registry dependencies of @stoplight/spectral-cli@6.17.1: tslib ^2.8.1 (source: https://registry.npmjs.org/%40stoplight%2Fspectral-cli).'
+    source_url: https://registry.npmjs.org/%40stoplight%2Fspectral-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:spectral: npm registry dependencies of @stoplight/spectral-cli@6.17.1: yargs ~17.7.2 (source: https://registry.npmjs.org/%40stoplight%2Fspectral-cli).'
+    source_url: https://registry.npmjs.org/%40stoplight%2Fspectral-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Spectral releases."
   - "Spectral 6.x ruleset migration specifics were not pinned here."

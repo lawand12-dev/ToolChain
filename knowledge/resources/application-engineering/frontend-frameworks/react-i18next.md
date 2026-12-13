@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-i18next", github_repo: "i18next/react-i18next"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.i18next.com/react
   repository: "https://github.com/i18next/react-i18next"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:react-i18next: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-i18next).'
     source_url: https://registry.npmjs.org/react-i18next
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-i18next: links.documentation (source: https://github.com/i18next/react-i18next).'
+    source_url: https://github.com/i18next/react-i18next
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

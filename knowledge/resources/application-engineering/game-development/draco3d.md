@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "draco3d", github_repo: "google/draco"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://google.github.io/draco/
   repository: "https://github.com/google/draco"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:draco3d: maintainer.name, maintainer.type (source: https://registry.npmjs.org/draco3d).'
     source_url: https://registry.npmjs.org/draco3d
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:draco3d: links.documentation (source: https://github.com/google/draco).'
+    source_url: https://github.com/google/draco
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

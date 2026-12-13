@@ -56,6 +56,14 @@ fit:
     - {statement: "Requests trades async and HTTP/2 support for a famously simple synchronous API that beginners and scripts adopt quickly.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:python", relation: "works_with", status: "conditional", conditions: "Requests is a Python library installed from PyPI and imported in Python code.", evidence_ids: ["ev-002"]}
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:chardet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -68,6 +76,18 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms requests latest stable version 2.34.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/requests/json","source_tier":"tier2_registry_advisory","version_scope":"2.34.2","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:requests: links.documentation (source: https://pypi.org/pypi/requests/json).'
+    source_url: https://pypi.org/pypi/requests/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:requests: PyPI requires_dist of requests@2.34.2: urllib3<3,>=1.26 (source: https://pypi.org/pypi/requests/json).'
+    source_url: https://pypi.org/pypi/requests/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:chardet for tech:requests: PyPI requires_dist of requests@2.34.2: chardet<8,>=3.0.2; extra == "use-chardet-on-py3" (source: https://pypi.org/pypi/requests/json).'
     source_url: https://pypi.org/pypi/requests/json
     source_tier: tier2_registry_advisory
     version_scope: null

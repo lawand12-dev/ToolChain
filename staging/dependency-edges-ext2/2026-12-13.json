@@ -1,0 +1,197 @@
+{
+  "_meta": {
+    "spec_dependencies_field_exists": false,
+    "library_spec_schema": "knowledge/schemas/kinds/library.schema.json",
+    "notes": [
+      "relation_candidate \"requires\" and status_candidate \"unknown\" verified against catalog-schema Relation/CompatibilityStatus enums and the v2 base schema relationships enum; \"depends_on\" is not a valid schema relation",
+      "library spec schema has additionalProperties:false and no dependencies property; no spec.dependencies drafts emitted (would fail validation)",
+      "staging only: no apply step maps relationships yet; needs human review before any edge is added",
+      "sources are records with external_ids.npm_package and no spec.package_name (never selected by scripts/draft-dependency-edges.ts)"
+    ]
+  },
+  "observed_at": "2026-12-13",
+  "source": "npm registry (registry.npmjs.org) latest stable version dependencies",
+  "generated_by": "scripts/draft-dependency-edges-ext.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 20,
+    "selected": 5,
+    "succeeded": 5,
+    "failed": 0,
+    "records_with_edges": 3,
+    "edges_total": 11,
+    "dependencies_seen": 57,
+    "ambiguous_skipped": 0,
+    "unmatched_dependencies": 43,
+    "self_skipped": 0,
+    "existing_skipped": 3,
+    "duplicate_skipped": 0,
+    "capped_skipped": 0,
+    "top_hubs": [
+      {
+        "target_id": "tech:cookie",
+        "edges": 1
+      },
+      {
+        "target_id": "tech:devalue",
+        "edges": 1
+      },
+      {
+        "target_id": "tech:enhanced-resolve",
+        "edges": 1
+      },
+      {
+        "target_id": "tech:graceful-fs",
+        "edges": 1
+      },
+      {
+        "target_id": "tech:magic-string",
+        "edges": 1
+      },
+      {
+        "target_id": "tech:minisearch",
+        "edges": 1
+      },
+      {
+        "target_id": "tech:schema-utils",
+        "edges": 1
+      },
+      {
+        "target_id": "tech:shiki",
+        "edges": 1
+      },
+      {
+        "target_id": "tech:tapable",
+        "edges": 1
+      },
+      {
+        "target_id": "tech:vitejs-plugin-vue",
+        "edges": 1
+      }
+    ]
+  },
+  "edges": [
+    {
+      "record_id": "tech:sveltekit",
+      "target_id": "tech:cookie",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @sveltejs/kit@3.5.2: cookie ^2.0.1",
+      "source_url": "https://registry.npmjs.org/%40sveltejs%2Fkit",
+      "package_name": "@sveltejs/kit",
+      "dependency_name": "cookie",
+      "dependency_range": "^2.0.1"
+    },
+    {
+      "record_id": "tech:sveltekit",
+      "target_id": "tech:devalue",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @sveltejs/kit@3.5.2: devalue ^6.0.4",
+      "source_url": "https://registry.npmjs.org/%40sveltejs%2Fkit",
+      "package_name": "@sveltejs/kit",
+      "dependency_name": "devalue",
+      "dependency_range": "^6.0.4"
+    },
+    {
+      "record_id": "tech:sveltekit",
+      "target_id": "tech:magic-string",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of @sveltejs/kit@3.5.2: magic-string ^1.2.3",
+      "source_url": "https://registry.npmjs.org/%40sveltejs%2Fkit",
+      "package_name": "@sveltejs/kit",
+      "dependency_name": "magic-string",
+      "dependency_range": "^1.2.3"
+    },
+    {
+      "record_id": "tech:vitepress",
+      "target_id": "tech:vitejs-plugin-vue",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of vitepress@1.6.4: @vitejs/plugin-vue ^5.2.1",
+      "source_url": "https://registry.npmjs.org/vitepress",
+      "package_name": "vitepress",
+      "dependency_name": "@vitejs/plugin-vue",
+      "dependency_range": "^5.2.1"
+    },
+    {
+      "record_id": "tech:vitepress",
+      "target_id": "tech:minisearch",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of vitepress@1.6.4: minisearch ^7.1.1",
+      "source_url": "https://registry.npmjs.org/vitepress",
+      "package_name": "vitepress",
+      "dependency_name": "minisearch",
+      "dependency_range": "^7.1.1"
+    },
+    {
+      "record_id": "tech:vitepress",
+      "target_id": "tech:shiki",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of vitepress@1.6.4: shiki ^2.1.0",
+      "source_url": "https://registry.npmjs.org/vitepress",
+      "package_name": "vitepress",
+      "dependency_name": "shiki",
+      "dependency_range": "^2.1.0"
+    },
+    {
+      "record_id": "tech:webpack",
+      "target_id": "tech:enhanced-resolve",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of webpack@5.113.0: enhanced-resolve ^5.27.0",
+      "source_url": "https://registry.npmjs.org/webpack",
+      "package_name": "webpack",
+      "dependency_name": "enhanced-resolve",
+      "dependency_range": "^5.27.0"
+    },
+    {
+      "record_id": "tech:webpack",
+      "target_id": "tech:graceful-fs",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of webpack@5.113.0: graceful-fs ^4.2.11",
+      "source_url": "https://registry.npmjs.org/webpack",
+      "package_name": "webpack",
+      "dependency_name": "graceful-fs",
+      "dependency_range": "^4.2.11"
+    },
+    {
+      "record_id": "tech:webpack",
+      "target_id": "tech:schema-utils",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of webpack@5.113.0: schema-utils ^4.8.2",
+      "source_url": "https://registry.npmjs.org/webpack",
+      "package_name": "webpack",
+      "dependency_name": "schema-utils",
+      "dependency_range": "^4.8.2"
+    },
+    {
+      "record_id": "tech:webpack",
+      "target_id": "tech:tapable",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of webpack@5.113.0: tapable ^2.3.4",
+      "source_url": "https://registry.npmjs.org/webpack",
+      "package_name": "webpack",
+      "dependency_name": "tapable",
+      "dependency_range": "^2.3.4"
+    },
+    {
+      "record_id": "tech:webpack",
+      "target_id": "tech:watchpack",
+      "relation_candidate": "requires",
+      "status_candidate": "unknown",
+      "evidence_note": "npm registry dependencies of webpack@5.113.0: watchpack ^2.6.4",
+      "source_url": "https://registry.npmjs.org/webpack",
+      "package_name": "webpack",
+      "dependency_name": "watchpack",
+      "dependency_range": "^2.6.4"
+    }
+  ],
+  "errors": []
+}

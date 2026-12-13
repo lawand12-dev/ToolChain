@@ -130,6 +130,10 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:opentelemetry-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: remote_api
   osv_ecosystem: npm
@@ -180,6 +184,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:sentry: npm registry dependencies of @sentry/node@11.27.0: @opentelemetry/api ^1.9.1 (source: https://registry.npmjs.org/%40sentry%2Fnode).'
+    source_url: https://registry.npmjs.org/%40sentry%2Fnode
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact self-hosted hardware sizing requirements vary significantly with span ingestion volume and retention days.
 spec:

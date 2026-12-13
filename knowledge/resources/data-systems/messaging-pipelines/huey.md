@@ -43,7 +43,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:psycopg
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:peewee
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists huey version 3.5.5 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/huey/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.5.5", "observed_at": "2026-12-12"}
@@ -60,6 +68,18 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: registry draft applied to tech:huey: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/coleifer/huey).'
     source_url: https://github.com/coleifer/huey
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:psycopg for tech:huey: PyPI requires_dist of huey@3.5.5: psycopg>=3.2; extra == "postgres" (source: https://pypi.org/pypi/huey/json).'
+    source_url: https://pypi.org/pypi/huey/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:peewee for tech:huey: PyPI requires_dist of huey@3.5.5: peewee>=3.17; extra == "stats" (source: https://pypi.org/pypi/huey/json).'
+    source_url: https://pypi.org/pypi/huey/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

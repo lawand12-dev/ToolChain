@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:cac
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:es-module-lexer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:vite
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists vite-node version 6.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/vite-node", "source_tier": "tier2_registry_advisory", "version_scope": "6.0.0", "observed_at": "2026-12-12"}
@@ -45,6 +57,24 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:vite-node: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/made-in-common/vite-node).'
     source_url: https://github.com/made-in-common/vite-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:cac for tech:vite-node: npm registry dependencies of vite-node@6.0.0: cac ^7.0.0 (source: https://registry.npmjs.org/vite-node).'
+    source_url: https://registry.npmjs.org/vite-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:es-module-lexer for tech:vite-node: npm registry dependencies of vite-node@6.0.0: es-module-lexer ^2.0.0 (source: https://registry.npmjs.org/vite-node).'
+    source_url: https://registry.npmjs.org/vite-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:vite for tech:vite-node: npm registry dependencies of vite-node@6.0.0: vite ^8.0.0 (source: https://registry.npmjs.org/vite-node).'
+    source_url: https://registry.npmjs.org/vite-node
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

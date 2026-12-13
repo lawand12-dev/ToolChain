@@ -1,0 +1,128 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/batch5-apply.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "resource:owasp-asvs",
+      "path": "engineering-resources/learning-references/owasp-asvs.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://asvs.owasp.org/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://asvs.owasp.org/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://asvs.owasp.org/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:llama-cpp",
+      "path": "ai-ml/inference-engines/llama-cpp.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://github.com/ggml-org/llama.cpp/tree/master/docs"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/ggml-org/llama.cpp/tree/master/docs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/ggml-org/llama.cpp/tree/master/docs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:arize",
+      "path": "ai-ml/ai-evaluation-observability/arize.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "AX Free",
+              "price_usd_month": 0,
+              "summary": "Free tier: 10 signals/month, 25k trace spans/month, 1 GB ingestion/month, 15-day retention, SaaS deployment, unlimited users and evals"
+            },
+            {
+              "name": "AX Pro",
+              "price_usd_month": 50,
+              "summary": "$50/mo billed monthly: 25 signals/month, 50k trace spans/month, 10 GB ingestion/month, 30-day retention, SaaS deployment, unlimited users and evals"
+            },
+            {
+              "name": "AX Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing via request-demo/sales: unlimited signals, custom trace spans/ingestion/retention, SaaS or self-hosted deployment, unlimited users and evals"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://arize.com/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://arize.com/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 3,
+    "applied_records": 3,
+    "applied_fields": 3,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 3
+  }
+}

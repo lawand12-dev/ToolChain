@@ -89,6 +89,10 @@ relationships:
     conditions: "Both are Apache-2.0 editor coding-agent extensions; Continue spans VS Code and JetBrains with YAML config, Cline is VS Code-only."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:js-yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -120,6 +124,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:js-yaml for plugin:continue: npm registry dependencies of @continuedev/cli@1.5.47: js-yaml ^4.1.1 (source: https://registry.npmjs.org/%40continuedev%2Fcli).'
+    source_url: https://registry.npmjs.org/%40continuedev%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Per-IDE build numbers (vscode vs JetBrains plugin builds) advance on separate release trains; check the exact IDE build before pinning in managed deployments."
 spec:

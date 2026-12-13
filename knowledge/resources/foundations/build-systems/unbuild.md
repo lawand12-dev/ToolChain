@@ -37,7 +37,39 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:rollup-plugin-commonjs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:rollup-pluginutils
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:citty
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:consola
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:esbuild
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:magic-string
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:rollup
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:rollup-plugin-dts
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists unbuild version 3.6.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/unbuild", "source_tier": "tier2_registry_advisory", "version_scope": "3.6.1", "observed_at": "2026-12-12"}
@@ -45,6 +77,54 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:unbuild: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/unjs/unbuild).'
     source_url: https://github.com/unjs/unbuild
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:rollup-plugin-commonjs for tech:unbuild: npm registry dependencies of unbuild@3.6.1: @rollup/plugin-commonjs ^28.0.6 (source: https://registry.npmjs.org/unbuild).'
+    source_url: https://registry.npmjs.org/unbuild
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:rollup-pluginutils for tech:unbuild: npm registry dependencies of unbuild@3.6.1: @rollup/pluginutils ^5.2.0 (source: https://registry.npmjs.org/unbuild).'
+    source_url: https://registry.npmjs.org/unbuild
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:citty for tech:unbuild: npm registry dependencies of unbuild@3.6.1: citty ^0.1.6 (source: https://registry.npmjs.org/unbuild).'
+    source_url: https://registry.npmjs.org/unbuild
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:consola for tech:unbuild: npm registry dependencies of unbuild@3.6.1: consola ^3.4.2 (source: https://registry.npmjs.org/unbuild).'
+    source_url: https://registry.npmjs.org/unbuild
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:esbuild for tech:unbuild: npm registry dependencies of unbuild@3.6.1: esbuild ^0.25.9 (source: https://registry.npmjs.org/unbuild).'
+    source_url: https://registry.npmjs.org/unbuild
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:unbuild: npm registry dependencies of unbuild@3.6.1: magic-string ^0.30.17 (source: https://registry.npmjs.org/unbuild).'
+    source_url: https://registry.npmjs.org/unbuild
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:rollup for tech:unbuild: npm registry dependencies of unbuild@3.6.1: rollup ^4.46.2 (source: https://registry.npmjs.org/unbuild).'
+    source_url: https://registry.npmjs.org/unbuild
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:rollup-plugin-dts for tech:unbuild: npm registry dependencies of unbuild@3.6.1: rollup-plugin-dts ^6.2.1 (source: https://registry.npmjs.org/unbuild).'
+    source_url: https://registry.npmjs.org/unbuild
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

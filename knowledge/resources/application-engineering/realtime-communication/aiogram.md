@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "aiogram", github_repo: "aiogram/aiogram"}
 links:
   official_site: "https://docs.aiogram.dev/"
-  documentation: null
+  documentation: https://aiogram.dev
   repository: "https://github.com/aiogram/aiogram"
   changelog: null
   pricing: null
@@ -37,7 +37,47 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:aiofiles
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:uvloop
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:motor
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pymongo
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists aiogram version 3.34.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/aiogram/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.34.0", "observed_at": "2026-12-12"}
@@ -46,6 +86,66 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:aiogram: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/aiogram/aiogram).'
     source_url: https://github.com/aiogram/aiogram
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:aiofiles for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: aiofiles<26.0,>=23.2.1 (source: https://pypi.org/pypi/aiogram/json).'
+    source_url: https://pypi.org/pypi/aiogram/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: aiohttp<3.15,>=3.9.0 (source: https://pypi.org/pypi/aiogram/json).'
+    source_url: https://pypi.org/pypi/aiogram/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: pydantic<2.15,>=2.8.0 (source: https://pypi.org/pypi/aiogram/json).'
+    source_url: https://pypi.org/pypi/aiogram/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: pygments<2.21,>=2.18; extra == "docs" (source: https://pypi.org/pypi/aiogram/json).'
+    source_url: https://pypi.org/pypi/aiogram/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: sphinx~=8.0.2; extra == "docs" (source: https://pypi.org/pypi/aiogram/json).'
+    source_url: https://pypi.org/pypi/aiogram/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:aiogram: PyPI requires_dist of aiogram: uvloop>=0.17.0 (source: https://pypi.org/pypi/aiogram/json).'
+    source_url: https://pypi.org/pypi/aiogram/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:motor for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: motor<3.8,>=3.6.0; extra == "mongo" (source: https://pypi.org/pypi/aiogram/json).'
+    source_url: https://pypi.org/pypi/aiogram/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pymongo for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: pymongo<4.20,>=4.9; extra == "mongo" (source: https://pypi.org/pypi/aiogram/json).'
+    source_url: https://pypi.org/pypi/aiogram/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: cryptography>=46.0.0; extra == "signature" (source: https://pypi.org/pypi/aiogram/json).'
+    source_url: https://pypi.org/pypi/aiogram/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: pytest<10,>=8; extra == "test" (source: https://pypi.org/pypi/aiogram/json).'
+    source_url: https://pypi.org/pypi/aiogram/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

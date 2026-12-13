@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "xxhash", github_repo: "ifduyue/python-xxhash"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://pypi.org/project/xxhash/
   repository: "https://github.com/ifduyue/python-xxhash"
   changelog: null
   pricing: null
@@ -54,6 +54,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:xxhash: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/xxhash/json).'
     source_url: https://pypi.org/pypi/xxhash/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:xxhash: links.documentation (source: https://github.com/ifduyue/python-xxhash).'
+    source_url: https://github.com/ifduyue/python-xxhash
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

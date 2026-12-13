@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "pg-promise", github_repo: "vitaly-t/pg-promise"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://vitaly-t.github.io/pg-promise
   repository: "https://github.com/vitaly-t/pg-promise"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:pg-promise: maintainer.name, maintainer.type (source: https://registry.npmjs.org/pg-promise).'
     source_url: https://registry.npmjs.org/pg-promise
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:pg-promise: links.documentation (source: https://github.com/vitaly-t/pg-promise).'
+    source_url: https://github.com/vitaly-t/pg-promise
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

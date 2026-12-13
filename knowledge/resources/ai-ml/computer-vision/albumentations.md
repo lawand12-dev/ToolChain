@@ -60,6 +60,34 @@ fit:
 relationships:
   - {"target_id": "tech:opencv", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Albumentations builds on OpenCV-class image arrays/operations in training pipelines.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Augmented samples feed PyTorch Dataset/DataLoader training loops.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -71,6 +99,48 @@ evidence:
   - {"id": "ev-002", "claim": "Albumentations documentation covers composing transforms for images and additional targets.", "source_url": "https://albumentations.ai/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms albumentations latest stable version 2.0.8 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/albumentations/json","source_tier":"tier2_registry_advisory","version_scope":"2.0.8","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/albumentations/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: numpy>=1.24.4 (source: https://pypi.org/pypi/albumentations/json).'
+    source_url: https://pypi.org/pypi/albumentations/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: scipy>=1.10.0 (source: https://pypi.org/pypi/albumentations/json).'
+    source_url: https://pypi.org/pypi/albumentations/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: PyYAML (source: https://pypi.org/pypi/albumentations/json).'
+    source_url: https://pypi.org/pypi/albumentations/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: pydantic>=2.9.2 (source: https://pypi.org/pypi/albumentations/json).'
+    source_url: https://pypi.org/pypi/albumentations/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: huggingface-hub; extra == "hub" (source: https://pypi.org/pypi/albumentations/json).'
+    source_url: https://pypi.org/pypi/albumentations/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: torch; extra == "pytorch" (source: https://pypi.org/pypi/albumentations/json).'
+    source_url: https://pypi.org/pypi/albumentations/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: pillow; extra == "text" (source: https://pypi.org/pypi/albumentations/json).'
+    source_url: https://pypi.org/pypi/albumentations/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Transform/bbox APIs evolve across majors; pin albumentations and snapshot example pipelines as regression tests."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

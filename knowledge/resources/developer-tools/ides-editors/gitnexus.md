@@ -15,7 +15,7 @@ maintainer:
   url: "https://www.akonlabs.com"
 links:
   official_site: "https://www.akonlabs.com"
-  documentation: null
+  documentation: https://gitnexus.vercel.app
   repository: "https://github.com/abhigyanpatwari/GitNexus"
   changelog: null
   pricing: "https://www.akonlabs.com/pricing"
@@ -101,6 +101,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:gitnexus: links.documentation (source: https://github.com/abhigyanpatwari/GitNexus).'
+    source_url: https://github.com/abhigyanpatwari/GitNexus
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact language coverage moved between pages (13 vs 18+); check the GitHub README for the current list before relying on a specific language."
 spec:

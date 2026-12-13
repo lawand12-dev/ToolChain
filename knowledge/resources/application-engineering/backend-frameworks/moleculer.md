@@ -48,6 +48,22 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "works_with", status: "verified", conditions: "Moleculer services run as Node.js processes coordinated through a Moleculer broker.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nestjs", relation: "alternative_to", status: "conditional", conditions: "NestJS structures a single Node application with DI and modules; Moleculer structures a network of broker-coordinated microservice processes.", evidence_ids: ["ev-002"]}
+  - target_id: tech:glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:kleur
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:lru-cache
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -58,6 +74,30 @@ evidence:
   - {id: "ev-001", claim: "Moleculer is distributed under the MIT License in the moleculerjs/moleculer repository on GitHub.", source_url: "https://github.com/moleculerjs/moleculer/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Moleculer documentation covers the service broker, services, actions, events, transporters, balancing, and fault-tolerance patterns.", source_url: "https://moleculer.services/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms moleculer latest stable version 0.15.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/moleculer","source_tier":"tier2_registry_advisory","version_scope":"0.15.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:glob for tech:moleculer: npm registry dependencies of moleculer@0.15.2: glob ^13.0.6 (source: https://registry.npmjs.org/moleculer).'
+    source_url: https://registry.npmjs.org/moleculer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:kleur for tech:moleculer: npm registry dependencies of moleculer@0.15.2: kleur ^4.1.5 (source: https://registry.npmjs.org/moleculer).'
+    source_url: https://registry.npmjs.org/moleculer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:moleculer: npm registry dependencies of moleculer@0.15.2: lodash ^4.18.1 (source: https://registry.npmjs.org/moleculer).'
+    source_url: https://registry.npmjs.org/moleculer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:moleculer: npm registry dependencies of moleculer@0.15.2: lru-cache ^11.5.2 (source: https://registry.npmjs.org/moleculer).'
+    source_url: https://registry.npmjs.org/moleculer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Moleculer releases."
   - "Moleculer transporter and version-alignment specifics per deployment were not pinned here."

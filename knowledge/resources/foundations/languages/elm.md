@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Elm package manager resolves and compiles packages; output is plain JavaScript."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.19.3", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build browser frontends where eliminating runtime exceptions and keeping UI state models explicit matters most."
@@ -44,6 +44,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The elm/compiler repository LICENSE states Elm is distributed under the BSD 3-clause license.", "source_url": "https://github.com/elm/compiler/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Elm documentation describes Elm as a functional language compiling to JavaScript with no runtime errors and automated refactoring tools.", "source_url": "https://elm-lang.org/documentation", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:elm: versions.latest_stable (source: https://github.com/elm/compiler/releases/tag/0.19.3).'
+    source_url: https://github.com/elm/compiler/releases/tag/0.19.3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Elm compiler minor was not recorded; check elm-lang.org/get-started before pinning in CI."
 spec:

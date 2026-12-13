@@ -52,6 +52,10 @@ fit:
 relationships:
   - {target_id: "tech:resend", relation: "alternative_to", status: "conditional", conditions: "Both are hosted transactional email APIs; Mailgun emphasises inbound routing, validation, and developer primitives alongside sending.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nodejs", relation: "works_with", status: "verified", conditions: "Mailgun provides the official mailgun.js Node SDK for calling its email APIs from server applications.", evidence_ids: ["ev-002"]}
+  - target_id: tech:axios
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -62,6 +66,12 @@ evidence:
   - {id: "ev-001", claim: "Mailgun official pricing and docs describe RESTful email APIs, SMTP relay, custom sending domains, tracking, analytics, and webhooks.", source_url: "https://www.mailgun.com/pricing/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Mailgun official documentation covers sending APIs, inbound routes, templates, validation, and webhook events for email delivery.", source_url: "https://documentation.mailgun.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms mailgun.js license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mailgun.js","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:axios for tech:mailgun: npm registry dependencies of mailgun.js@14.1.2: axios ^1.20.0 (source: https://registry.npmjs.org/mailgun.js).'
+    source_url: https://registry.npmjs.org/mailgun.js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact free/entry allowances, overage rates, and log-retention windows vary by plan; check the official pricing page."
   - "Dedicated IP minimum volume thresholds were not pinned in this revision."

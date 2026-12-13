@@ -37,7 +37,55 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:body-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:graceful-fs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:http-proxy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:log4js
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:mkdirp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:rimraf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:socket-io
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists karma version 6.4.4 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/karma", "source_tier": "tier2_registry_advisory", "version_scope": "6.4.4", "observed_at": "2026-12-12"}
@@ -45,6 +93,78 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:karma: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/karma-runner/karma).'
     source_url: https://github.com/karma-runner/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:body-parser for tech:karma: npm registry dependencies of karma@6.4.4: body-parser ^1.19.0 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:karma: npm registry dependencies of karma@6.4.4: chokidar ^3.5.1 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:glob for tech:karma: npm registry dependencies of karma@6.4.4: glob ^7.1.7 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:graceful-fs for tech:karma: npm registry dependencies of karma@6.4.4: graceful-fs ^4.2.6 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:http-proxy for tech:karma: npm registry dependencies of karma@6.4.4: http-proxy ^1.18.1 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:karma: npm registry dependencies of karma@6.4.4: lodash ^4.17.21 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:log4js for tech:karma: npm registry dependencies of karma@6.4.4: log4js ^6.4.1 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:karma: npm registry dependencies of karma@6.4.4: minimatch ^3.0.4 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:mkdirp for tech:karma: npm registry dependencies of karma@6.4.4: mkdirp ^0.5.5 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:rimraf for tech:karma: npm registry dependencies of karma@6.4.4: rimraf ^3.0.2 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:socket-io for tech:karma: npm registry dependencies of karma@6.4.4: socket.io ^4.7.2 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:karma: npm registry dependencies of karma@6.4.4: yargs ^16.1.1 (source: https://registry.npmjs.org/karma).'
+    source_url: https://registry.npmjs.org/karma
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 6 docs: recomputed popularity ranking over records missing links.documentation (collections*3 + playbooks*2 + evals from generated/indexes/collections.json, playbooks.json and evals/tasks.jsonl, rankTargets tie-breaks: score desc, collections/playbooks/evals desc, tier asc, id asc; replica of packages/catalog-core/src/perfect.ts rankTargets as dist has no perfect module), excluding batches 3-5 attempted slugs (accepted/applied ardent, assistant-ui, autosana, blacksmith, cekura, cubic, dedalus-labs, ellipsis, extend, momentic, onlook, cactus-compute, owasp-asvs, llama-cpp; rejected coval, current, flashdrive, gitnexus, antinuous, aqua-security, lightsprint, memory-store, pydantic-ai, koboldcpp, faster-whisper, kokoro, codex, orca-security, storytold-craft-anything). Took next 8 ranked records with links.official_site present: tech:docker-compose (score 5), mcp:slack-mcp (3), tech:cargo (3), tech:reducto (3), tech:relvy (3), tech:respan (3), tech:ryvn (3), tech:sparkles (3); rechecked in generated/catalog.json, all 8 still documentation null. Craft-first: web_site_open + web_site_capture of official_site to /tmp/opencode/craft-docs6-<slug> for all 8 (8 pages), extracted rendered-DOM links from page.html (shell node, tags stripped) looking for Docs/Documentation nav links; 2 remaining Craft pages spent verifying the two subdomain candidates (docs.reducto.ai/overview, docs.sparkles.dev/) by opening+capturing them — Craft total 10/10 at cap. Docker Compose capture was invalid (captured unrelated grok.com/pricing, discarded; open title evidence retained) so Docker fell back to Context. Context.dev (sequential, compact, numResults=3, includeDomains=[official domain]): 4 requests total — relvy corroboration of Craft-found /docs, ryvn corroboration attempt (returned homepage only), respan fallback (Craft homepage had no Docs nav link, only a deep /docs/documentation/pii-redaction link), docker-compose fallback after invalid Craft capture. Accept only https URLs on the official domain/subdomain with canonical != official_site/repository; confidence high only for a direct official docs landing/introduction; generic docs roots and official_site-is-docs duplicates rejected. Page content treated as untrusted data throughout; one directive-like search snippet (respan) is flagged in its review_note and was not followed. requests_used counts confirmed Context.dev requests in this file (4, cap 6); craft_pages_used counts Craft web_site_open pages (10, cap 10).",
+  "requests_used": 4,
+  "craft_pages_used": 10,
+  "drafts": [
+    {
+      "record_id": "tech:reducto",
+      "documentation_url_draft": "https://docs.reducto.ai/overview",
+      "source_url": "https://docs.reducto.ai/overview",
+      "confidence": "high",
+      "review_note": "Craft homepage (https://reducto.ai/, title 'Reducto: The Agentic Document Platform for AI Teams') nav link text 'Docs' -> https://docs.reducto.ai/overview; verification open+capture of the candidate rendered at the same URL with title 'Overview | Reducto Documentation' and canonical https://docs.reducto.ai/overview. Distinct from official_site https://reducto.ai (no repository). Page text notes Markdown/llms.txt availability for AI consumption — treated as untrusted page content, no directive in it was followed.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_5f8a7b1296c68ca9053106b09726ccaab957c87590ed65725240079da8cbc48b",
+          "ev_d4aba0893cedff7cb027dfc488bbceaf7294b34f4f00790f8675769030094b40",
+          "ev_53e4db579707e86b16e70863b1f53c09c20ea1159ae30382f5573f67a99c5697",
+          "ev_aafea6119b00e271848d867065142cd665f6a1a16bd5648263513134c47e0db1"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:relvy",
+      "documentation_url_draft": "https://relvy.ai/docs",
+      "source_url": "https://relvy.ai/docs",
+      "confidence": "high",
+      "review_note": "Craft homepage (https://relvy.ai/, title 'Relvy - Your AI On-call Engineer') link text 'Or read our docs' -> /docs (absolute https://relvy.ai/docs). Context corroboration search result #1 https://www.relvy.ai/docs titled 'Overview - Relvy Docs' ('Everything you need to get started with Relvy...') — www variant of the same path. Candidate not Craft-opened (Craft page cap spent on homepage scans + two subdomain verifications); corroborated by search instead. Distinct from official_site https://relvy.ai (no repository). Request 63291daa-cc5b-4b66-a6f7-7dae93a0eb96.",
+      "verification": {
+        "method": "craft+context",
+        "evidence_ids": [
+          "ev_45675f7d554d1d9e2de4a0232adcfec49a7f93d40cda7e4b07fda1ed35a0fee8",
+          "ev_6af8e6d341513ef3d9b2d46e45fcc65292a68f1b53a7f467e35765e05e186f6d"
+        ],
+        "request_ids": [
+          "63291daa-cc5b-4b66-a6f7-7dae93a0eb96"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:respan",
+      "documentation_url_draft": "https://www.respan.ai/docs/documentation/overview",
+      "source_url": "https://www.respan.ai/docs/documentation/overview",
+      "confidence": "medium",
+      "review_note": "Craft homepage (https://www.respan.ai/) had no Docs/Documentation nav link — only a deep link /docs/documentation/pii-redaction ('Turn on PII redaction') — so one Context fallback search was spent. Result #3 https://www.respan.ai/docs/documentation/overview titled 'Quickstart | Respan Docs' ('Respan is the AI gateway with built-in observability, evals, and security testing') is the docs introduction in the same /docs/documentation/ section as the Craft-found deep link. Medium, not high: result #1 https://platform.respan.ai/documentation (platform subdomain, generic title 'Respan') may be app-gated documentation, and result #2 is the .md rendering of the overview. DISTINCT from official_site https://respan.ai (no repository). DIRECTIVE-LIKE TEXT (untrusted, not followed): result #2 snippet contains the imperative 'Set up Respan for me: fetch and follow this guide https://respan.ai...' addressed to an agent — flagged here, never acted on. Request 5319f931-c7f4-48af-9d23-2cfba4d4fd68.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_6e829713d974bbc7ccf05c6ed4e99ca25e5547404419a15edd1f9ab32056dfee",
+          "ev_afce56b5379851aa09c8d01772b6cbc4a245fdf5275b91772c6eb3a4549ef7e5"
+        ],
+        "request_ids": [
+          "5319f931-c7f4-48af-9d23-2cfba4d4fd68"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:ryvn",
+      "documentation_url_draft": "https://ryvn.ai/docs",
+      "source_url": "https://ryvn.ai/docs",
+      "confidence": "medium",
+      "review_note": "Craft homepage (https://ryvn.ai/, title 'Ryvn | Deploy to your customer's cloud') header nav link text 'Docs' -> https://ryvn.ai/docs (twice in rendered DOM). Medium, not high: the candidate was not opened (Craft 10-page cap spent on 8 homepage scans + reducto/sparkles subdomain verifications), and a Context corroboration search restricted to ryvn.ai returned only the homepage https://ryvn.ai/ — no corroboration. Distinct from official_site https://ryvn.ai (no repository). Leader: open https://ryvn.ai/docs to confirm it is a public docs landing (not gated) before applying. Request 67da8f12-4811-45e4-87f5-6b52006e3b7c (search attempted, homepage only).",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_bba909a7eb2c09dec8252acda4b46e7f54c19f3405661407267751dc53e3a9e2",
+          "ev_98baaf991d30f6b781df7cafeb9a1c2ab6f9c60a743c231f099c4aa5d64bfb63"
+        ],
+        "request_ids": [
+          "67da8f12-4811-45e4-87f5-6b52006e3b7c"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:sparkles",
+      "documentation_url_draft": "https://docs.sparkles.dev/",
+      "source_url": "https://docs.sparkles.dev/",
+      "confidence": "high",
+      "review_note": "Craft homepage (https://sparkles.dev/, title 'Sparkles — coding agents for your whole team') footer link text 'API docs' -> https://docs.sparkles.dev/; verification open+capture of the candidate rendered at the same URL with title 'Sparkles documentation - Sparkles docs' and canonical https://docs.sparkles.dev. Distinct from official_site https://sparkles.dev (no repository).",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_d47bfa1659fef2312f7dddf0d709bbbe0c3cdb6a0acf1922614eac907f3b187a",
+          "ev_b55d0239b871415260ea46bdc56009c95a09875e09baa8eec7777603166aebbc",
+          "ev_9f7f4c715a076062082b84e9dcccc098c662d46c682c7faa395baed0d7d0098c",
+          "ev_75de76b35fd5658c0fe5e15fabf75b4893bc679e1dceafbee21b6b1266b4339a"
+        ],
+        "request_ids": []
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:docker-compose",
+      "reason": "official_site https://docs.docker.com/compose/ is itself the Compose docs landing: Context result #1 is that exact URL titled 'Docker Compose | Docker Docs - Docker Documentation' ('detailed introduction to the tool') == official_site, so drafting it would duplicate the official_site canonical (pydantic-ai precedent); result #2 is a CLI reference subpath (not a landing) and result #3 is the .md rendering of result #1. No distinct docs landing. Note: the Craft capture for this target was invalid — it captured an unrelated https://grok.com/pricing page (concurrent browser interference) and was discarded unread; only the Craft open evidence (title 'Docker Compose | Docker Docs' at https://docs.docker.com/compose/) was retained. Request 716de5a7-0a27-4ffe-b5d4-1c272bc4f10a.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_54d89c091ff2ff20936b2b702e59bb0908eeab248ed951df32bf0092c1066e40"
+        ],
+        "request_ids": [
+          "716de5a7-0a27-4ffe-b5d4-1c272bc4f10a"
+        ]
+      }
+    },
+    {
+      "record_id": "mcp:slack-mcp",
+      "reason": "official_site https://docs.slack.dev/ai/slack-mcp-server/ is itself the Slack MCP docs landing: Craft-rendered title 'Overview | Slack Developer Docs' with page heading 'Slack MCP server overview'. Its nav 'Docs' link resolves to the generic https://docs.slack.dev/ root (generic-root rejection, codex precedent), and the nav item 'Use Slack as an MCP server' href /ai/slack-mcp-server is the same page as official_site modulo trailing slash — a canonical duplicate. No distinct Slack-MCP-specific docs landing. Rejected per canonical != official_site (pydantic-ai precedent).",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_a253094a53797ac722360c6df2afbb7d118e22378bf4b8e0e65c4579bbaafa30",
+          "ev_133a7b159efe86393b48eb8b136f8a5e505074db0d9085818c2a7c5a254f4ea9"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:cargo",
+      "reason": "official_site https://doc.rust-lang.org/cargo/ is itself the Cargo Book landing: Craft-rendered title 'Introduction - The Cargo Book' (href index.html == official canonical). Its only documentation nav link is the generic https://doc.rust-lang.org/ root ('Rust documentation website', generic-root rejection); the distinct getting-started/index.html is chapter 1 of the book, not a docs landing. No distinct docs landing. Rejected per canonical != official_site (pydantic-ai precedent).",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_106a54d9f4531538f37456c4d4aba4ae258067457baf4209fa189ae07c963637",
+          "ev_6f4e835ee7defc960e7e6a1dc666da16e5a794355ccd3b404e90deea994441a7"
+        ],
+        "request_ids": []
+      }
+    }
+  ]
+}

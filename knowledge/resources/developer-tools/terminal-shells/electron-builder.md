@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "electron-builder", github_repo: "electron-userland/electron-builder"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.electron.build
   repository: "https://github.com/electron-userland/electron-builder"
   changelog: null
   pricing: null
@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists electron-builder version 26.18.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/electron-builder", "source_tier": "tier2_registry_advisory", "version_scope": "26.18.0", "observed_at": "2026-12-12"}
@@ -45,6 +57,24 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:electron-builder: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/electron-userland/electron-builder).'
     source_url: https://github.com/electron-userland/electron-builder
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:electron-builder: npm registry dependencies of electron-builder@26.18.0: chalk ^4.1.2 (source: https://registry.npmjs.org/electron-builder).'
+    source_url: https://registry.npmjs.org/electron-builder
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:electron-builder: npm registry dependencies of electron-builder@26.18.0: fs-extra ^10.1.0 (source: https://registry.npmjs.org/electron-builder).'
+    source_url: https://registry.npmjs.org/electron-builder
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:electron-builder: npm registry dependencies of electron-builder@26.18.0: yargs ^17.6.2 (source: https://registry.npmjs.org/electron-builder).'
+    source_url: https://registry.npmjs.org/electron-builder
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

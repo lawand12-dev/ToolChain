@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "wasm-bindgen is the standard Rust-to-JavaScript WebAssembly binding generator."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.2.130", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.2.130", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2018-03-06"}]}
 fit:
   use_when:
     - statement: "You compile Rust to WebAssembly and need generated JavaScript bindings for types, functions, and DOM interop."
@@ -49,6 +49,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:wasm-bindgen: links.documentation (source: https://crates.io/api/v1/crates/wasm-bindgen).'
     source_url: https://crates.io/api/v1/crates/wasm-bindgen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:wasm-bindgen: versions.tracked_majors (source: https://crates.io/api/v1/crates/wasm-bindgen/versions).'
+    source_url: https://crates.io/api/v1/crates/wasm-bindgen/versions
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

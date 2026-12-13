@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "nitropack", github_repo: "nitrojs/nitro-v2"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://v2.nitro.build/
   repository: "https://github.com/nitrojs/nitro-v2"
   changelog: null
   pricing: null
@@ -37,7 +37,71 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:rollup-plugin-commonjs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:citty
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:consola
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:crossws
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:dot-prop
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:esbuild
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:escape-string-regexp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:globby
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:magic-string
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:ofetch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:rollup
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:rollup-plugin-visualizer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:serve-static
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:unenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists nitropack version 2.14.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/nitropack", "source_tier": "tier2_registry_advisory", "version_scope": "2.14.0", "observed_at": "2026-12-12"}
@@ -45,6 +109,102 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:nitropack: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/nitrojs/nitro-v2).'
     source_url: https://github.com/nitrojs/nitro-v2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:rollup-plugin-commonjs for tech:nitropack: npm registry dependencies of nitropack@2.14.0: @rollup/plugin-commonjs ^29.0.3 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:nitropack: npm registry dependencies of nitropack@2.14.0: chokidar ^5.0.0 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:citty for tech:nitropack: npm registry dependencies of nitropack@2.14.0: citty ^0.2.2 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:consola for tech:nitropack: npm registry dependencies of nitropack@2.14.0: consola ^3.4.2 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:crossws for tech:nitropack: npm registry dependencies of nitropack@2.14.0: crossws ^0.3.5 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:dot-prop for tech:nitropack: npm registry dependencies of nitropack@2.14.0: dot-prop ^10.2.0 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:esbuild for tech:nitropack: npm registry dependencies of nitropack@2.14.0: esbuild ^0.28.2 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:escape-string-regexp for tech:nitropack: npm registry dependencies of nitropack@2.14.0: escape-string-regexp ^5.0.0 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:globby for tech:nitropack: npm registry dependencies of nitropack@2.14.0: globby ^16.2.4 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:nitropack: npm registry dependencies of nitropack@2.14.0: magic-string ^1.4.5 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:ofetch for tech:nitropack: npm registry dependencies of nitropack@2.14.0: ofetch ^1.5.1 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:rollup for tech:nitropack: npm registry dependencies of nitropack@2.14.0: rollup ^4.68.8 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:rollup-plugin-visualizer for tech:nitropack: npm registry dependencies of nitropack@2.14.0: rollup-plugin-visualizer ^7.1.3 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:nitropack: npm registry dependencies of nitropack@2.14.0: semver ^7.8.6 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:serve-static for tech:nitropack: npm registry dependencies of nitropack@2.14.0: serve-static ^2.2.1 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:unenv for tech:nitropack: npm registry dependencies of nitropack@2.14.0: unenv 2.0.0-rc.24 (source: https://registry.npmjs.org/nitropack).'
+    source_url: https://registry.npmjs.org/nitropack
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

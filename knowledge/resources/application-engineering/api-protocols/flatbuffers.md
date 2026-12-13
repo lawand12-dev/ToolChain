@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "flatbuffers", github_repo: "google/flatbuffers"}
 links:
   official_site: "https://google.github.io/flatbuffers/"
-  documentation: null
+  documentation: https://flatbuffers.dev/
   repository: "https://github.com/google/flatbuffers"
   changelog: null
   pricing: null
@@ -54,6 +54,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:flatbuffers: maintainer.name, maintainer.type (source: https://pypi.org/pypi/flatbuffers/json).'
     source_url: https://pypi.org/pypi/flatbuffers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:flatbuffers: links.documentation (source: https://github.com/google/flatbuffers).'
+    source_url: https://github.com/google/flatbuffers
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

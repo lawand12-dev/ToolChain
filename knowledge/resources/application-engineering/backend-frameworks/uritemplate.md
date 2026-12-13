@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "uritemplate", github_repo: "python-hyper/uritemplate"}
 links:
   official_site: "https://uritemplate.readthedocs.org"
-  documentation: null
+  documentation: https://uritemplate.readthedocs.io/en/latest/
   repository: "https://github.com/python-hyper/uritemplate"
   changelog: null
   pricing: null
@@ -53,6 +53,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:uritemplate: versions.tracked_majors, license.spdx, maintainer.name, maintainer.type (source: https://pypi.org/pypi/uritemplate/json).'
     source_url: https://pypi.org/pypi/uritemplate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:uritemplate: links.documentation (source: https://github.com/python-hyper/uritemplate).'
+    source_url: https://github.com/python-hyper/uritemplate
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

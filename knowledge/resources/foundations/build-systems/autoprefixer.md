@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "autoprefixer", github_repo: "postcss/autoprefixer"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://twitter.com/autoprefixer
   repository: "https://github.com/postcss/autoprefixer"
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:picocolors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists autoprefixer version 10.7.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/autoprefixer", "source_tier": "tier2_registry_advisory", "version_scope": "10.7.1", "observed_at": "2026-12-12"}
@@ -46,6 +50,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:autoprefixer: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/postcss/autoprefixer).'
     source_url: https://github.com/postcss/autoprefixer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:picocolors for tech:autoprefixer: npm registry dependencies of autoprefixer@10.7.1: picocolors ^1.1.1 (source: https://registry.npmjs.org/autoprefixer).'
+    source_url: https://registry.npmjs.org/autoprefixer
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

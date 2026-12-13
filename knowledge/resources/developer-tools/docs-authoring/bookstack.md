@@ -17,7 +17,7 @@ external_ids:
   github_repo: "BookStackApp/BookStack"
 links:
   official_site: "https://www.bookstackapp.com/"
-  documentation: null
+  documentation: https://codeberg.org/bookstack/bookstack
   repository: "https://github.com/BookStackApp/BookStack"
 license:
   spdx: "MIT"
@@ -59,6 +59,12 @@ evidence:
   - {id: "ev-001", claim: "The official BookStackApp/BookStack repository publishes BookStack under the MIT licence as a self-hosted wiki platform.", source_url: "https://github.com/BookStackApp/BookStack", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official BookStack site documents its books, chapters, and pages model, permissions, and self-hosting requirements.", source_url: "https://www.bookstackapp.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms BookStackApp/BookStack latest stable version 26.12 (accessed 2026-12-12).","source_url":"https://github.com/BookStackApp/BookStack/releases/tag/v26.12","source_tier":"tier2_registry_advisory","version_scope":"26.12","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:bookstack: links.documentation (source: https://github.com/BookStackApp/BookStack).'
+    source_url: https://github.com/BookStackApp/BookStack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check bookstackapp.com before citing one."
   - "Self-hosting needs PHP, Composer, and MariaDB/MySQL operations; confirm supported versions for your upgrade path."

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@azure/functions", github_repo: "Azure/azure-functions-nodejs-library"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.npmjs.com/package/@azure/functions
   repository: "https://github.com/Azure/azure-functions-nodejs-library"
   changelog: null
   pricing: null
@@ -60,6 +60,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:cookie for tech:azure-functions: npm registry dependencies of @azure/functions@4.17.1: ^0.7.0 (source: https://registry.npmjs.org/%40azure%2Ffunctions).'
     source_url: https://registry.npmjs.org/%40azure%2Ffunctions
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:azure-functions: links.documentation (source: https://github.com/Azure/azure-functions-nodejs-library).'
+    source_url: https://github.com/Azure/azure-functions-nodejs-library
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -58,6 +58,14 @@ fit:
 relationships:
   - {target_id: tech:sqlalchemy, relation: works_with, status: conditional, conditions: "SQLModel builds directly on SQLAlchemy Core and ORM machinery, adding Pydantic-compatible model classes.", evidence_ids: ["ev-002"]}
   - {target_id: tech:fastapi, relation: works_with, status: conditional, conditions: "SQLModel is designed by the FastAPI author to share models between FastAPI endpoints and SQLAlchemy tables.", evidence_ids: ["ev-002"]}
+  - target_id: tech:sqlalchemy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -73,6 +81,18 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms fastapi/sqlmodel latest stable version 0.0.50 (accessed 2026-12-12).","source_url":"https://github.com/fastapi/sqlmodel/releases/tag/0.0.50","source_tier":"tier2_registry_advisory","version_scope":"0.0.50","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:sqlmodel: versions.tracked_majors (source: https://pypi.org/pypi/sqlmodel/json).'
+    source_url: https://pypi.org/pypi/sqlmodel/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:sqlmodel: PyPI requires_dist of sqlmodel@0.0.50: SQLAlchemy<2.2.0,>=2.0.14 (source: https://pypi.org/pypi/sqlmodel/json).'
+    source_url: https://pypi.org/pypi/sqlmodel/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:sqlmodel: PyPI requires_dist of sqlmodel@0.0.50: pydantic>=2.11.0 (source: https://pypi.org/pypi/sqlmodel/json).'
     source_url: https://pypi.org/pypi/sqlmodel/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -67,6 +67,14 @@ fit:
 relationships:
   - {target_id: tech:redis, relation: requires, status: conditional, conditions: "RQ jobs, queues, and registries are stored in Redis, so a reachable Redis instance is mandatory.", evidence_ids: ["ev-002"]}
   - {target_id: tech:celery, relation: alternative_to, status: conditional, conditions: "Both run Python background jobs; RQ keeps a minimal Redis-backed model while Celery adds routing, workflows, and multiple brokers.", evidence_ids: ["ev-002"]}
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:croniter
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -82,6 +90,18 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms rq/rq latest stable version 3.1 (accessed 2026-12-12).","source_url":"https://github.com/rq/rq/releases/tag/v3.1","source_tier":"tier2_registry_advisory","version_scope":"3.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:rq: versions.tracked_majors (source: https://pypi.org/pypi/rq/json).'
+    source_url: https://pypi.org/pypi/rq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:rq: PyPI requires_dist of rq@3.1.0: click>=5 (source: https://pypi.org/pypi/rq/json).'
+    source_url: https://pypi.org/pypi/rq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:rq: PyPI requires_dist of rq@3.1.0: croniter (source: https://pypi.org/pypi/rq/json).'
     source_url: https://pypi.org/pypi/rq/json
     source_tier: tier2_registry_advisory
     version_scope: null

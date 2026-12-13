@@ -48,6 +48,14 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "requires", status: "verified", conditions: "Authlib is a Python library installed with pip.", evidence_ids: ["ev-002"]}
   - {target_id: "resource:oauth-2-specification", relation: "works_with", status: "conditional", conditions: "Authlib implements OAuth 2.0 client and provider flows defined by the OAuth specifications.", evidence_ids: ["ev-002"]}
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:joserfc
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -59,6 +67,18 @@ evidence:
   - {id: "ev-002", claim: "Official Authlib documentation covers OAuth 1.0/2.0, OpenID Connect, JOSE, and framework integrations.", source_url: "https://docs.authlib.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms authlib latest stable version 1.9.11 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/authlib/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.11","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/authlib/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:authlib: PyPI requires_dist of authlib@1.9.11: cryptography>=45.0.1 (source: https://pypi.org/pypi/authlib/json).'
+    source_url: https://pypi.org/pypi/authlib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:joserfc for tech:authlib: PyPI requires_dist of authlib@1.9.11: joserfc>=1.6.8 (source: https://pypi.org/pypi/authlib/json).'
+    source_url: https://pypi.org/pypi/authlib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable authlib version was not pinned in this revision; check official Authlib releases."
   - "Exact integration package per framework was not pinned; check the framework guide you follow."

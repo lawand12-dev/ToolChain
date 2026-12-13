@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "5.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: null
+    - major: '3'
+      status: unknown
+      released_at: null
+    - major: '4'
+      status: unknown
+      released_at: null
+    - major: '5'
+      status: current
+      released_at: null
 fit:
   use_when:
     - statement: "A .NET codebase wants a mainstream unit-test framework with parameterized cases, fixtures, and extensible assertions."
@@ -96,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "5.0.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:nunit: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/nunit/index.json).'
+    source_url: https://api.nuget.org/v3-flatcontainer/nunit/index.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable NUnit version was not pinned in this entry; check NuGet/official releases before pinning."
   - "Exact adapter/package names vary by NUnit major; verify the pinned major's packages."

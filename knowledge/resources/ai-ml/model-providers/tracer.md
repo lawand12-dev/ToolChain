@@ -17,7 +17,7 @@ external_ids:
   github_repo: "adrida/tracer"
 links:
   official_site: "https://tracerml.ai"
-  documentation: null
+  documentation: https://app.tracerml.ai/docs
   repository: "https://github.com/adrida/tracer"
   changelog: null
   pricing: "https://tracerml.ai/research/pricing-capability"
@@ -60,7 +60,27 @@ fit:
   tradeoffs:
     - statement: "Open-weight, fine-tunable PII masking and published research systems, traded against research-stage hosted access with no pinned product pricing or API contract here."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:posthog
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:supabase
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:unsloth
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:archil
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:assistant-ui
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -92,6 +112,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:posthog for tech:tracer: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:supabase for tech:tracer: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:unsloth for tech:tracer: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:archil for tech:tracer: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship works_with tech:assistant-ui for tech:tracer: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: registry draft applied to tech:tracer: links.documentation (source: https://app.tracerml.ai/docs).'
+    source_url: https://app.tracerml.ai/docs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Hosted pricing/access terms for app.tracerml.ai models were not pinned here; the fetched pricing-capability page is a research paper, not a price list, so no tiers are recorded."
   - "License terms for individual open-weight model artifacts (e.g. PIIX-560m on Hugging Face) were not pinned here; the MIT finding covers the adrida/tracer repository."

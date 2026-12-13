@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "asgiref", github_repo: "django/asgiref"}
 links:
   official_site: "https://asgi.readthedocs.io/"
-  documentation: null
+  documentation: https://asgi.readthedocs.io/en/latest/
   repository: "https://github.com/django/asgiref"
   changelog: null
   pricing: null
@@ -43,7 +43,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists asgiref version 3.13.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/asgiref/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.13.0", "observed_at": "2026-12-12"}
@@ -54,6 +70,36 @@ evidence:
   - {"id":"ev-006","claim":"PyPI registry confirms asgiref module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/asgiref/json","source_tier":"tier2_registry_advisory","version_scope":"3.13.0","observed_at":"2026-12-12"}
   - id: ev-007
     claim: 'Staging draft evidence: registry draft applied to tech:asgiref: maintainer.name, maintainer.type (source: https://pypi.org/pypi/asgiref/json).'
+    source_url: https://pypi.org/pypi/asgiref/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:asgiref: links.documentation (source: https://github.com/django/asgiref).'
+    source_url: https://github.com/django/asgiref
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:asgiref: PyPI requires_dist of asgiref@3.13.0: packaging; extra == "tests" (source: https://pypi.org/pypi/asgiref/json).'
+    source_url: https://pypi.org/pypi/asgiref/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:asgiref: PyPI requires_dist of asgiref@3.13.0: pytest; extra == "tests" (source: https://pypi.org/pypi/asgiref/json).'
+    source_url: https://pypi.org/pypi/asgiref/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:asgiref: PyPI requires_dist of asgiref@3.13.0: pytest-asyncio; extra == "tests" (source: https://pypi.org/pypi/asgiref/json).'
+    source_url: https://pypi.org/pypi/asgiref/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:asgiref: PyPI requires_dist of asgiref@3.13.0: mypy>=1.14.0; extra == "mypy" (source: https://pypi.org/pypi/asgiref/json).'
     source_url: https://pypi.org/pypi/asgiref/json
     source_tier: tier2_registry_advisory
     version_scope: null

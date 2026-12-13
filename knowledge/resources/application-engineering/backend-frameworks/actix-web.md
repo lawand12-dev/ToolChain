@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "4.22.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-10-23"
+    - major: '1'
+      status: unknown
+      released_at: "2019-06-05"
+    - major: '2'
+      status: unknown
+      released_at: "2019-12-25"
+    - major: '3'
+      status: unknown
+      released_at: "2020-09-11"
+    - major: '4'
+      status: current
+      released_at: "2022-02-25"
 fit:
   use_when:
     - {statement: "You are building high-throughput Rust HTTP or WebSocket services and want Actix extractors with mature middleware.", evidence_ids: ["ev-002"]}
@@ -58,6 +73,12 @@ evidence:
   - {id: "ev-001", claim: "Actix Web is distributed under MIT OR Apache-2.0 terms in the actix/actix-web repository on GitHub.", source_url: "https://github.com/actix/actix-web/blob/master/LICENSE-APACHE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Actix Web documentation (docs.rs) describes extractors, handlers, middleware, and server configuration.", source_url: "https://docs.rs/actix-web", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 4.22.0 confirmed via crates.io actix-web crate page: 'pkg:cargo/actix-web@4.22.0', actix-web = \"4.22.0\", docs.rs/actix-web/4.22.0. (accessed 2026-12-12).", "source_url": "https://crates.io/crates/actix-web", "source_tier": "tier1_official_primary", "version_scope": "4.22.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:actix-web: versions.tracked_majors (source: https://crates.io/api/v1/crates/actix-web/versions).'
+    source_url: https://crates.io/api/v1/crates/actix-web/versions
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Actix Web releases."
 spec:

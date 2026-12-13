@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "DendroPy", github_repo: "jeetsukumaran/DendroPy"}
 links:
   official_site: "https://jeetsukumaran.github.io/DendroPy/"
-  documentation: null
+  documentation: https://pypi.org/project/DendroPy/.
   repository: "https://github.com/jeetsukumaran/DendroPy"
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists DendroPy version 5.1.3 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/DendroPy/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.1.3", "observed_at": "2026-12-12"}
@@ -45,6 +49,18 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms DendroPy module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/DendroPy/json","source_tier":"tier2_registry_advisory","version_scope":"5.1.3","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:dendropy: maintainer.name, maintainer.type (source: https://pypi.org/pypi/DendroPy/json).'
+    source_url: https://pypi.org/pypi/DendroPy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:dendropy: links.documentation (source: https://github.com/jeetsukumaran/DendroPy).'
+    source_url: https://github.com/jeetsukumaran/DendroPy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:dendropy: PyPI requires_dist of DendroPy@5.1.3: setuptools (source: https://pypi.org/pypi/DendroPy/json).'
     source_url: https://pypi.org/pypi/DendroPy/json
     source_tier: tier2_registry_advisory
     version_scope: null

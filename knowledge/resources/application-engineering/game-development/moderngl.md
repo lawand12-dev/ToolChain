@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "moderngl", github_repo: "moderngl/moderngl"}
 links:
   official_site: "https://moderngl.readthedocs.io/"
-  documentation: null
+  documentation: https://moderngl.readthedocs.io/en/latest/
   repository: "https://github.com/moderngl/moderngl"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:moderngl: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/moderngl/json).'
     source_url: https://pypi.org/pypi/moderngl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:moderngl: links.documentation (source: https://github.com/moderngl/moderngl).'
+    source_url: https://github.com/moderngl/moderngl
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

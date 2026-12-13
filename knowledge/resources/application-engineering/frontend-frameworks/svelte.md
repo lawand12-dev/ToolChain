@@ -89,6 +89,22 @@ relationships:
     conditions: "Svelte components are developed and built through the Svelte Vite plugin (and SvelteKit on Vite) in standard Vite toolchains."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:acorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-003"]
+  - target_id: tech:clsx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:devalue
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:magic-string
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -108,6 +124,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "5.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship requires tech:acorn for tech:svelte: npm registry dependencies of svelte@5.61.0: acorn ^8.18.0 (source: https://registry.npmjs.org/svelte).'
+    source_url: https://registry.npmjs.org/svelte
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:svelte: npm registry dependencies of svelte@5.61.0: clsx ^2.1.1 (source: https://registry.npmjs.org/svelte).'
+    source_url: https://registry.npmjs.org/svelte
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:devalue for tech:svelte: npm registry dependencies of svelte@5.61.0: devalue ^6.0.4 (source: https://registry.npmjs.org/svelte).'
+    source_url: https://registry.npmjs.org/svelte
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:svelte: npm registry dependencies of svelte@5.61.0: magic-string ^0.30.11 (source: https://registry.npmjs.org/svelte).'
+    source_url: https://registry.npmjs.org/svelte
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Svelte 4-to-5 migration surface for legacy stores and actions is project-specific; audit $: reactive statements and stores before upgrading majors."
 spec:

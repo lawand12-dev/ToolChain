@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:platformdirs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:wheel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists griffelib version 2.4.1 under license ISC (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/griffelib/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.1", "observed_at": "2026-12-12"}
@@ -52,6 +60,18 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:griffelib: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/mkdocstrings/griffe).'
     source_url: https://github.com/mkdocstrings/griffe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:platformdirs for tech:griffelib: PyPI requires_dist of griffelib@2.4.1: platformdirs>=4.2; extra == "pypi" (source: https://pypi.org/pypi/griffelib/json).'
+    source_url: https://pypi.org/pypi/griffelib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:griffelib: PyPI requires_dist of griffelib@2.4.1: wheel>=0.42; extra == "pypi" (source: https://pypi.org/pypi/griffelib/json).'
+    source_url: https://pypi.org/pypi/griffelib/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

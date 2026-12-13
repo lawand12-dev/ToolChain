@@ -61,6 +61,42 @@ fit:
 relationships:
   - {"target_id": "tech:scikit-learn", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Tabular booster alternative exposing a scikit-learn-compatible estimator API.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:numpy", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "LightGBM consumes numpy arrays/DataFrames prepared in the sklearn/numpy stack.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:narwhals
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:dask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:polars
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -72,6 +108,60 @@ evidence:
   - {"id": "ev-002", "claim": "LightGBM documentation covers training parameters, categorical features, and validation.", "source_url": "https://lightgbm.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms lightgbm latest stable version 4.7.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lightgbm/json","source_tier":"tier2_registry_advisory","version_scope":"4.7.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/lightgbm/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:narwhals for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: narwhals>=1.15 (source: https://pypi.org/pypi/lightgbm/json).'
+    source_url: https://pypi.org/pypi/lightgbm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: numpy>=1.21.3 (source: https://pypi.org/pypi/lightgbm/json).'
+    source_url: https://pypi.org/pypi/lightgbm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: scipy (source: https://pypi.org/pypi/lightgbm/json).'
+    source_url: https://pypi.org/pypi/lightgbm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: pyarrow>=16.0.0; extra == "arrow" (source: https://pypi.org/pypi/lightgbm/json).'
+    source_url: https://pypi.org/pypi/lightgbm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:dask for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: dask[array,dataframe,distributed]>=2.0.0; extra == "dask" (source: https://pypi.org/pypi/lightgbm/json).'
+    source_url: https://pypi.org/pypi/lightgbm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: pandas>=1.3.4; extra == "dask" (source: https://pypi.org/pypi/lightgbm/json).'
+    source_url: https://pypi.org/pypi/lightgbm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: matplotlib; extra == "plotting" (source: https://pypi.org/pypi/lightgbm/json).'
+    source_url: https://pypi.org/pypi/lightgbm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:polars for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: polars>=1.0.0; extra == "polars" (source: https://pypi.org/pypi/lightgbm/json).'
+    source_url: https://pypi.org/pypi/lightgbm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: scikit-learn>=1.0.2; extra == "scikit-learn" (source: https://pypi.org/pypi/lightgbm/json).'
+    source_url: https://pypi.org/pypi/lightgbm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "GPU/device builds and distributed training modes vary by wheel; pin lightgbm, driver, and data-loading settings together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

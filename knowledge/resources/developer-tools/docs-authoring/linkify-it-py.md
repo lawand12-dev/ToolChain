@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists linkify-it-py version 2.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/linkify-it-py/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
@@ -45,6 +65,36 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms linkify-it-py module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/linkify-it-py/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:linkify-it-py: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/linkify-it-py/json).'
+    source_url: https://pypi.org/pypi/linkify-it-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:linkify-it-py: PyPI requires_dist of linkify-it-py@2.2.1: pytest; extra == "test" (source: https://pypi.org/pypi/linkify-it-py/json).'
+    source_url: https://pypi.org/pypi/linkify-it-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:linkify-it-py: PyPI requires_dist of linkify-it-py@2.2.1: coverage; extra == "test" (source: https://pypi.org/pypi/linkify-it-py/json).'
+    source_url: https://pypi.org/pypi/linkify-it-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:linkify-it-py: PyPI requires_dist of linkify-it-py@2.2.1: pytest-cov; extra == "test" (source: https://pypi.org/pypi/linkify-it-py/json).'
+    source_url: https://pypi.org/pypi/linkify-it-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:linkify-it-py: PyPI requires_dist of linkify-it-py@2.2.1: pytest-timeout; extra == "test" (source: https://pypi.org/pypi/linkify-it-py/json).'
+    source_url: https://pypi.org/pypi/linkify-it-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:linkify-it-py: PyPI requires_dist of linkify-it-py@2.2.1: sphinx; extra == "doc" (source: https://pypi.org/pypi/linkify-it-py/json).'
     source_url: https://pypi.org/pypi/linkify-it-py/json
     source_tier: tier2_registry_advisory
     version_scope: null

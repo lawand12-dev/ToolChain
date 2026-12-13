@@ -37,7 +37,87 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:celery
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:fastmcp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:jax
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:langchain
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:numba
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:polars
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:rich-click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:sqlalchemy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:tox
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:xarray
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists beartype version 0.23.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/beartype/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.23.1", "observed_at": "2026-12-12"}
@@ -52,6 +132,126 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:beartype: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/beartype/beartype).'
     source_url: https://github.com/beartype/beartype
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:celery for tech:beartype: PyPI requires_dist of beartype@0.23.1: celery; extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:beartype: PyPI requires_dist of beartype@0.23.1: click; extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:beartype: PyPI requires_dist of beartype@0.23.1: coverage>=5.5; extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:fastmcp for tech:beartype: PyPI requires_dist of beartype@0.23.1: fastmcp>=4.0.0; python_version < "3.16.0" and extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:jax for tech:beartype: PyPI requires_dist of beartype@0.23.1: jax[cpu]; (sys_platform == "linux" and python_version < "3.15.0") and extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:langchain for tech:beartype: PyPI requires_dist of beartype: langchain (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:beartype: PyPI requires_dist of beartype@0.23.1: mypy>=0.800; platform_python_implementation != "PyPy" and extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:numba for tech:beartype: PyPI requires_dist of beartype@0.23.1: numba; python_version < "3.15.0" and extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:beartype: PyPI requires_dist of beartype: numpy (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:polars for tech:beartype: PyPI requires_dist of beartype@0.23.1: polars; python_version < "3.15.0" and extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:beartype: PyPI requires_dist of beartype@0.23.1: pygments; extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:beartype: PyPI requires_dist of beartype@0.23.1: pytest>=6.2.0; extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:rich-click for tech:beartype: PyPI requires_dist of beartype@0.23.1: rich-click; extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:beartype: PyPI requires_dist of beartype@0.23.1: setuptools; extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:beartype: PyPI requires_dist of beartype@0.23.1: sphinx<6.0.0,>=4.2.0; extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:beartype: PyPI requires_dist of beartype@0.23.1: sqlalchemy[asyncio]; extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:beartype: PyPI requires_dist of beartype@0.23.1: torch; (sys_platform == "linux" and python_version < "3.15.0") and extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:tox for tech:beartype: PyPI requires_dist of beartype@0.23.1: tox>=3.20.1; extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:typer for tech:beartype: PyPI requires_dist of beartype@0.23.1: typer; extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:beartype: PyPI requires_dist of beartype@0.23.1: xarray; python_version < "3.15.0" and extra == "dev" (source: https://pypi.org/pypi/beartype/json).'
+    source_url: https://pypi.org/pypi/beartype/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

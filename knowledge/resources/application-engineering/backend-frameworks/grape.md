@@ -33,9 +33,24 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 4.1.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2010-11-13"
+    - major: '1'
+      status: unknown
+      released_at: "2017-07-03"
+    - major: '2'
+      status: unknown
+      released_at: "2023-11-11"
+    - major: '3'
+      status: unknown
+      released_at: "2025-11-15"
+    - major: '4'
+      status: current
+      released_at: "2026-09-07"
 fit:
   use_when:
     - {statement: "You build a REST-like Ruby API and want a DSL for routing, declared params, validation, versioning, and content negotiation.", evidence_ids: ["ev-002"]}
@@ -58,6 +73,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Grape is distributed under the MIT License in the ruby-grape/grape repository.", source_url: "https://github.com/ruby-grape/grape", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ruby Grape site presents Grape as a REST-like API framework for Ruby building Rack applications, with routing, parameter validation, versioning, and content negotiation.", source_url: "https://www.ruby-grape.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:grape: versions.tracked_majors, versions.latest_stable (source: https://rubygems.org/api/v1/versions/grape.json).'
+    source_url: https://rubygems.org/api/v1/versions/grape.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Grape version for a new application was not pinned in this revision; check the official Grape releases and minimum Ruby."
   - "Exact compatible Rack and host-framework (for example Rails) versions for the adopted Grape line were not pinned in this revision."

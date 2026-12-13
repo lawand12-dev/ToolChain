@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "python-multipart", github_repo: "Kludex/python-multipart"}
 links:
   official_site: "https://kludex.github.io/python-multipart/"
-  documentation: null
+  documentation: https://multipart.fastapiexpert.com/
   repository: "https://github.com/Kludex/python-multipart"
   changelog: null
   pricing: null

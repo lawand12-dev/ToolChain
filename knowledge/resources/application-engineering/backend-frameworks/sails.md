@@ -48,6 +48,54 @@ fit:
 relationships:
   - {target_id: "tech:express", relation: "works_with", status: "conditional", conditions: "Sails.js runs on Express HTTP handling under its framework layer.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nestjs", relation: "alternative_to", status: "conditional", conditions: "NestJS is a TypeScript-first Node.js framework alternative to Sails conventional MVC.", evidence_ids: ["ev-002"]}
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:compression
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:cookie-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:ejs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:express-session
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:minimist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:path-to-regexp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:serve-static
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +107,78 @@ evidence:
   - {id: "ev-002", claim: "Official Sails.js documentation covers MVC structure, Waterline models, routes, policies, and automatic API endpoints.", source_url: "https://sailsjs.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms sails latest stable version 1.5.18 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/sails","source_tier":"tier2_registry_advisory","version_scope":"1.5.18","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/sails", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:sails: npm registry dependencies of sails@1.5.18: chalk 2.3.0 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:sails: npm registry dependencies of sails@1.5.18: commander 2.11.0 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:compression for tech:sails: npm registry dependencies of sails@1.5.18: compression 1.8.1 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:sails: npm registry dependencies of sails@1.5.18: cookie 0.7.2 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:cookie-parser for tech:sails: npm registry dependencies of sails@1.5.18: cookie-parser 1.4.7 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:ejs for tech:sails: npm registry dependencies of sails@1.5.18: ejs 3.1.10 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:express-session for tech:sails: npm registry dependencies of sails@1.5.18: express-session 1.18.2 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:glob for tech:sails: npm registry dependencies of sails@1.5.18: glob 7.1.2 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:sails: npm registry dependencies of sails@1.5.18: minimist 1.2.6 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:path-to-regexp for tech:sails: npm registry dependencies of sails@1.5.18: path-to-regexp 1.9.0 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:sails: npm registry dependencies of sails@1.5.18: semver 7.5.2 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:serve-static for tech:sails: npm registry dependencies of sails@1.5.18: serve-static 1.16.2 (source: https://registry.npmjs.org/sails).'
+    source_url: https://registry.npmjs.org/sails
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Sails.js releases."
 spec:

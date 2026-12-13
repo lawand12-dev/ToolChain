@@ -46,7 +46,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.9.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: null
+    - major: '2'
+      status: current
+      released_at: null
 fit:
   use_when:
     - statement: "A .NET codebase wants a mainstream unit-test framework with theories, class fixtures, and parallel test execution."
@@ -90,6 +96,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "2.9.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:xunit: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/xunit/index.json).'
+    source_url: https://api.nuget.org/v3-flatcontainer/xunit/index.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable xUnit.net version was not pinned in this entry; check official releases before pinning in CI."
   - "Whether to adopt xUnit v2 packages or the v3 package line needs a per-project migration check."

@@ -71,7 +71,23 @@ fit:
   tradeoffs:
     - statement: "Concurrent managed browser fleets with included actions/CAPTCHA solves and non-expiring credit, traded against credit burn on browser time ($0.03/h) plus proxy/egress GB rates."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:agent-relay
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:agentmail
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:agentweb
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:antinuous
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -97,6 +113,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship works_with tech:agent-relay for tech:tilion: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
+    source_url: https://toolchain.run/collections#yc-agent-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:agentmail for tech:tilion: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
+    source_url: https://toolchain.run/collections#yc-agent-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:agentweb for tech:tilion: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
+    source_url: https://toolchain.run/collections#yc-agent-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:antinuous for tech:tilion: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
+    source_url: https://toolchain.run/collections#yc-agent-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact browser-control API/SDK surface (CDP, Playwright, proprietary) was not pinned here; check official docs before building fleets on it."
   - "Hosted service license identifier recorded as unknown per record policy."

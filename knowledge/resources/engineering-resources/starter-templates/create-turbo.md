@@ -96,6 +96,22 @@ relationships:
     conditions: "Both scaffold JS/TS projects from official CLIs; create-next-app makes a single Next.js app, create-turbo makes a Turborepo monorepo."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:picocolors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "static_reference"
   osv_ecosystem: "npm"
@@ -127,6 +143,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.11.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:commander for resource:create-turbo: npm registry dependencies of create-turbo@2.11.14: commander 11.0.0 (source: https://registry.npmjs.org/create-turbo).'
+    source_url: https://registry.npmjs.org/create-turbo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for resource:create-turbo: npm registry dependencies of create-turbo@2.11.14: fs-extra 11.1.1 (source: https://registry.npmjs.org/create-turbo).'
+    source_url: https://registry.npmjs.org/create-turbo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:picocolors for resource:create-turbo: npm registry dependencies of create-turbo@2.11.14: picocolors 1.0.1 (source: https://registry.npmjs.org/create-turbo).'
+    source_url: https://registry.npmjs.org/create-turbo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:semver for resource:create-turbo: npm registry dependencies of create-turbo@2.11.14: semver 7.7.3 (source: https://registry.npmjs.org/create-turbo).'
+    source_url: https://registry.npmjs.org/create-turbo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact bundled example templates and default app choices for 2.11.14 should be taken from the generated tree of a trial scaffold before standardizing team templates."
 spec:

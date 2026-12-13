@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "textlint", github_repo: "textlint/textlint"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://textlint.org
   repository: "https://github.com/textlint/textlint"
   changelog: null
   pricing: null
@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:modelcontextprotocol-server
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists textlint version 16.1.4 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/textlint", "source_tier": "tier2_registry_advisory", "version_scope": "16.1.4", "observed_at": "2026-12-12"}
@@ -45,6 +61,30 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:textlint: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/textlint/textlint).'
     source_url: https://github.com/textlint/textlint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-server for tech:textlint: npm registry dependencies of textlint@16.1.4: @modelcontextprotocol/server ^2.4.0 (source: https://registry.npmjs.org/textlint).'
+    source_url: https://registry.npmjs.org/textlint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:textlint: npm registry dependencies of textlint@16.1.4: debug ^4.4.3 (source: https://registry.npmjs.org/textlint).'
+    source_url: https://registry.npmjs.org/textlint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:glob for tech:textlint: npm registry dependencies of textlint@16.1.4: glob ^13.0.7 (source: https://registry.npmjs.org/textlint).'
+    source_url: https://registry.npmjs.org/textlint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:zod for tech:textlint: npm registry dependencies of textlint@16.1.4: zod ^4.6.7 (source: https://registry.npmjs.org/textlint).'
+    source_url: https://registry.npmjs.org/textlint
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

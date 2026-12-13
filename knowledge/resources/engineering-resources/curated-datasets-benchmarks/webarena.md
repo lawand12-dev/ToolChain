@@ -18,7 +18,7 @@ external_ids:
   context7_id: "/web-arena-x/webarena"
 links:
   official_site: null
-  documentation: null
+  documentation: https://webarena.dev
   repository: "https://github.com/web-arena-x/webarena"
   changelog: "https://github.com/web-arena-x/webarena/releases"
   security_advisories: null
@@ -119,6 +119,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.2.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:webarena: links.documentation (source: https://github.com/web-arena-x/webarena).'
+    source_url: https://github.com/web-arena-x/webarena
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Replica-site Docker image versions must match the benchmark release you run; take image tags from the v0.2.0 release notes/installation docs."
 spec:

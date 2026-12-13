@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "ormsgpack", github_repo: "ormsgpack/ormsgpack"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://ormsgpack.readthedocs.io
   repository: "https://github.com/ormsgpack/ormsgpack"
   changelog: null
   pricing: null

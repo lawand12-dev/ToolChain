@@ -64,6 +64,30 @@ relationships:
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "TorchServe packages and serves PyTorch models with its model-archiver toolchain.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:text-generation-inference", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "General PyTorch model serving instead of TGI's LLM-specific production server.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:triton", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "PyTorch-centric serving alternative to the multi-framework Triton Inference Server.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:wheel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:onnx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "PyPI"
@@ -76,6 +100,42 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms torchserve latest stable version 0.12.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/torchserve/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:torchserve: versions.tracked_majors (source: https://pypi.org/pypi/torchserve/json).'
+    source_url: https://pypi.org/pypi/torchserve/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: Pillow (source: https://pypi.org/pypi/torchserve/json).'
+    source_url: https://pypi.org/pypi/torchserve/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: psutil (source: https://pypi.org/pypi/torchserve/json).'
+    source_url: https://pypi.org/pypi/torchserve/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: packaging (source: https://pypi.org/pypi/torchserve/json).'
+    source_url: https://pypi.org/pypi/torchserve/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: wheel (source: https://pypi.org/pypi/torchserve/json).'
+    source_url: https://pypi.org/pypi/torchserve/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: numpy; extra == "onnx" (source: https://pypi.org/pypi/torchserve/json).'
+    source_url: https://pypi.org/pypi/torchserve/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: onnx; extra == "onnx" (source: https://pypi.org/pypi/torchserve/json).'
     source_url: https://pypi.org/pypi/torchserve/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -60,6 +60,106 @@ fit:
 relationships:
   - {"target_id": "tech:promptfoo", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "NeMo Guardrails enforces runtime dialog/input/output rails; Promptfoo evaluates and red-teams offline/CI.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:langchain", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "NeMo Guardrails integrates with LangChain-based LLM applications as the rails layer.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:aiohttp-retry
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:onnx-runtime
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:jsonschema
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:lark
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:prompt-toolkit
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:streamlit
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:tornado
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:openai-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:aiofiles
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:uvicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:watchdog
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:prometheus-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:nest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -71,6 +171,156 @@ evidence:
   - {"id": "ev-002", "claim": "NeMo Guardrails releases page lists versioned toolkit releases for LLM guardrail runtimes.", "source_url": "https://github.com/NVIDIA/NeMo-Guardrails/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms nemoguardrails latest stable version 0.25.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nemoguardrails/json","source_tier":"tier2_registry_advisory","version_scope":"0.25.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/nemoguardrails/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: aiohttp>=3.14.4 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp-retry for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: aiohttp-retry>=2.9.0 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: onnxruntime>=1.17.0 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: httpx>=0.24.1 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: jinja2>=3.1.6 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: jsonschema<5.0.0,>=4.26.0 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:lark for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: lark>=1.1.7 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: numpy>=1.21; python_full_version < "3.12" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:prompt-toolkit for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: prompt-toolkit>=3.0 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: protobuf>=5.29.5 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: pydantic<3.0,>=2.5 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: pyyaml>=6.0 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:rich for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: rich>=13.5.2 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:typer for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: typer>=0.8 (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: tqdm<5.0,>=4.65; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:streamlit for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: streamlit<2.0.0,>=1.37.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:tornado for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: tornado>=6.6; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: pandas<3.0.0,>=1.4.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: openai<3.0.0,>=1.0.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:aiofiles for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: aiofiles>=24.1.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: fastapi>=0.103.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: uvicorn>=0.23; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:watchdog for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: watchdog>=3.0.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: prometheus-client<2.0.0,>=0.20.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:nest-asyncio for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: nest-asyncio>=1.5.6; extra == "nest-asyncio" (source: https://pypi.org/pypi/nemoguardrails/json).'
+    source_url: https://pypi.org/pypi/nemoguardrails/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact config/Colang APIs and supported LLM integrations change per release; pin nemoguardrails and test rail flows."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

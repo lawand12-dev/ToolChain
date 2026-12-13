@@ -58,6 +58,10 @@ relationships:
   - {target_id: tech:qdrant, relation: alternative_to, status: conditional, conditions: "Both perform HNSW-based vector search; hnswlib is an embeddable library while Qdrant is a full vector database server.", evidence_ids: ["ev-002"]}
   - {target_id: tech:milvus, relation: alternative_to, status: conditional, conditions: "Both index dense vectors for similarity search; hnswlib runs in-process while Milvus is a distributed vector database system.", evidence_ids: ["ev-002"]}
   - {target_id: tech:pgvector, relation: alternative_to, status: conditional, conditions: "Both build HNSW indexes; hnswlib is a standalone library while pgvector integrates HNSW inside PostgreSQL.", evidence_ids: ["ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -73,6 +77,12 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms nmslib/hnswlib latest stable version 0.9.0 (accessed 2026-12-12).","source_url":"https://github.com/nmslib/hnswlib/releases/tag/v0.9.0","source_tier":"tier2_registry_advisory","version_scope":"0.9.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:hnswlib: versions.tracked_majors (source: https://pypi.org/pypi/hnswlib/json).'
+    source_url: https://pypi.org/pypi/hnswlib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:hnswlib: PyPI requires_dist of hnswlib@0.8.0: numpy (source: https://pypi.org/pypi/hnswlib/json).'
     source_url: https://pypi.org/pypi/hnswlib/json
     source_tier: tier2_registry_advisory
     version_scope: null

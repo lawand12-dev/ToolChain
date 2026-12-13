@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:supports-color
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists nodemon version 3.1.14 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/nodemon", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.14", "observed_at": "2026-12-12"}
@@ -45,6 +65,36 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:nodemon: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/remy/nodemon).'
     source_url: https://github.com/remy/nodemon
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:nodemon: npm registry dependencies of nodemon@3.1.14: chokidar ^3.5.2 (source: https://registry.npmjs.org/nodemon).'
+    source_url: https://registry.npmjs.org/nodemon
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:nodemon: npm registry dependencies of nodemon@3.1.14: debug ^4 (source: https://registry.npmjs.org/nodemon).'
+    source_url: https://registry.npmjs.org/nodemon
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:nodemon: npm registry dependencies of nodemon@3.1.14: minimatch ^10.2.1 (source: https://registry.npmjs.org/nodemon).'
+    source_url: https://registry.npmjs.org/nodemon
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:nodemon: npm registry dependencies of nodemon@3.1.14: semver ^7.5.3 (source: https://registry.npmjs.org/nodemon).'
+    source_url: https://registry.npmjs.org/nodemon
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:nodemon: npm registry dependencies of nodemon@3.1.14: supports-color ^5.5.0 (source: https://registry.npmjs.org/nodemon).'
+    source_url: https://registry.npmjs.org/nodemon
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

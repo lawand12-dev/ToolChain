@@ -48,6 +48,86 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "requires", status: "verified", conditions: "ApostropheCMS applications run on Node.js with Express and a MongoDB-backed content store.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:strapi", relation: "alternative_to", status: "conditional", conditions: "Strapi is a headless API-first CMS; ApostropheCMS adds built-in page trees, rendering, and an editorial interface.", evidence_ids: ["ev-002"]}
+  - target_id: tech:babel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:opentelemetry-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:paralleldrive-cuid2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:ajv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:autoprefixer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:body-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:cheerio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:cookie-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:cors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:css-loader
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:cssnano
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:csv-parse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:dayjs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:dompurify
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:express
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:express-session
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:he
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -60,6 +140,126 @@ evidence:
   - {"id":"ev-003","claim":"npm registry confirms apostrophe latest stable version 4.34.1 and license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/apostrophe","source_tier":"tier2_registry_advisory","version_scope":"4.34.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: ApostropheCMS core is MIT licensed open-source software free for personal and commercial projects per official repository; Pro extensions/licensing are separate paid offerings. (accessed 2026-12-12).", "source_url": "https://github.com/apostrophecms/apostrophe", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/apostrophe", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:babel for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: @babel/core ^7.29.7 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: @opentelemetry/api ^1.9.1 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:paralleldrive-cuid2 for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: @paralleldrive/cuid2 ^3.3.0 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: ajv ^8.20.0 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:autoprefixer for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: autoprefixer ^10.5.4 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:body-parser for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: body-parser ^1.20.6 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:cheerio for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: cheerio ^1.2.0 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: chokidar ^3.6.0 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:cookie-parser for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: cookie-parser ^1.4.7 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:cors for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: cors ^2.8.6 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:css-loader for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: css-loader ^5.2.7 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:cssnano for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: cssnano ^7.1.9 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:csv-parse for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: csv-parse ^7.0.3 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:dayjs for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: dayjs ^1.11.23 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:dompurify for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: dompurify ^3.4.14 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:express for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: express ^4.22.2 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:express-session for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: express-session ^1.19.0 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: fs-extra ^7.0.1 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:glob for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: glob ^13.0.6 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:he for tech:apostrophe: npm registry dependencies of apostrophe@4.34.1: he ^1.2.0 (source: https://registry.npmjs.org/apostrophe).'
+    source_url: https://registry.npmjs.org/apostrophe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official ApostropheCMS releases."
   - "Current ApostropheCMS licence and commercial support terms were not verified in this revision."

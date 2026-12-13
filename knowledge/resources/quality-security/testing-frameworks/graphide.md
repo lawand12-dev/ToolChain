@@ -65,7 +65,27 @@ fit:
   tradeoffs:
     - statement: "Pay for quarter-size, scale to 4x, by-the-second billing with 5,000 free minutes, traded against GitHub-Actions-only workflows and benchmark-dependent speedups."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:acyclic-labs
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:agnost
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:autosana
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:cekura
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:confident-ai
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -91,6 +111,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship works_with tech:acyclic-labs for tech:graphide: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
+    source_url: https://toolchain.run/collections#yc-ai-quality-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:agnost for tech:graphide: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
+    source_url: https://toolchain.run/collections#yc-ai-quality-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:autosana for tech:graphide: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
+    source_url: https://toolchain.run/collections#yc-ai-quality-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:cekura for tech:graphide: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
+    source_url: https://toolchain.run/collections#yc-ai-quality-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:confident-ai for tech:graphide: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
+    source_url: https://toolchain.run/collections#yc-ai-quality-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Fixed Enterprise monthly prices are quote-based and were not pinned here."
   - "Benchmark speedups on the pricing page are Graphide-measured (22 repositories/migrations, Nov 2026 notes); reproduce on your own suite before switching runners."

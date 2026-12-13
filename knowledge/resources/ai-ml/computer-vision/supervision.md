@@ -63,6 +63,50 @@ fit:
 relationships:
   - {"target_id": "tech:ultralytics", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Supervision commonly consumes Ultralytics YOLO detection outputs in tracking pipelines.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:opencv", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Supervision annotators/dataset utilities operate on OpenCV-style frames and images.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:av
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:defusedxml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:rasterio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -75,6 +119,72 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms supervision latest stable version 0.33.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/supervision/json","source_tier":"tier2_registry_advisory","version_scope":"0.33.2","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:supervision: versions.tracked_majors (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:av for tech:supervision: PyPI requires_dist of supervision@0.33.3: av>=15.1 (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:defusedxml for tech:supervision: PyPI requires_dist of supervision@0.33.3: defusedxml>=0.7.1 (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:supervision: PyPI requires_dist of supervision@0.33.3: matplotlib>=3.6 (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:supervision: PyPI requires_dist of supervision@0.33.3: numpy>=1.21.2 (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:supervision: PyPI requires_dist of supervision@0.33.3: pillow>=10.4 (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:supervision: PyPI requires_dist of supervision@0.33.3: pyyaml>=5.3 (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:supervision: PyPI requires_dist of supervision@0.33.3: requests>=2.26 (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:supervision: PyPI requires_dist of supervision@0.33.3: scipy>=1.10 (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:supervision: PyPI requires_dist of supervision@0.33.3: tqdm>=4.62.3 (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:rasterio for tech:supervision: PyPI requires_dist of supervision@0.33.3: rasterio>=1.3; extra == "geotiff" (source: https://pypi.org/pypi/supervision/json).'
+    source_url: https://pypi.org/pypi/supervision/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:supervision: PyPI requires_dist of supervision@0.33.3: pandas>=2; extra == "metrics" (source: https://pypi.org/pypi/supervision/json).'
     source_url: https://pypi.org/pypi/supervision/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -58,6 +58,26 @@ fit:
     - {"statement": "Optimised for CPU tabular workloads; large-scale GPU/deep-learning training belongs to tensor frameworks.", "evidence_ids": ["ev-001"]}
 relationships:
   - {"target_id": "tech:mlflow", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "MLflow logs and registers scikit-learn models via its scikit-learn flavor.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:joblib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:narwhals
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:threadpoolctl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -70,6 +90,36 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms scikit-learn latest stable version 1.10.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/scikit-learn/json","source_tier":"tier2_registry_advisory","version_scope":"1.10.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scikit-learn/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scikit-learn/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:scikit-learn: PyPI requires_dist of scikit-learn@1.10.0: numpy>=1.26.3 (source: https://pypi.org/pypi/scikit-learn/json).'
+    source_url: https://pypi.org/pypi/scikit-learn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:scikit-learn: PyPI requires_dist of scikit-learn@1.10.0: scipy>=1.12.0 (source: https://pypi.org/pypi/scikit-learn/json).'
+    source_url: https://pypi.org/pypi/scikit-learn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:scikit-learn: PyPI requires_dist of scikit-learn@1.10.0: joblib>=1.4.0 (source: https://pypi.org/pypi/scikit-learn/json).'
+    source_url: https://pypi.org/pypi/scikit-learn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:narwhals for tech:scikit-learn: PyPI requires_dist of scikit-learn@1.10.0: narwhals>=2.0.1 (source: https://pypi.org/pypi/scikit-learn/json).'
+    source_url: https://pypi.org/pypi/scikit-learn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:threadpoolctl for tech:scikit-learn: PyPI requires_dist of scikit-learn@1.10.0: threadpoolctl>=3.5.0 (source: https://pypi.org/pypi/scikit-learn/json).'
+    source_url: https://pypi.org/pypi/scikit-learn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["No exact latest-stable version is asserted here; pin the scikit-learn wheel matched to your NumPy/SciPy/Python versions.", "Serialized pipelines are pickle-based; cross-version loading is not guaranteed — retrain or version artifacts explicitly."]
 spec:
   package_ecosystem: "PyPI"

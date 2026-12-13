@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "psutil", github_repo: "giampaolo/psutil"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://psutil.io
   repository: "https://github.com/giampaolo/psutil"
   changelog: null
   pricing: null
@@ -43,7 +43,55 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:wheel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:virtualenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists psutil version 7.2.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/psutil/json", "source_tier": "tier2_registry_advisory", "version_scope": "7.2.2", "observed_at": "2026-12-12"}
@@ -53,6 +101,84 @@ evidence:
   - {"id":"ev-005","claim":"PyPI registry confirms psutil module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/psutil/json","source_tier":"tier2_registry_advisory","version_scope":"7.2.2","observed_at":"2026-12-12"}
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:psutil: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:psutil: links.documentation (source: https://github.com/giampaolo/psutil).'
+    source_url: https://github.com/giampaolo/psutil
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:psutil: PyPI requires_dist of psutil@7.2.2: pytest; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:psutil: PyPI requires_dist of psutil@7.2.2: pytest-xdist; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:psutil: PyPI requires_dist of psutil@7.2.2: setuptools; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:psutil: PyPI requires_dist of psutil@7.2.2: wheel; (os_name == "nt" and implementation_name != "pypy") and extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:psutil: PyPI requires_dist of psutil@7.2.2: coverage; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:psutil: PyPI requires_dist of psutil@7.2.2: packaging; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:psutil: PyPI requires_dist of psutil@7.2.2: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:psutil: PyPI requires_dist of psutil@7.2.2: requests; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:psutil: PyPI requires_dist of psutil@7.2.2: ruff; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:psutil: PyPI requires_dist of psutil@7.2.2: sphinx; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:psutil: PyPI requires_dist of psutil@7.2.2: virtualenv; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
+    source_url: https://pypi.org/pypi/psutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:psutil: PyPI requires_dist of psutil@7.2.2: colorama; os_name == "nt" and extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
     source_url: https://pypi.org/pypi/psutil/json
     source_tier: tier2_registry_advisory
     version_scope: null

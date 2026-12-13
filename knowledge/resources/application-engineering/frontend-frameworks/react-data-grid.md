@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-data-grid", github_repo: "Comcast/react-data-grid"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://comcast.github.io/react-data-grid/
   repository: "https://github.com/Comcast/react-data-grid"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:react-data-grid: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-data-grid).'
     source_url: https://registry.npmjs.org/react-data-grid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-data-grid: links.documentation (source: https://github.com/Comcast/react-data-grid).'
+    source_url: https://github.com/Comcast/react-data-grid
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

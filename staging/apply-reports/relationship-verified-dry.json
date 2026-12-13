@@ -1,0 +1,2907 @@
+{
+  "mode": "dry-run",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/relationship-verified-short.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:rsync",
+      "path": "developer-tools/terminal-shells/rsync.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:curl",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:docker-compose",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:ffmpeg",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:imagemagick",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:kubectl",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#flagship-developer-tools",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#flagship-developer-tools",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#flagship-developer-tools",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#flagship-developer-tools",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#flagship-developer-tools",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "resource:cyclonedx-specification",
+      "path": "engineering-resources/open-standards-specs/cyclonedx-specification.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:github-actions",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-003"
+        },
+        {
+          "target_id": "tech:osv-scanner",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:sigstore",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:trivy",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:cosign",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://toolchain.run/collections#supply-chain-signing-and-sbom-gate",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#supply-chain-signing-and-sbom-gate",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#supply-chain-signing-and-sbom-gate",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#supply-chain-signing-and-sbom-gate",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#supply-chain-signing-and-sbom-gate",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:acyclic-labs",
+      "path": "ai-ml/ai-evaluation-observability/acyclic-labs.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:agnost",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:autosana",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:cekura",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:confident-ai",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:coval",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:agent-relay",
+      "path": "agent-ecosystem/agent-frameworks/agent-relay.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:agentmail",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:agentweb",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:antinuous",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:codag",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:agentweb",
+      "path": "agent-ecosystem/agent-browsers/agentweb.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:agent-relay",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:agentmail",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:antinuous",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:codag",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:boxes-dev",
+      "path": "agent-ecosystem/agent-sandboxes-evals/boxes-dev.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ardent",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:cactus-compute",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:dedalus-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:e2e",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:caution",
+      "path": "quality-security/appsec-scanning/caution.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:greptile",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:cubic",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:ellipsis",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:gitcafe",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:gitnexus",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:codag",
+      "path": "agent-ecosystem/agent-frameworks/codag.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:agent-relay",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:agentmail",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:agentweb",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:antinuous",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:current",
+      "path": "agent-ecosystem/agent-frameworks/current.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:agent-relay",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:agentmail",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:agentweb",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:antinuous",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:databuddy",
+      "path": "infrastructure-ops/observability-telemetry/databuddy.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:posthog",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:supabase",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:unsloth",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:archil",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:assistant-ui",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:expanse",
+      "path": "ai-ml/inference-engines/expanse.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ardent",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:boxes-dev",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cactus-compute",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:dedalus-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:flashdrive",
+      "path": "agent-ecosystem/agent-memory-context/flashdrive.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ardent",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:boxes-dev",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cactus-compute",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:dedalus-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:fluid",
+      "path": "agent-ecosystem/agent-sandboxes-evals/fluid.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ardent",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:boxes-dev",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cactus-compute",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:dedalus-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:gitcafe",
+      "path": "developer-tools/git-code-review/gitcafe.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:greptile",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:caution",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cubic",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ellipsis",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:gitnexus",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:graphide",
+      "path": "quality-security/testing-frameworks/graphide.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:acyclic-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:agnost",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:autosana",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:cekura",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:confident-ai",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:herdr",
+      "path": "developer-tools/terminal-shells/herdr.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:greptile",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:caution",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:cubic",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:ellipsis",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:gitcafe",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hoplite",
+      "path": "agent-ecosystem/agent-frameworks/hoplite.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:agent-relay",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:agentmail",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:agentweb",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:antinuous",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hue",
+      "path": "agent-ecosystem/agent-sandboxes-evals/hue.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ardent",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:boxes-dev",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cactus-compute",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:dedalus-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hyperprobe",
+      "path": "developer-tools/debugging-profiling/hyperprobe.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:greptile",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:caution",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cubic",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ellipsis",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:gitcafe",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:interfaze",
+      "path": "ai-ml/model-providers/interfaze.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:posthog",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:supabase",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:unsloth",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:archil",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:assistant-ui",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:isoquant",
+      "path": "ai-ml/inference-engines/isoquant.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ardent",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:boxes-dev",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cactus-compute",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:dedalus-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mirrors",
+      "path": "agent-ecosystem/agent-frameworks/mirrors.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:agent-relay",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:agentmail",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:agentweb",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:antinuous",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:nodus-compute",
+      "path": "ai-ml/mlops-deployment/nodus-compute.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ardent",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:boxes-dev",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cactus-compute",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:dedalus-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:obsessiondb",
+      "path": "data-systems/nosql-databases/obsessiondb.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:posthog",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:supabase",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:unsloth",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:archil",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:assistant-ui",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:onecli",
+      "path": "infrastructure-ops/secrets-config/onecli.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:posthog",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:supabase",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:unsloth",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:archil",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:assistant-ui",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:opencrawl",
+      "path": "agent-ecosystem/agent-frameworks/opencrawl.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:agent-relay",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:agentmail",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:agentweb",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:antinuous",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:openhack",
+      "path": "quality-security/appsec-scanning/openhack.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:greptile",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:caution",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cubic",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ellipsis",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:gitcafe",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:openssf-scorecard",
+      "path": "quality-security/supply-chain-security/openssf-scorecard.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:github-actions",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:osv-scanner",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:sigstore",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:trivy",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:cosign",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#supply-chain-signing-and-sbom-gate",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#supply-chain-signing-and-sbom-gate",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#supply-chain-signing-and-sbom-gate",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#supply-chain-signing-and-sbom-gate",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#supply-chain-signing-and-sbom-gate",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:papaya",
+      "path": "ai-ml/ai-evaluation-observability/papaya.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:acyclic-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:agnost",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:autosana",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:cekura",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:confident-ai",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:routerplus",
+      "path": "ai-ml/model-providers/routerplus.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:posthog",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:supabase",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:unsloth",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:archil",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:assistant-ui",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:rystic",
+      "path": "agent-ecosystem/agent-sandboxes-evals/rystic.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ardent",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:boxes-dev",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cactus-compute",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:dedalus-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:screenpipe",
+      "path": "agent-ecosystem/agent-memory-context/screenpipe.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ardent",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:boxes-dev",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:cactus-compute",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:dedalus-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:simulithic",
+      "path": "agent-ecosystem/agent-sandboxes-evals/simulithic.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ardent",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:boxes-dev",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cactus-compute",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:dedalus-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-runtime-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sparkles",
+      "path": "developer-tools/ides-editors/sparkles.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:greptile",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:caution",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cubic",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ellipsis",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:gitcafe",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:stacktrace",
+      "path": "ai-ml/ai-evaluation-observability/stacktrace.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:acyclic-labs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:agnost",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:autosana",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:cekura",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:confident-ai",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-ai-quality-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tilion",
+      "path": "agent-ecosystem/agent-browsers/tilion.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:agent-relay",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:agentmail",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:agentweb",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:antinuous",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-agent-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tolmo",
+      "path": "quality-security/appsec-scanning/tolmo.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:greptile",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:caution",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cubic",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ellipsis",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:gitcafe",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:traceforce",
+      "path": "quality-security/appsec-scanning/traceforce.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:greptile",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:caution",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cubic",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ellipsis",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:gitcafe",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tracer",
+      "path": "ai-ml/model-providers/tracer.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:posthog",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:supabase",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:unsloth",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:archil",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:assistant-ui",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://toolchain.run/collections#yc-infra-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vespin",
+      "path": "developer-tools/ides-editors/vespin.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:greptile",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:caution",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cubic",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ellipsis",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:gitcafe",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vorflux",
+      "path": "developer-tools/ides-editors/vorflux.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:greptile",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        },
+        {
+          "target_id": "tech:caution",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cubic",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:ellipsis",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:gitcafe",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-005",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://toolchain.run/collections#yc-developer-startups",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 41,
+    "applied_records": 41,
+    "applied_fields": 0,
+    "applied_edges": 187,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 0
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/pricing4-apply.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:braintrust",
+      "path": "ai-ml/ai-evaluation-observability/braintrust.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Starter",
+              "price_usd_month": 0,
+              "summary": "Free tier: 10 Braintrust credits, 1 GB processed data, 10k scores, 14-day data retention, unlimited users/projects/datasets/playgrounds/experiments; additional data/scores billed as used"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": 249,
+              "summary": "100 Braintrust credits, 5 GB processed data, 50k scores, 30-day data retention, custom charts, environments, priority support, RBAC; fixed fee plus overage for extra data/scores"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing: advanced data retention/export, RBAC, premium support, on-prem or hosted deployment for high-volume or privacy-sensitive workloads"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://www.braintrust.dev/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://www.braintrust.dev/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:greptile",
+      "path": "developer-tools/git-code-review/greptile.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Starter",
+              "price_usd_month": 0,
+              "summary": "Free tier: 1 active developer, 50 free credits per month, unlimited repositories"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": null,
+              "summary": "Unlimited developers/agents, prepaid shared credits at $1 per credit, no seat fees; unlimited repositories, learning & custom context, Knowledge Base MCP, cross-repo context, team analytics, integrations"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing: everything in Pro plus self-hosted deployment, SSO/SAML, role-based access, enterprise integrations, security/compliance reviews, dedicated Slack support, custom invoicing"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://greptile.com/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://greptile.com/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:helicone",
+      "path": "ai-ml/ai-evaluation-observability/helicone.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Hobby",
+              "price_usd_month": 0,
+              "summary": "Free tier: 10,000 requests/mo, 1 GB storage, 1 seat, 1 organization, 7-day retention, 10 logs/min ingestion"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": 79,
+              "summary": "$79/mo: unlimited seats, 1 organization, 10K free requests + usage-based thereafter, 1 GB free storage + usage-based, 1-month retention, 1,000 logs/min ingestion; 7-day free trial"
+            },
+            {
+              "name": "Team",
+              "price_usd_month": 799,
+              "summary": "$799/mo: unlimited seats, 5 organizations, 10K free requests + usage-based thereafter, 1 GB free storage + usage-based, 3-month retention, 15,000 logs/min ingestion; 7-day free trial"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing (contact sales): unlimited organizations, forever retention, 30,000 logs/min ingestion, 1,000 API calls/min"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://www.helicone.ai/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://www.helicone.ai/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 3,
+    "applied_records": 3,
+    "applied_fields": 3,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 3
+  }
+}

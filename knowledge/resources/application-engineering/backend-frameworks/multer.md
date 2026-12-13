@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "multer", github_repo: "expressjs/multer"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.npmjs.com/package/multer
   repository: "https://github.com/expressjs/multer"
   changelog: null
   pricing: null

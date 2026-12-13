@@ -1,0 +1,235 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/github-latest-filtered.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:d",
+      "path": "foundations/languages/d.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "2.114.0"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/dlang/dmd/releases/tag/v2.114.0",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/dlang/dmd/releases/tag/v2.114.0",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:elm",
+      "path": "foundations/languages/elm.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "0.19.3"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/elm/compiler/releases/tag/0.19.3",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/elm/compiler/releases/tag/0.19.3",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:glommio",
+      "path": "foundations/runtimes/glommio.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "0.7.0"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/DataDog/glommio/releases/tag/v0.7.0",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/DataDog/glommio/releases/tag/v0.7.0",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:gradle",
+      "path": "foundations/package-managers/gradle.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "9.9.4"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/gradle/gradle/releases/tag/v9.9.4",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/gradle/gradle/releases/tag/v9.9.4",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hermes",
+      "path": "foundations/runtimes/hermes.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "0.13.0"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/meta/hermes/releases/tag/v0.13.0",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/meta/hermes/releases/tag/v0.13.0",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hex",
+      "path": "foundations/package-managers/hex.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "2.8.0"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/hexpm/hex/releases/tag/v2.8.0",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/hexpm/hex/releases/tag/v2.8.0",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ninja",
+      "path": "foundations/build-systems/ninja.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "1.13.2"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/ninja-build/ninja/releases/tag/v1.13.2",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/ninja-build/ninja/releases/tag/v1.13.2",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "record_id": "tech:ipxe",
+      "path": "infrastructure-ops/bare-metal-provisioning/ipxe.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=1, conflicts=0, invalid=0, user-skipped=0)"
+    }
+  ],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 8,
+    "applied_records": 7,
+    "applied_fields": 7,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 1,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 7
+  }
+}

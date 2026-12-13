@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "coverage", github_repo: "coveragepy/coveragepy"}
 links:
   official_site: "https://coverage.readthedocs.io/en/7.18.0"
-  documentation: null
+  documentation: https://coverage.readthedocs.io
   repository: "https://github.com/coveragepy/coveragepy"
   changelog: null
   pricing: null
@@ -45,6 +45,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:coverage: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/coverage/json).'
     source_url: https://pypi.org/pypi/coverage/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:coverage: links.documentation (source: https://github.com/coveragepy/coveragepy).'
+    source_url: https://github.com/coveragepy/coveragepy
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

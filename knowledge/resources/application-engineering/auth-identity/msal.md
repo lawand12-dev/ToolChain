@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "msal", github_repo: "AzureAD/microsoft-authentication-library-for-python"}
 links:
   official_site: "https://msal-python.readthedocs.io/"
-  documentation: null
+  documentation: https://stackoverflow.com/questions/tagged/azure-ad-msal+python
   repository: "https://github.com/AzureAD/microsoft-authentication-library-for-python"
   changelog: null
   pricing: null
@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pyjwt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists msal version 1.40.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/msal/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.40.0", "observed_at": "2026-12-12"}
@@ -45,6 +57,30 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms msal module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/msal/json","source_tier":"tier2_registry_advisory","version_scope":"1.40.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:msal: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/msal/json).'
+    source_url: https://pypi.org/pypi/msal/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:msal: links.documentation (source: https://github.com/AzureAD/microsoft-authentication-library-for-python).'
+    source_url: https://github.com/AzureAD/microsoft-authentication-library-for-python
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:msal: PyPI requires_dist of msal@1.40.0: requests<3,>=2.0.0 (source: https://pypi.org/pypi/msal/json).'
+    source_url: https://pypi.org/pypi/msal/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:msal: PyPI requires_dist of msal@1.40.0: PyJWT[crypto]<3,>=1.7.1 (source: https://pypi.org/pypi/msal/json).'
+    source_url: https://pypi.org/pypi/msal/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:msal: PyPI requires_dist of msal@1.40.0: cryptography<54,>=2.5 (source: https://pypi.org/pypi/msal/json).'
     source_url: https://pypi.org/pypi/msal/json
     source_tier: tier2_registry_advisory
     version_scope: null

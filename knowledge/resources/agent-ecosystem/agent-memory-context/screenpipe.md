@@ -73,7 +73,23 @@ fit:
   tradeoffs:
     - statement: "Rich local screen/audio/app context for agents, traded against endpoint privacy obligations, local storage/CPU cost, and a commercial source-available license for commercial use."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:ardent
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:boxes-dev
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:cactus-compute
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:dedalus-labs
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -105,6 +121,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:ardent for tech:screenpipe: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
+    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:boxes-dev for tech:screenpipe: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
+    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:cactus-compute for tech:screenpipe: collection yc-agent-runtime-startups co-listing (catalog index) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
+    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:dedalus-labs for tech:screenpipe: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
+    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Whether the homepage SOC 2 Type 2 / HIPAA / GDPR / CCPA trust links map to audited reports was not inspected for this record."
   - "Exact CPU/battery/storage footprint and per-OS permission requirements were not pinned here; see docs before fleet rollout."

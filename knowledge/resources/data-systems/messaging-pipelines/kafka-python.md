@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:lz4
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:zstandard
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pytest-mock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists kafka-python version 3.0.13 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/kafka-python/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.13", "observed_at": "2026-12-12"}
@@ -52,6 +72,36 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:kafka-python: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/dpkp/kafka-python).'
     source_url: https://github.com/dpkp/kafka-python
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:lz4 for tech:kafka-python: PyPI requires_dist of kafka-python@3.0.13: lz4; extra == "lz4" (source: https://pypi.org/pypi/kafka-python/json).'
+    source_url: https://pypi.org/pypi/kafka-python/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:kafka-python: PyPI requires_dist of kafka-python@3.0.13: zstandard; extra == "zstd" (source: https://pypi.org/pypi/kafka-python/json).'
+    source_url: https://pypi.org/pypi/kafka-python/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:kafka-python: PyPI requires_dist of kafka-python@3.0.13: pytest; extra == "testing" (source: https://pypi.org/pypi/kafka-python/json).'
+    source_url: https://pypi.org/pypi/kafka-python/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:kafka-python: PyPI requires_dist of kafka-python@3.0.13: pytest-mock; extra == "testing" (source: https://pypi.org/pypi/kafka-python/json).'
+    source_url: https://pypi.org/pypi/kafka-python/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:kafka-python: PyPI requires_dist of kafka-python@3.0.13: pytest-timeout; extra == "testing" (source: https://pypi.org/pypi/kafka-python/json).'
+    source_url: https://pypi.org/pypi/kafka-python/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

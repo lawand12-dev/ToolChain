@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "husky", github_repo: "typicode/husky"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://typicode.github.io/husky
   repository: "https://github.com/typicode/husky"
   changelog: null
   pricing: null

@@ -39,6 +39,18 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:lxml", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Beautiful Soup documentation lists the lxml parser among its supported third-party parsers and documents installing lxml for XML parsing.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:soupsieve
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:chardet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:lxml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists beautifulsoup4 version 4.15.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/beautifulsoup4/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.15.0", "observed_at": "2026-12-12"}
@@ -46,6 +58,24 @@ evidence:
   - {"id": "ev-003", "claim": "works_with tie to tech:lxml documented: Beautiful Soup documentation lists the lxml parser among its supported third-party parsers and documents installing lxml for XML parsing.", "source_url": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/beautifulsoup4/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms beautifulsoup4 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/beautifulsoup4/json","source_tier":"tier2_registry_advisory","version_scope":"4.15.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:soupsieve for tech:beautifulsoup4: PyPI requires_dist of beautifulsoup4@4.15.0: soupsieve>=1.6.1 (source: https://pypi.org/pypi/beautifulsoup4/json).'
+    source_url: https://pypi.org/pypi/beautifulsoup4/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:chardet for tech:beautifulsoup4: PyPI requires_dist of beautifulsoup4@4.15.0: chardet; extra == "chardet" (source: https://pypi.org/pypi/beautifulsoup4/json).'
+    source_url: https://pypi.org/pypi/beautifulsoup4/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:beautifulsoup4: PyPI requires_dist of beautifulsoup4@4.15.0: lxml; extra == "lxml" (source: https://pypi.org/pypi/beautifulsoup4/json).'
+    source_url: https://pypi.org/pypi/beautifulsoup4/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

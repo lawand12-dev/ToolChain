@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "Twisted", github_repo: "twisted/twisted"}
 links:
   official_site: "https://docs.twisted.org/"
-  documentation: null
+  documentation: https://twisted.org
   repository: "https://github.com/twisted/twisted"
   changelog: null
   pricing: null

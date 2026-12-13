@@ -83,6 +83,14 @@ relationships:
     conditions: "NestJS applications are authored in TypeScript with decorator metadata and dependency injection tokens."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:path-to-regexp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-003"]
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -102,6 +110,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "12.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship requires tech:path-to-regexp for tech:nestjs: npm registry dependencies of @nestjs/core@12.6.3: path-to-regexp 8.4.2 (source: https://registry.npmjs.org/%40nestjs%2Fcore).'
+    source_url: https://registry.npmjs.org/%40nestjs%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:nestjs: npm registry dependencies of @nestjs/core@12.6.3: tslib 2.9.1 (source: https://registry.npmjs.org/%40nestjs%2Fcore).'
+    source_url: https://registry.npmjs.org/%40nestjs%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Per-major Express/Fastify adapter default changes between NestJS majors should be checked in upgrade guides before crossing majors."
 spec:

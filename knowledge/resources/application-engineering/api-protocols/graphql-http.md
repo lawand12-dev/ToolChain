@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "graphql-http", github_repo: "graphql/graphql-http"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://graphql-http.com
   repository: "https://github.com/graphql/graphql-http"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:graphql-http: maintainer.name, maintainer.type (source: https://registry.npmjs.org/graphql-http).'
     source_url: https://registry.npmjs.org/graphql-http
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:graphql-http: links.documentation (source: https://github.com/graphql/graphql-http).'
+    source_url: https://github.com/graphql/graphql-http
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

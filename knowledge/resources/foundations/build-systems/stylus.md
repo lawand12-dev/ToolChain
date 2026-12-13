@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "stylus", github_repo: "stylus/stylus"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://stylus-lang.com
   repository: "https://github.com/stylus/stylus"
   changelog: null
   pricing: null
@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:sax
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists stylus version 0.64.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/stylus", "source_tier": "tier2_registry_advisory", "version_scope": "0.64.0", "observed_at": "2026-12-12"}
@@ -45,6 +57,24 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:stylus: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/stylus/stylus).'
     source_url: https://github.com/stylus/stylus
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:stylus: npm registry dependencies of stylus@0.64.0: debug ^4.3.2 (source: https://registry.npmjs.org/stylus).'
+    source_url: https://registry.npmjs.org/stylus
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:glob for tech:stylus: npm registry dependencies of stylus@0.64.0: glob ^10.4.5 (source: https://registry.npmjs.org/stylus).'
+    source_url: https://registry.npmjs.org/stylus
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:sax for tech:stylus: npm registry dependencies of stylus@0.64.0: sax ~1.4.1 (source: https://registry.npmjs.org/stylus).'
+    source_url: https://registry.npmjs.org/stylus
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

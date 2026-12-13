@@ -25,7 +25,7 @@ external_ids:
   github_repo: OWASP/ASVS
 links:
   official_site: https://owasp.org/www-project-application-security-verification-standard/
-  documentation: null
+  documentation: https://asvs.owasp.org/
   repository: https://github.com/OWASP/ASVS
   changelog: https://github.com/OWASP/ASVS/releases
   pricing: null
@@ -138,6 +138,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 1.x
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to resource:owasp-asvs: links.documentation (source: https://asvs.owasp.org/).'
+    source_url: https://asvs.owasp.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact mapping between ASVS v5.0 control numbers and legacy v4.0.3 spreadsheets requires consulting the official OWASP migration notes.
 spec:

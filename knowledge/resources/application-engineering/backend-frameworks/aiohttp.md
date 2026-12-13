@@ -60,6 +60,18 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "requires", status: "verified", conditions: "aiohttp applications and clients are Python asyncio programs installed from PyPI.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:fastapi", relation: "alternative_to", status: "conditional", conditions: "FastAPI is a higher-level ASGI API framework; aiohttp is the asyncio client/server library instead of an ASGI framework.", evidence_ids: ["ev-002"]}
+  - target_id: tech:async-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:attrs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:brotli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -72,6 +84,24 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms aio-libs/aiohttp latest stable version 3.14.5 (accessed 2026-12-12).","source_url":"https://github.com/aio-libs/aiohttp/releases/tag/v3.14.5","source_tier":"tier2_registry_advisory","version_scope":"3.14.5","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:aiohttp: versions.tracked_majors (source: https://pypi.org/pypi/aiohttp/json).'
+    source_url: https://pypi.org/pypi/aiohttp/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:async-timeout for tech:aiohttp: PyPI requires_dist of aiohttp@3.14.5: async-timeout<6.0,>=4.0; python_version < "3.11" (source: https://pypi.org/pypi/aiohttp/json).'
+    source_url: https://pypi.org/pypi/aiohttp/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:aiohttp: PyPI requires_dist of aiohttp@3.14.5: attrs>=17.3.0 (source: https://pypi.org/pypi/aiohttp/json).'
+    source_url: https://pypi.org/pypi/aiohttp/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:aiohttp: PyPI requires_dist of aiohttp: Brotli>=1.2 (source: https://pypi.org/pypi/aiohttp/json).'
     source_url: https://pypi.org/pypi/aiohttp/json
     source_tier: tier2_registry_advisory
     version_scope: null

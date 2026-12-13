@@ -83,6 +83,106 @@ relationships:
     conditions: "CrewAI agents call LLM providers such as OpenAI through LiteLLM-compatible model configuration and API keys."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:aiofiles
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-003"]
+  - target_id: tech:aiosqlite
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:instructor
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:jsonref
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:mcp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:oauthlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:openai-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:openpyxl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pdfplumber
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pydantic-settings
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pyjwt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:regex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:tokenizers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:tomli-w
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:tomli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:aiocache
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:httpx-sse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:anthropic-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:aiobotocore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:boto3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -102,6 +202,156 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship requires tech:aiofiles for tech:crewai: PyPI requires_dist of crewai@1.15.52: aiofiles~=24.1.0 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:crewai: PyPI requires_dist of crewai@1.15.52: aiosqlite~=0.21.0 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:crewai: PyPI requires_dist of crewai@1.15.52: click<9,>=8.1.7 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:crewai: PyPI requires_dist of crewai@1.15.52: httpx~=0.28.1 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:instructor for tech:crewai: PyPI requires_dist of crewai@1.15.52: instructor<1.16,>=1.3.3 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:jsonref for tech:crewai: PyPI requires_dist of crewai@1.15.52: jsonref~=1.1.0 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:crewai: PyPI requires_dist of crewai@1.15.52: mcp<2,>=1.30.0 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:oauthlib for tech:crewai: PyPI requires_dist of crewai@1.15.52: oauthlib<5,>=4.0.0 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:crewai: PyPI requires_dist of crewai@1.15.52: openai<3,>=2.30.0 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:openpyxl for tech:crewai: PyPI requires_dist of crewai@1.15.52: openpyxl~=3.1.5 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pdfplumber for tech:crewai: PyPI requires_dist of crewai@1.15.52: pdfplumber~=0.11.4 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:crewai: PyPI requires_dist of crewai@1.15.52: pydantic-settings<3,>=2.14.2 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:crewai: PyPI requires_dist of crewai@1.15.52: pydantic<2.13,>=2.11.9 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:crewai: PyPI requires_dist of crewai@1.15.52: pyjwt<3,>=2.15.0 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:crewai: PyPI requires_dist of crewai@1.15.52: python-dotenv<2,>=1.2.2 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:crewai: PyPI requires_dist of crewai@1.15.52: pyyaml~=6.0 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:regex for tech:crewai: PyPI requires_dist of crewai@1.15.52: regex~=2026.1.15 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:crewai: PyPI requires_dist of crewai@1.15.52: tokenizers<1,>=0.21 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:crewai: PyPI requires_dist of crewai@1.15.52: tomli-w~=1.1.0 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:crewai: PyPI requires_dist of crewai@1.15.52: tomli~=2.0.2 (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:aiocache for tech:crewai: PyPI requires_dist of crewai@1.15.52: aiocache[memcached,redis]~=0.12.3; extra == "a2a" (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:httpx-sse for tech:crewai: PyPI requires_dist of crewai@1.15.52: httpx-sse~=0.4.0; extra == "a2a" (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for tech:crewai: PyPI requires_dist of crewai@1.15.52: anthropic~=0.73.0; extra == "anthropic" (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:aiobotocore for tech:crewai: PyPI requires_dist of crewai@1.15.52: aiobotocore~=3.8.0; extra == "aws" (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:crewai: PyPI requires_dist of crewai@1.15.52: boto3~=1.43.46; extra == "aws" (source: https://pypi.org/pypi/crewai/json).'
+    source_url: https://pypi.org/pypi/crewai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Enterprise platform pricing and hosted deployment limits are not captured here and change per vendor plan."
 spec:

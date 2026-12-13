@@ -1,0 +1,120 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/pricing7-apply.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:descope",
+      "path": "application-engineering/auth-identity/descope.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free Forever",
+              "price_usd_month": 0,
+              "summary": "$0: 7,500 MAUs, 10 tenants, 3 SSO connections, 1 federated app (OIDC), 10K M2M exchanges, 2K MACs/MATKs; all auth methods, RBAC, MFA/step-up, secure sessions, 99% SLA; no overages — upgrade required"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": 249,
+              "summary": "Starts $249/mo billed annually + usage overages (extra MAU $0.05, tenant $1, SSO conn. $50): 10K MAUs, 35 tenants, 5 SSO, 2 federated apps, custom domain, 99.99% SLA, web/email support"
+            },
+            {
+              "name": "Growth",
+              "price_usd_month": 799,
+              "summary": "Starts $799/mo billed annually + usage: 25K MAUs, 100 tenants, 10 SSO, unlimited federated apps, 500 test users, 1M anonymous users, SCIM, Admin Portal, HIPAA BAA, FedRAMP High add-on"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing via Contact Us/speak with sales, no fixed monthly price shown: everything in Growth plus tiered discounts, premium support add-on, dedicated CS engineer, custom deployments, unlimited test users, unlimited anonymous users"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://www.descope.com/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://www.descope.com/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:logto",
+      "path": "application-engineering/auth-identity/logto.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "$0/mo: up to 50,000 MAU, 50K tokens, user authentication, machine-to-machine; no credit card required"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": 24,
+              "summary": "From $24/mo: 50K free tokens then usage-billed, unlimited MAU/applications, custom claims/user impersonation, premium features per comparison table"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing, no fixed monthly price shown: expanded MAU and token limits, unlimited applications, premium support, dedicated solution engineer, SLA, console SSO, custom token claims, tenant members at extra cost"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://logto.io/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://logto.io/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 2,
+    "applied_records": 2,
+    "applied_fields": 2,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 2
+  }
+}

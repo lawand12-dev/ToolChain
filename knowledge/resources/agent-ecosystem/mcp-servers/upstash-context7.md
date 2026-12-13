@@ -127,6 +127,38 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:modelcontextprotocol-server
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:opentelemetry-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:types-express
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:express
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:jose
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:undici
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: remote_api
   osv_ecosystem: npm
@@ -165,6 +197,54 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-11'
+  - id: ev-006
+    claim: "@upstash/context7-mcp@4.9.9 (official upstash/context7 packages/mcp/package.json at scoped tag @upstash/context7-mcp@4.9.9) depends on @modelcontextprotocol/server 2.4.0."
+    source_url: https://github.com/upstash/context7/blob/@upstash%2Fcontext7-mcp@4.9.9/packages/mcp/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: "@upstash/context7-mcp@4.9.9 (official upstash/context7 packages/mcp/package.json at scoped tag @upstash/context7-mcp@4.9.9) depends on @opentelemetry/api ^1.9.1."
+    source_url: https://github.com/upstash/context7/blob/@upstash%2Fcontext7-mcp@4.9.9/packages/mcp/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: "@upstash/context7-mcp@4.9.9 (official upstash/context7 packages/mcp/package.json at scoped tag @upstash/context7-mcp@4.9.9) depends on @types/express ^5.0.4."
+    source_url: https://github.com/upstash/context7/blob/@upstash%2Fcontext7-mcp@4.9.9/packages/mcp/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: "@upstash/context7-mcp@4.9.9 (official upstash/context7 packages/mcp/package.json at scoped tag @upstash/context7-mcp@4.9.9) depends on commander ^13.1.0."
+    source_url: https://github.com/upstash/context7/blob/@upstash%2Fcontext7-mcp@4.9.9/packages/mcp/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: "@upstash/context7-mcp@4.9.9 (official upstash/context7 packages/mcp/package.json at scoped tag @upstash/context7-mcp@4.9.9) depends on express ^5.1.0."
+    source_url: https://github.com/upstash/context7/blob/@upstash%2Fcontext7-mcp@4.9.9/packages/mcp/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: "@upstash/context7-mcp@4.9.9 (official upstash/context7 packages/mcp/package.json at scoped tag @upstash/context7-mcp@4.9.9) depends on jose ^6.2.12."
+    source_url: https://github.com/upstash/context7/blob/@upstash%2Fcontext7-mcp@4.9.9/packages/mcp/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: "@upstash/context7-mcp@4.9.9 (official upstash/context7 packages/mcp/package.json at scoped tag @upstash/context7-mcp@4.9.9) depends on undici ^7.30.0."
+    source_url: https://github.com/upstash/context7/blob/@upstash%2Fcontext7-mcp@4.9.9/packages/mcp/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: "@upstash/context7-mcp@4.9.9 (official upstash/context7 packages/mcp/package.json at scoped tag @upstash/context7-mcp@4.9.9) depends on zod ^4.6.5."
+    source_url: https://github.com/upstash/context7/blob/@upstash%2Fcontext7-mcp@4.9.9/packages/mcp/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact unauthenticated free-tier daily quota is dynamic and not pinned here.
 spec:

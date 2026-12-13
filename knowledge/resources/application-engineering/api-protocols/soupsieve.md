@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "soupsieve", github_repo: "facelessuser/soupsieve"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://facelessuser.github.io/soupsieve/
   repository: "https://github.com/facelessuser/soupsieve"
   changelog: null
   pricing: null

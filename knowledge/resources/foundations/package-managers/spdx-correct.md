@@ -37,11 +37,31 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:spdx-expression-parse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-003"]
+  - target_id: tech:spdx-license-ids
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists spdx-correct version 4.0.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/spdx-correct", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 53,454,884 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/spdx-correct", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship requires tech:spdx-expression-parse for tech:spdx-correct: npm registry dependencies of spdx-correct@4.0.0: spdx-expression-parse ^5.0.0 (source: https://registry.npmjs.org/spdx-correct).'
+    source_url: https://registry.npmjs.org/spdx-correct
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:spdx-license-ids for tech:spdx-correct: npm registry dependencies of spdx-correct@4.0.0: spdx-license-ids ^3.0.0 (source: https://registry.npmjs.org/spdx-correct).'
+    source_url: https://registry.npmjs.org/spdx-correct
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

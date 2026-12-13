@@ -61,6 +61,38 @@ fit:
 relationships:
   - {"target_id": "tech:pandas", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Prophet fits and predicts on a pandas DataFrame with ds/y columns.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:scipy", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Prophet sits in the NumPy/SciPy/pandas scientific stack for downstream analysis.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:wheel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:plotly
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:dask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -73,6 +105,54 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms prophet latest stable version 1.6.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/prophet/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/prophet/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/prophet/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:prophet: PyPI requires_dist of prophet@1.6.0: numpy>=1.21.6 (source: https://pypi.org/pypi/prophet/json).'
+    source_url: https://pypi.org/pypi/prophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:prophet: PyPI requires_dist of prophet@1.6.0: matplotlib>=3.5.3 (source: https://pypi.org/pypi/prophet/json).'
+    source_url: https://pypi.org/pypi/prophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:prophet: PyPI requires_dist of prophet@1.6.0: tqdm>=4.63.2 (source: https://pypi.org/pypi/prophet/json).'
+    source_url: https://pypi.org/pypi/prophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:prophet: PyPI requires_dist of prophet@1.6.0: setuptools>=64; extra == "dev" (source: https://pypi.org/pypi/prophet/json).'
+    source_url: https://pypi.org/pypi/prophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:prophet: PyPI requires_dist of prophet@1.6.0: wheel; extra == "dev" (source: https://pypi.org/pypi/prophet/json).'
+    source_url: https://pypi.org/pypi/prophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:prophet: PyPI requires_dist of prophet@1.6.0: pytest; extra == "dev" (source: https://pypi.org/pypi/prophet/json).'
+    source_url: https://pypi.org/pypi/prophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:plotly for tech:prophet: PyPI requires_dist of prophet@1.6.0: plotly; extra == "dev" (source: https://pypi.org/pypi/prophet/json).'
+    source_url: https://pypi.org/pypi/prophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:dask for tech:prophet: PyPI requires_dist of prophet@1.6.0: dask[dataframe]; extra == "parallel" (source: https://pypi.org/pypi/prophet/json).'
+    source_url: https://pypi.org/pypi/prophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "CmdStan installation and regressor/holiday behaviour vary by release and platform; verify the toolchain works in your image before adopting."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

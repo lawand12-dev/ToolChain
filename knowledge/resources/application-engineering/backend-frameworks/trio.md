@@ -39,6 +39,14 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:anyio", relation: "alternative_to", status: "conditional", conditions: "Trio is a Python library for async concurrency and I/O with its own API, while AnyIO presents a unified asyncio and Trio API for high-level concurrency networking.", evidence_ids: ["ev-001"]}
+  - target_id: tech:attrs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:sortedcontainers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists trio version 0.35.0 under license MIT OR Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/trio/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.35.0", "observed_at": "2026-12-12"}
@@ -53,6 +61,18 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:trio: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-trio/trio).'
     source_url: https://github.com/python-trio/trio
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:trio: PyPI requires_dist of trio@0.35.0: attrs>=23.2.0 (source: https://pypi.org/pypi/trio/json).'
+    source_url: https://pypi.org/pypi/trio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:sortedcontainers for tech:trio: PyPI requires_dist of trio@0.35.0: sortedcontainers (source: https://pypi.org/pypi/trio/json).'
+    source_url: https://pypi.org/pypi/trio/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

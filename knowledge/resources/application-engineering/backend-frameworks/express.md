@@ -61,6 +61,30 @@ fit:
     - {statement: "Callback-era middleware conventions persist even in the modern Express 5 line.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:nodejs", relation: "requires", status: "verified", conditions: "Express is a Node.js framework built on the Node http module.", evidence_ids: ["ev-002"]}
+  - target_id: tech:body-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:escape-html
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:qs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:serve-static
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -73,6 +97,42 @@ evidence:
   - {"id":"ev-003","claim":"npm registry confirms express latest stable version 5.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/express","source_tier":"tier2_registry_advisory","version_scope":"5.3.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/express", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/express", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:body-parser for tech:express: npm registry dependencies of express@5.3.0: body-parser ^2.3.0 (source: https://registry.npmjs.org/express).'
+    source_url: https://registry.npmjs.org/express
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:express: npm registry dependencies of express@5.3.0: cookie ^0.7.1 (source: https://registry.npmjs.org/express).'
+    source_url: https://registry.npmjs.org/express
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:express: npm registry dependencies of express@5.3.0: debug ^4.4.0 (source: https://registry.npmjs.org/express).'
+    source_url: https://registry.npmjs.org/express
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:escape-html for tech:express: npm registry dependencies of express@5.3.0: escape-html ^1.0.3 (source: https://registry.npmjs.org/express).'
+    source_url: https://registry.npmjs.org/express
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:qs for tech:express: npm registry dependencies of express@5.3.0: qs ^6.16.0 (source: https://registry.npmjs.org/express).'
+    source_url: https://registry.npmjs.org/express
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:serve-static for tech:express: npm registry dependencies of express@5.3.0: serve-static ^2.2.0 (source: https://registry.npmjs.org/express).'
+    source_url: https://registry.npmjs.org/express
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

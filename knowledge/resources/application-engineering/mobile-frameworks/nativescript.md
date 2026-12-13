@@ -49,6 +49,74 @@ relationships:
   - {target_id: "tech:react-native", relation: "alternative_to", status: "conditional", conditions: "React Native renders native views from a React runtime; NativeScript exposes native APIs more directly.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:capacitor", relation: "alternative_to", status: "conditional", conditions: "Capacitor wraps web apps in a WebView; NativeScript uses native platform UI.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", status: "verified", conditions: "NativeScript apps are commonly written in TypeScript.", evidence_ids: ["ev-002"]}
+  - target_id: tech:axios
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:log4js
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:marked
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:mkdirp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:open
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:ora
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:prettier
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:prompts
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:simple-git
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:uuid
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:ws
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:xml2js
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +127,108 @@ evidence:
   - {id: "ev-001", claim: "NativeScript is distributed under the Apache-2.0 License in the NativeScript/NativeScript repository on GitHub.", source_url: "https://github.com/NativeScript/NativeScript/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official NativeScript documentation covers environment setup, creating apps, and platform APIs.", source_url: "https://docs.nativescript.org/getting-started.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms nativescript latest stable version 9.1.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/nativescript","source_tier":"tier2_registry_advisory","version_scope":"9.1.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:axios for tech:nativescript: npm registry dependencies of nativescript@9.1.2: axios 1.18.1 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:nativescript: npm registry dependencies of nativescript@9.1.2: chokidar ^3.6.0 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:nativescript: npm registry dependencies of nativescript@9.1.2: lodash 4.18.1 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:log4js for tech:nativescript: npm registry dependencies of nativescript@9.1.2: log4js 6.9.1 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:marked for tech:nativescript: npm registry dependencies of nativescript@9.1.2: marked 15.0.12 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:nativescript: npm registry dependencies of nativescript@9.1.2: minimatch 10.2.6 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:mkdirp for tech:nativescript: npm registry dependencies of nativescript@9.1.2: mkdirp 3.0.1 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:open for tech:nativescript: npm registry dependencies of nativescript@9.1.2: open 8.4.2 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:ora for tech:nativescript: npm registry dependencies of nativescript@9.1.2: ora 5.4.1 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:prettier for tech:nativescript: npm registry dependencies of nativescript@9.1.2: prettier 3.9.6 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:prompts for tech:nativescript: npm registry dependencies of nativescript@9.1.2: prompts 2.4.2 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:nativescript: npm registry dependencies of nativescript@9.1.2: semver 7.7.3 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:simple-git for tech:nativescript: npm registry dependencies of nativescript@9.1.2: simple-git 3.36.0 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:uuid for tech:nativescript: npm registry dependencies of nativescript@9.1.2: uuid 11.1.1 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:ws for tech:nativescript: npm registry dependencies of nativescript@9.1.2: ws 8.21.1 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:xml2js for tech:nativescript: npm registry dependencies of nativescript@9.1.2: xml2js 0.6.2 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:nativescript: npm registry dependencies of nativescript@9.1.2: yargs 17.7.2 (source: https://registry.npmjs.org/nativescript).'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official NativeScript releases."
   - "Exact current template/flavor support (plain TS, Vue, Angular) was not pinned in this revision."

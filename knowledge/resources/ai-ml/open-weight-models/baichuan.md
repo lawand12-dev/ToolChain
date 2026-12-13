@@ -17,7 +17,7 @@ external_ids:
   github_repo: "baichuan-inc/Baichuan2"
 links:
   official_site: "https://www.baichuan-ai.com"
-  documentation: null
+  documentation: https://huggingface.co/baichuan-inc
   repository: "https://github.com/baichuan-inc/Baichuan2"
   changelog: null
   pricing: null
@@ -68,6 +68,12 @@ evidence:
   - {"id": "ev-001", "claim": "The Baichuan 2 technical report table lists 7B and 13B models with a 4096 sequence length.", "source_url": "https://cdn.baichuan-ai.com/paper/Baichuan2-technical-report.pdf", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The baichuan-inc/Baichuan2 repository presents Baichuan2 7B/13B models trained on 2.6 trillion tokens.", "source_url": "https://github.com/baichuan-inc/Baichuan2", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms baichuan-inc/Baichuan2 license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/baichuan-inc/Baichuan2/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:baichuan: links.documentation (source: https://github.com/baichuan-inc/Baichuan2).'
+    source_url: https://github.com/baichuan-inc/Baichuan2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "context_window_tokens is recorded as 4096, the sequence length reported for Baichuan2 7B/13B in the technical report; confirm per checkpoint."
   - "Licence is Baichuan's community/custom terms per checkpoint and is not pinned to a single SPDX identifier here."

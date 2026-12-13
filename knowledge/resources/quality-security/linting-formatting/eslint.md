@@ -97,6 +97,38 @@ relationships:
     conditions: "The official VS Code ESLint extension surfaces diagnostics and autofixes in the editor, matching CI results."
     status: "verified"
     evidence_ids: ["ev-003"]
+  - target_id: tech:ajv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:cross-spawn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:escape-string-regexp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:espree
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:fast-deep-equal
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:ignore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -128,6 +160,54 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "10.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:eslint: npm registry dependencies of eslint@10.17.0: ajv ^6.14.0 (source: https://registry.npmjs.org/eslint).'
+    source_url: https://registry.npmjs.org/eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:eslint: npm registry dependencies of eslint@10.17.0: cross-spawn ^7.0.6 (source: https://registry.npmjs.org/eslint).'
+    source_url: https://registry.npmjs.org/eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:eslint: npm registry dependencies of eslint@10.17.0: debug ^4.3.2 (source: https://registry.npmjs.org/eslint).'
+    source_url: https://registry.npmjs.org/eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:escape-string-regexp for tech:eslint: npm registry dependencies of eslint@10.17.0: escape-string-regexp ^4.0.0 (source: https://registry.npmjs.org/eslint).'
+    source_url: https://registry.npmjs.org/eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:espree for tech:eslint: npm registry dependencies of eslint@10.17.0: espree ^11.2.0 (source: https://registry.npmjs.org/eslint).'
+    source_url: https://registry.npmjs.org/eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for tech:eslint: npm registry dependencies of eslint@10.17.0: fast-deep-equal ^3.1.3 (source: https://registry.npmjs.org/eslint).'
+    source_url: https://registry.npmjs.org/eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:eslint: npm registry dependencies of eslint@10.17.0: ignore ^5.2.0 (source: https://registry.npmjs.org/eslint).'
+    source_url: https://registry.npmjs.org/eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:eslint: npm registry dependencies of eslint@10.17.0: minimatch ^11.0.5 (source: https://registry.npmjs.org/eslint).'
+    source_url: https://registry.npmjs.org/eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact migration steps from ESLint 9 flat config to v10 defaults for a given plugin set should be checked against the official v10 migration guide at upgrade time."
 spec:

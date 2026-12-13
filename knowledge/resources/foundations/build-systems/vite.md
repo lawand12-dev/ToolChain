@@ -87,6 +87,18 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-004"
+  - target_id: tech:picomatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:postcss
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:rolldown
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -118,6 +130,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "8.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:vite: npm registry dependencies of vite@8.4.2: picomatch ^4.0.7 (source: https://registry.npmjs.org/vite).'
+    source_url: https://registry.npmjs.org/vite
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:postcss for tech:vite: npm registry dependencies of vite@8.4.2: postcss ^8.5.34 (source: https://registry.npmjs.org/vite).'
+    source_url: https://registry.npmjs.org/vite
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:rolldown for tech:vite: npm registry dependencies of vite@8.4.2: rolldown ~1.4.0 (source: https://registry.npmjs.org/vite).'
+    source_url: https://registry.npmjs.org/vite
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Plugin compatibility with legacy Webpack-only loaders requires migration."
 spec:

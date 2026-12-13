@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "rich-click", github_repo: "ewels/rich-click"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://ewels.github.io/rich-click/
   repository: "https://github.com/ewels/rich-click"
   changelog: null
   pricing: null

@@ -58,7 +58,11 @@ fit:
   tradeoffs:
     - {statement: "Sass organizes large stylesheets well but adds a compile step and a second syntax semantics to learn.", evidence_ids: ["ev-002"]}
     - {statement: "Modern CSS custom properties overlap many Sass use cases, changing where each tool earns its place.", evidence_ids: ["ev-002"]}
-relationships: []
+relationships:
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -69,6 +73,12 @@ evidence:
   - {id: "ev-001", claim: "Sass is distributed under the MIT License in the sass/dart-sass repository on GitHub.", source_url: "https://github.com/sass/dart-sass/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Sass describes its purpose, installation, and core APIs at the official site.", source_url: "https://sass-lang.com/install/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms sass latest stable version 1.109.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/sass","source_tier":"tier2_registry_advisory","version_scope":"1.109.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:sass: npm registry dependencies of sass@1.109.0: chokidar ^5.0.0 (source: https://registry.npmjs.org/sass).'
+    source_url: https://registry.npmjs.org/sass
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest Dart Sass patch version at review time."
 spec:

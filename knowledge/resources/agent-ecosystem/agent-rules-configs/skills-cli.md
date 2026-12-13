@@ -89,6 +89,10 @@ relationships:
     conditions: "Skills CLI installs Agent Skills into supported coding agents including Claude Code plugin environments."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -120,6 +124,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:skills-cli: npm registry dependencies of skills@1.10.1: yaml ^2.9.1 (source: https://registry.npmjs.org/skills).'
+    source_url: https://registry.npmjs.org/skills
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Which agent target directories each skills release writes to can change; verify with `skills add --help` for your pinned version."
 spec:

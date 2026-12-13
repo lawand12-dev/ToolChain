@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "three-mesh-bvh", github_repo: "gkjohnson/three-mesh-bvh"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://gkjohnson.github.io/three-mesh-bvh/raycast.html
   repository: "https://github.com/gkjohnson/three-mesh-bvh"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:three-mesh-bvh: maintainer.name, maintainer.type (source: https://registry.npmjs.org/three-mesh-bvh).'
     source_url: https://registry.npmjs.org/three-mesh-bvh
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:three-mesh-bvh: links.documentation (source: https://github.com/gkjohnson/three-mesh-bvh).'
+    source_url: https://github.com/gkjohnson/three-mesh-bvh
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

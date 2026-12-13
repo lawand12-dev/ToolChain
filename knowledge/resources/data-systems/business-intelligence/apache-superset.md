@@ -86,6 +86,106 @@ relationships:
     conditions: Both are open-source BI dashboards over SQL warehouses; Superset is Apache-governed with a deeper charting surface, Metabase targets simpler self-serve analytics.
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: tech:backoff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:celery
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:croniter
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:deprecation
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:flask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:greenlet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:gunicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:isodate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:jsonpath-ng
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:mako
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:markdown
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:marshmallow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:msgpack
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:paramiko
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:pyparsing
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:python-dateutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-030"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "PyPI"
@@ -119,6 +219,156 @@ evidence:
     observed_at: "2026-12-12"
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:apache-superset: versions.tracked_majors (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:backoff for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: backoff>=1.8.0 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:celery for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: celery<6.0.0,>=5.3.6 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: click>=8.0.3 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: colorama (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: croniter>=0.3.28 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: cryptography<47.0.0,>=42.0.4 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:deprecation for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: deprecation<2.2.0,>=2.1.0 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:flask for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: flask<4.0.0,>=2.2.5 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:greenlet for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: greenlet<=3.1.1,>=3.0.3 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:gunicorn for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: gunicorn>=22.0.0; sys_platform != "win32" (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:isodate for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: isodate (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:jsonpath-ng for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: jsonpath-ng<2,>=1.6.1 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:mako for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: Mako>=1.2.2 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:markdown for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: markdown>=3.0 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:marshmallow for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: marshmallow<4,>=3.0 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: msgpack<1.1,>=1.0.0 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: numpy<2.3,>1.23.5 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: packaging (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: pandas[excel]<2.2,>=2.1.4 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:paramiko for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: paramiko>=3.4.0 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: Pillow<13,>=11.0.0 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: pydantic>=2.8.0 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:pyparsing for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: pyparsing<4,>=3.0.6 (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: python-dateutil (source: https://pypi.org/pypi/apache-superset/json).'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-030
+    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: python-dotenv (source: https://pypi.org/pypi/apache-superset/json).'
     source_url: https://pypi.org/pypi/apache-superset/json
     source_tier: tier2_registry_advisory
     version_scope: null

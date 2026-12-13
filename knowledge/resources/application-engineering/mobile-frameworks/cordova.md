@@ -47,6 +47,14 @@ fit:
     - {statement: "Cordova pioneered WebView hybrid apps, but Apache deprecation/archiving makes it a maintenance path for new work, not a greenfield choice.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:capacitor", relation: "alternative_to", status: "conditional", conditions: "Capacitor is the verified catalog successor (tech:capacitor) recommended for new Cordova-style web-to-native apps.", evidence_ids: ["ev-002"]}
+  - target_id: tech:execa
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,6 +65,18 @@ evidence:
   - {id: "ev-001", claim: "Apache Cordova (cordova-cli) is distributed under the Apache-2.0 License in the apache/cordova-cli repository.", source_url: "https://github.com/apache/cordova-cli/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Apache Cordova documentation and deprecation policy describe Cordova projects, plugins, platforms, and archived/deprecated parts.", source_url: "https://cordova.apache.org/deprecation_policy.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms cordova latest stable version 13.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/cordova","source_tier":"tier2_registry_advisory","version_scope":"13.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:execa for tech:cordova: npm registry dependencies of cordova@13.0.0: execa ^5.1.1 (source: https://registry.npmjs.org/cordova).'
+    source_url: https://registry.npmjs.org/cordova
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:cordova: npm registry dependencies of cordova@13.0.0: semver ^7.7.3 (source: https://registry.npmjs.org/cordova).'
+    source_url: https://registry.npmjs.org/cordova
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Which individual Cordova repositories/plugins remain maintained was not pinned in this revision; check apache/cordova deprecated.md."
   - "Exact latest stable patch version was not verified in this revision; check official Cordova releases."

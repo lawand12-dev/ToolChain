@@ -1,0 +1,1813 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "official registries (proxy.golang.org, search.maven.org, rubygems.org, api.nuget.org, hex.pm, packagist.org)",
+  "generated_by": "scripts/draft-other-tracked.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 500,
+    "selected": 54,
+    "succeeded": 49,
+    "failed": 5,
+    "by_ecosystem": {
+      "go": {
+        "selected": 11,
+        "succeeded": 9,
+        "failed": 2,
+        "drafted_tracked_majors": 9,
+        "drafted_latest_stable": 0
+      },
+      "maven": {
+        "selected": 17,
+        "succeeded": 14,
+        "failed": 3,
+        "drafted_tracked_majors": 14,
+        "drafted_latest_stable": 3
+      },
+      "nuget": {
+        "selected": 13,
+        "succeeded": 13,
+        "failed": 0,
+        "drafted_tracked_majors": 13,
+        "drafted_latest_stable": 0
+      },
+      "rubygems": {
+        "selected": 6,
+        "succeeded": 6,
+        "failed": 0,
+        "drafted_tracked_majors": 6,
+        "drafted_latest_stable": 2
+      },
+      "hex": {
+        "selected": 4,
+        "succeeded": 4,
+        "failed": 0,
+        "drafted_tracked_majors": 4,
+        "drafted_latest_stable": 1
+      },
+      "packagist": {
+        "selected": 3,
+        "succeeded": 3,
+        "failed": 0,
+        "drafted_tracked_majors": 3,
+        "drafted_latest_stable": 0
+      }
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 500,
+      "selected": 54,
+      "succeeded": 49,
+      "failed": 5,
+      "by_ecosystem": {
+        "go": {
+          "selected": 11,
+          "succeeded": 9,
+          "failed": 2,
+          "drafted_tracked_majors": 9,
+          "drafted_latest_stable": 0
+        },
+        "maven": {
+          "selected": 17,
+          "succeeded": 14,
+          "failed": 3,
+          "drafted_tracked_majors": 14,
+          "drafted_latest_stable": 3
+        },
+        "nuget": {
+          "selected": 13,
+          "succeeded": 13,
+          "failed": 0,
+          "drafted_tracked_majors": 13,
+          "drafted_latest_stable": 0
+        },
+        "rubygems": {
+          "selected": 6,
+          "succeeded": 6,
+          "failed": 0,
+          "drafted_tracked_majors": 6,
+          "drafted_latest_stable": 2
+        },
+        "hex": {
+          "selected": 4,
+          "succeeded": 4,
+          "failed": 0,
+          "drafted_tracked_majors": 4,
+          "drafted_latest_stable": 1
+        },
+        "packagist": {
+          "selected": 3,
+          "succeeded": 3,
+          "failed": 0,
+          "drafted_tracked_majors": 3,
+          "drafted_latest_stable": 0
+        }
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:avalonia",
+      "package_name": "Avalonia",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/avalonia/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "12",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for Avalonia: 3 major(s) (0, 11, 12)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:bandit-server",
+      "package_name": "bandit",
+      "ecosystem": "hex",
+      "observed_at": "2026-12-13",
+      "source_url": "https://hex.pm/api/packages/bandit",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-11-05"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2023-10-19"
+            }
+          ],
+          "evidence_note": "Hex (hex.pm) version history for bandit: 2 major(s) (0, 1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:caffeine",
+      "package_name": "com.github.ben-manes.caffeine:caffeine",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:com.github.ben-manes.caffeine+AND+a:caffeine&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2015-03-24"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2015-11-09"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2021-02-21"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for com.github.ben-manes.caffeine:caffeine: 3 major(s) (1, 2, 3)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:capybara",
+      "package_name": "capybara",
+      "ecosystem": "rubygems",
+      "observed_at": "2026-12-13",
+      "source_url": "https://rubygems.org/api/v1/versions/capybara.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2009-11-19"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2011-06-14"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2012-11-14"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2018-04-05"
+            }
+          ],
+          "evidence_note": "RubyGems (rubygems.org) version history for capybara: 4 major(s) (0, 1, 2, 3)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:connect-rpc",
+      "package_name": "connectrpc.com/connect",
+      "ecosystem": "go",
+      "observed_at": "2026-12-13",
+      "source_url": "https://proxy.golang.org/connectrpc.com/connect/@v/list",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-10-14"
+            }
+          ],
+          "evidence_note": "Go module proxy (proxy.golang.org) version history for connectrpc.com/connect: 2 major(s) (0, 1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cowboy",
+      "package_name": "cowboy",
+      "ecosystem": "hex",
+      "observed_at": "2026-12-13",
+      "source_url": "https://hex.pm/api/packages/cowboy",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2014-08-01"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2017-10-05"
+            }
+          ],
+          "evidence_note": "Hex (hex.pm) version history for cowboy: 2 major(s) (1, 2)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:devise",
+      "package_name": "devise",
+      "ecosystem": "rubygems",
+      "observed_at": "2026-12-13",
+      "source_url": "https://rubygems.org/api/v1/versions/devise.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2009-10-21"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2010-02-09"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2012-01-26"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2013-07-14"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2016-04-18"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2026-01-23"
+            }
+          ],
+          "evidence_note": "RubyGems (rubygems.org) version history for devise: 6 major(s) (0, 1, 2, 3, 4, 5)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:doctrine",
+      "package_name": "doctrine/orm",
+      "ecosystem": "packagist",
+      "observed_at": "2026-12-13",
+      "source_url": "https://packagist.org/packages/doctrine/orm.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2011-11-21"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2024-02-03"
+            }
+          ],
+          "evidence_note": "Packagist (packagist.org) version history for doctrine/orm: 2 major(s) (2, 3)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ecto",
+      "package_name": "ecto",
+      "ecosystem": "hex",
+      "observed_at": "2026-12-13",
+      "source_url": "https://hex.pm/api/packages/ecto",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2014-05-01"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2015-08-25"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2016-06-21"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2018-10-29"
+            }
+          ],
+          "evidence_note": "Hex (hex.pm) version history for ecto: 4 major(s) (0, 1, 2, 3)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:efcore",
+      "package_name": "Microsoft.EntityFrameworkCore",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "11",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for Microsoft.EntityFrameworkCore: 10 major(s) (1, 2, 3, 5, 6, 7, 8, 9, 10, 11)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ehcache",
+      "package_name": "org.ehcache:ehcache",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:org.ehcache+AND+a:ehcache&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2016-04-15"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for org.ehcache:ehcache: 1 major(s) (3)"
+        },
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.10.8",
+          "evidence_note": "Maven Central (search.maven.org) latest version for org.ehcache:ehcache: 3.10.8"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ent",
+      "package_name": "entgo.io/ent",
+      "ecosystem": "go",
+      "observed_at": "2026-12-13",
+      "source_url": "https://proxy.golang.org/entgo.io/ent/@v/list",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2026-03-17"
+            }
+          ],
+          "evidence_note": "Go module proxy (proxy.golang.org) version history for entgo.io/ent: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:gorm",
+      "package_name": "gorm.io/gorm",
+      "ecosystem": "go",
+      "observed_at": "2026-12-13",
+      "source_url": "https://proxy.golang.org/gorm.io/gorm/@v/list",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-06-22"
+            }
+          ],
+          "evidence_note": "Go module proxy (proxy.golang.org) version history for gorm.io/gorm: 2 major(s) (0, 1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:grape",
+      "package_name": "grape",
+      "ecosystem": "rubygems",
+      "observed_at": "2026-12-13",
+      "source_url": "https://rubygems.org/api/v1/versions/grape.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2010-11-13"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2017-07-03"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2023-11-11"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2025-11-15"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2026-09-07"
+            }
+          ],
+          "evidence_note": "RubyGems (rubygems.org) version history for grape: 5 major(s) (0, 1, 2, 3, 4)"
+        },
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "4.1.0",
+          "evidence_note": "RubyGems (rubygems.org) latest version for grape: 4.1.0"
+        }
+      }
+    },
+    {
+      "record_id": "tech:guava",
+      "package_name": "com.google.guava:guava",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2011-09-28"
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": "2011-12-18"
+            },
+            {
+              "major": "12",
+              "status": "unknown",
+              "released_at": "2012-04-30"
+            },
+            {
+              "major": "13",
+              "status": "unknown",
+              "released_at": "2012-08-02"
+            },
+            {
+              "major": "14",
+              "status": "unknown",
+              "released_at": "2013-02-25"
+            },
+            {
+              "major": "15",
+              "status": "unknown",
+              "released_at": "2013-09-06"
+            },
+            {
+              "major": "16",
+              "status": "unknown",
+              "released_at": "2014-01-17"
+            },
+            {
+              "major": "17",
+              "status": "unknown",
+              "released_at": "2014-04-22"
+            },
+            {
+              "major": "18",
+              "status": "unknown",
+              "released_at": "2014-08-25"
+            },
+            {
+              "major": "19",
+              "status": "unknown",
+              "released_at": "2015-12-09"
+            },
+            {
+              "major": "20",
+              "status": "unknown",
+              "released_at": "2016-10-28"
+            },
+            {
+              "major": "21",
+              "status": "unknown",
+              "released_at": "2017-01-12"
+            },
+            {
+              "major": "22",
+              "status": "unknown",
+              "released_at": "2017-05-22"
+            },
+            {
+              "major": "23",
+              "status": "current",
+              "released_at": "2017-08-04"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for com.google.guava:guava: 14 major(s) (10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hangfire",
+      "package_name": "Hangfire.AspNetCore",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/hangfire.aspnetcore/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for Hangfire.AspNetCore: 1 major(s) (1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jackson",
+      "package_name": "com.fasterxml.jackson.core:jackson-databind",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:com.fasterxml.jackson.core+AND+a:jackson-databind&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2012-09-06"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for com.fasterxml.jackson.core:jackson-databind: 1 major(s) (2)"
+        },
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.19.0",
+          "evidence_note": "Maven Central (search.maven.org) latest version for com.fasterxml.jackson.core:jackson-databind: 2.19.0"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jdbi",
+      "package_name": "org.jdbi:jdbi3-core",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:org.jdbi+AND+a:jdbi3-core&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2017-11-23"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for org.jdbi:jdbi3-core: 1 major(s) (3)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jooq",
+      "package_name": "org.jooq:jooq",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:org.jooq+AND+a:jooq&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2016-03-01"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for org.jooq:jooq: 1 major(s) (3)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:karate",
+      "package_name": "io.karatelabs:karate-core",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:io.karatelabs+AND+a:karate-core&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2024-08-05"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for io.karatelabs:karate-core: 1 major(s) (1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:kotest",
+      "package_name": "io.kotest:kotest-runner-junit5",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:io.kotest+AND+a:kotest-runner-junit5&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-08-26"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-03-22"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2021-11-24"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for io.kotest:kotest-runner-junit5: 3 major(s) (2, 4, 5)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:langchain4j",
+      "package_name": "dev.langchain4j:langchain4j",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:dev.langchain4j+AND+a:langchain4j&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2023-06-20"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2025-05-14"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for dev.langchain4j:langchain4j: 2 major(s) (0, 1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:libgdx",
+      "package_name": "com.badlogicgames.gdx:gdx",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:com.badlogicgames.gdx+AND+a:gdx&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2013-11-03"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2014-04-20"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for com.badlogicgames.gdx:gdx: 2 major(s) (0, 1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:livewire",
+      "package_name": "livewire/livewire",
+      "ecosystem": "packagist",
+      "observed_at": "2026-12-13",
+      "source_url": "https://packagist.org/packages/livewire/livewire.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2019-04-15"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2020-02-26"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-09-07"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2023-08-24"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2026-01-14"
+            }
+          ],
+          "evidence_note": "Packagist (packagist.org) version history for livewire/livewire: 5 major(s) (0, 1, 2, 3, 4)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:logrus",
+      "package_name": "github.com/sirupsen/logrus",
+      "ecosystem": "go",
+      "observed_at": "2026-12-13",
+      "source_url": "https://proxy.golang.org/github.com/sirupsen/logrus/@v/list",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-08-25"
+            }
+          ],
+          "evidence_note": "Go module proxy (proxy.golang.org) version history for github.com/sirupsen/logrus: 2 major(s) (0, 1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:lucene",
+      "package_name": "org.apache.lucene:lucene-core",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2006-06-11"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2006-06-11"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2009-11-25"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2012-10-11"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2015-02-19"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2016-04-07"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2017-09-19"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2019-03-13"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2021-12-07"
+            },
+            {
+              "major": "10",
+              "status": "current",
+              "released_at": "2024-10-14"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for org.apache.lucene:lucene-core: 10 major(s) (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:masstransit",
+      "package_name": "MassTransit",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/masstransit/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "9",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for MassTransit: 8 major(s) (2, 3, 4, 5, 6, 7, 8, 9)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mediatr",
+      "package_name": "MediatR",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/mediatr/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "12",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "13",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "14",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "15",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for MediatR: 16 major(s) (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:minitest",
+      "package_name": "minitest",
+      "ecosystem": "rubygems",
+      "observed_at": "2026-12-13",
+      "source_url": "https://rubygems.org/api/v1/versions/minitest.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2009-07-25"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2010-11-11"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2012-05-09"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2012-09-29"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2013-05-10"
+            },
+            {
+              "major": "6",
+              "status": "current",
+              "released_at": "2025-12-17"
+            }
+          ],
+          "evidence_note": "RubyGems (rubygems.org) version history for minitest: 6 major(s) (1, 2, 3, 4, 5, 6)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:monogame",
+      "package_name": "MonoGame.Framework",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/monogame.framework/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for MonoGame.Framework: 1 major(s) (3)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mstest",
+      "package_name": "MSTest.TestAdapter",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/mstest.testadapter/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for MSTest.TestAdapter: 4 major(s) (1, 2, 3, 4)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mybatis",
+      "package_name": "org.mybatis:mybatis",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:org.mybatis+AND+a:mybatis&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2010-07-27"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2010-05-20"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for org.mybatis:mybatis: 2 major(s) (2, 3)"
+        },
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.5.19",
+          "evidence_note": "Maven Central (search.maven.org) latest version for org.mybatis:mybatis: 3.5.19"
+        }
+      }
+    },
+    {
+      "record_id": "tech:nunit",
+      "package_name": "NUnit",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/nunit/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for NUnit: 4 major(s) (2, 3, 4, 5)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:plug",
+      "package_name": "plug",
+      "ecosystem": "hex",
+      "observed_at": "2026-12-13",
+      "source_url": "https://hex.pm/api/packages/plug",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2014-04-23"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2015-08-15"
+            }
+          ],
+          "evidence_note": "Hex (hex.pm) version history for plug: 2 major(s) (0, 1)"
+        },
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.20.6",
+          "evidence_note": "Hex (hex.pm) latest version for plug: 1.20.6"
+        }
+      }
+    },
+    {
+      "record_id": "tech:polly",
+      "package_name": "Polly",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/polly/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "8",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for Polly: 8 major(s) (1, 2, 3, 4, 5, 6, 7, 8)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:propel",
+      "package_name": "propel/propel",
+      "ecosystem": "packagist",
+      "observed_at": "2026-12-13",
+      "source_url": "https://packagist.org/packages/propel/propel.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2026-06-23"
+            }
+          ],
+          "evidence_note": "Packagist (packagist.org) version history for propel/propel: 1 major(s) (2)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:quartz-scheduler",
+      "package_name": "org.quartz-scheduler:quartz",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:org.quartz-scheduler+AND+a:quartz&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2010-02-10"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2011-03-28"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for org.quartz-scheduler:quartz: 2 major(s) (1, 2)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rspec",
+      "package_name": "rspec",
+      "ecosystem": "rubygems",
+      "observed_at": "2026-12-13",
+      "source_url": "https://rubygems.org/api/v1/versions/rspec.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2009-07-25"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2009-07-25"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2010-10-10"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2014-06-02"
+            }
+          ],
+          "evidence_note": "RubyGems (rubygems.org) version history for rspec: 4 major(s) (0, 1, 2, 3)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:serilog",
+      "package_name": "Serilog",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/serilog/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for Serilog: 5 major(s) (0, 1, 2, 3, 4)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sidekiq",
+      "package_name": "sidekiq",
+      "ecosystem": "rubygems",
+      "observed_at": "2026-12-13",
+      "source_url": "https://rubygems.org/api/v1/versions/sidekiq.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2012-02-05"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2012-04-10"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2012-06-01"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2014-03-28"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2015-11-16"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2017-04-25"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2019-08-30"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2022-10-27"
+            },
+            {
+              "major": "8",
+              "status": "current",
+              "released_at": "2025-03-05"
+            }
+          ],
+          "evidence_note": "RubyGems (rubygems.org) version history for sidekiq: 9 major(s) (0, 1, 2, 3, 4, 5, 6, 7, 8)"
+        },
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "8.1.8",
+          "evidence_note": "RubyGems (rubygems.org) latest version for sidekiq: 8.1.8"
+        }
+      }
+    },
+    {
+      "record_id": "tech:signalr",
+      "package_name": "Microsoft.AspNetCore.SignalR",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.signalr/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for Microsoft.AspNetCore.SignalR: 1 major(s) (1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:spock",
+      "package_name": "org.spockframework:spock-core",
+      "ecosystem": "maven",
+      "observed_at": "2026-12-13",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:org.spockframework+AND+a:spock-core&core=gav&rows=200&wt=json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2009-03-05"
+            }
+          ],
+          "evidence_note": "Maven Central (search.maven.org) version history for org.spockframework:spock-core: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sqlboiler",
+      "package_name": "github.com/volatiletech/sqlboiler/v4",
+      "ecosystem": "go",
+      "observed_at": "2026-12-13",
+      "source_url": "https://proxy.golang.org/github.com/volatiletech/sqlboiler/v4/@v/list",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2026-01-01"
+            }
+          ],
+          "evidence_note": "Go module proxy (proxy.golang.org) version history for github.com/volatiletech/sqlboiler/v4: 1 major(s) (4)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sqlc",
+      "package_name": "github.com/sqlc-dev/sqlc",
+      "ecosystem": "go",
+      "observed_at": "2026-12-13",
+      "source_url": "https://proxy.golang.org/github.com/sqlc-dev/sqlc/@v/list",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-04-22"
+            }
+          ],
+          "evidence_note": "Go module proxy (proxy.golang.org) version history for github.com/sqlc-dev/sqlc: 2 major(s) (0, 1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:testify",
+      "package_name": "github.com/stretchr/testify",
+      "ecosystem": "go",
+      "observed_at": "2026-12-13",
+      "source_url": "https://proxy.golang.org/github.com/stretchr/testify/@v/list",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-08-17"
+            }
+          ],
+          "evidence_note": "Go module proxy (proxy.golang.org) version history for github.com/stretchr/testify: 1 major(s) (1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:viper",
+      "package_name": "github.com/spf13/viper",
+      "ecosystem": "go",
+      "observed_at": "2026-12-13",
+      "source_url": "https://proxy.golang.org/github.com/spf13/viper/@v/list",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2025-09-08"
+            }
+          ],
+          "evidence_note": "Go module proxy (proxy.golang.org) version history for github.com/spf13/viper: 1 major(s) (1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:wolverine",
+      "package_name": "WolverineFx",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/wolverinefx/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "7",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for WolverineFx: 8 major(s) (0, 1, 2, 3, 4, 5, 6, 7)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:xunit",
+      "package_name": "xunit",
+      "ecosystem": "nuget",
+      "observed_at": "2026-12-13",
+      "source_url": "https://api.nuget.org/v3-flatcontainer/xunit/index.json",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": null
+            }
+          ],
+          "evidence_note": "NuGet (api.nuget.org) version history for xunit: 2 major(s) (1, 2)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:zap-go",
+      "package_name": "go.uber.org/zap",
+      "ecosystem": "go",
+      "observed_at": "2026-12-13",
+      "source_url": "https://proxy.golang.org/go.uber.org/zap/@v/list",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-04-28"
+            }
+          ],
+          "evidence_note": "Go module proxy (proxy.golang.org) version history for go.uber.org/zap: 1 major(s) (1)"
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "record_id": "tech:bleve",
+      "package_name": "github.com/bleve/bleve/v2",
+      "ecosystem": "go",
+      "source_url": "",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:go-testing",
+      "package_name": "testing",
+      "ecosystem": "go",
+      "source_url": "",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:hibernate",
+      "package_name": "org.hibernate.orm:hibernate-core",
+      "ecosystem": "maven",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:org.hibernate.orm+AND+a:hibernate-core&core=gav&rows=200&wt=json",
+      "reason": "no draftable fields in registry document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:slick",
+      "package_name": "com.typesafe.slick:slick",
+      "ecosystem": "maven",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:com.typesafe.slick+AND+a:slick&core=gav&rows=200&wt=json",
+      "reason": "no draftable fields in registry document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:testng",
+      "package_name": "org.testng:testng",
+      "ecosystem": "maven",
+      "source_url": "",
+      "reason": "This operation was aborted"
+    }
+  ]
+}

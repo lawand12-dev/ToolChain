@@ -42,7 +42,10 @@ versions:
   scheme: semver
   latest_stable: "4.19.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: current
+      released_at: "2026-01-01"
 fit:
   use_when:
     - {statement: "A Go service wants compile-time checked database models generated from its real PostgreSQL or MySQL schema.", evidence_ids: ["ev-002"]}
@@ -67,6 +70,12 @@ evidence:
   - {id: ev-001, claim: "sqlboiler GitHub repository publishes the Go code generator under the MIT License.", source_url: "https://github.com/volatiletech/sqlboiler", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official sqlboiler documentation describes schema-driven model generation for PostgreSQL, MySQL, and SQLite.", source_url: "https://github.com/volatiletech/sqlboiler/blob/master/README.md", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms volatiletech/sqlboiler latest stable version 4.19.5 (accessed 2026-12-12).","source_url":"https://github.com/volatiletech/sqlboiler/releases/tag/v4.19.5","source_tier":"tier2_registry_advisory","version_scope":"4.19.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sqlboiler: versions.tracked_majors (source: https://proxy.golang.org/github.com/volatiletech/sqlboiler/v4/@v/list).'
+    source_url: https://proxy.golang.org/github.com/volatiletech/sqlboiler/v4/@v/list
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Supported driver versions and template customization points were not verified in this record."

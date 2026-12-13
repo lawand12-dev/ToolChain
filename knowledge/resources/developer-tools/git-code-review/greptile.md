@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary SaaS with Free, Pro, and Enterprise plans on the official pricing page; per-plan prices are not pinned in this entry."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Starter
+      price_usd_month: 0
+      summary: 'Free tier: 1 active developer, 50 free credits per month, unlimited repositories'
+    - name: Pro
+      price_usd_month: null
+      summary: Unlimited developers/agents, prepaid shared credits at $1 per credit, no seat fees; unlimited repositories, learning & custom context, Knowledge Base MCP, cross-repo context, team analytics, integrations
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom pricing: everything in Pro plus self-hosted deployment, SSO/SAML, role-based access, enterprise integrations, security/compliance reviews, dedicated Slack support, custom invoicing'
 platforms: ["browser", "cloud"]
 software_status:
   state: "active"
@@ -86,6 +96,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:greptile: links.documentation (source: https://www.greptile.com/docs/introduction).'
     source_url: https://www.greptile.com/docs/introduction
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:greptile: pricing.tiers (source: https://greptile.com/pricing).'
+    source_url: https://greptile.com/pricing
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

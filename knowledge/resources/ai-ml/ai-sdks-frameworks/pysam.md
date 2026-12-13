@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "pysam", github_repo: "pysam-developers/pysam"}
 links:
   official_site: "https://pysam.readthedocs.io/"
-  documentation: null
+  documentation: https://pysam.readthedocs.io/en/latest/
   repository: "https://github.com/pysam-developers/pysam"
   changelog: null
   pricing: null
@@ -54,6 +54,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:pysam: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pysam/json).'
     source_url: https://pypi.org/pypi/pysam/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:pysam: links.documentation (source: https://github.com/pysam-developers/pysam).'
+    source_url: https://github.com/pysam-developers/pysam
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

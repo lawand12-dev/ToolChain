@@ -97,6 +97,34 @@ relationships:
     conditions: "Published as a Python package installed with pip or run via the official Docker image."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:markdown
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:gitpython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -128,6 +156,48 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "9.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:mkdocs-material: PyPI requires_dist of mkdocs-material@9.8.2: colorama>=0.4 (source: https://pypi.org/pypi/mkdocs-material/json).'
+    source_url: https://pypi.org/pypi/mkdocs-material/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:mkdocs-material: PyPI requires_dist of mkdocs-material@9.8.2: jinja2>=3.1.6 (source: https://pypi.org/pypi/mkdocs-material/json).'
+    source_url: https://pypi.org/pypi/mkdocs-material/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:markdown for tech:mkdocs-material: PyPI requires_dist of mkdocs-material@9.8.2: markdown>=3.8.1 (source: https://pypi.org/pypi/mkdocs-material/json).'
+    source_url: https://pypi.org/pypi/mkdocs-material/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:mkdocs-material: PyPI requires_dist of mkdocs-material@9.8.2: pygments>=2.20.0 (source: https://pypi.org/pypi/mkdocs-material/json).'
+    source_url: https://pypi.org/pypi/mkdocs-material/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:mkdocs-material: PyPI requires_dist of mkdocs-material@9.8.2: requests>=2.33.0 (source: https://pypi.org/pypi/mkdocs-material/json).'
+    source_url: https://pypi.org/pypi/mkdocs-material/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:gitpython for tech:mkdocs-material: PyPI requires_dist of mkdocs-material@9.8.2: gitpython>=3.2.1; extra == "git" (source: https://pypi.org/pypi/mkdocs-material/json).'
+    source_url: https://pypi.org/pypi/mkdocs-material/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:mkdocs-material: PyPI requires_dist of mkdocs-material@9.8.2: pillow>=13.0.0; extra == "imaging" (source: https://pypi.org/pypi/mkdocs-material/json).'
+    source_url: https://pypi.org/pypi/mkdocs-material/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Compatibility matrices between specific 9.8.x patches and third-party MkDocs plugins should be checked in each plugin's docs before pinning in production CI."
 spec:

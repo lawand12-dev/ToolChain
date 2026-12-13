@@ -103,6 +103,62 @@ relationships:
     conditions: "OpenTofu keeps HCL; Pulumi replaces HCL with programs in TypeScript/Python/Go."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:debugpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:dill
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:grpc
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:grpc-grpc-js
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:opentelemetry-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:execa
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:ini
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:js-yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:minimist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:normalize-package-data
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -140,6 +196,90 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:debugpy for tech:pulumi: PyPI requires_dist of pulumi@3.280.0: debugpy~=1.8.7 (source: https://pypi.org/pypi/pulumi/json).'
+    source_url: https://pypi.org/pypi/pulumi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:dill for tech:pulumi: PyPI requires_dist of pulumi@3.280.0: dill~=0.4 (source: https://pypi.org/pypi/pulumi/json).'
+    source_url: https://pypi.org/pypi/pulumi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:pulumi: PyPI requires_dist of pulumi@3.280.0: grpcio<2,>=1.68.1; python_version < "3.14" (source: https://pypi.org/pypi/pulumi/json).'
+    source_url: https://pypi.org/pypi/pulumi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:pulumi: PyPI requires_dist of pulumi@3.280.0: packaging>=26.0 (source: https://pypi.org/pypi/pulumi/json).'
+    source_url: https://pypi.org/pypi/pulumi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:pulumi: PyPI requires_dist of pulumi@3.280.0: protobuf<7,>=3.20.3 (source: https://pypi.org/pypi/pulumi/json).'
+    source_url: https://pypi.org/pypi/pulumi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:pulumi: PyPI requires_dist of pulumi@3.280.0: pyyaml~=6.0 (source: https://pypi.org/pypi/pulumi/json).'
+    source_url: https://pypi.org/pypi/pulumi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:grpc-grpc-js for tech:pulumi: npm registry dependencies of @pulumi/pulumi@3.280.0: @grpc/grpc-js ^1.10.1 (source: https://registry.npmjs.org/%40pulumi%2Fpulumi).'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fpulumi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:pulumi: npm registry dependencies of @pulumi/pulumi@3.280.0: @opentelemetry/api ~1.9 (source: https://registry.npmjs.org/%40pulumi%2Fpulumi).'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fpulumi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:execa for tech:pulumi: npm registry dependencies of @pulumi/pulumi@3.280.0: execa ^5.1.0 (source: https://registry.npmjs.org/%40pulumi%2Fpulumi).'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fpulumi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:ini for tech:pulumi: npm registry dependencies of @pulumi/pulumi@3.280.0: ini ^2.0.0 (source: https://registry.npmjs.org/%40pulumi%2Fpulumi).'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fpulumi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:pulumi: npm registry dependencies of @pulumi/pulumi@3.280.0: js-yaml ^4.3.2 (source: https://registry.npmjs.org/%40pulumi%2Fpulumi).'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fpulumi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:pulumi: npm registry dependencies of @pulumi/pulumi@3.280.0: minimist ^1.2.6 (source: https://registry.npmjs.org/%40pulumi%2Fpulumi).'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fpulumi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:normalize-package-data for tech:pulumi: npm registry dependencies of @pulumi/pulumi@3.280.0: normalize-package-data ^6.0.0 (source: https://registry.npmjs.org/%40pulumi%2Fpulumi).'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fpulumi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:pulumi: npm registry dependencies of @pulumi/pulumi@3.280.0: semver ^7.5.2 (source: https://registry.npmjs.org/%40pulumi%2Fpulumi).'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fpulumi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact Pulumi Cloud pricing tiers per-seat/per-resource should be checked on pulumi.com/pricing before adopting the hosted backend."
 spec:

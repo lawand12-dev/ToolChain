@@ -115,6 +115,34 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:modelcontextprotocol-sdk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:ajv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:better-sqlite3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:tsx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -149,6 +177,48 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "5.8.10"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-sdk for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: @modelcontextprotocol/sdk ^1.32.0 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
+    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:ajv for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: ajv ^8.18.0 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
+    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:better-sqlite3 for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: better-sqlite3 ^12.10.0 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
+    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:chalk for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: chalk ^5.3.0 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
+    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:commander for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: commander ^12.1.0 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
+    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:tsx for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: tsx ^4.19.2 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
+    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:zod for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: zod ^3.23.8 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
+    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Worker CLI availability and pricing change per vendor; verify codex/gemini/cursor-agent installs before enabling teams."
 spec:

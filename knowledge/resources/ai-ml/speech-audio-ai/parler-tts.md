@@ -60,6 +60,30 @@ fit:
 relationships:
   - {"target_id": "tech:kokoro", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Local TTS alternative trading preset voices for description-controlled expressive speech.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:piper", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Lightweight local TTS alternative with a smaller runtime footprint.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:accelerate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -71,6 +95,42 @@ evidence:
   - {"id": "ev-002", "claim": "Hugging Face documentation describes Parler-TTS models conditioned on text descriptions of the voice.", "source_url": "https://huggingface.co/docs/transformers/main/model_doc/parler_tts", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms parler-tts latest stable version 0.2.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/parler-tts/json","source_tier":"tier2_registry_advisory","version_scope":"0.2.3","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/parler-tts/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: transformers<=4.46.1,>=4.46.1 (source: https://pypi.org/pypi/parler-tts/json).'
+    source_url: https://pypi.org/pypi/parler-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: torch (source: https://pypi.org/pypi/parler-tts/json).'
+    source_url: https://pypi.org/pypi/parler-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: protobuf>=4.0.0 (source: https://pypi.org/pypi/parler-tts/json).'
+    source_url: https://pypi.org/pypi/parler-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: ruff<=0.0.259,>=0.0.241; extra == "dev" (source: https://pypi.org/pypi/parler-tts/json).'
+    source_url: https://pypi.org/pypi/parler-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: accelerate; extra == "train" (source: https://pypi.org/pypi/parler-tts/json).'
+    source_url: https://pypi.org/pypi/parler-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: datasets[audio]>=2.14.5; extra == "train" (source: https://pypi.org/pypi/parler-tts/json).'
+    source_url: https://pypi.org/pypi/parler-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Checkpoint sizes, description conditioning, and DAC codec pairing vary by release; pin parler-tts with the checkpoint."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

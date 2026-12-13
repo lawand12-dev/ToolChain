@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "3.8.6.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: null
 fit:
   use_when:
     - {statement: "You are writing a C# 2D or 3D game for desktop and mobile and want an XNA-inspired code-first framework.", evidence_ids: ["ev-002"]}
@@ -59,6 +62,12 @@ evidence:
   - {id: "ev-001", claim: "MonoGame is distributed under the MIT License in the MonoGame/MonoGame repository on GitHub.", source_url: "https://github.com/MonoGame/MonoGame/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official MonoGame documentation describes templates, the game loop, content pipeline, graphics, input, and platform targets.", source_url: "https://docs.monogame.net", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms MonoGame/MonoGame latest stable version 3.8.6.1 (accessed 2026-12-12).","source_url":"https://github.com/MonoGame/MonoGame/releases/tag/v3.8.6.1","source_tier":"tier2_registry_advisory","version_scope":"3.8.6.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:monogame: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/monogame.framework/index.json).'
+    source_url: https://api.nuget.org/v3-flatcontainer/monogame.framework/index.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official MonoGame releases."
   - "Current console platform support and SDK requirements were not pinned in this revision."

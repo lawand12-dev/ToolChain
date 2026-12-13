@@ -61,6 +61,18 @@ fit:
     - {"statement": "JAX's functional programming model and XLA compile times are a learning curve versus eager PyTorch debugging.", "evidence_ids": ["ev-002"]}
 relationships:
   - {target_id: "tech:pytorch", relation: "alternative_to", status: "conditional", conditions: "JAX combines NumPy-style APIs with XLA compilation for CPU, GPU and TPU programs, while PyTorch provides tensor computation, autograd and GPU acceleration for training and running neural networks in Python.", evidence_ids: ["ev-001"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -73,6 +85,24 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms jax latest stable version 0.12.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jax/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:jax: versions.tracked_majors (source: https://pypi.org/pypi/jax/json).'
+    source_url: https://pypi.org/pypi/jax/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:jax: PyPI requires_dist of jax@0.12.1: numpy>=2.2 (source: https://pypi.org/pypi/jax/json).'
+    source_url: https://pypi.org/pypi/jax/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:jax: PyPI requires_dist of jax@0.12.1: scipy>=1.15 (source: https://pypi.org/pypi/jax/json).'
+    source_url: https://pypi.org/pypi/jax/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:jax: PyPI requires_dist of jax@0.12.1: requests; extra == "tpu" (source: https://pypi.org/pypi/jax/json).'
     source_url: https://pypi.org/pypi/jax/json
     source_tier: tier2_registry_advisory
     version_scope: null

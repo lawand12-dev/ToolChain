@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/sherpa-onnx"
 links:
   official_site: "https://k2-fsa.github.io/sherpa/onnx/"
-  documentation: null
+  documentation: https://k2-fsa.github.io/sherpa/onnx/index.html
   repository: "https://github.com/k2-fsa/sherpa-onnx"
   changelog: "https://github.com/k2-fsa/sherpa-onnx/releases"
   pricing: null
@@ -79,6 +79,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:sherpa-onnx: versions.tracked_majors (source: https://pypi.org/pypi/sherpa-onnx/json).'
     source_url: https://pypi.org/pypi/sherpa-onnx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:sherpa-onnx: links.documentation (source: https://github.com/k2-fsa/sherpa-onnx).'
+    source_url: https://github.com/k2-fsa/sherpa-onnx
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

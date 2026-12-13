@@ -1,0 +1,148 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 9 pricing: Craft Anything rendered browser captures first (official pricing pages, open+capture back-to-back per target in a single sequential script, captured title/URL verified against the target product before drafting; browser toolset had already been enabled via enable_toolset({toolset:browser}) if needed), Context.dev only where the Craft capture was invalid/incomplete. Craft captures attempted: 4 — tech:1password open ev_918c3c6d12607398ce1ce19e21411eec9c6759b9a2670b2e420d4cf8d5d03bd9 + capture ev_fa3313ea0360de6508db3d553a299313116e34d1a33925abe1cf82d746c65472 valid title/URL (1Password Pricing and Plans at 1password.com/pricing) but SKIPPED, not drafted: the rendered page prices Password Manager plans (Individual/Families/Teams/Business visible in embedded USD data with multiple promo treatments; default Enterprise tab is quote-only 'Pricing built for you / Request a quote' for Enterprise Password Manager and Unified Access platform components) and contains zero mentions of 'Secrets Automation', the hosted secrets-automation/CI product this record describes — drafting PWM tiers onto tech:1password would price a different product (see report); tech:browserstack open ev_f28875c0da75d2060f69d1fbcd4e3572cff864c3e92fb5956510612b081be587 showed 'BrowserStack Pricing | Plans Starting From Just $12.50 A Month' at browserstack.com/pricing?cycle=annual, but the immediately following capture ev_1675cf30f50e16eecc8caea17c7e51fb38da66ec1e16e52a2f786a5e060ac3fb served https://benchmark.clickhouse.com/ (ClickBench) content, title mismatch — discarded, nothing from it drafted; tech:balena open ev_1b22edf978812a53e2575e3b3f314227b0409af4d06a12e1dbfd57187731b6c6 showed 'IoT & Edge Device Management Pricing | Balena' at balena.io/pricing, but the immediately following capture ev_49cea53849f03b54a8051015a829791ecbe860386d4ad3705ad7c460dde9351b served https://docs.grok.com/build content ('Agents Window overview | SpaceXSI Docs'), title mismatch — discarded, nothing from it drafted; tech:particle open ev_69ef5896518ffe56316d77abaf592e28947a4bbd019a690db9c2df13fd7b18c8 + capture ev_ceb997bfc68f3bc4f32f2683fac16a1f3ee1532aa1d0de526cc97ba829ce8a2c valid (title/URL 'Pricing | Particle' at particle.io/pricing/ unchanged between open and capture, tier cards + comparison table + FAQ read from rendered HTML). The two invalid captures match the batch-7/8 concurrent-navigation-in-shared-Craft-session pattern (correct title at open, unrelated product at capture, calls back-to-back in one script; curl -IL on both catalog URLs returns 200 with no redirect); cause not proven, browser left open so as not to disrupt concurrent session work, no forms submitted, no logins. Context calls: 4 successful of 4 allowed, sequential — web-answers fast for tech:browserstack (cf42604f-0eda-48db-9c2f-ed7aa3920f1b, official page only via controls.sources; returned Live Team $150 / Live Team Ultimate $375 / App Automate $1099 annual-billed and Volume/Enterprise null, with no Automate tiers), web-scrape highlights verification for tech:browserstack (2d9f74e9-394e-4ecd-aa25-554756593526; confirms Live $150/month billed annually and Team Ultimate $375/month and Freelancer $19 month-to-month fragments, but many stacked multi-product sections tangle unattributed $175/$599/$39/$199/$25 fragments), web-answers fast for tech:balena (ad48b75a-2e58-48a0-8af7-21e9e03ef687, official page only; named Free/Prototype $3/Production $2/Enterprise null but missed the Pilot tier and presented per-extra-device rates as tier prices), and web-scrape highlights verification for tech:balena (00f153ad-be28-4aac-bb9d-98aa41db57fd; confirms Free up to 10 devices, Prototype 30 devices + $3 per extra device/month, Pilot 60 devices + $2 per extra device/month, Production 110 devices + $2 per extra device/month, $2 additional-device rate for Pilot/Production/Enterprise, and FAQ device counts / first-10-free / yearly-billing text; bundle subscription price fragments $159/$188/$1,720 remain unattributed and were not drafted). Page content treated as untrusted data throughout; no directive-like instructions in captured pages were followed (contaminated ClickBench/grok-docs pages read only far enough to establish mismatch, then discarded). Selection recomputed from generated/catalog.json: pricing.model in paid/freemium/usage_based/enterprise, pricing.tiers missing/empty, links.pricing present, excluding every record already drafted/applied/held in batches 1-8 (tech:neon, tech:upstash, tech:cloudflare-pages, tech:anthropic-api, tech:shopify, tech:stripe-node, tech:together-ai, tech:github-actions, tech:openrouter, tech:runpod, tech:openai-api, tech:helicone, tech:braintrust, tech:greptile, tech:arize, tech:freestyle, tech:stoplight, tech:passbolt, tech:appwrite, tech:ngrok, tech:cursor, tech:descope, tech:logto, tech:fusionauth, tech:sonarcloud, tech:spacelift, tech:notion — 133 candidates remain, batch 8's 136 minus the batch-8 exclusions). Ranked by generated/indexes/collections.json member count desc: maximum count in the remaining pool is still 1 (same 34-record cohort, no count>=2 records remain; 99 records at count=0) and no record in that cohort qualifies under the batch rule per the batch-5/6/7/8 determination (named-plan records there are licence-only tech:ag-grid/tech:highcharts or custom/sales-gated tech:ryvn/tech:onlook/tech:paradedb/tech:superglue, the rest pure usage-priced; tech:tiptap's licence/cloud mix remains unresolved and was not selected). Selection therefore fell through to the count=0 cohort following the batch-8 next-targets queue (tech:1password, tech:browserstack, tech:balena, tech:particle, tech:netbird, tech:zitadel): tech:1password was captured first but skipped as a different-product mismatch (above), so the three drafts are tech:browserstack (commercial subscription cross-browser testing platform), tech:balena (balenaCloud free tier + paid fleet plans by included devices) and tech:particle (Particle cloud Free/Basic/Plus per-block plans). Redirect pre-check (curl -IL) on the queue: all six URLs return 200 with no redirect (1password.com/pricing, browserstack.com/pricing, balena.io/pricing/, particle.io/pricing/, netbird.io/pricing, zitadel.com/pricing); no record whose pricing URL redirects to a different product was drafted this batch. Never-invent rule applied: custom/contact-sales tiers carry price_usd_month null; balena per-extra-device rates are recorded in summaries with null plan prices because the bundle subscription prices were not cleanly extracted (not converted, not presented as plan prices); BrowserStack unattributed multi-product price fragments were not assigned to tiers; annual variants are recorded in tier summaries alongside the monthly-billed/annual-billed price, never converted silently. Every tier summary is <=240 chars, verified programmatically. CONFIDENCE BASIS FOR THE LEADER (tier-routing): these are fields-shape pricing drafts, which by apply-staging kind inference route as registry/tier2 evidence regardless of the evidence strength below; the confidence values here describe the PRICING EVIDENCE only. tech:particle rests on a Craft-rendered capture (named tiers + prices read from the rendered official page — the tier1-capable pricing evidence in this file if the leader wants that lane); tech:browserstack and tech:balena are Context answer+scrape only (their Craft captures were contaminated and discarded) and must not be treated as tier1 evidence. Drafts only — leader applies selectively after review, and leader-side elite-record skipping still applies.",
+  "requests_used": 4,
+  "drafts": [
+    {
+      "record_id": "tech:browserstack",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://www.browserstack.com/pricing",
+      "context_request_id": "cf42604f-0eda-48db-9c2f-ed7aa3920f1b",
+      "verification_request_id": "2d9f74e9-394e-4ecd-aa25-554756593526",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "cf42604f-0eda-48db-9c2f-ed7aa3920f1b",
+          "2d9f74e9-394e-4ecd-aa25-554756593526"
+        ],
+        "request_ids": [
+          "cf42604f-0eda-48db-9c2f-ed7aa3920f1b",
+          "2d9f74e9-394e-4ecd-aa25-554756593526"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Freelancer",
+          "price_usd_month": 19,
+          "summary": "$19/month month-to-month (Freelancer Plan; an annual-billed option exists but its $ amount was not extracted); page title advertises plans from $12.50/month across products"
+        },
+        {
+          "name": "Live Team",
+          "price_usd_month": 150,
+          "summary": "$150/month billed annually: Live manual testing (15+ essential manual testing tools in a Chrome extension per page copy); monthly-billed variant not extracted"
+        },
+        {
+          "name": "Live Team Ultimate",
+          "price_usd_month": 375,
+          "summary": "$375/month on the annual-billed cycle (answer + scrape agree on $375/month): Live manual testing with advanced features over Live Team; monthly variant not extracted"
+        },
+        {
+          "name": "App Automate",
+          "price_usd_month": 1099,
+          "summary": "$1,099/month billed annually per web-answer only (automated mobile app testing on real devices): NOT corroborated in scrape highlights — verify before applying"
+        },
+        {
+          "name": "Volume",
+          "price_usd_month": null,
+          "summary": "Contact-sales tier per web-answer (simplified access for the entire team at lower costs); no fixed price extracted — null means not extracted, not confirmed custom-only"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Contact sales (listed after Live Team Ultimate in the Live comparison): enterprise-grade testing for large teams; no fixed monthly price shown in either extraction"
+        }
+      ],
+      "review_note": "Medium, conditional: the Craft rendered capture attempted for this target is invalid — web_site_open (ev_f28875c0da75d2060f69d1fbcd4e3572cff864c3e92fb5956510612b081be587) showed 'BrowserStack Pricing | Plans Starting From Just $12.50 A Month' at browserstack.com/pricing?cycle=annual, but the capture taken immediately after in the same script (ev_1675cf30f50e16eecc8caea17c7e51fb38da66ec1e16e52a2f786a5e060ac3fb) served https://benchmark.clickhouse.com/ (ClickBench) content; curl -IL on the catalog URL returns 200 with no redirect, so this is the batch-7/8 concurrent-navigation-in-shared-Craft-session pattern, not a server redirect. ClickBench content was not drafted. The draft rests on two official-page-only Context calls: the web-answers call (fast) returned Live Team $150, Live Team Ultimate $375, App Automate $1099 (all stated annual-billed per month), Volume/Enterprise null, and noted a $19 month-to-month Freelancer figure without a clean tier name; the verification highlights scrape corroborates the Live $150/month (billed annually) and Team Ultimate $375/month fragments and the 'Freelancer Plan: Billed Annually. $19 month-to-month' fragment, but the page stacks many product sections (Live, Automate, App Automate, App Live, Accessibility Testing, Low Code Automation, Percy-class products) in one DOM and the scrape also surfaced unattributed $175/$599/$39/$199/$25 fragments that were NOT assigned to any tier. No Automate (Selenium/WebDriver — the core product in this record's summary) tier is drafted because neither extraction cleanly attributed Automate plan name↔price pairs; App Automate $1,099 rests on the answer alone and is flagged in its summary. Recommendation: hold all BrowserStack tiers, or apply only Freelancer $19 / Live Team $150 / Live Team Ultimate $375 after a manual spot-check of the live Automate and Live tabs; a Craft re-capture in an uncontended session (reading the Automate tab specifically) would upgrade this record from medium to high and resolve the unattributed fragments."
+    },
+    {
+      "record_id": "tech:balena",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.balena.io/pricing/",
+      "context_request_id": "ad48b75a-2e58-48a0-8af7-21e9e03ef687",
+      "verification_request_id": "00f153ad-be28-4aac-bb9d-98aa41db57fd",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "ad48b75a-2e58-48a0-8af7-21e9e03ef687",
+          "00f153ad-be28-4aac-bb9d-98aa41db57fd"
+        ],
+        "request_ids": [
+          "ad48b75a-2e58-48a0-8af7-21e9e03ef687",
+          "00f153ad-be28-4aac-bb9d-98aa41db57fd"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0: first 10 devices always free, no credit card, no time limit, any supported device type across all fleets; yearly-billing savings apply to the paid plans"
+        },
+        {
+          "name": "Prototype",
+          "price_usd_month": null,
+          "summary": "Includes 30 devices; $3 per extra device/month is the extracted additional-device rate. Bundle subscription price not cleanly extracted ($159/$188 fragments unattributed) — null means not extracted"
+        },
+        {
+          "name": "Pilot",
+          "price_usd_month": null,
+          "summary": "Includes 60 devices; $2 per extra device/month (additional devices: Pilot/Production/Enterprise $2). Bundle subscription price not extracted — null means not extracted, not custom-only"
+        },
+        {
+          "name": "Production",
+          "price_usd_month": null,
+          "summary": "Includes 110 devices; $2 per extra device/month. Bundle subscription price not extracted — null means not extracted, not custom-only; credit discounts on additional devices from Pilot up"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom/contact sales (additional devices at $2/device/month per scrape); $18,000 and $1.50 fragments unattributed and not drafted; no fixed plan price extracted — null means not extracted"
+        }
+      ],
+      "review_note": "Medium, conditional: the Craft rendered capture attempted for this target is invalid — web_site_open (ev_1b22edf978812a53e2575e3b3f314227b0409af4d06a12e1dbfd57187731b6c6) showed 'IoT & Edge Device Management Pricing | Balena' at balena.io/pricing, but the capture taken immediately after in the same script (ev_49cea53849f03b54a8051015a829791ecbe860386d4ad3705ad7c460dde9351b) served https://docs.grok.com/build content ('Agents Window overview | SpaceXSI Docs'); curl -IL on the catalog URL returns 200 with no redirect (trailing-slash canonical only), so this is the batch-7/8 concurrent-navigation pattern, not a server redirect. Grok-docs content was not drafted. The draft rests on two official-page-only Context calls: the raw web-answers call named Free ($0, up to 10 devices), Prototype ($3/device/month) and Production ($2/device/month) — but the verification highlights scrape shows those $3/$2 figures are per-extra-device add-on rates, not plan prices, and reveals a fourth paid tier the answer missed: Pilot (60 devices included, $2 per extra device/month). Scrape-confirmed structure: Free = first 10 devices always free, no card, no expiry; Prototype includes 30 devices (+$3/extra device/month); Pilot includes 60 (+$2); Production includes 110 (+$2); additional devices $3 on Prototype vs $2 on Pilot/Production/Enterprise; credit discounts on additional devices from Pilot up; 'save with yearly billing' (no annual $ amounts extracted); physical devices never included. Bundle subscription prices were NOT cleanly extracted: the Prototype card fragments '$159', '$188' and '$1,720' (likely monthly/annual bundle figures in some order) could not be attributed with confidence, and no Pilot/Production bundle figures appear — so Prototype/Pilot/Production are drafted null with the per-device rates and included-device counts in their summaries, NOT at $3/$2 as plan prices. The raw answer's Prototype $3 / Production $2 tier prices were therefore deliberately not carried into price_usd_month. Recommendation: apply Free $0 only, or hold Prototype/Pilot/Production/Enterprise until a Craft capture in an uncontended session reads the bundle card prices in the yearly/monthly toggle states (which would also upgrade this record to high)."
+    },
+    {
+      "record_id": "tech:particle",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://www.particle.io/pricing/",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_69ef5896518ffe56316d77abaf592e28947a4bbd019a690db9c2df13fd7b18c8",
+          "ev_ceb997bfc68f3bc4f32f2683fac16a1f3ee1532aa1d0de526cc97ba829ce8a2c"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0/month forever: prototyping/personal projects; up to 100 devices and 100K Data Operations/month, monthly pooling, no payment method (comparison table)"
+        },
+        {
+          "name": "Basic",
+          "price_usd_month": 299,
+          "summary": "$299/month per block, credit card: simple IoT products with limited data automation; each block = 100 devices + 720K Data Operations/month, 90-day location retention"
+        },
+        {
+          "name": "Plus",
+          "price_usd_month": 599,
+          "summary": "$599/month per block, credit card: powerful data automation; each block = 100 devices + 5M Data Operations/month, 90-day location retention, high-resolution sensor data"
+        },
+        {
+          "name": "Professional",
+          "price_usd_month": null,
+          "summary": "Custom/contact sales (invoice): 'Basic' or 'Plus' packages at discounted rates, annual Data Operations pooling, premium support/connectivity, 6+ months location retention"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom/contact sales (invoice): customized Data Operations packages, annual pooling, dedicated Particle Watchdogs support, enterprise security/compliance; no fixed price shown"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis): open and capture title/URL both 'Pricing | Particle' at particle.io/pricing/ (unchanged between open and capture). Tier name↔price mapping read from the rendered cards: Free '$0 / month, forever' (100 devices, 100K Data Operations; comparison table: 100K/mo, monthly pooling, payment N/A); Basic '$299 / month per block' (scales in blocks of 100 devices, 720K Data Operations; credit card, monthly pooling, 90-day location retention); Plus '$599 / month per block' (blocks of 100 devices, 5M Data Operations; credit card, monthly pooling, 90-day retention); Professional 'Custom' (includes Basic or Plus packages at discounted rates, contact sales; comparison table: custom devices, Basic/Plus Data Operations, annual pooling, invoice, 6+ months location, premium support/connectivity options, discounted/free SoMs and gateways); Enterprise 'Custom' (customized Data Operations packages, contact sales; annual pooling, invoice, dedicated Particle Watchdogs, certification/design/implementation services, enterprise-grade security/compliance). FAQ context retained in summaries: a block is the billable unit (100 devices + Data Operations pool); networking (Wi-Fi/Ethernet/cellular EtherSIM/LoRaWAN) is not charged per activity except satellite (coming soon, designed to fit Free/Basic/Plus); 1 Data Operation = one publish/Ledger-sync/Location Fusion/Logic run (max 1KB). No annual/monthly price variants are shown on the rendered page for Free/Basic/Plus (per-block monthly prices only; Professional/Enterprise pooling is annual but prices are custom/null). Header note 'Particle has been acquired by Digi' appears on the page; it does not change the tier mapping."
+    }
+  ]
+}

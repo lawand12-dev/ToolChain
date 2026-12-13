@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "dprint", github_repo: "dprint/dprint"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://dprint.dev
   repository: "https://github.com/dprint/dprint"
   changelog: null
   pricing: null

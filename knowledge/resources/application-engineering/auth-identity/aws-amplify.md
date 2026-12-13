@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "aws-amplify", github_repo: "aws-amplify/amplify-js"}
 links:
   official_site: "https://docs.amplify.aws/"
-  documentation: null
+  documentation: https://docs.amplify.aws/lib/q/platform/js
   repository: "https://github.com/aws-amplify/amplify-js"
   changelog: null
   pricing: null
@@ -57,6 +57,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:tslib for tech:aws-amplify: npm registry dependencies of aws-amplify@6.22.2: ^2.5.0 (source: https://registry.npmjs.org/aws-amplify).'
     source_url: https://registry.npmjs.org/aws-amplify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:aws-amplify: links.documentation (source: https://github.com/aws-amplify/amplify-js).'
+    source_url: https://github.com/aws-amplify/amplify-js
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

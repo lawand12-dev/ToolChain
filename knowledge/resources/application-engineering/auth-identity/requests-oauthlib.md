@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "requests-oauthlib", github_repo: "requests/requests-oauthlib"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://requests-oauthlib.readthedocs.org/
   repository: "https://github.com/requests/requests-oauthlib"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:requests-oauthlib: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/requests-oauthlib/json).'
     source_url: https://pypi.org/pypi/requests-oauthlib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:requests-oauthlib: links.documentation (source: https://github.com/requests/requests-oauthlib).'
+    source_url: https://github.com/requests/requests-oauthlib
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "importlib-metadata", github_repo: "python/importlib_metadata"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://importlib-metadata.readthedocs.io
   repository: "https://github.com/python/importlib_metadata"
   changelog: null
   pricing: null
@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:ipython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists importlib-metadata version 10.2.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/importlib-metadata/json", "source_tier": "tier2_registry_advisory", "version_scope": "10.2.0", "observed_at": "2026-12-12"}
@@ -52,6 +72,36 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:importlib-metadata: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python/importlib_metadata).'
     source_url: https://github.com/python/importlib_metadata
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:importlib-metadata: PyPI requires_dist of importlib-metadata@10.2.0: pytest!=8.1.*,>=6; extra == "test" (source: https://pypi.org/pypi/importlib-metadata/json).'
+    source_url: https://pypi.org/pypi/importlib-metadata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:importlib-metadata: PyPI requires_dist of importlib-metadata@10.2.0: packaging; extra == "test" (source: https://pypi.org/pypi/importlib-metadata/json).'
+    source_url: https://pypi.org/pypi/importlib-metadata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:importlib-metadata: PyPI requires_dist of importlib-metadata@10.2.0: sphinx>=3.5; extra == "doc" (source: https://pypi.org/pypi/importlib-metadata/json).'
+    source_url: https://pypi.org/pypi/importlib-metadata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:importlib-metadata: PyPI requires_dist of importlib-metadata@10.2.0: ipython; extra == "perf" (source: https://pypi.org/pypi/importlib-metadata/json).'
+    source_url: https://pypi.org/pypi/importlib-metadata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:importlib-metadata: PyPI requires_dist of importlib-metadata@10.2.0: pytest-cov; extra == "cover" (source: https://pypi.org/pypi/importlib-metadata/json).'
+    source_url: https://pypi.org/pypi/importlib-metadata/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

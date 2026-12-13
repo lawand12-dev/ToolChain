@@ -43,7 +43,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pytest-mock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists gitpython version 3.2.1 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/gitpython/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.2.1", "observed_at": "2026-12-12"}
@@ -60,6 +80,36 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: registry draft applied to tech:gitpython: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/gitpython-developers/GitPython).'
     source_url: https://github.com/gitpython-developers/GitPython
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:gitpython: PyPI requires_dist of gitpython@3.2.1: coverage[toml]; extra == "test" (source: https://pypi.org/pypi/gitpython/json).'
+    source_url: https://pypi.org/pypi/gitpython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:gitpython: PyPI requires_dist of gitpython@3.2.1: mypy==1.18.2; python_version >= "3.9" and extra == "test" (source: https://pypi.org/pypi/gitpython/json).'
+    source_url: https://pypi.org/pypi/gitpython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:gitpython: PyPI requires_dist of gitpython@3.2.1: pytest>=7.3.1; extra == "test" (source: https://pypi.org/pypi/gitpython/json).'
+    source_url: https://pypi.org/pypi/gitpython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:gitpython: PyPI requires_dist of gitpython@3.2.1: pytest-cov; extra == "test" (source: https://pypi.org/pypi/gitpython/json).'
+    source_url: https://pypi.org/pypi/gitpython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:gitpython: PyPI requires_dist of gitpython@3.2.1: pytest-mock; extra == "test" (source: https://pypi.org/pypi/gitpython/json).'
+    source_url: https://pypi.org/pypi/gitpython/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

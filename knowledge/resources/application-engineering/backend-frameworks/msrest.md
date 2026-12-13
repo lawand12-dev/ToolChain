@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:azure-core
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:isodate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:requests-oauthlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists msrest version 0.7.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/msrest/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.7.1", "observed_at": "2026-12-12"}
@@ -45,6 +65,36 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms msrest module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/msrest/json","source_tier":"tier2_registry_advisory","version_scope":"0.7.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:msrest: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/msrest/json).'
+    source_url: https://pypi.org/pypi/msrest/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:azure-core for tech:msrest: PyPI requires_dist of msrest@0.7.1: azure-core (>=1.24.0) (source: https://pypi.org/pypi/msrest/json).'
+    source_url: https://pypi.org/pypi/msrest/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:isodate for tech:msrest: PyPI requires_dist of msrest@0.7.1: isodate (>=0.6.0) (source: https://pypi.org/pypi/msrest/json).'
+    source_url: https://pypi.org/pypi/msrest/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:requests-oauthlib for tech:msrest: PyPI requires_dist of msrest@0.7.1: requests-oauthlib (>=0.5.0) (source: https://pypi.org/pypi/msrest/json).'
+    source_url: https://pypi.org/pypi/msrest/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:msrest: PyPI requires_dist of msrest@0.7.1: requests (~=2.16) (source: https://pypi.org/pypi/msrest/json).'
+    source_url: https://pypi.org/pypi/msrest/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:msrest: PyPI requires_dist of msrest@0.7.1: aiohttp (>=3.0) ; (python_version>=''3.5'') and extra == ''async'' (source: https://pypi.org/pypi/msrest/json).'
     source_url: https://pypi.org/pypi/msrest/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -42,7 +42,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "rolling"
-  latest_stable: null
+  latest_stable: 2.0.0
   lts: null
   tracked_majors: []
 fit:
@@ -96,6 +96,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "master"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:ipxe: versions.latest_stable (source: https://github.com/ipxe/ipxe/releases/tag/v2.0.0).'
+    source_url: https://github.com/ipxe/ipxe/releases/tag/v2.0.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "A pinned latest iPXE release is not recorded here (rolling builds); pin a specific iPXE commit/build, ROM targets, and embedded scripts per environment."
 spec:

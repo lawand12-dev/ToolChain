@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:ignore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists isomorphic-git version 1.45.8 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/isomorphic-git", "source_tier": "tier2_registry_advisory", "version_scope": "1.45.8", "observed_at": "2026-12-12"}
@@ -45,6 +49,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:isomorphic-git: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/isomorphic-git/isomorphic-git).'
     source_url: https://github.com/isomorphic-git/isomorphic-git
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:isomorphic-git: npm registry dependencies of isomorphic-git@1.45.11: ignore ^5.1.4 (source: https://registry.npmjs.org/isomorphic-git).'
+    source_url: https://registry.npmjs.org/isomorphic-git
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

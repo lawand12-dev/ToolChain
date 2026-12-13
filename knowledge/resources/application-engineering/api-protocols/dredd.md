@@ -48,6 +48,50 @@ fit:
 relationships:
   - {target_id: "resource:openapi-specification", relation: "works_with", status: "verified", conditions: "Dredd validates an HTTP implementation against OpenAPI descriptions conforming to the OpenAPI Specification.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:spectral", relation: "works_with", status: "conditional", conditions: "Spectral lints OpenAPI documents statically; Dredd contract-tests a running implementation against the same documents.", evidence_ids: ["ev-002"]}
+  - target_id: tech:chai
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:cross-spawn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:inquirer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:js-yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:make-dir
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:markdown-it
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:ramda
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:uuid
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:which
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:winston
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -58,6 +102,72 @@ evidence:
   - {id: "ev-001", claim: "Dredd originated under the MIT License in apiaryio/dredd, and the Stackly fork keeps the original MIT notice while continuing independently.", source_url: "https://stacklych.github.io/dredd/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Fork documentation states the original Apiary repository was archived on 2024-11-08 and that the fork supports OpenAPI 3.0, 3.1, and 3.2 only, with API Blueprint and OpenAPI 2 no longer supported.", source_url: "https://stacklych.github.io/dredd/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms dredd latest stable version 14.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/dredd","source_tier":"tier2_registry_advisory","version_scope":"14.1.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:chai for tech:dredd: npm registry dependencies of dredd@14.1.0: chai 4.2.0 (source: https://registry.npmjs.org/dredd).'
+    source_url: https://registry.npmjs.org/dredd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:dredd: npm registry dependencies of dredd@14.1.0: cross-spawn 7.0.3 (source: https://registry.npmjs.org/dredd).'
+    source_url: https://registry.npmjs.org/dredd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:glob for tech:dredd: npm registry dependencies of dredd@14.1.0: glob 7.1.6 (source: https://registry.npmjs.org/dredd).'
+    source_url: https://registry.npmjs.org/dredd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:inquirer for tech:dredd: npm registry dependencies of dredd@14.1.0: inquirer 7.1.0 (source: https://registry.npmjs.org/dredd).'
+    source_url: https://registry.npmjs.org/dredd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:dredd: npm registry dependencies of dredd@14.1.0: js-yaml 3.14.0 (source: https://registry.npmjs.org/dredd).'
+    source_url: https://registry.npmjs.org/dredd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:make-dir for tech:dredd: npm registry dependencies of dredd@14.1.0: make-dir 3.1.0 (source: https://registry.npmjs.org/dredd).'
+    source_url: https://registry.npmjs.org/dredd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:markdown-it for tech:dredd: npm registry dependencies of dredd@14.1.0: markdown-it 10.0.0 (source: https://registry.npmjs.org/dredd).'
+    source_url: https://registry.npmjs.org/dredd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:ramda for tech:dredd: npm registry dependencies of dredd@14.1.0: ramda 0.27.0 (source: https://registry.npmjs.org/dredd).'
+    source_url: https://registry.npmjs.org/dredd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:uuid for tech:dredd: npm registry dependencies of dredd@14.1.0: uuid 7.0.3 (source: https://registry.npmjs.org/dredd).'
+    source_url: https://registry.npmjs.org/dredd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:which for tech:dredd: npm registry dependencies of dredd@14.1.0: which 2.0.2 (source: https://registry.npmjs.org/dredd).'
+    source_url: https://registry.npmjs.org/dredd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:winston for tech:dredd: npm registry dependencies of dredd@14.1.0: winston 2.4.0 (source: https://registry.npmjs.org/dredd).'
+    source_url: https://registry.npmjs.org/dredd
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable dredd and fork package versions were not verified in this revision; check the maintained fork releases."
   - "Whether the Stackly fork remains the long-term maintained line was not verified beyond its published documentation."

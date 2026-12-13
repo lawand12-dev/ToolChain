@@ -97,6 +97,74 @@ relationships:
     conditions: "Implemented in Python and installed from PyPI; runs wherever the pinned Python is a supported interpreter."
     status: "verified"
     evidence_ids: ["ev-001"]
+  - target_id: tech:defusedxml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:requests-toolbelt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:importlib-metadata
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:responses
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytest-mock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:werkzeug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pyopenssl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:wheel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -136,6 +204,108 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:defusedxml for tech:httpie: PyPI requires_dist of httpie@3.2.4: defusedxml>=0.6.0 (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:httpie: PyPI requires_dist of httpie@3.2.4: requests[socks]>=2.22.0 (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:httpie: PyPI requires_dist of httpie@3.2.4: Pygments>=2.5.2 (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:requests-toolbelt for tech:httpie: PyPI requires_dist of httpie@3.2.4: requests-toolbelt>=0.9.1 (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:httpie: PyPI requires_dist of httpie@3.2.4: setuptools (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:rich for tech:httpie: PyPI requires_dist of httpie@3.2.4: rich>=9.10.0 (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:httpie: PyPI requires_dist of httpie@3.2.4: importlib-metadata>=1.4.0; python_version < "3.8" (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:httpie: PyPI requires_dist of httpie@3.2.4: colorama>=0.2.4; sys_platform == "win32" (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:httpie: PyPI requires_dist of httpie@3.2.4: pytest; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:responses for tech:httpie: PyPI requires_dist of httpie@3.2.4: responses; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:httpie: PyPI requires_dist of httpie@3.2.4: pytest-mock; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:werkzeug for tech:httpie: PyPI requires_dist of httpie@3.2.4: werkzeug<2.1.0; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pyopenssl for tech:httpie: PyPI requires_dist of httpie@3.2.4: pyopenssl; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:httpie: PyPI requires_dist of httpie@3.2.4: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:httpie: PyPI requires_dist of httpie@3.2.4: pyyaml; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:httpie: PyPI requires_dist of httpie@3.2.4: wheel; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:httpie: PyPI requires_dist of httpie@3.2.4: Jinja2; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
+    source_url: https://pypi.org/pypi/httpie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Whether the CLI resumes faster releases under the desktop-app-focused roadmap should be rechecked against the GitHub releases page at next review."
 spec:

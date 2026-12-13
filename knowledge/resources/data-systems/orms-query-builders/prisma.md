@@ -129,9 +129,9 @@ evidence:
     version_scope: "7.x"
     observed_at: "2026-12-11"
   - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:mysql2 for tech:prisma: npm registry dependencies of prisma@7.10.1: 3.24.4 (source: https://registry.npmjs.org/prisma).'
-    source_url: https://registry.npmjs.org/prisma
-    source_tier: tier2_registry_advisory
+    claim: "prisma@7.10.1 (official prisma packages/cli/package.json at tag 7.10.1) depends on mysql2 3.24.4; release 7.10.1 published 2026-10-19."
+    source_url: https://github.com/prisma/prisma/blob/7.10.1/packages/cli/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

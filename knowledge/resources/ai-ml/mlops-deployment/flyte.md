@@ -66,6 +66,106 @@ fit:
 relationships:
   - {"target_id": "tech:kubernetes", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Flyte backend deploys and executes workflow tasks as Kubernetes workloads.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:kubeflow", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Workflow-orchestration alternative within the Kubernetes ML platform space.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:cachetools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:cloudpickle
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:croniter
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:docstring-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:fsspec
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:grpc
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:importlib-metadata
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:joblib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:keyring
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:markdown-it-py
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:marshmallow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:mashumaro
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:msgpack
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:python-json-logger
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:rich-click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:s3fs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:prometheus-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "PyPI"
@@ -78,6 +178,156 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms flytekit latest stable version 1.16.32 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flytekit/json","source_tier":"tier2_registry_advisory","version_scope":"1.16.32","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:flyte: versions.tracked_majors (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:flyte: PyPI requires_dist of flytekit@1.16.32: cachetools>=5.3.3 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:flyte: PyPI requires_dist of flytekit@1.16.32: click>=6.6 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:flyte: PyPI requires_dist of flytekit@1.16.32: cloudpickle>=2.0.0 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:flyte: PyPI requires_dist of flytekit@1.16.32: croniter>=0.3.20 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:docstring-parser for tech:flyte: PyPI requires_dist of flytekit@1.16.32: docstring-parser>=0.9.0 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:flyte: PyPI requires_dist of flytekit@1.16.32: fsspec>=2024.9.0 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:flyte: PyPI requires_dist of flytekit@1.16.32: grpcio (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:flyte: PyPI requires_dist of flytekit@1.16.32: importlib-metadata (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:flyte: PyPI requires_dist of flytekit@1.16.32: joblib (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:keyring for tech:flyte: PyPI requires_dist of flytekit@1.16.32: keyring>=18.0.1 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:markdown-it-py for tech:flyte: PyPI requires_dist of flytekit@1.16.32: markdown-it-py (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:marshmallow for tech:flyte: PyPI requires_dist of flytekit@1.16.32: marshmallow<4,>=3 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:mashumaro for tech:flyte: PyPI requires_dist of flytekit@1.16.32: mashumaro>=3.15 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:flyte: PyPI requires_dist of flytekit@1.16.32: msgpack>=1.1.0 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:flyte: PyPI requires_dist of flytekit@1.16.32: protobuf!=4.25.0 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:flyte: PyPI requires_dist of flytekit@1.16.32: pygments (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:python-json-logger for tech:flyte: PyPI requires_dist of flytekit@1.16.32: python-json-logger>=2.0.0 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:flyte: PyPI requires_dist of flytekit@1.16.32: pyyaml!=5.4.0,!=5.4.1,!=6.0.0 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:flyte: PyPI requires_dist of flytekit@1.16.32: requests>=2.18.4 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:rich for tech:flyte: PyPI requires_dist of flytekit@1.16.32: rich (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:rich-click for tech:flyte: PyPI requires_dist of flytekit@1.16.32: rich_click (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:flyte: PyPI requires_dist of flytekit@1.16.32: s3fs>=2024.9.0 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:flyte: PyPI requires_dist of flytekit@1.16.32: urllib3>=1.22 (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:flyte: PyPI requires_dist of flytekit@1.16.32: httpx; extra == "agent" (source: https://pypi.org/pypi/flytekit/json).'
+    source_url: https://pypi.org/pypi/flytekit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:flyte: PyPI requires_dist of flytekit@1.16.32: prometheus-client; extra == "agent" (source: https://pypi.org/pypi/flytekit/json).'
     source_url: https://pypi.org/pypi/flytekit/json
     source_tier: tier2_registry_advisory
     version_scope: null

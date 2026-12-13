@@ -11,7 +11,7 @@ subcategory: "realtime-communication"
 tags: ["open-source", "self-hosted", "messaging", "api-first", "go", "distributed-systems"]
 maintainer: {name: "Centrifugal Contributors", type: "community", url: "https://centrifugal.github.io/centrifugo/"}
 external_ids: {github_repo: "centrifugal/centrifugo"}
-links: {official_site: "https://centrifugal.github.io/centrifugo/", documentation: null, repository: "https://github.com/centrifugal/centrifugo", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://centrifugal.github.io/centrifugo/", documentation: "https://centrifugal.dev", repository: "https://github.com/centrifugal/centrifugo", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"
@@ -58,6 +58,12 @@ evidence:
   - {id: "ev-001", claim: "Centrifugo is distributed under the Apache License 2.0 in the centrifugal/centrifugo repository on GitHub.", source_url: "https://github.com/centrifugal/centrifugo", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Centrifugo documentation describes the realtime messaging server, transports, server API, client SDKs, channels, presence, and history.", source_url: "https://centrifugal.github.io/centrifugo/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms centrifugal/centrifugo latest stable version 6.10.5 (accessed 2026-12-12).","source_url":"https://github.com/centrifugal/centrifugo/releases/tag/v6.10.5","source_tier":"tier2_registry_advisory","version_scope":"6.10.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:centrifugo: links.documentation (source: https://github.com/centrifugal/centrifugo).'
+    source_url: https://github.com/centrifugal/centrifugo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Centrifugo version was not verified in this revision; check the official Centrifugo releases."
   - "Centrifugo Cloud pricing and feature boundaries were not verified in this revision."

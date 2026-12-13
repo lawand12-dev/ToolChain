@@ -1,0 +1,2412 @@
+{
+  "mode": "dry-run",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/other-tracked/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:avalonia",
+      "path": "application-engineering/desktop-frameworks/avalonia.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "12",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/avalonia/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/avalonia/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:bandit-server",
+      "path": "application-engineering/backend-frameworks/bandit-server.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-11-05"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2023-10-19"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://hex.pm/api/packages/bandit",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://hex.pm/api/packages/bandit",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:caffeine",
+      "path": "data-systems/caching-kv/caffeine.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2015-03-24"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2015-11-09"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2021-02-21"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:com.github.ben-manes.caffeine+AND+a:caffeine&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:com.github.ben-manes.caffeine+AND+a:caffeine&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:capybara",
+      "path": "quality-security/browser-e2e-testing/capybara.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2009-11-19"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2011-06-14"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2012-11-14"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2018-04-05"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://rubygems.org/api/v1/versions/capybara.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://rubygems.org/api/v1/versions/capybara.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:connect-rpc",
+      "path": "application-engineering/api-protocols/connect-rpc.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": null,
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-10-14"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://proxy.golang.org/connectrpc.com/connect/@v/list",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://proxy.golang.org/connectrpc.com/connect/@v/list",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:cowboy",
+      "path": "application-engineering/backend-frameworks/cowboy.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2014-08-01"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2017-10-05"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://hex.pm/api/packages/cowboy",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://hex.pm/api/packages/cowboy",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:devise",
+      "path": "application-engineering/auth-identity/devise.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2009-10-21"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2010-02-09"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2012-01-26"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2013-07-14"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2016-04-18"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2026-01-23"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://rubygems.org/api/v1/versions/devise.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://rubygems.org/api/v1/versions/devise.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:doctrine",
+      "path": "data-systems/orms-query-builders/doctrine.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2011-11-21"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2024-02-03"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://packagist.org/packages/doctrine/orm.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://packagist.org/packages/doctrine/orm.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ecto",
+      "path": "data-systems/orms-query-builders/ecto.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2014-05-01"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2015-08-25"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2016-06-21"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2018-10-29"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://hex.pm/api/packages/ecto",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://hex.pm/api/packages/ecto",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:efcore",
+      "path": "data-systems/orms-query-builders/efcore.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "11",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ehcache",
+      "path": "data-systems/caching-kv/ehcache.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2016-04-15"
+            }
+          ]
+        },
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "3.10.8"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:org.ehcache+AND+a:ehcache&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:org.ehcache+AND+a:ehcache&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ent",
+      "path": "data-systems/orms-query-builders/ent.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2026-03-17"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://proxy.golang.org/entgo.io/ent/@v/list",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://proxy.golang.org/entgo.io/ent/@v/list",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:gorm",
+      "path": "data-systems/orms-query-builders/gorm.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-06-22"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://proxy.golang.org/gorm.io/gorm/@v/list",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://proxy.golang.org/gorm.io/gorm/@v/list",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:grape",
+      "path": "application-engineering/backend-frameworks/grape.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2010-11-13"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2017-07-03"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2023-11-11"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2025-11-15"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2026-09-07"
+            }
+          ]
+        },
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "4.1.0"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://rubygems.org/api/v1/versions/grape.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://rubygems.org/api/v1/versions/grape.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:guava",
+      "path": "application-engineering/backend-frameworks/guava.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2011-09-28"
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": "2011-12-18"
+            },
+            {
+              "major": "12",
+              "status": "unknown",
+              "released_at": "2012-04-30"
+            },
+            {
+              "major": "13",
+              "status": "unknown",
+              "released_at": "2012-08-02"
+            },
+            {
+              "major": "14",
+              "status": "unknown",
+              "released_at": "2013-02-25"
+            },
+            {
+              "major": "15",
+              "status": "unknown",
+              "released_at": "2013-09-06"
+            },
+            {
+              "major": "16",
+              "status": "unknown",
+              "released_at": "2014-01-17"
+            },
+            {
+              "major": "17",
+              "status": "unknown",
+              "released_at": "2014-04-22"
+            },
+            {
+              "major": "18",
+              "status": "unknown",
+              "released_at": "2014-08-25"
+            },
+            {
+              "major": "19",
+              "status": "unknown",
+              "released_at": "2015-12-09"
+            },
+            {
+              "major": "20",
+              "status": "unknown",
+              "released_at": "2016-10-28"
+            },
+            {
+              "major": "21",
+              "status": "unknown",
+              "released_at": "2017-01-12"
+            },
+            {
+              "major": "22",
+              "status": "unknown",
+              "released_at": "2017-05-22"
+            },
+            {
+              "major": "23",
+              "status": "current",
+              "released_at": "2017-08-04"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hangfire",
+      "path": "data-systems/messaging-pipelines/hangfire.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/hangfire.aspnetcore/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/hangfire.aspnetcore/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:jackson",
+      "path": "application-engineering/backend-frameworks/jackson.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2012-09-06"
+            }
+          ]
+        },
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "2.19.0"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:com.fasterxml.jackson.core+AND+a:jackson-databind&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:com.fasterxml.jackson.core+AND+a:jackson-databind&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:jdbi",
+      "path": "data-systems/orms-query-builders/jdbi.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2017-11-23"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:org.jdbi+AND+a:jdbi3-core&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:org.jdbi+AND+a:jdbi3-core&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:jooq",
+      "path": "data-systems/orms-query-builders/jooq.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2016-03-01"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:org.jooq+AND+a:jooq&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:org.jooq+AND+a:jooq&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:karate",
+      "path": "quality-security/browser-e2e-testing/karate.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2024-08-05"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:io.karatelabs+AND+a:karate-core&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:io.karatelabs+AND+a:karate-core&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:kotest",
+      "path": "quality-security/testing-frameworks/kotest.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-08-26"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-03-22"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2021-11-24"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:io.kotest+AND+a:kotest-runner-junit5&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:io.kotest+AND+a:kotest-runner-junit5&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:langchain4j",
+      "path": "agent-ecosystem/agent-frameworks/langchain4j.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2023-06-20"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2025-05-14"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": null,
+      "evidences": [],
+      "evidence_skipped_reason": "evidence append unsupported: \"evidence\" block is not a sequence"
+    },
+    {
+      "record_id": "tech:libgdx",
+      "path": "application-engineering/mobile-frameworks/libgdx.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2013-11-03"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2014-04-20"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:com.badlogicgames.gdx+AND+a:gdx&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:com.badlogicgames.gdx+AND+a:gdx&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:livewire",
+      "path": "application-engineering/fullstack-frameworks/livewire.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2019-04-15"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2020-02-26"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-09-07"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2023-08-24"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2026-01-14"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://packagist.org/packages/livewire/livewire.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://packagist.org/packages/livewire/livewire.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:logrus",
+      "path": "application-engineering/backend-frameworks/logrus.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-08-25"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://proxy.golang.org/github.com/sirupsen/logrus/@v/list",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://proxy.golang.org/github.com/sirupsen/logrus/@v/list",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:lucene",
+      "path": "data-systems/search-engines/lucene.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2006-06-11"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2006-06-11"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2009-11-25"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2012-10-11"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2015-02-19"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2016-04-07"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2017-09-19"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2019-03-13"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2021-12-07"
+            },
+            {
+              "major": "10",
+              "status": "current",
+              "released_at": "2024-10-14"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:masstransit",
+      "path": "data-systems/messaging-pipelines/masstransit.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "9",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/masstransit/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/masstransit/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mediatr",
+      "path": "application-engineering/backend-frameworks/mediatr.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "12",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "13",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "14",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "15",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/mediatr/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/mediatr/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:minitest",
+      "path": "quality-security/testing-frameworks/minitest.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2009-07-25"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2010-11-11"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2012-05-09"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2012-09-29"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2013-05-10"
+            },
+            {
+              "major": "6",
+              "status": "current",
+              "released_at": "2025-12-17"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://rubygems.org/api/v1/versions/minitest.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://rubygems.org/api/v1/versions/minitest.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:monogame",
+      "path": "application-engineering/game-development/monogame.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/monogame.framework/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/monogame.framework/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mstest",
+      "path": "quality-security/testing-frameworks/mstest.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/mstest.testadapter/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/mstest.testadapter/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mybatis",
+      "path": "data-systems/orms-query-builders/mybatis.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2010-07-27"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2010-05-20"
+            }
+          ]
+        },
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "3.5.19"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:org.mybatis+AND+a:mybatis&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:org.mybatis+AND+a:mybatis&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:nunit",
+      "path": "quality-security/testing-frameworks/nunit.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/nunit/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/nunit/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:plug",
+      "path": "application-engineering/backend-frameworks/plug.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2014-04-23"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2015-08-15"
+            }
+          ]
+        },
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "1.20.6"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://hex.pm/api/packages/plug",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://hex.pm/api/packages/plug",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:polly",
+      "path": "application-engineering/backend-frameworks/polly.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "8",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/polly/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/polly/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:propel",
+      "path": "data-systems/orms-query-builders/propel.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2026-06-23"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://packagist.org/packages/propel/propel.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://packagist.org/packages/propel/propel.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:quartz-scheduler",
+      "path": "data-systems/messaging-pipelines/quartz-scheduler.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2010-02-10"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2011-03-28"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:org.quartz-scheduler+AND+a:quartz&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:org.quartz-scheduler+AND+a:quartz&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:rspec",
+      "path": "quality-security/testing-frameworks/rspec.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2009-07-25"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2009-07-25"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2010-10-10"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2014-06-02"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://rubygems.org/api/v1/versions/rspec.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://rubygems.org/api/v1/versions/rspec.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:serilog",
+      "path": "application-engineering/backend-frameworks/serilog.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/serilog/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/serilog/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sidekiq",
+      "path": "data-systems/messaging-pipelines/sidekiq.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2012-02-05"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2012-04-10"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2012-06-01"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2014-03-28"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2015-11-16"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2017-04-25"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2019-08-30"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2022-10-27"
+            },
+            {
+              "major": "8",
+              "status": "current",
+              "released_at": "2025-03-05"
+            }
+          ]
+        },
+        {
+          "field": "versions.latest_stable",
+          "before": null,
+          "draft_after": "8.1.8"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://rubygems.org/api/v1/versions/sidekiq.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://rubygems.org/api/v1/versions/sidekiq.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:signalr",
+      "path": "application-engineering/realtime-communication/signalr.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.signalr/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.signalr/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:spock",
+      "path": "quality-security/testing-frameworks/spock.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2009-03-05"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://search.maven.org/solrsearch/select?q=g:org.spockframework+AND+a:spock-core&core=gav&rows=200&wt=json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://search.maven.org/solrsearch/select?q=g:org.spockframework+AND+a:spock-core&core=gav&rows=200&wt=json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sqlboiler",
+      "path": "data-systems/orms-query-builders/sqlboiler.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2026-01-01"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://proxy.golang.org/github.com/volatiletech/sqlboiler/v4/@v/list",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://proxy.golang.org/github.com/volatiletech/sqlboiler/v4/@v/list",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sqlc",
+      "path": "data-systems/orms-query-builders/sqlc.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-04-22"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://proxy.golang.org/github.com/sqlc-dev/sqlc/@v/list",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://proxy.golang.org/github.com/sqlc-dev/sqlc/@v/list",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testify",
+      "path": "quality-security/testing-frameworks/testify.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-08-17"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://proxy.golang.org/github.com/stretchr/testify/@v/list",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://proxy.golang.org/github.com/stretchr/testify/@v/list",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:viper",
+      "path": "application-engineering/backend-frameworks/viper.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2025-09-08"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://proxy.golang.org/github.com/spf13/viper/@v/list",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://proxy.golang.org/github.com/spf13/viper/@v/list",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wolverine",
+      "path": "data-systems/messaging-pipelines/wolverine.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "7",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/wolverinefx/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/wolverinefx/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:xunit",
+      "path": "quality-security/testing-frameworks/xunit.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": null
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": null
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://api.nuget.org/v3-flatcontainer/xunit/index.json",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://api.nuget.org/v3-flatcontainer/xunit/index.json",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:zap-go",
+      "path": "application-engineering/backend-frameworks/zap-go.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-04-28"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://proxy.golang.org/go.uber.org/zap/@v/list",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://proxy.golang.org/go.uber.org/zap/@v/list",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 49,
+    "applied_records": 49,
+    "applied_fields": 55,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 48
+  }
+}

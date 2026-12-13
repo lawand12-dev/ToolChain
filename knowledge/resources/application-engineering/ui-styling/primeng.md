@@ -11,7 +11,7 @@ subcategory: "ui-styling"
 tags: ["typescript", "javascript", "frontend", "components", "accessibility"]
 maintainer: {name: "PrimeTek Informatics", type: "company", url: "https://primeng.dev"}
 external_ids: {npm_package: "primeng", purl: "pkg:npm/primeng", github_repo: "primefaces/primeng"}
-links: {official_site: "https://primeng.dev", documentation: null, repository: "https://github.com/primefaces/primeng", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://primeng.dev", documentation: "https://primeng.org", repository: "https://github.com/primefaces/primeng", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -67,6 +67,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:tslib for tech:primeng: npm registry dependencies of primeng@22.1.6: ^2.3.0 (source: https://registry.npmjs.org/primeng).'
     source_url: https://registry.npmjs.org/primeng
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:primeng: links.documentation (source: https://github.com/primefaces/primeng).'
+    source_url: https://github.com/primefaces/primeng
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

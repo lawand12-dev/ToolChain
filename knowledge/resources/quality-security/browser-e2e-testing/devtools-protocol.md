@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "devtools-protocol", github_repo: "ChromeDevTools/devtools-protocol"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://chromedevtools.github.io/devtools-protocol/
   repository: "https://github.com/ChromeDevTools/devtools-protocol"
   changelog: null
   pricing: null

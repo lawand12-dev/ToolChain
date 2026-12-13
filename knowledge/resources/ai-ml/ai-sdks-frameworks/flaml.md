@@ -69,6 +69,102 @@ fit:
 relationships:
   - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "FLAML searches and fits scikit-learn estimators as part of its model zoo.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:xgboost", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "FLAML AutoML can select and tune XGBoost models within a time budget.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:lightgbm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:xgboost
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:joblib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pytest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:catboost
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:statsmodels
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:nltk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:dill
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:ray
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:prophet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -81,6 +177,150 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms flaml latest stable version 2.8.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flaml/json","source_tier":"tier2_registry_advisory","version_scope":"2.8.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:flaml: versions.tracked_majors (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:flaml: PyPI requires_dist of flaml@2.8.0: NumPy>=1.17 (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:lightgbm for tech:flaml: PyPI requires_dist of flaml@2.8.0: lightgbm>=2.3.1; extra == "automl" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:xgboost for tech:flaml: PyPI requires_dist of flaml@2.8.0: xgboost<3.0.0,>=0.90; extra == "automl" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:flaml: PyPI requires_dist of flaml@2.8.0: scipy>=1.4.1; extra == "automl" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:flaml: PyPI requires_dist of flaml@2.8.0: pandas>=1.1.4; extra == "automl" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:flaml: PyPI requires_dist of flaml@2.8.0: scikit-learn>=1.0.0; extra == "automl" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:flaml: PyPI requires_dist of flaml@2.8.0: joblib<=1.3.2; extra == "spark" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:flaml: PyPI requires_dist of flaml: pyarrow<26 (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:flaml: PyPI requires_dist of flaml@2.8.0: pytest>=6.1.1; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:flaml: PyPI requires_dist of flaml@2.8.0: pytest-asyncio; (sys_platform == "win32" and platform_machine == "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:flaml: PyPI requires_dist of flaml@2.8.0: coverage>=5.3; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:flaml: PyPI requires_dist of flaml@2.8.0: torch; (sys_platform != "win32" or platform_machine != "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:catboost for tech:flaml: PyPI requires_dist of flaml@2.8.0: catboost>=0.26; (sys_platform != "win32" or platform_machine != "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:statsmodels for tech:flaml: PyPI requires_dist of flaml@2.8.0: statsmodels>=0.12.2; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:flaml: PyPI requires_dist of flaml@2.8.0: psutil; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:flaml: PyPI requires_dist of flaml@2.8.0: transformers[torch]; (sys_platform != "win32" or platform_machine != "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:flaml: PyPI requires_dist of flaml@2.8.0: datasets; (sys_platform != "win32" or platform_machine != "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:flaml: PyPI requires_dist of flaml@2.8.0: nltk!=3.8.2; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:flaml: PyPI requires_dist of flaml@2.8.0: cryptography==46.0.3; (sys_platform == "win32" and platform_machine == "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:flaml: PyPI requires_dist of flaml@2.8.0: requests; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:flaml: PyPI requires_dist of flaml@2.8.0: packaging; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:dill for tech:flaml: PyPI requires_dist of flaml@2.8.0: dill; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:ray for tech:flaml: PyPI requires_dist of flaml@2.8.0: ray[tune]<2.5.0,>=1.13; extra == "ray" (source: https://pypi.org/pypi/flaml/json).'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:prophet for tech:flaml: PyPI requires_dist of flaml@2.8.0: prophet>=1.1.5; extra == "ts-forecast" (source: https://pypi.org/pypi/flaml/json).'
     source_url: https://pypi.org/pypi/flaml/json
     source_tier: tier2_registry_advisory
     version_scope: null

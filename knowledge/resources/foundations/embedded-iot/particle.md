@@ -19,7 +19,7 @@ links:
   pricing: "https://www.particle.io/pricing/"
   security_advisories: null
 license: {"spdx": "LGPL-3.0", "status": "verified", "evidence_ids": ["ev-001"]}
-pricing: {"model": "freemium", "summary": "Particle cloud offers free developer tiers and paid product plans; exact current pricing was not recorded.", "status": "unknown", "evidence_ids": ["ev-002"]}
+pricing: {"model": "freemium", "summary": "Particle cloud offers free developer tiers and paid product plans; exact current pricing was not recorded.", "status": "unknown", "evidence_ids": ["ev-002"], "tiers": [{name: "Free", price_usd_month: 0, summary: "$0/month forever: prototyping/personal projects; up to 100 devices and 100K Data Operations/month, monthly pooling, no payment method (comparison table)"}, {name: "Basic", price_usd_month: 299, summary: "$299/month per block, credit card: simple IoT products with limited data automation; each block = 100 devices + 720K Data Operations/month, 90-day location retention"}, {name: "Plus", price_usd_month: 599, summary: "$599/month per block, credit card: powerful data automation; each block = 100 devices + 5M Data Operations/month, 90-day location retention, high-resolution sensor data"}, {name: "Professional", price_usd_month: null, summary: "Custom/contact sales (invoice): 'Basic' or 'Plus' packages at discounted rates, annual Data Operations pooling, premium support/connectivity, 6+ months location retention"}, {name: "Enterprise", price_usd_month: null, summary: "Custom/contact sales (invoice): customized Data Operations packages, annual pooling, dedicated Particle Watchdogs support, enterprise security/compliance; no fixed price shown"}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["C++"]
 software_status:
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "Particle documentation spans device firmware, cloud APIs, and hardware terms, showing licensing and pricing vary across the platform rather than one SPDX identifier.", "source_url": "https://docs.particle.io/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Particle documentation describes the Particle cloud, Device OS, and CLI workflows for provisioning, flashing, and managing devices.", "source_url": "https://docs.particle.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "GitHub repository license metadata lists LGPL-3.0 for this project (accessed 2026-12-12).", "source_url": "https://github.com/particle-iot/device-os", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:particle: pricing.tiers (source: https://www.particle.io/pricing/).'
+    source_url: https://www.particle.io/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "No single SPDX identifier was recorded: Device OS, cloud services, and hardware carry different terms."
   - "Exact current Particle cloud pricing tiers were not recorded."

@@ -17,7 +17,7 @@ external_ids:
   github_repo: "arcprize/ARC-AGI"
 links:
   official_site: "https://arcprize.org/"
-  documentation: null
+  documentation: https://arcprize.org/guide
   repository: "https://github.com/arcprize/ARC-AGI"
   changelog: null
 license:
@@ -59,6 +59,12 @@ evidence:
   - {id: "ev-002", claim: "The ARC Prize website presents ARC-AGI as the benchmark/prize for measuring generalisation on ARC tasks.", source_url: "https://arcprize.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms arcprize/ARC-AGI license MIT (accessed 2026-12-12).","source_url":"https://github.com/arcprize/ARC-AGI/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: ARC-AGI Toolkit repo states it is an open-sourced Python interface and is licensed under the MIT License, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/arcprize/ARC-AGI", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:arc-agi: links.documentation (source: https://arcprize.org/guide).'
+    source_url: https://arcprize.org/guide
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact licence/access terms and current ARC-AGI version naming were not pinned for this record on 2026-12-11; confirm in the repository before redistributing tasks."
   - "Latest stable dataset revision was not pinned for this record; cite the ARC-AGI version, split, and attempt budget you scored."

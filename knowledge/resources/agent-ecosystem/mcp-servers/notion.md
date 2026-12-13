@@ -113,6 +113,34 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:modelcontextprotocol-sdk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:axios
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:express
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:node-fetch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:which
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: "npm"
@@ -152,6 +180,48 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-sdk for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: @modelcontextprotocol/sdk ^1.32.2 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
+    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:axios for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: axios ^1.21.0 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
+    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:express for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: express ^4.22.3 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
+    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:node-fetch for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: node-fetch ^3.3.2 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
+    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:which for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: which ^5.0.0 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
+    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:yargs for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: yargs ^17.7.3 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
+    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:zod for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: zod ^4.6.7 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
+    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Local repository may be sunset by Notion; pin 2.6.2 if you depend on self-hosted stdio mode."
 spec:

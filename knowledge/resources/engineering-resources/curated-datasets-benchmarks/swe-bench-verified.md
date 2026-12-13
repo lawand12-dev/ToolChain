@@ -15,7 +15,7 @@ maintainer:
   url: "https://www.swebench.com"
 links:
   official_site: "https://www.swebench.com"
-  documentation: null
+  documentation: https://www.swebench.com/SWE-bench/
   repository: null
   changelog: null
   pricing: null
@@ -65,6 +65,12 @@ evidence:
   - {id: "ev-001", claim: "The official SWE-bench site presents SWE-bench Verified as the human-validated subset evaluated through the determinate Docker test harness.", source_url: "https://www.swebench.com", source_tier: "tier1_official_primary", version_scope: "Verified", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The SWE-bench Verified dataset is published by the official SWE-bench organisation on Hugging Face as a distinct dataset.", source_url: "https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified", source_tier: "tier1_official_primary", version_scope: "Verified", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: SWE-bench repo is MIT licensed and its Downloads table lists SWE-bench Verified, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/princeton-nlp/SWE-bench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:swe-bench-verified: links.documentation (source: https://www.swebench.com/SWE-bench/).'
+    source_url: https://www.swebench.com/SWE-bench/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "A licence expression specific to the Verified dataset files was not pinned in this record; confirm terms before redistributing data."
   - "Repository link is intentionally null here: the shared SWE-bench repository is already claimed by resource:swe-bench, so this record avoids a duplicate repository claim."

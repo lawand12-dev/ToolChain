@@ -37,7 +37,43 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:types-node
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:degit
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:ejs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:enquirer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:execa
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:ora
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists hygen version 6.2.11 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/hygen", "source_tier": "tier2_registry_advisory", "version_scope": "6.2.11", "observed_at": "2026-12-12"}
@@ -45,6 +81,60 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:hygen: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/jondot/hygen).'
     source_url: https://github.com/jondot/hygen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:types-node for tech:hygen: npm registry dependencies of hygen@6.2.11: @types/node ^17.0.19 (source: https://registry.npmjs.org/hygen).'
+    source_url: https://registry.npmjs.org/hygen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:hygen: npm registry dependencies of hygen@6.2.11: chalk ^4.1.2 (source: https://registry.npmjs.org/hygen).'
+    source_url: https://registry.npmjs.org/hygen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:hygen: npm registry dependencies of hygen@6.2.11: debug ^4.3.3 (source: https://registry.npmjs.org/hygen).'
+    source_url: https://registry.npmjs.org/hygen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:degit for tech:hygen: npm registry dependencies of hygen@6.2.11: degit ^2.8.4 (source: https://registry.npmjs.org/hygen).'
+    source_url: https://registry.npmjs.org/hygen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:ejs for tech:hygen: npm registry dependencies of hygen@6.2.11: ejs ^3.1.6 (source: https://registry.npmjs.org/hygen).'
+    source_url: https://registry.npmjs.org/hygen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:enquirer for tech:hygen: npm registry dependencies of hygen@6.2.11: enquirer ^2.3.6 (source: https://registry.npmjs.org/hygen).'
+    source_url: https://registry.npmjs.org/hygen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:execa for tech:hygen: npm registry dependencies of hygen@6.2.11: execa ^5.0.0 (source: https://registry.npmjs.org/hygen).'
+    source_url: https://registry.npmjs.org/hygen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:hygen: npm registry dependencies of hygen@6.2.11: fs-extra ^10.0.0 (source: https://registry.npmjs.org/hygen).'
+    source_url: https://registry.npmjs.org/hygen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:ora for tech:hygen: npm registry dependencies of hygen@6.2.11: ora ^5.0.0 (source: https://registry.npmjs.org/hygen).'
+    source_url: https://registry.npmjs.org/hygen
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

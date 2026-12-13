@@ -39,6 +39,38 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:hypercorn", relation: "alternative_to", status: "conditional", conditions: "Uvicorn is a lightning-fast ASGI server implementation, while Hypercorn is an ASGI server based on Hyper libraries and inspired by Gunicorn.", evidence_ids: ["ev-001"]}
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:h11
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:httptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:uvloop
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:watchfiles
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:websockets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists uvicorn version 0.56.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/uvicorn/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.56.0", "observed_at": "2026-12-12"}
@@ -53,6 +85,54 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:uvicorn: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Kludex/uvicorn).'
     source_url: https://github.com/Kludex/uvicorn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: click>=7.0 (source: https://pypi.org/pypi/uvicorn/json).'
+    source_url: https://pypi.org/pypi/uvicorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:h11 for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: h11>=0.8 (source: https://pypi.org/pypi/uvicorn/json).'
+    source_url: https://pypi.org/pypi/uvicorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:httptools for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: httptools>=0.8.0; extra == "standard" (source: https://pypi.org/pypi/uvicorn/json).'
+    source_url: https://pypi.org/pypi/uvicorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: python-dotenv>=0.13; extra == "standard" (source: https://pypi.org/pypi/uvicorn/json).'
+    source_url: https://pypi.org/pypi/uvicorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: pyyaml>=5.1; extra == "standard" (source: https://pypi.org/pypi/uvicorn/json).'
+    source_url: https://pypi.org/pypi/uvicorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:uvicorn: PyPI requires_dist of uvicorn: uvloop>=0.15.1 (source: https://pypi.org/pypi/uvicorn/json).'
+    source_url: https://pypi.org/pypi/uvicorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:watchfiles for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: watchfiles>=0.20; extra == "standard" (source: https://pypi.org/pypi/uvicorn/json).'
+    source_url: https://pypi.org/pypi/uvicorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: websockets>=13.0; extra == "standard" (source: https://pypi.org/pypi/uvicorn/json).'
+    source_url: https://pypi.org/pypi/uvicorn/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

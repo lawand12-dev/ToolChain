@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "jest-extended", github_repo: "jest-community/jest-extended"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://jest-extended.jestcommunity.dev/
   repository: "https://github.com/jest-community/jest-extended"
   changelog: null
   pricing: null

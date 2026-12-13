@@ -37,7 +37,67 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:python-dateutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:tomli-w
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:polars
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytz
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists deepdiff version 9.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/deepdiff/json", "source_tier": "tier2_registry_advisory", "version_scope": "9.3.0", "observed_at": "2026-12-12"}
@@ -52,6 +112,96 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:deepdiff: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/qlustered/deepdiff).'
     source_url: https://github.com/qlustered/deepdiff
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: click~=8.5.1; extra == "cli" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pyyaml~=6.0.3; extra == "cli" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: coverage~=7.17.3; extra == "coverage" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: numpy~=2.5.4; extra == "dev" and python_version >= "3.12" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: python-dateutil~=4.0.0; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: orjson~=3.13.0; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: tomli-w~=1.2.0; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pandas~=3.1.1; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:polars for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: polars~=2.1.0; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pytz; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: Sphinx~=9.0.4; extra == "docs" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pydantic~=2.14.3; extra == "static" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pytest~=9.2.0; extra == "test" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pytest-cov~=7.1.0; extra == "test" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: python-dotenv~=1.2.4; extra == "test" (source: https://pypi.org/pypi/deepdiff/json).'
+    source_url: https://pypi.org/pypi/deepdiff/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

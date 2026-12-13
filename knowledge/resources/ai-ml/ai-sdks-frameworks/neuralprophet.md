@@ -64,6 +64,22 @@ relationships:
   - {"target_id": "tech:pytorch", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "NeuralProphet is built on PyTorch for its neural autoregression components.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:pandas", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "NeuralProphet fits and predicts on pandas DataFrames with ds/y columns.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:prophet", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "PyTorch explainable forecasting inspired by Prophet versus Meta Prophet's Stan-backed additive model.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:plotly
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -76,6 +92,30 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms neuralprophet latest stable version 0.9.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/neuralprophet/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:neuralprophet: versions.tracked_majors (source: https://pypi.org/pypi/neuralprophet/json).'
+    source_url: https://pypi.org/pypi/neuralprophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:neuralprophet: PyPI requires_dist of neuralprophet@0.9.0: numpy<2.0.0,>=1.25.0 (source: https://pypi.org/pypi/neuralprophet/json).'
+    source_url: https://pypi.org/pypi/neuralprophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:neuralprophet: PyPI requires_dist of neuralprophet@0.9.0: pandas>=2.0.0 (source: https://pypi.org/pypi/neuralprophet/json).'
+    source_url: https://pypi.org/pypi/neuralprophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:neuralprophet: PyPI requires_dist of neuralprophet@0.9.0: matplotlib>=3.5.3 (source: https://pypi.org/pypi/neuralprophet/json).'
+    source_url: https://pypi.org/pypi/neuralprophet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:plotly for tech:neuralprophet: PyPI requires_dist of neuralprophet@0.9.0: plotly>=5.13.1 (source: https://pypi.org/pypi/neuralprophet/json).'
     source_url: https://pypi.org/pypi/neuralprophet/json
     source_tier: tier2_registry_advisory
     version_scope: null

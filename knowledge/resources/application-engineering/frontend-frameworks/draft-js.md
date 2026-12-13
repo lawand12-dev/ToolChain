@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "draft-js", github_repo: "facebook/draft-js"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://draftjs.org/
   repository: "https://github.com/facebook/draft-js"
   changelog: null
   pricing: null

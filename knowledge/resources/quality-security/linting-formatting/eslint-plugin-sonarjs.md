@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "eslint-plugin-sonarjs", github_repo: "SonarSource/SonarJS"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://community.sonarsource.com/
   repository: "https://github.com/SonarSource/SonarJS"
   changelog: null
   pricing: null
@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists eslint-plugin-sonarjs version 4.2.3 under license LGPL-3.0-only (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/eslint-plugin-sonarjs", "source_tier": "tier2_registry_advisory", "version_scope": "4.2.3", "observed_at": "2026-12-12"}
@@ -45,6 +57,24 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-sonarjs: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/SonarSource/SonarJS).'
     source_url: https://github.com/SonarSource/SonarJS
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:eslint-plugin-sonarjs: npm registry dependencies of eslint-plugin-sonarjs@4.2.3: minimatch ^11.0.9 (source: https://registry.npmjs.org/eslint-plugin-sonarjs).'
+    source_url: https://registry.npmjs.org/eslint-plugin-sonarjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:eslint-plugin-sonarjs: npm registry dependencies of eslint-plugin-sonarjs@4.2.3: semver ^7.8.6 (source: https://registry.npmjs.org/eslint-plugin-sonarjs).'
+    source_url: https://registry.npmjs.org/eslint-plugin-sonarjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:eslint-plugin-sonarjs: npm registry dependencies of eslint-plugin-sonarjs@4.2.3: yaml ^2.9.1 (source: https://registry.npmjs.org/eslint-plugin-sonarjs).'
+    source_url: https://registry.npmjs.org/eslint-plugin-sonarjs
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

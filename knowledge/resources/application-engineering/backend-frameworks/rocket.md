@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.6.0-rc.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2016-12-23"
 fit:
   use_when:
     - {statement: "You build Rust HTTP services and want compile-time-checked routes, guards, and responders.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,12 @@ evidence:
   - {id: "ev-001", claim: "Rocket is distributed under MIT OR Apache-2.0 in the SergioBenitez/Rocket repository on GitHub.", source_url: "https://github.com/SergioBenitez/Rocket/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Rocket guide covers getting started, routing, requests, responders, and guards.", source_url: "https://rocket.rs/v0.5/guide/getting-started/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms SergioBenitez/Rocket latest stable version 0.6.0-rc.1 (accessed 2026-12-12).","source_url":"https://github.com/SergioBenitez/Rocket/releases/tag/v0.6.0-rc.1","source_tier":"tier2_registry_advisory","version_scope":"0.6.0-rc.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:rocket: versions.tracked_majors (source: https://crates.io/api/v1/crates/rocket/versions).'
+    source_url: https://crates.io/api/v1/crates/rocket/versions
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Rocket releases."
 spec:

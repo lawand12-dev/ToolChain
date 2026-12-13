@@ -67,6 +67,66 @@ relationships:
   - {"target_id": "tech:numpy", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "librosa signals and features are NumPy arrays throughout its API.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:scipy", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "librosa builds filtering/spectral routines on SciPy and soundfile backends.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "librosa features are converted to tensors for downstream PyTorch speech/music models.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:numba
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:joblib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:decorator
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:msgpack
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:ipython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -79,6 +139,96 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms librosa latest stable version 1.0.1 and license ISC (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/librosa/json","source_tier":"tier2_registry_advisory","version_scope":"1.0.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:librosa: versions.tracked_majors (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numba for tech:librosa: PyPI requires_dist of librosa@1.0.1: numba>=0.61.0 (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:librosa: PyPI requires_dist of librosa@1.0.1: numpy>=2.1.0 (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:librosa: PyPI requires_dist of librosa@1.0.1: scipy>=1.15.0 (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:librosa: PyPI requires_dist of librosa@1.0.1: scikit-learn>=1.6.0 (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:librosa: PyPI requires_dist of librosa@1.0.1: joblib>=1.2.0 (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:decorator for tech:librosa: PyPI requires_dist of librosa@1.0.1: decorator>=5.2.1 (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:librosa: PyPI requires_dist of librosa@1.0.1: msgpack>=1.0.5 (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:librosa: PyPI requires_dist of librosa@1.0.1: matplotlib>=3.10.0; extra == "display" (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:librosa: PyPI requires_dist of librosa@1.0.1: packaging>=23.2; extra == "tests" (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:librosa: PyPI requires_dist of librosa@1.0.1: pytest>=9.0.0; extra == "tests" (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:librosa: PyPI requires_dist of librosa@1.0.1: pytest-cov>=6.0.0; extra == "tests" (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:librosa: PyPI requires_dist of librosa@1.0.1: coverage>=7.6.0; extra == "tests" (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:librosa: PyPI requires_dist of librosa@1.0.1: sphinx>=8.1.0; extra == "docs" (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:librosa: PyPI requires_dist of librosa@1.0.1: ipython>=7.0; extra == "docs" (source: https://pypi.org/pypi/librosa/json).'
+    source_url: https://pypi.org/pypi/librosa/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:librosa: PyPI requires_dist of librosa@1.0.1: pandas>=2.0.0; extra == "docs" (source: https://pypi.org/pypi/librosa/json).'
     source_url: https://pypi.org/pypi/librosa/json
     source_tier: tier2_registry_advisory
     version_scope: null

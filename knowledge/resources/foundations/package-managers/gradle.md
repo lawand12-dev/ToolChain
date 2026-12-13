@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "The Gradle Wrapper (gradlew) pins the build-tool version per project."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "9.9.4", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build JVM, Android, or Kotlin-multiplatform projects and need programmable builds, incremental compilation, and fast dependency resolution."
@@ -45,6 +45,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_s
 evidence:
   - {"id": "ev-001", "claim": "The gradle/gradle repository LICENSE states Gradle is distributed under the Apache License 2.0.", "source_url": "https://github.com/gradle/gradle/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Gradle user guide describes Gradle as a build automation tool with dependency management for JVM and multi-language builds.", "source_url": "https://docs.gradle.org/current/userguide/userguide.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:gradle: versions.latest_stable (source: https://github.com/gradle/gradle/releases/tag/v9.9.4).'
+    source_url: https://github.com/gradle/gradle/releases/tag/v9.9.4
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Gradle minor release was not recorded; check gradle.org/releases before pinning a wrapper version."
 spec:

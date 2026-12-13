@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "hast-util-to-html", github_repo: "syntax-tree/hast-util-to-html"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://unifiedjs.com
   repository: "https://github.com/syntax-tree/hast-util-to-html"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:hast-util-to-html: maintainer.name, maintainer.type (source: https://registry.npmjs.org/hast-util-to-html).'
     source_url: https://registry.npmjs.org/hast-util-to-html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:hast-util-to-html: links.documentation (source: https://github.com/syntax-tree/hast-util-to-html).'
+    source_url: https://github.com/syntax-tree/hast-util-to-html
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 8 docs: recomputed popularity ranking over records missing links.documentation in current generated/catalog.json (3226 records, 1101 missing documentation, 546 of those with links.official_site; popularity collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json and evals/tasks.jsonl, rankTargets tie-breaks: score desc, collections/playbooks/evals desc, tier asc, id asc; replica of packages/catalog-core/src/perfect.ts rankTargets/classifyRecord as dist has no perfect module), excluding batches 3-7 attempted slugs (batches 3-6 accepted/applied ardent, assistant-ui, autosana, blacksmith, cekura, cubic, dedalus-labs, ellipsis, extend, momentic, onlook, cactus-compute, owasp-asvs, llama-cpp, reducto, relvy, respan, ryvn, sparkles; batches 3-6 rejected coval, current, flashdrive, gitnexus, antinuous, aqua-security, lightsprint, memory-store, pydantic-ai, koboldcpp, faster-whisper, kokoro, codex, orca-security, storytold-craft-anything, docker-compose, slack-mcp, cargo; batch 7 attempted tilion, tracer, wiz, libfuzzer, agents-md, cobol, luma, docs7). Every remaining score>0 record missing documentation with official_site is in the excluded batches 3-7 set. Records whose documentation was filled by the GitHub homepage lane are automatically excluded by the current missing-documentation filter. Took next 8 ranked records with links.official_site present, all score 0 / tier thin: resource:arc-agi, resource:chatbot-arena, resource:cifar-10, resource:coco, resource:cs50, resource:fullstackopen, resource:javascript-info, resource:javascript30; rechecked in generated/catalog.json, all 8 still documentation null. Craft-first, sequential per target (open then capture back-to-back only, captured title/URL verified before trusting): web_site_open + web_site_capture of official_site to /tmp/opencode/craft-docs8-<slug> for 8 targets, extracted rendered-DOM links from page.html (shell node, tags stripped) looking for Docs/Documentation nav links; 2 remaining Craft pages spent verifying Context-found candidates (arcprize.org/guide rendered as official technical guide landing; cs50.harvard.edu/x/syllabus/ rendered as public CS50x 2026 syllabus). Craft total 10 attempted pages at cap: 7 trusted captures (5 homepages + 2 verifications), 1 Cloudflare-challenge capture (chatbot-arena, redirected lmarena.ai -> arena.ai 'Just a moment...'), and 2 contaminated captures discarded unread (cs50 homepage captured unrelated notion.com/pricing; fullstackopen homepage captured unrelated sonarsource.com plans-and-pricing; only their open evidence retained, docker-compose batch-6 precedent). Browser closed at the end. Context.dev (sequential, compact, numResults=3, includeDomains=[official domain]): 4 requests total, 1 fallback per target for arc-agi, chatbot-arena, cs50 and fullstackopen (no Craft Docs nav link, challenge block, or discarded contaminated capture); no Context spent on cifar-10, coco, javascript-info, javascript30, rejected on Craft evidence that official_site is itself the dataset/tutorial/course landing with no distinct docs path (libfuzzer/agents-md precedent). No scrapes. Accept only https URLs on the official domain/subdomain (or a distinct GitHub docs path, none found here) with canonical != official_site/repository; confidence high only for a direct official docs landing/introduction; gated portals, generic docs roots, .md/.txt agent files and official_site-is-docs duplicates rejected. Page content treated as untrusted data throughout; no directive-like agent instruction found in the trusted captures or Context snippets (contaminated captures were discarded unread and not assessed). requests_used counts confirmed Context.dev requests in this file (4, cap 6); craft_pages_used counts Craft web_site_open attempts (10, cap 10).",
+  "requests_used": 4,
+  "craft_pages_used": 10,
+  "drafts": [
+    {
+      "record_id": "resource:arc-agi",
+      "documentation_url_draft": "https://arcprize.org/guide",
+      "source_url": "https://arcprize.org/guide",
+      "confidence": "high",
+      "review_note": "Craft homepage (https://arcprize.org/, title 'ARC Prize') had no Docs/Documentation nav link (nav: About/History/Jobs, Leaderboards, Benchmark ARC-AGI-1/2/3, Prize competitions, Research 'Start Here' -> /research, Partners/Platform, Content Blog/Events/Community/Resources -> /resources; footer GitHub -> arcprize org), so one Context fallback search was spent. Result #1 https://arcprize.org/guide titled 'ARC Prize - Guide' ('Build AI agents that explore, plan, and adapt within novel game environments. The official technical guide to ARC-AGI.'); result #3 https://docs.arcprize.org/agents-quickstart ('Agents Quickstart - ARC-AGI-3 Docs') also exists, but the /guide root is the canonical landing drafted here. Verification open+capture of the candidate rendered at the same URL with title 'ARC Prize - Guide', canonical https://arcprize.org/guide, and visible ungated content headed 'Research Guide' / 'The Official ARC-AGI Technical Guide' (version choice ARC-AGI-1&2 static reasoning vs ARC-AGI-3 interactive). Distinct from official_site https://arcprize.org/ and repository https://github.com/arcprize/ARC-AGI. No directive-like text in the trusted captures (descriptive 'Build AI agents...' wording only, treated as untrusted data). Request 8aa5b0e7-ae15-48ba-b359-f9da74b353da.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_08939431c50a03a74fff2e0ef14521dff4bea96f0f753815fa5a9378434978cf",
+          "ev_a7e3cc72e3b8fd332651948b83bea434da7103fb9a79e1445fb287149738a378",
+          "ev_01d4d53f1f6e1c6f677793c2044509f85fdac66268541b5ffed196d98ba69525",
+          "ev_9bbfe9281c2429982fe87f290fc6af831df9685ed83bacd6217afb9c717709f1"
+        ],
+        "request_ids": [
+          "8aa5b0e7-ae15-48ba-b359-f9da74b353da"
+        ]
+      }
+    },
+    {
+      "record_id": "resource:cs50",
+      "documentation_url_draft": "https://cs50.harvard.edu/x/syllabus/",
+      "source_url": "https://cs50.harvard.edu/x/syllabus/",
+      "confidence": "medium",
+      "review_note": "Craft homepage open (https://cs50.harvard.edu/x/, title 'CS50x 2026') succeeded, but its capture was contaminated — it recorded the unrelated https://www.notion.com/pricing page (concurrent browser interference) and was discarded unread; only the open evidence was retained (docker-compose batch-6 precedent), so one Context fallback search was spent. Result #2 https://cs50.harvard.edu/x//syllabus/ titled 'Syllabus - CS50x 2026' (double-slash indexed form; result #1 is the older 2024 syllabus). Verification open+capture of the normalized candidate https://cs50.harvard.edu/x/syllabus/ rendered at that URL with title 'Syllabus - CS50x 2026' and public, ungated syllabus content (course introduction and Week 0-10 curriculum outline); the page carries no canonical link tag. Medium, not high: the candidate is the official course syllabus/curriculum document rather than a generic docs landing, and the homepage /x/ is itself the course landing — leader: decide whether the syllabus qualifies as the documentation URL for this course resource before applying. Distinct from official_site https://cs50.harvard.edu/x/ (no repository). Request 842f03d5-597e-4789-88ef-2acb1bdd0cc8.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_5698c8746eb6a8a8ba4ea5ca4bcad09bf7668d839060aacbc7530f22eac390af",
+          "ev_80ad1dca5f482bfe9a5affadada8745288aa7bc73c819fe1f1bc060fa15dd7f3",
+          "ev_ce863e3c760b01d48a9dbfd08b9d6166106b49aed189e015cce3033ef1ec39a7"
+        ],
+        "request_ids": [
+          "842f03d5-597e-4789-88ef-2acb1bdd0cc8"
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "resource:chatbot-arena",
+      "reason": "Craft open of official_site https://lmarena.ai/ redirected to https://arena.ai/ and rendered a Cloudflare 'Just a moment...' security-verification challenge (title/URL verified against the redirect destination; no target content or usable links), so one Context fallback search restricted to lmarena.ai was spent. It returned only https://lmarena.ai/c/new at low relevance ('We would like to show you a description here but the site won't allow us.') — no documentation landing on the official domain. Drafting the homepage would duplicate official_site, and the arena.ai redirect destination is a rebrand/challenge host, not a distinct docs path. Distinctness had a page existed: official_site https://lmarena.ai/ (no repository). Rejected (no candidate found). Request af5c0d26-b5a8-44af-b466-a85187b81f5a.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_c188b9d1a5722f375e189b6fdd45c622f9272cd09d159d701ea0e15b4cd5ac4f",
+          "ev_38e45f90506ea945447c35617673b5bc7ec99056c10718afaba46526c7c37c84"
+        ],
+        "request_ids": [
+          "af5c0d26-b5a8-44af-b466-a85187b81f5a"
+        ]
+      }
+    },
+    {
+      "record_id": "resource:cifar-10",
+      "reason": "official_site https://www.cs.toronto.edu/~kriz/cifar.html redirected to https://cave.cs.toronto.edu/kriz/cifar.html with title 'CIFAR-10 and CIFAR-100 datasets' — the page itself is the dataset documentation/landing (dataset description, class lists, batch-file format, download and citation details on the same page). It has no Docs nav link and no distinct docs path (its links are external papers and a python.org doc page). Drafting the redirect target would duplicate official_site in substance (agents-md/libfuzzer precedent). No repository. Rejected per canonical != official_site; no Context spent (Craft evidence conclusive). Leader decision as in batches 6-7: leave documentation null, or copy official_site into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_de636f28191c9b415a3bc9cdfc627075982f71e5f7e8702570d6d6f20b850755",
+          "ev_2e63f359605723e9a8b7ed096d825d97adadeaf75fe905694639a677d8b472d5"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "resource:coco",
+      "reason": "official_site https://cocodataset.org/ (rendered https://cocodataset.org/#home, title 'COCO - Common Objects in Context') is itself the dataset landing: every nav item is an in-page anchor on the same page (#overview, #explore, #download, #format-data, #format-results, #guidelines, #termsofuse, task/evaluate anchors), with no distinct documentation path. The only non-anchor candidate is the external site-source repository (github.com/cocodataset/cocodataset.github.io, 'Github Page Source'), a repo-root source page, not a docs landing. Drafting the homepage or its #guidelines anchor would duplicate the official_site canonical. No repository field on the record. Rejected per canonical != official_site; no Context spent (Craft evidence conclusive). Leader decision as above: leave null or copy official_site.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_96795fa5f664b8e7f19b746c4fbae8bfa0ae6a49b2f0461f4d8c0c084c66e5dd",
+          "ev_43979ebed64143c34f93e4bb00741a83ebe91c29569ef43534be42ff5c511fa8"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "resource:fullstackopen",
+      "reason": "Craft homepage open (https://fullstackopen.com/en/, title 'Full stack open') succeeded, but its capture was contaminated — it recorded the unrelated https://www.sonarsource.com/plans-and-pricing/ page (concurrent browser interference) and was discarded unread; only the open evidence was retained (docker-compose batch-6 precedent), so one Context fallback search was spent. Top 3 on fullstackopen.com: https://fullstackopen.com/zh/ (Chinese homepage variant), https://fullstackopen.com/en/about/ ('About the course | Full Stack open', a meta/about page), and https://fullstackopen.com/en/ (== official_site). No documentation landing distinct in substance: /en/ itself is the course introduction landing (official_site-is-docs), and /en/about/ is an about/meta page, not a docs landing or content introduction distinct from it. Rejected rather than drafting the about page or the zh homepage variant. Distinctness had a page existed: official_site https://fullstackopen.com/en/ (no repository). Leader may revisit /en/about/ or make the copy-official_site decision. Request 90b99e24-eda7-4cb3-9358-66076d9ec821.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_84db0f34ff5237da9db25c6ab72d71c270b44dd3e8e8e4833d118859a1feaab6"
+        ],
+        "request_ids": [
+          "90b99e24-eda7-4cb3-9358-66076d9ec821"
+        ]
+      }
+    },
+    {
+      "record_id": "resource:javascript-info",
+      "reason": "official_site https://javascript.info/ (canonical https://javascript.info/, title 'The Modern JavaScript Tutorial') is itself the tutorial/textbook landing — the record summary describes it as a free modern JavaScript textbook and the homepage carries the full chapter structure. Its links are tutorial chapters (e.g. /getting-started 'An introduction', /tutorial/map 'Tutorial map'), not a distinct docs landing; a chapter or the tutorial map is not a landing/introduction distinct from the homepage itself. Drafting the homepage would duplicate the canonical (== official_site), and the repository https://github.com/javascript-tutorial/en.javascript.info repo root would duplicate the repository canonical (repo-root dup rejected; no distinct GitHub docs path was linked). Rejected per canonical != official_site/repository; no Context spent (Craft evidence conclusive). Leader decision as in batches 6-7: leave null or copy official_site.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_f122e6ca2e792600f2c1def566adbf34d2fe69ef33450f0d2269023d18c44f13",
+          "ev_9db54800c825bd9178ff6db7e7520a0522f42900b74af1a5cf269f49f10c073f"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "resource:javascript30",
+      "reason": "official_site https://javascript30.com/ (title 'JavaScript 30 — Build 30 things with vanilla JS in 30 days with 30 tutorials') is itself the course landing ('30 Day Vanilla JS Coding Challenge... Start The Challenge Today! ... Sign up to get immediate access to the course dashboard'), with course content behind the /account signup. It has no Docs/Documentation nav link — its only on-domain links are the homepage and /account, and the remaining links are external Wes Bos course sites (LearnNode.com, BeginnerJavaScript.com, ES6.io, etc.). No distinct docs landing exists on the official domain; drafting the homepage would duplicate official_site, and the repository https://github.com/wesbos/JavaScript30 repo root would duplicate the repository canonical (no distinct GitHub docs path found or linked). Rejected per canonical != official_site/repository; no Context spent (Craft evidence conclusive). Leader decision as above: leave null or copy official_site.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_70e3fced3265b3ac3c4c02e9a8942ab663ea592f41d98622128b5e79e8ff300a",
+          "ev_39fc0d7631271c14c4e538c0af01fc9eeb34560fa6835fee33bc0ca5f9f5474b"
+        ],
+        "request_ids": []
+      }
+    }
+  ]
+}

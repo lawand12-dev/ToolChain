@@ -42,7 +42,10 @@ versions:
   scheme: semver
   latest_stable: "0.26.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2016-08-11"
 fit:
   use_when:
     - {statement: "A Rust application or CLI needs embedded full-text search with BM25 ranking and no separate search server.", evidence_ids: ["ev-002"]}
@@ -67,6 +70,12 @@ evidence:
   - {id: ev-001, claim: "Tantivy GitHub repository publishes the Rust search library under the MIT License.", source_url: "https://github.com/quickwit-oss/tantivy", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Tantivy crate documentation describes schemas, index writers, queries, and search execution.", source_url: "https://docs.rs/crate/tantivy/latest", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms quickwit-oss/tantivy latest stable version 0.26.1 (accessed 2026-12-12).","source_url":"https://github.com/quickwit-oss/tantivy/releases/tag/0.26.1","source_tier":"tier2_registry_advisory","version_scope":"0.26.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tantivy: versions.tracked_majors (source: https://crates.io/api/v1/crates/tantivy/versions).'
+    source_url: https://crates.io/api/v1/crates/tantivy/versions
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Tantivy clustering, segmentation, and managed offerings beyond the embedded library were not verified in this record."

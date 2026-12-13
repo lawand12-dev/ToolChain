@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "bracex", github_repo: "facelessuser/bracex"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://facelessuser.github.io/bracex/
   repository: "https://github.com/facelessuser/bracex"
   changelog: null
   pricing: null

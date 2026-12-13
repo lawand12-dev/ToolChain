@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "python-dotenv", github_repo: "theskumar/python-dotenv"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://saurabh-kumar.com/python-dotenv/
   repository: "https://github.com/theskumar/python-dotenv"
   changelog: null
   pricing: null

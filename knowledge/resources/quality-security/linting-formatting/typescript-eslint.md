@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "typescript-eslint", github_repo: "typescript-eslint/typescript-eslint"}
 links:
   official_site: "https://typescript-eslint.io/packages/typescript-eslint/"
-  documentation: null
+  documentation: https://typescript-eslint.io
   repository: "https://github.com/typescript-eslint/typescript-eslint"
   changelog: null
   pricing: null
@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:typescript-eslint-eslint-plugin
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:typescript-eslint-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists typescript-eslint version 8.75.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/typescript-eslint", "source_tier": "tier2_registry_advisory", "version_scope": "8.75.0", "observed_at": "2026-12-12"}
@@ -45,6 +53,18 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:typescript-eslint: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/typescript-eslint/typescript-eslint).'
     source_url: https://github.com/typescript-eslint/typescript-eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:typescript-eslint-eslint-plugin for tech:typescript-eslint: npm registry dependencies of typescript-eslint: @typescript-eslint/eslint-plugin8.75.0 (source: https://registry.npmjs.org/typescript-eslint).'
+    source_url: https://registry.npmjs.org/typescript-eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:typescript-eslint-parser for tech:typescript-eslint: npm registry dependencies of typescript-eslint@8.75.0: @typescript-eslint/parser 8.75.0 (source: https://registry.npmjs.org/typescript-eslint).'
+    source_url: https://registry.npmjs.org/typescript-eslint
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "agenda", github_repo: "agenda/agenda"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://agenda.github.io/agenda/
   repository: "https://github.com/agenda/agenda"
   changelog: null
   pricing: null
@@ -77,6 +77,12 @@ evidence:
   - id: ev-008
     claim: 'Staging draft evidence: relationship requires tech:luxon for tech:agenda: npm registry dependencies of agenda@6.2.9: ^3.7.2 (source: https://registry.npmjs.org/agenda).'
     source_url: https://registry.npmjs.org/agenda
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:agenda: links.documentation (source: https://github.com/agenda/agenda).'
+    source_url: https://github.com/agenda/agenda
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

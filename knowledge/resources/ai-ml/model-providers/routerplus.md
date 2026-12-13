@@ -60,7 +60,27 @@ fit:
       evidence_ids: ["ev-003"]
     - statement: "Pre-output failover to another provider, traded against paying for failed attempts that occur before your answer starts (included in usage.cost per docs)."
       evidence_ids: ["ev-003"]
-relationships: []
+relationships:
+  - target_id: tech:posthog
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:supabase
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:unsloth
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:archil
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:assistant-ui
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -86,6 +106,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:posthog for tech:routerplus: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:supabase for tech:routerplus: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:unsloth for tech:routerplus: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:archil for tech:routerplus: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship works_with tech:assistant-ui for tech:routerplus: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "No monthly subscription tiers exist to pin; per-model prices live in the public catalog (app.routerplus.com/api/models.json) and change per model."
   - "Request-log content retention (up to 30 days for non-dedicated endpoints per docs) and BYOK/dedicated-endpoint terms should be confirmed in the data-policy docs for regulated workloads."

@@ -50,6 +50,38 @@ fit:
     - {statement: "HTTPX adds async, HTTP/2, and transport extensibility over Requests, at the cost of a larger API and optional-extra dependencies.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:python", relation: "works_with", status: "conditional", conditions: "HTTPX is a Python library installed from PyPI and imported in Python code.", evidence_ids: ["ev-002"]}
+  - target_id: tech:anyio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:httpcore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:brotli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:h2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:zstandard
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -62,6 +94,54 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms httpx latest stable version 0.29.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/httpx/json","source_tier":"tier2_registry_advisory","version_scope":"0.29.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:httpx: versions.tracked_majors (source: https://pypi.org/pypi/httpx/json).'
+    source_url: https://pypi.org/pypi/httpx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:httpx: PyPI requires_dist of httpx@0.29.0: anyio (source: https://pypi.org/pypi/httpx/json).'
+    source_url: https://pypi.org/pypi/httpx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:httpcore for tech:httpx: PyPI requires_dist of httpx@0.29.0: httpcore==1.* (source: https://pypi.org/pypi/httpx/json).'
+    source_url: https://pypi.org/pypi/httpx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:httpx: PyPI requires_dist of httpx@0.29.0: brotli; platform_python_implementation == "CPython" and extra == "brotli" (source: https://pypi.org/pypi/httpx/json).'
+    source_url: https://pypi.org/pypi/httpx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:httpx: PyPI requires_dist of httpx@0.29.0: click==8.*; extra == "cli" (source: https://pypi.org/pypi/httpx/json).'
+    source_url: https://pypi.org/pypi/httpx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:httpx: PyPI requires_dist of httpx@0.29.0: pygments==2.*; extra == "cli" (source: https://pypi.org/pypi/httpx/json).'
+    source_url: https://pypi.org/pypi/httpx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:rich for tech:httpx: PyPI requires_dist of httpx@0.29.0: rich<15,>=10; extra == "cli" (source: https://pypi.org/pypi/httpx/json).'
+    source_url: https://pypi.org/pypi/httpx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:h2 for tech:httpx: PyPI requires_dist of httpx@0.29.0: h2<5,>=3; extra == "http2" (source: https://pypi.org/pypi/httpx/json).'
+    source_url: https://pypi.org/pypi/httpx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:httpx: PyPI requires_dist of httpx@0.29.0: zstandard>=0.18.0; extra == "zstd" (source: https://pypi.org/pypi/httpx/json).'
     source_url: https://pypi.org/pypi/httpx/json
     source_tier: tier2_registry_advisory
     version_scope: null

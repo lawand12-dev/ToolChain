@@ -43,7 +43,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:termcolor
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:hypothesis
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists fire version 0.7.1 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/fire/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.7.1", "observed_at": "2026-12-12"}
@@ -60,6 +76,30 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: registry draft applied to tech:fire: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/google/python-fire).'
     source_url: https://github.com/google/python-fire
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:termcolor for tech:fire: PyPI requires_dist of fire@0.7.1: termcolor (source: https://pypi.org/pypi/fire/json).'
+    source_url: https://pypi.org/pypi/fire/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:fire: PyPI requires_dist of fire@0.7.1: setuptools<=80.9.0; extra == "test" (source: https://pypi.org/pypi/fire/json).'
+    source_url: https://pypi.org/pypi/fire/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:fire: PyPI requires_dist of fire@0.7.1: pytest<=8.4.1; extra == "test" (source: https://pypi.org/pypi/fire/json).'
+    source_url: https://pypi.org/pypi/fire/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:hypothesis for tech:fire: PyPI requires_dist of fire@0.7.1: hypothesis<6.136.0; extra == "test" (source: https://pypi.org/pypi/fire/json).'
+    source_url: https://pypi.org/pypi/fire/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

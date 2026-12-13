@@ -40,6 +40,14 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "works_with", status: "verified", conditions: "Segment ships server SDKs such as analytics-node for emitting identify/track calls from Node.js backends.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nextjs", relation: "integrates_with", status: "conditional", conditions: "Segment browser/edge sources are commonly added to Next.js applications to capture product analytics events client- and server-side.", evidence_ids: ["ev-002"]}
+  - target_id: tech:jose
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -50,6 +58,18 @@ evidence:
   - {id: "ev-001", claim: "Twilio Segment official documentation describes Sources collecting identify/track/page/screen calls and routing them to connected destinations.", source_url: "https://segment.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Segment official site describes its customer data platform for unifying event data and forwarding it to warehouses and downstream tools.", source_url: "https://segment.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @segment/analytics-node license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@segment%2fanalytics-node","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:jose for tech:segment: npm registry dependencies of @segment/analytics-node@3.1.0: jose ^5.1.0 (source: https://registry.npmjs.org/%40segment%2Fanalytics-node).'
+    source_url: https://registry.npmjs.org/%40segment%2Fanalytics-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:segment: npm registry dependencies of @segment/analytics-node@3.1.0: tslib ^2.4.1 (source: https://registry.npmjs.org/%40segment%2Fanalytics-node).'
+    source_url: https://registry.npmjs.org/%40segment%2Fanalytics-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "MTU/event billing definitions, free-tier allowances, and destination add-on costs change with pricing; check the official pricing page."
   - "Warehouse-native deployment requirements per plan were not pinned in this revision."

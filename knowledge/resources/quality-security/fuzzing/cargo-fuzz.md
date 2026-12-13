@@ -46,7 +46,10 @@ versions:
   scheme: semver
   latest_stable: "0.13.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2017-02-21"
 fit:
   use_when:
   - statement: A Rust crate needs libFuzzer coverage-guided fuzzing with cargo fuzz init/add/run workflows and corpus minimisation.

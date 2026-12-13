@@ -64,6 +64,18 @@ relationships:
   - {target_id: tech:celery, relation: alternative_to, status: conditional, conditions: "Both run Python background tasks over brokers; Dramatiq centers actors and middleware while Celery adds beat scheduling and result backends.", evidence_ids: ["ev-002"]}
   - {target_id: tech:rq, relation: alternative_to, status: conditional, conditions: "Both process Python jobs from queues; Dramatiq adds actors, middleware, and multiple broker support beyond RQ Redis-centered design.", evidence_ids: ["ev-002"]}
   - {target_id: tech:redis, relation: works_with, status: conditional, conditions: "Dramatiq commonly uses Redis as a broker and middleware backend for task delivery.", evidence_ids: ["ev-002"]}
+  - target_id: tech:gevent
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:prometheus-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:watchdog
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -79,6 +91,24 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms Bogdanp/dramatiq latest stable version 2.2.1 (accessed 2026-12-12).","source_url":"https://github.com/Bogdanp/dramatiq/releases/tag/v2.2.1","source_tier":"tier2_registry_advisory","version_scope":"2.2.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:dramatiq: versions.tracked_majors (source: https://pypi.org/pypi/dramatiq/json).'
+    source_url: https://pypi.org/pypi/dramatiq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:gevent for tech:dramatiq: PyPI requires_dist of dramatiq@2.2.1: gevent>=25.9.1; extra == "gevent" (source: https://pypi.org/pypi/dramatiq/json).'
+    source_url: https://pypi.org/pypi/dramatiq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:dramatiq: PyPI requires_dist of dramatiq@2.2.1: prometheus-client>=0.2; extra == "prometheus" (source: https://pypi.org/pypi/dramatiq/json).'
+    source_url: https://pypi.org/pypi/dramatiq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:watchdog for tech:dramatiq: PyPI requires_dist of dramatiq@2.2.1: watchdog>=6.0.0; extra == "watch" (source: https://pypi.org/pypi/dramatiq/json).'
     source_url: https://pypi.org/pypi/dramatiq/json
     source_tier: tier2_registry_advisory
     version_scope: null

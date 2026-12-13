@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "TA-Lib", github_repo: "TA-Lib/ta-lib"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://ta-lib.org/
   repository: "https://github.com/TA-Lib/ta-lib"
   changelog: null
   pricing: null

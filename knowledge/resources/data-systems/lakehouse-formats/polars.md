@@ -64,6 +64,58 @@ fit:
 relationships:
   - {target_id: tech:duckdb, relation: alternative_to, status: conditional, conditions: "Both process analytical data in-process; Polars is a dataframe library while DuckDB is an embedded SQL database.", evidence_ids: ["ev-002"]}
   - {target_id: tech:sqlite, relation: alternative_to, status: conditional, conditions: "Both run embedded on one machine; Polars targets columnar analytics while SQLite targets transactional row storage.", evidence_ids: ["ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:openpyxl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:xlsxwriter
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:sqlalchemy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:fsspec
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:deltalake
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pyiceberg
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:gevent
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:cloudpickle
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -80,6 +132,84 @@ evidence:
   - {"id": "ev-004", "claim": "Latest stable version 2.2.0 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12).", "source_url": "https://pypi.org/project/polars/", "source_tier": "tier1_official_primary", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:polars: versions.tracked_majors (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:polars: PyPI requires_dist of polars@2.2.0: numpy>=1.16.0; extra == "numpy" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:polars: PyPI requires_dist of polars@2.2.0: pandas; extra == "pandas" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:polars: PyPI requires_dist of polars@2.2.0: pyarrow>=7.0.0; extra == "pyarrow" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:polars: PyPI requires_dist of polars@2.2.0: pydantic; extra == "pydantic" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:openpyxl for tech:polars: PyPI requires_dist of polars@2.2.0: openpyxl>=3.0.0; extra == "openpyxl" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:xlsxwriter for tech:polars: PyPI requires_dist of polars@2.2.0: xlsxwriter; extra == "xlsxwriter" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:polars: PyPI requires_dist of polars@2.2.0: sqlalchemy; extra == "sqlalchemy" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:polars: PyPI requires_dist of polars@2.2.0: fsspec; extra == "fsspec" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:deltalake for tech:polars: PyPI requires_dist of polars@2.2.0: deltalake!=1.5.*,>=1.2.0; extra == "deltalake" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pyiceberg for tech:polars: PyPI requires_dist of polars@2.2.0: pyiceberg>=0.12.0; extra == "iceberg" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:gevent for tech:polars: PyPI requires_dist of polars@2.2.0: gevent; extra == "async" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:polars: PyPI requires_dist of polars@2.2.0: cloudpickle; extra == "cloudpickle" (source: https://pypi.org/pypi/polars/json).'
+    source_url: https://pypi.org/pypi/polars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:polars: PyPI requires_dist of polars@2.2.0: matplotlib; extra == "graph" (source: https://pypi.org/pypi/polars/json).'
     source_url: https://pypi.org/pypi/polars/json
     source_tier: tier2_registry_advisory
     version_scope: null

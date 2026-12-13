@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@react-email/components", github_repo: "resend/react-email"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://react.email
   repository: "https://github.com/resend/react-email"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:react-email-components: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40react-email%2Fcomponents).'
     source_url: https://registry.npmjs.org/%40react-email%2Fcomponents
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-email-components: links.documentation (source: https://github.com/resend/react-email).'
+    source_url: https://github.com/resend/react-email
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "DMD is the reference compiler; LDC (LLVM) and GDC (GCC) are alternatives; Dub is the package manager."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.114.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You need native systems performance with higher-level features (ranges, templates, contracts) and safer defaults than C++."
@@ -45,6 +45,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The dlang/dmd repository LICENSE states the D compiler/runtime are distributed under the Boost Software License 1.0.", "source_url": "https://github.com/dlang/dmd/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official D documentation describes D as a systems programming language with memory safety by default and manual memory-management escapes.", "source_url": "https://dlang.org/documentation.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:d: versions.latest_stable (source: https://github.com/dlang/dmd/releases/tag/v2.114.0).'
+    source_url: https://github.com/dlang/dmd/releases/tag/v2.114.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable DMD minor release was not recorded; check dlang.org/download.html before pinning a compiler."
 spec:

@@ -17,7 +17,7 @@ external_ids:
   github_repo: "getify/You-Dont-Know-JS"
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.amazon.com/dp/B085XXCJ7X
   repository: "https://github.com/getify/You-Dont-Know-JS"
   changelog: null
 license:
@@ -59,6 +59,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official getify/You-Dont-Know-JS repository publishes Kyle Simpson's book series (2 published editions) on the JavaScript language.", source_url: "https://github.com/getify/You-Dont-Know-JS", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-002", "claim": "Official pricing page states: Repo states the books can be read online entirely for free and are licensed CC BY-NC-ND 4.0, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/getify/You-Dont-Know-JS", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to resource:you-dont-know-js: links.documentation (source: https://github.com/getify/You-Dont-Know-JS).'
+    source_url: https://github.com/getify/You-Dont-Know-JS
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact licence/access terms vary by edition and format and were not pinned for this record on 2026-12-11; confirm in the repository before redistributing book text."
   - "Which edition's book titles/order to follow was not pinned for this record; check the repository contents for the edition you read."

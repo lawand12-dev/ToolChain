@@ -60,6 +60,106 @@ relationships:
   - {"target_id": "tech:promptfoo", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Promptfoo evaluates prompts/models from config files rather than RAG-dataset metrics.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:langchain", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Ragas commonly evaluates LangChain-built RAG pipelines and callback traces.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:langfuse", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Langfuse is a hosted/self-hosted tracing+evals platform alternative to a metric library.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:tiktoken
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:nest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:openai-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:instructor
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:networkx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:tenacity
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:langchain
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:sentence-transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:nltk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:rapidfuzz
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:llama-index
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:gitpython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:langfuse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:mlflow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:google-api-python-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -69,8 +169,158 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Ragas is licensed Apache-2.0 in its GitHub repository as a library for LLM/RAG evaluation metrics.", "source_url": "https://github.com/vibrantlabsai/ragas/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Ragas documentation covers metrics such as faithfulness, answer relevancy, and context precision/recall for RAG evaluation.", "source_url": "https://vibrantlabsai.github.io/ragas/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms ragas latest stable version 0.4.4 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ragas/json","source_tier":"tier2_registry_advisory","version_scope":"0.4.4","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim": "Official vibrantlabsai/ragas pyproject.toml at tag v0.4.4 declares name \"ragas\" with dynamic version (no literal version or Latest marker; latest-stable not asserted).","source_url": "https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml","source_tier":"tier1_official_primary","version_scope":"0.4.4","observed_at": "2026-12-13"}
   - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/ragas/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires numpy>=1.21.0,<3.0.0."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires datasets>=4.0.0."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires tiktoken."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires pydantic>=2.0.0."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires nest-asyncio."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires typer."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires rich."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires openai>=1.0.0."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires tqdm."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires instructor."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires pillow>=10.4.0."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires networkx."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires requests."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires tenacity."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires langchain."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) declares sentence-transformers under extra \"all\"."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) declares transformers under extra \"all\"."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) declares nltk under extra \"all\"."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) declares rapidfuzz under extra \"all\"."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) declares pandas under extra \"all\"."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) declares llama_index under extra \"all\"."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) declares GitPython under extra \"all\"."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) declares langfuse>=3.2.4 under extra \"tracing\"."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) declares mlflow>=3.1.4 under extra \"tracing\"."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) declares google-api-python-client>=2.178.0 under extra \"gdrive\"."
+    source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["No exact latest-stable version is asserted here; pin the ragas wheel and judge-model settings in your eval harness.", "Metric implementations and judge prompts evolve between releases; re-baseline scores after upgrades."]
 spec:
   package_ecosystem: "PyPI"

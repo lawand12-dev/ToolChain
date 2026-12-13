@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "ajv-formats", github_repo: "ajv-validator/ajv-formats"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://ajv.js.org
   repository: "https://github.com/ajv-validator/ajv-formats"
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:ajv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists ajv-formats version 3.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/ajv-formats", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.1", "observed_at": "2026-12-12"}
@@ -46,6 +50,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:ajv-formats: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/ajv-validator/ajv-formats).'
     source_url: https://github.com/ajv-validator/ajv-formats
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:ajv-formats: npm registry dependencies of ajv-formats@3.0.1: ajv ^8.0.0 (source: https://registry.npmjs.org/ajv-formats).'
+    source_url: https://registry.npmjs.org/ajv-formats
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

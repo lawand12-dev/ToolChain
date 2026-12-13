@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "camera-controls", github_repo: "yomotsu/camera-controls"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://yomotsu.github.io/camera-controls/
   repository: "https://github.com/yomotsu/camera-controls"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:camera-controls: maintainer.name, maintainer.type (source: https://registry.npmjs.org/camera-controls).'
     source_url: https://registry.npmjs.org/camera-controls
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:camera-controls: links.documentation (source: https://github.com/yomotsu/camera-controls).'
+    source_url: https://github.com/yomotsu/camera-controls
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

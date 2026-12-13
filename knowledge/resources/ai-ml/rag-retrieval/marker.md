@@ -69,6 +69,74 @@ fit:
 relationships:
   - {"target_id": "tech:docling", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "PDF/document conversion alternative in the same RAG ingestion layer.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:unstructured", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Document-partitioning alternative for feeding unstructured files into pipelines.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:anthropic-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:gemini-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:markdownify
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:onnx-runtime
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:openai-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pydantic-settings
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:rapidfuzz
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:regex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:openpyxl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:python-pptx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -81,6 +149,108 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms marker-pdf latest stable version 2.2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/marker-pdf/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:marker: versions.tracked_majors (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: anthropic<1,>=0.69.0 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: click<9,>=8.2.0 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:gemini-api for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: google-genai<3,>=1.40.0 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:markdownify for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: markdownify<2,>=1.1.0 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: onnxruntime<=1.23.2; python_version < "3.11" (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: openai<3,>=2.2.0 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: pillow<14,>=10.1.0 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: psutil<8,>=7.0.0 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: pydantic-settings<3,>=2.0.3 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: pydantic<3,>=2.4.2 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: python-dotenv<2,>=1.0.0 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:rapidfuzz for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: rapidfuzz<4,>=3.8.1 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:regex for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: regex>=2024.4.28 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: scikit-learn<2,>=1.6.1 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: tqdm<5,>=4.66.1 (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:openpyxl for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: openpyxl<4,>=3.1.5; extra == "full" (source: https://pypi.org/pypi/marker-pdf/json).'
+    source_url: https://pypi.org/pypi/marker-pdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:python-pptx for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: python-pptx<2,>=1.0.2; extra == "full" (source: https://pypi.org/pypi/marker-pdf/json).'
     source_url: https://pypi.org/pypi/marker-pdf/json
     source_tier: tier2_registry_advisory
     version_scope: null

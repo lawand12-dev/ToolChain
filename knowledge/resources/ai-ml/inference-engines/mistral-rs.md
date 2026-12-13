@@ -46,7 +46,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.8.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2026-01-28"
 fit:
   use_when:
     - {"statement": "You want a fast Rust-based local/server inference engine with OpenAI-compatible APIs and quantized GGUF-style workflows.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -73,6 +76,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:mistral-rs: links.documentation (source: https://crates.io/api/v1/crates/mistralrs).'
     source_url: https://crates.io/api/v1/crates/mistralrs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:mistral-rs: versions.tracked_majors (source: https://crates.io/api/v1/crates/mistralrs/versions).'
+    source_url: https://crates.io/api/v1/crates/mistralrs/versions
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

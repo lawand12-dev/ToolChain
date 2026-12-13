@@ -69,6 +69,34 @@ fit:
 relationships:
   - {"target_id": "tech:pytorch", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are full deep-learning frameworks; PyTorch has the larger global LLM ecosystem, Paddle broader domestic/vendor stack support.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:tensorflow", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Alternative full ML framework with its own training, serving, and model-zoo ecosystem.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:networkx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -81,6 +109,48 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms paddlepaddle latest stable version 3.3.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/paddlepaddle/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:paddlepaddle: versions.tracked_majors (source: https://pypi.org/pypi/paddlepaddle/json).'
+    source_url: https://pypi.org/pypi/paddlepaddle/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: httpx (source: https://pypi.org/pypi/paddlepaddle/json).'
+    source_url: https://pypi.org/pypi/paddlepaddle/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: numpy>=1.21 (source: https://pypi.org/pypi/paddlepaddle/json).'
+    source_url: https://pypi.org/pypi/paddlepaddle/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: protobuf>=3.20.2 (source: https://pypi.org/pypi/paddlepaddle/json).'
+    source_url: https://pypi.org/pypi/paddlepaddle/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: Pillow (source: https://pypi.org/pypi/paddlepaddle/json).'
+    source_url: https://pypi.org/pypi/paddlepaddle/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:networkx for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: networkx (source: https://pypi.org/pypi/paddlepaddle/json).'
+    source_url: https://pypi.org/pypi/paddlepaddle/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: safetensors>=0.6.0 (source: https://pypi.org/pypi/paddlepaddle/json).'
+    source_url: https://pypi.org/pypi/paddlepaddle/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: setuptools; python_version >= "3.12" (source: https://pypi.org/pypi/paddlepaddle/json).'
     source_url: https://pypi.org/pypi/paddlepaddle/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 4 pricing: Context.dev web-answers (fast, official pricing page only via controls.sources) for tech:greptile, tech:braintrust, tech:helicone, plus one web-scrape highlights verification for tech:helicone. Selection recomputed from generated/catalog.json: pricing.model in paid/freemium/usage_based/enterprise, no pricing.tiers, links.pricing present, excluding already drafted/applied tech:neon, tech:upstash, tech:cloudflare-pages, tech:anthropic-api, tech:shopify, tech:stripe-node, tech:together-ai, tech:github-actions, tech:openrouter, tech:runpod, tech:openai-api (149 candidates remain). Ranked by generated/indexes/collections.json member count desc (batch 2 method): the maximum count in the remaining pool is 1 (a 37-record tie cohort; no count>=2 records remain). Within that top cohort, freemium subscription SaaS records whose catalog summaries explicitly indicate named free/paid plans were taken (tech:braintrust, tech:greptile, tech:helicone); licence-only records (e.g. tech:ag-grid, tech:highcharts, tech:tiptap), custom-only records (e.g. tech:onlook, tech:paradedb, tech:ryvn, tech:superglue), and pure usage-priced APIs (e.g. tech:amazon-bedrock, tech:groq, tech:fireworks) were deprioritised per the batch instruction to prefer subscription SaaS with named tiers and skip pure per-token usage pricing. Helicone tier names and $79/$799 monthly prices verified verbatim on the official page via web-scrape highlights; the other two drafts rest on official-page-only answers with no verification scrape spent. Requests used in this batch file: 4 (3 web-answers + 1 web-scrape), sequential, at/under the 4-request subagent cap and the 30 req/min account limit. Drafts only — leader applies selectively after review.",
+  "requests_used": 4,
+  "drafts": [
+    {
+      "record_id": "tech:braintrust",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.braintrust.dev/pricing",
+      "context_request_id": "2deed0f1-c025-4a94-864c-90e8fe5122fe",
+      "tiers_draft": [
+        {
+          "name": "Starter",
+          "price_usd_month": 0,
+          "summary": "Free tier: 10 Braintrust credits, 1 GB processed data, 10k scores, 14-day data retention, unlimited users/projects/datasets/playgrounds/experiments; additional data/scores billed as used"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 249,
+          "summary": "100 Braintrust credits, 5 GB processed data, 50k scores, 30-day data retention, custom charts, environments, priority support, RBAC; fixed fee plus overage for extra data/scores"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing: advanced data retention/export, RBAC, premium support, on-prem or hosted deployment for high-volume or privacy-sensitive workloads"
+        }
+      ],
+      "review_note": "Medium: named tiers and prices come from an official-page-only web-answers call (sources=[catalog pricing URL]; the answer cited the apex variant https://braintrust.dev/pricing) with no verification scrape spent, so the Pro $249/month figure is not independently confirmed. Answer's specific overage unit rates (extra $/GB and $/1k scores) were omitted from tier summaries as unverified model-specific figures; verify before publishing them. Billing notes from the answer: prices in USD per month; Starter free with limited allowances; Pro fixed monthly fee plus overage; Enterprise custom via sales."
+    },
+    {
+      "record_id": "tech:greptile",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://greptile.com/pricing",
+      "context_request_id": "6d3fc6c9-8561-4b09-9200-11b4950845f6",
+      "tiers_draft": [
+        {
+          "name": "Starter",
+          "price_usd_month": 0,
+          "summary": "Free tier: 1 active developer, 50 free credits per month, unlimited repositories"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": null,
+          "summary": "Unlimited developers/agents, prepaid shared credits at $1 per credit, no seat fees; unlimited repositories, learning & custom context, Knowledge Base MCP, cross-repo context, team analytics, integrations"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing: everything in Pro plus self-hosted deployment, SSO/SAML, role-based access, enterprise integrations, security/compliance reviews, dedicated Slack support, custom invoicing"
+        }
+      ],
+      "review_note": "REVIEWER MAY SKIP pending a name check: the catalog's current summary describes the free plan as 'Free' while the official-page answer names it 'Starter' — resolve with a verification scrape (next batch) before applying, as the free tier may have been renamed or the answer may have paraphrased. Medium confidence: official-page-only answer, no scrape spent. Billing notes from the answer: prices in USD; Starter $0 with 50 free credits/month for one developer; Pro usage-based via prepaid $1 credits shared across the org with no seat fees; Enterprise custom via sales; monthly or annual billing, custom annual/multi-year pricing available. Pro has no fixed monthly price, hence null."
+    },
+    {
+      "record_id": "tech:helicone",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://www.helicone.ai/pricing",
+      "context_request_id": "d7e3ee6b-ac0e-42ca-b4dc-5cff1a0e3c8c",
+      "verification_request_id": "1fe09bc3-985e-45b5-8bac-62d44d14bd54",
+      "tiers_draft": [
+        {
+          "name": "Hobby",
+          "price_usd_month": 0,
+          "summary": "Free tier: 10,000 requests/mo, 1 GB storage, 1 seat, 1 organization, 7-day retention, 10 logs/min ingestion"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 79,
+          "summary": "$79/mo: unlimited seats, 1 organization, 10K free requests + usage-based thereafter, 1 GB free storage + usage-based, 1-month retention, 1,000 logs/min ingestion; 7-day free trial"
+        },
+        {
+          "name": "Team",
+          "price_usd_month": 799,
+          "summary": "$799/mo: unlimited seats, 5 organizations, 10K free requests + usage-based thereafter, 1 GB free storage + usage-based, 3-month retention, 15,000 logs/min ingestion; 7-day free trial"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing (contact sales): unlimited organizations, forever retention, 30,000 logs/min ingestion, 1,000 API calls/min"
+        }
+      ],
+      "review_note": "Tier names (Hobby/Pro/Team/Enterprise), $79 and $799 monthly prices, and the limits in these summaries verified on the official pricing page via web-scrape highlights (comparison table: Hobby Get started / Pro / Team / Enterprise Contact sales; retention 7 days / 1 month / 3 months / forever). Verification correction: the answer returned Hobby price_usd_month null despite describing Hobby as a free plan — corrected to 0 (scrape shows no price for Hobby). Answer claims about SOC-2/HIPAA, a dedicated Slack channel, custom MSA/SAML/on-prem for Enterprise, and alerts/HQL inclusion were dropped from summaries where the scrape's checkmark columns did not confirm them. Paid tiers also have usage-based charges beyond the included free quota, per the page table."
+    }
+  ]
+}

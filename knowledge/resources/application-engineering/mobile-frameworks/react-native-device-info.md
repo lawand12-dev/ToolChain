@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-native-device-info", github_repo: "react-native-device-info/react-native-device-info"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://react-native-device-info.github.io/react-native-device-info/
   repository: "https://github.com/react-native-device-info/react-native-device-info"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:react-native-device-info: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-native-device-info).'
     source_url: https://registry.npmjs.org/react-native-device-info
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-native-device-info: links.documentation (source: https://github.com/react-native-device-info/react-native-device-info).'
+    source_url: https://github.com/react-native-device-info/react-native-device-info
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "urql", github_repo: "urql-graphql/urql"}
 links:
   official_site: "https://formidable.com/open-source/urql/docs/"
-  documentation: null
+  documentation: https://urql.dev
   repository: "https://github.com/urql-graphql/urql"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:urql: maintainer.name, maintainer.type (source: https://registry.npmjs.org/urql).'
     source_url: https://registry.npmjs.org/urql
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:urql: links.documentation (source: https://github.com/urql-graphql/urql).'
+    source_url: https://github.com/urql-graphql/urql
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

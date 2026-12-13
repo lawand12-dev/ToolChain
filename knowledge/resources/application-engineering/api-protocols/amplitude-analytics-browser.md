@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@amplitude/analytics-browser", github_repo: "amplitude/Amplitude-TypeScript"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://amplitude.github.io/Amplitude-TypeScript/
   repository: "https://github.com/amplitude/Amplitude-TypeScript"
   changelog: null
   pricing: null
@@ -58,6 +58,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:tslib for tech:amplitude-analytics-browser: npm registry dependencies of @amplitude/analytics-browser@2.55.0: ^2.4.1 (source: https://registry.npmjs.org/%40amplitude%2Fanalytics-browser).'
     source_url: https://registry.npmjs.org/%40amplitude%2Fanalytics-browser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:amplitude-analytics-browser: links.documentation (source: https://github.com/amplitude/Amplitude-TypeScript).'
+    source_url: https://github.com/amplitude/Amplitude-TypeScript
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

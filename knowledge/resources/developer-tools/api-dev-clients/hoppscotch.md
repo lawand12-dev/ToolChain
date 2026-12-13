@@ -100,6 +100,38 @@ relationships:
     conditions: "Hoppscotch can be self-hosted with Docker for teams that need a private API-client deployment."
     status: "verified"
     evidence_ids: ["ev-004"]
+  - target_id: tech:axios
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:papaparse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:qs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:tough-cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -137,6 +169,54 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:axios for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: axios 1.19.0 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
+    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: chalk 5.6.2 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
+    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: commander 14.0.3 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
+    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:papaparse for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: papaparse 5.6.0 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
+    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:qs for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: qs 6.15.3 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
+    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: semver 7.8.5 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
+    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:tough-cookie for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: tough-cookie 6.0.2 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
+    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:zod for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: zod 3.25.32 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
+    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact Hoppscotch Cloud free/paid tier limits and enterprise SSO terms change over time; verify on hoppscotch.io/pricing before procurement."
 spec:

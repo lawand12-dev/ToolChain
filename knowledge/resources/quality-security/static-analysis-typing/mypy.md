@@ -103,6 +103,30 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:pathspec
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:tomli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:lxml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -148,6 +172,42 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pathspec for tech:mypy: PyPI requires_dist of mypy@2.4.1: pathspec>=1.0.0 (source: https://pypi.org/pypi/mypy/json).'
+    source_url: https://pypi.org/pypi/mypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:mypy: PyPI requires_dist of mypy@2.4.1: tomli>=1.1.0; python_version < "3.11" (source: https://pypi.org/pypi/mypy/json).'
+    source_url: https://pypi.org/pypi/mypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:mypy: PyPI requires_dist of mypy@2.4.1: psutil>=4.0; extra == "dmypy" (source: https://pypi.org/pypi/mypy/json).'
+    source_url: https://pypi.org/pypi/mypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:mypy: PyPI requires_dist of mypy@2.4.1: setuptools>=50; extra == "mypyc" (source: https://pypi.org/pypi/mypy/json).'
+    source_url: https://pypi.org/pypi/mypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:mypy: PyPI requires_dist of mypy@2.4.1: lxml; extra == "reports" (source: https://pypi.org/pypi/mypy/json).'
+    source_url: https://pypi.org/pypi/mypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:mypy: PyPI requires_dist of mypy@2.4.1: orjson; extra == "faster-cache" (source: https://pypi.org/pypi/mypy/json).'
+    source_url: https://pypi.org/pypi/mypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Long-term adoption balance between mypy, Pyright, and newer Rust-based Python type checkers (ty, Pyrefly) continues to evolve.
 spec:

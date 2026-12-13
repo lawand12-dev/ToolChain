@@ -39,6 +39,14 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:jose", relation: "alternative_to", status: "conditional", conditions: "Joserfc is a Python library for JOSE RFCs including JWS, JWE, JWK, JWA and JWT, while Jose covers JWA, JWS, JWE, JWT, JWK and JWKS for Node.js, browsers and other web-interoperable runtimes.", evidence_ids: ["ev-001"]}
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pycryptodome
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists joserfc version 1.8.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/joserfc/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.8.0", "observed_at": "2026-12-12"}
@@ -46,6 +54,18 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms joserfc module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/joserfc/json","source_tier":"tier2_registry_advisory","version_scope":"1.8.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:joserfc: versions.tracked_majors (source: https://pypi.org/pypi/joserfc/json).'
+    source_url: https://pypi.org/pypi/joserfc/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:joserfc: PyPI requires_dist of joserfc@1.8.0: cryptography>=45.0.1 (source: https://pypi.org/pypi/joserfc/json).'
+    source_url: https://pypi.org/pypi/joserfc/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pycryptodome for tech:joserfc: PyPI requires_dist of joserfc@1.8.0: pycryptodome; extra == "drafts" (source: https://pypi.org/pypi/joserfc/json).'
     source_url: https://pypi.org/pypi/joserfc/json
     source_tier: tier2_registry_advisory
     version_scope: null

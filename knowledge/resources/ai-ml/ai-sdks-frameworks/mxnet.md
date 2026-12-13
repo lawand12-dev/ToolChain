@@ -66,6 +66,14 @@ fit:
 relationships:
   - {"target_id": "tech:pytorch", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Actively maintained DL framework to migrate MXNet/Gluon code toward.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:tensorflow", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Maintained large-framework alternative for new training/serving work.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -78,6 +86,18 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms mxnet latest stable version 1.9.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mxnet/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:mxnet: versions.tracked_majors (source: https://pypi.org/pypi/mxnet/json).'
+    source_url: https://pypi.org/pypi/mxnet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:mxnet: PyPI requires_dist of mxnet@1.9.1: numpy (<2.0.0,>1.16.0) (source: https://pypi.org/pypi/mxnet/json).'
+    source_url: https://pypi.org/pypi/mxnet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:mxnet: PyPI requires_dist of mxnet@1.9.1: requests (<3,>=2.20.0) (source: https://pypi.org/pypi/mxnet/json).'
     source_url: https://pypi.org/pypi/mxnet/json
     source_tier: tier2_registry_advisory
     version_scope: null

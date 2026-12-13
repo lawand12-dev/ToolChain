@@ -58,6 +58,42 @@ fit:
     - {"statement": "Maintaining two framework ecosystems duplicates tooling; most current LLM fine-tuning recipes target PyTorch first.", "evidence_ids": ["ev-002"]}
 relationships:
   - {"target_id": "tech:mlflow", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "MLflow tracks and serves TensorFlow/Keras models through its TensorFlow flavor.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:flatbuffers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:termcolor
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:grpc
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:keras
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:h5py
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -70,6 +106,60 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms tensorflow latest stable version 2.22.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tensorflow/json","source_tier":"tier2_registry_advisory","version_scope":"2.22.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/tensorflow/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/tensorflow/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:flatbuffers for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: flatbuffers>=25.9.23 (source: https://pypi.org/pypi/tensorflow/json).'
+    source_url: https://pypi.org/pypi/tensorflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: packaging (source: https://pypi.org/pypi/tensorflow/json).'
+    source_url: https://pypi.org/pypi/tensorflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: protobuf<8.0.0,>=6.31.1 (source: https://pypi.org/pypi/tensorflow/json).'
+    source_url: https://pypi.org/pypi/tensorflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: requests<3,>=2.21.0 (source: https://pypi.org/pypi/tensorflow/json).'
+    source_url: https://pypi.org/pypi/tensorflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:termcolor for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: termcolor>=1.1.0 (source: https://pypi.org/pypi/tensorflow/json).'
+    source_url: https://pypi.org/pypi/tensorflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: grpcio<2.0,>=1.24.3 (source: https://pypi.org/pypi/tensorflow/json).'
+    source_url: https://pypi.org/pypi/tensorflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:keras for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: keras>=3.12.0 (source: https://pypi.org/pypi/tensorflow/json).'
+    source_url: https://pypi.org/pypi/tensorflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: numpy>=1.26.0 (source: https://pypi.org/pypi/tensorflow/json).'
+    source_url: https://pypi.org/pypi/tensorflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: h5py<3.15.0,>=3.11.0 (source: https://pypi.org/pypi/tensorflow/json).'
+    source_url: https://pypi.org/pypi/tensorflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["No exact latest-stable version is asserted here; pin the tensorflow wheel matched to your Python/CUDA (or CPU) target.", "Keras 3's multi-backend behaviour can differ from legacy TF-core semantics; verify migration for existing models."]
 spec:
   package_ecosystem: "PyPI"

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@cloudflare/workers-types", github_repo: "cloudflare/workerd"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://blog.cloudflare.com/workerd-open-source-workers-runtime/
   repository: "https://github.com/cloudflare/workerd"
   changelog: null
   pricing: null

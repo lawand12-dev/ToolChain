@@ -29,6 +29,22 @@ pricing:
   model: "freemium"
   summary: "Free, Hobby and Pro VM plans share monthly compute allowances (Free has 10 concurrent VMs and 50 GB/mo transfer; paid plans include 500 GB), with overages billed and Freestyle Metal $20k/year, per official pricing page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 forever; up to 10 concurrent VMs and 10 saved VMs; allowances are hard stops on Free (no paid overage); 50 GB data transfer included
+    - name: Hobby
+      price_usd_month: 50
+      summary: $50/month + usage over $50/month; up to 40 concurrent VMs and 200 saved VMs; for growing projects that need more power
+    - name: Pro
+      price_usd_month: 500
+      summary: $500/month + usage over $500/month; up to 400 concurrent VMs and 4,000 saved VMs; for teams and production applications
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing, contact sales; all Pro features plus critical security, performance, and platform SLAs
+    - name: Freestyle Metal
+      price_usd_month: null
+      summary: Separate Metal product banner-advertised on the pricing page at $20k/year for up to 100k concurrent sandboxes; not a standard plan tier and no monthly price published
 platforms: [cloud, linux]
 languages: []
 software_status:

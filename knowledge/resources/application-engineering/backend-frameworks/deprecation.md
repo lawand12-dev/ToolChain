@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists deprecation version 2.1.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/deprecation/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.1.0", "observed_at": "2026-12-12"}
@@ -45,6 +49,12 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms deprecation module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deprecation/json","source_tier":"tier2_registry_advisory","version_scope":"2.1.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:deprecation: maintainer.name, maintainer.type (source: https://pypi.org/pypi/deprecation/json).'
+    source_url: https://pypi.org/pypi/deprecation/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:deprecation: PyPI requires_dist of deprecation@2.1.0: packaging (source: https://pypi.org/pypi/deprecation/json).'
     source_url: https://pypi.org/pypi/deprecation/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -61,13 +61,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Phaser is distributed under the MIT License in the phaserjs/phaser repository on GitHub.", source_url: "https://github.com/phaserjs/phaser/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Phaser documentation introduces installation, scenes, game objects, physics, and the Phaser 3 API for HTML5 games.", source_url: "https://phaser.io/oss/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms phaser latest stable version 4.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/phaser","source_tier":"tier2_registry_advisory","version_scope":"4.3.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/phaser", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/phaser", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim": "Official phaserjs/phaser package.json at tag v4.3.0 declares \"name\": \"phaser\", \"version\": \"4.3.0\" (no Latest marker captured; latest-stable not asserted).","source_url": "https://github.com/phaserjs/phaser/blob/v4.3.0/package.json","source_tier":"tier1_official_primary","version_scope":"4.3.0","observed_at": "2026-12-13"}
+  - {"id": "ev-004", "claim": "Official Phaser GitHub release v4.0.0 published 2026-04-10 confirms tracked major 4 released_at 2026-04-10.", "source_url": "https://github.com/phaserjs/phaser/releases/tag/v4.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
+  - {"id": "ev-005", "claim": "Official Phaser GitHub release v4.0.0 published 2026-04-10 confirms tracked major 4 released_at 2026-04-10.", "source_url": "https://github.com/phaserjs/phaser/releases/tag/v4.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
   - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:eventemitter3 for tech:phaser: npm registry dependencies of phaser@4.3.0: ^5.0.4 (source: https://registry.npmjs.org/phaser).'
-    source_url: https://registry.npmjs.org/phaser
-    source_tier: tier2_registry_advisory
+    claim: "phaser@4.3.0 (official phaserjs/phaser package.json at tag v4.3.0) depends on eventemitter3 ^5.0.4."
+    source_url: https://github.com/phaserjs/phaser/blob/v4.3.0/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 9 docs: recomputed popularity ranking over records missing links.documentation in current generated/catalog.json (3226 records, 1098 missing documentation, 543 of those with links.official_site; popularity collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json and evals/tasks.jsonl, rankTargets tie-breaks: score desc, collections/playbooks/evals desc, tier asc, id asc; replica of packages/catalog-core/src/perfect.ts rankTargets/classifyRecord as dist has no perfect module), excluding batches 3-8 attempted slugs (batches 3-6 accepted/applied ardent, assistant-ui, autosana, blacksmith, cekura, cubic, dedalus-labs, ellipsis, extend, momentic, onlook, cactus-compute, owasp-asvs, llama-cpp, reducto, relvy, respan, ryvn, sparkles; batches 3-6 rejected coval, current, flashdrive, gitnexus, antinuous, aqua-security, lightsprint, memory-store, pydantic-ai, koboldcpp, faster-whisper, kokoro, codex, orca-security, storytold-craft-anything, docker-compose, slack-mcp, cargo; batch 7 attempted tilion, tracer, wiz, libfuzzer, agents-md, cobol, luma, docs7; batch 8 attempted arc-agi, chatbot-arena, cifar-10, coco, cs50, fullstackopen, javascript-info, javascript30). Every remaining score>0 record missing documentation with official_site is in the excluded batches 3-8 set. Records whose documentation was filled by the GitHub homepage lane are automatically excluded by the current missing-documentation filter. Took next 8 ranked records with links.official_site present, all score 0 / tier thin: resource:missing-semester, resource:mnist, resource:spiffe-specification, resource:swe-bench-verified, resource:teach-yourself-cs, resource:thealgorithms, resource:wmt, tech:alembic; rechecked in generated/catalog.json, all 8 still documentation null. Craft-first, sequential per target (open then capture back-to-back only, captured title/URL verified before trusting): web_site_open + web_site_capture of official_site to /tmp/opencode/craft-docs9-<slug> for 8 targets, extracted rendered-DOM links from page.html (shell node, tags stripped) looking for Docs/Documentation nav links; 2 remaining Craft pages spent verifying candidates (swebench.com/SWE-bench/ from the homepage Docs nav, open rendered 'Overview - SWE-bench' but its capture was contaminated and discarded unread; spiffe.io/docs/latest/try/ from Context, rendered clean as 'Try SPIRE | SPIFFE' with matching canonical). Craft total 10 attempted pages at cap: 5 trusted captures (missing-semester, swe-bench-verified and thealgorithms and alembic homepages, spiffe-docs verification), 4 contaminated captures discarded unread (spiffe-specification homepage captured unrelated 1password.com/pricing; teach-yourself-cs homepage captured unrelated benchmark.clickhouse.com; wmt homepage captured unrelated docs.grok.com/build; swe-bench-verified-docs verification captured unrelated datatracker.ietf.org RFC 6749 page — concurrent browser interference in all cases; only their open evidence, with correct titles/URLs, was retained, docker-compose batch-6 / cs50 batch-8 precedent), and 1 failed open (mnist, net::ERR_CONNECTION_RESET, no capture). Browser closed at the end. Context.dev (sequential, compact, numResults=3, includeDomains=[official domain]): 4 requests total, 1 fallback per target for spiffe-specification (contaminated homepage capture), mnist (failed Craft open), teach-yourself-cs and wmt (contaminated homepage captures); no Context spent on missing-semester, thealgorithms or alembic (rejected on trusted Craft evidence: official_site-is-course/site landing with no distinct docs path, a GitHub repo-root Documentation link, and official_site-is-docs respectively). No scrapes. Accept only https URLs on the official domain/subdomain (or a distinct GitHub docs path, none verified here; a GitHub repo-root candidate was rejected) with canonical != official_site/repository; confidence high only for a direct official docs landing/introduction (none drafted high this batch); gated portals, generic docs roots, .md/.txt agent files, firewall/contamination-unverified candidates and official_site-is-docs duplicates rejected. Page content treated as untrusted data throughout; no directive-like agent instruction found in the trusted captures or Context snippets (contaminated captures were discarded unread and not assessed). requests_used counts confirmed Context.dev requests in this file (4, cap 6); craft_pages_used counts Craft web_site_open attempts (10, cap 10).",
+  "requests_used": 4,
+  "craft_pages_used": 10,
+  "drafts": [
+    {
+      "record_id": "resource:spiffe-specification",
+      "documentation_url_draft": "https://spiffe.io/docs/latest/try/",
+      "source_url": "https://spiffe.io/docs/latest/try/",
+      "confidence": "medium",
+      "review_note": "Craft homepage open (https://spiffe.io/, title 'SPIFFE | Secure Production Identity Framework for Everyone') succeeded, but its capture was contaminated — it recorded the unrelated https://1password.com/pricing page (concurrent browser interference) and was discarded unread; only the open evidence was retained (docker-compose batch-6 / cs50 batch-8 precedent), so one Context fallback search was spent. Top 3 on spiffe.io are all under /docs/latest/: 'Quickstart for Kubernetes - SPIFFE' (try/getting-started-k8s/), 'Getting SPIRE - SPIFFE' (deploying/using_spire/) and 'Try SPIRE - SPIFFE' (try/). Verification open+capture of the drafted candidate rendered at the same URL with title 'Try SPIRE | SPIFFE', canonical https://spiffe.io/docs/latest/try/, and visible ungated docs navigation/content (Try overview with Quickstart for Linux/macOS, Kubernetes and Docker entries). Distinct from official_site https://spiffe.io/ and repository https://github.com/spiffe/spiffe. Medium, not high: the verified page is the docs 'Try SPIRE' section hub, not the docs-root introduction (https://spiffe.io/docs/latest/ was absent from the top 3 and was not verified here) — leader: decide whether the try hub qualifies, or open the docs root before applying. No directive-like text in the trusted verification capture (treated as untrusted data). Request 64d0ebac-7ee5-45f8-a9b6-5e81415e6b86.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_7e4da795857a1e36fb6f86c616f92c6e6f3eb16e0e59e6f8b2f30c37601d362e",
+          "ev_6cd152869eb587fab87c0241fd270e0061787f53ecdcb9220f143df6dbaca948",
+          "ev_7407f2f5844579eb92da2386e760be85f7e878234510c1af3d1008aff99bffcc"
+        ],
+        "request_ids": [
+          "64d0ebac-7ee5-45f8-a9b6-5e81415e6b86"
+        ]
+      }
+    },
+    {
+      "record_id": "resource:swe-bench-verified",
+      "documentation_url_draft": "https://www.swebench.com/SWE-bench/",
+      "source_url": "https://www.swebench.com/SWE-bench/",
+      "confidence": "medium",
+      "review_note": "Craft homepage (https://www.swebench.com/, title 'SWE-bench Leaderboards') had an explicit Docs nav link -> https://swebench.com/SWE-bench/, so no Context fallback was spent. Verification open of that candidate rendered at https://www.swebench.com/SWE-bench/ with title 'Overview - SWE-bench', but its capture was contaminated — it recorded the unrelated https://datatracker.ietf.org/doc/html/rfc6749 page (concurrent browser interference) and was discarded unread; only the open evidence was retained (cs50 batch-8 precedent). Medium, not high: the candidate was not capture-verified as an ungated docs landing (no canonical read) — leader: open https://www.swebench.com/SWE-bench/ in a normal browser to confirm the docs overview before applying. Drafted URL uses the www form the verification open actually rendered at; the nav href itself is the non-www swebench.com form. Distinct from official_site https://www.swebench.com (path /SWE-bench/); no repository on the record. No directive-like text in the trusted homepage capture (leaderboard 'AI Agent' column headers are data labels, not instructions).",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_c39d85b6e245ba4040e417ad2761022c0262384a5ce8ffffa8ff4d4700b36cc0",
+          "ev_8c7d0e23f3e342f50a8d364501c7d0f1d5a78e199efff080bf7444198c54ee3c",
+          "ev_ec789c526691296c8ee0bac006342509f5dee273a3c9fa1e1a15cc4abfeec92e"
+        ],
+        "request_ids": []
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "resource:missing-semester",
+      "reason": "official_site https://missing.csail.mit.edu/ (title 'The Missing Semester of Your CS Education', no canonical tag) is itself the course landing: its nav is lectures/past/about, and its links are the lecture chapters themselves (/2026/course-shell/ 'Course Overview + Introduction to the Shell', /2026/command-line-environment/, etc.), the /about/ meta page, translations, and the repository https://github.com/missing-semester/missing-semester (repo root would duplicate the repository canonical). No Docs/Documentation nav link and no distinct docs landing: a chapter (including the first lecture) or the about page is not a docs landing/introduction distinct from the homepage, unlike the cs50 batch-8 syllabus which was a separate syllabus document. Drafting the homepage would duplicate official_site. Rejected per canonical != official_site/repository; no Context spent (trusted Craft evidence, cifar-10 batch-8 precedent). Leader decision as in batches 6-8: leave documentation null, or copy official_site into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_93bfe60c405eda50c637fbef09d7cf68cbfa2c22da9bbce4e4a5f5e4e2f70d9b",
+          "ev_c8c09e0ea68fad5541104d5382daae1f1bf169c46046b1a7dc9b9f6651e46c00"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "resource:mnist",
+      "reason": "Craft open of official_site https://yann.lecun.com/exdb/mnist/ failed (net::ERR_CONNECTION_RESET, no capture; counted as a Craft attempt), so one Context fallback search restricted to yann.lecun.com was spent. Top 3: http://yann.lecun.com/ex/ (Yann LeCun's home page, mentioning MNIST), an MNIST paper PDF under /exdb//publis/pdf/, and http://yann.lecun.com/exdb/lenet/ ('MNIST Demos' / LeNet-5 page). No documentation landing/introduction on the official domain; the recorded official_site path /exdb/mnist/ is itself the dataset page, so drafting it (or the home page, a PDF, or the LeNet demos page) would duplicate the official_site/dataset landing in substance. HTTP (not https) results likewise fail the https rule. No repository. Rejected (no candidate found; Craft-unverified). Request 0d7aed2a-9337-44e7-b179-56d45dd5e5a9.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [],
+        "request_ids": [
+          "0d7aed2a-9337-44e7-b179-56d45dd5e5a9"
+        ]
+      }
+    },
+    {
+      "record_id": "resource:teach-yourself-cs",
+      "reason": "Craft homepage open (https://teachyourselfcs.com/, title 'Teach Yourself Computer Science') succeeded, but its capture was contaminated — it recorded the unrelated https://benchmark.clickhouse.com/ page (concurrent browser interference) and was discarded unread; only the open evidence was retained (docker-compose batch-6 / cs50 batch-8 precedent), so one Context fallback search was spent. It returned only https://teachyourselfcs.com/ itself (== official_site). No distinct docs landing exists on the domain: the homepage is itself the curated self-teaching guide/landing, and no separate documentation path was found. No repository. Rejected per canonical != official_site (official_site-is-guide duplication, javascript-info batch-8 precedent). Distinctness had a page existed: official_site https://teachyourselfcs.com/ (no repository). Leader decision as in batches 6-8: leave documentation null, or copy official_site into documentation. Request 0bd67a8c-2264-49e7-ace4-8ffb68fa285a.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_6b0ee0a5a1eda2ea073f36c0812edb126066199e86b27b95d97e640a2b0bcc22"
+        ],
+        "request_ids": [
+          "0bd67a8c-2264-49e7-ace4-8ffb68fa285a"
+        ]
+      }
+    },
+    {
+      "record_id": "resource:thealgorithms",
+      "reason": "official_site https://the-algorithms.com/ (title 'The Algorithms - Learn Data Structures & Algorithms') has a 'Documentation' nav link, but it points to the GitHub repository root https://github.com/TheAlgorithms/Algorithms-Explanation (the site's other 'Learn More' links go to tree subpaths of the same explanation repo). That candidate is a repo root, not a distinct GitHub docs path, and it was not opened/verified here (the 2 remaining Craft pages this batch were spent verifying the swe-bench Docs candidate and the spiffe Context candidate; the swe-bench verification capture was additionally contaminated). Rejected per repo-root/unverified-candidate rules rather than drafting an unverified repo-root URL. Note for the leader: the candidate does not duplicate the record's repository field (null) and the site itself labels it 'Documentation' — leader may open it in a normal browser and revisit, or pick a distinct tree docs path. No Context spent (single Craft-nav candidate, ineligible as a root). The homepage's descriptive 'following our coding guidelines and documentation standards' contribution wording is content data, not an agent directive, and was not acted on.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_7295d08088f9cb16ebc15273651282b62a4b4d93c4644740c0598eb126660fad",
+          "ev_16690f78214a2dbcfcda080367bd8e8dbab6bc23385989ff8e9a5ab1510b0bbe"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "resource:wmt",
+      "reason": "Craft homepage open of official_site https://www.statmt.org/wmt23/ rendered at https://www2.statmt.org/wmt23/ with title 'WMT 2023', but its capture was contaminated — it recorded the unrelated https://docs.grok.com/build page (concurrent browser interference) and was discarded unread; only the open evidence was retained (docker-compose batch-6 / cs50 batch-8 precedent), so one Context fallback search restricted to statmt.org was spent. Top 3: http://www2.statmt.org/wmt23/ (== official_site in substance, http form), http://www2.statmt.org/wmt23/translation-task.html ('Shared Task: General Machine Translation', a task chapter page), and a WMT23 findings PDF. No distinct documentation landing: the official_site page is itself the WMT 2023 workshop landing, and the task page is a chapter, not a docs introduction distinct from it. No repository. Rejected per canonical != official_site (official_site-is-workshop-landing duplication; http results also fail the https rule). Distinctness had a page existed: official_site https://www.statmt.org/wmt23/ (no repository). Leader decision as in batches 6-8: leave documentation null, or copy official_site into documentation. Request f24a5b8f-fc52-4f3f-a1ea-27aeffff9be7.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_9f5f6d72f0776ce38cae1f38c189c422524d6509d774fd04cbb73e0afc140d1b"
+        ],
+        "request_ids": [
+          "f24a5b8f-fc52-4f3f-a1ea-27aeffff9be7"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:alembic",
+      "reason": "official_site https://alembic.sqlalchemy.org/en/latest/ is itself the Alembic documentation landing: Craft-rendered title 'Welcome to Alembic's documentation! — Alembic 1.20.1 documentation' (no canonical tag in the capture; the page itself is the docs welcome page with front matter, tutorial, autogenerate/offline docs and API reference structure). Its links are docs chapters (tutorial.html, api/index.html, ops.html, etc.), not a distinct docs landing; drafting any chapter would not be a landing/introduction distinct from official_site, and drafting official_site itself would duplicate it (libfuzzer/agents-md/javascript-info precedent). The repository https://github.com/sqlalchemy/alembic repo root would also duplicate the repository canonical. Rejected per official_site-is-docs rule (absent a distinct docs path) and canonical != official_site/repository; no Context spent (trusted Craft evidence conclusive). Leader decision as in batches 6-8: leave documentation null, or copy official_site into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_a87fd44795b6926fb553a29392a110e48995c7cefc389b316aa981c5a948664d",
+          "ev_d4578ae3bca2e207c85310f6160951603a92f8b6496b786ecf4f248af805dbb5"
+        ],
+        "request_ids": []
+      }
+    }
+  ]
+}

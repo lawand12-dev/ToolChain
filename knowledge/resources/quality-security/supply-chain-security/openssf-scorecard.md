@@ -56,7 +56,27 @@ fit:
   tradeoffs:
     - statement: "Standardised, comparable check scores from one CLI, at the cost of GitHub-API rate limits and heuristic best-practice checks."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:github-actions
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:osv-scanner
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:sigstore
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:trivy
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:cosign
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "Go"
@@ -82,6 +102,36 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "5.7.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship works_with tech:github-actions for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
+    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:osv-scanner for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
+    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:sigstore for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
+    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:trivy for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
+    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:cosign for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
+    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Scorecard version was not pinned in this entry; check GitHub releases before pinning."
   - "Check set and scoring weights evolve between releases; historical scores are not strictly comparable across versions."

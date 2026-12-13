@@ -83,6 +83,106 @@ relationships:
     conditions: "PR-Agent runs as a GitHub Action on pull_request events to review, describe, and answer questions on PRs."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-003"]
+  - target_id: tech:anthropic-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:gitpython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:litellm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:filelock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:loguru
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:openai-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pyjwt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:tiktoken
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:ujson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:uvicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:tenacity
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:langfuse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:gunicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:pydantic-settings
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:prometheus-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:regex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:msrest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:boto3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:google-cloud-aiplatform
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "PyPI"
@@ -102,6 +202,156 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: aiohttp<4,>=3.14.3 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: anthropic>=0.69.0 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: fastapi<1,>=0.141.1 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:gitpython for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: GitPython<4,>=3.1.62 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: Jinja2==3.1.6 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:litellm for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: litellm==1.110.1 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: filelock<5,>=4.2.1 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:loguru for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: loguru==0.8.0 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: openai>=1.55.3 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: PyJWT<3,>=2.15.1 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: PyYAML==6.0.3 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: tiktoken==0.14.0 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:ujson for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: ujson<7,>=5.13.0 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: urllib3<3,>=2.8.0 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: uvicorn<1,>=0.36.0 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: tenacity==8.2.3 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:langfuse for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: langfuse==4.18.0 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:gunicorn for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: gunicorn==26.2.0 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: pydantic==2.14.3 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: pydantic-settings==2.16.2 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: prometheus-client==0.26.0 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:regex for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: regex==2026.11.7 (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:msrest for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: msrest==0.7.1; extra == "azure" (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: boto3==1.43.126; extra == "codecommit" (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:google-cloud-aiplatform for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: google-cloud-aiplatform==2.7.0; extra == "google" (source: https://pypi.org/pypi/pr-agent/json).'
+    source_url: https://pypi.org/pypi/pr-agent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Token cost per PR depends on model, diff size, and enabled tools; measure on your own repos before enabling auto-review on every PR."
 spec:

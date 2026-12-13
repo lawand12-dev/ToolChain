@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-redux", github_repo: "reduxjs/react-redux"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://redux.js.org/react-redux
   repository: "https://github.com/reduxjs/react-redux"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:react-redux: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-redux).'
     source_url: https://registry.npmjs.org/react-redux
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-redux: links.documentation (source: https://github.com/reduxjs/react-redux).'
+    source_url: https://github.com/reduxjs/react-redux
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

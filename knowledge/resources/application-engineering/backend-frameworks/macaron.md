@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "go", "http-framework", "extensible"]
 maintainer: {name: "Macaron contributors", type: "community", url: "https://github.com/go-macaron/macaron"}
 external_ids: {github_repo: "go-macaron/macaron"}
-links: {official_site: null, documentation: null, repository: "https://github.com/go-macaron/macaron", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://go-macaron.com", repository: "https://github.com/go-macaron/macaron", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -58,6 +58,12 @@ evidence:
   - {id: "ev-001", claim: "Macaron is distributed under the MIT License in the go-macaron/macaron repository.", source_url: "https://github.com/go-macaron/macaron", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Macaron repository describes a modular web framework with dependency injection, middleware, routing, and render, session, and validation modules.", source_url: "https://github.com/go-macaron/macaron", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms go-macaron/macaron latest stable version 1.5.1 (accessed 2026-12-12).","source_url":"https://github.com/go-macaron/macaron/releases/tag/v1.5.1","source_tier":"tier2_registry_advisory","version_scope":"1.5.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:macaron: links.documentation (source: https://github.com/go-macaron/macaron).'
+    source_url: https://github.com/go-macaron/macaron
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Macaron releases."
   - "Current release cadence and supported Go versions were not pinned in this revision."

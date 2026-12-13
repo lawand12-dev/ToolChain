@@ -37,7 +37,39 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:cosmiconfig
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:ignore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:js-yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists depcheck version 1.4.7 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/depcheck", "source_tier": "tier2_registry_advisory", "version_scope": "1.4.7", "observed_at": "2026-12-12"}
@@ -45,6 +77,54 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:depcheck: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/depcheck/depcheck).'
     source_url: https://github.com/depcheck/depcheck
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:cosmiconfig for tech:depcheck: npm registry dependencies of depcheck@1.4.7: cosmiconfig ^7.1.0 (source: https://registry.npmjs.org/depcheck).'
+    source_url: https://registry.npmjs.org/depcheck
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:depcheck: npm registry dependencies of depcheck@1.4.7: debug ^4.3.4 (source: https://registry.npmjs.org/depcheck).'
+    source_url: https://registry.npmjs.org/depcheck
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:depcheck: npm registry dependencies of depcheck@1.4.7: ignore ^5.2.4 (source: https://registry.npmjs.org/depcheck).'
+    source_url: https://registry.npmjs.org/depcheck
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:depcheck: npm registry dependencies of depcheck@1.4.7: js-yaml ^3.14.1 (source: https://registry.npmjs.org/depcheck).'
+    source_url: https://registry.npmjs.org/depcheck
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:depcheck: npm registry dependencies of depcheck@1.4.7: lodash ^4.17.21 (source: https://registry.npmjs.org/depcheck).'
+    source_url: https://registry.npmjs.org/depcheck
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:depcheck: npm registry dependencies of depcheck@1.4.7: minimatch ^7.4.6 (source: https://registry.npmjs.org/depcheck).'
+    source_url: https://registry.npmjs.org/depcheck
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:depcheck: npm registry dependencies of depcheck@1.4.7: semver ^7.5.4 (source: https://registry.npmjs.org/depcheck).'
+    source_url: https://registry.npmjs.org/depcheck
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:depcheck: npm registry dependencies of depcheck@1.4.7: yargs ^16.2.0 (source: https://registry.npmjs.org/depcheck).'
+    source_url: https://registry.npmjs.org/depcheck
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

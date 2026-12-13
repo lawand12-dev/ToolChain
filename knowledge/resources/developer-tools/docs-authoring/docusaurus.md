@@ -90,6 +90,78 @@ relationships:
     conditions: "Both generate documentation websites, with Docusaurus built on React and VitePress built on Vite and Vue."
     status: "verified"
     evidence_ids: ["ev-004"]
+  - target_id: tech:boxen
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:escape-html
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:execa
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:html-webpack-plugin
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:open
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:p-map
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:prompts
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:react-router
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:webpack
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:webpack-dev-server
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:webpack-merge
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -121,6 +193,114 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:boxen for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: boxen ^6.2.1 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: chalk ^4.1.2 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: chokidar ^3.5.3 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: commander ^5.1.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:escape-html for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: escape-html ^1.0.3 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:execa for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: execa ^5.1.1 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: fs-extra ^11.1.1 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:html-webpack-plugin for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: html-webpack-plugin ^5.6.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: lodash ^4.17.21 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:open for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: open ^8.4.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:p-map for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: p-map ^4.0.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:prompts for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: prompts ^2.4.2 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:react-router for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: react-router ^5.3.4 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: semver ^7.5.4 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: tslib ^2.6.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:webpack for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: webpack ^5.95.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:webpack-dev-server for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: webpack-dev-server ^5.2.2 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:webpack-merge for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: webpack-merge ^6.0.1 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
+    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact timing of future major releases and Webpack-to-Rspack build changes should be checked in upgrade guides."
 spec:

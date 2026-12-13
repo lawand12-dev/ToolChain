@@ -63,6 +63,34 @@ fit:
 relationships:
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "SHAP documents a text example explaining a Hugging Face transformers sentiment pipeline with shap.Explainer.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "SHAP TreeExplainer and Explainer paths explain scikit-learn tree and other supported estimators.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:cloudpickle
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -75,6 +103,48 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms shap latest stable version 0.54.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/shap/json","source_tier":"tier2_registry_advisory","version_scope":"0.54.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:shap: versions.tracked_majors (source: https://pypi.org/pypi/shap/json).'
+    source_url: https://pypi.org/pypi/shap/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:shap: PyPI requires_dist of shap@0.54.1: numpy>=2 (source: https://pypi.org/pypi/shap/json).'
+    source_url: https://pypi.org/pypi/shap/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:shap: PyPI requires_dist of shap@0.54.1: scipy (source: https://pypi.org/pypi/shap/json).'
+    source_url: https://pypi.org/pypi/shap/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:shap: PyPI requires_dist of shap@0.54.1: scikit-learn (source: https://pypi.org/pypi/shap/json).'
+    source_url: https://pypi.org/pypi/shap/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:shap: PyPI requires_dist of shap@0.54.1: pandas (source: https://pypi.org/pypi/shap/json).'
+    source_url: https://pypi.org/pypi/shap/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:shap: PyPI requires_dist of shap@0.54.1: tqdm>=4.27.0 (source: https://pypi.org/pypi/shap/json).'
+    source_url: https://pypi.org/pypi/shap/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:shap: PyPI requires_dist of shap@0.54.1: packaging>20.9 (source: https://pypi.org/pypi/shap/json).'
+    source_url: https://pypi.org/pypi/shap/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:shap: PyPI requires_dist of shap@0.54.1: cloudpickle (source: https://pypi.org/pypi/shap/json).'
     source_url: https://pypi.org/pypi/shap/json
     source_tier: tier2_registry_advisory
     version_scope: null

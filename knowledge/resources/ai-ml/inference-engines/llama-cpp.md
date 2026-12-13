@@ -19,7 +19,7 @@ external_ids:
   context7_id: "/ggml-org/llama.cpp"
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/ggml-org/llama.cpp/tree/master/docs
   repository: "https://github.com/ggml-org/llama.cpp"
   changelog: "https://github.com/ggml-org/llama.cpp/releases"
   security_advisories: "https://github.com/ggml-org/llama.cpp/security/advisories"
@@ -101,6 +101,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:llama-cpp: links.documentation (source: https://github.com/ggml-org/llama.cpp/tree/master/docs).'
+    source_url: https://github.com/ggml-org/llama.cpp/tree/master/docs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Historical llama.cpp build-number tags (b####) and the current semver release tags coexist in the repo history; pin an explicit tag rather than a floating branch."
 spec:

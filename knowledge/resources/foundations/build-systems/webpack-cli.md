@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "webpack-cli", github_repo: "webpack/webpack-cli"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://webpack.js.org/api/cli
   repository: "https://github.com/webpack/webpack-cli"
   changelog: null
   pricing: null
@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:webpack-merge
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists webpack-cli version 7.3.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/webpack-cli", "source_tier": "tier2_registry_advisory", "version_scope": "7.3.3", "observed_at": "2026-12-12"}
@@ -45,6 +53,18 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:webpack-cli: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/webpack/webpack-cli).'
     source_url: https://github.com/webpack/webpack-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:webpack-cli: npm registry dependencies of webpack-cli@7.3.3: commander ^14.0.3 (source: https://registry.npmjs.org/webpack-cli).'
+    source_url: https://registry.npmjs.org/webpack-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:webpack-merge for tech:webpack-cli: npm registry dependencies of webpack-cli@7.3.3: webpack-merge ^6.0.1 (source: https://registry.npmjs.org/webpack-cli).'
+    source_url: https://registry.npmjs.org/webpack-cli
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

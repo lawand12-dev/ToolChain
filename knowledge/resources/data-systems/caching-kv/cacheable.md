@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "cacheable", github_repo: "jaredwray/cacheable"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://cacheable.org
   repository: "https://github.com/jaredwray/cacheable"
   changelog: null
   pricing: null
@@ -56,6 +56,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:keyv for tech:cacheable: npm registry dependencies of cacheable@2.5.0: ^5.6.0 (source: https://registry.npmjs.org/cacheable).'
     source_url: https://registry.npmjs.org/cacheable
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:cacheable: links.documentation (source: https://github.com/jaredwray/cacheable).'
+    source_url: https://github.com/jaredwray/cacheable
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

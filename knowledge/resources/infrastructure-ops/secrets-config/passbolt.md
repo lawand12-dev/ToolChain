@@ -31,6 +31,16 @@ pricing:
   summary: "Community edition free to self-host, with paid Pro/Enterprise and managed-cloud tiers whose current prices belong on official Passbolt pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Community Edition
+      price_usd_month: 0
+      summary: 'Free forever: unlimited users, AGPLv3 open source; password management/sharing, private+shared folders, users/groups, 2FA secret-key auth, browser extensions+CLI, open API, RBAC, password expiry; community support'
+    - name: Pro Edition
+      price_usd_month: 4.9
+      summary: '$4.9/month per user billed annually (min 10 users): all Community features plus tags, LDAP provisioning (AD/OpenLDAP), SSO (Microsoft/Google/OpenID), account recovery (escrow), activity log, VM appliance, next-business-day support'
+    - name: Enterprise Edition
+      price_usd_month: null
+      summary: 'Custom pricing, tailor-made quote via sales: everything in Pro Edition plus high availability consulting, disaster recovery consulting, white glove migration and hosting, custom features development, 4 hours SLA phone and email support'
 platforms: ["linux", "browser", "cloud"]
 languages: ["PHP"]
 software_status:
@@ -96,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "5.19.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:passbolt: pricing.tiers (source: https://www.passbolt.com/pricing/pro).'
+    source_url: https://www.passbolt.com/pricing/pro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current edition feature split, cloud pricing/regions, and per-edition license terms are not pinned here; check official Passbolt pricing/docs/licence before adopting beyond Community self-hosting."
 spec:

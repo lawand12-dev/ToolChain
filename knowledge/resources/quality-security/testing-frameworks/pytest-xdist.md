@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pytest-xdist", github_repo: "pytest-dev/pytest-xdist"}
 links:
   official_site: "https://pytest-xdist.readthedocs.io/en/latest"
-  documentation: null
+  documentation: https://pytest-xdist.readthedocs.io
   repository: "https://github.com/pytest-dev/pytest-xdist"
   changelog: null
   pricing: null

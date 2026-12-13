@@ -63,6 +63,26 @@ fit:
 relationships:
   - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Fairlearn estimators and mitigation wrappers build on scikit-learn models and data formats.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:evidently", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Offline fairness auditing in Fairlearn versus Evidently report/monitoring workflows for deployed models.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:narwhals
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -75,6 +95,36 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms fairlearn latest stable version 0.15.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fairlearn/json","source_tier":"tier2_registry_advisory","version_scope":"0.15.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:fairlearn: versions.tracked_majors (source: https://pypi.org/pypi/fairlearn/json).'
+    source_url: https://pypi.org/pypi/fairlearn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:narwhals for tech:fairlearn: PyPI requires_dist of fairlearn@0.15.0: narwhals>=1.14.0 (source: https://pypi.org/pypi/fairlearn/json).'
+    source_url: https://pypi.org/pypi/fairlearn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:fairlearn: PyPI requires_dist of fairlearn@0.15.0: numpy>=1.24.4 (source: https://pypi.org/pypi/fairlearn/json).'
+    source_url: https://pypi.org/pypi/fairlearn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:fairlearn: PyPI requires_dist of fairlearn@0.15.0: pandas>=2.0.3 (source: https://pypi.org/pypi/fairlearn/json).'
+    source_url: https://pypi.org/pypi/fairlearn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:fairlearn: PyPI requires_dist of fairlearn@0.15.0: scikit-learn>=1.6.0 (source: https://pypi.org/pypi/fairlearn/json).'
+    source_url: https://pypi.org/pypi/fairlearn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:fairlearn: PyPI requires_dist of fairlearn@0.15.0: scipy>=1.9.3 (source: https://pypi.org/pypi/fairlearn/json).'
     source_url: https://pypi.org/pypi/fairlearn/json
     source_tier: tier2_registry_advisory
     version_scope: null

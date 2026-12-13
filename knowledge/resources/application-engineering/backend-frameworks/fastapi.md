@@ -118,6 +118,46 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:anyio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:python-multipart
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:email-validator
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:uvicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pydantic-settings
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:itsdangerous
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "PyPI"
@@ -162,6 +202,66 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: anyio>=4.1.0 (source: https://pypi.org/pypi/fastapi/json).'
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: pydantic>=2.9.0 (source: https://pypi.org/pypi/fastapi/json).'
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: httpx<1.0.0,>=0.23.0; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: jinja2>=3.1.5; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:python-multipart for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: python-multipart>=0.0.18; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:email-validator for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: email-validator>=2.0.0; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: uvicorn[standard]>=0.12.0; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: pydantic-settings>=2.0.0; extra == "standard" (source: https://pypi.org/pypi/fastapi/json).'
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:itsdangerous for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: itsdangerous>=1.1.0; extra == "all" (source: https://pypi.org/pypi/fastapi/json).'
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: pyyaml>=5.3.1; extra == "all" (source: https://pypi.org/pypi/fastapi/json).'
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact 1.0.0 stable release timing remains unannounced despite long-standing production usage of 0.11x versions."
 spec:

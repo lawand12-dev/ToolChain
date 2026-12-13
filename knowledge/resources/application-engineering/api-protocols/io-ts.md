@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "io-ts", github_repo: "gcanti/io-ts"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://gcanti.github.io/io-ts/
   repository: "https://github.com/gcanti/io-ts"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:io-ts: maintainer.name, maintainer.type (source: https://registry.npmjs.org/io-ts).'
     source_url: https://registry.npmjs.org/io-ts
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:io-ts: links.documentation (source: https://github.com/gcanti/io-ts).'
+    source_url: https://github.com/gcanti/io-ts
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

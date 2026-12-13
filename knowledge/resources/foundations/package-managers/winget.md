@@ -13,7 +13,7 @@ maintainer: {"name": "Microsoft", "type": "company", "url": "https://learn.micro
 external_ids: {"github_repo": "microsoft/winget-cli"}
 links:
   official_site: "https://learn.microsoft.com/en-us/windows/package-manager/winget/"
-  documentation: null
+  documentation: https://learn.microsoft.com/windows/package-manager/
   repository: "https://github.com/microsoft/winget-cli"
   changelog: "https://github.com/microsoft/winget-cli/releases"
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The microsoft/winget-cli repository LICENSE states the Windows Package Manager client is distributed under the MIT License.", "source_url": "https://github.com/microsoft/winget-cli", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Microsoft Learn states WinGet is supported on Windows 10 version 1809 and later and registered through the Microsoft Store/App Installer on first sign-in.", "source_url": "https://learn.microsoft.com/en-us/windows/package-manager/winget/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms microsoft/winget-cli latest stable version 1.30.320 (accessed 2026-12-12).","source_url":"https://github.com/microsoft/winget-cli/releases/tag/v1.30.320","source_tier":"tier2_registry_advisory","version_scope":"1.30.320","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:winget: links.documentation (source: https://github.com/microsoft/winget-cli).'
+    source_url: https://github.com/microsoft/winget-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable winget client minor was not recorded; check the winget-cli releases before scripting output."
   - "Private repository and offline-source policies for your organisation were not recorded."

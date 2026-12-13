@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "prompt-toolkit", github_repo: "prompt-toolkit/python-prompt-toolkit"}
 links:
   official_site: "https://python-prompt-toolkit.readthedocs.io/en/stable/"
-  documentation: null
+  documentation: https://python-prompt-toolkit.readthedocs.io/
   repository: "https://github.com/prompt-toolkit/python-prompt-toolkit"
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:wcwidth
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists prompt-toolkit version 3.0.53 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/prompt-toolkit/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.53", "observed_at": "2026-12-12"}
@@ -45,6 +49,18 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms prompt-toolkit module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/prompt-toolkit/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.53","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:prompt-toolkit: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/prompt-toolkit/json).'
+    source_url: https://pypi.org/pypi/prompt-toolkit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:prompt-toolkit: links.documentation (source: https://github.com/prompt-toolkit/python-prompt-toolkit).'
+    source_url: https://github.com/prompt-toolkit/python-prompt-toolkit
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:wcwidth for tech:prompt-toolkit: PyPI requires_dist of prompt-toolkit@3.0.53: wcwidth>=0.1.4 (source: https://pypi.org/pypi/prompt-toolkit/json).'
     source_url: https://pypi.org/pypi/prompt-toolkit/json
     source_tier: tier2_registry_advisory
     version_scope: null

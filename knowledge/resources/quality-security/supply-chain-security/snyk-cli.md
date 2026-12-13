@@ -100,6 +100,10 @@ relationships:
     conditions: "Snyk publishes GitHub Actions and integrates SARIF results into code scanning."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:sentry
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -137,6 +141,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:sentry for tech:snyk-cli: npm registry dependencies of snyk@1.1309.1: @sentry/node ^7.120.4 (source: https://registry.npmjs.org/snyk).'
+    source_url: https://registry.npmjs.org/snyk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Current plan limits (tests/month, repos) and per-product entitlements should be checked against your Snyk plan before gating CI."
 spec:

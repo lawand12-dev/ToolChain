@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:nest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists ib-insync version 0.9.86 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ib-insync/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.9.86", "observed_at": "2026-12-12"}
@@ -45,6 +49,12 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms ib-insync module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ib-insync/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.86","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:ib-insync: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/ib-insync/json).'
+    source_url: https://pypi.org/pypi/ib-insync/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:nest-asyncio for tech:ib-insync: PyPI requires_dist of ib-insync@0.9.86: nest-asyncio (source: https://pypi.org/pypi/ib-insync/json).'
     source_url: https://pypi.org/pypi/ib-insync/json
     source_tier: tier2_registry_advisory
     version_scope: null

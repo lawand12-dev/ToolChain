@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-native-safe-area-context", github_repo: "appandflow/react-native-safe-area-context"}
 links:
   official_site: "https://github.com/AppAndFlow/react-native-safe-area-context#readme"
-  documentation: null
+  documentation: https://rnsac.appandflow.com/
   repository: "https://github.com/appandflow/react-native-safe-area-context"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:react-native-safe-area-context: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-native-safe-area-context).'
     source_url: https://registry.npmjs.org/react-native-safe-area-context
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-native-safe-area-context: links.documentation (source: https://github.com/appandflow/react-native-safe-area-context).'
+    source_url: https://github.com/appandflow/react-native-safe-area-context
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

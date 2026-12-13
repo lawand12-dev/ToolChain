@@ -20,6 +20,19 @@ pricing:
   summary: "Hosted auth SaaS with free and paid plans; confirm current Descope pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free Forever
+      price_usd_month: 0
+      summary: '$0: 7,500 MAUs, 10 tenants, 3 SSO connections, 1 federated app (OIDC), 10K M2M exchanges, 2K MACs/MATKs; all auth methods, RBAC, MFA/step-up, secure sessions, 99% SLA; no overages — upgrade required'
+    - name: Pro
+      price_usd_month: 249
+      summary: 'Starts $249/mo billed annually + usage overages (extra MAU $0.05, tenant $1, SSO conn. $50): 10K MAUs, 35 tenants, 5 SSO, 2 federated apps, custom domain, 99.99% SLA, web/email support'
+    - name: Growth
+      price_usd_month: 799
+      summary: 'Starts $799/mo billed annually + usage: 25K MAUs, 100 tenants, 10 SSO, unlimited federated apps, 500 test users, 1M anonymous users, SCIM, Admin Portal, HIPAA BAA, FedRAMP High add-on'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom pricing via Contact Us/speak with sales, no fixed monthly price shown: everything in Growth plus tiered discounts, premium support add-on, dedicated CS engineer, custom deployments, unlimited test users, unlimited anonymous users'
 platforms: ["cloud", "browser"]
 software_status:
   state: "active"
@@ -54,6 +67,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Descope presents Descope on descope.com as its managed customer authentication platform.", source_url: "https://www.descope.com/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Descope documentation covers passwordless/passkey flows, components, session tokens, SSO, and SDK integration.", source_url: "https://docs.descope.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:descope: pricing.tiers (source: https://www.descope.com/pricing).'
+    source_url: https://www.descope.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Descope pricing, MAU limits, and plan-gated features were not verified in this revision; check descope.com/pricing."

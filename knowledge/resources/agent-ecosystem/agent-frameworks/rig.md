@@ -45,7 +45,10 @@ versions:
   scheme: semver
   latest_stable: "0.47.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-05-29"
 fit:
   use_when:
   - statement: You are building LLM-backed agents or RAG applications and want a typed Rust framework instead of a Python or TypeScript service.

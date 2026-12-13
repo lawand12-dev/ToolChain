@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@apollo/client", github_repo: "apollographql/apollo-client"}
 links:
   official_site: "https://www.apollographql.com/docs/react/"
-  documentation: null
+  documentation: https://apollographql.com/client
   repository: "https://github.com/apollographql/apollo-client"
   changelog: null
   pricing: null
@@ -67,6 +67,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:tslib for tech:apollo-client: npm registry dependencies of @apollo/client@4.3.11: ^2.3.0 (source: https://registry.npmjs.org/%40apollo%2Fclient).'
     source_url: https://registry.npmjs.org/%40apollo%2Fclient
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:apollo-client: links.documentation (source: https://github.com/apollographql/apollo-client).'
+    source_url: https://github.com/apollographql/apollo-client
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

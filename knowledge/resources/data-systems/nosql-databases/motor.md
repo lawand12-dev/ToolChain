@@ -37,7 +37,31 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pymongo
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tornado
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists motor version 3.7.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/motor/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.7.1", "observed_at": "2026-12-12"}
@@ -52,6 +76,42 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:motor: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/mongodb/motor).'
     source_url: https://github.com/mongodb/motor
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pymongo for tech:motor: PyPI requires_dist of motor@3.7.1: pymongo<5.0,>=4.9 (source: https://pypi.org/pypi/motor/json).'
+    source_url: https://pypi.org/pypi/motor/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:motor: PyPI requires_dist of motor@3.7.1: aiohttp; extra == "docs" (source: https://pypi.org/pypi/motor/json).'
+    source_url: https://pypi.org/pypi/motor/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:motor: PyPI requires_dist of motor@3.7.1: sphinx<8,>=5.3; extra == "docs" (source: https://pypi.org/pypi/motor/json).'
+    source_url: https://pypi.org/pypi/motor/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tornado for tech:motor: PyPI requires_dist of motor@3.7.1: tornado; extra == "docs" (source: https://pypi.org/pypi/motor/json).'
+    source_url: https://pypi.org/pypi/motor/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:motor: PyPI requires_dist of motor@3.7.1: pytest-asyncio; extra == "test" (source: https://pypi.org/pypi/motor/json).'
+    source_url: https://pypi.org/pypi/motor/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:motor: PyPI requires_dist of motor@3.7.1: pytest>=7; extra == "test" (source: https://pypi.org/pypi/motor/json).'
+    source_url: https://pypi.org/pypi/motor/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

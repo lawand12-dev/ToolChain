@@ -63,6 +63,42 @@ fit:
 relationships:
   - {"target_id": "tech:bentoml", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "OpenLLM packages and serves models using BentoML as its serving/deployment layer.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:vllm", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "OpenLLM can back served models with vLLM-style high-throughput inference.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:attrs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:bentoml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:openai-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:questionary
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:tabulate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:uv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "PyPI"
@@ -75,6 +111,60 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms openllm latest stable version 0.6.30 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/openllm/json","source_tier":"tier2_registry_advisory","version_scope":"0.6.30","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:openllm: versions.tracked_majors (source: https://pypi.org/pypi/openllm/json).'
+    source_url: https://pypi.org/pypi/openllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:openllm: PyPI requires_dist of openllm@0.6.30: attrs (source: https://pypi.org/pypi/openllm/json).'
+    source_url: https://pypi.org/pypi/openllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:bentoml for tech:openllm: PyPI requires_dist of openllm@0.6.30: bentoml==1.4.8 (source: https://pypi.org/pypi/openllm/json).'
+    source_url: https://pypi.org/pypi/openllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:openllm: PyPI requires_dist of openllm@0.6.30: huggingface-hub (source: https://pypi.org/pypi/openllm/json).'
+    source_url: https://pypi.org/pypi/openllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:openllm: PyPI requires_dist of openllm@0.6.30: openai==1.73.0 (source: https://pypi.org/pypi/openllm/json).'
+    source_url: https://pypi.org/pypi/openllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:openllm: PyPI requires_dist of openllm@0.6.30: psutil (source: https://pypi.org/pypi/openllm/json).'
+    source_url: https://pypi.org/pypi/openllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:questionary for tech:openllm: PyPI requires_dist of openllm@0.6.30: questionary (source: https://pypi.org/pypi/openllm/json).'
+    source_url: https://pypi.org/pypi/openllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:openllm: PyPI requires_dist of openllm@0.6.30: tabulate (source: https://pypi.org/pypi/openllm/json).'
+    source_url: https://pypi.org/pypi/openllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:typer for tech:openllm: PyPI requires_dist of openllm@0.6.30: typer (source: https://pypi.org/pypi/openllm/json).'
+    source_url: https://pypi.org/pypi/openllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:uv for tech:openllm: PyPI requires_dist of openllm@0.6.30: uv (source: https://pypi.org/pypi/openllm/json).'
     source_url: https://pypi.org/pypi/openllm/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:write-file-atomic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @swc/cli version 0.8.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@swc%2fcli", "source_tier": "tier2_registry_advisory", "version_scope": "0.8.2", "observed_at": "2026-12-12"}
@@ -45,6 +61,30 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:swc-cli: links.repository (source: https://github.com/swc-project/pkgs).'
     source_url: https://github.com/swc-project/pkgs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:swc-cli: npm registry dependencies of @swc/cli@0.8.2: commander ^8.3.0 (source: https://registry.npmjs.org/%40swc%2Fcli).'
+    source_url: https://registry.npmjs.org/%40swc%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:swc-cli: npm registry dependencies of @swc/cli@0.8.2: minimatch ^9.0.3 (source: https://registry.npmjs.org/%40swc%2Fcli).'
+    source_url: https://registry.npmjs.org/%40swc%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:swc-cli: npm registry dependencies of @swc/cli@0.8.2: semver ^7.3.8 (source: https://registry.npmjs.org/%40swc%2Fcli).'
+    source_url: https://registry.npmjs.org/%40swc%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:write-file-atomic for tech:swc-cli: npm registry dependencies of @swc/cli@0.8.2: write-file-atomic ^7.0.1 (source: https://registry.npmjs.org/%40swc%2Fcli).'
+    source_url: https://registry.npmjs.org/%40swc%2Fcli
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pynacl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pymysql version 1.2.4 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pymysql/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.2.4", "observed_at": "2026-12-12"}
@@ -52,6 +60,18 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:pymysql: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/PyMySQL/PyMySQL).'
     source_url: https://github.com/PyMySQL/PyMySQL
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:pymysql: PyPI requires_dist of pymysql@1.2.4: cryptography>=46.0.7; extra == "rsa" (source: https://pypi.org/pypi/pymysql/json).'
+    source_url: https://pypi.org/pypi/pymysql/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pynacl for tech:pymysql: PyPI requires_dist of pymysql@1.2.4: PyNaCl>=1.6.2; extra == "ed25519" (source: https://pypi.org/pypi/pymysql/json).'
+    source_url: https://pypi.org/pypi/pymysql/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

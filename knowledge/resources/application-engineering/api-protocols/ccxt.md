@@ -37,7 +37,47 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:uvloop
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:attrs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:tox
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists ccxt version 4.5.97 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ccxt/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.5.97", "observed_at": "2026-12-12"}
@@ -52,6 +92,66 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:ccxt: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/ccxt/ccxt).'
     source_url: https://github.com/ccxt/ccxt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: requests<3,>=2.32 (source: https://pypi.org/pypi/ccxt/json).'
+    source_url: https://pypi.org/pypi/ccxt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: cryptography<51,>=50 (source: https://pypi.org/pypi/ccxt/json).'
+    source_url: https://pypi.org/pypi/ccxt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: aiohttp<3.15,>=3.14.3 (source: https://pypi.org/pypi/ccxt/json).'
+    source_url: https://pypi.org/pypi/ccxt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: uvloop==0.22.1; platform_system != "Windows" and implementation_name == "cpython" (source: https://pypi.org/pypi/ccxt/json).'
+    source_url: https://pypi.org/pypi/ccxt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:ccxt: PyPI requires_dist of ccxt: orjson<4,>=3.11.9 (source: https://pypi.org/pypi/ccxt/json).'
+    source_url: https://pypi.org/pypi/ccxt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: attrs==26.1.0 (source: https://pypi.org/pypi/ccxt/json).'
+    source_url: https://pypi.org/pypi/ccxt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: urllib3==2.8.0 (source: https://pypi.org/pypi/ccxt/json).'
+    source_url: https://pypi.org/pypi/ccxt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: ruff==0.0.292; extra == "qa" (source: https://pypi.org/pypi/ccxt/json).'
+    source_url: https://pypi.org/pypi/ccxt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:tox for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: tox==4.56.1; extra == "qa" (source: https://pypi.org/pypi/ccxt/json).'
+    source_url: https://pypi.org/pypi/ccxt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: mypy==1.6.1; extra == "type" (source: https://pypi.org/pypi/ccxt/json).'
+    source_url: https://pypi.org/pypi/ccxt/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

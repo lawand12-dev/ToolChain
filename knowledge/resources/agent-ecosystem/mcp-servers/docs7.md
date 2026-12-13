@@ -70,6 +70,30 @@ relationships:
     conditions: "Both serve version-aware library docs to coding agents over MCP; Context7 MCP is generally available from Upstash, Docs7 MCP is presented as coming soon."
     status: "conditional"
     evidence_ids: ["ev-001", "ev-002"]
+  - target_id: tech:boxen
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:ignore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:open
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:ora
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:picocolors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: "npm"
@@ -95,6 +119,42 @@ evidence:
     source_tier: "tier2_registry_advisory"
     version_scope: "0.1.15"
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:boxen for mcp:docs7: npm registry dependencies of @upstash/docs7@0.1.15: boxen ^8.0.1 (source: https://registry.npmjs.org/%40upstash%2Fdocs7).'
+    source_url: https://registry.npmjs.org/%40upstash%2Fdocs7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:commander for mcp:docs7: npm registry dependencies of @upstash/docs7@0.1.15: commander ^14.0.3 (source: https://registry.npmjs.org/%40upstash%2Fdocs7).'
+    source_url: https://registry.npmjs.org/%40upstash%2Fdocs7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:ignore for mcp:docs7: npm registry dependencies of @upstash/docs7@0.1.15: ignore ^7.0.6 (source: https://registry.npmjs.org/%40upstash%2Fdocs7).'
+    source_url: https://registry.npmjs.org/%40upstash%2Fdocs7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:open for mcp:docs7: npm registry dependencies of @upstash/docs7@0.1.15: open ^10.1.0 (source: https://registry.npmjs.org/%40upstash%2Fdocs7).'
+    source_url: https://registry.npmjs.org/%40upstash%2Fdocs7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:ora for mcp:docs7: npm registry dependencies of @upstash/docs7@0.1.15: ora ^9.4.0 (source: https://registry.npmjs.org/%40upstash%2Fdocs7).'
+    source_url: https://registry.npmjs.org/%40upstash%2Fdocs7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:picocolors for mcp:docs7: npm registry dependencies of @upstash/docs7@0.1.15: picocolors ^1.1.1 (source: https://registry.npmjs.org/%40upstash%2Fdocs7).'
+    source_url: https://registry.npmjs.org/%40upstash%2Fdocs7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Availability/pricing: docs7.dev is waitlist/coming-soon (API key by email); no public pricing tiers were pinned."
   - "Packaging split: unscoped npm docs7 returned 404 and @upstash/docs7 is a docs-site CLI (dev/login/deploy, latest 0.1.15, MIT), so whether/how it exposes the MCP server was not verified."

@@ -17,7 +17,7 @@ external_ids:
   github_repo: "CodeIntelligenceTesting/jazzer"
 links:
   official_site: null
-  documentation: null
+  documentation: https://code-intelligence.com
   repository: "https://github.com/CodeIntelligenceTesting/jazzer"
   changelog: null
   pricing: null
@@ -96,6 +96,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.30.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:jazzer: links.documentation (source: https://github.com/CodeIntelligenceTesting/jazzer).'
+    source_url: https://github.com/CodeIntelligenceTesting/jazzer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Jazzer version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "Supported JDK/JVM versions and JUnit-platform integration details vary by release; verify against your build."

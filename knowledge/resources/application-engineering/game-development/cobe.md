@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "cobe", github_repo: "shuding/cobe"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://cobe.vercel.app
   repository: "https://github.com/shuding/cobe"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:cobe: maintainer.name, maintainer.type (source: https://registry.npmjs.org/cobe).'
     source_url: https://registry.npmjs.org/cobe
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:cobe: links.documentation (source: https://github.com/shuding/cobe).'
+    source_url: https://github.com/shuding/cobe
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "text-unidecode", github_repo: "kmike/text-unidecode"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://pypi.python.org/pypi/text-unidecode/
   repository: "https://github.com/kmike/text-unidecode"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:text-unidecode: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/text-unidecode/json).'
     source_url: https://pypi.org/pypi/text-unidecode/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:text-unidecode: links.documentation (source: https://github.com/kmike/text-unidecode).'
+    source_url: https://github.com/kmike/text-unidecode
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

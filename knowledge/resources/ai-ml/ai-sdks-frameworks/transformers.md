@@ -90,6 +90,106 @@ relationships:
     conditions: "Transformers ships model implementations for Qwen architectures alongside other open-weight models."
     status: "verified"
     evidence_ids: ["ev-004"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:regex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:tokenizers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:accelerate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:torchaudio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:av
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:gitpython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:tiktoken
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:faiss
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:deepspeed
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -121,6 +221,156 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "5.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires huggingface-hub>=2.4.0,<3.0."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires numpy>=1.17."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires packaging>=20.0."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires pyyaml>=5.1."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires regex>=2025.10.22."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires tokenizers>=0.23.1,<0.24.0."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires typer."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires safetensors>=0.8.0."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires tqdm>=4.60."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires torch>=2.6; extra == \"torch\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires accelerate>=1.1.0; extra == \"torch\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires Pillow>=10.0.1,<=15.0; extra == \"vision\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires torchaudio; extra == \"audio\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires av; extra == \"video\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires datasets>=2.15.0; extra == \"quality\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires ruff==0.14.10; extra == \"quality\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires GitPython<3.1.19; extra == \"quality\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires urllib3<2.0.0; extra == \"quality\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires rich; extra == \"quality\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires protobuf; extra == \"sentencepiece\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires tiktoken; extra == \"tiktoken\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires jinja2>=3.1.6; extra == \"chat_template\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires scikit-learn; extra == \"sklearn\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires faiss-cpu; extra == \"retrieval\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: "transformers@5.27.0 (official huggingface/transformers setup.py at tag v5.27.0) requires deepspeed>=0.9.3; extra == \"deepspeed\"."
+    source_url: https://github.com/huggingface/transformers/blob/v5.27.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Per-checkpoint licenses and gated-repo terms vary by model; check each model's card before commercial use."
 spec:

@@ -39,6 +39,10 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:flask", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Flask documentation states Flask leverages Jinja as its template engine and that Jinja must be installed to run Flask itself.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:markupsafe
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists jinja2 version 3.1.6 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/jinja2/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.6", "observed_at": "2026-12-12"}
@@ -54,6 +58,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:jinja2: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pallets/jinja).'
     source_url: https://github.com/pallets/jinja
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:markupsafe for tech:jinja2: PyPI requires_dist of jinja2@3.1.6: MarkupSafe>=2.0 (source: https://pypi.org/pypi/jinja2/json).'
+    source_url: https://pypi.org/pypi/jinja2/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

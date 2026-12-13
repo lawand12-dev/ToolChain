@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "mixpanel-browser", github_repo: "mixpanel/mixpanel-js"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://mixpanel.com/help/reference/javascript
   repository: "https://github.com/mixpanel/mixpanel-js"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:mixpanel-browser: maintainer.name, maintainer.type (source: https://registry.npmjs.org/mixpanel-browser).'
     source_url: https://registry.npmjs.org/mixpanel-browser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:mixpanel-browser: links.documentation (source: https://github.com/mixpanel/mixpanel-js).'
+    source_url: https://github.com/mixpanel/mixpanel-js
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

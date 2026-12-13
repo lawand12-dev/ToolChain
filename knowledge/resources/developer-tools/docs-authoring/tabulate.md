@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "tabulate", github_repo: "astanin/python-tabulate"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://pypi.org/project/tabulate/
   repository: "https://github.com/astanin/python-tabulate"
   changelog: null
   pricing: null

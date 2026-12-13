@@ -49,6 +49,18 @@ relationships:
   - {target_id: "tech:angular", relation: "requires", status: "verified", conditions: "AnalogJS applications are Angular applications using Angular components and dependency injection.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vite", relation: "works_with", status: "conditional", conditions: "AnalogJS builds and develops applications through Vite and its plugin platform.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nextjs", relation: "alternative_to", status: "conditional", conditions: "Next.js is the React meta-framework; AnalogJS provides the equivalent file-routing and SSR layer for Angular.", evidence_ids: ["ev-002"]}
+  - target_id: tech:magic-string
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:ofetch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:srvx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -60,6 +72,24 @@ evidence:
   - {id: "ev-002", claim: "Official AnalogJS documentation covers creating an app, file-based routing, data loading, API routes, SSR/SSG, and deployment targets.", source_url: "https://analogjs.org/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @analogjs/platform latest stable version 3.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@analogjs%2fplatform","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40analogjs%2Fplatform", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:analogjs: npm registry dependencies of @analogjs/platform@3.1.0: magic-string ^0.30.21 (source: https://registry.npmjs.org/%40analogjs%2Fplatform).'
+    source_url: https://registry.npmjs.org/%40analogjs%2Fplatform
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:ofetch for tech:analogjs: npm registry dependencies of @analogjs/platform@3.1.0: ofetch ^1.5.1 (source: https://registry.npmjs.org/%40analogjs%2Fplatform).'
+    source_url: https://registry.npmjs.org/%40analogjs%2Fplatform
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:srvx for tech:analogjs: npm registry dependencies of @analogjs/platform@3.1.0: srvx ^1.0.8 (source: https://registry.npmjs.org/%40analogjs%2Fplatform).'
+    source_url: https://registry.npmjs.org/%40analogjs%2Fplatform
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official AnalogJS releases."
   - "Supported Angular major alignment per Analog release was not pinned here."

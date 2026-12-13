@@ -43,7 +43,10 @@ versions:
   scheme: semver
   latest_stable: "1.8.25"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: null
 fit:
   use_when:
     - {statement: ".NET applications needing persistent background, recurring, and delayed jobs with a dashboard for operations.", evidence_ids: ["ev-002"]}
@@ -69,6 +72,12 @@ evidence:
   - {id: ev-001, claim: "Hangfire GitHub repository publishes Hangfire core under the GNU LGPL version 3.", source_url: https://github.com/hangfireio/hangfire, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Hangfire documentation covers job types, recurring jobs, dashboards, storage, and security.", source_url: https://docs.hangfire.io/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms hangfireio/hangfire latest stable version 1.8.25 (accessed 2026-12-12).","source_url":"https://github.com/hangfireio/hangfire/releases/tag/v1.8.25","source_tier":"tier2_registry_advisory","version_scope":"1.8.25","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hangfire: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/hangfire.aspnetcore/index.json).'
+    source_url: https://api.nuget.org/v3-flatcontainer/hangfire.aspnetcore/index.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Hangfire Pro feature licensing, pricing, and storage provider compatibility were not verified in this record."

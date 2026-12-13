@@ -1,0 +1,689 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/github-homepage-docs3/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "resource:bigcodebench",
+      "path": "engineering-resources/curated-datasets-benchmarks/bigcodebench.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://bigcode-bench.github.io/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/bigcode-project/bigcodebench",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/bigcode-project/bigcodebench",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "resource:electron-forge",
+      "path": "engineering-resources/starter-templates/electron-forge.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://electronforge.io"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/electron/forge",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/electron/forge",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "resource:gpqa",
+      "path": "engineering-resources/curated-datasets-benchmarks/gpqa.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://arxiv.org/abs/2311.12022"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/idavidrein/gpqa",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/idavidrein/gpqa",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "resource:ossu",
+      "path": "engineering-resources/learning-references/ossu.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://cs.ossu.dev"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/ossu/computer-science",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/ossu/computer-science",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "resource:swe-gym",
+      "path": "engineering-resources/curated-datasets-benchmarks/swe-gym.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://arxiv.org/abs/2412.21139"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/SWE-Gym/SWE-Gym",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/SWE-Gym/SWE-Gym",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "resource:webarena",
+      "path": "engineering-resources/curated-datasets-benchmarks/webarena.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://webarena.dev"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/web-arena-x/webarena",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/web-arena-x/webarena",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:adonisjs-auth",
+      "path": "application-engineering/auth-identity/adonisjs-auth.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.adonisjs.com/guides/authentication/introduction"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-008",
+        "source_url": "https://github.com/adonisjs/auth",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-008",
+          "source_url": "https://github.com/adonisjs/auth",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:adonisjs-lucid",
+      "path": "data-systems/orms-query-builders/adonisjs-lucid.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://lucid.adonisjs.com/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-012",
+        "source_url": "https://github.com/adonisjs/lucid",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-012",
+          "source_url": "https://github.com/adonisjs/lucid",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:adyen-adyen-web",
+      "path": "application-engineering/commerce-platforms/adyen-adyen-web.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.adyen.com/online-payments"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-008",
+        "source_url": "https://github.com/Adyen/adyen-web",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-008",
+          "source_url": "https://github.com/Adyen/adyen-web",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:agenda",
+      "path": "data-systems/messaging-pipelines/agenda.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://agenda.github.io/agenda/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-009",
+        "source_url": "https://github.com/agenda/agenda",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-009",
+          "source_url": "https://github.com/agenda/agenda",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:akita",
+      "path": "application-engineering/state-data-fetching/akita.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://salesforce.github.io/akita/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/salesforce/akita",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/salesforce/akita",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:amplitude-analytics-browser",
+      "path": "application-engineering/api-protocols/amplitude-analytics-browser.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://amplitude.github.io/Amplitude-TypeScript/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/amplitude/Amplitude-TypeScript",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://github.com/amplitude/Amplitude-TypeScript",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:anthropic-ai-sdk",
+      "path": "ai-ml/model-providers/anthropic-ai-sdk.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://www.npmjs.com/package/@anthropic-ai/sdk"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-008",
+        "source_url": "https://github.com/anthropics/anthropic-sdk-typescript",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-008",
+          "source_url": "https://github.com/anthropics/anthropic-sdk-typescript",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:apollo-client",
+      "path": "application-engineering/state-data-fetching/apollo-client.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://apollographql.com/client"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-008",
+        "source_url": "https://github.com/apollographql/apollo-client",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-008",
+          "source_url": "https://github.com/apollographql/apollo-client",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:arg",
+      "path": "developer-tools/terminal-shells/arg.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://npmjs.com/arg"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/vercel/arg",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://github.com/vercel/arg",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:argon2",
+      "path": "application-engineering/auth-identity/argon2.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://npmjs.com/package/argon2"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/ranisalt/node-argon2",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://github.com/ranisalt/node-argon2",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:aws-amplify",
+      "path": "application-engineering/auth-identity/aws-amplify.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.amplify.aws/lib/q/platform/js"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/aws-amplify/amplify-js",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://github.com/aws-amplify/amplify-js",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:aws-amplify-ui-react",
+      "path": "application-engineering/auth-identity/aws-amplify-ui-react.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://ui.docs.amplify.aws"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-008",
+        "source_url": "https://github.com/aws-amplify/amplify-ui",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-008",
+          "source_url": "https://github.com/aws-amplify/amplify-ui",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:azure-functions",
+      "path": "infrastructure-ops/cloud-hosting/azure-functions.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://www.npmjs.com/package/@azure/functions"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-008",
+        "source_url": "https://github.com/Azure/azure-functions-nodejs-library",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-008",
+          "source_url": "https://github.com/Azure/azure-functions-nodejs-library",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:webpack-cli",
+      "path": "foundations/build-systems/webpack-cli.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://webpack.js.org/api/cli"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/webpack/webpack-cli",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": false
+      },
+      "evidences": []
+    },
+    {
+      "record_id": "tech:webpack-merge",
+      "path": "foundations/build-systems/webpack-merge.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://www.npmjs.com/package/webpack-merge"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/survivejs/webpack-merge",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": false
+      },
+      "evidences": []
+    },
+    {
+      "record_id": "tech:wsproto",
+      "path": "application-engineering/api-protocols/wsproto.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://wsproto.readthedocs.io/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/python-hyper/wsproto",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": false
+      },
+      "evidences": []
+    },
+    {
+      "record_id": "tech:xarray",
+      "path": "data-systems/data-integration/xarray.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://xarray.dev"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/pydata/xarray",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": false
+      },
+      "evidences": []
+    },
+    {
+      "record_id": "tech:xxhash",
+      "path": "application-engineering/backend-frameworks/xxhash.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://pypi.org/project/xxhash/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/ifduyue/python-xxhash",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://github.com/ifduyue/python-xxhash",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 24,
+    "applied_records": 24,
+    "applied_fields": 24,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 20
+  }
+}

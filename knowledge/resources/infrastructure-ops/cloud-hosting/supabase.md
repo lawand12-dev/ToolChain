@@ -170,17 +170,17 @@ evidence:
     version_scope: null
     observed_at: '2026-12-11'
   - id: ev-006
-    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40supabase%2Fsupabase-js
-    source_tier: tier2_registry_advisory
+    claim: "Official Supabase JS client release v2.0.0 published 2022-10-11; v2.120.0 marked Latest 2026-11-30, confirming tracked major 2."
+    source_url: https://github.com/supabase/supabase-js/releases/tag/v2.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-007
-    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40supabase%2Fsupabase-js
-    source_tier: tier2_registry_advisory
+    claim: "Official Supabase JS client release v2.0.0 published 2022-10-11; v2.120.0 marked Latest 2026-11-30, confirming tracked major 2."
+    source_url: https://github.com/supabase/supabase-js/releases/tag/v2.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-008
     claim: "Official Y Combinator directory page lists this company in the Summer 2020 batch (Active)."
     source_url: https://www.ycombinator.com/companies/supabase

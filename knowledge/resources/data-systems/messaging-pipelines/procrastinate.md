@@ -37,7 +37,51 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:asgiref
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:attrs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:croniter
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:psycopg
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:python-dateutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:psycopg2-binary
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:alembic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:django
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:sqlalchemy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists procrastinate version 3.12.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/procrastinate/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.12.0", "observed_at": "2026-12-12"}
@@ -45,6 +89,72 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms procrastinate module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/procrastinate/json","source_tier":"tier2_registry_advisory","version_scope":"3.12.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:procrastinate: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/procrastinate/json).'
+    source_url: https://pypi.org/pypi/procrastinate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:asgiref for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: asgiref (source: https://pypi.org/pypi/procrastinate/json).'
+    source_url: https://pypi.org/pypi/procrastinate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: attrs (source: https://pypi.org/pypi/procrastinate/json).'
+    source_url: https://pypi.org/pypi/procrastinate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: croniter>=6.1 (source: https://pypi.org/pypi/procrastinate/json).'
+    source_url: https://pypi.org/pypi/procrastinate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: packaging (source: https://pypi.org/pypi/procrastinate/json).'
+    source_url: https://pypi.org/pypi/procrastinate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:psycopg for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: psycopg[pool] (source: https://pypi.org/pypi/procrastinate/json).'
+    source_url: https://pypi.org/pypi/procrastinate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: python-dateutil (source: https://pypi.org/pypi/procrastinate/json).'
+    source_url: https://pypi.org/pypi/procrastinate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:psycopg2-binary for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: psycopg2-binary; extra == "aiopg" (source: https://pypi.org/pypi/procrastinate/json).'
+    source_url: https://pypi.org/pypi/procrastinate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:alembic for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: alembic; extra == "alembic" (source: https://pypi.org/pypi/procrastinate/json).'
+    source_url: https://pypi.org/pypi/procrastinate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:django for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: django>=2.2; extra == "django" (source: https://pypi.org/pypi/procrastinate/json).'
+    source_url: https://pypi.org/pypi/procrastinate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: sphinx; extra == "sphinx" (source: https://pypi.org/pypi/procrastinate/json).'
+    source_url: https://pypi.org/pypi/procrastinate/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: sqlalchemy~=2.0; extra == "sqlalchemy" (source: https://pypi.org/pypi/procrastinate/json).'
     source_url: https://pypi.org/pypi/procrastinate/json
     source_tier: tier2_registry_advisory
     version_scope: null

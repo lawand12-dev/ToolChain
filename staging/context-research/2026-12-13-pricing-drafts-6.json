@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 6 pricing: Craft Anything rendered browser captures first (official pricing pages, rendered HTML, tier name↔price mapping read from the captured tier cards), Context.dev only where the Craft capture was invalid/incomplete. Craft pages used: 3 (tech:passbolt and tech:appwrite official pages captured; tech:cursor attempted but its catalog pricing URL https://cursor.com/pricing now 308-redirects to https://grok.com/pricing, so the capture shows Grok consumer plans — those were NOT drafted onto the Cursor record; redirect independently confirmed with curl, and tech:ngrok was substituted, see below). Context requests used: 2 sequential (1 web-answers fast + 1 web-scrape highlights verification, both for the substitution target tech:ngrok). Selection recomputed from generated/catalog.json: pricing.model in paid/freemium/usage_based/enterprise, pricing.tiers missing/empty, links.pricing present, excluding every record already drafted/applied (tech:neon, tech:upstash, tech:cloudflare-pages, tech:anthropic-api, tech:shopify, tech:stripe-node, tech:together-ai, tech:github-actions, tech:openrouter, tech:runpod, tech:openai-api, tech:helicone, tech:braintrust, tech:greptile, tech:arize, tech:freestyle, tech:stoplight — 143 candidates remain). Ranked by generated/indexes/collections.json member count desc (batch 2/4/5 method): the maximum count in the remaining pool is 1 (a 34-record tie cohort; no count>=2 records remain). Within that count=1 cohort no record qualifies under the batch rule, per the batch-5 determination (named-plan records there are licence-only tech:ag-grid/tech:highcharts or custom/sales-gated tech:ryvn/tech:onlook/tech:paradedb/tech:superglue, and the rest are pure usage-priced APIs/services), so selection fell through to the count=0 cohort (109 records) following the batch-5 next-targets queue: tech:passbolt (paid Pro/Enterprise named in catalog), tech:cursor (free tier + paid individual/team plans), tech:appwrite (free and paid Cloud tiers). tech:cursor was then invalidated by the redirect above (its official pricing URL no longer serves Cursor plans), and tech:ngrok — the next clearest named-plan subscription SaaS in the count=0 cohort (catalog summary: free tier and paid plans, no licence-only/usage-only/custom-only disqualifier) — was substituted as the third draft. Never-invent rule applied: custom/quote tiers carry price_usd_month null; annual variants are recorded in tier summaries alongside the monthly-billed price, never converted silently. Drafts only — leader applies selectively after review.",
+  "requests_used": 2,
+  "drafts": [
+    {
+      "record_id": "tech:passbolt",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://www.passbolt.com/pricing/pro",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_7454db6feefcad03a0339de7b493e10633db337bce06e6a5a6608a734d52a686",
+          "ev_512be9add67a9397e1c1f6cfdb78d464ce09cb2c59783af2956f0d02abb4b051"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Community Edition",
+          "price_usd_month": 0,
+          "summary": "Free forever: unlimited users, open source under AGPLv3; passwords management and sharing, private and shared folders, users and groups management, secret key authentication (2FA), additional factor authentication, browser extensions and CLI, open API, role based access control, password expiry; community support"
+        },
+        {
+          "name": "Pro Edition",
+          "price_usd_month": 4.9,
+          "summary": "$4.9/month per user billed annually (minimum 10 users; volume discounts apply after 100 users): everything in Community Edition plus tags management, LDAP provisioning (AD/OpenLDAP), SSO with Microsoft, Google and OpenID, account recovery (escrow), activity log, VM appliance, next business day support"
+        },
+        {
+          "name": "Enterprise Edition",
+          "price_usd_month": null,
+          "summary": "Custom pricing, tailor-made quote via sales: everything in Pro Edition plus high availability consulting, disaster recovery consulting, white glove migration and hosting, custom features development, 4 hours SLA phone and email support"
+        }
+      ],
+      "review_note": "High: Craft rendered capture of the official self-hosted pricing page (the catalog URL https://www.passbolt.com/pricing redirects to https://www.passbolt.com/pricing/pro) shows an exact name-to-price mapping in the tier cards: Community Edition Free forever ($0), Pro Edition $4.9/month per user billed annually, Enterprise Edition Custom. The billed-annually figure is the only Pro price shown on the page (no monthly-billed variant displayed), so $4.9 is recorded with its per-user billed-annually basis in the summary. Scope note: this is the self-hosted pricing route; the page header links a separate Cloud-managed pricing route whose prices were not captured (this batch's Craft page cap was reached and no Context request was spent on the variant), so the Pro $4.9 figure must not be read as the managed-cloud price. The batch-5 concern about a Community-edition licence boundary is resolved by the page itself: Community Edition is presented as the free tier on the same pricing table (AGPLv3, free forever, unlimited users)."
+    },
+    {
+      "record_id": "tech:appwrite",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://appwrite.io/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_f036a703ddd530b97dbb52d6ef372d39805662ad68a986e6453c387c15d1d5a2",
+          "ev_3c883db1eb569f72765ad29aea5c9524efd8f5047aa192845b6fc7f17bc01d46"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "Free tier: 2 projects, 1 TablesDB / 1 bucket / 2 functions per project, unlimited hosted sites and API requests, 75K monthly active users, 500K database reads, 250K database writes, 2GB storage, 5GB bandwidth, 750K executions, 1 member, community support; usage limits shared across projects, projects pause after 1 week of inactivity"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 25,
+          "summary": "From $25/month: pay as you go with included resources per project ($10 of compute credits for database usage included every month), no project pausing, unlimited databases/buckets/functions and members/roles, 200K monthly active users, 1.75M database reads, 750K database writes, 150GB storage, 2TB bandwidth, 3.5M executions, 3 environments per project, daily backups, custom SMTP, budget caps, email support; SSO and HIPAA BAA available as add-ons"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing via contact sales: uptime SLAs, 24/7 private Slack channel, success manager, single sign-on (SSO), custom organization roles, SOC-2/HIPAA and BAA, activity logs, log drains, 90-day log retention, custom backup policies, advanced self-hosting, all platform services included"
+        }
+      ],
+      "review_note": "High: Craft rendered capture of https://appwrite.io/pricing shows the three plan cards with an exact name-to-price mapping: Free $0, Pro From $25/month, Enterprise Custom (Contact us). No annual/monthly billing toggle or discounted annual variant is shown on the captured page, so no annual figure was recorded. The Pro summary keeps the page's 'From $25/month' basis (included usage per project, pay-as-you-go overages beyond included quotas per the page FAQ/compare sections). Dedicated database compute tiers listed lower on the same page (Starter $10/mo through Scale Max $4,099/mo per database) are per-database compute add-ons, not plan tiers, and were deliberately not drafted as plan tiers. The self-hosted BSD-3-Clause software remains separate from these Appwrite Cloud plan tiers, per the catalog pricing summary."
+    },
+    {
+      "record_id": "tech:ngrok",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://ngrok.com/pricing",
+      "context_request_id": "1b3feadb-b585-4950-9b35-e9a4dbb7ca71",
+      "verification_request_id": "20b0a3bc-80e6-4b41-bf73-2e2539f4a895",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "1b3feadb-b585-4950-9b35-e9a4dbb7ca71",
+          "20b0a3bc-80e6-4b41-bf73-2e2539f4a895"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0: $5 of one-time included usage (no additional usage beyond credit), up to 3 online endpoints, 1GB data transfer, 20k HTTP/S requests, interstitial page on HTTP/S endpoints, assigned dev domain for public endpoints, 1 team member"
+        },
+        {
+          "name": "Hobbyist",
+          "price_usd_month": 10,
+          "summary": "$10/month billed monthly, or $8/month billed annually ($96/year; save $24 with annual billing): $10 of monthly included usage (no additional beyond credit; endpoints stop until the next cycle when credit runs out), up to 3 online endpoints, 5GB data transfer included (more with credit), 100k HTTP/S requests included, no interstitial page, ngrok-branded domains, 1 team member; for solo devs, home labs, game servers"
+        },
+        {
+          "name": "Pay-as-you-go",
+          "price_usd_month": 20,
+          "summary": "$20/month base plus additional usage billed monthly ($20 of monthly included usage): unlimited online endpoints, unlimited data transfer (5GB included), unlimited HTTP/S requests (100k included), no interstitial page, bring your own domain, unlimited team members (3 included, then $5 per user), SSO and RBAC, SCIM and HIPAA add-ons available, wildcard endpoints, mutual TLS; for teams shipping production traffic"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom sales/contract pricing, no fixed monthly price shown: SSO/SAML and SCIM, SLAs with dedicated support, contracts, invoicing and security reviews, SOC 2 reports and custom terms, purchase through AWS Marketplace; per-device and per-customer pricing for customer connectivity"
+        }
+      ],
+      "review_note": "Medium: substitution target (see method). The official-page-only web-answers call named Free $0 / Hobbyist $10 monthly or $8/mo billed annually ($96/year) / Pay-as-you-go $20 base, but omitted the Enterprise tier and gave only audience-level summaries, so one verification scrape (highlights) was spent on the same official page. The scrape confirms the name-to-price mapping verbatim (Free $0; Hobbyist $10 monthly with 'Save $24 with annual billing'; Pay-as-you-go $20 monthly + additional usage), supplies the per-tier included-usage limits used in the summaries, and verifies the Enterprise tier (custom/contract; no fixed monthly price, hence null). The page's JSON-LD offers corroborate $0 / $10 per month and $96 per year / $20 per month. Hobbyist is drafted once at the monthly-billed $10 with the annual variant ($8/month billed as $96/year) recorded in its summary, per the batch rule. Confidence stays medium under the batch-6 rule (high is reserved for Craft rendered captures; this target was researched via Context because the batch Craft page cap was consumed by passbolt/cursor/appwrite and the cursor capture proved invalid for the Cursor product). A Craft capture of https://ngrok.com/pricing next batch would upgrade this draft to high."
+    }
+  ]
+}

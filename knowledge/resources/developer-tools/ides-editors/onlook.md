@@ -17,7 +17,7 @@ external_ids:
   github_repo: "onlook-dev/onlook"
 links:
   official_site: "https://onlook.com"
-  documentation: null
+  documentation: https://docs.onlook.com/start/welcome
   repository: "https://github.com/onlook-dev/onlook"
   changelog: "https://github.com/onlook-dev/onlook/releases"
   pricing: "https://onlook.com/pricing"
@@ -99,6 +99,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.0.2"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:onlook: links.documentation (source: https://docs.onlook.com/start/welcome).'
+    source_url: https://docs.onlook.com/start/welcome
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Official documentation URL, current desktop version support matrix, and For Teams prices were not pinned here; check onlook.com/pricing and GitHub releases."
 spec:

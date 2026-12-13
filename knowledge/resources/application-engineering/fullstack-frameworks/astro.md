@@ -123,6 +123,50 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:devalue
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:es-module-lexer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:magic-string
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:p-limit
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:p-queue
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:picomatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:rolldown
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:shiki
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:smol-toml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "npm"
@@ -167,6 +211,72 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:astro: npm registry dependencies of astro@7.5.1: cookie ^2.0.2 (source: https://registry.npmjs.org/astro).'
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:devalue for tech:astro: npm registry dependencies of astro@7.5.1: devalue ^6.0.4 (source: https://registry.npmjs.org/astro).'
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:es-module-lexer for tech:astro: npm registry dependencies of astro@7.5.1: es-module-lexer ^3.0.5 (source: https://registry.npmjs.org/astro).'
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:astro: npm registry dependencies of astro@7.5.1: magic-string ^1.4.5 (source: https://registry.npmjs.org/astro).'
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:p-limit for tech:astro: npm registry dependencies of astro@7.5.1: p-limit ^7.3.3 (source: https://registry.npmjs.org/astro).'
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:p-queue for tech:astro: npm registry dependencies of astro@7.5.1: p-queue ^10.0.0 (source: https://registry.npmjs.org/astro).'
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:astro: npm registry dependencies of astro@7.5.1: picomatch ^4.0.7 (source: https://registry.npmjs.org/astro).'
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:rolldown for tech:astro: npm registry dependencies of astro@7.5.1: rolldown ~1.4.0 (source: https://registry.npmjs.org/astro).'
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:shiki for tech:astro: npm registry dependencies of astro@7.5.1: shiki ^4.6.1 (source: https://registry.npmjs.org/astro).'
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:smol-toml for tech:astro: npm registry dependencies of astro@7.5.1: smol-toml ^1.9.1 (source: https://registry.npmjs.org/astro).'
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:zod for tech:astro: npm registry dependencies of astro@7.5.1: zod ^4.6.7 (source: https://registry.npmjs.org/astro).'
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Adapter-specific edge runtime feature parity (such as streaming Server Islands) varies slightly across Cloudflare, Vercel, Netlify, and Node adapters."
 spec:

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@typescript-eslint/parser", github_repo: "typescript-eslint/typescript-eslint"}
 links:
   official_site: "https://typescript-eslint.io/packages/parser/"
-  documentation: null
+  documentation: https://typescript-eslint.io
   repository: https://github.com/typescript-eslint/typescript-eslint
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @typescript-eslint/parser version 8.75.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@typescript-eslint%2fparser", "source_tier": "tier2_registry_advisory", "version_scope": "8.75.0", "observed_at": "2026-12-12"}
@@ -45,6 +49,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:typescript-eslint-parser: links.repository (source: https://github.com/typescript-eslint/typescript-eslint).'
     source_url: https://github.com/typescript-eslint/typescript-eslint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:typescript-eslint-parser: npm registry dependencies of @typescript-eslint/parser@8.75.0: debug ^4.4.3 (source: https://registry.npmjs.org/%40typescript-eslint%2Fparser).'
+    source_url: https://registry.npmjs.org/%40typescript-eslint%2Fparser
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

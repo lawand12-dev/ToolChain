@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "mitt", github_repo: "developit/mitt"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://npm.im/mitt
   repository: "https://github.com/developit/mitt"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:mitt: maintainer.name, maintainer.type (source: https://registry.npmjs.org/mitt).'
     source_url: https://registry.npmjs.org/mitt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:mitt: links.documentation (source: https://github.com/developit/mitt).'
+    source_url: https://github.com/developit/mitt
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

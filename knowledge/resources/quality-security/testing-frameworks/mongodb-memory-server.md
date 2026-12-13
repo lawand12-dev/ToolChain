@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "mongodb-memory-server", github_repo: "typegoose/mongodb-memory-server"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://typegoose.github.io/mongodb-memory-server/
   repository: "https://github.com/typegoose/mongodb-memory-server"
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists mongodb-memory-server version 12.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/mongodb-memory-server", "source_tier": "tier2_registry_advisory", "version_scope": "12.0.0", "observed_at": "2026-12-12"}
@@ -45,6 +49,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:mongodb-memory-server: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/typegoose/mongodb-memory-server).'
     source_url: https://github.com/typegoose/mongodb-memory-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:mongodb-memory-server: npm registry dependencies of mongodb-memory-server@12.0.0: tslib ^2.9.1 (source: https://registry.npmjs.org/mongodb-memory-server).'
+    source_url: https://registry.npmjs.org/mongodb-memory-server
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

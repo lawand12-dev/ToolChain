@@ -64,6 +64,46 @@ fit:
 relationships:
   - {target_id: "tech:pytest", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "tox testenv commands commonly invoke pytest inside the isolated environments tox creates.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:python", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "tox creates per-environment virtualenvs for the Python interpreters named in project configuration.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: tech:cachetools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:filelock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:platformdirs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:tomli-w
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:virtualenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:argcomplete
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pytest-mock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -76,6 +116,66 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms tox-dev/tox latest stable version 4.68.3 (accessed 2026-12-12).","source_url":"https://github.com/tox-dev/tox/releases/tag/4.68.3","source_tier":"tier2_registry_advisory","version_scope":"4.68.3","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:tox: versions.tracked_majors (source: https://pypi.org/pypi/tox/json).'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:tox: PyPI requires_dist of tox@4.68.4: cachetools>=7.0.3 (source: https://pypi.org/pypi/tox/json).'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:tox: PyPI requires_dist of tox@4.68.4: colorama>=0.4.6 (source: https://pypi.org/pypi/tox/json).'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:tox: PyPI requires_dist of tox@4.68.4: filelock>=3.25 (source: https://pypi.org/pypi/tox/json).'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:tox: PyPI requires_dist of tox@4.68.4: packaging>=26 (source: https://pypi.org/pypi/tox/json).'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:platformdirs for tech:tox: PyPI requires_dist of tox@4.68.4: platformdirs>=4.9.4 (source: https://pypi.org/pypi/tox/json).'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:tox: PyPI requires_dist of tox@4.68.4: tomli-w>=1.2 (source: https://pypi.org/pypi/tox/json).'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:tox: PyPI requires_dist of tox@4.68.4: virtualenv>=21.1 (source: https://pypi.org/pypi/tox/json).'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:argcomplete for tech:tox: PyPI requires_dist of tox@4.68.4: argcomplete>=3.6.3; extra == "completion" (source: https://pypi.org/pypi/tox/json).'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:tox: PyPI requires_dist of tox@4.68.4: pytest-mock>=3.15.1; extra == "testing" (source: https://pypi.org/pypi/tox/json).'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:tox: PyPI requires_dist of tox@4.68.4: pytest>=9.0.2; extra == "testing" (source: https://pypi.org/pypi/tox/json).'
     source_url: https://pypi.org/pypi/tox/json
     source_tier: tier2_registry_advisory
     version_scope: null

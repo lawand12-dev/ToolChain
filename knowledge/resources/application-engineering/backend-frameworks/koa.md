@@ -61,6 +61,10 @@ fit:
     - {statement: "The smaller ecosystem means more third-party middleware quality variance to evaluate per package.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:nodejs", relation: "requires", status: "verified", conditions: "Koa runs on Node.js and builds on its http server primitives.", evidence_ids: ["ev-002"]}
+  - target_id: tech:escape-html
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -71,6 +75,12 @@ evidence:
   - {id: "ev-001", claim: "Koa is distributed under the MIT License in the koajs/koa repository on GitHub.", source_url: "https://github.com/koajs/koa/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Koa describes its purpose, installation, and core APIs at the official site.", source_url: "https://koajs.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms koa latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/koa","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:escape-html for tech:koa: npm registry dependencies of koa@3.3.0: escape-html ^1.0.3 (source: https://registry.npmjs.org/koa).'
+    source_url: https://registry.npmjs.org/koa
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

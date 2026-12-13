@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "moderngl-window", github_repo: "moderngl/moderngl"}
 links:
   official_site: "https://moderngl-window.readthedocs.io"
-  documentation: null
+  documentation: https://moderngl.readthedocs.io/en/latest/
   repository: https://github.com/moderngl/moderngl
   changelog: null
   pricing: null
@@ -37,7 +37,67 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:moderngl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pyglet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:build
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pygame
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pygame-ce
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:reportlab
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:av
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists moderngl-window version 3.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/moderngl-window/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.1", "observed_at": "2026-12-12"}
@@ -51,6 +111,96 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:moderngl-window: versions.tracked_majors (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:moderngl for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: moderngl<6 (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pyglet for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: pyglet>=2.0.0 (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: numpy (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: Pillow>=10.0.1 (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: pytest; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: mypy; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: coverage; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: scipy; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:build for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: build; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: ruff; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: Sphinx~=8.1.3; extra == "docs" (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pygame for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: pygame>=2.0.1; extra == "pygame" (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pygame-ce for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: pygame-ce>=2.0.1; extra == "pygame-ce" (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:reportlab for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: ReportLab>=1.2; extra == "pdf" (source: https://pypi.org/pypi/moderngl-window/json).'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:av for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: av; extra == "av" (source: https://pypi.org/pypi/moderngl-window/json).'
     source_url: https://pypi.org/pypi/moderngl-window/json
     source_tier: tier2_registry_advisory
     version_scope: null

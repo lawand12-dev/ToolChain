@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "passport-facebook", github_repo: "jaredhanson/passport-facebook"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.passportjs.org/packages/passport-facebook/?utm_source=github&utm_medium=referral&utm_campaign=passport-facebook&utm_content=about
   repository: "https://github.com/jaredhanson/passport-facebook"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:passport-facebook: maintainer.name, maintainer.type (source: https://registry.npmjs.org/passport-facebook).'
     source_url: https://registry.npmjs.org/passport-facebook
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:passport-facebook: links.documentation (source: https://github.com/jaredhanson/passport-facebook).'
+    source_url: https://github.com/jaredhanson/passport-facebook
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

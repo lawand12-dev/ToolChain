@@ -43,7 +43,31 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:greenlet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:dnspython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists gevent version 26.9.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/gevent/json", "source_tier": "tier2_registry_advisory", "version_scope": "26.9.0", "observed_at": "2026-12-12"}
@@ -53,6 +77,42 @@ evidence:
   - {"id":"ev-005","claim":"PyPI registry confirms gevent module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/gevent/json","source_tier":"tier2_registry_advisory","version_scope":"26.9.0","observed_at":"2026-12-12"}
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:gevent: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/gevent/json).'
+    source_url: https://pypi.org/pypi/gevent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:greenlet for tech:gevent: PyPI requires_dist of gevent@26.9.0: greenlet>=3.2.2; platform_python_implementation == "CPython" (source: https://pypi.org/pypi/gevent/json).'
+    source_url: https://pypi.org/pypi/gevent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:dnspython for tech:gevent: PyPI requires_dist of gevent@26.9.0: dnspython<2.0,>=1.16.0; python_version < "3.10" and extra == "dnspython" (source: https://pypi.org/pypi/gevent/json).'
+    source_url: https://pypi.org/pypi/gevent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:gevent: PyPI requires_dist of gevent: psutil>=6.0.0 (source: https://pypi.org/pypi/gevent/json).'
+    source_url: https://pypi.org/pypi/gevent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:gevent: PyPI requires_dist of gevent@26.9.0: sphinx; extra == "docs" (source: https://pypi.org/pypi/gevent/json).'
+    source_url: https://pypi.org/pypi/gevent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:gevent: PyPI requires_dist of gevent@26.9.0: requests; extra == "test" (source: https://pypi.org/pypi/gevent/json).'
+    source_url: https://pypi.org/pypi/gevent/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:gevent: PyPI requires_dist of gevent@26.9.0: coverage<7.13,>=5.0; sys_platform != "win32" and extra == "test" (source: https://pypi.org/pypi/gevent/json).'
     source_url: https://pypi.org/pypi/gevent/json
     source_tier: tier2_registry_advisory
     version_scope: null

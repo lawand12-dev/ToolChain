@@ -29,6 +29,16 @@ pricing:
   summary: "Managed AX platform with free and paid Pro/Enterprise tiers per the official pricing page; verify current limits and retention at adoption."
   status: "verified"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: AX Free
+      price_usd_month: 0
+      summary: 'Free tier: 10 signals/month, 25k trace spans/month, 1 GB ingestion/month, 15-day retention, SaaS deployment, unlimited users and evals'
+    - name: AX Pro
+      price_usd_month: 50
+      summary: '$50/mo billed monthly: 25 signals/month, 50k trace spans/month, 10 GB ingestion/month, 30-day retention, SaaS deployment, unlimited users and evals'
+    - name: AX Enterprise
+      price_usd_month: null
+      summary: 'Custom pricing via request-demo/sales: unlimited signals, custom trace spans/ingestion/retention, SaaS or self-hosted deployment, unlimited users and evals'
 platforms: ["cloud", "browser"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -66,6 +76,12 @@ evidence:
   - {"id": "ev-001", "claim": "Arize AI presents Arize AX as its managed all-in-one platform for observing, evaluating, and improving AI systems in production.", "source_url": "https://arize.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Arize pricing page lists managed AX tiers including a free tier and paid plans beyond it; verify current limits at adoption.", "source_url": "https://arize.com/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Arize documentation contrasts Phoenix (open-source, self-hosted) with Arize AX (commercial managed platform) as complementary products from the same company.", "source_url": "https://arize.com/docs/phoenix/resources/frequently-asked-questions/what-is-the-difference-between-phoenix-and-arize", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:arize: pricing.tiers (source: https://arize.com/pricing).'
+    source_url: https://arize.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Distinct from tech:arize-phoenix: Phoenix is Arize's open-source self-hosted platform (Elastic-2.0); this record is the managed Arize AX commercial platform, not the Phoenix OSS server."
   - "Pricing tiers, ingestion limits, retention, regions, and compliance terms change over time; verify them on the official pricing/docs pages at adoption."

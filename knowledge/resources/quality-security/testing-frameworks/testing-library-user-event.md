@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@testing-library/user-event", github_repo: "testing-library/user-event"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://testing-library.com/user-event
   repository: "https://github.com/testing-library/user-event"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:testing-library-user-event: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40testing-library%2Fuser-event).'
     source_url: https://registry.npmjs.org/%40testing-library%2Fuser-event
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:testing-library-user-event: links.documentation (source: https://github.com/testing-library/user-event).'
+    source_url: https://github.com/testing-library/user-event
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
