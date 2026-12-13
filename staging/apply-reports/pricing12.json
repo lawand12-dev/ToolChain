@@ -1,0 +1,165 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/pricing12-final.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:signoz",
+      "path": "infrastructure-ops/observability-telemetry/signoz.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Community Edition",
+              "price_usd_month": 0,
+              "summary": "$0/mo self-hosted: install and manage yourself (MIT-licensed core free to self-host); comparison-table edition column, pricing card carries no price"
+            },
+            {
+              "name": "Teams",
+              "price_usd_month": 49,
+              "summary": "$49/month minimum incl. $49 of usage (was $199): then traces/logs $0.30/GB at 15d retention (rising with retention), metrics $0.10/mn samples; unlimited teammates/hosts"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": 4000,
+              "summary": "Custom, starts at $4,000/month: SigNoz Cloud Dedicated (usage to $4,000 incl.), BYOC, or self-hosted w/ support; volume discounts, HIPAA/BAA, dedicated support, SLA"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://signoz.io/pricing/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://signoz.io/pricing/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:kinde",
+      "path": "application-engineering/auth-identity/kinde.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "$0 forever: 10,500 monthly active users (MAU), no credit card; email/SMS/social login, MFA, B2B organizations, custom domain, 2 environments; 0.7% fee if billing via Kinde"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": 25,
+              "summary": "$25/month base (page: indicative, varies with usage): all Free plus uncapped MAU/organizations, BYO SMS provider, API keys, passkeys, unlimited webhooks/roles/flags/properties"
+            },
+            {
+              "name": "Plus",
+              "price_usd_month": 75,
+              "summary": "$75/month base (indicative): all Pro plus free enterprise SSO, API permissions/scopes, org-owned M2M apps, 6 environments, 1 advanced organization; 0.6% Kinde-billing transaction fee"
+            },
+            {
+              "name": "Scale",
+              "price_usd_month": 250,
+              "summary": "$250/month base (indicative): all Plus plus SCIM directory sync (3 included), 5 advanced organizations, 11 environments, MFA workflow trigger; 0.5% Kinde-billing transaction fee"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://kinde.com/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://kinde.com/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:convex",
+      "path": "application-engineering/fullstack-frameworks/convex.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free & Starter",
+              "price_usd_month": 0,
+              "summary": "$0/month base (1-6 developers): Free hard-capped tier or Starter pay-as-you-go; incl. 1M function calls, 0.5 GB DB + 1 GB file storage, 20 GB-hours action compute, text/vector search, auth"
+            },
+            {
+              "name": "Professional",
+              "price_usd_month": 25,
+              "summary": "$25/developer/month (1-20 developers): all Free & Starter plus log streaming, exception reporting, daily backups, custom domains, email support; 25M function calls + larger included resources"
+            },
+            {
+              "name": "Business & Enterprise",
+              "price_usd_month": 2500,
+              "summary": "$2,500/month monthly minimum (50+ developers): all Professional plus SAML/SSO, service SLAs, dedicated deployments, custom MSA, volume pricing, Slack Connect + enterprise support"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://www.convex.dev/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://www.convex.dev/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 3,
+    "applied_records": 3,
+    "applied_fields": 3,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 3
+  }
+}

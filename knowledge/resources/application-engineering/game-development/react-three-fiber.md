@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.8.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.8.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.8.2", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2019-04-02"}, {major: "4", status: "unknown", released_at: "2020-04-21"}, {major: "5", status: "unknown", released_at: "2020-09-24"}, {major: "6", status: "unknown", released_at: "2021-03-29"}, {major: "8", status: "unknown", released_at: "2022-03-30"}, {major: "9", status: "current", released_at: "2025-02-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React renderer for Three.js enabling declarative 3D scenes in React."
@@ -55,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:zustand for tech:react-three-fiber: npm registry dependencies of @react-three/fiber@9.8.2: zustand ^5.0.3 (source: https://registry.npmjs.org/%40react-three%2Ffiber).'
     source_url: https://registry.npmjs.org/%40react-three%2Ffiber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-three-fiber: versions.tracked_majors (source: https://github.com/pmndrs/react-three-fiber/releases).'
+    source_url: https://github.com/pmndrs/react-three-fiber/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

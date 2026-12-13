@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 18.9.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "18.9.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "18.9.1", lts: null, tracked_majors: [{major: "4", status: "unknown", released_at: "2019-02-28"}, {major: "5", status: "unknown", released_at: "2019-07-21"}, {major: "6", status: "unknown", released_at: "2019-12-10"}, {major: "7", status: "unknown", released_at: "2020-01-28"}, {major: "8", status: "unknown", released_at: "2020-03-01"}, {major: "9", status: "unknown", released_at: "2020-04-26"}, {major: "10", status: "unknown", released_at: "2021-05-09"}, {major: "11", status: "unknown", released_at: "2021-11-28"}, {major: "12", status: "unknown", released_at: "2022-11-17"}, {major: "13", status: "unknown", released_at: "2023-05-14"}, {major: "14", status: "unknown", released_at: "2023-09-23"}, {major: "15", status: "unknown", released_at: "2023-10-22"}, {major: "16", status: "unknown", released_at: "2023-12-28"}, {major: "17", status: "unknown", released_at: "2025-07-27"}, {major: "18", status: "current", released_at: "2026-06-25"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Validate and visualize dependencies. With your rules. JavaScript, TypeScript, CoffeeScript. ES6, CommonJS, AMD."
@@ -135,6 +135,12 @@ evidence:
   - id: ev-012
     claim: 'Staging draft evidence: relationship requires tech:semver for tech:dependency-cruiser: npm registry dependencies of dependency-cruiser@18.9.1: semver 7.8.6 (source: https://registry.npmjs.org/dependency-cruiser).'
     source_url: https://registry.npmjs.org/dependency-cruiser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: registry draft applied to tech:dependency-cruiser: versions.tracked_majors (source: https://github.com/sverweij/dependency-cruiser/releases).'
+    source_url: https://github.com/sverweij/dependency-cruiser/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -39,7 +39,25 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "7.5.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2014-09-20"
+    - major: '3'
+      status: unknown
+      released_at: "2015-04-27"
+    - major: '4'
+      status: unknown
+      released_at: "2015-12-29"
+    - major: '5'
+      status: unknown
+      released_at: "2019-08-16"
+    - major: '6'
+      status: unknown
+      released_at: "2020-06-22"
+    - major: '7'
+      status: current
+      released_at: "2023-04-24"
 fit:
   use_when:
     - {statement: "You repeatedly run report and housekeeping Git tasks — effort stats, changelog drafts, squash, ignore scaffolding — and want small composable commands.", evidence_ids: ["ev-002"]}
@@ -59,6 +77,12 @@ evidence:
   - {id: "ev-001", claim: "The official tj/git-extras repository publishes git-extras under the MIT licence as a collection of Git utility commands.", source_url: "https://github.com/tj/git-extras", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The git-extras README documents its command set, including changelog, effort, squash, and ignore utilities.", source_url: "https://github.com/tj/git-extras#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms tj/git-extras latest stable version 7.5.0 (accessed 2026-12-12).","source_url":"https://github.com/tj/git-extras/releases/tag/7.5.0","source_tier":"tier2_registry_advisory","version_scope":"7.5.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:git-extras: versions.tracked_majors (source: https://github.com/tj/git-extras/releases).'
+    source_url: https://github.com/tj/git-extras/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Individual commands vary in maturity and flags; check the installed command help before scripting them in CI."

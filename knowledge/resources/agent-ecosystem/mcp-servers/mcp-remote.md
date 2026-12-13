@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 0.18.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.18.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.18.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2026-08-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Remote proxy for Model Context Protocol, allowing local-only clients to connect to remote servers using oAuth."
@@ -75,6 +75,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:undici for tech:mcp-remote: npm registry dependencies of mcp-remote@0.18.3: undici ^7.30.1 (source: https://registry.npmjs.org/mcp-remote).'
     source_url: https://registry.npmjs.org/mcp-remote
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:mcp-remote: versions.tracked_majors (source: https://github.com/punkpeye/mcp-remote/releases).'
+    source_url: https://github.com/punkpeye/mcp-remote/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

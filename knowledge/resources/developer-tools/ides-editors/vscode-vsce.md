@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.1.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.1.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2021-11-02"}, {major: "2", status: "unknown", released_at: "2021-11-04"}, {major: "3", status: "unknown", released_at: "2024-08-16"}, {major: "4", status: "current", released_at: "2026-09-14"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: VS Code Extensions Manager."
@@ -125,6 +125,12 @@ evidence:
   - id: ev-011
     claim: 'Staging draft evidence: relationship requires tech:xml2js for tech:vscode-vsce: npm registry dependencies of @vscode/vsce@4.1.1: xml2js ^0.5.0 (source: https://registry.npmjs.org/%40vscode%2Fvsce).'
     source_url: https://registry.npmjs.org/%40vscode%2Fvsce
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: registry draft applied to tech:vscode-vsce: versions.tracked_majors (source: https://github.com/Microsoft/vsce/releases).'
+    source_url: https://github.com/Microsoft/vsce/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

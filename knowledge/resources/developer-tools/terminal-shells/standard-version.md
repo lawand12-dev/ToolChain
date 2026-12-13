@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.5.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.5.0", lts: null, tracked_majors: [{major: "8", status: "unknown", released_at: "2020-05-06"}, {major: "9", status: "current", released_at: "2020-08-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: replacement for `npm version` with automatic CHANGELOG generation."
@@ -85,6 +85,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:yargs for tech:standard-version: npm registry dependencies of standard-version@9.5.0: yargs ^16.0.0 (source: https://registry.npmjs.org/standard-version).'
     source_url: https://registry.npmjs.org/standard-version
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:standard-version: versions.tracked_majors (source: https://github.com/conventional-changelog/standard-version/releases).'
+    source_url: https://github.com/conventional-changelog/standard-version/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.1.7 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.1.7", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.1.7", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2019-07-18"}, {major: "4", status: "unknown", released_at: "2020-01-07"}, {major: "5", status: "unknown", released_at: "2020-11-16"}, {major: "6", status: "unknown", released_at: "2021-03-29"}, {major: "7", status: "unknown", released_at: "2021-07-01"}, {major: "8", status: "unknown", released_at: "2022-05-08"}, {major: "9", status: "current", released_at: "2024-01-25"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Git hooks made easy: run scripts on git events such as pre-commit and commit-msg."
@@ -45,6 +45,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:husky: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/typicode/husky).'
     source_url: https://github.com/typicode/husky
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:husky: versions.tracked_majors (source: https://github.com/typicode/husky/releases).'
+    source_url: https://github.com/typicode/husky/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

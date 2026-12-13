@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.3.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.3.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2017-05-09"}, {major: "2", status: "unknown", released_at: "2018-09-16"}, {major: "3", status: "unknown", released_at: "2020-05-29"}, {major: "4", status: "unknown", released_at: "2022-05-10"}, {major: "5", status: "unknown", released_at: "2023-01-20"}, {major: "6", status: "current", released_at: "2023-08-11"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Publish to a gh-pages branch on GitHub (or any other branch on any other remote)."
@@ -75,6 +75,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:globby for tech:gh-pages: npm registry dependencies of gh-pages@6.3.0: globby ^11.1.0 (source: https://registry.npmjs.org/gh-pages).'
     source_url: https://registry.npmjs.org/gh-pages
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:gh-pages: versions.tracked_majors (source: https://github.com/tschaub/gh-pages/releases).'
+    source_url: https://github.com/tschaub/gh-pages/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

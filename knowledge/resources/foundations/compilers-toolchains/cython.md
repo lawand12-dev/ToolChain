@@ -43,7 +43,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:numpy
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:setuptools
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists cython version 3.3.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/cython/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.2", "observed_at": "2026-12-12"}
@@ -59,6 +67,18 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:cython: links.documentation (source: https://github.com/cython/cython).'
     source_url: https://github.com/cython/cython
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:numpy for tech:cython: Official Cython documentation ''Working with NumPy'' tutorial (Context.dev highlight of the official readthedocs URL; the clean Craft landing capture contained only navigation/TOC…'
+    source_url: https://cython.readthedocs.io/en/latest/src/tutorial/numpy.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:setuptools for tech:cython: Official Cython documentation ''Cython for NumPy users'' (Context.dev highlight of the official readthedocs URL, snippet truncated mid-word by compact mode): ''Cython supports…'
+    source_url: https://cython.readthedocs.io/en/latest/src/userguide/numpy_tutorial.html
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "3.26.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2023-05-31"
+    - major: '3'
+      status: current
+      released_at: "2024-10-04"
 fit:
   use_when:
     - statement: "You debug a service daily against its real cluster neighbours (database, queue, sidecars) and want local code, hot reload, and a debugger running inside a production-like namespace."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.26.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:okteto: versions.tracked_majors (source: https://github.com/okteto/okteto/releases).'
+    source_url: https://github.com/okteto/okteto/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Okteto CLI release, manifest fields per version, and current platform pricing/tiers are not pinned here; check official Okteto docs/releases."
 spec:

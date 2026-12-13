@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.4.18"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2026-04-15"
+    - major: '2'
+      status: current
+      released_at: "2023-11-21"
 fit:
   use_when:
     - {"statement": "You need LLM tracing plus datasets/evaluation/monitoring in one platform, hosted or self-hosted.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +74,12 @@ evidence:
   - {"id": "ev-001", "claim": "The comet-ml/opik repository presents Opik as an open-source LLM evaluation and observability platform.", "source_url": "https://github.com/comet-ml/opik", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Opik documentation covers tracing LLM applications, datasets, and evaluation workflows.", "source_url": "https://www.comet.com/docs/opik/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms comet-ml/opik latest stable version 2.4.18 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/comet-ml/opik/releases/tag/2.4.18","source_tier":"tier2_registry_advisory","version_scope":"2.4.18","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:opik: versions.tracked_majors (source: https://github.com/comet-ml/opik/releases).'
+    source_url: https://github.com/comet-ml/opik/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Hosted tiers, retention, and self-host topology requirements change over time; verify current terms at deployment."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -41,7 +41,19 @@ versions:
   scheme: semver
   latest_stable: "9.6.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '6'
+      status: unknown
+      released_at: "2019-06-20"
+    - major: '7'
+      status: unknown
+      released_at: "2019-06-25"
+    - major: '8'
+      status: unknown
+      released_at: "2022-02-10"
+    - major: '9'
+      status: current
+      released_at: "2025-04-15"
 fit:
   use_when:
     - {statement: "You need distributed full-text search and analytics over large document volumes with shard replication.", evidence_ids: ["ev-002"]}
@@ -69,6 +81,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:elasticsearch: links.documentation (source: https://github.com/elastic/elasticsearch).'
     source_url: https://github.com/elastic/elasticsearch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:elasticsearch: versions.tracked_majors (source: https://github.com/elastic/elasticsearch/releases).'
+    source_url: https://github.com/elastic/elasticsearch/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

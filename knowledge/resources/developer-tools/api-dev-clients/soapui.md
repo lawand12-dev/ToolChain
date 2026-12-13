@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "5.10.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '5'
+      status: current
+      released_at: "2014-05-27"
 fit:
   use_when:
     - {statement: "You test SOAP/WSDL services and need WSDL-driven test generation, assertions, and data-driven steps in one GUI.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,12 @@ evidence:
   - {id: "ev-002", claim: "Official SoapUI site documents SOAP, REST, and GraphQL testing, mocking, assertions, and automation features.", source_url: "https://www.soapui.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms SmartBear/soapui latest stable version 5.10.1 (accessed 2026-12-12).","source_url":"https://github.com/SmartBear/soapui/releases/tag/v5.10.1","source_tier":"tier2_registry_advisory","version_scope":"5.10.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official site presents 'SoapUI Open Source' alongside a full platform trial (14-day trial, no credit card required); no amount in highlights. (accessed 2026-12-12).", "source_url": "https://www.soapui.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:soapui: versions.tracked_majors (source: https://github.com/SmartBear/soapui/releases).'
+    source_url: https://github.com/SmartBear/soapui/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check soapui.org before citing one."
   - "No single SPDX identifier is recorded here; check current SoapUI edition and licence terms before redistributing or standardising."

@@ -140,9 +140,9 @@ evidence:
     version_scope: 0.77.x
     observed_at: 2026-12-11
   - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:trivy: versions.tracked_majors (source: https://github.com/aquasecurity/trivy/releases).'
-    source_url: https://github.com/aquasecurity/trivy/releases
-    source_tier: tier2_registry_advisory
+    claim: "Official aquasecurity/trivy GitHub release v0.0.1 published 2019-05-07 confirms tracked major 0 released_at 2019-05-07."
+    source_url: https://github.com/aquasecurity/trivy/releases/tag/v0.0.1
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

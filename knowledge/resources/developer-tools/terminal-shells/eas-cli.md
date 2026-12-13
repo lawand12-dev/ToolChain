@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 28.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "28.3.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "28.3.0", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2023-07-18"}, {major: "4", status: "unknown", released_at: "2023-08-07"}, {major: "5", status: "unknown", released_at: "2023-08-28"}, {major: "6", status: "unknown", released_at: "2024-01-12"}, {major: "7", status: "unknown", released_at: "2024-01-19"}, {major: "8", status: "unknown", released_at: "2024-05-01"}, {major: "9", status: "unknown", released_at: "2024-05-08"}, {major: "10", status: "unknown", released_at: "2024-06-13"}, {major: "11", status: "unknown", released_at: "2024-08-26"}, {major: "12", status: "unknown", released_at: "2024-09-04"}, {major: "13", status: "unknown", released_at: "2024-11-05"}, {major: "14", status: "unknown", released_at: "2024-12-06"}, {major: "15", status: "unknown", released_at: "2025-02-04"}, {major: "16", status: "unknown", released_at: "2025-03-19"}, {major: "18", status: "unknown", released_at: "2026-02-12"}, {major: "19", status: "unknown", released_at: "2026-05-19"}, {major: "20", status: "unknown", released_at: "2026-05-29"}, {major: "21", status: "unknown", released_at: "2026-07-13"}, {major: "22", status: "unknown", released_at: "2026-08-14"}, {major: "23", status: "unknown", released_at: "2026-08-29"}, {major: "24", status: "unknown", released_at: "2026-09-09"}, {major: "25", status: "unknown", released_at: "2026-10-15"}, {major: "26", status: "unknown", released_at: "2026-10-26"}, {major: "27", status: "unknown", released_at: "2026-10-28"}, {major: "28", status: "current", released_at: "2026-12-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: EAS command line tool."
@@ -245,6 +245,12 @@ evidence:
   - id: ev-023
     claim: 'Staging draft evidence: relationship requires tech:node-forge for tech:eas-cli: npm registry dependencies of eas-cli@28.3.1: node-forge 1.4.3 (source: https://registry.npmjs.org/eas-cli).'
     source_url: https://registry.npmjs.org/eas-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: registry draft applied to tech:eas-cli: versions.tracked_majors (source: https://github.com/expo/eas-cli/releases).'
+    source_url: https://github.com/expo/eas-cli/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

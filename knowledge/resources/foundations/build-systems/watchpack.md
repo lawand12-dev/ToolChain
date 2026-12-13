@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.6.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.6.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.6.4", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2016-12-30"}, {major: "2", status: "current", released_at: "2020-09-17"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Wrapper library for directory and file watching."
@@ -55,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:graceful-fs for tech:watchpack: npm registry dependencies of watchpack@2.6.4: graceful-fs ^4.1.2 (source: https://registry.npmjs.org/watchpack).'
     source_url: https://registry.npmjs.org/watchpack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:watchpack: versions.tracked_majors (source: https://github.com/webpack/watchpack/releases).'
+    source_url: https://github.com/webpack/watchpack/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

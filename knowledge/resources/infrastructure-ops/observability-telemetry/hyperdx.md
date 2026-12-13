@@ -31,6 +31,16 @@ pricing:
   summary: "MIT-licensed open-core self-hosting is free; HyperDX Cloud paid plans exist and current prices are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: '$0/mo: up to 3 GB/mo ingested, 3-day retention, up to 1 user; no credit card required; card notes a 14-day Starter trial is included'
+    - name: Starter
+      price_usd_month: 20
+      summary: '$20/mo flat rate: includes 50 GB/mo, 30-day retention, unlimited users; $0.40 per additional GB and $0.40 per 100 metric DPM; 14-day trial, no payment info taken'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom pricing/contact sales: grows with business needs — custom contracts/retention, SAML SSO, volume discounts available; no fixed price on the card'
 platforms: ["linux", "browser", "cloud"]
 languages: ["TypeScript"]
 software_status:
@@ -97,6 +107,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:hyperdx: pricing.tiers (source: https://www.hyperdx.io/pricing).'
+    source_url: https://www.hyperdx.io/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact HyperDX Cloud plan prices and the final HyperDX-to-ClickStack product boundary are not pinned in this partially verified entry."
   - "Latest stable HyperDX release number is not pinned here; check hyperdxio/hyperdx releases before pinning."

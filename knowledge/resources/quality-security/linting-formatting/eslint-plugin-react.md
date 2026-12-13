@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.37.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.37.5", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.37.5", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-01-29"}, {major: "2", status: "unknown", released_at: "2015-03-29"}, {major: "3", status: "unknown", released_at: "2015-07-21"}, {major: "4", status: "unknown", released_at: "2016-02-19"}, {major: "5", status: "unknown", released_at: "2016-04-17"}, {major: "6", status: "unknown", released_at: "2016-08-01"}, {major: "7", status: "current", released_at: "2017-05-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React specific linting rules for ESLint."
@@ -65,6 +65,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:semver for tech:eslint-plugin-react: npm registry dependencies of eslint-plugin-react@7.37.5: semver ^6.3.1 (source: https://registry.npmjs.org/eslint-plugin-react).'
     source_url: https://registry.npmjs.org/eslint-plugin-react
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-react: versions.tracked_majors (source: https://github.com/jsx-eslint/eslint-plugin-react/releases).'
+    source_url: https://github.com/jsx-eslint/eslint-plugin-react/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

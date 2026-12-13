@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.2.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.2.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2023-01-11"}, {major: "2", status: "unknown", released_at: "2023-12-13"}, {major: "3", status: "current", released_at: "2024-04-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Security rules for eslint."
@@ -45,6 +45,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-security: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/eslint-community/eslint-plugin-security).'
     source_url: https://github.com/eslint-community/eslint-plugin-security
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-security: versions.tracked_majors (source: https://github.com/eslint-community/eslint-plugin-security/releases).'
+    source_url: https://github.com/eslint-community/eslint-plugin-security/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

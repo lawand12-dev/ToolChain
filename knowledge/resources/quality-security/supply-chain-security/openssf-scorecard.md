@@ -112,11 +112,11 @@ evidence:
     version_scope: null
     observed_at: "2026-12-11"
   - id: ev-003
-    claim: "GitHub latest release confirms ossf/scorecard latest stable version 5.7.0 (accessed 2026-12-12)."
+    claim: "Official ossf/scorecard GitHub releases page lists \"v5.7.0 Latest\" (released 2026-11-19), confirming latest stable version 5.7.0."
     source_url: https://github.com/ossf/scorecard/releases/tag/v5.7.0
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: "5.7.0"
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-004
     claim: 'Staging draft evidence: relationship works_with tech:github-actions for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
     source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
@@ -148,9 +148,9 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:openssf-scorecard: versions.tracked_majors (source: https://github.com/ossf/scorecard/releases).'
+    claim: "Official ossf/scorecard GitHub release v5.0.0 published 2024-07-19 confirms tracked major 5 released_at 2024-07-19 (majors 1-4 not asserted)."
     source_url: https://github.com/ossf/scorecard/releases
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "11.3.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-02-28"
+    - major: '9'
+      status: unknown
+      released_at: "2024-11-13"
+    - major: '10'
+      status: unknown
+      released_at: "2025-01-16"
+    - major: '11'
+      status: current
+      released_at: "2026-04-21"
 fit:
   use_when:
     - statement: "A team wants PR-level coverage diffs, per-flag/component coverage, and historical trends without operating a coverage server."
@@ -96,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "11.3.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:codecov: versions.tracked_majors (source: https://github.com/codecov/codecov-cli/releases).'
+    source_url: https://github.com/codecov/codecov-cli/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Codecov CLI version was not pinned in this entry; check GitHub releases before pinning."
   - "Current free-tier limits and self-hosted availability were not pinned here; confirm on codecov.io pricing/docs."

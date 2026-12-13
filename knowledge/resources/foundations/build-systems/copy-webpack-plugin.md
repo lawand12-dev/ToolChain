@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 14.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "14.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "14.0.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2016-10-23"}, {major: "2", status: "unknown", released_at: "2016-10-23"}, {major: "3", status: "unknown", released_at: "2016-10-23"}, {major: "4", status: "unknown", released_at: "2016-10-23"}, {major: "5", status: "unknown", released_at: "2019-02-20"}, {major: "6", status: "unknown", released_at: "2020-05-15"}, {major: "7", status: "unknown", released_at: "2020-12-10"}, {major: "8", status: "unknown", released_at: "2021-03-04"}, {major: "9", status: "unknown", released_at: "2021-05-21"}, {major: "10", status: "unknown", released_at: "2021-11-17"}, {major: "11", status: "unknown", released_at: "2022-05-17"}, {major: "12", status: "unknown", released_at: "2024-01-10"}, {major: "13", status: "unknown", released_at: "2025-02-27"}, {major: "14", status: "current", released_at: "2026-03-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Copy files && directories with webpack."
@@ -65,6 +65,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:serialize-javascript for tech:copy-webpack-plugin: npm registry dependencies of copy-webpack-plugin@14.0.0: serialize-javascript ^7.0.3 (source: https://registry.npmjs.org/copy-webpack-plugin).'
     source_url: https://registry.npmjs.org/copy-webpack-plugin
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:copy-webpack-plugin: versions.tracked_majors (source: https://github.com/webpack/copy-webpack-plugin/releases).'
+    source_url: https://github.com/webpack/copy-webpack-plugin/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

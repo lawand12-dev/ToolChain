@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.1.146"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2026-07-24"
 fit:
   use_when:
     - statement: "A team wants dependency supply-chain scanning (malware signals, typosquats, install-script risks) in local workflows and CI gates."
@@ -105,6 +108,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:socket: links.documentation (source: https://github.com/SocketDev/socket-cli).'
     source_url: https://github.com/SocketDev/socket-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:socket: versions.tracked_majors (source: https://github.com/SocketDev/socket-cli/releases).'
+    source_url: https://github.com/SocketDev/socket-cli/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

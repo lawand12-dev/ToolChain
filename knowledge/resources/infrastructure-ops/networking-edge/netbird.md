@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.85.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-05-19"
 fit:
   use_when:
     - statement: "You want a WireGuard mesh VPN across devices/sites with central policies and agents, self-hosted or via managed cloud, without hand-rolled WireGuard key exchange."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.85.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:netbird: versions.tracked_majors (source: https://github.com/netbirdio/netbird/releases).'
+    source_url: https://github.com/netbirdio/netbird/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable NetBird release number is not pinned here; check netbirdio/netbird releases before pinning agents/servers."
 spec:

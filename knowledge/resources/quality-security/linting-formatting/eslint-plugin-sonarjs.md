@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.2.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.2.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.2.3", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2017-06-28"}, {major: "4", status: "unknown", released_at: "2017-12-18"}, {major: "5", status: "unknown", released_at: "2018-10-04"}, {major: "6", status: "unknown", released_at: "2019-11-15"}, {major: "7", status: "unknown", released_at: "2020-12-04"}, {major: "8", status: "unknown", released_at: "2021-06-07"}, {major: "9", status: "unknown", released_at: "2022-03-08"}, {major: "10", status: "unknown", released_at: "2023-02-10"}, {major: "11", status: "unknown", released_at: "2025-07-07"}, {major: "12", status: "unknown", released_at: "2026-02-20"}, {major: "13", status: "unknown", released_at: "2026-06-19"}, {major: "14", status: "current", released_at: "2026-09-25"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: SonarJS rules for ESLint."
@@ -75,6 +75,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:yaml for tech:eslint-plugin-sonarjs: npm registry dependencies of eslint-plugin-sonarjs@4.2.3: yaml ^2.9.1 (source: https://registry.npmjs.org/eslint-plugin-sonarjs).'
     source_url: https://registry.npmjs.org/eslint-plugin-sonarjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-sonarjs: versions.tracked_majors (source: https://github.com/SonarSource/SonarJS/releases).'
+    source_url: https://github.com/SonarSource/SonarJS/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

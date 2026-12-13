@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.29.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.29.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.29.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2022-03-31"}, {major: "2", status: "current", released_at: "2023-10-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Zero-config rollup bundler."
@@ -105,6 +105,12 @@ evidence:
   - id: ev-009
     claim: 'Staging draft evidence: relationship requires tech:yaml for tech:pkgroll: npm registry dependencies of pkgroll@2.29.1: yaml ^2.9.0 (source: https://registry.npmjs.org/pkgroll).'
     source_url: https://registry.npmjs.org/pkgroll
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: registry draft applied to tech:pkgroll: versions.tracked_majors (source: https://github.com/privatenumber/pkgroll/releases).'
+    source_url: https://github.com/privatenumber/pkgroll/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

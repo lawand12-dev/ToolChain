@@ -41,7 +41,16 @@ versions:
   scheme: semver
   latest_stable: "2.32.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-06-28"
+    - major: '1'
+      status: unknown
+      released_at: "2018-10-30"
+    - major: '2'
+      status: current
+      released_at: "2020-12-21"
 fit:
   use_when:
     - {statement: "Time-series data grows large in PostgreSQL and needs partitioning by time with compression.", evidence_ids: ["ev-002"]}
@@ -67,6 +76,12 @@ evidence:
   - {id: ev-002, claim: "Official Timescale documentation describes hypertables, compression, continuous aggregates, and retention policies.", source_url: "https://docs.timescale.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms timescale/timescaledb latest stable version 2.32.3 (accessed 2026-12-12).","source_url":"https://github.com/timescale/timescaledb/releases/tag/2.32.3","source_tier":"tier2_registry_advisory","version_scope":"2.32.3","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/timescale/timescaledb/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:timescaledb: versions.tracked_majors (source: https://github.com/timescale/timescaledb/releases).'
+    source_url: https://github.com/timescale/timescaledb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact TimescaleDB licensing boundaries between community and enterprise features were not verified in this record."

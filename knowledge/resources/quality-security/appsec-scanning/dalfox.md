@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "3.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2020-05-03"
+    - major: '2'
+      status: current
+      released_at: "2020-08-09"
+    - major: '3'
+      status: unknown
+      released_at: "2026-05-25"
 fit:
   use_when:
     - statement: "Authorised DAST/XSS testing of staging web apps where reflected parameter handling needs systematic payload testing."
@@ -59,6 +68,12 @@ evidence:
   - {"id": "ev-001", "claim": "Dalfox is released on GitHub under the MIT license.", "source_url": "https://github.com/hahwul/dalfox", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Dalfox documentation/repository describes XSS scanning modes, parameters analysis, and usage.", "source_url": "https://github.com/hahwul/dalfox", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms hahwul/dalfox latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://github.com/hahwul/dalfox/releases/tag/v3.3.0","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dalfox: versions.tracked_majors (source: https://github.com/hahwul/dalfox/releases).'
+    source_url: https://github.com/hahwul/dalfox/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Dalfox version was not pinned in this entry; check GitHub releases before pinning."
   - "Payload sets, DOM-XSS coverage, and flags vary by major; verify modes for the pinned version."

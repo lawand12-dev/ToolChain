@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.14.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-02-23"
 fit:
   use_when:
     - statement: "You need one self-hosted chat workspace over local (Ollama) and cloud models, with RAG, tools, skills, and Python functions."
@@ -93,6 +96,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.14.0"
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:open-webui: versions.tracked_majors (source: https://github.com/open-webui/open-webui/releases).'
+    source_url: https://github.com/open-webui/open-webui/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "No single SPDX identifier is recorded: LICENSE_History/prior-license files and the clause-4 branding condition mean the current LICENSE is custom."
   - "Enterprise/sovereign pricing was not pinned here; the free tier is the self-hosted install."

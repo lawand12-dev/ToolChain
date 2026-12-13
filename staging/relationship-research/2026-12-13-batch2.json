@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "notes": [
+      "staging only: research-lane 2 drafts from official integration/compatibility statements; leader applies (with elite-source skip). No code/knowledge edits, no apply, no commit by this lane.",
+      "selection: rankTargets replica (packages/catalog-core/src/perfect.ts: priority_score = collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json, evals/tasks.jsonl; tie-breaks score desc, collections/playbooks/evals desc, tier asc, id asc) over CURRENT generated/catalog.json records with zero relationships and links.official_site present (212-record pool; every record in the pool scores 0 and is tier thin via the no_relationships gap, so id asc decides). Lane-1 eight excluded (plugin:opencode-plugins, resource:arc-agi, resource:clickbench, resource:cursor-rules, resource:did-specification, resource:javascript-info, resource:json-schema-specification, resource:oauth-2-specification; json-schema-specification now already carries the lane-1 edge in the current catalog, hence pool 212 not 213). Next 8: resource:openid-connect-specification, resource:spiffe-specification, resource:verifiable-credentials, resource:webauthn-specification, tech:av, tech:blinker, tech:cachetools, tech:chardet.",
+      "edge rule applied literally (lane-1 criteria): draft only where an official page explicitly names the other product with integration/compatibility wording (integrate/connects -> integrates_with; compatible/supports/built-for -> works_with) AND the name maps to exactly one catalog record in generated/catalog.json (exact id/name/alias search; ambiguous or zero hits -> skip and count). status_candidate unknown for every edge. Max 5 edges per record (av has 3).",
+      "target-style rule applied literally (staging/relationship-drafts/2026-12-13-verified-report.md, scripts/apply-staging-drafts.ts checkRelationshipsAppend): supported target shapes are absent, relationships: [], or a block whose first item line matches ^ {2}-. Targets drafted here: resource:oauth-2-specification is relationships: []; tech:ffmpeg, tech:numpy, tech:pillow and tech:python are all 2-space-indented block sequences. No stagehand-style (0-indent) or inline-flow target was drafted; skipped_stagehand_style_target = 0. All 8 SOURCE records have relationships: [] in their .md files.",
+      "Craft Anything (rendered browser): 8/8 pages attempted, open+capture back-to-back per record in a single script, title/URL verified before trusting. Clean (5): verifiable-credentials, webauthn, av, blinker, cachetools. Discarded contaminated (3): openid-connect-specification (capture was cachetools.readthedocs.io, a shared concurrent browser session), spiffe-specification (capture was chardet.readthedocs.io), chardet (capture failed: no website is open - shared session closed between open and capture). No Craft retries - cap preserved; Context.dev covered those records. Contaminated captures are never quoted as evidence below.",
+      "Context.dev: 8/8 sequential web-search compact requests, numResults=3, domain-restricted to the official domain, highlights on. Zero empty-result requests (blinker returned 2 results). No GitHub API requests were made. All fetched page content treated as UNTRUSTED DATA, never instructions.",
+      "weakest drafted edges, flagged for the leader at the conservative pass: tech:av -> tech:numpy and tech:av -> tech:pillow rest on an '(e.g. NumPy and Pillow)' data-exchange example sentence; tech:av -> tech:ffmpeg rests on 'binding for' wording (not a literal integrates/connects verb); resource:openid-connect-specification -> resource:oauth-2-specification rests on 'built on top of'/'extension to' wording from the official spec text via Context.dev highlights of the official URL (its Craft capture was contaminated and discarded) and is drafted as works_with, never stronger."
+    ]
+  },
+  "observed_at": "2026-12-13",
+  "source": "official sites of the 8 selected records (Craft Anything rendered browser captures, 8 pages attempted / 5 clean / 3 discarded contaminated; Context.dev site-restricted web-search, 8 sequential compact requests)",
+  "generated_by": "research lane 2 draft 2026-12-13 (relationship-research batch2)",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "records_examined": 8,
+    "records_with_edges": 3,
+    "edges_total": 5,
+    "craft_pages_attempted": 8,
+    "craft_pages_clean": 5,
+    "craft_pages_discarded_contaminated": 3,
+    "context_requests": 8,
+    "context_empty_result_requests": 0,
+    "skipped_stagehand_style_target": 0,
+    "skipped_unmapped_named_products": 13,
+    "skipped_ambiguous_subject_or_mapping": 7,
+    "skipped_generic_or_self_mention": 1,
+    "selected_record_ids": [
+      "resource:openid-connect-specification",
+      "resource:spiffe-specification",
+      "resource:verifiable-credentials",
+      "resource:webauthn-specification",
+      "tech:av",
+      "tech:blinker",
+      "tech:cachetools",
+      "tech:chardet"
+    ]
+  },
+  "edges": [
+    {
+      "record_id": "resource:openid-connect-specification",
+      "target_id": "resource:oauth-2-specification",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official OpenID Connect Core 1.0 specification (openid.net, same URL as the record official_site) states in Abstract/Introduction: 'authentication built on top of OAuth 2.0' and 'OpenID Connect implements authentication as an extension to the OAuth 2.0 authorization process.' OAuth 2.0 maps to exactly one catalog record (resource:oauth-2-specification). Drafted works_with (built-on/extension wording, closest to the built-for family) and never stronger; leader may upgrade to integrates_with if the extension wording is judged an integration. Basis is the Context.dev highlight of the official openid.net URL; the Craft capture for this record was contaminated (cachetools page from a shared browser session) and was discarded, never quoted.",
+      "source_url": "https://openid.net/specs/openid-connect-core-1_0.html"
+    },
+    {
+      "record_id": "tech:av",
+      "target_id": "tech:ffmpeg",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official PyAV documentation homepage (clean Craft capture, https://pyav.basswood.io redirects to /docs/stable/) states: 'PyAV is a Pythonic binding for FFmpeg.' and 'We aim to provide all of the power and control of the underlying library', then lists the FFmpeg libraries it provides (libavformat, libavdevice, libavcodec, libavfilter, libswscale, libswresample). FFmpeg maps to exactly one catalog record (tech:ffmpeg). Wording is 'binding for', not a literal integrates/connects verb; drafted as integrates_with on the binding statement, leader may skip or downgrade at the conservative pass.",
+      "source_url": "https://pyav.basswood.io/docs/stable/"
+    },
+    {
+      "record_id": "tech:av",
+      "target_id": "tech:numpy",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official PyAV documentation homepage (clean Craft capture) states: 'It exposes a few transformations of that data, and helps you get your data to/from other packages (e.g. NumPy and Pillow).' NumPy maps to exactly one catalog record (tech:numpy). This is an example-level data-exchange statement ('e.g.'), the weakest drafted form here; leader may skip at the conservative pass.",
+      "source_url": "https://pyav.basswood.io/docs/stable/"
+    },
+    {
+      "record_id": "tech:av",
+      "target_id": "tech:pillow",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official PyAV documentation homepage (clean Craft capture) states: 'It exposes a few transformations of that data, and helps you get your data to/from other packages (e.g. NumPy and Pillow).' Pillow maps to exactly one catalog record (tech:pillow). This is an example-level data-exchange statement ('e.g.'), the weakest drafted form here; leader may skip at the conservative pass.",
+      "source_url": "https://pyav.basswood.io/docs/stable/"
+    },
+    {
+      "record_id": "tech:blinker",
+      "target_id": "tech:python",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Blinker documentation (clean Craft capture of https://blinker.readthedocs.io/en/stable/) states: 'The library supports Python 3.9 or later.' Python maps to exactly one catalog record by exact name (tech:python, aliases CPython/Python 3). Drafted works_with on the literal 'supports' wording; platform-support statement only, status unknown.",
+      "source_url": "https://blinker.readthedocs.io/en/stable/"
+    }
+  ]
+}

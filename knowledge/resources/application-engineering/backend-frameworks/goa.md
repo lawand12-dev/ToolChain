@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "3.37.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2022-10-11"
 fit:
   use_when:
     - {statement: "You build Go APIs design-first and want generated HTTP/gRPC servers, clients, and OpenAPI from one declarative design.", evidence_ids: ["ev-002"]}
@@ -59,6 +62,12 @@ evidence:
   - {id: "ev-001", claim: "Goa is distributed under the MIT License in the goadesign/goa repository on GitHub.", source_url: "https://github.com/goadesign/goa", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Goa documentation describes a design-first framework generating HTTP and gRPC servers and clients plus OpenAPI specifications from a Go DSL design.", source_url: "https://goa.design/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms goadesign/goa latest stable version 3.37.0 (accessed 2026-12-12).","source_url":"https://github.com/goadesign/goa/releases/tag/v3.37.0","source_tier":"tier2_registry_advisory","version_scope":"3.37.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:goa: versions.tracked_majors (source: https://github.com/goadesign/goa/releases).'
+    source_url: https://github.com/goadesign/goa/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable goa.design patch version was not verified in this revision; check official Goa releases."
   - "Exact generated transport and plugin set for the current release was not pinned in this revision."

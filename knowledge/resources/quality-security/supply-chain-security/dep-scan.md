@@ -45,7 +45,25 @@ versions:
   scheme: "semver"
   latest_stable: "6.3.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2020-10-04"
+    - major: '2'
+      status: unknown
+      released_at: "2021-05-24"
+    - major: '3'
+      status: unknown
+      released_at: "2022-11-17"
+    - major: '4'
+      status: unknown
+      released_at: "2023-03-01"
+    - major: '5'
+      status: unknown
+      released_at: "2023-12-04"
+    - major: '6'
+      status: current
+      released_at: "2025-12-12"
 fit:
   use_when:
     - statement: "CI/release pipelines needing OSS dependency + image + SBOM scanning without a hosted service."
@@ -96,6 +114,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "6.3.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dep-scan: versions.tracked_majors (source: https://github.com/owasp-dep-scan/dep-scan/releases).'
+    source_url: https://github.com/owasp-dep-scan/dep-scan/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable dep-scan version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

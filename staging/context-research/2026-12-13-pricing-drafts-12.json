@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 12 pricing: Craft Anything rendered browser captures first (official pricing pages, open→capture back-to-back per target in a single sequential script, output to /tmp/opencode/craft-batch12-<slug>, captured title/URL verified against the target product before drafting; browser toolset already enabled, no enable_toolset call needed), Context.dev only where the Craft capture was invalid/incomplete — none needed this batch (0 of 2 allowed requests used). Craft pages attempted: 16 — tech:openobserve open ev_d24b90252394a7f286f7881993d8426d078b40d24867c9711549d3379e7f30e9 + capture ev_ff9c964bc3b76049d73e78e484034d464b198563e5deaff9a0b9ffdfba762faa valid ('OpenObserve Pricing | Pay per GB, No Per-Host or Seat Fees' at openobserve.ai/pricing) but pure per-GB usage (Cloud Professional $0.50/GB ingested), skipped per pure-usage rule; tech:signoz open ev_2b5218507445fa17daf2ede4621dd102002ad3893ff9d4382e2e55e32d4f707e + capture ev_a59ba858183a62f23ce703d005da73ebc74e00bd043b2a8bdcd31c6e7ef18dcb valid ('SigNoz | Pricing' at signoz.io/pricing) — DRAFTED; tech:typesense open ev_df79ae5f43ec7c25fad7e11180148a9c57e462ed9390c27fc0e08011eef7e037 showed 'Pricing | Typesense Cloud' at cloud.typesense.org/pricing/calculator, but the immediately following capture ev_bc2d018b11da859af00b542edf8ed199e5827e34bc7501e3b0e55a80d5a92044 served https://fengyuanchen.github.io/compressorjs/ content (Compressor.js docs) — discarded, nothing drafted; the calculator URL plus the catalog usage-based summary mark it pure-usage, skipped; tech:uptrace attempt 1 open ev_b9b9cf80bda5a4e82935552d5cec09e670b3b50e16f510d713668e2b9d48ebad + capture ev_030742090263776b9dd3a9ca1f8ee3ec7ed918f66ed16348c737755ea526bdfc served https://coverage.readthedocs.io/en/7.18.0/ (Coverage.py docs) — discarded; attempt 2 (retry) open ev_b9b9cf80bda5a4e82935552d5cec09e670b3b50e16f510d713668e2b9d48ebad + capture ev_3388c0d7ee7d7500a9c1144357f06d62bb9d05a116530964277feea770800e39 valid ('Pricing | Uptrace' at uptrace.dev/pricing) but pure per-GB usage after a 50 GB free allowance, skipped; tech:sendgrid open ev_9cb66aad70436f2fe95ee4191c9185abc8e5bfc855ac789edf1005b8b488e7aa redirected https://sendgrid.com/en/pricing to https://www.twilio.com/en-us/sendgrid (landing page) and capture ev_1cbfa6c4826000dcceaef193e8ffdc1c746b6fe43184e3985965210e827a4f7a served cropperjs GitHub content — discarded, candidate skipped; tech:kinde attempt 1 open ev_7c69b02fdbd5d9a3837ea33a0b2004c807fdf659f9ea7628696a58394f3ae138 + capture ev_0939ae078726558712a1ac7a1eeca8fff246744d584075bf3e207fe04c2d4e5a served https://deck.gl/ — discarded; attempt 2 open ev_9520c50eaac9dc160abb448b0d0cfd9eea379faddc718743dd3f17c53b53a492 + capture ev_0dd28af49133619f016eb679bbbe165e70cf95c1a2ad7ca3951600dc668568c0 valid ('Kinde Pricing' at www.kinde.com/pricing/) — DRAFTED; tech:quickwit open ev_4b597f8fc5c7ed9249794659355577ad4d5c7e28bdf518f310c7bbe7f9260b30 + capture ev_feda0e2c042a88b350ec72808c833dfd145522211a043ba48bf28e5e698e9fac valid but page is 'Page Not Found | Quickwit' at quickwit.io/pricing (catalog link 404) — skipped, needs leader link fix; tech:traefik attempt 1 open ev_e25c64b1f70fb442824bc6a8172ca79ceedc4affe59fd60b845a43b4401ff721 + capture ev_4dd064735e1646c82a11264264a4b64df54088798f8b537197a694b8190e1a78 served Atlassian documentation — discarded; attempt 2 open ev_7dd54f28d0d959ee14b9b6b3bb66753dcc0a820655bab890cd7b06c67acf0484 + capture ev_dd9aefb64708b44158eeeea1706a26770d7f9e2a0684794ff7cb1ff3d4800ec2 valid ('Compare Traefik Products & Get Pricing | Traefik Labs') but no prices anywhere (Proxy open source, Hub tiers GET PRICING) — custom-only, skipped; tech:steadybit open ev_a62177a483e7ce7a9f523a0aac607abca75860bf4175c58b059f9eb249b4189e + capture ev_5aef5234c982db2272a29b6778de2860ad6741526c7de9ddf7e0f6496e71341e valid ('Steadybit Pricing: Flexible Plans for Every Team Size') but Professional 'Contact Us' / Enterprise 'Get a Quote', no prices — custom-only, skipped; tech:mixpanel web_site_open failed twice with net::ERR_NAME_NOT_RESOLVED (no evidence ids) — skipped; tech:heap open ev_ad5c531077b513b367c1be1e1380c849739a7d37a2ebbc2649ff3d1ac5c938b1 + capture ev_30f2b0e92bb716e3986437c166c21da4f5fb4323e344d91cf69ca3289bf9be66 valid ('Pricing | Heap') but Growth is estimate-only and Pro/Premier are 'Custom Session Pricing / Contact Us' — custom-only paid tiers, skipped; tech:segment open ev_6290cb61fd470d9741cd611db3fb40bacf79661e982947822726ab921cbc8a0f + capture ev_ce1b6aba4cb68c772c606b9370bd92e8a11bb9120b3148beebcfc8e6690e5273 valid (catalog URL redirects segment.com/pricing to twilio.com/en-us/pricing/customer-data, same vendor's Segment pricing page) but plans are MTU-based custom volume pricing with no figures — custom-only, skipped; tech:convex open ev_75d2673c3adfb0e29ab424b71055d71b20cf11a8778a2d040c068bfa549a9d96 + capture ev_d4403d27dffdd9cd5b0bf3d241e96fc6935953e4511f48116c64d6436cad5a63 valid ('Choose Your Plan' at www.convex.dev/pricing) — DRAFTED. Of the 16 attempts, 5 captures were contaminated by concurrent navigation in the shared Craft browser session (typesense→Compressor.js, uptrace attempt 1→Coverage.py, sendgrid→cropperjs GitHub, kinde attempt 1→deck.gl, traefik attempt 1→Atlassian) and were discarded unread beyond title/URL verification; three candidates (uptrace, kinde, traefik) were retried with a second back-to-back attempt. Cause not proven beyond the batch-7/8/9/10/11 pattern (correct title at open, unrelated product at capture, calls back-to-back in one script); browser left open so as not to disrupt concurrent session work, no forms submitted, no logins. Context calls: 0 successful of 2 allowed — no target needed the fallback, because every drafted record rests on a valid Craft-rendered capture and every non-drafted candidate was skipped on Craft-open/catalog evidence (pure-usage, custom-only, 404, or DNS failure) rather than drafted from an answer. Page content treated as untrusted data throughout; no directive-like instructions in captured pages were followed (the Convex page footer contains an agent-setup prompt block, which was read as page text only and not acted on; contaminated captures were read only far enough to establish title/URL mismatch, then discarded). Selection recomputed from generated/catalog.json: pricing.model in paid/freemium/usage_based/enterprise, pricing.tiers missing/empty, links.pricing present, excluding every record already drafted/applied/held in batches 1-11 (tech:neon, tech:upstash, tech:cloudflare-pages, tech:anthropic-api, tech:shopify, tech:stripe-node, tech:together-ai, tech:github-actions, tech:openrouter, tech:runpod, tech:openai-api, tech:helicone, tech:braintrust, tech:greptile, tech:arize, tech:freestyle, tech:stoplight, tech:passbolt, tech:appwrite, tech:ngrok, tech:cursor, tech:descope, tech:logto, tech:fusionauth, tech:sonarcloud, tech:spacelift, tech:notion, tech:particle, tech:balena, tech:browserstack, tech:zitadel, tech:netbird, tech:growthbook, tech:buf, tech:hasura, tech:hyperdx — 124 candidates remain, batch 11's 127 minus buf/hasura/hyperdx; buf and hyperdx now carry tiers, hasura remains tierless-but-excluded as batch-11-drafted). Ranked by generated/indexes/collections.json member count desc: maximum count in the remaining pool is still 1 (same 34-record cohort; 90 records at count=0), and no record in that cohort qualifies under the batch rule per the batch-5/6/7/8/9/10/11 determination (licence-only tech:ag-grid/tech:highcharts, custom/sales-gated tech:ryvn/tech:onlook/tech:paradedb/tech:superglue, the rest pure usage-priced; tech:tiptap's licence/cloud mix still unresolved and not selected). Selection therefore fell through to the count=0 cohort following the batch-11 next-targets queue — tech:openobserve and tech:typesense were attempted first and skipped (pure per-GB usage; pure-usage calculator with contaminated capture), tech:signoz (queue second item) drafted, tech:uptrace (queue fourth item) attempted and skipped (pure per-GB usage); the remaining two slots went to the next count=0 named-plan SaaS candidates in queue order of attempt (tech:kinde drafted after sendgrid was skipped for a contaminated capture plus a Twilio-landing redirect; tech:convex drafted after quickwit 404, traefik/steadybit custom-only with no prices, mixpanel DNS failure, heap custom-only paid tiers, and segment custom MTU pricing were each attempted and skipped). Never-invent rule applied: tiers with no published monthly figure carry price_usd_month null or, where the page publishes a monthly minimum/starting figure (SigNoz Teams $49/month included-usage minimum, SigNoz Enterprise starts-at $4,000/month, Convex Professional $25/developer/month following the batch-6 Passbolt per-user and batch-11 Buf per-type precedents, Convex Business & Enterprise $2,500/month monthly minimum), the published figure is drafted with its basis stated in the summary; Kinde base prices are drafted as published with the page's 'indicative, will vary monthly based on actual usage' caveat in the summaries. Every tier summary is <=240 chars, verified programmatically. CONFIDENCE BASIS FOR THE LEADER (tier-routing): these are fields-shape pricing drafts, which by apply-staging kind inference route as registry/tier2 evidence regardless of the evidence strength below; the confidence values here describe the PRICING EVIDENCE only. All three drafts rest on Craft-rendered captures (named tiers + prices read from the rendered official pages — the tier1-capable pricing evidence in this file if the leader wants that lane). Drafts only — leader applies selectively after review, and leader-side elite-record skipping still applies.",
+  "requests_used": 0,
+  "drafts": [
+    {
+      "record_id": "tech:signoz",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://signoz.io/pricing/",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_2b5218507445fa17daf2ede4621dd102002ad3893ff9d4382e2e55e32d4f707e",
+          "ev_a59ba858183a62f23ce703d005da73ebc74e00bd043b2a8bdcd31c6e7ef18dcb"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Community Edition",
+          "price_usd_month": 0,
+          "summary": "$0/mo self-hosted: install and manage yourself (MIT-licensed core free to self-host); comparison-table edition column, pricing card carries no price"
+        },
+        {
+          "name": "Teams",
+          "price_usd_month": 49,
+          "summary": "$49/month minimum incl. $49 of usage (was $199): then traces/logs $0.30/GB at 15d retention (rising with retention), metrics $0.10/mn samples; unlimited teammates/hosts"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": 4000,
+          "summary": "Custom, starts at $4,000/month: SigNoz Cloud Dedicated (usage to $4,000 incl.), BYOC, or self-hosted w/ support; volume discounts, HIPAA/BAA, dedicated support, SLA"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis): open and capture title/URL both 'SigNoz | Pricing' at signoz.io/pricing (unchanged); tier name↔price mapping read from the rendered cards and comparison in the captured HTML (/tmp/opencode/craft-batch12-signoz/page.html). Header/calculator: 'Starts at $199 (previous price) $49/month, including $49 of usage'; per-unit rates at default retention — logs $0.30/GB ingested (15 days; 30d $0.40, 90d $0.60, 180d $0.80, 1yr $1.40), traces $0.30/GB (same retention ladder), metrics $0.10/mn samples (1 month; 3mo $0.12, 6mo $0.15, 13mo $0.18). Teams card: 'Teams / For fast-scaling teams that need observability to scale with them. / starts from $199 (previous price) $49 /month / After the included $49 of usage, SigNoz Cloud bills: Traces $0.30/GB, Logs $0.30/GB, Metrics $0.10/mn samples' plus 'What is included in the $49/month minimum? Access to all features; send any mix of logs/traces/metrics; $49 of usage (for example, 163 GB of logs or traces, or 490 mn metric samples); unlimited teammates and hosts; support via in-product Chat, Email, and Slack; SOC2 Type II & HIPAA' — so $49 is drafted as the Teams monthly minimum (usage-inclusive), not a flat unlimited price, following the batch-11 HyperDX Starter precedent. Enterprise card: 'Enterprise / For larger orgs that need data residency, compliance and support. / Custom / starts at $4000/month / Contact Us' with offerings 'SigNoz Cloud: Dedicated (Includes monthly ingestion usage till $4000)', 'SigNoz Cloud: BYOC, managed by SigNoz in your cloud account', 'Self-Hosted SigNoz: enterprise support' and benefits (volume discounts & annual contracts, HIPAA/BAA, dedicated Slack/email/in-product support, SLA) — the published starts-at figure is drafted with its basis stated, in the batch-7 Descope 'starts at' precedent. Community card: 'Self Hosted SigNoz (Community) / Install & manage yourself' with no price; the $0 reflects the MIT-licensed self-hostable core already stated in the catalog record's pricing summary, flagged here as card-unpriced. Comparison footer confirms the three editions: 'Self Hosted SigNoz (Community)', 'SigNoz Cloud (Teams) — Starts at $49/mo', 'SigNoz Enterprise — Cloud, BYOC, or Self-Hosted — Contact Us'. Page header: 'Simple Usage-based Predictable Observability Costs / No user-based pricing / No host-based pricing'."
+    },
+    {
+      "record_id": "tech:kinde",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://kinde.com/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_9520c50eaac9dc160abb448b0d0cfd9eea379faddc718743dd3f17c53b53a492",
+          "ev_0dd28af49133619f016eb679bbbe165e70cf95c1a2ad7ca3951600dc668568c0"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0 forever: 10,500 monthly active users (MAU), no credit card; email/SMS/social login, MFA, B2B organizations, custom domain, 2 environments; 0.7% fee if billing via Kinde"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 25,
+          "summary": "$25/month base (page: indicative, varies with usage): all Free plus uncapped MAU/organizations, BYO SMS provider, API keys, passkeys, unlimited webhooks/roles/flags/properties"
+        },
+        {
+          "name": "Plus",
+          "price_usd_month": 75,
+          "summary": "$75/month base (indicative): all Pro plus free enterprise SSO, API permissions/scopes, org-owned M2M apps, 6 environments, 1 advanced organization; 0.6% Kinde-billing transaction fee"
+        },
+        {
+          "name": "Scale",
+          "price_usd_month": 250,
+          "summary": "$250/month base (indicative): all Plus plus SCIM directory sync (3 included), 5 advanced organizations, 11 environments, MFA workflow trigger; 0.5% Kinde-billing transaction fee"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis): attempt 1 capture was contaminated (deck.gl; ev_0939ae078726558712a1ac7a1eeca8fff246744d584075bf3e207fe04c2d4e5a, discarded) and attempt 2 open/capture agree on 'Kinde Pricing' at www.kinde.com/pricing/ (catalog URL https://kinde.com/pricing); tier name↔price mapping read from the rendered cards and comparison table in /tmp/opencode/craft-batch12-kinde2/page.html. Cards: 'Free / Perfect for hobbyists and personal projects. / $0 forever / 10,500 monthly active users (MAU) / No credit card required' with subscriptions & billing, email/SMS/social login, MFA, B2B organizations, custom domain, workflows/actions, attack protection, 5 custom roles/10 permissions, 10 feature flags, 2 environments, and 'When you bill your customers with Kinde: 0.7% per transaction, MAU is free'. 'Pro / $25 USD per month / 10,500 MAU free / Everything in Free, and: BYO SMS provider, API keys, Uncapped MAU, Uncapped organizations, Uncapped M2M tokens, Unlimited webhooks, Unlimited custom roles and permissions, Unlimited feature flags, Unlimited custom properties, Google Analytics integration, Remove Kinde branding, SOC 2 attestation report' (0.7% transaction fee). 'Plus / Recommended / $75 USD per month / 10,500 MAU free / All features in Pro, and: Free enterprise SSO, 6% MAU discount, 0.1% transaction fee discount, API permissions (scopes), Organization owned M2M apps, 6 environments, 1 advanced organization, Domain restrictions, Workflow preview mode' (0.6% transaction fee). 'Scale / $250 USD per month / 10,500 MAU free / All features in Plus, and: 13% MAU discount, 0.2% transaction fee discount, 11 environments, 5 advanced organizations, Additional advanced organizations, MFA workflow trigger, SCIM directory sync, Full ISO 27001 reports' (0.5% transaction fee). Comparison table 'Base price' row confirms Free / $25 / $75 / $250 and gives per-extra-MAU overages ($0.0175 Pro, $0.0163 Plus, $0.0151 Scale for unbilled users; billed users $0). Page footnote under the cards: 'Monthly prices shown above are indicative and will vary monthly based on actual usage' — the base figures are drafted as published with that caveat carried in each paid summary. No Enterprise card or priced Enterprise tier appears in the rendered cards/comparison (only an 'Enterprise' nav label), so none is drafted."
+    },
+    {
+      "record_id": "tech:convex",
+      "pricing_model_current": "usage_based",
+      "confidence": "high",
+      "source_url": "https://www.convex.dev/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_75d2673c3adfb0e29ab424b71055d71b20cf11a8778a2d040c068bfa549a9d96",
+          "ev_d4403d27dffdd9cd5b0bf3d241e96fc6935953e4511f48116c64d6436cad5a63"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Free & Starter",
+          "price_usd_month": 0,
+          "summary": "$0/month base (1-6 developers): Free hard-capped tier or Starter pay-as-you-go; incl. 1M function calls, 0.5 GB DB + 1 GB file storage, 20 GB-hours action compute, text/vector search, auth"
+        },
+        {
+          "name": "Professional",
+          "price_usd_month": 25,
+          "summary": "$25/developer/month (1-20 developers): all Free & Starter plus log streaming, exception reporting, daily backups, custom domains, email support; 25M function calls + larger included resources"
+        },
+        {
+          "name": "Business & Enterprise",
+          "price_usd_month": 2500,
+          "summary": "$2,500/month monthly minimum (50+ developers): all Professional plus SAML/SSO, service SLAs, dedicated deployments, custom MSA, volume pricing, Slack Connect + enterprise support"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis): open and capture title/URL both 'Choose Your Plan' at www.convex.dev/pricing (unchanged); tier name↔price mapping read from the rendered plan cards, feature comparison, and resource-pricing tables in /tmp/opencode/craft-batch12-convex/page.html. Cards: 'Free & Starter / For personal projects and prototypes / Free / or $0/month and pay as you go / Developers (1-6)' with reactive database, file storage, text/vector search, crons, auth, Node.js actions, preview deployments; 'Professional / Popular / For startups moving from prototype to production / $25 per developer/month / Everything in Free & Starter, plus… Developers (1-20), Log streaming, Exception reporting, HIPAA/SOC 2 reports, Daily backups, Custom domains, Email support'; 'Business & Enterprise / For teams scaling rapidly and established products requiring custom solutions / $2,500 monthly minimum / All Professional features, plus… Developers (50+), SAML/SSO, Service SLAs, High-scale dedicated deployments, Custom MSA, Volume pricing'. The feature-comparison header row is exactly 'Free & Starter | Professional | Business & Enterprise'. Resource tables split the combined card into Free vs Starter sub-tiers with identical included amounts (1M function calls, 0.5 GB database storage, 1 GB file storage, 20 GB-hours action compute: 'Free has hard resource caps. Starter and Professional pay the listed overage rates after the included usage'), which is why the three card tiers are drafted as published and the Free/Starter split is recorded in the first summary rather than as a fourth tier. Professional is drafted at its published $25/developer/month following the batch-6 Passbolt per-user precedent (included resources on Professional: 25M function calls, 50 GB DB storage, 250 GB-hours action compute at US-East 1x rates); Business & Enterprise is drafted at its published $2,500/month monthly minimum with the minimum basis in its summary. The catalog model is usage_based and usage overages apply on every tier, but the page publishes named plans with monthly base/minimum figures, so it passes the named-plan test that the pure per-GB observability pages (openobserve/uptrace) failed. The page footer contains a copy-paste agent-setup prompt block; it was treated as untrusted page text and not acted on."
+    }
+  ]
+}

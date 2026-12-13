@@ -1,0 +1,2750 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/github-tracked4/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:standard-version",
+      "path": "developer-tools/terminal-shells/standard-version.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2020-05-06"
+            },
+            {
+              "major": "9",
+              "status": "current",
+              "released_at": "2020-08-15"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-008",
+        "source_url": "https://github.com/conventional-changelog/standard-version/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-008",
+          "source_url": "https://github.com/conventional-changelog/standard-version/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:starrocks",
+      "path": "data-systems/nosql-databases/starrocks.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2021-11-02"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2022-01-22"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2023-05-17"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2025-10-17"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/StarRocks/starrocks/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/StarRocks/starrocks/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:strongswan",
+      "path": "infrastructure-ops/networking-edge/strongswan.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2021-07-06"
+            },
+            {
+              "major": "6",
+              "status": "current",
+              "released_at": "2024-12-03"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/strongswan/strongswan/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/strongswan/strongswan/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:stryker-mutator-core",
+      "path": "quality-security/testing-frameworks/stryker-mutator-core.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2016-03-24"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-10-07"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2021-05-14"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2022-05-03"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2023-06-02"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2023-11-30"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2025-05-13"
+            },
+            {
+              "major": "10",
+              "status": "current",
+              "released_at": "2026-08-14"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-013",
+        "source_url": "https://github.com/stryker-mutator/stryker-js/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-013",
+          "source_url": "https://github.com/stryker-mutator/stryker-js/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:style-loader",
+      "path": "foundations/build-systems/style-loader.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2017-02-24"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2019-08-06"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-10-09"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2021-06-24"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2024-04-08"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/webpack-contrib/style-loader/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/webpack-contrib/style-loader/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:stylelint-config-standard",
+      "path": "quality-security/linting-formatting/stylelint-config-standard.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2016-01-11"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-01-20"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2016-01-22"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2016-01-27"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2016-03-07"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2016-04-07"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2016-04-19"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2016-05-07"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2016-05-19"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2016-06-13"
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2016-06-30"
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": "2016-07-13"
+            },
+            {
+              "major": "12",
+              "status": "unknown",
+              "released_at": "2016-08-02"
+            },
+            {
+              "major": "13",
+              "status": "unknown",
+              "released_at": "2016-08-28"
+            },
+            {
+              "major": "14",
+              "status": "unknown",
+              "released_at": "2016-10-22"
+            },
+            {
+              "major": "15",
+              "status": "unknown",
+              "released_at": "2016-11-19"
+            },
+            {
+              "major": "16",
+              "status": "unknown",
+              "released_at": "2017-02-02"
+            },
+            {
+              "major": "17",
+              "status": "unknown",
+              "released_at": "2017-07-16"
+            },
+            {
+              "major": "18",
+              "status": "unknown",
+              "released_at": "2017-11-26"
+            },
+            {
+              "major": "19",
+              "status": "unknown",
+              "released_at": "2019-09-15"
+            },
+            {
+              "major": "20",
+              "status": "unknown",
+              "released_at": "2020-02-09"
+            },
+            {
+              "major": "21",
+              "status": "unknown",
+              "released_at": "2021-03-06"
+            },
+            {
+              "major": "22",
+              "status": "unknown",
+              "released_at": "2021-04-24"
+            },
+            {
+              "major": "23",
+              "status": "unknown",
+              "released_at": "2021-10-21"
+            },
+            {
+              "major": "24",
+              "status": "unknown",
+              "released_at": "2021-11-14"
+            },
+            {
+              "major": "25",
+              "status": "unknown",
+              "released_at": "2022-02-08"
+            },
+            {
+              "major": "26",
+              "status": "unknown",
+              "released_at": "2022-06-08"
+            },
+            {
+              "major": "27",
+              "status": "unknown",
+              "released_at": "2022-08-11"
+            },
+            {
+              "major": "28",
+              "status": "unknown",
+              "released_at": "2022-08-21"
+            },
+            {
+              "major": "29",
+              "status": "unknown",
+              "released_at": "2022-10-15"
+            },
+            {
+              "major": "30",
+              "status": "unknown",
+              "released_at": "2023-02-09"
+            },
+            {
+              "major": "31",
+              "status": "unknown",
+              "released_at": "2023-03-16"
+            },
+            {
+              "major": "32",
+              "status": "unknown",
+              "released_at": "2023-04-01"
+            },
+            {
+              "major": "33",
+              "status": "unknown",
+              "released_at": "2023-04-16"
+            },
+            {
+              "major": "34",
+              "status": "unknown",
+              "released_at": "2023-07-04"
+            },
+            {
+              "major": "35",
+              "status": "unknown",
+              "released_at": "2023-12-08"
+            },
+            {
+              "major": "36",
+              "status": "unknown",
+              "released_at": "2023-12-25"
+            },
+            {
+              "major": "37",
+              "status": "unknown",
+              "released_at": "2025-01-12"
+            },
+            {
+              "major": "38",
+              "status": "unknown",
+              "released_at": "2025-04-06"
+            },
+            {
+              "major": "39",
+              "status": "unknown",
+              "released_at": "2025-07-29"
+            },
+            {
+              "major": "40",
+              "status": "unknown",
+              "released_at": "2026-01-15"
+            },
+            {
+              "major": "41",
+              "status": "current",
+              "released_at": "2026-11-03"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/stylelint/stylelint-config-standard/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/stylelint/stylelint-config-standard/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:stylus",
+      "path": "foundations/build-systems/stylus.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2019-08-19"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/stylus/stylus/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://github.com/stylus/stylus/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:surrealdb",
+      "path": "data-systems/graph-databases/surrealdb.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2023-09-13"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2024-09-17"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2026-02-17"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2026-11-03"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/surrealdb/surrealdb/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/surrealdb/surrealdb/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:syncpack",
+      "path": "foundations/monorepo-task-runners/syncpack.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2018-02-10"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2018-02-10"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2018-04-29"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2018-09-18"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2019-01-11"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2020-02-16"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2022-01-01"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2022-04-27"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2022-05-31"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2023-02-14"
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2023-05-28"
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": "2023-08-14"
+            },
+            {
+              "major": "12",
+              "status": "unknown",
+              "released_at": "2023-12-24"
+            },
+            {
+              "major": "13",
+              "status": "unknown",
+              "released_at": "2024-08-25"
+            },
+            {
+              "major": "14",
+              "status": "unknown",
+              "released_at": "2026-02-16"
+            },
+            {
+              "major": "15",
+              "status": "current",
+              "released_at": "2026-05-04"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/JamieMason/syncpack/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/JamieMason/syncpack/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tapable",
+      "path": "foundations/build-systems/tapable.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2018-11-27"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2018-09-12"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2020-09-17"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/webpack/tapable/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/webpack/tapable/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:terser-webpack-plugin",
+      "path": "foundations/build-systems/terser-webpack-plugin.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2018-08-02"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2019-09-05"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2020-05-01"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-08-04"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2020-10-14"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/webpack/minimizer-webpack-plugin/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://github.com/webpack/minimizer-webpack-plugin/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testcontainers",
+      "path": "quality-security/testing-frameworks/testcontainers.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-07-06"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2020-07-21"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-09-17"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2020-10-29"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2020-11-06"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2021-01-23"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2021-12-10"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2022-10-29"
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2023-08-03"
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": "2025-05-26"
+            },
+            {
+              "major": "12",
+              "status": "current",
+              "released_at": "2026-05-19"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-008",
+        "source_url": "https://github.com/testcontainers/testcontainers-node/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-008",
+          "source_url": "https://github.com/testcontainers/testcontainers-node/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testcontainers-postgresql",
+      "path": "quality-security/testing-frameworks/testcontainers-postgresql.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-07-06"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2020-07-21"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-09-17"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2020-10-29"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2020-11-06"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2021-01-23"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2021-12-10"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2022-10-29"
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2023-08-03"
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": "2025-05-26"
+            },
+            {
+              "major": "12",
+              "status": "current",
+              "released_at": "2026-05-19"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/testcontainers/testcontainers-node/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/testcontainers/testcontainers-node/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-angular",
+      "path": "quality-security/testing-frameworks/testing-library-angular.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2018-07-28"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2018-10-20"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2018-11-02"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2019-05-05"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2019-05-29"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2019-05-31"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2019-06-17"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2019-09-18"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2020-03-24"
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2020-06-28"
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": "2021-12-03"
+            },
+            {
+              "major": "12",
+              "status": "unknown",
+              "released_at": "2022-06-09"
+            },
+            {
+              "major": "13",
+              "status": "unknown",
+              "released_at": "2022-12-14"
+            },
+            {
+              "major": "14",
+              "status": "unknown",
+              "released_at": "2023-05-01"
+            },
+            {
+              "major": "15",
+              "status": "unknown",
+              "released_at": "2023-11-28"
+            },
+            {
+              "major": "16",
+              "status": "unknown",
+              "released_at": "2024-04-18"
+            },
+            {
+              "major": "17",
+              "status": "unknown",
+              "released_at": "2024-07-02"
+            },
+            {
+              "major": "18",
+              "status": "unknown",
+              "released_at": "2025-08-07"
+            },
+            {
+              "major": "19",
+              "status": "current",
+              "released_at": "2026-01-05"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/testing-library/angular-testing-library/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/testing-library/angular-testing-library/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-react",
+      "path": "quality-security/testing-frameworks/testing-library-react.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2018-03-19"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2018-03-19"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2018-04-06"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2018-05-06"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2018-06-19"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2018-08-09"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2019-02-24"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2019-04-25"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2019-05-30"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2019-08-09"
+            },
+            {
+              "major": "10",
+              "status": "unknown",
+              "released_at": "2020-03-12"
+            },
+            {
+              "major": "11",
+              "status": "unknown",
+              "released_at": "2020-09-02"
+            },
+            {
+              "major": "12",
+              "status": "unknown",
+              "released_at": "2021-06-23"
+            },
+            {
+              "major": "13",
+              "status": "unknown",
+              "released_at": "2022-03-31"
+            },
+            {
+              "major": "14",
+              "status": "unknown",
+              "released_at": "2023-02-16"
+            },
+            {
+              "major": "15",
+              "status": "unknown",
+              "released_at": "2024-04-10"
+            },
+            {
+              "major": "16",
+              "status": "current",
+              "released_at": "2024-06-03"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/testing-library/react-testing-library/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/testing-library/react-testing-library/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-svelte",
+      "path": "quality-security/testing-frameworks/testing-library-svelte.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2019-05-03"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2020-03-13"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2023-06-24"
+            },
+            {
+              "major": "5",
+              "status": "current",
+              "released_at": "2024-04-18"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/testing-library/svelte-testing-library/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/testing-library/svelte-testing-library/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-vue",
+      "path": "quality-security/testing-frameworks/testing-library-vue.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2018-12-07"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2019-06-01"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2019-08-13"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2019-08-19"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2019-10-09"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2020-03-13"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2020-10-31"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2023-03-11"
+            },
+            {
+              "major": "8",
+              "status": "current",
+              "released_at": "2023-10-31"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/testing-library/vue-testing-library/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/testing-library/vue-testing-library/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:textlint",
+      "path": "quality-security/linting-formatting/textlint.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "12",
+              "status": "unknown",
+              "released_at": "2021-05-24"
+            },
+            {
+              "major": "13",
+              "status": "unknown",
+              "released_at": "2023-01-27"
+            },
+            {
+              "major": "14",
+              "status": "unknown",
+              "released_at": "2024-02-03"
+            },
+            {
+              "major": "15",
+              "status": "unknown",
+              "released_at": "2025-06-22"
+            },
+            {
+              "major": "16",
+              "status": "current",
+              "released_at": "2026-11-15"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-008",
+        "source_url": "https://github.com/textlint/textlint/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-008",
+          "source_url": "https://github.com/textlint/textlint/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:timescaledb",
+      "path": "data-systems/nosql-databases/timescaledb.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2017-06-28"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2018-10-30"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2020-12-21"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/timescale/timescaledb/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/timescale/timescaledb/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tinyhttp-app",
+      "path": "application-engineering/backend-frameworks/tinyhttp-app.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-09-18"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2020-11-24"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/tinyhttp/tinyhttp/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/tinyhttp/tinyhttp/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ts-loader",
+      "path": "foundations/build-systems/ts-loader.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2015-01-21"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-11-01"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2017-01-21"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2017-10-16"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2018-02-25"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2018-09-03"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2019-05-06"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2020-04-15"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2020-07-08"
+            },
+            {
+              "major": "9",
+              "status": "current",
+              "released_at": "2021-04-18"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/TypeStrong/ts-loader/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://github.com/TypeStrong/ts-loader/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ts-node",
+      "path": "foundations/compilers-toolchains/ts-node.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2015-07-15"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-07-20"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2016-12-29"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2017-03-21"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2017-12-10"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2018-02-19"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2018-04-17"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2018-06-22"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2019-01-22"
+            },
+            {
+              "major": "9",
+              "status": "unknown",
+              "released_at": "2020-08-21"
+            },
+            {
+              "major": "10",
+              "status": "current",
+              "released_at": "2021-05-23"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/TypeStrong/ts-node/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://github.com/TypeStrong/ts-node/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ts-prune",
+      "path": "quality-security/static-analysis-typing/ts-prune.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2020-05-23"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/nadeesha/ts-prune/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://github.com/nadeesha/ts-prune/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tsup",
+      "path": "foundations/build-systems/tsup.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2020-05-10"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2020-07-10"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2020-07-20"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2021-02-17"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2021-09-15"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2022-05-25"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2023-06-16"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2023-11-19"
+            },
+            {
+              "major": "9",
+              "status": "current",
+              "released_at": "2026-10-14"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-012",
+        "source_url": "https://github.com/egoist/tsup/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-012",
+          "source_url": "https://github.com/egoist/tsup/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tsx",
+      "path": "foundations/runtimes/tsx.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2022-05-10"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2022-05-17"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2023-11-09"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/privatenumber/tsx/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/privatenumber/tsx/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:turso",
+      "path": "data-systems/relational-databases/turso.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2023-09-06"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/tursodatabase/libsql/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/tursodatabase/libsql/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:type-fest",
+      "path": "application-engineering/backend-frameworks/type-fest.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2019-03-13"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2021-03-22"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2021-08-06"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2022-09-21"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2023-07-16"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2025-09-13"
+            },
+            {
+              "major": "6",
+              "status": "current",
+              "released_at": "2026-11-16"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/sindresorhus/type-fest/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/sindresorhus/type-fest/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:types-express",
+      "path": "quality-security/static-analysis-typing/types-express.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2019-09-04"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:types-node",
+      "path": "quality-security/static-analysis-typing/types-node.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2019-09-04"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:types-react",
+      "path": "quality-security/static-analysis-typing/types-react.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2019-09-04"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:types-react-dom",
+      "path": "quality-security/static-analysis-typing/types-react-dom.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2019-09-04"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:typescript-eslint",
+      "path": "quality-security/linting-formatting/typescript-eslint.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2021-04-12"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2021-10-11"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2023-07-10"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2024-02-12"
+            },
+            {
+              "major": "8",
+              "status": "current",
+              "released_at": "2024-07-31"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-006",
+        "source_url": "https://github.com/typescript-eslint/typescript-eslint/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://github.com/typescript-eslint/typescript-eslint/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:typescript-eslint-eslint-plugin",
+      "path": "quality-security/linting-formatting/typescript-eslint-eslint-plugin.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2021-04-12"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2021-10-11"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2023-07-10"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2024-02-12"
+            },
+            {
+              "major": "8",
+              "status": "current",
+              "released_at": "2024-07-31"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/typescript-eslint/typescript-eslint/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/typescript-eslint/typescript-eslint/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:typescript-eslint-parser",
+      "path": "quality-security/linting-formatting/typescript-eslint-parser.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2021-04-12"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2021-10-11"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2023-07-10"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2024-02-12"
+            },
+            {
+              "major": "8",
+              "status": "current",
+              "released_at": "2024-07-31"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/typescript-eslint/typescript-eslint/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/typescript-eslint/typescript-eslint/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:unbuild",
+      "path": "foundations/build-systems/unbuild.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2023-03-31"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2023-08-22"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2024-12-13"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-012",
+        "source_url": "https://github.com/unjs/unbuild/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-012",
+          "source_url": "https://github.com/unjs/unbuild/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:unplugin",
+      "path": "foundations/build-systems/unplugin.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2024-12-05"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2026-01-22"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/unjs/unplugin/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/unjs/unplugin/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:uptrace",
+      "path": "infrastructure-ops/observability-telemetry/uptrace.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2021-12-25"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2022-09-06"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2025-07-24"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/uptrace/uptrace/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/uptrace/uptrace/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:v",
+      "path": "foundations/languages/v.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2019-06-29"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/vlang/v/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/vlang/v/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:valibot",
+      "path": "quality-security/static-analysis-typing/valibot.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2023-07-12"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2025-03-19"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/open-circle/valibot/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/open-circle/valibot/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vespa",
+      "path": "data-systems/vector-databases/vespa.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2022-03-28"
+            },
+            {
+              "major": "8",
+              "status": "current",
+              "released_at": "2022-06-22"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/vespa-engine/vespa/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/vespa-engine/vespa/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:victoriametrics",
+      "path": "infrastructure-ops/observability-telemetry/victoriametrics.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2024-01-30"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://github.com/VictoriaMetrics/VictoriaMetrics/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://github.com/VictoriaMetrics/VictoriaMetrics/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vite-node",
+      "path": "foundations/build-systems/vite-node.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2021-10-08"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2025-11-06"
+            },
+            {
+              "major": "6",
+              "status": "current",
+              "released_at": "2026-03-13"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-007",
+        "source_url": "https://github.com/antfu-collective/vite-node/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://github.com/antfu-collective/vite-node/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vite-plugin-pwa",
+      "path": "foundations/build-systems/vite-plugin-pwa.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-10-27"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2025-03-29"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2026-10-03"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/vite-pwa/vite-plugin-pwa/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/vite-pwa/vite-plugin-pwa/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vscode-vsce",
+      "path": "developer-tools/ides-editors/vscode-vsce.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2021-11-02"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2021-11-04"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2024-08-16"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2026-09-14"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-012",
+        "source_url": "https://github.com/Microsoft/vsce/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-012",
+          "source_url": "https://github.com/Microsoft/vsce/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wait-on",
+      "path": "developer-tools/terminal-shells/wait-on.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-11-09"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2016-11-09"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2018-09-02"
+            },
+            {
+              "major": "4",
+              "status": "unknown",
+              "released_at": "2020-01-18"
+            },
+            {
+              "major": "5",
+              "status": "unknown",
+              "released_at": "2020-05-05"
+            },
+            {
+              "major": "6",
+              "status": "unknown",
+              "released_at": "2021-06-26"
+            },
+            {
+              "major": "7",
+              "status": "unknown",
+              "released_at": "2022-12-19"
+            },
+            {
+              "major": "8",
+              "status": "unknown",
+              "released_at": "2024-08-20"
+            },
+            {
+              "major": "9",
+              "status": "current",
+              "released_at": "2025-09-16"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-008",
+        "source_url": "https://github.com/jeffbski/wait-on/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-008",
+          "source_url": "https://github.com/jeffbski/wait-on/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:watchpack",
+      "path": "foundations/build-systems/watchpack.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "versions.tracked_majors",
+          "before": [],
+          "draft_after": [
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2016-12-30"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2020-09-17"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://github.com/webpack/watchpack/releases",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://github.com/webpack/watchpack/releases",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 46,
+    "applied_records": 46,
+    "applied_fields": 46,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 46
+  }
+}

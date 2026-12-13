@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "5.12.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2024-12-19"
+    - major: '4'
+      status: unknown
+      released_at: "2024-08-13"
+    - major: '5'
+      status: current
+      released_at: "2024-08-13"
 fit:
   use_when:
     - {statement: "You want a developer-led PHP CMS with a polished control panel, Twig templates, and structured element content.", evidence_ids: ["ev-002"]}
@@ -58,6 +67,12 @@ evidence:
   - {id: "ev-001", claim: "Craft CMS source is publicly available in the craftcms/cms repository under commercial licence terms, so no SPDX identifier is claimed in this record.", source_url: "https://github.com/craftcms/cms", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Craft CMS documentation covers project configuration, elements, fields, Twig templates, the control panel, and deployment.", source_url: "https://craftcms.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms craftcms/cms latest stable version 5.12.6 (accessed 2026-12-12).","source_url":"https://github.com/craftcms/cms/releases/tag/5.12.6","source_tier":"tier2_registry_advisory","version_scope":"5.12.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:craft: versions.tracked_majors (source: https://github.com/craftcms/cms/releases).'
+    source_url: https://github.com/craftcms/cms/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Craft CMS releases."
   - "Current Craft CMS licence pricing and edition boundaries were not verified in this revision."

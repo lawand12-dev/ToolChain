@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.39.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.39.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "15.39.0", lts: null, tracked_majors: [{major: "9", status: "unknown", released_at: "2021-08-25"}, {major: "10", status: "unknown", released_at: "2021-12-16"}, {major: "11", status: "unknown", released_at: "2022-05-18"}, {major: "12", status: "unknown", released_at: "2023-05-09"}, {major: "13", status: "unknown", released_at: "2023-12-06"}, {major: "14", status: "unknown", released_at: "2025-03-27"}, {major: "15", status: "current", released_at: "2025-12-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Command-Line Interface for Firebase."
@@ -245,6 +245,12 @@ evidence:
   - id: ev-023
     claim: 'Staging draft evidence: relationship requires tech:libsodium-wrappers for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: libsodium-wrappers ^0.7.10 (source: https://registry.npmjs.org/firebase-tools).'
     source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: registry draft applied to tech:firebase-tools: versions.tracked_majors (source: https://github.com/firebase/firebase-tools/releases).'
+    source_url: https://github.com/firebase/firebase-tools/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

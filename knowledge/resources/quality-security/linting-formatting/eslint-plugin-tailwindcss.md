@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.4.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.4.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2021-03-26"}, {major: "2", status: "unknown", released_at: "2022-01-21"}, {major: "3", status: "unknown", released_at: "2021-12-27"}, {major: "4", status: "current", released_at: "2026-06-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Rules enforcing best practices while using Tailwind CSS."
@@ -65,6 +65,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:postcss-nested for tech:eslint-plugin-tailwindcss: npm registry dependencies of eslint-plugin-tailwindcss@4.4.0: postcss-nested ^7.0.2 (source: https://registry.npmjs.org/eslint-plugin-tailwindcss).'
     source_url: https://registry.npmjs.org/eslint-plugin-tailwindcss
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-tailwindcss: versions.tracked_majors (source: https://github.com/francoismassart/eslint-plugin-tailwindcss/releases).'
+    source_url: https://github.com/francoismassart/eslint-plugin-tailwindcss/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

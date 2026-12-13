@@ -20,6 +20,16 @@ pricing:
   summary: "Hosted Convex pricing is usage based; current plan limits, rates, and entitlements were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free & Starter
+      price_usd_month: 0
+      summary: '$0/month base (1-6 developers): Free hard-capped tier or Starter pay-as-you-go; incl. 1M function calls, 0.5 GB DB + 1 GB file storage, 20 GB-hours action compute, text/vector search, auth'
+    - name: Professional
+      price_usd_month: 25
+      summary: '$25/developer/month (1-20 developers): all Free & Starter plus log streaming, exception reporting, daily backups, custom domains, email support; 25M function calls + larger included resources'
+    - name: Business & Enterprise
+      price_usd_month: 2500
+      summary: '$2,500/month monthly minimum (50+ developers): all Professional plus SAML/SSO, service SLAs, dedicated deployments, custom MSA, volume pricing, Slack Connect + enterprise support'
 platforms: ["cloud", "browser"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -56,6 +66,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Convex presents Convex at convex.dev as its hosted reactive backend platform; the hosted service is proprietary, so no SPDX identifier is claimed in this record.", source_url: "https://www.convex.dev", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Convex documentation covers the database, schema and indexes, queries/mutations/actions, scheduling, auth, file storage, and deployment workflow.", source_url: "https://docs.convex.dev", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:convex: pricing.tiers (source: https://www.convex.dev/pricing).'
+    source_url: https://www.convex.dev/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact client/library latest patch version was not verified in this revision; check official Convex releases."
   - "Convex pricing per plan, usage limits, regions, and compliance certifications were not verified here."

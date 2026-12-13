@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.3.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.3.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.3.3", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2018-01-08"}, {major: "3", status: "current", released_at: "2018-06-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: CLI for webpack & friends."
@@ -65,6 +65,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:webpack-merge for tech:webpack-cli: npm registry dependencies of webpack-cli@7.3.3: webpack-merge ^6.0.1 (source: https://registry.npmjs.org/webpack-cli).'
     source_url: https://registry.npmjs.org/webpack-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:webpack-cli: versions.tracked_majors (source: https://github.com/webpack/webpack-cli/releases).'
+    source_url: https://github.com/webpack/webpack-cli/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

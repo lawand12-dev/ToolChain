@@ -41,7 +41,37 @@ versions:
   scheme: semver
   latest_stable: "10.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2014-05-06"
+    - major: '2'
+      status: unknown
+      released_at: "2014-08-18"
+    - major: '3'
+      status: unknown
+      released_at: "2018-10-07"
+    - major: '4'
+      status: unknown
+      released_at: "2019-11-19"
+    - major: '5'
+      status: unknown
+      released_at: "2020-06-17"
+    - major: '6'
+      status: unknown
+      released_at: "2021-05-10"
+    - major: '7'
+      status: unknown
+      released_at: "2023-02-03"
+    - major: '8'
+      status: unknown
+      released_at: "2024-05-29"
+    - major: '9'
+      status: unknown
+      released_at: "2025-07-11"
+    - major: '10'
+      status: current
+      released_at: "2026-08-06"
 fit:
   use_when:
     - {statement: "You need fast time-series ingestion and SQL analytics over large timestamped datasets.", evidence_ids: ["ev-002"]}
@@ -66,6 +96,12 @@ evidence:
   - {id: ev-001, claim: "QuestDB LICENSE.txt on GitHub is the Apache License 2.0 text, and QuestDB terms state open source is Apache-2.0.", source_url: "https://github.com/questdb/questdb/blob/master/LICENSE.txt", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official QuestDB documentation describes its columnar time-series engine, SQL, and ingestion protocols.", source_url: "https://questdb.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms questdb/questdb latest stable version 10.3.0 (accessed 2026-12-12).","source_url":"https://github.com/questdb/questdb/releases/tag/10.3.0","source_tier":"tier2_registry_advisory","version_scope":"10.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:questdb: versions.tracked_majors (source: https://github.com/questdb/questdb/releases).'
+    source_url: https://github.com/questdb/questdb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "QuestDB Cloud and Enterprise pricing and feature boundaries were not verified in this record."

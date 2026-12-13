@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "2.27.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2019-11-13"
 fit:
   use_when:
     - statement: "A GitHub-hosted codebase wants vulnerability queries (injection, XSS, path traversal) run as code scanning on pull requests."
@@ -89,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.27.6"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:codeql: versions.tracked_majors (source: https://github.com/github/codeql-cli-binaries/releases).'
+    source_url: https://github.com/github/codeql-cli-binaries/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact license terms for the CodeQL CLI bundle and permitted private/commercial use were not pinned in this entry; check GitHub licensing before local private-repo use."
   - "Exact latest stable CodeQL CLI bundle version was not pinned in this entry; bundles are released frequently and tied to query pack versions."

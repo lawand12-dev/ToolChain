@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.37.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2017-11-30"
 fit:
   use_when:
     - statement: "You run Kubernetes on Linux nodes (especially Fedora/RHEL-family node OSes) and need a CRI runtime that kubelet calls directly to run OCI containers per pod."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.37.5"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:crio: versions.tracked_majors (source: https://github.com/cri-o/cri-o/releases).'
+    source_url: https://github.com/cri-o/cri-o/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable CRI-O release and supported Kubernetes/distribution matrix are not pinned here; check cri-o/cri-o releases and official docs matching your node OS before upgrading."
 spec:

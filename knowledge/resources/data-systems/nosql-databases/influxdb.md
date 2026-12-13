@@ -42,7 +42,19 @@ versions:
   scheme: semver
   latest_stable: "3.12.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-01-31"
+    - major: '1'
+      status: unknown
+      released_at: "2016-11-21"
+    - major: '2'
+      status: current
+      released_at: "2020-11-10"
+    - major: '3'
+      status: unknown
+      released_at: "2025-04-16"
 fit:
   use_when:
     - {statement: "You ingest large volumes of timestamped metrics or telemetry and query time-windowed aggregates.", evidence_ids: ["ev-002"]}
@@ -66,6 +78,12 @@ evidence:
   - {id: ev-001, claim: "InfluxDB GitHub repository is the primary source for the InfluxData time-series database implementation.", source_url: "https://github.com/influxdata/influxdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official InfluxData documentation covers writing time-series data, buckets, tasks, and querying.", source_url: "https://docs.influxdata.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms influxdata/influxdb latest stable version 3.12.3 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/influxdata/influxdb/releases/tag/v3.12.3","source_tier":"tier2_registry_advisory","version_scope":"3.12.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:influxdb: versions.tracked_majors (source: https://github.com/influxdata/influxdb/releases).'
+    source_url: https://github.com/influxdata/influxdb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact licensing for the edition and version being deployed was not verified in this record."

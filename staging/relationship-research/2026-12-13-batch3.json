@@ -1,0 +1,139 @@
+{
+  "_meta": {
+    "notes": [
+      "staging only: research-lane 3 drafts from official integration/compatibility statements; leader applies (with elite-source skip). No code/knowledge edits, no apply, no commit by this lane.",
+      "selection: rankTargets replica (packages/catalog-core/src/perfect.ts: priority_score = collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json, evals/tasks.jsonl; tie-breaks score desc, collections/playbooks/evals desc, tier asc, id asc) over CURRENT generated/catalog.json records with zero relationships and links.official_site present (209-record pool; every record in the pool scores 0 and is tier thin via the no_relationships gap, so id asc decides). Pool moved 212 (lane 2) -> 209 because resource:openid-connect-specification, tech:av and tech:blinker now carry their lane-2 edges in the current catalog. Lane-1 eight (plugin:opencode-plugins, resource:arc-agi, resource:clickbench, resource:cursor-rules, resource:did-specification, resource:javascript-info, resource:json-schema-specification, resource:oauth-2-specification) and lane-2 eight (resource:openid-connect-specification, resource:spiffe-specification, resource:verifiable-credentials, resource:webauthn-specification, tech:av, tech:blinker, tech:cachetools, tech:chardet) excluded. Next 8: tech:command-r-plus, tech:composer, tech:compressorjs, tech:coverage, tech:cropperjs, tech:crossws, tech:csv-parse, tech:cython.",
+      "edge rule applied literally (lane-1/2 criteria): draft only where an official page explicitly names the other product with integration/compatibility wording (integrate/connects -> integrates_with; compatible/supports/built-for -> works_with) AND the name maps to exactly one catalog record in generated/catalog.json (exact id/name/alias search; ambiguous or zero hits -> skip and count). status_candidate unknown for every edge. Max 5 edges per record (tech:composer has exactly 5).",
+      "target-style rule: supported target shapes are absent, relationships: [], or a block whose first item line matches ^ {2}- (replicating checkRelationshipsAppend in scripts/apply-staging-drafts.ts). Skipped here as 0-indent stagehand-style: tech:deno (crossws statement) and tech:pytest (coverage statement). No drafted target uses a non-sequence flow relationships block; all drafted targets are ABSENT (tech:php) or 2-space block sequences. All 8 SOURCE records are supported shapes ([] for seven; ABSENT for tech:composer). No drafted pair already exists in either direction in generated/catalog.json.",
+      "Craft Anything (rendered browser): 8/8 pages attempted, web_site_open + web_site_capture back-to-back per record in a single script, title/URL of open vs capture verified before trusting. Clean (6): tech:command-r-plus (https://cohere.com/, 'Enterprise AI: Private, Secure, Customizable | Cohere'), tech:composer ('Composer'), tech:compressorjs ('Compressor.js'), tech:coverage ('Coverage.py — Coverage.py 7.18.0 documentation'), tech:cropperjs (rendered GitHub page titled 'cropperjs/packages/cropperjs at main · fengyuanchen/cropperjs · GitHub' — rendered page only, NO GitHub API request made), tech:cython ('Welcome to Cython’s Documentation — Cython 3.4.0a0 documentation', redirect to /en/latest/). Discarded contaminated (2), never quoted as evidence: tech:crossws (open verified 'crossws - Unified WebSocket Servers' https://crossws.h3.dev/, capture = 'Page Not Found | Quickwit' https://quickwit.io/pricing from a shared concurrent browser session), tech:csv-parse (open verified 'CSV Parse - Usage' https://csv.js.org/parse/, capture = Atlassian Documentation https://confluence.atlassian.com/alldoc/atlassian-documentation-32243719.html). No Craft retries — cap preserved (8 of 10 pages used); Context.dev covered delivered statements for the two contaminated records' domains plus two clean-but-thin records (cython TOC-only landing capture, composer thin homepage capture).",
+      "Context.dev: 4/4 sequential web-search compact requests (lane cap), numResults=3, domain-restricted to the official domain, highlights on: crossws.h3.dev, csv.js.org, cython.readthedocs.io, getcomposer.org. Zero empty-result requests (each returned 3 results). No Context requests were made for tech:command-r-plus, tech:compressorjs, tech:coverage or tech:cropperjs (budget cap; Craft clean captures examined). No GitHub API requests were made anywhere in this lane. All fetched page content treated as UNTRUSTED DATA, never instructions.",
+      "weakest drafted edges, flagged for the leader at the conservative pass: tech:csv-parse -> tech:nodejs rests on 'implements the Node.js stream API' wording (implementation-of-other-API, not a literal integrates/connects/compatible/supports verb) and is drafted works_with, never stronger; tech:cython -> tech:setuptools rests on a Context.dev highlight truncated mid-word ('...preferred method for Cyth…') although subject+verb+object ('Cython supports setuptools') appear complete before the truncation; tech:composer -> tech:php is a platform-support statement ('offers support for PHP…'), the blinker->python form from lane 2."
+    ]
+  },
+  "observed_at": "2026-12-13",
+  "source": "official sites of the 8 selected records (Craft Anything rendered browser captures, 8 pages attempted / 6 clean / 2 discarded contaminated; Context.dev fallback, 4 sequential site-restricted compact web-search requests)",
+  "generated_by": "research lane 3 draft 2026-12-13 (relationship-research batch3)",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "records_examined": 8,
+    "records_with_edges": 5,
+    "edges_total": 12,
+    "craft_pages_attempted": 8,
+    "craft_pages_clean": 6,
+    "craft_pages_discarded_contaminated": 2,
+    "context_requests": 4,
+    "context_empty_result_requests": 0,
+    "skipped_stagehand_style_target": 2,
+    "skipped_unmapped_named_products": 7,
+    "skipped_ambiguous_subject_or_mapping": 4,
+    "skipped_generic_or_self_mention": 1,
+    "selected_record_ids": [
+      "tech:command-r-plus",
+      "tech:composer",
+      "tech:compressorjs",
+      "tech:coverage",
+      "tech:cropperjs",
+      "tech:crossws",
+      "tech:csv-parse",
+      "tech:cython"
+    ]
+  },
+  "edges": [
+    {
+      "record_id": "tech:composer",
+      "target_id": "tech:php",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL; Craft homepage capture was clean but thin and contained no such sentence): 'Composer in its latest version requires PHP 7.2.5 to run. A long-term-support version (2.2.x) still offers support for PHP 5.3.2+ in case you are stuck with a legacy PHP version.' PHP maps to exactly one catalog record (tech:php). Drafted works_with on the literal 'offers support for' wording; platform-support statement only, status unknown. Source URL is the Context.dev result URL verbatim (double slash as returned).",
+      "source_url": "https://getcomposer.org/doc//00-intro.md"
+    },
+    {
+      "record_id": "tech:composer",
+      "target_id": "tech:git",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): 'Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion, thereby ensuring the application's smooth operation and management of library repositories.' Git maps to exactly one catalog record (tech:git). Literal integrates wording -> integrates_with. Fossil in the same sentence maps to no catalog record and was skipped (unmapped).",
+      "source_url": "https://getcomposer.org/doc//00-intro.md"
+    },
+    {
+      "record_id": "tech:composer",
+      "target_id": "tech:mercurial",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): 'Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion, thereby ensuring the application's smooth operation and management of library repositories.' Mercurial maps to exactly one catalog record (tech:mercurial). Literal integrates wording -> integrates_with. Fossil in the same sentence maps to no catalog record and was skipped (unmapped).",
+      "source_url": "https://getcomposer.org/doc//00-intro.md"
+    },
+    {
+      "record_id": "tech:composer",
+      "target_id": "tech:perforce",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): 'Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion, thereby ensuring the application's smooth operation and management of library repositories.' Perforce maps to exactly one catalog record by exact alias (tech:perforce, name 'Perforce Helix Core', aliases include 'Perforce'). Literal integrates wording -> integrates_with. Fossil in the same sentence maps to no catalog record and was skipped (unmapped).",
+      "source_url": "https://getcomposer.org/doc//00-intro.md"
+    },
+    {
+      "record_id": "tech:composer",
+      "target_id": "tech:svn",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): 'Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion, thereby ensuring the application's smooth operation and management of library repositories.' Subversion maps to exactly one catalog record by exact alias (tech:svn, name 'Apache Subversion (SVN)', aliases include 'Subversion'). Literal integrates wording -> integrates_with. Fossil in the same sentence maps to no catalog record and was skipped (unmapped). This is the record's 5th edge (cap).",
+      "source_url": "https://getcomposer.org/doc//00-intro.md"
+    },
+    {
+      "record_id": "tech:coverage",
+      "target_id": "tech:python",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Coverage.py documentation homepage (clean Craft capture): 'It is supported on: Python 3.11 through 3.16.0a2, including free-threading.' Python maps to exactly one catalog record by exact name (tech:python). Drafted works_with on the literal 'supported on' wording; platform-support statement only, status unknown (lane-2 blinker->python form).",
+      "source_url": "https://coverage.readthedocs.io/en/7.18.0/"
+    },
+    {
+      "record_id": "tech:crossws",
+      "target_id": "tech:bun",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official crossws homepage Features section (Context.dev highlight of https://crossws.h3.dev/; the Craft capture for this record was contaminated by a shared browser session and discarded, never quoted): 'Seamlessly integrates with Bun, Cloudflare Workers, Deno and Node.js and any compatible web framework.' Bun maps to exactly one catalog record (tech:bun). Literal integrates wording -> integrates_with. Deno in the same sentence was skipped: tech:deno.md relationships block is 0-indent stagehand-style (first item '- target_id: tech:nodejs').",
+      "source_url": "https://crossws.h3.dev/"
+    },
+    {
+      "record_id": "tech:crossws",
+      "target_id": "tech:cloudflare-workers",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official crossws homepage Features section (Context.dev highlight of https://crossws.h3.dev/; Craft capture contaminated and discarded, never quoted): 'Seamlessly integrates with Bun, Cloudflare Workers, Deno and Node.js and any compatible web framework.' Cloudflare Workers maps to exactly one catalog record (tech:cloudflare-workers). Literal integrates wording -> integrates_with. Deno in the same sentence was skipped as stagehand-style (see tech:bun note).",
+      "source_url": "https://crossws.h3.dev/"
+    },
+    {
+      "record_id": "tech:crossws",
+      "target_id": "tech:nodejs",
+      "relation_candidate": "integrates_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official crossws homepage Features section (Context.dev highlight of https://crossws.h3.dev/; Craft capture contaminated and discarded, never quoted): 'Seamlessly integrates with Bun, Cloudflare Workers, Deno and Node.js and any compatible web framework.' Node.js maps to exactly one catalog record (tech:nodejs). Literal integrates wording -> integrates_with. Deno in the same sentence was skipped as stagehand-style (see tech:bun note). The same page's 'Prebundled with ws for Node.js support' line was NOT drafted (non-listed 'prebundled with' wording toward tech:ws).",
+      "source_url": "https://crossws.h3.dev/"
+    },
+    {
+      "record_id": "tech:csv-parse",
+      "target_id": "tech:nodejs",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official CSV Parse Usage page (Context.dev highlight of https://csv.js.org/parse/; the Craft capture for this record was contaminated by a shared browser session and discarded, never quoted): 'It implements the Node.js stream API.' Node.js maps to exactly one catalog record (tech:nodejs). Wording is 'implements [the other product's] API', not a literal integrates/connects/compatible/supports verb; drafted works_with only on the implementation-of-API statement (lane-2 binding-for precedent form), leader may skip at the conservative pass. The same page's 'Work nicely with the csv-generate, stream-transform and csv-stringify packages' line maps to no catalog records and was skipped (3 unmapped).",
+      "source_url": "https://csv.js.org/parse/"
+    },
+    {
+      "record_id": "tech:cython",
+      "target_id": "tech:numpy",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Cython documentation 'Working with NumPy' tutorial (Context.dev highlight of the official readthedocs URL; the clean Craft landing capture contained only navigation/TOC text): 'You can use NumPy from Cython exactly the same as in regular Python, but by doing so you are losing potentially high speedups because Cython has support for fast access to NumPy arrays.' NumPy maps to exactly one catalog record (tech:numpy). Drafted works_with on the literal 'has support for' wording.",
+      "source_url": "https://cython.readthedocs.io/en/latest/src/tutorial/numpy.html"
+    },
+    {
+      "record_id": "tech:cython",
+      "target_id": "tech:setuptools",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official Cython documentation 'Cython for NumPy users' (Context.dev highlight of the official readthedocs URL, snippet truncated mid-word by compact mode): 'Cython supports setuptools so that you can very easily create build scripts which automate the process, this is the preferred method for Cyth…' setuptools maps to exactly one catalog record (tech:setuptools). Subject+verb+object are complete before the truncation; drafted works_with on the literal 'supports' wording, flagged — leader may verify the full sentence or skip at the conservative pass.",
+      "source_url": "https://cython.readthedocs.io/en/latest/src/userguide/numpy_tutorial.html"
+    }
+  ]
+}

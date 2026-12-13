@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Mender continues releases for its open-source client and hosted platform."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "5.2.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "5.2.0", "lts": null, "tracked_majors": [{major: "5", status: "current", released_at: "2026-05-12"}]}
 fit:
   use_when:
     - statement: "You ship embedded Linux devices that need signed OTA updates with staged rollout and automatic rollback on failure."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The mendersoftware/mender client repository LICENSE states the Mender client is distributed under the Apache License 2.0.", "source_url": "https://github.com/mendersoftware/mender", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Mender presents itself as an over-the-air update manager for embedded and IoT devices with staged deployments and rollback.", "source_url": "https://mender.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.2.0 confirmed via GitHub releases/latest redirects to tag 5.2.0 in official mendersoftware/mender repo. (accessed 2026-12-12).", "source_url": "https://github.com/mendersoftware/mender/releases/tag/5.2.0", "source_tier": "tier1_official_primary", "version_scope": "5.2.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mender: versions.tracked_majors (source: https://github.com/mendersoftware/mender/releases).'
+    source_url: https://github.com/mendersoftware/mender/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Mender release was not recorded; check docs.mender.io before integrating a client."
   - "Which Mender features require hosted or enterprise plans was not recorded."

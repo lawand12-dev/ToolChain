@@ -42,7 +42,10 @@ versions:
   scheme: semver
   latest_stable: "0.24.32"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-09-06"
 fit:
   use_when:
     - {statement: "You need an embedded SQLite-like database for a CLI, desktop, or edge app with later sync to a hosted replica.", evidence_ids: ["ev-002"]}
@@ -67,6 +70,12 @@ evidence:
   - {id: ev-001, claim: "libSQL LICENSE.md on GitHub contains the short permissive MIT license text for the libSQL codebase.", source_url: "https://github.com/tursodatabase/libsql/blob/main/LICENSE.md", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Turso documentation describes libSQL embedded databases, replication, and Turso Cloud features.", source_url: "https://docs.turso.tech", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.24.32 confirmed via Official libSQL GitHub releases: 'libsql-server-v0.24.32' marked Latest, the newest entry in the repo's release train. (accessed 2026-12-12).", "source_url": "https://github.com/tursodatabase/libsql/releases", "source_tier": "tier1_official_primary", "version_scope": "0.24.32", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:turso: versions.tracked_majors (source: https://github.com/tursodatabase/libsql/releases).'
+    source_url: https://github.com/tursodatabase/libsql/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Turso Cloud pricing and replication guarantees were not verified in this record."

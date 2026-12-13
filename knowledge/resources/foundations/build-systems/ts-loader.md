@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.6.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.6.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.6.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-01-21"}, {major: "1", status: "unknown", released_at: "2016-11-01"}, {major: "2", status: "unknown", released_at: "2017-01-21"}, {major: "3", status: "unknown", released_at: "2017-10-16"}, {major: "4", status: "unknown", released_at: "2018-02-25"}, {major: "5", status: "unknown", released_at: "2018-09-03"}, {major: "6", status: "unknown", released_at: "2019-05-06"}, {major: "7", status: "unknown", released_at: "2020-04-15"}, {major: "8", status: "unknown", released_at: "2020-07-08"}, {major: "9", status: "current", released_at: "2021-04-18"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: TypeScript loader for webpack."
@@ -65,6 +65,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:ts-loader: npm registry dependencies of ts-loader@9.6.2: picomatch ^4.0.0 (source: https://registry.npmjs.org/ts-loader).'
     source_url: https://registry.npmjs.org/ts-loader
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:ts-loader: versions.tracked_majors (source: https://github.com/TypeStrong/ts-loader/releases).'
+    source_url: https://github.com/TypeStrong/ts-loader/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.1.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-03-01"
+    - major: '1'
+      status: current
+      released_at: "2025-06-12"
 fit:
   use_when:
     - statement: "Platform/security teams building a queryable supply-chain graph over many repos/images: 'which services contain package X under advisory Y?'"
@@ -59,6 +65,12 @@ evidence:
   - {id: "ev-001", claim: "GUAC is released on GitHub under the Apache-2.0 license.", source_url: "https://github.com/guacsec/guac", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GUAC repository documentation describes its architecture, ingestors, graph stores, and GraphQL API.", source_url: "https://github.com/guacsec/guac", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms guacsec/guac latest stable version 1.1.0 (accessed 2026-12-12).","source_url":"https://github.com/guacsec/guac/releases/tag/v1.1.0","source_tier":"tier2_registry_advisory","version_scope":"1.1.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:guac: versions.tracked_majors (source: https://github.com/guacsec/guac/releases).'
+    source_url: https://github.com/guacsec/guac/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable GUAC version was not pinned in this entry; check GitHub releases before pinning."
   - "Deployment topology (database, object storage, auth) varies significantly by installation; verify components for the pinned release."

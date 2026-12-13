@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.2.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2024-03-02"
 fit:
   use_when:
     - {"statement": "You need a ready-made private chat UI over uploaded documents/data with local LLM inference and RAG.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +71,12 @@ evidence:
   - {"id": "ev-001", "claim": "The h2oAI/h2ogpt repository is Apache-2.0 licensed and presents h2oGPT as a private GenAI chat application over documents and data.", "source_url": "https://github.com/h2oAI/h2ogpt", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The h2oGPT README documents installing and launching the application with local/cloud models, document-chat modes, and API usage.", "source_url": "https://github.com/h2oAI/h2ogpt#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms h2oAI/h2ogpt latest stable version 0.2.1 (accessed 2026-12-12).","source_url":"https://github.com/h2oAI/h2ogpt/releases/tag/0.2.1","source_tier":"tier2_registry_advisory","version_scope":"0.2.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:h2ogpt: versions.tracked_majors (source: https://github.com/h2oAI/h2ogpt/releases).'
+    source_url: https://github.com/h2oAI/h2ogpt/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported base models, launch flags, and ingestion formats evolve across releases; pin h2ogpt with the exact model backend and test document-chat modes."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

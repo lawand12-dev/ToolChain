@@ -88,7 +88,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "rsync is free software published under GPL-3.0-or-later terms by the rsync project.", source_url: "https://rsync.samba.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official rsync documentation covers local/remote/daemon modes, archive mode, delta transfer, filters, and SSH transport.", source_url: "https://rsync.samba.org/documentation.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms RsyncProject/rsync latest stable version 3.5.2 (accessed 2026-12-12).","source_url":"https://github.com/RsyncProject/rsync/releases/tag/v3.5.2","source_tier":"tier2_registry_advisory","version_scope":"3.5.2","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim": "Official RsyncProject/rsync GitHub releases page lists \"v3.5.2 Latest\", confirming latest stable version 3.5.2.","source_url": "https://github.com/RsyncProject/rsync/releases/tag/v3.5.2","source_tier":"tier1_official_primary","version_scope":"3.5.2","observed_at": "2026-12-13"}
   - id: ev-004
     claim: 'Staging draft evidence: relationship works_with tech:curl for tech:rsync: co-members of collection flagship-developer-tools in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#flagship-developer-tools).'
     source_url: https://toolchain.run/collections#flagship-developer-tools
@@ -120,9 +120,9 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:rsync: versions.tracked_majors (source: https://github.com/RsyncProject/rsync/releases).'
+    claim: "Official RsyncProject/rsync GitHub release v3.4.0 published 2025-01-14 confirms tracked major 3 released_at 2025-01-14."
     source_url: https://github.com/RsyncProject/rsync/releases
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

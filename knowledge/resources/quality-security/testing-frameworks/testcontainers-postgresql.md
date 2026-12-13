@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 12.2.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "12.2.2", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "12.2.2", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2020-07-06"}, {major: "3", status: "unknown", released_at: "2020-07-21"}, {major: "4", status: "unknown", released_at: "2020-09-17"}, {major: "5", status: "unknown", released_at: "2020-10-29"}, {major: "6", status: "unknown", released_at: "2020-11-06"}, {major: "7", status: "unknown", released_at: "2021-01-23"}, {major: "8", status: "unknown", released_at: "2021-12-10"}, {major: "9", status: "unknown", released_at: "2022-10-29"}, {major: "10", status: "unknown", released_at: "2023-08-03"}, {major: "11", status: "unknown", released_at: "2025-05-26"}, {major: "12", status: "current", released_at: "2026-05-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: PostgreSQL module for Testcontainers."
@@ -55,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:testcontainers for tech:testcontainers-postgresql: npm registry dependencies of @testcontainers/postgresql@12.2.2: testcontainers ^12.2.2 (source: https://registry.npmjs.org/%40testcontainers%2Fpostgresql).'
     source_url: https://registry.npmjs.org/%40testcontainers%2Fpostgresql
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:testcontainers-postgresql: versions.tracked_majors (source: https://github.com/testcontainers/testcontainers-node/releases).'
+    source_url: https://github.com/testcontainers/testcontainers-node/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

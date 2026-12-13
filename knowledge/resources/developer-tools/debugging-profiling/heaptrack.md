@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.3.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2020-09-02"
 fit:
   use_when:
     - {statement: "A Linux application leaks or churns memory and you need allocation sites annotated with stack traces, not just totals.", evidence_ids: ["ev-002"]}
@@ -63,6 +66,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:heaptrack: links.documentation (source: https://github.com/KDE/heaptrack).'
     source_url: https://github.com/KDE/heaptrack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:heaptrack: versions.tracked_majors (source: https://github.com/KDE/heaptrack/releases).'
+    source_url: https://github.com/KDE/heaptrack/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

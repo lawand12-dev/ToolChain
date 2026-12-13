@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "cms-content-platforms"
 tags: ["open-source", "self-hosted", "api-first"]
 maintainer: {name: "Cockpit CMS contributors", type: "community", url: "https://getcockpit.com"}
-links: {official_site: "https://getcockpit.com", documentation: null, repository: null, changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://getcockpit.com", documentation: "https://getcockpit.com/documentation/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: null
   status: "unknown"
@@ -59,6 +59,12 @@ evidence:
   - {id: "ev-002", claim: "The official Cockpit site describes a PHP CMS with admin interface, collections, and API access to structured content.", source_url: "https://getcockpit.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.14.2 confirmed via Official Cockpit-HQ/Cockpit GitHub latest release tag v2.14.2. (accessed 2026-12-12).", "source_url": "https://github.com/Cockpit-HQ/Cockpit/releases/tag/v2.14.2", "source_tier": "tier1_official_primary", "version_scope": "2.14.2", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official site describes an MIT-licensed core: 'MIT licensed, forever free' and 'Free & open-source'; no price stated. (accessed 2026-12-12).", "source_url": "https://getcockpit.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:cockpit: links.documentation (source: https://getcockpit.com/documentation/).'
+    source_url: https://getcockpit.com/documentation/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact licence terms for the current Cockpit release line were not pinned in this revision; check the official release you download."
   - "Exact latest stable Cockpit version and canonical repository were not verified in this revision; check getcockpit.com releases."

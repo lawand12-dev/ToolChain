@@ -1,0 +1,236 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/relationship-research/2026-12-13-batch3.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:composer",
+      "path": "foundations/package-managers/composer.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:php",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:git",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:mercurial",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:perforce",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        },
+        {
+          "target_id": "tech:svn",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-009"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://getcomposer.org/doc//00-intro.md",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://getcomposer.org/doc//00-intro.md",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://getcomposer.org/doc//00-intro.md",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://getcomposer.org/doc//00-intro.md",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-009",
+          "source_url": "https://getcomposer.org/doc//00-intro.md",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:coverage",
+      "path": "quality-security/testing-frameworks/coverage.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:python",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://coverage.readthedocs.io/en/7.18.0/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:crossws",
+      "path": "application-engineering/api-protocols/crossws.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:bun",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        },
+        {
+          "target_id": "tech:cloudflare-workers",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:nodejs",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://crossws.h3.dev/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-006",
+          "source_url": "https://crossws.h3.dev/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://crossws.h3.dev/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:csv-parse",
+      "path": "data-systems/data-integration/csv-parse.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:nodejs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://csv.js.org/parse/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:cython",
+      "path": "foundations/compilers-toolchains/cython.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:numpy",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:setuptools",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-007",
+          "source_url": "https://cython.readthedocs.io/en/latest/src/tutorial/numpy.html",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://cython.readthedocs.io/en/latest/src/userguide/numpy_tutorial.html",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 5,
+    "applied_records": 5,
+    "applied_fields": 0,
+    "applied_edges": 12,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 0
+  }
+}

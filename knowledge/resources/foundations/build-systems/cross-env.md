@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.1.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "10.1.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-10-01"}, {major: "2", status: "unknown", released_at: "2016-07-13"}, {major: "3", status: "unknown", released_at: "2016-09-24"}, {major: "4", status: "unknown", released_at: "2017-03-31"}, {major: "5", status: "unknown", released_at: "2017-05-11"}, {major: "6", status: "unknown", released_at: "2019-09-17"}, {major: "7", status: "unknown", released_at: "2020-01-25"}, {major: "10", status: "current", released_at: "2025-07-25"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Run scripts that set and use environment variables across platforms."
@@ -55,6 +55,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:cross-env: npm registry dependencies of cross-env@10.1.0: cross-spawn ^7.0.6 (source: https://registry.npmjs.org/cross-env).'
     source_url: https://registry.npmjs.org/cross-env
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:cross-env: versions.tracked_majors (source: https://github.com/kentcdodds/cross-env/releases).'
+    source_url: https://github.com/kentcdodds/cross-env/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

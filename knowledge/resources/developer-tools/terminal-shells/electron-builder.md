@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 26.18.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.18.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "26.18.0", lts: null, tracked_majors: [{major: "23", status: "unknown", released_at: "2022-02-19"}, {major: "24", status: "unknown", released_at: "2023-03-04"}, {major: "25", status: "unknown", released_at: "2024-07-15"}, {major: "26", status: "current", released_at: "2025-01-26"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A complete solution to package and build a ready for distribution Electron app for MacOS, Windows and Linux with “auto update” support out of the box."
@@ -75,6 +75,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:yargs for tech:electron-builder: npm registry dependencies of electron-builder@26.18.0: yargs ^17.6.2 (source: https://registry.npmjs.org/electron-builder).'
     source_url: https://registry.npmjs.org/electron-builder
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:electron-builder: versions.tracked_majors (source: https://github.com/electron-userland/electron-builder/releases).'
+    source_url: https://github.com/electron-userland/electron-builder/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

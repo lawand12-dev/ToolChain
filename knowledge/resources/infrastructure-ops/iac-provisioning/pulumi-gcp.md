@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.6.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.6.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "10.6.0", lts: null, tracked_majors: [{major: "4", status: "unknown", released_at: "2020-11-05"}, {major: "5", status: "unknown", released_at: "2021-04-19"}, {major: "6", status: "unknown", released_at: "2021-11-16"}, {major: "7", status: "unknown", released_at: "2023-11-09"}, {major: "8", status: "unknown", released_at: "2024-09-13"}, {major: "9", status: "current", released_at: "2025-09-18"}, {major: "10", status: "unknown", released_at: "2026-10-05"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A Pulumi package for creating and managing Google Cloud Platform resources."
@@ -58,6 +58,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: relationship requires tech:types-express for tech:pulumi-gcp: npm registry dependencies of @pulumi/gcp@10.6.0: @types/express ^4.16.0 (source: https://registry.npmjs.org/%40pulumi%2Fgcp).'
     source_url: https://registry.npmjs.org/%40pulumi%2Fgcp
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:pulumi-gcp: versions.tracked_majors (source: https://github.com/pulumi/pulumi-gcp/releases).'
+    source_url: https://github.com/pulumi/pulumi-gcp/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

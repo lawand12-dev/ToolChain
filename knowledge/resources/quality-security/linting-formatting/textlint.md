@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 16.1.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "16.1.4", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "16.1.4", lts: null, tracked_majors: [{major: "12", status: "unknown", released_at: "2021-05-24"}, {major: "13", status: "unknown", released_at: "2023-01-27"}, {major: "14", status: "unknown", released_at: "2024-02-03"}, {major: "15", status: "unknown", released_at: "2025-06-22"}, {major: "16", status: "current", released_at: "2026-11-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The pluggable linting tool for natural language."
@@ -85,6 +85,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:zod for tech:textlint: npm registry dependencies of textlint@16.1.4: zod ^4.6.7 (source: https://registry.npmjs.org/textlint).'
     source_url: https://registry.npmjs.org/textlint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:textlint: versions.tracked_majors (source: https://github.com/textlint/textlint/releases).'
+    source_url: https://github.com/textlint/textlint/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

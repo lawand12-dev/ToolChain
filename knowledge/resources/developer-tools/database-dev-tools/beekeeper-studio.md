@@ -40,7 +40,28 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "6.3.5"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-03-27"
+    - major: '1'
+      status: unknown
+      released_at: "2020-04-11"
+    - major: '2'
+      status: unknown
+      released_at: "2021-08-30"
+    - major: '3'
+      status: unknown
+      released_at: "2022-01-03"
+    - major: '4'
+      status: unknown
+      released_at: "2023-09-28"
+    - major: '5'
+      status: unknown
+      released_at: "2024-12-10"
+    - major: '6'
+      status: current
+      released_at: "2026-08-11"
 fit:
   use_when:
     - {statement: "You want a modern, simple SQL/table GUI with a free GPL community edition for everyday database work.", evidence_ids: ["ev-002"]}
@@ -61,6 +82,12 @@ evidence:
   - {id: "ev-001", claim: "The official beekeeper-studio/beekeeper-studio repository states the Community Edition is GPLv3 licensed while Ultimate features are commercial.", source_url: "https://github.com/beekeeper-studio/beekeeper-studio", source_tier: "tier1_official_primary", version_scope: "Community Edition", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Beekeeper Studio documentation covers connections, query editor, table browsing, and supported databases.", source_url: "https://docs.beekeeperstudio.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms beekeeper-studio/beekeeper-studio latest stable version 6.3.5 (accessed 2026-12-12).","source_url":"https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5","source_tier":"tier2_registry_advisory","version_scope":"6.3.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:beekeeper-studio: versions.tracked_majors (source: https://github.com/beekeeper-studio/beekeeper-studio/releases).'
+    source_url: https://github.com/beekeeper-studio/beekeeper-studio/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Community versus Ultimate feature boundaries change over time; verify current terms before standardising on Ultimate features."

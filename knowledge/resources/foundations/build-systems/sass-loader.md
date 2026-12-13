@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 17.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "17.1.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "17.1.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-11-17"}, {major: "1", status: "unknown", released_at: "2015-03-22"}, {major: "2", status: "unknown", released_at: "2015-08-06"}, {major: "3", status: "unknown", released_at: "2015-09-30"}, {major: "4", status: "unknown", released_at: "2016-06-27"}, {major: "5", status: "unknown", released_at: "2017-02-13"}, {major: "6", status: "unknown", released_at: "2017-02-13"}, {major: "7", status: "unknown", released_at: "2018-04-13"}, {major: "8", status: "unknown", released_at: "2019-08-29"}, {major: "9", status: "unknown", released_at: "2020-07-02"}, {major: "10", status: "unknown", released_at: "2020-08-24"}, {major: "11", status: "unknown", released_at: "2021-02-05"}, {major: "12", status: "unknown", released_at: "2021-06-01"}, {major: "13", status: "unknown", released_at: "2022-05-18"}, {major: "14", status: "unknown", released_at: "2024-01-15"}, {major: "15", status: "unknown", released_at: "2024-07-23"}, {major: "16", status: "unknown", released_at: "2024-07-26"}, {major: "17", status: "current", released_at: "2026-05-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Sass loader for webpack."
@@ -46,6 +46,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:sass-loader: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/webpack/sass-loader).'
     source_url: https://github.com/webpack/sass-loader
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sass-loader: versions.tracked_majors (source: https://github.com/webpack/sass-loader/releases).'
+    source_url: https://github.com/webpack/sass-loader/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.3.0-rc1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-02-17"
+    - major: '1'
+      status: current
+      released_at: "2026-09-11"
 fit:
   use_when:
     - statement: "You want a self-hosted (or cloud) logs/metrics/traces backend ingesting OTLP/HTTP data into compact storage, queried with SQL-style dashboards and alerts."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.3.0-rc1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openobserve: versions.tracked_majors (source: https://github.com/openobserve/openobserve/releases).'
+    source_url: https://github.com/openobserve/openobserve/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact edition boundaries, Cloud/Enterprise pricing, and latest release are not pinned here; verify the repository LICENSE (AGPL-3.0 core) and official pricing before redistribution or budgeting."
 spec:

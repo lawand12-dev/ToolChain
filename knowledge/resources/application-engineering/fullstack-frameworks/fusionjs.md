@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-11-04"
+    - major: '1'
+      status: unknown
+      released_at: "2018-02-09"
+    - major: '2'
+      status: current
+      released_at: "2019-03-06"
 fit:
   use_when:
     - {statement: "You maintain an existing FusionJS plugin-based React app and need its SSR and plugin lifecycle model.", evidence_ids: ["ev-002"]}
@@ -57,6 +66,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "FusionJS is distributed under the MIT License in the fusionjs/fusionjs repository.", source_url: "https://github.com/fusionjs/fusionjs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official FusionJS site describes a modular, plugin-based React framework with server rendering.", source_url: "https://fusionjs.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:fusionjs: versions.tracked_majors (source: https://github.com/fusionjs/fusionjs/releases).'
+    source_url: https://github.com/fusionjs/fusionjs/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable FusionJS version was not verified in this revision; check official FusionJS releases."
   - "Exact current create-fusion-app scaffolding command was not pinned; follow the current FusionJS getting-started guide."

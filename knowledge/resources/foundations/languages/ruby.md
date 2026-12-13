@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "CRuby is the reference implementation; JRuby and TruffleRuby are alternative VMs."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "4.0.10", "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "4.0.10", "lts": null, "tracked_majors": [{major: "4", status: "current", released_at: "2025-12-25"}]}
 fit:
   use_when:
     - statement: "You value developer ergonomics and metaprogramming for web apps (Rails) or glue/automation scripts over static guarantees."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The ruby/ruby COPYING file documents the license terms under which Ruby is distributed.", "source_url": "https://github.com/ruby/ruby/blob/master/COPYING", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Ruby documentation describes Ruby as a dynamic, object-oriented language with blocks, exceptions, and a large standard library.", "source_url": "https://docs.ruby-lang.org/en/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 4.0.10 confirmed via Official Ruby downloads page: 'The current stable version is 4.0.10'; stable releases list starts Ruby 4.0.10. (accessed 2026-12-12).", "source_url": "https://www.ruby-lang.org/en/downloads/", "source_tier": "tier1_official_primary", "version_scope": "4.0.10", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ruby: versions.tracked_majors (source: https://github.com/ruby/ruby/releases).'
+    source_url: https://github.com/ruby/ruby/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Ruby is distributed under the Ruby License with a GPL option rather than a single SPDX identifier, so license.spdx is left null."
   - "The exact latest stable Ruby minor release was not recorded; check ruby-lang.org downloads before pinning."

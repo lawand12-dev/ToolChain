@@ -63,7 +63,13 @@ versions:
   scheme: semver
   latest_stable: 2.2.2
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2020-11-11"
+    - major: '2'
+      status: current
+      released_at: "2026-04-14"
 fit:
   use_when:
     - statement: You need dynamic short-lived database credentials, Transit encryption-as-a-service, PKI certificate issuance, and cloud IAM auth across large multi-cloud estates.
@@ -141,6 +147,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 2.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:hashicorp-vault: versions.tracked_majors (source: https://github.com/hashicorp/vault/releases).'
+    source_url: https://github.com/hashicorp/vault/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact HCP Vault hourly cluster pricing and Enterprise namespace licensing require current HashiCorp quotes.
 spec:

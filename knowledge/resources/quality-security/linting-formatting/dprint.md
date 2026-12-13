@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 0.66.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.66.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.66.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2020-06-16"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Pluggable and configurable code formatting platform written in Rust."
@@ -45,6 +45,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:dprint: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/dprint/dprint).'
     source_url: https://github.com/dprint/dprint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dprint: versions.tracked_majors (source: https://github.com/dprint/dprint/releases).'
+    source_url: https://github.com/dprint/dprint/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

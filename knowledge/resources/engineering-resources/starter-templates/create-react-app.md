@@ -42,7 +42,25 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "5.0.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-07-22"
+    - major: '1'
+      status: unknown
+      released_at: "2017-05-19"
+    - major: '2'
+      status: unknown
+      released_at: "2018-10-02"
+    - major: '3'
+      status: unknown
+      released_at: "2019-04-22"
+    - major: '4'
+      status: unknown
+      released_at: "2020-10-23"
+    - major: '5'
+      status: current
+      released_at: "2021-12-14"
 fit:
   use_when:
     - {statement: "You maintain an existing Create React App project or follow a tutorial built on its conventions and generated layout.", evidence_ids: ["ev-001", "ev-002"]}
@@ -63,6 +81,12 @@ evidence:
   - {id: "ev-001", claim: "The React team blog post sunsets Create React App: it is deprecated for new apps, has no active maintainers, and continues only in maintenance mode.", source_url: "https://react.dev/blog/2025/02/14/sunsetting-create-react-app", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official react/create-react-app repository publishes the MIT-licensed CRA scaffolding CLI and states it is now in long-term stasis.", source_url: "https://github.com/react/create-react-app", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms react/create-react-app latest stable version 5.0.1 (accessed 2026-12-12).","source_url":"https://github.com/react/create-react-app/releases/tag/v5.0.1","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:create-react-app: versions.tracked_majors (source: https://github.com/react/create-react-app/releases).'
+    source_url: https://github.com/react/create-react-app/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable release number was not pinned for this record; pin the exact CRA version when maintaining a legacy project."
   - "Exact migration path (framework vs Vite/Parcel/Rsbuild) depends on the app; follow current React installation guidance for new projects."

@@ -1,0 +1,123 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/relationship-research/2026-12-13-batch2.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "resource:openid-connect-specification",
+      "path": "engineering-resources/open-standards-specs/openid-connect-specification.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "resource:oauth-2-specification",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-003"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://openid.net/specs/openid-connect-core-1_0.html",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:av",
+      "path": "ai-ml/multimodal-generation/av.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:ffmpeg",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-006"
+        },
+        {
+          "target_id": "tech:numpy",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-007"
+        },
+        {
+          "target_id": "tech:pillow",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-008"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-006",
+          "source_url": "https://pyav.basswood.io/docs/stable/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-007",
+          "source_url": "https://pyav.basswood.io/docs/stable/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        },
+        {
+          "id": "ev-008",
+          "source_url": "https://pyav.basswood.io/docs/stable/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:blinker",
+      "path": "application-engineering/backend-frameworks/blinker.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:python",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://blinker.readthedocs.io/en/stable/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 3,
+    "applied_records": 3,
+    "applied_fields": 0,
+    "applied_edges": 5,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 0
+  }
+}

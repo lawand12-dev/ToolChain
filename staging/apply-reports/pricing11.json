@@ -1,0 +1,120 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/pricing11-final.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:buf",
+      "path": "application-engineering/api-protocols/buf.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Community",
+              "price_usd_month": 0,
+              "summary": "$0 (Free card): Buf Schema Registry starter — 1 private repository (up to 100 types per FAQ), unlimited public repos, Community Slack support"
+            },
+            {
+              "name": "Teams",
+              "price_usd_month": 0.5,
+              "summary": "$0.50/type/month: everything in Community plus unlimited private repositories, email support within 48 business hours; 30-day trial (types = messages/enums/RPCs in private repos)"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": 5,
+              "summary": "$5/type/month* with $3,000/month minimum spend: everything in Teams plus private BSR instance, unlimited organizations, custom plugins, SAML/OIDC SSO, SCIM, audit logging"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom/contact sales: everything in Pro plus full data isolation/dedicated resources, self-hosted/on-prem options, dedicated Slack/Customer Engineer, custom terms/retention"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-005",
+        "source_url": "https://buf.build/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://buf.build/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hyperdx",
+      "path": "infrastructure-ops/observability-telemetry/hyperdx.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "$0/mo: up to 3 GB/mo ingested, 3-day retention, up to 1 user; no credit card required; card notes a 14-day Starter trial is included"
+            },
+            {
+              "name": "Starter",
+              "price_usd_month": 20,
+              "summary": "$20/mo flat rate: includes 50 GB/mo, 30-day retention, unlimited users; $0.40 per additional GB and $0.40 per 100 metric DPM; 14-day trial, no payment info taken"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing/contact sales: grows with business needs — custom contracts/retention, SAML SSO, volume discounts available; no fixed price on the card"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://www.hyperdx.io/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://www.hyperdx.io/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 2,
+    "applied_records": 2,
+    "applied_fields": 2,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 2
+  }
+}

@@ -42,7 +42,10 @@ versions:
   scheme: semver
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-07-21"
 fit:
   use_when:
     - {statement: "Pipelines need upserts, deletes, and incremental reads over tables stored as files on object storage.", evidence_ids: ["ev-002"]}
@@ -66,6 +69,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Hudi GitHub repository publishes Hudi under the Apache License 2.0.", source_url: "https://github.com/apache/hudi", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Hudi documentation describes table types, upserts, incremental pulls, and clustering.", source_url: "https://hudi.apache.org/docs/overview", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:hudi: versions.tracked_majors (source: https://github.com/apache/hudi/releases).'
+    source_url: https://github.com/apache/hudi/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Classification note: Hudi is an Apache project and table format, recorded here as an engineering_resource with subtype open_standard."

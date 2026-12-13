@@ -40,7 +40,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.1.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2025-12-19"
 fit:
   use_when:
     - {statement: "You need one ecosystem-neutral package identifier in SBOMs, vulnerability reports, or inventories (pkg:npm/...@version, pkg:deb/...).", evidence_ids: ["ev-002"]}
@@ -60,6 +63,12 @@ evidence:
   - {id: "ev-002", claim: "The purl specification document in the official repository defines the purl scheme, components, normalisation, and examples.", source_url: "https://github.com/package-url/purl-spec/blob/main/PURL-SPECIFICATION.rst", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms package-url/purl-spec latest stable version 1.1.1 (accessed 2026-12-12).","source_url":"https://github.com/package-url/purl-spec/releases/tag/v1.1.1","source_tier":"tier2_registry_advisory","version_scope":"1.1.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/package-url/purl-spec/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:purl-specification: versions.tracked_majors (source: https://github.com/package-url/purl-spec/releases).'
+    source_url: https://github.com/package-url/purl-spec/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact licence expression of the specification repository was not verified for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable spec version number was not pinned for this record; cite the repository commit or release you implemented against."

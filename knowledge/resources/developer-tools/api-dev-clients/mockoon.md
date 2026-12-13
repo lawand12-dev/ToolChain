@@ -40,7 +40,34 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "9.11.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-08-07"
+    - major: '1'
+      status: unknown
+      released_at: "2018-08-24"
+    - major: '3'
+      status: unknown
+      released_at: "2023-04-28"
+    - major: '4'
+      status: unknown
+      released_at: "2023-07-24"
+    - major: '5'
+      status: unknown
+      released_at: "2023-10-02"
+    - major: '6'
+      status: unknown
+      released_at: "2023-11-29"
+    - major: '7'
+      status: unknown
+      released_at: "2024-03-04"
+    - major: '8'
+      status: unknown
+      released_at: "2024-04-02"
+    - major: '9'
+      status: current
+      released_at: "2024-10-25"
 fit:
   use_when:
     - {statement: "You need a shareable mock API server for a frontend team before the backend exists, without writing handler code.", evidence_ids: ["ev-002"]}
@@ -61,6 +88,12 @@ evidence:
   - {id: "ev-001", claim: "The official mockoon/mockoon repository publishes Mockoon under the Mozilla Public License 2.0 terms.", source_url: "https://github.com/mockoon/mockoon", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Mockoon README describes the desktop app, CLI, environments, and running mock REST APIs locally.", source_url: "https://github.com/mockoon/mockoon/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms mockoon/mockoon latest stable version 9.11.0 (accessed 2026-12-12).","source_url":"https://github.com/mockoon/mockoon/releases/tag/v9.11.0","source_tier":"tier2_registry_advisory","version_scope":"9.11.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mockoon: versions.tracked_majors (source: https://github.com/mockoon/mockoon/releases).'
+    source_url: https://github.com/mockoon/mockoon/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Free versus Pro feature boundaries change over time; verify current terms before standardising on Pro features."

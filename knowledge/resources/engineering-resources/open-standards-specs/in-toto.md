@@ -40,7 +40,19 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "3.1.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-11-09"
+    - major: '1'
+      status: unknown
+      released_at: "2020-11-23"
+    - major: '2'
+      status: unknown
+      released_at: "2023-05-10"
+    - major: '3'
+      status: current
+      released_at: "2024-05-14"
 fit:
   use_when:
     - {statement: "Your delivery pipeline must prove which materials went into an artifact and which authorized step produced it.", evidence_ids: ["ev-002"]}
@@ -62,6 +74,12 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms in-toto/in-toto latest stable version 3.1.0 (accessed 2026-12-12).","source_url":"https://github.com/in-toto/in-toto/releases/tag/v3.1.0","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/in-toto/in-toto/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Repository LICENSE file history shows the license updated to Apache 2.0, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/in-toto/in-toto", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to resource:in-toto: versions.tracked_majors (source: https://github.com/in-toto/in-toto/releases).'
+    source_url: https://github.com/in-toto/in-toto/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact licence expression for specification and implementation was not pinned for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable specification/framework version was not pinned for this record; declare the in-toto version your producers/verifiers implement."

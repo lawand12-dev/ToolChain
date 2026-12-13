@@ -41,7 +41,13 @@ versions:
   scheme: semver
   latest_stable: "8.804.15"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '7'
+      status: unknown
+      released_at: "2022-03-28"
+    - major: '8'
+      status: current
+      released_at: "2022-06-22"
 fit:
   use_when:
     - {statement: "You need hybrid lexical, vector, and structured retrieval with custom ranking over one corpus.", evidence_ids: ["ev-002"]}
@@ -66,6 +72,12 @@ evidence:
   - {id: ev-001, claim: "Vespa engine repository on GitHub publishes the Vespa search engine under the Apache License 2.0.", source_url: "https://github.com/vespa-engine/vespa", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Vespa documentation describes YQL queries, document types, ranking, and vector search.", source_url: "https://docs.vespa.ai", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms vespa-engine/vespa latest stable version 8.804.15 (accessed 2026-12-12).","source_url":"https://github.com/vespa-engine/vespa/releases/tag/v8.804.15","source_tier":"tier2_registry_advisory","version_scope":"8.804.15","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:vespa: versions.tracked_majors (source: https://github.com/vespa-engine/vespa/releases).'
+    source_url: https://github.com/vespa-engine/vespa/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Vespa Cloud pricing and enterprise support terms were not verified in this record."

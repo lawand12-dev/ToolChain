@@ -41,7 +41,13 @@ versions:
   scheme: semver
   latest_stable: "1.13.33"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-09-10"
+    - major: '1'
+      status: current
+      released_at: "2022-08-05"
 fit:
   use_when:
     - {statement: "Your data platform models tables and datasets as assets with lineage and dependency-aware materialization.", evidence_ids: ["ev-002"]}
@@ -66,6 +72,12 @@ evidence:
   - {id: ev-001, claim: "Dagster GitHub repository publishes Dagster under the Apache License 2.0.", source_url: "https://github.com/dagster-io/dagster", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Dagster documentation describes software-defined assets, jobs, schedules, and the Dagster UI.", source_url: "https://docs.dagster.io", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms dagster-io/dagster latest stable version 1.13.33 (accessed 2026-12-12).","source_url":"https://github.com/dagster-io/dagster/releases/tag/1.13.33","source_tier":"tier2_registry_advisory","version_scope":"1.13.33","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dagster: versions.tracked_majors (source: https://github.com/dagster-io/dagster/releases).'
+    source_url: https://github.com/dagster-io/dagster/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Dagster+ cloud pricing and feature limits were not verified in this record."

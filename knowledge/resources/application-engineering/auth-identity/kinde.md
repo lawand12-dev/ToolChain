@@ -20,6 +20,19 @@ pricing:
   summary: "Hosted identity pricing is plan- and usage-based; confirm current Kinde pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: '$0 forever: 10,500 monthly active users (MAU), no credit card; email/SMS/social login, MFA, B2B organizations, custom domain, 2 environments; 0.7% fee if billing via Kinde'
+    - name: Pro
+      price_usd_month: 25
+      summary: '$25/month base (page: indicative, varies with usage): all Free plus uncapped MAU/organizations, BYO SMS provider, API keys, passkeys, unlimited webhooks/roles/flags/properties'
+    - name: Plus
+      price_usd_month: 75
+      summary: '$75/month base (indicative): all Pro plus free enterprise SSO, API permissions/scopes, org-owned M2M apps, 6 environments, 1 advanced organization; 0.6% Kinde-billing transaction fee'
+    - name: Scale
+      price_usd_month: 250
+      summary: '$250/month base (indicative): all Plus plus SCIM directory sync (3 included), 5 advanced organizations, 11 environments, MFA workflow trigger; 0.5% Kinde-billing transaction fee'
 platforms: ["cloud", "browser"]
 software_status:
   state: "active"
@@ -56,6 +69,12 @@ evidence:
   - {id: "ev-001", claim: "Kinde presents Kinde on kinde.com as its managed customer identity platform for applications.", source_url: "https://kinde.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kinde documentation covers authentication, organizations, roles and permissions, users, sessions, and SDK integration.", source_url: "https://kinde.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Free base plan includes 10,500 monthly active users free with no credit card; next tier base price $25 with $0.0175 per extra MAU, per official Kinde pricing page. (accessed 2026-12-12).", "source_url": "https://kinde.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:kinde: pricing.tiers (source: https://kinde.com/pricing).'
+    source_url: https://kinde.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Kinde pricing, MAU limits, and plan-gated features were not verified in this revision; check kinde.com/pricing."

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Contracts declare storage/memory/calldata data locations; the compiler targets EVM bytecode."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "0.9.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.9.0", "lts": null, "tracked_majors": [{major: "0", status: "current", released_at: "2015-08-21"}]}
 fit:
   use_when:
     - statement: "You write upgradeable or auditable smart contracts for Ethereum and EVM chains and need the canonical language with the deepest tooling support."
@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-001", "claim": "The ethereum/solidity repository LICENSE states the Solidity compiler is distributed under the GNU GPL version 3.", "source_url": "https://github.com/ethereum/solidity/blob/develop/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Solidity documentation describes Solidity as a statically typed, contract-oriented language for implementing smart contracts on the EVM.", "source_url": "https://docs.soliditylang.org/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.9.0 confirmed via GitHub releases/latest redirects to tag v0.9.0 (official repo renamed ethereum/solidity -> argotorg/solidity). (accessed 2026-12-12).", "source_url": "https://github.com/argotorg/solidity/releases/tag/v0.9.0", "source_tier": "tier1_official_primary", "version_scope": "0.9.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:solidity: versions.tracked_majors (source: https://github.com/ethereum/solidity/releases).'
+    source_url: https://github.com/ethereum/solidity/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Solidity compiler release was not recorded; check soliditylang.org/releases before pinning a solc version."
 spec:

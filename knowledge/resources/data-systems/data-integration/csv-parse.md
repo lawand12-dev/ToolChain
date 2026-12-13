@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:nodejs
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists csv-parse version 7.0.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/csv-parse", "source_tier": "tier2_registry_advisory", "version_scope": "7.0.3", "observed_at": "2026-12-12"}
@@ -52,6 +56,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:csv-parse: links.documentation (source: https://github.com/adaltas/node-csv).'
     source_url: https://github.com/adaltas/node-csv
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:csv-parse: Official CSV Parse Usage page (Context.dev highlight of https://csv.js.org/parse/; the Craft capture for this record was contaminated by a shared browser session and discarded,…'
+    source_url: https://csv.js.org/parse/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

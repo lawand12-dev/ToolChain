@@ -117,9 +117,9 @@ evidence:
     version_scope: "0.40.x"
     observed_at: "2026-12-11"
   - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:ollama: versions.tracked_majors (source: https://github.com/ollama/ollama/releases).'
-    source_url: https://github.com/ollama/ollama/releases
-    source_tier: tier2_registry_advisory
+    claim: "Official ollama/ollama GitHub release v0.0.1 published 2023-07-08 confirms tracked major 0 released_at 2023-07-08."
+    source_url: https://github.com/ollama/ollama/releases/tag/v0.0.1
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "4.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2020-06-26"
+    - major: '4'
+      status: current
+      released_at: "2024-12-20"
 fit:
   use_when:
     - statement: "Authorised assessments and regression checks needing to confirm whether specific web parameters allow operating-system command injection on systems you own or are contracted to assess."
@@ -59,6 +65,12 @@ evidence:
   - {id: "ev-001", claim: "Commix is released on GitHub under the GNU General Public License version 3 (LICENSE file in the official repository).", source_url: "https://github.com/commixproject/commix", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Commix repository describes an automated command-injection tester for web applications with CLI usage for testing in-scope parameters.", source_url: "https://github.com/commixproject/commix", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms commixproject/commix latest stable version 4.1 (accessed 2026-12-12).","source_url":"https://github.com/commixproject/commix/releases/tag/v4.1","source_tier":"tier2_registry_advisory","version_scope":"4.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:commix: versions.tracked_majors (source: https://github.com/commixproject/commix/releases).'
+    source_url: https://github.com/commixproject/commix/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Commix version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Technique coverage (blind/time/out-of-band options) and flags change between releases; verify CLI options for the pinned version before an engagement."
