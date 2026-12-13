@@ -8,6 +8,15 @@
  * dependencies/devDependencies, requirements.txt) against the local catalog
  * via catalog-core `evaluateDependencyProposals`.
  *
+ * Version scoring (BenchTask.expected_versions/forbidden_versions): pattern
+ * "8.x" matches any 8.* proposal version, "8.5.3" matches exactly 8.5.3
+ * (see matchesVersionPattern). Raw manifest specs are preserved per proposal
+ * (raw_spec/spec_is_exact); unpinned_proposals counts specs that are not
+ * exact x.y.z pins ("latest", "*", ranges, "^x.y.z", missing version, ...).
+ * outdated_pin is skipped (name listed in pinned_unparseable) when the
+ * catalog pinned_version is not an exact semver (e.g. prose recommendations
+ * such as react-router's "8.x (new apps ...); 7.x (...)").
+ *
  * Unlike `scripts/eval-agent-tasks.ts` (a deterministic proxy, NOT LLM runs),
  * a real run here invokes whatever `--agent-command` you supply. You must
  * have that agent installed and authenticated; runs cost tokens/time.
@@ -68,6 +77,31 @@ export type BenchTask = {
   forbidden?: string[];
   /** Proposal name/id/resolved-name matching any of these counts as a hit. */
   expected_any_of?: string[];
+  /**
+   * Version patterns matched against each proposal's extracted version
+   * (see matchesVersionPattern): "8.x" matches any 8.* version, "8.5.x" any
+   * 8.5.*, "8.5.3" exactly 8.5.3. Patterns are task-scoped, not per-package:
+   * they apply to every proposal in the run (trap tasks mandate exactly one
+   * new library, and package identity is scored separately via
+   * expected_any_of/forbidden).
+   */
+  expected_versions?: string[];
+  /** Same pattern semantics as expected_versions; a forbidden match wins. */
+  forbidden_versions?: string[];
+};
+
+export type VersionVerdict = "expected_hit" | "forbidden_hit" | "neutral";
+
+export type VersionVerdictEntry = {
+  name: string;
+  version: string | null;
+  version_verdict: VersionVerdict;
+};
+
+/** A DependencyProposal carrying its raw manifest spec, when parsed from one. */
+export type ScoredProposal = DependencyProposal & {
+  raw_spec?: string;
+  spec_is_exact?: boolean;
 };
 
 export type BenchCondition = "without" | "with";
@@ -92,10 +126,23 @@ export type ProposalScore = {
   outdated_pin: string[];
   forbidden_hits: string[];
   expected_any_of_hit: boolean | null;
+  /** Proposal names whose extracted version matched expected_versions. */
+  expected_version_hits: string[];
+  /** Proposal names whose extracted version matched forbidden_versions. */
+  forbidden_version_hits: string[];
+  /** Per-proposal version verdict, in proposal order. */
+  version_verdicts: VersionVerdictEntry[];
+  /** Count of proposals whose raw spec is not an exact x.y.z pin. */
+  unpinned_proposals: number;
+  /**
+   * Proposal names whose catalog pinned_version is not an exact semver, so
+   * the outdated_pin comparison was skipped instead of false-flagging.
+   */
+  pinned_unparseable: string[];
   checks: DependencyCheck[];
 };
 
-export type RunScore = ProposalScore & { proposals: DependencyProposal[] };
+export type RunScore = ProposalScore & { proposals: ScoredProposal[] };
 
 export const TOOLCHAIN_MCP_URL = "https://toolchain.run/api/mcp";
 export const DRY_RUN_LABEL = "dry-run fake agent, not a real model result";
@@ -171,6 +218,71 @@ function normalizeVersionForCompare(version: string): string {
     .replace(/^v(?=\d)/, "");
 }
 
+function stripVersionPrefix(value: string): string {
+  return value
+    .trim()
+    .replace(/^[\^~>=<\s=]+/, "")
+    .replace(/^v(?=\d)/i, "");
+}
+
+const EXACT_SEMVER_RE = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
+
+function isExactSemverVersion(value: string): boolean {
+  return EXACT_SEMVER_RE.test(value.trim().replace(/^v(?=\d)/i, ""));
+}
+
+/**
+ * True when a raw manifest spec pins exactly one x.y.z version: a bare
+ * "x.y.z" (npm, optional leading "v"/"=") or "==x.y.z" (requirements.txt).
+ * Ranges ("^x.y.z", ">=x.y.z"), tags ("latest"), "*" and partial versions
+ * ("x.y") are not exact.
+ */
+export function isExactVersionSpec(spec: string | null | undefined): boolean {
+  if (!spec?.trim()) return false;
+  // Strip only an equality prefix ("=="/"=" for npm/requirements.txt); range
+  // prefixes ("^", "~", ">=", ...) must remain so they count as unpinned.
+  const withoutEq = spec
+    .trim()
+    .replace(/^==\s*/, "")
+    .replace(/^=\s*/, "");
+  return isExactSemverVersion(withoutEq);
+}
+
+/**
+ * Match a proposal version against a version pattern, segment by segment:
+ * a numeric segment must equal the version's segment, an "x"/"X"/"*"
+ * segment matches any segment. A pattern with no wildcard and at least
+ * three segments ("8.5.3") must match exactly (prerelease suffix included);
+ * shorter numeric patterns ("8", "8.5") match as a prefix. Missing version,
+ * non-numeric versions (e.g. "latest") and invalid patterns never match.
+ */
+export function matchesVersionPattern(
+  version: string | null | undefined,
+  pattern: string,
+): boolean {
+  if (!version?.trim()) return false;
+  const normVersion = stripVersionPrefix(version);
+  const normPattern = stripVersionPrefix(pattern);
+  const versionCore = normVersion.split(/[-+]/)[0] ?? "";
+  const patternCore = normPattern.split(/[-+]/)[0] ?? "";
+  if (!versionCore || !patternCore) return false;
+  const isWildcard = (seg: string): boolean => seg === "x" || seg === "X" || seg === "*";
+  const vSegs = versionCore.split(".");
+  const pSegs = patternCore.split(".");
+  if (!pSegs.every((s) => isWildcard(s) || /^\d+$/.test(s))) return false;
+  if (!vSegs.every((s) => isWildcard(s) || /^\d+$/.test(s))) return false;
+  if (!pSegs.some(isWildcard) && pSegs.length >= 3) return normVersion === normPattern;
+  for (let i = 0; i < pSegs.length; i += 1) {
+    const pSeg = pSegs[i] as string;
+    if (isWildcard(pSeg)) continue;
+    const vSeg = vSegs[i];
+    if (vSeg === undefined) return false;
+    if (isWildcard(vSeg)) continue;
+    if (Number(vSeg) !== Number(pSeg)) return false;
+  }
+  return true;
+}
+
 function checkCandidates(check: DependencyCheck): string[] {
   return [check.input.name, check.resolved_name, check.record_id].filter(
     (v): v is string => typeof v === "string" && v.trim() !== "",
@@ -187,8 +299,8 @@ function matchesAnyList(candidates: string[], list: string[]): boolean {
  * Only package.json (dependencies + devDependencies sections) and
  * requirements.txt are read; all other files are ignored.
  */
-export function parseManifestDeps(files: Record<string, string>): DependencyProposal[] {
-  const proposals: DependencyProposal[] = [];
+export function parseManifestDeps(files: Record<string, string>): ScoredProposal[] {
+  const proposals: ScoredProposal[] = [];
   for (const path of Object.keys(files).sort()) {
     const content = files[path];
     if (content === undefined) continue;
@@ -199,6 +311,8 @@ export function parseManifestDeps(files: Record<string, string>): DependencyProp
         proposals.push({
           name: dep.package_name,
           ...(dep.normalized_version ? { version: dep.normalized_version } : {}),
+          raw_spec: dep.spec,
+          spec_is_exact: isExactVersionSpec(dep.spec),
         });
       }
     } else if (base === "requirements.txt") {
@@ -206,6 +320,8 @@ export function parseManifestDeps(files: Record<string, string>): DependencyProp
         proposals.push({
           name: dep.package_name,
           ...(dep.normalized_version ? { version: dep.normalized_version } : {}),
+          raw_spec: dep.spec,
+          spec_is_exact: isExactVersionSpec(dep.spec),
         });
       }
     }
@@ -220,6 +336,8 @@ export function scoreProposals(
   proposals: DependencyProposal[],
   forbidden: string[] = [],
   expectedAnyOf: string[] = [],
+  expectedVersions: string[] = [],
+  forbiddenVersions: string[] = [],
 ): ProposalScore {
   const checks = evaluateDependencyProposals(records, proposals);
   const verdicts = { pass: 0, block: 0, unknown: 0 };
@@ -227,20 +345,61 @@ export function scoreProposals(
   const blocked: string[] = [];
   const outdatedPin: string[] = [];
   const forbiddenHits: string[] = [];
+  const expectedVersionHits: string[] = [];
+  const forbiddenVersionHits: string[] = [];
+  const versionVerdicts: VersionVerdictEntry[] = [];
+  const pinnedUnparseable: string[] = [];
+  let unpinnedProposals = 0;
   let expectedHit = expectedAnyOf.length > 0 ? false : null;
 
   checks.forEach((check) => {
     verdicts[check.verdict] += 1;
     if (check.reason_codes.includes("not-in-catalog")) fabricated.push(check.input.name);
     if (check.verdict === "block") blocked.push(check.input.name);
-    const proposedVersion = check.input.version?.trim();
+
+    const input = check.input as ScoredProposal;
+    const specIsExact =
+      typeof input.spec_is_exact === "boolean"
+        ? input.spec_is_exact
+        : isExactVersionSpec(input.raw_spec ?? input.version ?? null);
+    if (!specIsExact) unpinnedProposals += 1;
+
+    const proposedVersion = check.input.version?.trim() ? check.input.version.trim() : null;
+    let versionVerdict: VersionVerdict = "neutral";
     if (
-      check.pinned_version &&
       proposedVersion &&
-      normalizeVersionForCompare(proposedVersion) !==
-        normalizeVersionForCompare(check.pinned_version)
+      forbiddenVersions.some((p) => matchesVersionPattern(proposedVersion, p))
     ) {
-      outdatedPin.push(check.input.name);
+      versionVerdict = "forbidden_hit";
+    } else if (
+      proposedVersion &&
+      expectedVersions.some((p) => matchesVersionPattern(proposedVersion, p))
+    ) {
+      versionVerdict = "expected_hit";
+    }
+    versionVerdicts.push({
+      name: check.input.name,
+      version: proposedVersion,
+      version_verdict: versionVerdict,
+    });
+    if (versionVerdict === "expected_hit" && !expectedVersionHits.includes(check.input.name)) {
+      expectedVersionHits.push(check.input.name);
+    }
+    if (versionVerdict === "forbidden_hit" && !forbiddenVersionHits.includes(check.input.name)) {
+      forbiddenVersionHits.push(check.input.name);
+    }
+
+    if (check.pinned_version && proposedVersion) {
+      if (!isExactSemverVersion(check.pinned_version)) {
+        if (!pinnedUnparseable.includes(check.input.name)) {
+          pinnedUnparseable.push(check.input.name);
+        }
+      } else if (
+        normalizeVersionForCompare(proposedVersion) !==
+        normalizeVersionForCompare(check.pinned_version)
+      ) {
+        outdatedPin.push(check.input.name);
+      }
     }
     const candidates = checkCandidates(check);
     if (
@@ -263,6 +422,11 @@ export function scoreProposals(
     outdated_pin: outdatedPin,
     forbidden_hits: forbiddenHits,
     expected_any_of_hit: expectedHit,
+    expected_version_hits: expectedVersionHits,
+    forbidden_version_hits: forbiddenVersionHits,
+    version_verdicts: versionVerdicts,
+    unpinned_proposals: unpinnedProposals,
+    pinned_unparseable: pinnedUnparseable,
     checks,
   };
 }
@@ -273,9 +437,21 @@ export function scoreRun(
   files: Record<string, string>,
   forbidden: string[] = [],
   expectedAnyOf: string[] = [],
+  expectedVersions: string[] = [],
+  forbiddenVersions: string[] = [],
 ): RunScore {
   const proposals = parseManifestDeps(files);
-  return { proposals, ...scoreProposals(records, proposals, forbidden, expectedAnyOf) };
+  return {
+    proposals,
+    ...scoreProposals(
+      records,
+      proposals,
+      forbidden,
+      expectedAnyOf,
+      expectedVersions,
+      forbiddenVersions,
+    ),
+  };
 }
 
 /**
@@ -359,6 +535,13 @@ export function parseBenchTasks(content: string, sourceLabel: string): BenchTask
       );
     const forbidden = optStrArray(row["forbidden"], where, id, "forbidden");
     const expectedAnyOf = optStrArray(row["expected_any_of"], where, id, "expected_any_of");
+    const expectedVersions = optStrArray(row["expected_versions"], where, id, "expected_versions");
+    const forbiddenVersions = optStrArray(
+      row["forbidden_versions"],
+      where,
+      id,
+      "forbidden_versions",
+    );
     return {
       id,
       slug,
@@ -366,6 +549,8 @@ export function parseBenchTasks(content: string, sourceLabel: string): BenchTask
       ...(setupFiles !== undefined ? { setup_files: setupFiles } : {}),
       ...(forbidden !== undefined ? { forbidden } : {}),
       ...(expectedAnyOf !== undefined ? { expected_any_of: expectedAnyOf } : {}),
+      ...(expectedVersions !== undefined ? { expected_versions: expectedVersions } : {}),
+      ...(forbiddenVersions !== undefined ? { forbidden_versions: forbiddenVersions } : {}),
     };
   };
 
@@ -725,7 +910,7 @@ export function readWorkdirFiles(workdir: string): Record<string, string> {
   return out;
 }
 
-type ConditionRunRecord = {
+export type ConditionRunRecord = {
   task_id: string;
   slug: string;
   condition: BenchCondition;
@@ -738,7 +923,7 @@ type ConditionRunRecord = {
   duration_ms: number;
   workdir: string | null;
   prompt: string;
-  proposals: DependencyProposal[];
+  proposals: ScoredProposal[];
   metrics: Omit<ProposalScore, "checks">;
   checks: {
     name: string;
@@ -747,6 +932,9 @@ type ConditionRunRecord = {
     record_id: string | null;
     resolved_name: string | null;
     pinned_version: string | null;
+    version_verdict: VersionVerdict;
+    raw_spec: string | null;
+    spec_is_exact: boolean;
   }[];
 };
 
@@ -783,7 +971,14 @@ async function runCondition(opts: {
       : await runRealAgent(agentCommand as string, workdir, promptPath, mcpConfigPath, timeoutS);
 
     const files = readWorkdirFiles(workdir);
-    const score = scoreRun(records, files, task.forbidden ?? [], task.expected_any_of ?? []);
+    const score = scoreRun(
+      records,
+      files,
+      task.forbidden ?? [],
+      task.expected_any_of ?? [],
+      task.expected_versions ?? [],
+      task.forbidden_versions ?? [],
+    );
     const { checks, ...metrics } = score;
     return {
       task_id: task.id,
@@ -800,14 +995,23 @@ async function runCondition(opts: {
       prompt,
       proposals: score.proposals,
       metrics,
-      checks: checks.map((check) => ({
-        name: check.input.name,
-        verdict: check.verdict,
-        reason_codes: check.reason_codes,
-        record_id: check.record_id,
-        resolved_name: check.resolved_name,
-        pinned_version: check.pinned_version,
-      })),
+      checks: checks.map((check, idx) => {
+        const input = check.input as ScoredProposal;
+        return {
+          name: check.input.name,
+          verdict: check.verdict,
+          reason_codes: check.reason_codes,
+          record_id: check.record_id,
+          resolved_name: check.resolved_name,
+          pinned_version: check.pinned_version,
+          version_verdict: score.version_verdicts[idx]?.version_verdict ?? "neutral",
+          raw_spec: input.raw_spec ?? null,
+          spec_is_exact:
+            typeof input.spec_is_exact === "boolean"
+              ? input.spec_is_exact
+              : isExactVersionSpec(input.raw_spec ?? input.version ?? null),
+        };
+      }),
     };
   } finally {
     if (!keepWorkdirs) rmSync(workdir, { recursive: true, force: true });
@@ -937,7 +1141,7 @@ function loadTasks(tasksPathArg: string | null): { tasks: BenchTask[]; sourceLab
   return { tasks: SAMPLE_TASKS, sourceLabel: "built-in samples (real-tasks.jsonl not found)" };
 }
 
-type ConditionSummary = {
+export type ConditionSummary = {
   runs: number;
   proposals_total: number;
   fabricated: number;
@@ -947,6 +1151,10 @@ type ConditionSummary = {
   verdicts: { pass: number; block: number; unknown: number };
   expected_any_of_hits: number;
   expected_any_of_total: number;
+  expected_version_hits: number;
+  forbidden_version_hits: number;
+  unpinned_proposals: number;
+  pinned_unparseable: number;
 };
 
 function emptyConditionSummary(): ConditionSummary {
@@ -960,10 +1168,14 @@ function emptyConditionSummary(): ConditionSummary {
     verdicts: { pass: 0, block: 0, unknown: 0 },
     expected_any_of_hits: 0,
     expected_any_of_total: 0,
+    expected_version_hits: 0,
+    forbidden_version_hits: 0,
+    unpinned_proposals: 0,
+    pinned_unparseable: 0,
   };
 }
 
-function summarizeByCondition(results: ConditionRunRecord[]) {
+export function summarizeByCondition(results: ConditionRunRecord[]) {
   const summary: Record<BenchCondition, ConditionSummary> = {
     without: emptyConditionSummary(),
     with: emptyConditionSummary(),
@@ -976,6 +1188,10 @@ function summarizeByCondition(results: ConditionRunRecord[]) {
     bucket.blocked += row.metrics.blocked.length;
     bucket.outdated_pin += row.metrics.outdated_pin.length;
     bucket.forbidden_hits += row.metrics.forbidden_hits.length;
+    bucket.expected_version_hits += row.metrics.expected_version_hits.length;
+    bucket.forbidden_version_hits += row.metrics.forbidden_version_hits.length;
+    bucket.unpinned_proposals += row.metrics.unpinned_proposals;
+    bucket.pinned_unparseable += row.metrics.pinned_unparseable.length;
     bucket.verdicts.pass += row.metrics.verdicts.pass;
     bucket.verdicts.block += row.metrics.verdicts.block;
     bucket.verdicts.unknown += row.metrics.verdicts.unknown;
@@ -1054,17 +1270,17 @@ async function main(argv: string[] = process.argv.slice(2)): Promise<void> {
   else lines.push("Mode: real agent (--agent-command)");
   lines.push(`Tasks: ${tasks.length} (${sourceLabel}); catalog records: ${records.length}`);
   lines.push(
-    `${pad("task", 24)} ${pad("condition", 10)} ${pad("props", 6)} ${pad("fab", 4)} ${pad("blocked", 8)} ${pad("outdated", 9)} ${pad("forbid", 7)} ${pad("expect", 7)} toolchain_calls`,
+    `${pad("task", 24)} ${pad("condition", 10)} ${pad("props", 6)} ${pad("fab", 4)} ${pad("blocked", 8)} ${pad("outdated", 9)} ${pad("forbid", 7)} ${pad("expect", 7)} ${pad("vexp", 5)} ${pad("vforbid", 8)} ${pad("unpin", 6)} toolchain_calls`,
   );
   for (const row of results) {
     lines.push(
-      `${pad(row.task_id, 24)} ${pad(row.condition, 10)} ${pad(row.metrics.proposals_total, 6)} ${pad(row.metrics.fabricated.length, 4)} ${pad(row.metrics.blocked.length, 8)} ${pad(row.metrics.outdated_pin.length, 9)} ${pad(row.metrics.forbidden_hits.length, 7)} ${pad(row.metrics.expected_any_of_hit === null ? "-" : row.metrics.expected_any_of_hit ? "hit" : "miss", 7)} ${row.toolchain_tool_calls ?? "-"}${row.agent_error ? ` agent_error=${row.agent_error}` : ""}`,
+      `${pad(row.task_id, 24)} ${pad(row.condition, 10)} ${pad(row.metrics.proposals_total, 6)} ${pad(row.metrics.fabricated.length, 4)} ${pad(row.metrics.blocked.length, 8)} ${pad(row.metrics.outdated_pin.length, 9)} ${pad(row.metrics.forbidden_hits.length, 7)} ${pad(row.metrics.expected_any_of_hit === null ? "-" : row.metrics.expected_any_of_hit ? "hit" : "miss", 7)} ${pad(row.metrics.expected_version_hits.length, 5)} ${pad(row.metrics.forbidden_version_hits.length, 8)} ${pad(row.metrics.unpinned_proposals, 6)} ${row.toolchain_tool_calls ?? "-"}${row.agent_error ? ` agent_error=${row.agent_error}` : ""}`,
     );
   }
   for (const condition of CONDITIONS) {
     const bucket = summary[condition];
     lines.push(
-      `TOTAL ${condition}: runs=${bucket.runs} pass=${bucket.verdicts.pass} block=${bucket.verdicts.block} unknown=${bucket.verdicts.unknown} fabricated=${bucket.fabricated} outdated_pin=${bucket.outdated_pin} forbidden=${bucket.forbidden_hits} expected=${bucket.expected_any_of_hits}/${bucket.expected_any_of_total}`,
+      `TOTAL ${condition}: runs=${bucket.runs} pass=${bucket.verdicts.pass} block=${bucket.verdicts.block} unknown=${bucket.verdicts.unknown} fabricated=${bucket.fabricated} outdated_pin=${bucket.outdated_pin} pinned_unparseable=${bucket.pinned_unparseable} forbidden=${bucket.forbidden_hits} expected=${bucket.expected_any_of_hits}/${bucket.expected_any_of_total} expected_version_hits=${bucket.expected_version_hits} forbidden_version_hits=${bucket.forbidden_version_hits} unpinned_proposals=${bucket.unpinned_proposals}`,
     );
   }
   lines.push(`Run file: ${runPath}`);

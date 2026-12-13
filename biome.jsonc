@@ -45,6 +45,7 @@
       "!**/generated",
       "!**/site-data",
       "!**/local-evidence",
+      "!staging",
       "!evals/runs",
       "!**/coverage",
       "!**/public/catalog.json",
