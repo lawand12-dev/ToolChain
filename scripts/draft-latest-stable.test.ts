@@ -193,14 +193,15 @@ describe("draft-latest-stable", () => {
       if (input.includes("missing-pkg")) {
         return { ok: false, status: 404, json: async () => ({}) };
       }
-      if (input.includes("registry.npmjs.org")) {
+      const host = new URL(input).hostname;
+      if (host === "registry.npmjs.org") {
         return {
           ok: true,
           status: 200,
           json: async () => ({ "dist-tags": { latest: "1.4.0" }, versions: { "1.4.0": {} } }),
         };
       }
-      if (input.includes("pypi.org")) {
+      if (host === "pypi.org") {
         return { ok: true, status: 200, json: async () => ({ info: { version: "2.0.0" } }) };
       }
       return {
