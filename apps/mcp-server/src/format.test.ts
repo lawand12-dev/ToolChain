@@ -8,6 +8,7 @@ describe("MCP payload rendering", () => {
     expect(result.content[0]?.text).toBe(JSON.stringify(out));
     expect(result.content[0]?.text).not.toContain("\n");
     expect(result.structuredContent).toBe(out);
+    expect(result._meta?.["toolchain/cache"]).toEqual({ ttlMs: 300_000, cacheScope: "public" });
   });
 
   it("marks error payloads and keeps the same body", () => {

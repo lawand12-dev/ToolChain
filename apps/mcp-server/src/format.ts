@@ -9,6 +9,20 @@
 export type ToolResult = {
   content: { type: "text"; text: string }[];
   structuredContent: Record<string, unknown>;
+  _meta?: Record<string, unknown>;
+};
+
+/**
+ * Advisory result-cache hint, emitted under `_meta["toolchain/cache"]` on
+ * every tool result. The MCP SDK (1.32.x) has no per-tool cache-hint API —
+ * `ToolAnnotations` carries no ttl/cache fields — so this rides the
+ * protocol's opaque `_meta` channel. Clients that ignore unknown `_meta`
+ * keys are unaffected; the payload itself already carries the catalog
+ * snapshot identity (`catalog.version`) a caching client should key on.
+ */
+export const MCP_CACHE_HINTS = {
+  ttlMs: 300_000,
+  cacheScope: "public" as const,
 };
 
 /** Rough token estimate for a UTF-8 JSON string (~4 bytes per token). */
@@ -21,6 +35,7 @@ export function renderPayload(out: Record<string, unknown>): ToolResult {
   return {
     content: [{ type: "text", text: JSON.stringify(out) }],
     structuredContent: out,
+    _meta: { "toolchain/cache": { ...MCP_CACHE_HINTS } },
   };
 }
 

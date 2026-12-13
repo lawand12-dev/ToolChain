@@ -46,15 +46,17 @@ describe.skipIf(!hasCatalog)("stdio / HTTP payload parity", () => {
     );
   });
 
-  it("returns identical search payloads", () => {
-    const queries = ["react", "postgres", "sql", "api", "llm", "go", "rag", "zzznomatch"];
-    for (const query of queries) {
+  // One test per query: all 8 in a single test measured 3.1s standalone, so
+  // full-suite CPU contention pushed it past the 5s default timeout.
+  it.each(["react", "postgres", "sql", "api", "llm", "go", "rag", "zzznomatch"])(
+    "returns identical search payloads for %s",
+    (query) => {
       const args = { query, limit: 5 };
       expect(JSON.stringify(searchResources(http, args)), query).toBe(
         JSON.stringify(searchResources(stdio, args)),
       );
-    }
-  });
+    },
+  );
 
   it("returns identical resource summaries, sections, and full records", () => {
     const ids = stdio.records.slice(0, 8).map((record) => record.id);

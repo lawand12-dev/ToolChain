@@ -64,7 +64,7 @@ export type SearchArgs = {
   excludeLicenseSpdx?: string[];
   excludePricingModels?: string[];
   excludeIds?: string[];
-  versionStatusIn?: Array<"current" | "supported" | "maintenance" | "eol">;
+  versionStatusIn?: Array<"current" | "supported" | "maintenance" | "eol" | "unknown">;
   specEquals?: Record<string, unknown>;
   excludeAdvisorySeverity?: Array<"critical" | "high" | "medium" | "low">;
   facets?: boolean;
