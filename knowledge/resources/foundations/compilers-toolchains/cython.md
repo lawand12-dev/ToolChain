@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "cython", github_repo: "cython/cython"}
 links:
   official_site: "https://cython.readthedocs.io/"
-  documentation: null
+  documentation: https://cython.org
   repository: "https://github.com/cython/cython"
   changelog: null
   pricing: null
@@ -53,6 +53,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:cython: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/cython/json).'
     source_url: https://pypi.org/pypi/cython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:cython: links.documentation (source: https://github.com/cython/cython).'
+    source_url: https://github.com/cython/cython
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

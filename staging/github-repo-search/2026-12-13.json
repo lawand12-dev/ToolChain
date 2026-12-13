@@ -1,0 +1,74 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "GitHub API (api.github.com)",
+  "generated_by": "scripts/draft-github-repo-search.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 100,
+    "selected": 100,
+    "succeeded": 2,
+    "failed": 1,
+    "stopped_early_rate_limit": true,
+    "drafted": {
+      "links_repository": 2
+    },
+    "skipped_dupes": 0,
+    "skipped_by_reason": {
+      "ambiguous_multiple_exact_matches": 22,
+      "insufficient_evidence": 4,
+      "no_exact_match": 2
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 100,
+      "selected": 100,
+      "succeeded": 2,
+      "failed": 1,
+      "stopped_early_rate_limit": true,
+      "drafted": {
+        "links_repository": 2
+      },
+      "skipped_dupes": 0,
+      "skipped_by_reason": {
+        "ambiguous_multiple_exact_matches": 22,
+        "insufficient_evidence": 4,
+        "no_exact_match": 2
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:azure-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Azure/azure-cli",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/Azure/azure-cli",
+          "evidence_note": "GitHub search exact-name match for tech:azure-cli: Azure/azure-cli — \"Azure Command-Line Interface\" (search rank 1, acceptance rules v1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sap-hana",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/sap-architecture/sap-hana",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/sap-architecture/sap-hana",
+          "evidence_note": "GitHub search exact-name match for tech:sap-hana: sap-architecture/sap-hana — \"Reference Architecture for SAP HANA\" (search rank 10, acceptance rules v1)"
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "record_id": "mcp:snowflake-mcp",
+      "source_url": "https://api.github.com/search/repositories?q=snowflake-mcp%20in%3Aname",
+      "reason": "GitHub API rate limit exhausted"
+    }
+  ]
+}

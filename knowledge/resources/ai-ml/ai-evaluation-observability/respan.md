@@ -15,7 +15,7 @@ maintainer:
   url: "https://respan.ai"
 links:
   official_site: "https://respan.ai"
-  documentation: null
+  documentation: https://www.respan.ai/docs/documentation/overview
   repository: null
   changelog: null
   pricing: "https://respan.ai/pricing"
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:respan: links.documentation (source: https://www.respan.ai/docs/documentation/overview).'
+    source_url: https://www.respan.ai/docs/documentation/overview
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact usage rates and free-tier allowances are not pinned here; check the official pricing page."
   - "Supported instrumentation paths and compliance certifications are not verified in this entry."

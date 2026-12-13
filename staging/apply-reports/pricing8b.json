@@ -1,0 +1,77 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/pricing8-final.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:sonarcloud",
+      "path": "quality-security/static-analysis-typing/sonarcloud.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "$0: free tier for private projects up to 50k LOC (no card, no expiry); public OSI-licensed OSS repos free forever; SonarQube for IDE always free"
+            },
+            {
+              "name": "Team",
+              "price_usd_month": 34,
+              "summary": "$34/month starting price, monthly invoiced (upfront max private LOC; $34 covers up to 100k LOC, higher increments cost more): under 50 developers, 35+ languages, EU/US region, 14-day trial"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Contact sales, tailored annual pricing: over 50 developers, whole platform incl. 45+ languages, SSO/SCIM, portfolios, OWASP/MISRA reporting, zero retention/BYOK with LLMs; no fixed price shown"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://sonarcloud.io/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://sonarcloud.io/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "record_id": "tech:notion",
+      "path": "developer-tools/docs-authoring/notion.md",
+      "kind": "registry",
+      "reason": "no applicable fields (already-present=1, conflicts=0, invalid=0, user-skipped=0)"
+    }
+  ],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 2,
+    "applied_records": 1,
+    "applied_fields": 1,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 1,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 1
+  }
+}

@@ -73,7 +73,27 @@ fit:
   tradeoffs:
     - statement: "One vault plus policy-checked proxy injection for many sandboxes, traded against per-request credit pricing on hosted plans (self-hosting is Apache-2.0 free)."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:posthog
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:supabase
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:unsloth
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:archil
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:assistant-ui
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -105,6 +125,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:posthog for tech:onecli: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:supabase for tech:onecli: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:unsloth for tech:onecli: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:archil for tech:onecli: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship works_with tech:assistant-ui for tech:onecli: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
+    source_url: https://toolchain.run/collections#yc-infra-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact proxy protocol/policy-rule surface and vault integrations beyond the homepage list were not pinned here; check official docs before routing production credentials."
   - "SOC 2 Type II is stated on the homepage; the underlying report itself was not inspected for this record."

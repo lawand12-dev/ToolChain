@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "culori", github_repo: "Evercoder/culori"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://culorijs.org
   repository: "https://github.com/Evercoder/culori"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:culori: maintainer.name, maintainer.type (source: https://registry.npmjs.org/culori).'
     source_url: https://registry.npmjs.org/culori
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:culori: links.documentation (source: https://github.com/danburzo/culori).'
+    source_url: https://github.com/danburzo/culori
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -104,6 +104,98 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:beautifulsoup4
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:chardet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:gitpython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:tenacity
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:tiktoken
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:openai-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:anthropic-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:jedi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:peft
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:flash-attention
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:mkdocs-material
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -149,6 +241,144 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: beautifulsoup4 (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:chardet for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: chardet (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:datasets for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: datasets (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:gitpython for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: GitPython (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: python-dotenv (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: PyYAML (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:requests for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: requests (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:rich for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: rich (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:typer for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: typer (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:tenacity for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: tenacity (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: tqdm (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: protobuf; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:tiktoken for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: tiktoken; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:transformers for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: transformers; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:openai-api for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: openai; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: anthropic; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:jedi for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: jedi; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: torch>=2.0.0; extra == "inference" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:peft for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: peft; extra == "inference" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:flash-attention for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: flash_attn>=2.0.0; extra == "inference" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:pytest for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: pytest; extra == "test" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: pytest-cov; extra == "test" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:mkdocs-material for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: mkdocs-material; extra == "docs" (source: https://pypi.org/pypi/swebench/json).'
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Leaderboard rankings change weekly as new models and agent scaffolds are submitted; always inspect date, scaffold, and cost per resolved instance.
 spec:

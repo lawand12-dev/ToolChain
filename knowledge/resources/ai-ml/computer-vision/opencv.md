@@ -62,6 +62,10 @@ relationships:
   - {"target_id": "tech:mediapipe", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "General-purpose CV library alternative to MediaPipe's on-device ML solution graph.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:ultralytics", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Ultralytics pipelines commonly use OpenCV for image IO and preprocessing.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:pytorch", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "OpenCV-preprocessed frames feed PyTorch vision models in training and inference pipelines.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -74,6 +78,12 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms opencv-python latest stable version 5.1.0.95 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/opencv-python/json","source_tier":"tier2_registry_advisory","version_scope":"5.1.0.95","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/opencv-python/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/opencv-python/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:opencv: PyPI requires_dist of opencv-python@5.1.0.95: numpy<2.0; python_version < "3.9" (source: https://pypi.org/pypi/opencv-python/json).'
+    source_url: https://pypi.org/pypi/opencv-python/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Contrib modules (opencv-contrib-python) and headless wheels differ from the main wheel; pin the exact wheel variant."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

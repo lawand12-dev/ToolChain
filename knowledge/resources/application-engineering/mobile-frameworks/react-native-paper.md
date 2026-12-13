@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-native-paper", github_repo: "callstack/react-native-paper"}
 links:
   official_site: "https://callstack.github.io/react-native-paper"
-  documentation: null
+  documentation: https://reactnativepaper.com
   repository: "https://github.com/callstack/react-native-paper"
   changelog: null
   pricing: null

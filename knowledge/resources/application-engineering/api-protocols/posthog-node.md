@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "posthog-node", github_repo: "PostHog/posthog-js"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://posthog.com/docs/libraries/js
   repository: "https://github.com/PostHog/posthog-js"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:posthog-node: maintainer.name, maintainer.type (source: https://registry.npmjs.org/posthog-node).'
     source_url: https://registry.npmjs.org/posthog-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:posthog-node: links.documentation (source: https://github.com/PostHog/posthog-js).'
+    source_url: https://github.com/PostHog/posthog-js
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

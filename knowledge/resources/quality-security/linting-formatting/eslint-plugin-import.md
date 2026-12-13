@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists eslint-plugin-import version 2.32.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/eslint-plugin-import", "source_tier": "tier2_registry_advisory", "version_scope": "2.32.0", "observed_at": "2026-12-12"}
@@ -45,6 +57,24 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-import: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/import-js/eslint-plugin-import).'
     source_url: https://github.com/import-js/eslint-plugin-import
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:eslint-plugin-import: npm registry dependencies of eslint-plugin-import@2.32.0: debug ^3.2.7 (source: https://registry.npmjs.org/eslint-plugin-import).'
+    source_url: https://registry.npmjs.org/eslint-plugin-import
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:eslint-plugin-import: npm registry dependencies of eslint-plugin-import@2.32.0: minimatch ^3.1.2 (source: https://registry.npmjs.org/eslint-plugin-import).'
+    source_url: https://registry.npmjs.org/eslint-plugin-import
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:eslint-plugin-import: npm registry dependencies of eslint-plugin-import@2.32.0: semver ^6.3.1 (source: https://registry.npmjs.org/eslint-plugin-import).'
+    source_url: https://registry.npmjs.org/eslint-plugin-import
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

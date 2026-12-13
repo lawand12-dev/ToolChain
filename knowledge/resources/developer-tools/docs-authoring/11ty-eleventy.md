@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@11ty/eleventy", github_repo: "11ty/buildawesome"}
 links:
   official_site: "https://www.11ty.dev/"
-  documentation: null
+  documentation: https://build.awesome.me/
   repository: "https://github.com/11ty/buildawesome"
   changelog: null
   pricing: null
@@ -37,7 +37,47 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:entities
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:js-yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:kleur
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:luxon
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:markdown-it
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:minimist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:picomatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:slugify
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @11ty/eleventy version 3.1.8 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@11ty%2feleventy", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.8", "observed_at": "2026-12-12"}
@@ -46,6 +86,66 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:11ty-eleventy: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/11ty/buildawesome).'
     source_url: https://github.com/11ty/buildawesome
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:11ty-eleventy: npm registry dependencies of @11ty/eleventy@3.1.8: debug ^4.4.3 (source: https://registry.npmjs.org/%4011ty%2Feleventy).'
+    source_url: https://registry.npmjs.org/%4011ty%2Feleventy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:entities for tech:11ty-eleventy: npm registry dependencies of @11ty/eleventy@3.1.8: entities ^6.0.1 (source: https://registry.npmjs.org/%4011ty%2Feleventy).'
+    source_url: https://registry.npmjs.org/%4011ty%2Feleventy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:11ty-eleventy: npm registry dependencies of @11ty/eleventy@3.1.8: js-yaml ^4.1.1 (source: https://registry.npmjs.org/%4011ty%2Feleventy).'
+    source_url: https://registry.npmjs.org/%4011ty%2Feleventy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:kleur for tech:11ty-eleventy: npm registry dependencies of @11ty/eleventy@3.1.8: kleur ^4.1.5 (source: https://registry.npmjs.org/%4011ty%2Feleventy).'
+    source_url: https://registry.npmjs.org/%4011ty%2Feleventy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:luxon for tech:11ty-eleventy: npm registry dependencies of @11ty/eleventy@3.1.8: luxon ^3.7.2 (source: https://registry.npmjs.org/%4011ty%2Feleventy).'
+    source_url: https://registry.npmjs.org/%4011ty%2Feleventy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:markdown-it for tech:11ty-eleventy: npm registry dependencies of @11ty/eleventy@3.1.8: markdown-it ^14.3.3 (source: https://registry.npmjs.org/%4011ty%2Feleventy).'
+    source_url: https://registry.npmjs.org/%4011ty%2Feleventy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:11ty-eleventy: npm registry dependencies of @11ty/eleventy@3.1.8: minimist ^1.2.8 (source: https://registry.npmjs.org/%4011ty%2Feleventy).'
+    source_url: https://registry.npmjs.org/%4011ty%2Feleventy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:11ty-eleventy: npm registry dependencies of @11ty/eleventy@3.1.8: picomatch ^4.0.7 (source: https://registry.npmjs.org/%4011ty%2Feleventy).'
+    source_url: https://registry.npmjs.org/%4011ty%2Feleventy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:11ty-eleventy: npm registry dependencies of @11ty/eleventy@3.1.8: semver ^7.8.5 (source: https://registry.npmjs.org/%4011ty%2Feleventy).'
+    source_url: https://registry.npmjs.org/%4011ty%2Feleventy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:slugify for tech:11ty-eleventy: npm registry dependencies of @11ty/eleventy@3.1.8: slugify ^1.6.9 (source: https://registry.npmjs.org/%4011ty%2Feleventy).'
+    source_url: https://registry.npmjs.org/%4011ty%2Feleventy
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

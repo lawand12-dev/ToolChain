@@ -17,7 +17,7 @@ external_ids:
   github_repo: "idavidrein/gpqa"
 links:
   official_site: null
-  documentation: null
+  documentation: https://arxiv.org/abs/2311.12022
   repository: "https://github.com/idavidrein/gpqa"
   changelog: null
 license:
@@ -61,6 +61,12 @@ evidence:
   - {id: "ev-002", claim: "The GPQA paper describes expert-written graduate-level multiple-choice questions in biology, physics, and chemistry.", source_url: "https://arxiv.org/abs/2311.12022", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms idavidrein/gpqa license MIT (accessed 2026-12-12).","source_url":"https://github.com/idavidrein/gpqa/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the MIT license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/idavidrein/gpqa", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:gpqa: links.documentation (source: https://github.com/idavidrein/gpqa).'
+    source_url: https://github.com/idavidrein/gpqa
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact dataset access terms and licence expression were not pinned for this record on 2026-12-11; confirm in the repository before redistributing items."
   - "Latest stable dataset release/variant names and sizes were not pinned for this record; cite the GPQA variant you scored."

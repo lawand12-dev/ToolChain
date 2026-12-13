@@ -40,6 +40,10 @@ fit:
 relationships:
   - {"target_id": "tech:gcp", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The Google Cloud Platform resource provider for Pulumi lets you use GCP resources in Pulumi cloud programs.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:pulumi", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The GCP package is a Pulumi resource package installed with npm install @pulumi/gcp for use in Pulumi programs.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:types-express
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @pulumi/gcp version 10.6.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@pulumi%2fgcp", "source_tier": "tier2_registry_advisory", "version_scope": "10.6.0", "observed_at": "2026-12-12"}
@@ -48,6 +52,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:pulumi-gcp: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pulumi/pulumi-gcp).'
     source_url: https://github.com/pulumi/pulumi-gcp
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:types-express for tech:pulumi-gcp: npm registry dependencies of @pulumi/gcp@10.6.0: @types/express ^4.16.0 (source: https://registry.npmjs.org/%40pulumi%2Fgcp).'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fgcp
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

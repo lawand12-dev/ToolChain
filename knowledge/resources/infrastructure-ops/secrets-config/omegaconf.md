@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "omegaconf", github_repo: "hydra-ecosystem/omegaconf"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://omegaconf.cli.dev/
   repository: "https://github.com/hydra-ecosystem/omegaconf"
   changelog: null
   pricing: null
@@ -37,7 +37,35 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:attrs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:build
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest-mock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists omegaconf version 2.4.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/omegaconf/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.0", "observed_at": "2026-12-12"}
@@ -45,6 +73,54 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms omegaconf module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/omegaconf/json","source_tier":"tier2_registry_advisory","version_scope":"2.4.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:omegaconf: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/omegaconf/json).'
+    source_url: https://pypi.org/pypi/omegaconf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:omegaconf: links.documentation (source: https://github.com/hydra-ecosystem/omegaconf).'
+    source_url: https://github.com/hydra-ecosystem/omegaconf
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: PyYAML>=5.1.0 (source: https://pypi.org/pypi/omegaconf/json).'
+    source_url: https://pypi.org/pypi/omegaconf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: sphinx; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
+    source_url: https://pypi.org/pypi/omegaconf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: attrs; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
+    source_url: https://pypi.org/pypi/omegaconf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:build for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: build; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
+    source_url: https://pypi.org/pypi/omegaconf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: pytest; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
+    source_url: https://pypi.org/pypi/omegaconf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: pytest-mock; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
+    source_url: https://pypi.org/pypi/omegaconf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: ruff==0.15.22; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
     source_url: https://pypi.org/pypi/omegaconf/json
     source_tier: tier2_registry_advisory
     version_scope: null

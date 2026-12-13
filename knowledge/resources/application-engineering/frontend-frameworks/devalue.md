@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "devalue", github_repo: "sveltejs/devalue"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://svelte.dev/repl/138d70def7a748ce9eda736ef1c71239
   repository: "https://github.com/sveltejs/devalue"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:devalue: maintainer.name, maintainer.type (source: https://registry.npmjs.org/devalue).'
     source_url: https://registry.npmjs.org/devalue
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:devalue: links.documentation (source: https://github.com/sveltejs/devalue).'
+    source_url: https://github.com/sveltejs/devalue
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -143,6 +143,22 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-003"
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:backoff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "npm"
@@ -183,6 +199,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-006
+    claim: "langfuse@5.3.0 (official langfuse-python pyproject.toml at tag v5.3.0) requires httpx>=0.15.4,<1.0."
+    source_url: https://github.com/langfuse/langfuse-python/blob/v5.3.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: "langfuse@5.3.0 (official langfuse-python pyproject.toml at tag v5.3.0) requires pydantic>=2,<3."
+    source_url: https://github.com/langfuse/langfuse-python/blob/v5.3.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: "langfuse@5.3.0 (official langfuse-python pyproject.toml at tag v5.3.0) requires backoff>=1.10.0."
+    source_url: https://github.com/langfuse/langfuse-python/blob/v5.3.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: "langfuse@5.3.0 (official langfuse-python pyproject.toml at tag v5.3.0) requires packaging>=23.2,<27.0."
+    source_url: https://github.com/langfuse/langfuse-python/blob/v5.3.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact Langfuse Cloud monthly observation quotas and enterprise licensing terms should be verified on langfuse.com/pricing."
 spec:

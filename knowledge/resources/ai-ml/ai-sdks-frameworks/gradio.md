@@ -61,6 +61,94 @@ fit:
 relationships:
   - {"target_id": "tech:huggingface", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Gradio is the Hugging Face ecosystem's demo UI, notably for Spaces.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:streamlit", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Python data-app UI alternative focused on ML demos rather than dashboards.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:anyio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:brotli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:markupsafe
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:python-multipart
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:pytz
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:tomlkit
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:uvicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:mcp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:authlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:itsdangerous
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "PyPI"
@@ -73,6 +161,138 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms gradio latest stable version 6.33.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/gradio/json","source_tier":"tier2_registry_advisory","version_scope":"6.33.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/gradio/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/gradio/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:gradio: PyPI requires_dist of gradio@6.33.0: anyio<5.0,>=3.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:gradio: PyPI requires_dist of gradio@6.33.0: brotli>=1.2.1 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:gradio: PyPI requires_dist of gradio@6.33.0: fastapi<1.0,>=0.115.2 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:gradio: PyPI requires_dist of gradio@6.33.0: httpx<1.0,>=0.24.1 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:gradio: PyPI requires_dist of gradio@6.33.0: huggingface-hub<3.0,>=1.16.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:gradio: PyPI requires_dist of gradio@6.33.0: jinja2<4.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:markupsafe for tech:gradio: PyPI requires_dist of gradio@6.33.0: markupsafe<4.0,>=2.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:gradio: PyPI requires_dist of gradio@6.33.0: numpy<3.0,>=1.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:gradio: PyPI requires_dist of gradio@6.33.0: orjson~=3.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:gradio: PyPI requires_dist of gradio@6.33.0: packaging (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:gradio: PyPI requires_dist of gradio@6.33.0: pandas<4.0,>=1.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:gradio: PyPI requires_dist of gradio@6.33.0: pillow<14.0,>=8.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:gradio: PyPI requires_dist of gradio@6.33.0: pydantic<=3.0,>=2.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:python-multipart for tech:gradio: PyPI requires_dist of gradio@6.33.0: python-multipart<1.0,>=0.0.18 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:gradio: PyPI requires_dist of gradio@6.33.0: pytz>=2017.2 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:gradio: PyPI requires_dist of gradio@6.33.0: pyyaml<7.0,>=5.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:tomlkit for tech:gradio: PyPI requires_dist of gradio@6.33.0: tomlkit<0.15.0,>=0.12.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:typer for tech:gradio: PyPI requires_dist of gradio@6.33.0: typer<1.0,>=0.12 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:gradio: PyPI requires_dist of gradio@6.33.0: uvicorn>=0.14.0 (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:gradio: PyPI requires_dist of gradio@6.33.0: mcp<2.0.0,>=1.21.0; extra == "mcp" (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:authlib for tech:gradio: PyPI requires_dist of gradio@6.33.0: authlib; extra == "oauth" (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:itsdangerous for tech:gradio: PyPI requires_dist of gradio@6.33.0: itsdangerous; extra == "oauth" (source: https://pypi.org/pypi/gradio/json).'
+    source_url: https://pypi.org/pypi/gradio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Component APIs (Interface vs Blocks) evolve across majors; pin gradio and rebuild demos against the pinned docs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

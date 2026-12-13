@@ -42,7 +42,19 @@ versions:
   scheme: semver
   latest_stable: "3.4.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-05-01"
+    - major: '1'
+      status: unknown
+      released_at: "2015-08-25"
+    - major: '2'
+      status: unknown
+      released_at: "2016-06-21"
+    - major: '3'
+      status: current
+      released_at: "2018-10-29"
 fit:
   use_when:
     - {statement: "Elixir services need schemas, changesets, and a Repo pattern with composable type-aware queries.", evidence_ids: ["ev-002"]}
@@ -69,6 +81,12 @@ evidence:
   - {id: ev-001, claim: "Ecto GitHub repository states Ecto is licensed under the Apache License, Version 2.0, and lists SQL database adapters.", source_url: "https://github.com/elixir-ecto/ecto", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Ecto documentation describes schemas, changesets, queries, and repositories for Elixir data mapping.", source_url: "https://hexdocs.pm/ecto", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms elixir-ecto/ecto latest stable version 3.4.5 (accessed 2026-12-12).","source_url":"https://github.com/elixir-ecto/ecto/releases/tag/v3.4.5","source_tier":"tier2_registry_advisory","version_scope":"3.4.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ecto: versions.tracked_majors (source: https://hex.pm/api/packages/ecto).'
+    source_url: https://hex.pm/api/packages/ecto
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "ecto_sql and per-database adapter version compatibility were not verified in this record."

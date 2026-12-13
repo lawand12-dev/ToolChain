@@ -90,6 +90,22 @@ relationships:
     conditions: "Expo is a platform/toolchain built on React Native providing managed native builds, OTA updates, and batteries-included modules."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:memoize-one
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-003"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:ws
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "npm"
@@ -109,6 +125,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.89.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship requires tech:memoize-one for tech:react-native: npm registry dependencies of react-native@0.89.0: memoize-one ^6.0.0 (source: https://registry.npmjs.org/react-native).'
+    source_url: https://registry.npmjs.org/react-native
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:react-native: npm registry dependencies of react-native@0.89.0: semver ^7.1.3 (source: https://registry.npmjs.org/react-native).'
+    source_url: https://registry.npmjs.org/react-native
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:ws for tech:react-native: npm registry dependencies of react-native@0.89.0: ws ^7.5.10 (source: https://registry.npmjs.org/react-native).'
+    source_url: https://registry.npmjs.org/react-native
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:react-native: npm registry dependencies of react-native@0.89.0: yargs ^17.6.2 (source: https://registry.npmjs.org/react-native).'
+    source_url: https://registry.npmjs.org/react-native
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact React version paired with each React Native 0.x release is specified per release; confirm it in the 0.89.0 release notes before pinning dependencies."
 spec:

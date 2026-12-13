@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "qrcode", github_repo: "lincolnloop/python-qrcode"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://pypi.python.org/pypi/qrcode
   repository: "https://github.com/lincolnloop/python-qrcode"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:qrcode: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/qrcode/json).'
     source_url: https://pypi.org/pypi/qrcode/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:qrcode: links.documentation (source: https://github.com/lincolnloop/python-qrcode).'
+    source_url: https://github.com/lincolnloop/python-qrcode
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

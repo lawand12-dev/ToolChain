@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "passport-github", github_repo: "jaredhanson/passport-github"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.passportjs.org/packages/passport-github/?utm_source=github&utm_medium=referral&utm_campaign=passport-github&utm_content=about
   repository: "https://github.com/jaredhanson/passport-github"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:passport-github: maintainer.name, maintainer.type (source: https://registry.npmjs.org/passport-github).'
     source_url: https://registry.npmjs.org/passport-github
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:passport-github: links.documentation (source: https://github.com/jaredhanson/passport-github).'
+    source_url: https://github.com/jaredhanson/passport-github
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

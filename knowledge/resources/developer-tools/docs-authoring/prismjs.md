@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "prismjs", github_repo: "PrismJS/prism"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://prismjs.com
   repository: "https://github.com/PrismJS/prism"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:prismjs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/prismjs).'
     source_url: https://registry.npmjs.org/prismjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:prismjs: links.documentation (source: https://github.com/PrismJS/prism).'
+    source_url: https://github.com/PrismJS/prism
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

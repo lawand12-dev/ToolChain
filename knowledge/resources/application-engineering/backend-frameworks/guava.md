@@ -35,7 +35,49 @@ versions:
   scheme: "semver"
   latest_stable: "33.8.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '10'
+      status: unknown
+      released_at: "2011-09-28"
+    - major: '11'
+      status: unknown
+      released_at: "2011-12-18"
+    - major: '12'
+      status: unknown
+      released_at: "2012-04-30"
+    - major: '13'
+      status: unknown
+      released_at: "2012-08-02"
+    - major: '14'
+      status: unknown
+      released_at: "2013-02-25"
+    - major: '15'
+      status: unknown
+      released_at: "2013-09-06"
+    - major: '16'
+      status: unknown
+      released_at: "2014-01-17"
+    - major: '17'
+      status: unknown
+      released_at: "2014-04-22"
+    - major: '18'
+      status: unknown
+      released_at: "2014-08-25"
+    - major: '19'
+      status: unknown
+      released_at: "2015-12-09"
+    - major: '20'
+      status: unknown
+      released_at: "2016-10-28"
+    - major: '21'
+      status: unknown
+      released_at: "2017-01-12"
+    - major: '22'
+      status: unknown
+      released_at: "2017-05-22"
+    - major: '23'
+      status: current
+      released_at: "2017-08-04"
 fit:
   use_when:
     - {statement: "You need battle-tested Java collections (immutable, multimap, ranges), caching, or concurrency utilities beyond the JDK.", evidence_ids: ["ev-002"]}
@@ -58,6 +100,12 @@ evidence:
   - {id: "ev-001", claim: "Guava is distributed under the Apache License 2.0 in the google/guava repository LICENSE file on GitHub.", source_url: "https://github.com/google/guava/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official google/guava README describes Guava as Google core libraries for Java covering collections, caching, primitives, concurrency, strings, I/O, and graphs.", source_url: "https://github.com/google/guava#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms google/guava latest stable version 33.8.0 (accessed 2026-12-12).","source_url":"https://github.com/google/guava/releases/tag/v33.8.0","source_tier":"tier2_registry_advisory","version_scope":"33.8.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:guava: versions.tracked_majors (source: https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json).'
+    source_url: https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Guava releases on Maven Central."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

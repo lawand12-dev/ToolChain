@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "sqlglot", github_repo: "tobymao/sqlglot"}
 links:
   official_site: "https://sqlglot.com/sqlglot.html"
-  documentation: null
+  documentation: https://sqlglot.com/
   repository: "https://github.com/tobymao/sqlglot"
   changelog: null
   pricing: null

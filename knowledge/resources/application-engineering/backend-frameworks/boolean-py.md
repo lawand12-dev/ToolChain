@@ -43,7 +43,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:build
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pycodestyle
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists boolean-py version 5.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/boolean-py/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.0", "observed_at": "2026-12-12"}
@@ -53,6 +73,36 @@ evidence:
   - {"id":"ev-005","claim":"PyPI registry confirms boolean-py module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/boolean-py/json","source_tier":"tier2_registry_advisory","version_scope":"5.0","observed_at":"2026-12-12"}
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:boolean-py: maintainer.name, maintainer.type (source: https://pypi.org/pypi/boolean-py/json).'
+    source_url: https://pypi.org/pypi/boolean-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:boolean-py: PyPI requires_dist of boolean-py@5.0: pytest!=7.0.0,>=6; extra == "testing" (source: https://pypi.org/pypi/boolean-py/json).'
+    source_url: https://pypi.org/pypi/boolean-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:boolean-py: PyPI requires_dist of boolean-py@5.0: pytest-xdist>=2; extra == "testing" (source: https://pypi.org/pypi/boolean-py/json).'
+    source_url: https://pypi.org/pypi/boolean-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:build for tech:boolean-py: PyPI requires_dist of boolean-py@5.0: build; extra == "dev" (source: https://pypi.org/pypi/boolean-py/json).'
+    source_url: https://pypi.org/pypi/boolean-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pycodestyle for tech:boolean-py: PyPI requires_dist of boolean-py@5.0: pycodestyle; extra == "linting" (source: https://pypi.org/pypi/boolean-py/json).'
+    source_url: https://pypi.org/pypi/boolean-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:boolean-py: PyPI requires_dist of boolean-py@5.0: Sphinx>=3.3.1; extra == "docs" (source: https://pypi.org/pypi/boolean-py/json).'
     source_url: https://pypi.org/pypi/boolean-py/json
     source_tier: tier2_registry_advisory
     version_scope: null

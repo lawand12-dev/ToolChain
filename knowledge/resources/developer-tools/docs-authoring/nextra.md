@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "nextra", github_repo: "shuding/nextra"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://nextra.site
   repository: "https://github.com/shuding/nextra"
   changelog: null
   pricing: null
@@ -39,6 +39,46 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:docusaurus", relation: "alternative_to", status: "conditional", conditions: "Nextra is a Next.js and MDX based site generator, while Docusaurus is a React-based static documentation site generator with MDX content, docs versioning and i18n.", evidence_ids: ["ev-001"]}
+  - target_id: tech:headless-ui
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:clsx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:fast-glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:katex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:mdast-util-from-markdown
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:rehype-raw
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:remark-gfm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:shiki
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists nextra version 4.6.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/nextra", "source_tier": "tier2_registry_advisory", "version_scope": "4.6.1", "observed_at": "2026-12-12"}
@@ -46,6 +86,66 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:nextra: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/shuding/nextra).'
     source_url: https://github.com/shuding/nextra
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:headless-ui for tech:nextra: npm registry dependencies of nextra@4.6.1: @headlessui/react ^2.1.2 (source: https://registry.npmjs.org/nextra).'
+    source_url: https://registry.npmjs.org/nextra
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:nextra: npm registry dependencies of nextra@4.6.1: clsx ^2.1.0 (source: https://registry.npmjs.org/nextra).'
+    source_url: https://registry.npmjs.org/nextra
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:fast-glob for tech:nextra: npm registry dependencies of nextra@4.6.1: fast-glob ^3.3.2 (source: https://registry.npmjs.org/nextra).'
+    source_url: https://registry.npmjs.org/nextra
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:katex for tech:nextra: npm registry dependencies of nextra@4.6.1: katex ^0.16.21 (source: https://registry.npmjs.org/nextra).'
+    source_url: https://registry.npmjs.org/nextra
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:mdast-util-from-markdown for tech:nextra: npm registry dependencies of nextra@4.6.1: mdast-util-from-markdown ^2.0.1 (source: https://registry.npmjs.org/nextra).'
+    source_url: https://registry.npmjs.org/nextra
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:rehype-raw for tech:nextra: npm registry dependencies of nextra@4.6.1: rehype-raw ^7.0.0 (source: https://registry.npmjs.org/nextra).'
+    source_url: https://registry.npmjs.org/nextra
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:remark-gfm for tech:nextra: npm registry dependencies of nextra@4.6.1: remark-gfm ^4.0.0 (source: https://registry.npmjs.org/nextra).'
+    source_url: https://registry.npmjs.org/nextra
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:shiki for tech:nextra: npm registry dependencies of nextra@4.6.1: shiki ^3.2.1 (source: https://registry.npmjs.org/nextra).'
+    source_url: https://registry.npmjs.org/nextra
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:nextra: npm registry dependencies of nextra@4.6.1: yaml ^2.3.2 (source: https://registry.npmjs.org/nextra).'
+    source_url: https://registry.npmjs.org/nextra
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:zod for tech:nextra: npm registry dependencies of nextra@4.6.1: zod ^4.1.12 (source: https://registry.npmjs.org/nextra).'
+    source_url: https://registry.npmjs.org/nextra
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

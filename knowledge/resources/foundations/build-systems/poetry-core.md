@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "poetry-core", github_repo: "python-poetry/poetry"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://python-poetry.org
   repository: https://github.com/python-poetry/poetry
   changelog: null
   pricing: null

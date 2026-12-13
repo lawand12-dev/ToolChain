@@ -114,6 +114,38 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:anyio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:websockets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:google-auth
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
 security:
   execution_model: remote_api
   osv_ecosystem: PyPI
@@ -161,6 +193,54 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:openai-api: PyPI requires_dist of openai@3.68.0: anyio<5,>=4.10.0 (source: https://pypi.org/pypi/openai/json).'
+    source_url: https://pypi.org/pypi/openai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:openai-api: PyPI requires_dist of openai@3.68.0: pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13 (source: https://pypi.org/pypi/openai/json).'
+    source_url: https://pypi.org/pypi/openai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:openai-api: PyPI requires_dist of openai@3.68.0: aiohttp>=3.14.4; extra == "aiohttp" (source: https://pypi.org/pypi/openai/json).'
+    source_url: https://pypi.org/pypi/openai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:openai-api: PyPI requires_dist of openai@3.68.0: urllib3<3,>=2.7.0; extra == "bedrock" (source: https://pypi.org/pypi/openai/json).'
+    source_url: https://pypi.org/pypi/openai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:openai-api: PyPI requires_dist of openai@3.68.0: numpy>=1; extra == "datalib" (source: https://pypi.org/pypi/openai/json).'
+    source_url: https://pypi.org/pypi/openai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:openai-api: PyPI requires_dist of openai@3.68.0: pandas>=1.2.3; extra == "datalib" (source: https://pypi.org/pypi/openai/json).'
+    source_url: https://pypi.org/pypi/openai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:openai-api: PyPI requires_dist of openai@3.68.0: websockets<18,>=13; extra == "realtime" (source: https://pypi.org/pypi/openai/json).'
+    source_url: https://pypi.org/pypi/openai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:google-auth for tech:openai-api: PyPI requires_dist of openai@3.68.0: google-auth[requests]<3,>=2.36; extra == "vertex" (source: https://pypi.org/pypi/openai/json).'
+    source_url: https://pypi.org/pypi/openai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Specific model token prices, context limits, and deprecation schedules change frequently and must be checked per model snapshot.
 spec:

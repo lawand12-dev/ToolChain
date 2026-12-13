@@ -69,6 +69,34 @@ fit:
 relationships:
   - {"target_id": "tech:evidently", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Pre-training data-quality alternative to post-deployment monitoring reports.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Cleanlab consumes scikit-learn-style predicted probabilities for confident learning.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:termcolor
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -81,6 +109,48 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms cleanlab latest stable version 2.9.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cleanlab/json","source_tier":"tier2_registry_advisory","version_scope":"2.9.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:cleanlab: versions.tracked_majors (source: https://pypi.org/pypi/cleanlab/json).'
+    source_url: https://pypi.org/pypi/cleanlab/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: numpy>=1.22 (source: https://pypi.org/pypi/cleanlab/json).'
+    source_url: https://pypi.org/pypi/cleanlab/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: scikit-learn>=1.1 (source: https://pypi.org/pypi/cleanlab/json).'
+    source_url: https://pypi.org/pypi/cleanlab/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: tqdm>=4.53.0 (source: https://pypi.org/pypi/cleanlab/json).'
+    source_url: https://pypi.org/pypi/cleanlab/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: pandas>=1.4.0 (source: https://pypi.org/pypi/cleanlab/json).'
+    source_url: https://pypi.org/pypi/cleanlab/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:termcolor for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: termcolor>=2.4.0 (source: https://pypi.org/pypi/cleanlab/json).'
+    source_url: https://pypi.org/pypi/cleanlab/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: datasets>=2.7.0; extra == "all" (source: https://pypi.org/pypi/cleanlab/json).'
+    source_url: https://pypi.org/pypi/cleanlab/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: matplotlib>=3.5.1; extra == "all" (source: https://pypi.org/pypi/cleanlab/json).'
     source_url: https://pypi.org/pypi/cleanlab/json
     source_tier: tier2_registry_advisory
     version_scope: null

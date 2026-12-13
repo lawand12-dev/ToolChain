@@ -37,7 +37,63 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:parso
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:docopt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:django
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:attrs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:docutils
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:markupsafe
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists jedi version 0.20.2 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/jedi/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.20.2", "observed_at": "2026-12-12"}
@@ -45,6 +101,90 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms jedi module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jedi/json","source_tier":"tier2_registry_advisory","version_scope":"0.20.2","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:jedi: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:parso for tech:jedi: PyPI requires_dist of jedi@0.20.2: parso<0.9.0,>=0.8.7 (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:jedi: PyPI requires_dist of jedi@0.20.2: pytest<9.0.0; extra == "dev" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:docopt for tech:jedi: PyPI requires_dist of jedi@0.20.2: docopt; extra == "dev" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:jedi: PyPI requires_dist of jedi@0.20.2: colorama; extra == "dev" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:django for tech:jedi: PyPI requires_dist of jedi@0.20.2: Django; extra == "dev" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:jedi: PyPI requires_dist of jedi@0.20.2: attrs; extra == "dev" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:jedi: PyPI requires_dist of jedi@0.20.2: docutils==0.22.4; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:jedi: PyPI requires_dist of jedi@0.20.2: Jinja2==3.1.6; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:markupsafe for tech:jedi: PyPI requires_dist of jedi@0.20.2: MarkupSafe==3.0.3; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:jedi: PyPI requires_dist of jedi@0.20.2: packaging==26.2; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:jedi: PyPI requires_dist of jedi@0.20.2: Pygments==2.20.0; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:jedi: PyPI requires_dist of jedi@0.20.2: requests==2.33.1; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:jedi: PyPI requires_dist of jedi@0.20.2: Sphinx==9.1.0; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
+    source_url: https://pypi.org/pypi/jedi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:jedi: PyPI requires_dist of jedi@0.20.2: urllib3==2.6.3; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
     source_url: https://pypi.org/pypi/jedi/json
     source_tier: tier2_registry_advisory
     version_scope: null

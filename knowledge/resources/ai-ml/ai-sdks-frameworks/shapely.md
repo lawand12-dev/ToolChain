@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "shapely", github_repo: "shapely/shapely"}
 links:
   official_site: "https://shapely.readthedocs.io/"
-  documentation: null
+  documentation: https://shapely.readthedocs.io/en/stable/
   repository: "https://github.com/shapely/shapely"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:shapely: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/shapely/json).'
     source_url: https://pypi.org/pypi/shapely/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:shapely: links.documentation (source: https://github.com/shapely/shapely).'
+    source_url: https://github.com/shapely/shapely
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

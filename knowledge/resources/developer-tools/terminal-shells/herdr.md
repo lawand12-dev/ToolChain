@@ -56,7 +56,27 @@ fit:
   tradeoffs:
     - statement: "Persistent multi-machine agent terminals you shape via plain config files, traded against operating herdr-core yourself and SSH reachability for remote machines."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:greptile
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:caution
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:cubic
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:ellipsis
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:gitcafe
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -88,6 +108,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:greptile for tech:herdr: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
+    source_url: https://toolchain.run/collections#yc-developer-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:caution for tech:herdr: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
+    source_url: https://toolchain.run/collections#yc-developer-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:cubic for tech:herdr: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
+    source_url: https://toolchain.run/collections#yc-developer-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:ellipsis for tech:herdr: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
+    source_url: https://toolchain.run/collections#yc-developer-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship works_with tech:gitcafe for tech:herdr: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
+    source_url: https://toolchain.run/collections#yc-developer-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release version was not pinned here (releases roll; see GitHub releases)."
 spec:

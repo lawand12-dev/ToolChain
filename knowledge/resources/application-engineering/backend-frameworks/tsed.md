@@ -49,6 +49,10 @@ fit:
 relationships:
   - {target_id: "tech:nestjs", relation: "alternative_to", status: "conditional", conditions: "Both use TypeScript DI and decorators; NestJS is Angular-inspired modules, Ts.ED is adapter-based and modular.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "requires", status: "verified", conditions: "Ts.ED applications are written in TypeScript with decorator metadata.", evidence_ids: ["ev-002"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "Ts.ED is distributed under the MIT License in the tsedio/tsed repository on GitHub.", source_url: "https://github.com/tsedio/tsed/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Ts.ED site describes decorator-based APIs, dependency injection, platform adapters, and OpenAPI support.", source_url: "https://tsed.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @tsed/core latest stable version 8.50.5 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@tsed%2fcore","source_tier":"tier2_registry_advisory","version_scope":"8.50.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:tsed: npm registry dependencies of @tsed/core@8.50.6: tslib >=2.7.0 (source: https://registry.npmjs.org/%40tsed%2Fcore).'
+    source_url: https://registry.npmjs.org/%40tsed%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Ts.ED releases."
   - "Documentation lives on the official site root, so links.documentation is intentionally null in this record."

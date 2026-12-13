@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "dj-database-url", github_repo: "jazzband/dj-database-url"}
 links:
   official_site: "https://jazzband.co/projects/dj-database-url"
-  documentation: null
+  documentation: https://pypi.org/project/dj-database-url/
   repository: "https://github.com/jazzband/dj-database-url"
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:django
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists dj-database-url version 3.1.2 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/dj-database-url/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.2", "observed_at": "2026-12-12"}
@@ -45,6 +49,18 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms dj-database-url module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/dj-database-url/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.2","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:dj-database-url: maintainer.name, maintainer.type (source: https://pypi.org/pypi/dj-database-url/json).'
+    source_url: https://pypi.org/pypi/dj-database-url/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:dj-database-url: links.documentation (source: https://github.com/django-commons/dj-database-url).'
+    source_url: https://github.com/django-commons/dj-database-url
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:django for tech:dj-database-url: PyPI requires_dist of dj-database-url@3.1.2: django>=4.2 (source: https://pypi.org/pypi/dj-database-url/json).'
     source_url: https://pypi.org/pypi/dj-database-url/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -111,6 +111,106 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:regex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:cachetools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:tokenizers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:openai-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:prometheus-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:tiktoken
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:lark
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:filelock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:jsonschema
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:pyzmq
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-030"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-031"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "PyPI"
@@ -157,6 +257,156 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:regex for tech:vllm: PyPI requires_dist of vllm@0.35.0: regex (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:vllm: PyPI requires_dist of vllm@0.35.0: cachetools (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:vllm: PyPI requires_dist of vllm@0.35.0: psutil (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:vllm: PyPI requires_dist of vllm@0.35.0: numpy (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:vllm: PyPI requires_dist of vllm@0.35.0: requests>=2.33.0 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:vllm: PyPI requires_dist of vllm@0.35.0: tqdm (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:vllm: PyPI requires_dist of vllm@0.35.0: transformers<5.26.0,>=5.16.1 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:vllm: PyPI requires_dist of vllm@0.35.0: huggingface_hub>=2.0.0 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:vllm: PyPI requires_dist of vllm@0.35.0: tokenizers>=0.23.3 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:vllm: PyPI requires_dist of vllm@0.35.0: safetensors>=0.6.2 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:vllm: PyPI requires_dist of vllm: protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:vllm: PyPI requires_dist of vllm@0.35.0: fastapi[standard]<0.137.0,>=0.133.0 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:vllm: PyPI requires_dist of vllm@0.35.0: aiohttp>=3.14.4 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:vllm: PyPI requires_dist of vllm@0.35.0: openai>=2.25.0 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:vllm: PyPI requires_dist of vllm@0.35.0: pydantic>=2.12.0 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:vllm: PyPI requires_dist of vllm@0.35.0: orjson>=3.11.6 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:vllm: PyPI requires_dist of vllm@0.35.0: prometheus_client>=0.18.0 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:vllm: PyPI requires_dist of vllm@0.35.0: pillow>=13.0.0 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:vllm: PyPI requires_dist of vllm@0.35.0: tiktoken>=0.6.0 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:lark for tech:vllm: PyPI requires_dist of vllm@0.35.0: lark==1.2.2 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:vllm: PyPI requires_dist of vllm@0.35.0: filelock>=4.2.4 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:vllm: PyPI requires_dist of vllm@0.35.0: jsonschema>=4.23.0 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:pyzmq for tech:vllm: PyPI requires_dist of vllm@0.35.0: pyzmq>=25.0.0 (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-030
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:vllm: PyPI requires_dist of vllm@0.35.0: pyyaml (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-031
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:vllm: PyPI requires_dist of vllm@0.35.0: setuptools<81.0.0,>=78.1.1; python_version > "3.11" (source: https://pypi.org/pypi/vllm/json).'
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact GPU throughput and quantization accuracy vary strongly by model architecture, CUDA toolkit version, and hardware generation (H100, B200, L40S, MI300X) and must be benchmarked per workload."
 spec:

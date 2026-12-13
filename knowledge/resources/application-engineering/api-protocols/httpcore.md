@@ -40,6 +40,22 @@ fit:
 relationships:
   - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Httpcore is a minimal low-level HTTP client for Python supporting HTTP/1.1 and HTTP/2.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:httpx", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Encode reports HTTPX integrates against the httpcore package as its low-level HTTP transport.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: tech:h11
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:anyio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:h2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:trio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists httpcore version 1.0.9 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/httpcore/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.0.9", "observed_at": "2026-12-12"}
@@ -56,6 +72,30 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: registry draft applied to tech:httpcore: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/encode/httpcore).'
     source_url: https://github.com/encode/httpcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:h11 for tech:httpcore: PyPI requires_dist of httpcore@1.0.9: h11>=0.16 (source: https://pypi.org/pypi/httpcore/json).'
+    source_url: https://pypi.org/pypi/httpcore/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:httpcore: PyPI requires_dist of httpcore@1.0.9: anyio<5.0,>=4.0; extra == "asyncio" (source: https://pypi.org/pypi/httpcore/json).'
+    source_url: https://pypi.org/pypi/httpcore/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:h2 for tech:httpcore: PyPI requires_dist of httpcore@1.0.9: h2<5,>=3; extra == "http2" (source: https://pypi.org/pypi/httpcore/json).'
+    source_url: https://pypi.org/pypi/httpcore/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:trio for tech:httpcore: PyPI requires_dist of httpcore@1.0.9: trio<1.0,>=0.22.0; extra == "trio" (source: https://pypi.org/pypi/httpcore/json).'
+    source_url: https://pypi.org/pypi/httpcore/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

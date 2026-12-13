@@ -69,6 +69,70 @@ fit:
 relationships:
   - {"target_id": "tech:face-recognition", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Higher-accuracy modern face-recognition alternative to the dlib-based face_recognition library.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:opencv", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "OpenCV-loaded BGR frames are the usual image input to InsightFace analysis.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:onnx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:onnx-runtime
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:opencv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:reportlab
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:av
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:cython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:albumentations
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -81,6 +145,102 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms insightface latest stable version 2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/insightface/json","source_tier":"tier2_registry_advisory","version_scope":"2.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:insightface: versions.tracked_majors (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:insightface: PyPI requires_dist of insightface@2.1: numpy (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:insightface: PyPI requires_dist of insightface@2.1: onnx>=1.13 (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:insightface: PyPI requires_dist of insightface@2.1: onnxruntime (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:opencv for tech:insightface: PyPI requires_dist of insightface@2.1: opencv-python (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:insightface: PyPI requires_dist of insightface@2.1: tqdm (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:insightface: PyPI requires_dist of insightface@2.1: requests (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:insightface: PyPI requires_dist of insightface@2.1: scipy (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:insightface: PyPI requires_dist of insightface@2.1: Pillow>=9.1; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:reportlab for tech:insightface: PyPI requires_dist of insightface@2.1: reportlab; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:insightface: PyPI requires_dist of insightface@2.1: scikit-learn; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:insightface: PyPI requires_dist of insightface@2.1: cryptography>=42.0.0; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:av for tech:insightface: PyPI requires_dist of insightface@2.1: av>=12; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:insightface: PyPI requires_dist of insightface@2.1: PyYAML>=6.0; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:cython for tech:insightface: PyPI requires_dist of insightface@2.1: cython; extra == "face3d" (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:albumentations for tech:insightface: PyPI requires_dist of insightface@2.1: albumentations; extra == "face3d" (source: https://pypi.org/pypi/insightface/json).'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:insightface: PyPI requires_dist of insightface@2.1: matplotlib; extra == "face3d" (source: https://pypi.org/pypi/insightface/json).'
     source_url: https://pypi.org/pypi/insightface/json
     source_tier: tier2_registry_advisory
     version_scope: null

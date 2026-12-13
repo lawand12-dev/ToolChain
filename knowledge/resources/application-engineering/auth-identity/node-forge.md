@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "node-forge", github_repo: "digitalbazaar/forge"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://digitalbazaar.com/
   repository: "https://github.com/digitalbazaar/forge"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:node-forge: maintainer.name, maintainer.type (source: https://registry.npmjs.org/node-forge).'
     source_url: https://registry.npmjs.org/node-forge
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:node-forge: links.documentation (source: https://github.com/digitalbazaar/forge).'
+    source_url: https://github.com/digitalbazaar/forge
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

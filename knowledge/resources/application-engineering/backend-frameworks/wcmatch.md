@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "wcmatch", github_repo: "facelessuser/wcmatch"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://facelessuser.github.io/wcmatch/
   repository: "https://github.com/facelessuser/wcmatch"
   changelog: null
   pricing: null

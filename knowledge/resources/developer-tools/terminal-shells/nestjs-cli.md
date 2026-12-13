@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@nestjs/cli", github_repo: "nestjs/nest-cli"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://nestjs.com
   repository: "https://github.com/nestjs/nest-cli"
   changelog: null
   pricing: null
@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:ora
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @nestjs/cli version 12.0.15 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@nestjs%2fcli", "source_tier": "tier2_registry_advisory", "version_scope": "12.0.15", "observed_at": "2026-12-12"}
@@ -45,6 +61,30 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:nestjs-cli: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/nestjs/nest-cli).'
     source_url: https://github.com/nestjs/nest-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:nestjs-cli: npm registry dependencies of @nestjs/cli@12.0.15: chokidar 5.0.0 (source: https://registry.npmjs.org/%40nestjs%2Fcli).'
+    source_url: https://registry.npmjs.org/%40nestjs%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:nestjs-cli: npm registry dependencies of @nestjs/cli@12.0.15: commander 15.1.0 (source: https://registry.npmjs.org/%40nestjs%2Fcli).'
+    source_url: https://registry.npmjs.org/%40nestjs%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:nestjs-cli: npm registry dependencies of @nestjs/cli@12.0.15: minimatch 11.0.9 (source: https://registry.npmjs.org/%40nestjs%2Fcli).'
+    source_url: https://registry.npmjs.org/%40nestjs%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:ora for tech:nestjs-cli: npm registry dependencies of @nestjs/cli@12.0.15: ora 9.4.1 (source: https://registry.npmjs.org/%40nestjs%2Fcli).'
+    source_url: https://registry.npmjs.org/%40nestjs%2Fcli
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

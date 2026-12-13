@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "msgpack", github_repo: "msgpack/msgpack-python"}
 links:
   official_site: "https://msgpack-python.readthedocs.io/"
-  documentation: null
+  documentation: https://msgpack.org/
   repository: "https://github.com/msgpack/msgpack-python"
   changelog: null
   pricing: null

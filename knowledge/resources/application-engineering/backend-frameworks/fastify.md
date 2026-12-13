@@ -114,6 +114,18 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:pino
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:rfdc
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -147,6 +159,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "5.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:pino for tech:fastify: npm registry dependencies of fastify@5.12.9: pino ^9.14.0 || ^10.1.0 (source: https://registry.npmjs.org/fastify).'
+    source_url: https://registry.npmjs.org/fastify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:rfdc for tech:fastify: npm registry dependencies of fastify@5.12.9: rfdc ^1.3.1 (source: https://registry.npmjs.org/fastify).'
+    source_url: https://registry.npmjs.org/fastify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:fastify: npm registry dependencies of fastify@5.12.9: semver ^7.6.0 (source: https://registry.npmjs.org/fastify).'
+    source_url: https://registry.npmjs.org/fastify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "v6 alpha tags exist (Dec 2026); do not adopt v6 until it leaves alpha and publishes migration notes."
 spec:

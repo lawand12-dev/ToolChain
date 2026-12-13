@@ -62,6 +62,70 @@ relationships:
   - {"target_id": "tech:numpy", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "SciPy builds directly on NumPy arrays and the linear-algebra ecosystem.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "scikit-learn depends on SciPy sparse structures and optimisation utilities.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:pandas", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "Pandas pipelines hand arrays to SciPy statistics and optimisation routines.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:threadpoolctl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:hypothesis
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:cython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:linkify-it-py
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:tabulate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:pycodestyle
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -74,6 +138,102 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms scipy latest stable version 1.18.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/scipy/json","source_tier":"tier2_registry_advisory","version_scope":"1.18.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scipy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scipy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:scipy: PyPI requires_dist of scipy@1.18.1: numpy<2.8,>=2.0.0 (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:scipy: PyPI requires_dist of scipy@1.18.1: pytest>=8.0.0; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:scipy: PyPI requires_dist of scipy@1.18.1: pytest-cov; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:scipy: PyPI requires_dist of scipy@1.18.1: pytest-timeout; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:scipy: PyPI requires_dist of scipy@1.18.1: pytest-xdist; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:threadpoolctl for tech:scipy: PyPI requires_dist of scipy@1.18.1: threadpoolctl; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:hypothesis for tech:scipy: PyPI requires_dist of scipy@1.18.1: hypothesis>=6.30; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:cython for tech:scipy: PyPI requires_dist of scipy@1.18.1: Cython; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:scipy: PyPI requires_dist of scipy@1.18.1: sphinx<8.2.0,>=5.0.0; extra == "doc" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:scipy: PyPI requires_dist of scipy@1.18.1: matplotlib>=3.5; extra == "doc" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:linkify-it-py for tech:scipy: PyPI requires_dist of scipy@1.18.1: linkify-it-py; extra == "doc" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:scipy: PyPI requires_dist of scipy@1.18.1: tabulate; extra == "doc" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:scipy: PyPI requires_dist of scipy@1.18.1: click<8.3.0; extra == "dev" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:scipy: PyPI requires_dist of scipy@1.18.1: mypy==1.19.1; extra == "dev" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:pycodestyle for tech:scipy: PyPI requires_dist of scipy@1.18.1: pycodestyle; extra == "dev" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:scipy: PyPI requires_dist of scipy@1.18.1: ruff>=0.12.0; extra == "dev" (source: https://pypi.org/pypi/scipy/json).'
+    source_url: https://pypi.org/pypi/scipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Submodule APIs and solver defaults shift between majors; pin SciPy with NumPy and your Python version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

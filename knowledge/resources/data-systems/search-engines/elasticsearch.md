@@ -16,7 +16,7 @@ external_ids:
   github_repo: elastic/elasticsearch
 links:
   official_site: "https://www.elastic.co/elasticsearch/"
-  documentation: null
+  documentation: https://www.elastic.co/products/elasticsearch
   repository: "https://github.com/elastic/elasticsearch"
 license:
   spdx: null
@@ -66,6 +66,12 @@ evidence:
   - {id: ev-001, claim: "Elasticsearch GitHub repository is the primary source for the distributed search engine, whose components carry mixed Elastic and AGPL license terms.", source_url: "https://github.com/elastic/elasticsearch", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Elastic describes Elasticsearch as the distributed search and analytics engine powering search, observability, and AI applications.", source_url: "https://www.elastic.co/elasticsearch/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms elastic/elasticsearch latest stable version 9.6.0 (accessed 2026-12-12).","source_url":"https://github.com/elastic/elasticsearch/releases/tag/v9.6.0","source_tier":"tier2_registry_advisory","version_scope":"9.6.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:elasticsearch: links.documentation (source: https://github.com/elastic/elasticsearch).'
+    source_url: https://github.com/elastic/elasticsearch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact license terms for the Elasticsearch edition and components being deployed were not verified in this record."

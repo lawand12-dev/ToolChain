@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "web-vitals", github_repo: "GoogleChrome/web-vitals"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://web.dev/vitals
   repository: "https://github.com/GoogleChrome/web-vitals"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:web-vitals: maintainer.name, maintainer.type (source: https://registry.npmjs.org/web-vitals).'
     source_url: https://registry.npmjs.org/web-vitals
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:web-vitals: links.documentation (source: https://github.com/GoogleChrome/web-vitals).'
+    source_url: https://github.com/GoogleChrome/web-vitals
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

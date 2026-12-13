@@ -61,6 +61,38 @@ fit:
 relationships:
   - {"target_id": "tech:deepgram", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted speech API alternative to running Whisper models yourself.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:faster-whisper", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "faster-whisper reimplements Whisper inference with CTranslate2 for optimized local serving.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:more-itertools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:numba
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tiktoken
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -73,6 +105,54 @@ evidence:
   - {"id": "ev-003", "claim": "Latest stable version 20250625 confirmed via PyPI openai-whisper release history: latest release 20250625 (Jun 25, 2025). See caveats (date version, not semver). (accessed 2026-12-12).", "source_url": "https://pypi.org/project/openai-whisper/", "source_tier": "tier1_official_primary", "version_scope": "20250625", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (20250625) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/openai-whisper/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (20250625) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/openai-whisper/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:more-itertools for tech:whisper: PyPI requires_dist of openai-whisper@20250625: more-itertools (source: https://pypi.org/pypi/openai-whisper/json).'
+    source_url: https://pypi.org/pypi/openai-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:numba for tech:whisper: PyPI requires_dist of openai-whisper@20250625: numba (source: https://pypi.org/pypi/openai-whisper/json).'
+    source_url: https://pypi.org/pypi/openai-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:whisper: PyPI requires_dist of openai-whisper@20250625: numpy (source: https://pypi.org/pypi/openai-whisper/json).'
+    source_url: https://pypi.org/pypi/openai-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:whisper: PyPI requires_dist of openai-whisper@20250625: tiktoken (source: https://pypi.org/pypi/openai-whisper/json).'
+    source_url: https://pypi.org/pypi/openai-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:whisper: PyPI requires_dist of openai-whisper@20250625: torch (source: https://pypi.org/pypi/openai-whisper/json).'
+    source_url: https://pypi.org/pypi/openai-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:whisper: PyPI requires_dist of openai-whisper@20250625: tqdm (source: https://pypi.org/pypi/openai-whisper/json).'
+    source_url: https://pypi.org/pypi/openai-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:whisper: PyPI requires_dist of openai-whisper@20250625: pytest; extra == "dev" (source: https://pypi.org/pypi/openai-whisper/json).'
+    source_url: https://pypi.org/pypi/openai-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:whisper: PyPI requires_dist of openai-whisper@20250625: scipy; extra == "dev" (source: https://pypi.org/pypi/openai-whisper/json).'
+    source_url: https://pypi.org/pypi/openai-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Checkpoint quality/speed tradeoffs (tiny-base-small-medium-large) and language coverage vary by size; benchmark the pinned size on your audio."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

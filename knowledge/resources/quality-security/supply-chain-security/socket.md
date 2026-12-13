@@ -17,7 +17,7 @@ external_ids:
   github_repo: "SocketDev/socket-cli"
 links:
   official_site: "https://socket.dev"
-  documentation: null
+  documentation: https://socket.dev/npm/package/socket
   repository: "https://github.com/SocketDev/socket-cli"
   changelog: null
   pricing: null
@@ -102,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:socket: links.documentation (source: https://github.com/SocketDev/socket-cli).'
+    source_url: https://github.com/SocketDev/socket-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Socket CLI version was not pinned in this entry; check the repository/releases before pinning."
   - "Exact licence terms for the CLI were not pinned here; confirm them in the repository if that matters for redistribution."

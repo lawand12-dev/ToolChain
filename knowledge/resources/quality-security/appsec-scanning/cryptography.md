@@ -39,6 +39,10 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:openssl", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Building cryptography from source on Linux or macOS requires OpenSSL headers or the openssl@3 package alongside a C and Rust compiler.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:bcrypt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists cryptography version 51.0.1 under license Apache-2.0 OR BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/cryptography/json", "source_tier": "tier2_registry_advisory", "version_scope": "51.0.1", "observed_at": "2026-12-12"}
@@ -54,6 +58,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:cryptography: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pyca/cryptography).'
     source_url: https://github.com/pyca/cryptography
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:bcrypt for tech:cryptography: PyPI requires_dist of cryptography@51.0.1: bcrypt>=3.1.5; extra == "ssh" (source: https://pypi.org/pypi/cryptography/json).'
+    source_url: https://pypi.org/pypi/cryptography/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -64,6 +64,10 @@ relationships:
   - {target_id: "tech:python", relation: "works_with", status: "verified", conditions: "Falcon applications are Python applications using Falcon WSGI/ASGI app objects.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:fastapi", relation: "alternative_to", status: "conditional", conditions: "FastAPI centers on typed Pydantic validation and OpenAPI generation; Falcon is a minimal WSGI/ASGI framework with explicit resource classes.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:flask", relation: "alternative_to", status: "conditional", conditions: "Flask is a general-purpose Python WSGI microframework; Falcon targets high-performance HTTP APIs with ASGI support and minimal dependencies.", evidence_ids: ["ev-002"]}
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -76,6 +80,12 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms falcon latest stable version 4.4.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/falcon/json","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:falcon: versions.tracked_majors (source: https://pypi.org/pypi/falcon/json).'
+    source_url: https://pypi.org/pypi/falcon/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:falcon: PyPI requires_dist of falcon@4.4.0: pytest; extra == "test" (source: https://pypi.org/pypi/falcon/json).'
     source_url: https://pypi.org/pypi/falcon/json
     source_tier: tier2_registry_advisory
     version_scope: null

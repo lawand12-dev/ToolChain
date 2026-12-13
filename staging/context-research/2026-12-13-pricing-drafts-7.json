@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 7 pricing: Craft Anything rendered browser captures first (official pricing pages, rendered HTML, tier name↔price mapping read from captured tier cards), Context.dev only where the Craft capture was invalid/incomplete. Craft pages used: 3 of 3 (tech:descope captured validly; tech:logto open showed the Logto pricing title but the capture served https://www.wiz.io/ content with zero Logto mentions, and tech:fusionauth open showed the FusionAuth pricing title but the capture served https://agents.md/ content with zero FusionAuth mentions — both captures therefore invalid for their targets, neither wrong-product page drafted; curl -I checks show HTTP 200 with no redirect for both catalog URLs, so the flips are consistent with concurrent navigation in a shared Craft browser session between open and capture, cause not proven). Context calls attempted: 4 (at the cap) sequential — 3 successful (web-answers fast for tech:logto, web-answers fast for tech:fusionauth, web-scrape highlights on the FusionAuth page confirming tier names/billing) and 1 rejected with a 400 schema-validation error before research (malformed jsonParams schema, request_id 69e71471-592d-4669-8fc4-5d067323057e; not retried, to stay within the 4-request cap under any counting). Selection recomputed from generated/catalog.json: pricing.model in paid/freemium/usage_based/enterprise, pricing.tiers missing/empty, links.pricing present, excluding every record already drafted/applied in batches 1-6 (tech:neon, tech:upstash, tech:cloudflare-pages, tech:anthropic-api, tech:shopify, tech:stripe-node, tech:together-ai, tech:github-actions, tech:openrouter, tech:runpod, tech:openai-api, tech:helicone, tech:braintrust, tech:greptile, tech:arize, tech:freestyle, tech:stoplight, tech:passbolt, tech:appwrite, tech:ngrok, tech:cursor — 139 candidates remain). Ranked by generated/indexes/collections.json member count desc: maximum count in the remaining pool is 1 (a 34-record tie cohort; no count>=2 records remain), and no record in that cohort qualifies under the batch rule per the batch-5/6 determination (named-plan records there are licence-only tech:ag-grid/tech:highcharts or custom/sales-gated tech:ryvn/tech:onlook/tech:paradedb/tech:superglue, the rest pure usage-priced; tech:tiptap's licence/cloud mix remains an unresolved open check from batch 6 and was not selected). Selection therefore fell through to the count=0 cohort (105 records) following the batch-6 next-targets queue: tech:descope (hosted auth SaaS with free and paid plans), tech:logto (Logto Cloud free and paid plans), tech:fusionauth (free/community and paid tiers, Community boundary checked on-page). Never-invent rule applied: custom/quote tiers and tiers whose fixed monthly price was not extracted carry price_usd_month null; annual variants are recorded in tier summaries alongside the monthly-billed price, never converted silently. Drafts only — leader applies selectively after review.",
+  "requests_used": 3,
+  "drafts": [
+    {
+      "record_id": "tech:descope",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://www.descope.com/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_da92e1a6afcade364bfe2d70ed5b2121bb20b5f4bf9d6f2ccb59add693eefad1",
+          "ev_1542ee2f347566df6fc8f6113fd0c9d7574f165f39be89e90439f6f41e1ee755"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free Forever",
+          "price_usd_month": 0,
+          "summary": "$0: 7,500 monthly active users (MAUs), 10 monthly active tenants, 3 SSO connections, 1 federated app (OIDC), 5 test users, 10,000 M2M exchanges, 2,000 monthly active consents (MACs), 2,000 monthly active tokens (MATKs); all auth methods, role-based access control, MFA/step-up authentication, secure session management, self-service admin widgets, third-party connectors, no Descope watermark, community support, 99% SLA; no overages — upgrade required to exceed limits"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 249,
+          "summary": "Starts at $249/month billed annually (usage-based overages apply; comparison table lists additional MAU $0.05, additional tenant $1, additional SSO connection $50): 10,000 MAUs, 35 monthly active tenants, 5 SSO connections, 2 federated apps (SAML/OIDC), 100 test users, 50,000 M2M exchanges, 5,000 MACs, 5,000 MATKs; everything in Free Forever plus custom domain, Google One Tap, custom OIDC provider, SSO for third-party apps, self-service SSO setup, CI/CD integration, localization, web and email support, SOC 2 reports, 99.99% SLA"
+        },
+        {
+          "name": "Growth",
+          "price_usd_month": 799,
+          "summary": "Starts at $799/month billed annually (usage-based overages apply): 25,000 MAUs, 100 monthly active tenants, 10 SSO connections, unlimited federated apps (SAML/OIDC), 500 test users, 100,000 M2M exchanges, 10,000 MACs, 10,000 MATKs; everything in Pro plus bot protection, 1M anonymous users, zero-downtime SSO migration, SCIM provisioning, Admin Portal, fine-grained authorization, external audit connectors, multi-region data residency, HIPAA BAA, FedRAMP High add-on"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing via Contact Us/speak with sales, no fixed monthly price shown: everything in Growth plus tiered discounts, premium support add-on, dedicated CS engineer, custom deployments, unlimited test users, unlimited anonymous users"
+        }
+      ],
+      "review_note": "High: Craft rendered capture of https://www.descope.com/pricing shows an exact name-to-price mapping in the tier cards and the in-depth comparison table: Free Forever $0, Pro starts at $249/mo billed annually, Growth starts at $799/mo billed annually, Enterprise Contact Us. Both paid prices shown are the billed-annually figures (no monthly-billed variant displayed on the captured page), recorded with their billed-annually basis in the summaries. Pro/Growth are usage-overage plans (additional MAU/tenant/SSO fees per the comparison table, noted for Pro); the drafted monthly figures are the card base prices, per the page's 'Starts at' wording. Capture saved to /tmp/opencode/craft-batch7-descope (page.html tag-stripped for reading)."
+    },
+    {
+      "record_id": "tech:logto",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://logto.io/pricing",
+      "context_request_id": "aeeb1d62-840b-4322-8f82-004d3c65e7ed",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "aeeb1d62-840b-4322-8f82-004d3c65e7ed"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0: up to 50K MAU, 50K tokens, 3 applications, 1 machine-to-machine app, 1 tenant member, community chat support"
+        },
+        {
+          "name": "Proper",
+          "price_usd_month": 24,
+          "summary": "$24/month (answer reports monthly billing; no annual variant returned): unlimited MAU, 50K included tokens (extra $0.08 per 100), unlimited applications, 1 machine-to-machine app (extra $8 each), OIDC/OAuth apps $8 each, SAML apps $96 each, 3 API resources (extra $4 each), community chat, private Slack/Discord channel, email ticket support (48h)"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing, no fixed monthly price shown: expanded MAU and token limits, unlimited applications, premium support, dedicated solution engineer, SLA, console SSO, custom token claims, tenant members at extra cost"
+        }
+      ],
+      "review_note": "Medium: the Craft rendered capture attempted for this target is invalid — web_site_open (ev_f32a7651c42424cba45609bca3b8a0f93ce229d6d884048805b46a5d515e70e4) showed the Logto pricing title at https://logto.io/pricing, but the capture (ev_62385dedc0e61d975464e97fa4a065691c2361ff178a9ac5f6826b9eae22c08c) served https://www.wiz.io/ content with zero Logto mentions; curl -I on the catalog URL returns HTTP 200 with no redirect, so this is not a server redirect of logto.io/pricing (contrast batch 6 tech:cursor) and is consistent with concurrent navigation in a shared Craft session between open and capture. Wiz content was not drafted. The draft rests on one official-page-only Context web-answers call (fast, sources=[https://logto.io/pricing]) naming Free $0 / Proper $24 monthly / Enterprise custom. Confidence is medium (answer-only) and the middle tier name and token-fee details are as returned by that single answer with no verification scrape spent (Context cap reached with tech:fusionauth) — leader spot-check of the exact 'Proper' tier name on the official page is recommended before applying. A Craft capture in an uncontended session would upgrade this to high."
+    },
+    {
+      "record_id": "tech:fusionauth",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://fusionauth.io/pricing",
+      "context_request_id": "c9b7a3dd-fd79-47b0-b102-ecde030240cc",
+      "verification_request_id": "c3999773-1d86-4db0-8e7b-80df1514aa88",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "c9b7a3dd-fd79-47b0-b102-ecde030240cc",
+          "c3999773-1d86-4db0-8e7b-80df1514aa88"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Community",
+          "price_usd_month": 0,
+          "summary": "Free: unlimited self-hosted edition on your own infrastructure with core authentication features; no monthly price (self-hosted, separate from FusionAuth Cloud paid tiers)"
+        },
+        {
+          "name": "Starter",
+          "price_usd_month": null,
+          "summary": "FusionAuth Cloud paid tier billed annually; price depends on the page's monthly-active-user selection (\"How many monthly active users?\") and no fixed monthly price was extracted — null means not extracted, not custom-only"
+        },
+        {
+          "name": "Essentials",
+          "price_usd_month": null,
+          "summary": "FusionAuth Cloud paid tier billed annually (page shows a \"/mo\" price element tied to the monthly-active-user selection); no fixed monthly price figure was extracted — null means not extracted, not custom-only"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "FusionAuth Cloud paid tier billed annually; price depends on the page's monthly-active-user selection and no fixed monthly price was extracted — null means not extracted, not custom-only"
+        }
+      ],
+      "review_note": "Medium, conditional: the Craft rendered capture attempted for this target is invalid — web_site_open (ev_9eca2d6b8defe47352cc21aa24f782ed9e95a6f3e1ce722f392d136ca466d083) showed the FusionAuth pricing title, but the capture (ev_0d91f674d807ff0563434f3241409a7a497c9ce440b78fc3b58fa16e2e225ef5) served https://agents.md/ content with zero FusionAuth mentions; curl -I returns HTTP 200 with no redirect (concurrent-navigation pattern as for tech:logto). Two Context calls on the official page only: the web-answers call named Community (free self-hosted) / Starter / Essentials / Enterprise billed annually but extracted no paid prices, and a verification highlights scrape confirms the tier names, Community free, paid tiers billed annually, and an MAU-selection pricing widget, but the numeric /mo figure sits in clipped highlight text and was not extracted. A third attempted scrape was rejected for a malformed schema before any research ran and was not retried (cap). Paid-tier nulls therefore mean 'MAU-dependent price not extracted', NOT custom pricing: apply only the Community $0 tier from this draft, or hold the whole record until a Craft capture in an uncontended session reads the calculator's displayed prices. The batch-6 Community-licence-boundary concern is resolved by the page: Community is presented as the free self-hosted edition alongside the paid Cloud tiers."
+    }
+  ]
+}

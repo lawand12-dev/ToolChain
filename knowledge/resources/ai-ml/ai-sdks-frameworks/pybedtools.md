@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pysam
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pybedtools version 0.12.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pybedtools/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.12.1", "observed_at": "2026-12-12"}
@@ -45,6 +57,24 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms pybedtools module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pybedtools/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:pybedtools: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pybedtools/json).'
+    source_url: https://pypi.org/pypi/pybedtools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:pybedtools: PyPI requires_dist of pybedtools@0.12.1: numpy (source: https://pypi.org/pypi/pybedtools/json).'
+    source_url: https://pypi.org/pypi/pybedtools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pysam for tech:pybedtools: PyPI requires_dist of pybedtools@0.12.1: pysam (source: https://pypi.org/pypi/pybedtools/json).'
+    source_url: https://pypi.org/pypi/pybedtools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:pybedtools: PyPI requires_dist of pybedtools@0.12.1: pandas (source: https://pypi.org/pypi/pybedtools/json).'
     source_url: https://pypi.org/pypi/pybedtools/json
     source_tier: tier2_registry_advisory
     version_scope: null

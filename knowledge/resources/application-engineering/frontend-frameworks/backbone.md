@@ -62,13 +62,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Backbone.js is distributed under the MIT License in the jashkenas/backbone repository on GitHub.", source_url: "https://github.com/jashkenas/backbone/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Backbone.js documentation describes Models, Views, Collections, events, the Router, and REST sync.", source_url: "https://backbonejs.org/docs/backbone.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms backbone latest stable version 1.6.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/backbone","source_tier":"tier2_registry_advisory","version_scope":"1.6.1","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/backbone", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/backbone", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim": "Official jashkenas/backbone package.json at tag 1.6.1 carries commit 'Bump the version to 1.6.1', confirming backbone 1.6.1.","source_url": "https://github.com/jashkenas/backbone/blob/1.6.1/package.json","source_tier":"tier1_official_primary","version_scope":"1.6.1","observed_at": "2026-12-13"}
+  - {"id": "ev-004", "claim": "Official Backbone GitHub tag 1.0.0 tagged 2013-03-20 confirms tracked major 1 released_at 2013-03-20.", "source_url": "https://github.com/jashkenas/backbone/releases/tag/1.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
+  - {"id": "ev-005", "claim": "Official Backbone GitHub tag 1.0.0 tagged 2013-03-20 confirms tracked major 1 released_at 2013-03-20.", "source_url": "https://github.com/jashkenas/backbone/releases/tag/1.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
   - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:underscore for tech:backbone: npm registry dependencies of backbone@1.6.1: >=1.8.3 (source: https://registry.npmjs.org/backbone).'
-    source_url: https://registry.npmjs.org/backbone
-    source_tier: tier2_registry_advisory
+    claim: "backbone@1.6.1 (official jashkenas/backbone package.json at tag 1.6.1) depends on underscore >=1.8.3."
+    source_url: https://github.com/jashkenas/backbone/blob/1.6.1/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

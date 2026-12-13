@@ -52,6 +52,22 @@ relationships:
   - {target_id: "tech:python", relation: "works_with", conditions: "Django applications are written in Python and use its standard HTTP and database tooling.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:postgresql", relation: "works_with", conditions: "Django ORM and migrations support PostgreSQL as a production database backend.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:sqlite", relation: "works_with", conditions: "SQLite is supported for development and small deployments through Django database settings.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: tech:asgiref
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:sqlparse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:argon2-cffi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:bcrypt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -81,6 +97,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:asgiref for tech:django: PyPI requires_dist of Django@6.1.4: asgiref>=3.9.1 (source: https://pypi.org/pypi/Django/json).'
+    source_url: https://pypi.org/pypi/Django/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:sqlparse for tech:django: PyPI requires_dist of Django@6.1.4: sqlparse>=0.5.0 (source: https://pypi.org/pypi/Django/json).'
+    source_url: https://pypi.org/pypi/Django/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:argon2-cffi for tech:django: PyPI requires_dist of Django@6.1.4: argon2-cffi>=23.1.0; extra == "argon2" (source: https://pypi.org/pypi/Django/json).'
+    source_url: https://pypi.org/pypi/Django/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:bcrypt for tech:django: PyPI requires_dist of Django@6.1.4: bcrypt>=4.1.1; extra == "bcrypt" (source: https://pypi.org/pypi/Django/json).'
+    source_url: https://pypi.org/pypi/Django/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Exact latest stable patch version was not verified in this revision; check the official Django download page."]
 spec:
   domain: "http_web_backend"

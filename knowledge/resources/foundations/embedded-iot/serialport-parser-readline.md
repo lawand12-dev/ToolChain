@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@serialport/parser-readline", github_repo: "serialport/node-serialport"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://serialport.io
   repository: "https://github.com/serialport/node-serialport"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:serialport-parser-readline: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40serialport%2Fparser-readline).'
     source_url: https://registry.npmjs.org/%40serialport%2Fparser-readline
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:serialport-parser-readline: links.documentation (source: https://github.com/serialport/node-serialport).'
+    source_url: https://github.com/serialport/node-serialport
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@paypal/react-paypal-js", github_repo: "paypal/paypal-js"}
 links:
   official_site: "https://paypal.github.io/paypal-js/web-sdk-v6-react-storybook/"
-  documentation: null
+  documentation: https://paypal.github.io/paypal-js/
   repository: "https://github.com/paypal/paypal-js"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:paypal-react-paypal-js: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40paypal%2Freact-paypal-js).'
     source_url: https://registry.npmjs.org/%40paypal%2Freact-paypal-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:paypal-react-paypal-js: links.documentation (source: https://github.com/paypal/paypal-js).'
+    source_url: https://github.com/paypal/paypal-js
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

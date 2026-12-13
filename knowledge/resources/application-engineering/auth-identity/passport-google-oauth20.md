@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "passport-google-oauth20", github_repo: "jaredhanson/passport-google-oauth2"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.passportjs.org/packages/passport-google-oauth20/?utm_source=github&utm_medium=referral&utm_campaign=passport-google-oauth20&utm_content=about
   repository: "https://github.com/jaredhanson/passport-google-oauth2"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:passport-google-oauth20: maintainer.name, maintainer.type (source: https://registry.npmjs.org/passport-google-oauth20).'
     source_url: https://registry.npmjs.org/passport-google-oauth20
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:passport-google-oauth20: links.documentation (source: https://github.com/jaredhanson/passport-google-oauth2).'
+    source_url: https://github.com/jaredhanson/passport-google-oauth2
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

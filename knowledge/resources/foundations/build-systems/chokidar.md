@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "chokidar", github_repo: "paulmillr/chokidar"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://paulmillr.com
   repository: "https://github.com/paulmillr/chokidar"
   changelog: null
   pricing: null

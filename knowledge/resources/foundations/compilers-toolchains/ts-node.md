@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:acorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:acorn-walk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:arg
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists ts-node version 10.9.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/ts-node", "source_tier": "tier2_registry_advisory", "version_scope": "10.9.2", "observed_at": "2026-12-12"}
@@ -45,6 +57,24 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:ts-node: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/TypeStrong/ts-node).'
     source_url: https://github.com/TypeStrong/ts-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:acorn for tech:ts-node: npm registry dependencies of ts-node@10.9.2: acorn ^8.4.1 (source: https://registry.npmjs.org/ts-node).'
+    source_url: https://registry.npmjs.org/ts-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:acorn-walk for tech:ts-node: npm registry dependencies of ts-node@10.9.2: acorn-walk ^8.1.1 (source: https://registry.npmjs.org/ts-node).'
+    source_url: https://registry.npmjs.org/ts-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:arg for tech:ts-node: npm registry dependencies of ts-node@10.9.2: arg ^4.1.0 (source: https://registry.npmjs.org/ts-node).'
+    source_url: https://registry.npmjs.org/ts-node
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

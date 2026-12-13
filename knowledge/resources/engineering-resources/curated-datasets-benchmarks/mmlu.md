@@ -18,6 +18,7 @@ external_ids:
 links:
   official_site: null
   repository: "https://github.com/hendrycks/test"
+  documentation: https://arxiv.org/abs/2009.03300
 license:
   spdx: "MIT"
   status: "unknown"
@@ -58,6 +59,12 @@ evidence:
   - {id: "ev-002", claim: "The MMLU paper and project materials describe the 57-task multiple-choice benchmark across STEM, humanities, and social sciences.", source_url: "https://people.eecs.berkeley.edu/~hendrycks/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms hendrycks/test license MIT (accessed 2026-12-12).","source_url":"https://github.com/hendrycks/test/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the MIT license and states the test is available for download there, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/hendrycks/test", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:mmlu: links.documentation (source: https://github.com/hendrycks/test).'
+    source_url: https://github.com/hendrycks/test
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "A single licence expression covering questions, answer keys, and code was not verified for this record on 2026-12-11; confirm terms in the repository before redistributing data."
   - "The repository hosts several benchmarks besides MMLU; pin the exact dataset revision your scores cite."

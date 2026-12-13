@@ -72,6 +72,14 @@ fit:
 relationships:
   - {"target_id": "tech:streamlit", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Full Python web-app framework with scenarios versus Streamlit's lightweight dashboard apps.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:pandas", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Taipy apps commonly bind pandas-backed data and model outputs to GUI elements and scenarios.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "PyPI"
@@ -84,6 +92,18 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms taipy latest stable version 4.1.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/taipy/json","source_tier":"tier2_registry_advisory","version_scope":"4.1.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:taipy: versions.tracked_majors (source: https://pypi.org/pypi/taipy/json).'
+    source_url: https://pypi.org/pypi/taipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:taipy: PyPI requires_dist of taipy@4.1.1: pyarrow<19.0,>=16.0.0; extra == "arrow" (source: https://pypi.org/pypi/taipy/json).'
+    source_url: https://pypi.org/pypi/taipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:taipy: PyPI requires_dist of taipy@4.1.1: pytest>=6.0; extra == "test" (source: https://pypi.org/pypi/taipy/json).'
     source_url: https://pypi.org/pypi/taipy/json
     source_tier: tier2_registry_advisory
     version_scope: null

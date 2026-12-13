@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "pydantic-settings", github_repo: "pydantic/pydantic-settings"}
 links:
   official_site: "https://docs.pydantic.dev/dev-v2/concepts/pydantic_settings/"
-  documentation: null
+  documentation: https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/
   repository: "https://github.com/pydantic/pydantic-settings"
   changelog: null
   pricing: null
@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:boto3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pydantic-settings version 2.16.4 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pydantic-settings/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.16.4", "observed_at": "2026-12-12"}
@@ -52,6 +68,30 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:pydantic-settings: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pydantic/pydantic-settings).'
     source_url: https://github.com/pydantic/pydantic-settings
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:pydantic-settings: PyPI requires_dist of pydantic-settings@2.16.4: pydantic>=2.7.0 (source: https://pypi.org/pypi/pydantic-settings/json).'
+    source_url: https://pypi.org/pypi/pydantic-settings/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:pydantic-settings: PyPI requires_dist of pydantic-settings@2.16.4: python-dotenv>=1.2.2 (source: https://pypi.org/pypi/pydantic-settings/json).'
+    source_url: https://pypi.org/pypi/pydantic-settings/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:pydantic-settings: PyPI requires_dist of pydantic-settings@2.16.4: boto3>=1.35.0; extra == "aws-secrets-manager" (source: https://pypi.org/pypi/pydantic-settings/json).'
+    source_url: https://pypi.org/pypi/pydantic-settings/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:pydantic-settings: PyPI requires_dist of pydantic-settings@2.16.4: pyyaml>=6.0.1; extra == "yaml" (source: https://pypi.org/pypi/pydantic-settings/json).'
+    source_url: https://pypi.org/pypi/pydantic-settings/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

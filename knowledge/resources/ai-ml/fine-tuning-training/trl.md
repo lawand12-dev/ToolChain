@@ -83,6 +83,94 @@ relationships:
     conditions: "TRL trainers wrap Hugging Face Transformers models, tokenizers, and datasets for SFT/DPO/GRPO training loops."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:accelerate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-003"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:deepspeed
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:peft
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:vllm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:jmespath
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -102,6 +190,138 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:trl: PyPI requires_dist of trl@1.20.0: accelerate>=1.12.0 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:trl: PyPI requires_dist of trl@1.20.0: datasets>=4.7.0 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:trl: PyPI requires_dist of trl@1.20.0: huggingface_hub>=0.34.0 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:trl: PyPI requires_dist of trl@1.20.0: jinja2 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:trl: PyPI requires_dist of trl@1.20.0: numpy>=1.26.0 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:trl: PyPI requires_dist of trl@1.20.0: packaging>20.0 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:trl: PyPI requires_dist of trl@1.20.0: pandas>=2.1.1 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:trl: PyPI requires_dist of trl@1.20.0: psutil>=5.9.4 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:trl: PyPI requires_dist of trl@1.20.0: pyarrow>=21.0.0 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:trl: PyPI requires_dist of trl@1.20.0: pyyaml>=6.0.1 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:trl: PyPI requires_dist of trl@1.20.0: torch>=2.6.0 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:trl: PyPI requires_dist of trl@1.20.0: transformers!=5.25.0,>=4.56.2 (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:deepspeed for tech:trl: PyPI requires_dist of trl@1.20.0: deepspeed>=0.18.6; extra == "deepspeed" (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:peft for tech:trl: PyPI requires_dist of trl@1.20.0: peft>=0.18.0; extra == "peft" (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:trl: PyPI requires_dist of trl@1.20.0: pytest-cov; extra == "test" (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:trl: PyPI requires_dist of trl@1.20.0: pytest-xdist; extra == "test" (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:trl: PyPI requires_dist of trl@1.20.0: pytest<9.2; extra == "test" (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:vllm for tech:trl: PyPI requires_dist of trl@1.20.0: vllm<0.36.0,>=0.23.0; extra == "vllm" (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:trl: PyPI requires_dist of trl@1.20.0: aiohttp>=3.13.3; extra == "vllm" (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:trl: PyPI requires_dist of trl@1.20.0: requests; extra == "vllm" (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:trl: PyPI requires_dist of trl@1.20.0: Pillow; extra == "vlm" (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:jmespath for tech:trl: PyPI requires_dist of trl@1.20.0: jmespath; extra == "dev" (source: https://pypi.org/pypi/trl/json).'
+    source_url: https://pypi.org/pypi/trl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact supported Transformers/PEFT version matrix per TRL minor release changes frequently; pin the compatible stack from the release notes when upgrading."
 spec:

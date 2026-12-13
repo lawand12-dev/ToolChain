@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists express-session version 1.19.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/express-session", "source_tier": "tier2_registry_advisory", "version_scope": "1.19.0", "observed_at": "2026-12-12"}
@@ -45,6 +53,18 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:express-session: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/expressjs/session).'
     source_url: https://github.com/expressjs/session
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:express-session: npm registry dependencies of express-session@1.19.0: cookie ~0.7.2 (source: https://registry.npmjs.org/express-session).'
+    source_url: https://registry.npmjs.org/express-session
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:express-session: npm registry dependencies of express-session@1.19.0: debug ~2.6.9 (source: https://registry.npmjs.org/express-session).'
+    source_url: https://registry.npmjs.org/express-session
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

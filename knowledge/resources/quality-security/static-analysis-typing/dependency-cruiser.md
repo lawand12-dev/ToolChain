@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "dependency-cruiser", github_repo: "sverweij/dependency-cruiser"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://npmjs.com/dependency-cruiser
   repository: "https://github.com/sverweij/dependency-cruiser"
   changelog: null
   pricing: null
@@ -37,7 +37,43 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:acorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:acorn-walk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:enhanced-resolve
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:ignore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:is-installed-globally
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:picomatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:prompts
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists dependency-cruiser version 18.9.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/dependency-cruiser", "source_tier": "tier2_registry_advisory", "version_scope": "18.9.1", "observed_at": "2026-12-12"}
@@ -45,6 +81,60 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:dependency-cruiser: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/sverweij/dependency-cruiser).'
     source_url: https://github.com/sverweij/dependency-cruiser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:acorn for tech:dependency-cruiser: npm registry dependencies of dependency-cruiser@18.9.1: acorn 8.19.0 (source: https://registry.npmjs.org/dependency-cruiser).'
+    source_url: https://registry.npmjs.org/dependency-cruiser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:acorn-walk for tech:dependency-cruiser: npm registry dependencies of dependency-cruiser@18.9.1: acorn-walk 8.3.5 (source: https://registry.npmjs.org/dependency-cruiser).'
+    source_url: https://registry.npmjs.org/dependency-cruiser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:dependency-cruiser: npm registry dependencies of dependency-cruiser@18.9.1: commander 15.1.0 (source: https://registry.npmjs.org/dependency-cruiser).'
+    source_url: https://registry.npmjs.org/dependency-cruiser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:enhanced-resolve for tech:dependency-cruiser: npm registry dependencies of dependency-cruiser@18.9.1: enhanced-resolve 5.27.2 (source: https://registry.npmjs.org/dependency-cruiser).'
+    source_url: https://registry.npmjs.org/dependency-cruiser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:dependency-cruiser: npm registry dependencies of dependency-cruiser@18.9.1: ignore 7.0.17 (source: https://registry.npmjs.org/dependency-cruiser).'
+    source_url: https://registry.npmjs.org/dependency-cruiser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:is-installed-globally for tech:dependency-cruiser: npm registry dependencies of dependency-cruiser@18.9.1: is-installed-globally 1.0.1 (source: https://registry.npmjs.org/dependency-cruiser).'
+    source_url: https://registry.npmjs.org/dependency-cruiser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:dependency-cruiser: npm registry dependencies of dependency-cruiser@18.9.1: picomatch 4.0.7 (source: https://registry.npmjs.org/dependency-cruiser).'
+    source_url: https://registry.npmjs.org/dependency-cruiser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:prompts for tech:dependency-cruiser: npm registry dependencies of dependency-cruiser@18.9.1: prompts 2.4.2 (source: https://registry.npmjs.org/dependency-cruiser).'
+    source_url: https://registry.npmjs.org/dependency-cruiser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:dependency-cruiser: npm registry dependencies of dependency-cruiser@18.9.1: semver 7.8.6 (source: https://registry.npmjs.org/dependency-cruiser).'
+    source_url: https://registry.npmjs.org/dependency-cruiser
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

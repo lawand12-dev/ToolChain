@@ -29,7 +29,7 @@ external_ids:
   context7_id: "/pydantic/pydantic-ai"
 links:
   official_site: "https://ai.pydantic.dev"
-  documentation: null
+  documentation: https://pydantic.dev/pydantic-ai
   repository: "https://github.com/pydantic/pydantic-ai"
   changelog: "https://github.com/pydantic/pydantic-ai/releases"
   security_advisories: "https://github.com/pydantic/pydantic-ai/security/advisories"
@@ -158,6 +158,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:pydantic-ai: links.documentation (source: https://github.com/pydantic/pydantic-ai).'
+    source_url: https://github.com/pydantic/pydantic-ai
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact minor API additions across the rapid v2.x release cadence should be checked against the changelog before bumping minor versions."
 spec:

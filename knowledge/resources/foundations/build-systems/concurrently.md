@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "concurrently", github_repo: "open-cli-tools/concurrently"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.npmjs.com/package/concurrently
   repository: "https://github.com/open-cli-tools/concurrently"
   changelog: null
   pricing: null
@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:rxjs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:supports-color
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:tree-kill
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists concurrently version 10.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/concurrently", "source_tier": "tier2_registry_advisory", "version_scope": "10.1.0", "observed_at": "2026-12-12"}
@@ -45,6 +65,36 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:concurrently: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/open-cli-tools/concurrently).'
     source_url: https://github.com/open-cli-tools/concurrently
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:concurrently: npm registry dependencies of concurrently@10.1.0: chalk 6.0.1 (source: https://registry.npmjs.org/concurrently).'
+    source_url: https://registry.npmjs.org/concurrently
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:rxjs for tech:concurrently: npm registry dependencies of concurrently@10.1.0: rxjs 7.8.2 (source: https://registry.npmjs.org/concurrently).'
+    source_url: https://registry.npmjs.org/concurrently
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:concurrently: npm registry dependencies of concurrently@10.1.0: supports-color 11.0.0 (source: https://registry.npmjs.org/concurrently).'
+    source_url: https://registry.npmjs.org/concurrently
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tree-kill for tech:concurrently: npm registry dependencies of concurrently@10.1.0: tree-kill 1.2.2 (source: https://registry.npmjs.org/concurrently).'
+    source_url: https://registry.npmjs.org/concurrently
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:concurrently: npm registry dependencies of concurrently@10.1.0: yargs 18.2.0 (source: https://registry.npmjs.org/concurrently).'
+    source_url: https://registry.npmjs.org/concurrently
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

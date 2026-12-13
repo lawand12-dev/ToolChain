@@ -61,6 +61,50 @@ fit:
 relationships:
   - {"target_id": "tech:spacy", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Research/teaching toolkit alternative to spaCy's production pipeline focus.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "NLTK tokenizers/features commonly feed scikit-learn text classifiers.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:defusedxml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:joblib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:regex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pyparsing
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -72,6 +116,72 @@ evidence:
   - {"id": "ev-002", "claim": "The NLTK book/site introduces NLTK tokenizers, corpora, and NLP techniques.", "source_url": "https://www.nltk.org/book/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms nltk latest stable version 3.10.4 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nltk/json","source_tier":"tier2_registry_advisory","version_scope":"3.10.4","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/nltk/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:defusedxml for tech:nltk: PyPI requires_dist of nltk@3.10.4: defusedxml (source: https://pypi.org/pypi/nltk/json).'
+    source_url: https://pypi.org/pypi/nltk/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:nltk: PyPI requires_dist of nltk@3.10.4: click (source: https://pypi.org/pypi/nltk/json).'
+    source_url: https://pypi.org/pypi/nltk/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:nltk: PyPI requires_dist of nltk@3.10.4: joblib (source: https://pypi.org/pypi/nltk/json).'
+    source_url: https://pypi.org/pypi/nltk/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:regex for tech:nltk: PyPI requires_dist of nltk@3.10.4: regex>=2021.8.3 (source: https://pypi.org/pypi/nltk/json).'
+    source_url: https://pypi.org/pypi/nltk/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:nltk: PyPI requires_dist of nltk@3.10.4: tqdm (source: https://pypi.org/pypi/nltk/json).'
+    source_url: https://pypi.org/pypi/nltk/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:nltk: PyPI requires_dist of nltk@3.10.4: numpy; extra == "machine-learning" (source: https://pypi.org/pypi/nltk/json).'
+    source_url: https://pypi.org/pypi/nltk/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:nltk: PyPI requires_dist of nltk@3.10.4: scikit-learn; extra == "machine-learning" (source: https://pypi.org/pypi/nltk/json).'
+    source_url: https://pypi.org/pypi/nltk/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:nltk: PyPI requires_dist of nltk@3.10.4: scipy; extra == "machine-learning" (source: https://pypi.org/pypi/nltk/json).'
+    source_url: https://pypi.org/pypi/nltk/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:nltk: PyPI requires_dist of nltk@3.10.4: matplotlib; extra == "plot" (source: https://pypi.org/pypi/nltk/json).'
+    source_url: https://pypi.org/pypi/nltk/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pyparsing for tech:nltk: PyPI requires_dist of nltk@3.10.4: pyparsing; extra == "tgrep" (source: https://pypi.org/pypi/nltk/json).'
+    source_url: https://pypi.org/pypi/nltk/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:nltk: PyPI requires_dist of nltk@3.10.4: requests; extra == "corenlp" (source: https://pypi.org/pypi/nltk/json).'
+    source_url: https://pypi.org/pypi/nltk/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Corpus/data packages are downloaded separately with per-corpus licences; pin nltk_data contents explicitly."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -66,6 +66,106 @@ fit:
 relationships:
   - {"target_id": "tech:pytorch", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Lightning models subclass PyTorch nn.Module and train with torch optimisers/dataloaders.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:mlflow", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Lightning loggers can stream metrics to MLflow tracking for experiment comparison.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:fsspec
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:deepspeed
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:cloudpickle
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:onnx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:onnx-runtime
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:uvicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:hydra-core
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:omegaconf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:ipython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -78,6 +178,156 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms lightning latest stable version 2.6.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lightning/json","source_tier":"tier2_registry_advisory","version_scope":"2.6.6","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:lightning: versions.tracked_majors (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:lightning: PyPI requires_dist of lightning@2.6.6: PyYAML<8.0,>5.4 (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:lightning: PyPI requires_dist of lightning@2.6.6: fsspec[http]<2028.0,>=2022.5.0 (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:lightning: PyPI requires_dist of lightning@2.6.6: packaging<27.0,>=23.0 (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:lightning: PyPI requires_dist of lightning@2.6.6: tqdm<6.0,>=4.57.0 (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:deepspeed for tech:lightning: PyPI requires_dist of lightning: deepspeed<0.17.0,>=0.15.0 (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:lightning: PyPI requires_dist of lightning@2.6.6: cloudpickle<4.0,>=1.3; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:lightning: PyPI requires_dist of lightning@2.6.6: coverage==7.10.7; python_version < "3.10" and extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:lightning: PyPI requires_dist of lightning@2.6.6: fastapi; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:lightning: PyPI requires_dist of lightning@2.6.6: huggingface-hub; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:lightning: PyPI requires_dist of lightning@2.6.6: numpy<2.0,>1.21.0; python_version < "3.12" and extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:lightning: PyPI requires_dist of lightning@2.6.6: onnx<2.0,>1.12.0; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:lightning: PyPI requires_dist of lightning@2.6.6: onnxruntime<2.0,>=1.12.0; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:lightning: PyPI requires_dist of lightning@2.6.6: pandas<4.0,>2.0; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:lightning: PyPI requires_dist of lightning@2.6.6: psutil<8.0; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:lightning: PyPI requires_dist of lightning@2.6.6: pytest-cov==7.0.0; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:lightning: PyPI requires_dist of lightning@2.6.6: pytest-timeout==2.4.0; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:lightning: PyPI requires_dist of lightning@2.6.6: pytest==9.0.2; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:lightning: PyPI requires_dist of lightning@2.6.6: scikit-learn<2.0,>0.22.1; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:lightning: PyPI requires_dist of lightning@2.6.6: uvicorn; extra == "pytorch-test" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:hydra-core for tech:lightning: PyPI requires_dist of lightning@2.6.6: hydra-core<2.0,>=1.2.0; extra == "pytorch-extra" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:lightning: PyPI requires_dist of lightning@2.6.6: matplotlib<4.0,>3.1; extra == "pytorch-extra" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:lightning: PyPI requires_dist of lightning@2.6.6: omegaconf<3.0,>=2.2.3; extra == "pytorch-extra" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:rich for tech:lightning: PyPI requires_dist of lightning@2.6.6: rich<15.0,>=12.3.0; extra == "pytorch-extra" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:lightning: PyPI requires_dist of lightning@2.6.6: ipython[all]<11.0,>=8.0.0; extra == "pytorch-examples" (source: https://pypi.org/pypi/lightning/json).'
+    source_url: https://pypi.org/pypi/lightning/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:lightning: PyPI requires_dist of lightning@2.6.6: requests<3.0; extra == "pytorch-examples" (source: https://pypi.org/pypi/lightning/json).'
     source_url: https://pypi.org/pypi/lightning/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 5 docs: targets tech:koboldcpp (koboldai.org), tech:llama-cpp (no official_site; repository ggml-org/llama.cpp), tech:faster-whisper (no official_site; repository SYSTRAN/faster-whisper), tech:kokoro (no official_site; repository hexgrad/kokoro), tech:codex (no official_site; repository openai/codex), tech:orca-security (orca.security), resource:owasp-asvs (owasp.org), mcp:storytold-craft-anything (getartcraft.com), rechecked in generated/catalog.json — links.documentation still null for 7 (storytold record has no documentation key at all) and no target skipped as filled. One Context.dev web-search per target (responseMode=compact, numResults=3, includeDomains=[official domain], query '<name> official documentation site:<official domain>'), sequential; for no-official_site llama.cpp/faster-whisper/kokoro the domain restriction was github.com with owner/repo in the query (site:github.com). Deviation: tech:codex was searched on developers.openai.com rather than github.com because the catalog summary ('OpenAI's open-source lightweight coding agent that runs in the terminal') matches the OpenAI Codex product unambiguously, and other 'codex' products were excluded by that restriction. Accept only https URLs on the official domain/subdomain (or a distinct github.com docs path) with canonical != official_site/repository; confidence high only for a direct official docs landing/introduction. GitHub repo-root READMEs duplicate the repository URL and were rejected. Two web-scrapes spent only to resolve ambiguity between candidate docs URLs: the llama.cpp /docs directory (parent of three deep docs files in the top 3) and getartcraft.com/tutorials (vs the /apps/craft-anything product page). requests_used counts confirmed returned requests in this file (8 search + 2 scrape = 10, at the batch cap).",
+  "requests_used": 10,
+  "drafts": [
+    {
+      "record_id": "resource:owasp-asvs",
+      "documentation_url_draft": "https://asvs.owasp.org/",
+      "source_url": "https://asvs.owasp.org/",
+      "confidence": "high",
+      "review_note": "Search result #1 on the owasp.org subdomain asvs.owasp.org; title 'Overview | OWASP Application Security Verification Standard', description 'The OWASP Application Security Verification Standard (ASVS) Project provides a basis for testing web application technical security controls...'. Result #2 (https://owasp.org/projects/asvs) is the project identity-card page and result #3 (https://owasp.org/www-project-application-security-verification-standard) duplicates official_site (redirect). Distinct from official_site https://owasp.org/www-project-application-security-verification-standard/ and repository https://github.com/OWASP/ASVS. Request 988c485f-b00c-4ec1-9d0d-ad407d4f8a05."
+    },
+    {
+      "record_id": "tech:llama-cpp",
+      "documentation_url_draft": "https://github.com/ggml-org/llama.cpp/tree/master/docs",
+      "source_url": "https://github.com/ggml-org/llama.cpp/tree/master/docs",
+      "confidence": "medium",
+      "review_note": "Search restricted to github.com returned three deep docs files under docs/ (result #1 https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md, result #2 .../docs/speculative.md, result #3 .../docs/backend/OPENVINO.md) — no docs landing in the top 3, so the parent docs directory was scraped to resolve which candidate is the canonical entry; scrape returned title 'llama.cpp/docs at master · ggml-org/llama.cpp' for https://github.com/ggml-org/llama.cpp/tree/master/docs. Medium, not high: the directory URL itself was not a search result (verified by scrape instead) — reviewer confirm this directory is the preferred canonical docs entry vs a specific introduction file. Distinct from repository https://github.com/ggml-org/llama.cpp (no official_site). Requests 55b35da2-619d-428d-b58e-88132d404277 (search), e239b5d4-4a68-49df-8865-c70b07592761 (scrape)."
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:koboldcpp",
+      "reason": "Top 3 results on koboldai.org are /chatbot-template/ (title 'koboldai.org'), status.koboldai.org/index.json (status-page JSON), and /novitacpp/ (a Novita service alert page) — no documentation page. Rejected rather than drafting a template/alert/status page as documentation. Request 76911702-4ba7-4a92-b7ed-7652b0c87c5a."
+    },
+    {
+      "record_id": "tech:faster-whisper",
+      "reason": "Result #1 (https://github.com/SYSTRAN/faster-whisper/blob/master/README.md?plain=1) is the repo-root README and result #2 (https://github.com/SYSTRAN/faster-whisper) is the repository root — a repo-root README duplicates the repository canonical URL, so rejected per the dup rule; result #3 is an unofficial fork mirror (github.com/scrool/SYSTRAN.faster-whisper). No distinct docs path returned. Request 0b221957-3518-4d71-9329-73abdc60a131."
+    },
+    {
+      "record_id": "tech:kokoro",
+      "reason": "Result #1 (https://github.com/hexgrad/kokoro/blob/main/README.md) is the repo-root README and result #2 (https://github.com/hexgrad/kokoro) is the repository root — a repo-root README duplicates the repository canonical URL, so rejected per the dup rule; result #3 is an unofficial fork mirror (github.com/michaelgrace/hexgrad-kokoro). No distinct docs path returned. Request c7cc87c7-c911-484c-b810-eb4409f35af6."
+    },
+    {
+      "record_id": "tech:codex",
+      "reason": "Record summary identifies the product as OpenAI's open-source terminal coding agent (repository https://github.com/openai/codex), so the search was restricted to developers.openai.com (deviation from the site:github.com rule for no-official_site records) to avoid the many unrelated 'codex' products. Top 3 results are the developers.openai.com root ('OpenAI Developers'), /api/reference/overview (API reference), and /learn/docs-mcp (Docs MCP page) — no Codex-specific documentation page returned, and drafting the generic developers root would misidentify the product. Rejected; leader may retry with a Codex-path-specific query. Request bc6fbcf8-cb77-4713-9856-b5ea607a63bd."
+    },
+    {
+      "record_id": "tech:orca-security",
+      "reason": "Top 3 results on orca.security are the homepage (https://orca.security/, == official_site), /platform/ (product page), and /platform/api-security/ (product page) — no documentation page. Rejected rather than duplicating official_site or drafting a marketing/product page as documentation. Request a4562e73-543f-4042-a839-c9fa45e592b1."
+    },
+    {
+      "record_id": "mcp:storytold-craft-anything",
+      "reason": "Top 3 results on getartcraft.com are the homepage (https://getartcraft.com/, == official_site), /apps/craft-anything (product page), and /tutorials. A scrape of /tutorials (to resolve the ambiguity between the tutorials and product-page candidates) shows ArtCraft Studio video tutorials ('2D Editor Basics', '3D Editor Basics', 'Turn Images into 3D Objects') — not Craft Anything MCP documentation — so rejected. Note: the scraped page navigation links a Wiki at https://craft.wiki; that domain is not getartcraft.com, did not appear in search results, and was not verified or drafted — leader may verify it as a future candidate. Requests d72d4c68-a59d-4928-ae4d-0381ca2de0ba (search), 52ba105a-68ad-435a-99d5-7b48a7c067c6 (scrape)."
+    }
+  ]
+}

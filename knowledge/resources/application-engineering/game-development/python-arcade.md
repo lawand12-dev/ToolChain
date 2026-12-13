@@ -57,6 +57,66 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "works_with", status: "verified", conditions: "Arcade applications are Python programs using arcade.Window, drawing calls, and the arcade event loop.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:pygame", relation: "alternative_to", status: "conditional", conditions: "Pygame provides a broad legacy 2D surface set; Arcade provides a modern typed Python API with sprites, cameras, and GUI widgets.", evidence_ids: ["ev-002"]}
+  - target_id: tech:pyglet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:docutils
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pytest-mock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:wheel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -69,6 +129,96 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms arcade latest stable version 3.3.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/arcade/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.3","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:python-arcade: versions.tracked_majors (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:pyglet for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pyglet~=2.1.5 (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pillow~=11.3.0 (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: sphinx==8.1.3; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pygments==2.19.1; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: docutils==0.21.2; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pytest; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pytest-mock; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: coverage; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: ruff; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: mypy; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: click==8.1.7; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:typer for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: typer==0.12.5; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: wheel; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pyyaml==6.0.1; extra == "testing-libraries" (source: https://pypi.org/pypi/arcade/json).'
     source_url: https://pypi.org/pypi/arcade/json
     source_tier: tier2_registry_advisory
     version_scope: null

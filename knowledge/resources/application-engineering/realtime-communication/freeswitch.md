@@ -11,7 +11,7 @@ subcategory: "realtime-communication"
 tags: ["open-source", "self-hosted", "messaging", "api-first"]
 maintainer: {name: "SignalWire / FreeSWITCH project", type: "company", url: "https://freeswitch.org"}
 external_ids: {github_repo: "signalwire/freeswitch"}
-links: {official_site: "https://freeswitch.org", documentation: null, repository: "https://github.com/signalwire/freeswitch", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://freeswitch.org", documentation: "https://freeswitch.com/#getting-started", repository: "https://github.com/signalwire/freeswitch", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MPL-1.1"
   status: "verified"
@@ -58,6 +58,12 @@ evidence:
   - {id: "ev-001", claim: "FreeSWITCH is distributed under the Mozilla Public License 1.1 per the LICENSE file in signalwire/freeswitch.", source_url: "https://github.com/signalwire/freeswitch/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official FreeSWITCH repository describes FreeSWITCH as a software-defined telecom stack for PSTN, SIP trunking, and media switching.", source_url: "https://freeswitch.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms signalwire/freeswitch latest stable version 1.11.5 (accessed 2026-12-12).","source_url":"https://github.com/signalwire/freeswitch/releases/tag/v1.11.5","source_tier":"tier2_registry_advisory","version_scope":"1.11.5","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:freeswitch: links.documentation (source: https://github.com/signalwire/freeswitch).'
+    source_url: https://github.com/signalwire/freeswitch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official FreeSWITCH releases."
   - "SignalWire commercial support/pricing boundaries were not verified in this revision."

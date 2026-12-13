@@ -40,6 +40,10 @@ fit:
 relationships:
   - {"target_id": "tech:docker", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The Docker Pulumi resource package provides multi-language access to Docker resources and building images.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:pulumi", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The Docker resource provider for Pulumi lets you manage Docker resources in Pulumi cloud programs.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @pulumi/docker version 5.3.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@pulumi%2fdocker", "source_tier": "tier2_registry_advisory", "version_scope": "5.3.0", "observed_at": "2026-12-12"}
@@ -48,6 +52,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:pulumi-docker: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pulumi/pulumi-docker).'
     source_url: https://github.com/pulumi/pulumi-docker
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:pulumi-docker: npm registry dependencies of @pulumi/docker@5.3.0: semver ^7.0.0 (source: https://registry.npmjs.org/%40pulumi%2Fdocker).'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fdocker
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

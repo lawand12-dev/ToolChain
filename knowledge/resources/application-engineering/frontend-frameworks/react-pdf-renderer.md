@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@react-pdf/renderer", github_repo: "diegomura/react-pdf"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://react-pdf.org
   repository: "https://github.com/diegomura/react-pdf"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:react-pdf-renderer: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40react-pdf%2Frenderer).'
     source_url: https://registry.npmjs.org/%40react-pdf%2Frenderer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-pdf-renderer: links.documentation (source: https://github.com/diegomura/react-pdf).'
+    source_url: https://github.com/diegomura/react-pdf
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

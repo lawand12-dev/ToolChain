@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "ipython", github_repo: "ipython/ipython"}
 links:
   official_site: "https://ipython.readthedocs.io/"
-  documentation: null
+  documentation: https://ipython.readthedocs.org
   repository: "https://github.com/ipython/ipython"
   changelog: null
   pricing: null
@@ -37,13 +37,189 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:jedi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pexpect
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:prompt-toolkit
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:traitlets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:trio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:argcomplete
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists ipython version 9.19.1 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ipython/json", "source_tier": "tier2_registry_advisory", "version_scope": "9.19.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 121,579,704 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/ipython", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:ipython: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ipython: links.documentation (source: https://github.com/ipython/ipython).'
+    source_url: https://github.com/ipython/ipython
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:ipython: PyPI requires_dist of ipython@9.19.1: colorama>=0.4.4; sys_platform == "win32" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:jedi for tech:ipython: PyPI requires_dist of ipython@9.19.1: jedi>=0.18.2 (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pexpect for tech:ipython: PyPI requires_dist of ipython@9.19.1: pexpect>4.6; sys_platform != "win32" and sys_platform != "emscripten" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:prompt-toolkit for tech:ipython: PyPI requires_dist of ipython@9.19.1: prompt_toolkit<3.1.0,>=3.0.41 (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:ipython: PyPI requires_dist of ipython@9.19.1: psutil>=7; sys_platform != "emscripten" and sys_platform != "cygwin" and sys_platform != "android" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:ipython: PyPI requires_dist of ipython@9.19.1: pygments>=2.14.0 (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:traitlets for tech:ipython: PyPI requires_dist of ipython@9.19.1: traitlets>=5.13.0 (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:ipython: PyPI requires_dist of ipython@9.19.1: setuptools>=80.0; extra == "doc" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:ipython: PyPI requires_dist of ipython@9.19.1: sphinx>=8.0; extra == "doc" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:ipython: PyPI requires_dist of ipython@9.19.1: pytest>=7.0.0; extra == "test" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:ipython: PyPI requires_dist of ipython@9.19.1: pytest-asyncio>=1.0.0; extra == "test" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:ipython: PyPI requires_dist of ipython@9.19.1: packaging>=23.0.0; extra == "test" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:ipython: PyPI requires_dist of ipython@9.19.1: numpy>=2.0; extra == "test-extra" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:ipython: PyPI requires_dist of ipython@9.19.1: pandas>2.1; extra == "test-extra" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:trio for tech:ipython: PyPI requires_dist of ipython@9.19.1: trio>=0.22.0; extra == "test-extra" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:ipython: PyPI requires_dist of ipython@9.19.1: matplotlib>3.9; extra == "matplotlib" (source: https://pypi.org/pypi/ipython/json).'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:argcomplete for tech:ipython: PyPI requires_dist of ipython@9.19.1: argcomplete>=3.0; extra == "all" (source: https://pypi.org/pypi/ipython/json).'
     source_url: https://pypi.org/pypi/ipython/json
     source_tier: tier2_registry_advisory
     version_scope: null

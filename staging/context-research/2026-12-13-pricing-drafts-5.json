@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 5 pricing: Context.dev web-answers (fast, official pricing page only via controls.sources) for tech:arize, tech:stoplight, tech:freestyle, plus one web-scrape highlights verification for tech:stoplight (the shakiest candidate: its answer returned zero tiers). Selection recomputed from generated/catalog.json: pricing.model in paid/freemium/usage_based/enterprise, pricing.tiers missing/empty, links.pricing present, excluding every record already drafted in batches 1-4 (tech:neon, tech:upstash, tech:cloudflare-pages, tech:anthropic-api, tech:shopify, tech:stripe-node, tech:together-ai, tech:github-actions, tech:openrouter, tech:runpod, tech:openai-api, tech:helicone, tech:braintrust, tech:greptile — 146 candidates remain). Ranked by generated/indexes/collections.json member count desc (batch 2/4 method): the maximum count in the remaining pool is 1 (a 34-record tie cohort; no count>=2 records remain). Within that count=1 cohort no record qualifies under the batch rule (catalog summary indicating NAMED plans on a subscription SaaS, skipping pure per-token usage APIs, licence-only records, and custom-only records): the named-plan records there are licence-only (tech:ag-grid Community/Enterprise licence, tech:highcharts personal/commercial/enterprise licence) or custom/sales-gated (tech:ryvn Starter/Custom with no public prices, tech:onlook custom For Teams, tech:paradedb, tech:superglue), and the rest are pure usage-priced APIs/services, so selection fell through to the count=0 cohort. There, the three freemium subscription SaaS records whose catalog pricing summaries explicitly name tiers were taken: tech:arize (\"free and paid Pro/Enterprise tiers\"), tech:stoplight (\"Pro and Enterprise plans named on official pages\"), tech:freestyle (\"Free, Hobby and Pro VM plans\", Freestyle Metal $20k/year). Next in that cohort, tech:passbolt (paid Pro/Enterprise, but Community-edition self-host licence boundary) was deprioritised. Requests used in this batch file: 4 (3 web-answers + 1 web-scrape), sequential, at the 4-request subagent cap. Never-invent rule applied: usage-priced and custom tiers carry price_usd_month null; no annual figures were converted to monthly. Drafts only — leader applies selectively after review.",
+  "requests_used": 4,
+  "drafts": [
+    {
+      "record_id": "tech:arize",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://arize.com/pricing",
+      "context_request_id": "e092880e-65bd-4f7d-a654-dfe6652d1a09",
+      "tiers_draft": [
+        {
+          "name": "AX Free",
+          "price_usd_month": 0,
+          "summary": "Free tier: 10 signals/month, 25k trace spans/month, 1 GB ingestion/month, 15-day retention, SaaS deployment, unlimited users and evals"
+        },
+        {
+          "name": "AX Pro",
+          "price_usd_month": 50,
+          "summary": "$50/mo billed monthly: 25 signals/month, 50k trace spans/month, 10 GB ingestion/month, 30-day retention, SaaS deployment, unlimited users and evals"
+        },
+        {
+          "name": "AX Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing via request-demo/sales: unlimited signals, custom trace spans/ingestion/retention, SaaS or self-hosted deployment, unlimited users and evals"
+        }
+      ],
+      "review_note": "Medium: named tiers (AX Free / AX Pro / AX Enterprise) and the Pro $50/month figure come from an official-page-only web-answers call (sources=[catalog pricing URL], answer sources=[same URL]) with no verification scrape spent, so $50 is not independently confirmed; leader may spot-check before applying if high confidence is required. Catalog corroboration is limited to tier existence (pricing summary: 'free and paid Pro/Enterprise tiers'). Billing notes from the answer: AX Free $0 with no credit card required; AX Pro billed monthly at $50/month; AX Enterprise custom via sales/demo; no usage-overage details listed on the page. Enterprise has no fixed monthly price, hence null."
+    },
+    {
+      "record_id": "tech:freestyle",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://freestyle.sh/pricing",
+      "context_request_id": "b78a1626-9231-4f7c-8e06-6c6d9506ef5d",
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "Free tier: up to 10 concurrent VMs, up to 10 saved VMs; 50 GB/mo data transfer included"
+        },
+        {
+          "name": "Hobby",
+          "price_usd_month": 50,
+          "summary": "$50/mo: up to 40 concurrent VMs, up to 200 saved VMs, plus usage over $50/month; 500 GB transfer on paid tiers"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 500,
+          "summary": "$500/mo: up to 400 concurrent VMs, up to 4,000 saved VMs, plus usage over $500/month; 500 GB transfer on paid tiers"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing via sales: all Pro features plus custom usage limits, SAML SSO & SCIM, audit logs, 99.99% SLA, dedicated support"
+        }
+      ],
+      "review_note": "REVIEWER MAY SKIP pending a Metal/Enterprise name check: the catalog pricing summary (per official page) lists a 'Freestyle Metal $20k/year' offering, but the official-page answer names the fourth tier Enterprise (custom) and does not mention Metal — resolve whether Metal was renamed, is a separate offering, or the answer missed it, before applying the fourth tier. The first three tiers are corroborated by the catalog (Free/Hobby/Pro names, Free 10 concurrent VMs, 50 GB/mo Free transfer, 500 GB on paid tiers, overages billed); Hobby $50 / Pro $500 monthly amounts rest on the answer only (no scrape spent). Billing notes from the answer: Free $0/month forever; Hobby and Pro monthly billed at $50/$500 with usage charges beyond those base amounts; all plans share compute allowances (200 vCPU hrs, 400 GiB memory hrs, 60,000 GiB storage hrs) reset monthly; overage billed at page usage rates. Enterprise/custom has no fixed monthly price, hence null; the catalog's Metal $20k/year figure was not converted to a monthly price."
+    },
+    {
+      "record_id": "tech:stoplight",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://stoplight.io/pricing",
+      "context_request_id": "f4c670ac-b52b-4de4-9304-06aae2bad5c4",
+      "verification_request_id": "9aa8534b-d5b8-42eb-9c9d-33f704b88cb9",
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "Free plan named in the page's Feature Breakdown by Plan table (Free/Basic/Startup/Pro/Team/Enterprise); no price shown for this column in scrape excerpts"
+        },
+        {
+          "name": "Basic",
+          "price_usd_month": 44,
+          "summary": "$44/month price shown on the page — tier-to-price mapping follows page order and is UNVERIFIED (see review note); plan named in Feature Breakdown table"
+        },
+        {
+          "name": "Startup",
+          "price_usd_month": 147,
+          "summary": "$147/month price shown on the page — tier-to-price mapping follows page order and is UNVERIFIED (see review note); plan named in Feature Breakdown table"
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 362,
+          "summary": "$362/month price shown on the page — tier-to-price mapping follows page order and is UNVERIFIED (see review note); plan named in Feature Breakdown table"
+        },
+        {
+          "name": "Team",
+          "price_usd_month": null,
+          "summary": "Plan named in Feature Breakdown table; no monthly price for this tier captured in verification scrape excerpts (null, not invented)"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Plan named in Feature Breakdown table; no monthly price captured in verification scrape excerpts (null, not invented; custom status unconfirmed)"
+        }
+      ],
+      "review_note": "REVIEWER MAY SKIP pending mapping verification: the official-page web-answers call returned ZERO tiers (empty list, billing_notes null) despite citing the official page, so this draft rests on the single verification scrape (highlights). The scrape verifies on the official page: plan names Free/Basic/Startup/Pro/Team/Enterprise in the Feature Breakdown table, three '/month' prices ($44, $147, $362), and FAQ text describing prorated charges for new user accounts and monthly billing based on the number of Stoplight users (prices are likely per-user, basis not pinned in excerpts). It does NOT bind each price to a tier name; the Basic $44 / Startup $147 / Pro $362 assignment follows page order and must be confirmed with a full-page scrape next batch before applying. Team and Enterprise prices were not captured, hence null. Feature-limit summaries were not drafted because no per-tier feature text was verified. Confidence is medium, not high: the scrape page-verifies that the names and prices exist, but the name-to-price mapping — the load-bearing claim of this draft — is unverified."
+    }
+  ]
+}

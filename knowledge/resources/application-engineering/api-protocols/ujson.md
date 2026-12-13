@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "ujson", github_repo: "ultrajson/ultrajson"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://pypi.org/project/ujson/
   repository: "https://github.com/ultrajson/ultrajson"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:ujson: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/ujson/json).'
     source_url: https://pypi.org/pypi/ujson/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:ujson: links.documentation (source: https://github.com/ultrajson/ultrajson).'
+    source_url: https://github.com/ultrajson/ultrajson
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

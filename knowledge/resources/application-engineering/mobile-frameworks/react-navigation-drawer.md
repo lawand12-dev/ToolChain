@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@react-navigation/drawer", github_repo: "react-navigation/react-navigation"}
 links:
   official_site: "https://reactnavigation.org/docs/drawer-navigator/"
-  documentation: null
+  documentation: https://reactnavigation.org
   repository: https://github.com/react-navigation/react-navigation
   changelog: null
   pricing: null

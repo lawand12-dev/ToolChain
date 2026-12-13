@@ -46,7 +46,55 @@ versions:
   scheme: "semver"
   latest_stable: "15.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: null
+    - major: '1'
+      status: unknown
+      released_at: null
+    - major: '2'
+      status: unknown
+      released_at: null
+    - major: '3'
+      status: unknown
+      released_at: null
+    - major: '4'
+      status: unknown
+      released_at: null
+    - major: '5'
+      status: unknown
+      released_at: null
+    - major: '6'
+      status: unknown
+      released_at: null
+    - major: '7'
+      status: unknown
+      released_at: null
+    - major: '8'
+      status: unknown
+      released_at: null
+    - major: '9'
+      status: unknown
+      released_at: null
+    - major: '10'
+      status: unknown
+      released_at: null
+    - major: '11'
+      status: unknown
+      released_at: null
+    - major: '12'
+      status: unknown
+      released_at: null
+    - major: '13'
+      status: unknown
+      released_at: null
+    - major: '14'
+      status: unknown
+      released_at: null
+    - major: '15'
+      status: current
+      released_at: null
 fit:
   use_when:
     - {statement: "A .NET application layer dispatching commands, queries, and notifications to typed handlers in-process, often with pipeline behaviours for validation and logging.", evidence_ids: ["ev-002"]}
@@ -74,6 +122,12 @@ evidence:
   - {id: "ev-002", claim: "Official MediatR documentation covers installing MediatR via NuGet, registering handlers, and dispatching requests, commands, queries, and notifications.", source_url: "https://docs.mediatr.io/en/latest/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms LuckyPennySoftware/MediatR latest stable version 15.0.0 (accessed 2026-12-12).","source_url":"https://github.com/LuckyPennySoftware/MediatR/releases/tag/v15.0.0","source_tier":"tier2_registry_advisory","version_scope":"15.0.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official site lists paid tier headings (Standard/Professional/Enterprise) with amounts such as $799/year, $1,499/year and $6,399/year, alongside an eligibility-based Community License described in the FAQ; no amount mapping…", "source_url": "https://mediatr.io/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:mediatr: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/mediatr/index.json).'
+    source_url: https://api.nuget.org/v3-flatcontainer/mediatr/index.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable MediatR version was not verified in this revision; versions.latest_stable is intentionally null."
   - "Current licence entitlement and pricing for a given MediatR version/client were not verified in this record; confirm on mediatr.io before upgrading past 12.x."

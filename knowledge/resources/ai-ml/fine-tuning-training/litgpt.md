@@ -64,6 +64,74 @@ relationships:
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "LitGPT models and training loops are implemented directly in PyTorch.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:axolotl", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both fine-tune LLMs; LitGPT emphasises hackable library/CLI code, Axolotl a config-driven training application.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:transformers", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Readable from-scratch implementations instead of the Hugging Face Transformers abstraction layer.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:lightning
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tokenizers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:uvloop
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:zstandard
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -76,6 +144,108 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms litgpt latest stable version 0.5.13 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/litgpt/json","source_tier":"tier2_registry_advisory","version_scope":"0.5.13","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:litgpt: versions.tracked_majors (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: huggingface-hub<1.4,>=0.30 (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:lightning for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: lightning>=2.6.1 (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: psutil==7.2.2 (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: safetensors>=0.4.3 (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: tokenizers>=0.21 (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: torch>=2.7 (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: tqdm>4.66 (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: datasets<4,>=2.18; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: pandas>=1.9; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: pyarrow>=15.0.2; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: requests>=2.31; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: transformers<4.57,>=4.51.3; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: uvloop>=0.2; sys_platform != "win32" and extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: zstandard>=0.22; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: protobuf>=4.23.4; extra == "test" (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: pytest>=8.1.1; extra == "test" (source: https://pypi.org/pypi/litgpt/json).'
+    source_url: https://pypi.org/pypi/litgpt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: pytest-timeout>=2.3.1; extra == "test" (source: https://pypi.org/pypi/litgpt/json).'
     source_url: https://pypi.org/pypi/litgpt/json
     source_tier: tier2_registry_advisory
     version_scope: null

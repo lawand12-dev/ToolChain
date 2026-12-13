@@ -1,0 +1,310 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/batch6-apply.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:passbolt",
+      "path": "infrastructure-ops/secrets-config/passbolt.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Community Edition",
+              "price_usd_month": 0,
+              "summary": "Free forever: unlimited users, open source under AGPLv3; passwords management and sharing, private and shared folders, users and groups management, secret key authentication (2FA), additional factor authentication, browser extensions and CLI, open API, role based access control, password expiry; community support"
+            },
+            {
+              "name": "Pro Edition",
+              "price_usd_month": 4.9,
+              "summary": "$4.9/month per user billed annually (minimum 10 users; volume discounts apply after 100 users): everything in Community Edition plus tags management, LDAP provisioning (AD/OpenLDAP), SSO with Microsoft, Google and OpenID, account recovery (escrow), activity log, VM appliance, next business day support"
+            },
+            {
+              "name": "Enterprise Edition",
+              "price_usd_month": null,
+              "summary": "Custom pricing, tailor-made quote via sales: everything in Pro Edition plus high availability consulting, disaster recovery consulting, white glove migration and hosting, custom features development, 4 hours SLA phone and email support"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://www.passbolt.com/pricing/pro",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://www.passbolt.com/pricing/pro",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:appwrite",
+      "path": "infrastructure-ops/cloud-hosting/appwrite.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "Free tier: 2 projects, 1 TablesDB / 1 bucket / 2 functions per project, unlimited hosted sites and API requests, 75K monthly active users, 500K database reads, 250K database writes, 2GB storage, 5GB bandwidth, 750K executions, 1 member, community support; usage limits shared across projects, projects pause after 1 week of inactivity"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": 25,
+              "summary": "From $25/month: pay as you go with included resources per project ($10 of compute credits for database usage included every month), no project pausing, unlimited databases/buckets/functions and members/roles, 200K monthly active users, 1.75M database reads, 750K database writes, 150GB storage, 2TB bandwidth, 3.5M executions, 3 environments per project, daily backups, custom SMTP, budget caps, email support; SSO and HIPAA BAA available as add-ons"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing via contact sales: uptime SLAs, 24/7 private Slack channel, success manager, single sign-on (SSO), custom organization roles, SOC-2/HIPAA and BAA, activity logs, log drains, 90-day log retention, custom backup policies, advanced self-hosting, all platform services included"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://appwrite.io/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://appwrite.io/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ngrok",
+      "path": "infrastructure-ops/networking-edge/ngrok.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "$0: $5 of one-time included usage (no additional usage beyond credit), up to 3 online endpoints, 1GB data transfer, 20k HTTP/S requests, interstitial page on HTTP/S endpoints, assigned dev domain for public endpoints, 1 team member"
+            },
+            {
+              "name": "Hobbyist",
+              "price_usd_month": 10,
+              "summary": "$10/month billed monthly, or $8/month billed annually ($96/year; save $24 with annual billing): $10 of monthly included usage (no additional beyond credit; endpoints stop until the next cycle when credit runs out), up to 3 online endpoints, 5GB data transfer included (more with credit), 100k HTTP/S requests included, no interstitial page, ngrok-branded domains, 1 team member; for solo devs, home labs, game servers"
+            },
+            {
+              "name": "Pay-as-you-go",
+              "price_usd_month": 20,
+              "summary": "$20/month base plus additional usage billed monthly ($20 of monthly included usage): unlimited online endpoints, unlimited data transfer (5GB included), unlimited HTTP/S requests (100k included), no interstitial page, bring your own domain, unlimited team members (3 included, then $5 per user), SSO and RBAC, SCIM and HIPAA add-ons available, wildcard endpoints, mutual TLS; for teams shipping production traffic"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom sales/contract pricing, no fixed monthly price shown: SSO/SAML and SCIM, SLAs with dedicated support, contracts, invoicing and security reviews, SOC 2 reports and custom terms, purchase through AWS Marketplace; per-device and per-customer pricing for customer connectivity"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://ngrok.com/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://ngrok.com/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:reducto",
+      "path": "ai-ml/rag-retrieval/reducto.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.reducto.ai/overview"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://docs.reducto.ai/overview",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://docs.reducto.ai/overview",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:relvy",
+      "path": "infrastructure-ops/observability-telemetry/relvy.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://relvy.ai/docs"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://relvy.ai/docs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://relvy.ai/docs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:respan",
+      "path": "ai-ml/ai-evaluation-observability/respan.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://www.respan.ai/docs/documentation/overview"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://www.respan.ai/docs/documentation/overview",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://www.respan.ai/docs/documentation/overview",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ryvn",
+      "path": "infrastructure-ops/cloud-hosting/ryvn.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://ryvn.ai/docs"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://ryvn.ai/docs",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://ryvn.ai/docs",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sparkles",
+      "path": "developer-tools/ides-editors/sparkles.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.documentation",
+          "before": null,
+          "draft_after": "https://docs.sparkles.dev/"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-009",
+        "source_url": "https://docs.sparkles.dev/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-009",
+          "source_url": "https://docs.sparkles.dev/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 8,
+    "applied_records": 8,
+    "applied_fields": 8,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 8
+  }
+}

@@ -105,6 +105,26 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:execa
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:ora
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -149,6 +169,36 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:chalk for resource:create-t3-app: npm registry dependencies of create-t3-app@7.40.0: chalk 5.2.0 (source: https://registry.npmjs.org/create-t3-app).'
+    source_url: https://registry.npmjs.org/create-t3-app
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:commander for resource:create-t3-app: npm registry dependencies of create-t3-app@7.40.0: commander ^10.0.1 (source: https://registry.npmjs.org/create-t3-app).'
+    source_url: https://registry.npmjs.org/create-t3-app
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:execa for resource:create-t3-app: npm registry dependencies of create-t3-app@7.40.0: execa ^7.2.0 (source: https://registry.npmjs.org/create-t3-app).'
+    source_url: https://registry.npmjs.org/create-t3-app
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for resource:create-t3-app: npm registry dependencies of create-t3-app@7.40.0: fs-extra ^11.2.0 (source: https://registry.npmjs.org/create-t3-app).'
+    source_url: https://registry.npmjs.org/create-t3-app
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:ora for resource:create-t3-app: npm registry dependencies of create-t3-app@7.40.0: ora 6.3.1 (source: https://registry.npmjs.org/create-t3-app).'
+    source_url: https://registry.npmjs.org/create-t3-app
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact default auth provider and Next.js minor version pinned in generated templates update incrementally with each 7.x release.
 spec:

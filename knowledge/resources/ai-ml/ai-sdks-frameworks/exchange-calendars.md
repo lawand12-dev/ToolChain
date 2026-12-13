@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:python-dateutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:toolz
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists exchange_calendars version 4.13.4 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/exchange_calendars/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.13.4", "observed_at": "2026-12-12"}
@@ -45,6 +61,30 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms exchange_calendars module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/exchange_calendars/json","source_tier":"tier2_registry_advisory","version_scope":"4.13.4","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:exchange-calendars: links.documentation, maintainer.name, maintainer.type (source: https://pypi.org/pypi/exchange_calendars/json).'
+    source_url: https://pypi.org/pypi/exchange_calendars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:exchange-calendars: PyPI requires_dist of exchange_calendars@4.13.4: numpy>=1.26.4 (source: https://pypi.org/pypi/exchange_calendars/json).'
+    source_url: https://pypi.org/pypi/exchange_calendars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:exchange-calendars: PyPI requires_dist of exchange_calendars@4.13.4: pandas>=1.5.0 (source: https://pypi.org/pypi/exchange_calendars/json).'
+    source_url: https://pypi.org/pypi/exchange_calendars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:exchange-calendars: PyPI requires_dist of exchange_calendars@4.13.4: python-dateutil>=2.9.0 (source: https://pypi.org/pypi/exchange_calendars/json).'
+    source_url: https://pypi.org/pypi/exchange_calendars/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:toolz for tech:exchange-calendars: PyPI requires_dist of exchange_calendars@4.13.4: toolz>=1.0.0 (source: https://pypi.org/pypi/exchange_calendars/json).'
     source_url: https://pypi.org/pypi/exchange_calendars/json
     source_tier: tier2_registry_advisory
     version_scope: null

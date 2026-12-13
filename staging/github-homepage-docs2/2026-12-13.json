@@ -1,0 +1,2602 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "GitHub API (api.github.com)",
+  "generated_by": "scripts/draft-github-homepage-docs.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 500,
+    "selected": 500,
+    "succeeded": 86,
+    "failed": 307,
+    "stopped_early_rate_limit": false,
+    "drafted": {
+      "links_documentation": 86
+    },
+    "skipped_dupes": 107
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 500,
+      "selected": 500,
+      "succeeded": 86,
+      "failed": 307,
+      "stopped_early_rate_limit": false,
+      "drafted": {
+        "links_documentation": 86
+      },
+      "skipped_dupes": 107
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:pyperclip",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/asweigart/pyperclip",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://pypi.python.org/pypi/pyperclip",
+          "evidence_note": "GitHub repository homepage_url for asweigart/pyperclip: \"https://pypi.python.org/pypi/pyperclip\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:pysam",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pysam-developers/pysam",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://pysam.readthedocs.io/en/latest/",
+          "evidence_note": "GitHub repository homepage_url for pysam-developers/pysam: \"https://pysam.readthedocs.io/en/latest/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytest-xdist",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pytest-dev/pytest-xdist",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://pytest-xdist.readthedocs.io",
+          "evidence_note": "GitHub repository homepage_url for pytest-dev/pytest-xdist: \"https://pytest-xdist.readthedocs.io\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-dotenv",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/theskumar/python-dotenv",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://saurabh-kumar.com/python-dotenv/",
+          "evidence_note": "GitHub repository homepage_url for theskumar/python-dotenv: \"https://saurabh-kumar.com/python-dotenv/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-multipart",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Kludex/python-multipart",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://multipart.fastapiexpert.com/",
+          "evidence_note": "GitHub repository homepage_url for Kludex/python-multipart: \"https://multipart.fastapiexpert.com/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-telegram-bot",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-telegram-bot/python-telegram-bot",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://python-telegram-bot.org",
+          "evidence_note": "GitHub repository homepage_url for python-telegram-bot/python-telegram-bot: \"https://python-telegram-bot.org\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytokens",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tusharsadhwani/pytokens",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://pypi.org/p/pytokens",
+          "evidence_note": "GitHub repository homepage_url for tusharsadhwani/pytokens: \"https://pypi.org/p/pytokens\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:qrcode",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/lincolnloop/python-qrcode",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://pypi.python.org/pypi/qrcode",
+          "evidence_note": "GitHub repository homepage_url for lincolnloop/python-qrcode: \"https://pypi.python.org/pypi/qrcode\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-data-grid",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/Comcast/react-data-grid",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://comcast.github.io/react-data-grid/",
+          "evidence_note": "GitHub repository homepage_url for Comcast/react-data-grid: \"https://comcast.github.io/react-data-grid/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-dropzone",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-dropzone/react-dropzone",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://react-dropzone.js.org/",
+          "evidence_note": "GitHub repository homepage_url for react-dropzone/react-dropzone: \"https://react-dropzone.js.org/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-email-components",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/resend/react-email",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://react.email",
+          "evidence_note": "GitHub repository homepage_url for resend/react-email: \"https://react.email\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-final-form",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/final-form/react-final-form",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://final-form.org/react",
+          "evidence_note": "GitHub repository homepage_url for final-form/react-final-form: \"https://final-form.org/react\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-i18next",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/i18next/react-i18next",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://www.i18next.com/react",
+          "evidence_note": "GitHub repository homepage_url for i18next/react-i18next: \"https://www.i18next.com/react\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-native-device-info",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-native-device-info/react-native-device-info",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://react-native-device-info.github.io/react-native-device-info/",
+          "evidence_note": "GitHub repository homepage_url for react-native-device-info/react-native-device-info: \"https://react-native-device-info.github.io/react-native-device-info/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-native-mmkv",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/margelo/react-native-mmkv",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://mrousavy.com",
+          "evidence_note": "GitHub repository homepage_url for mrousavy/react-native-mmkv: \"https://mrousavy.com\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-native-paper",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/callstack/react-native-paper",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://reactnativepaper.com",
+          "evidence_note": "GitHub repository homepage_url for callstack/react-native-paper: \"https://reactnativepaper.com\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-native-safe-area-context",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/appandflow/react-native-safe-area-context",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://rnsac.appandflow.com/",
+          "evidence_note": "GitHub repository homepage_url for appandflow/react-native-safe-area-context: \"https://rnsac.appandflow.com/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-native-screens",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/software-mansion/react-native-screens",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://docs.swmansion.com/react-native-screens/",
+          "evidence_note": "GitHub repository homepage_url for software-mansion/react-native-screens: \"https://docs.swmansion.com/react-native-screens/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-bottom-tabs",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://reactnavigation.org",
+          "evidence_note": "GitHub repository homepage_url for react-navigation/react-navigation: \"https://reactnavigation.org\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-drawer",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://reactnavigation.org",
+          "evidence_note": "GitHub repository homepage_url for react-navigation/react-navigation: \"https://reactnavigation.org\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-native-stack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://reactnavigation.org",
+          "evidence_note": "GitHub repository homepage_url for react-navigation/react-navigation: \"https://reactnavigation.org\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-stack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://reactnavigation.org",
+          "evidence_note": "GitHub repository homepage_url for react-navigation/react-navigation: \"https://reactnavigation.org\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-pdf-renderer",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/diegomura/react-pdf",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://react-pdf.org",
+          "evidence_note": "GitHub repository homepage_url for diegomura/react-pdf: \"https://react-pdf.org\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-qr-code",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/rosskhanas/react-qr-code",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://rosskhanas.github.io/react-qr-code/",
+          "evidence_note": "GitHub repository homepage_url for rosskhanas/react-qr-code: \"https://rosskhanas.github.io/react-qr-code/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-redux",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/reduxjs/react-redux",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://redux.js.org/react-redux",
+          "evidence_note": "GitHub repository homepage_url for reduxjs/react-redux: \"https://redux.js.org/react-redux\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-three-fiber",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pmndrs/react-three-fiber",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://docs.pmnd.rs/react-three-fiber",
+          "evidence_note": "GitHub repository homepage_url for pmndrs/react-three-fiber: \"https://docs.pmnd.rs/react-three-fiber\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:rehype-raw",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/rehypejs/rehype-raw",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://unifiedjs.com",
+          "evidence_note": "GitHub repository homepage_url for rehypejs/rehype-raw: \"https://unifiedjs.com\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:rehype-sanitize",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/rehypejs/rehype-sanitize",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://unifiedjs.com",
+          "evidence_note": "GitHub repository homepage_url for rehypejs/rehype-sanitize: \"https://unifiedjs.com\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:requests-oauthlib",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/requests/requests-oauthlib",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://requests-oauthlib.readthedocs.org/",
+          "evidence_note": "GitHub repository homepage_url for requests/requests-oauthlib: \"https://requests-oauthlib.readthedocs.org/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:requests-toolbelt",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/requests/toolbelt",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://toolbelt.readthedocs.org",
+          "evidence_note": "GitHub repository homepage_url for requests/toolbelt: \"https://toolbelt.readthedocs.org\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:rich-click",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ewels/rich-click",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://ewels.github.io/rich-click/",
+          "evidence_note": "GitHub repository homepage_url for ewels/rich-click: \"https://ewels.github.io/rich-click/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:safetensors",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/safetensors/safetensors",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://huggingface.co/docs/safetensors",
+          "evidence_note": "GitHub repository homepage_url for huggingface/safetensors: \"https://huggingface.co/docs/safetensors\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:selectolax",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/rushter/selectolax",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://selectolax.readthedocs.io/en/latest/index.html",
+          "evidence_note": "GitHub repository homepage_url for rushter/selectolax: \"https://selectolax.readthedocs.io/en/latest/index.html\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:serialport-parser-readline",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/serialport/node-serialport",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://serialport.io",
+          "evidence_note": "GitHub repository homepage_url for serialport/node-serialport: \"https://serialport.io\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:set-cookie-parser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/nfriedly/set-cookie-parser",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://www.npmjs.com/package/set-cookie-parser",
+          "evidence_note": "GitHub repository homepage_url for nfriedly/set-cookie-parser: \"https://www.npmjs.com/package/set-cookie-parser\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:setuptools-scm",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/pypa/setuptools-scm",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://setuptools-scm.readthedocs.io/en/latest/",
+          "evidence_note": "GitHub repository homepage_url for pypa/setuptools-scm: \"https://setuptools-scm.readthedocs.io/en/latest/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:shapely",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/shapely/shapely",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://shapely.readthedocs.io/en/stable/",
+          "evidence_note": "GitHub repository homepage_url for shapely/shapely: \"https://shapely.readthedocs.io/en/stable/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:short-unique-id",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/simplyhexagonal/short-unique-id",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://www.npmjs.com/package/short-unique-id",
+          "evidence_note": "GitHub repository homepage_url for jeanlescure/short-unique-id: \"https://www.npmjs.com/package/short-unique-id\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:simplewebauthn-browser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/MasterKale/SimpleWebAuthn",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://simplewebauthn.dev",
+          "evidence_note": "GitHub repository homepage_url for MasterKale/SimpleWebAuthn: \"https://simplewebauthn.dev\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:simplewebauthn-server",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/MasterKale/SimpleWebAuthn",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://simplewebauthn.dev",
+          "evidence_note": "GitHub repository homepage_url for MasterKale/SimpleWebAuthn: \"https://simplewebauthn.dev\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:socket",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/SocketDev/socket-cli",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://socket.dev/npm/package/socket",
+          "evidence_note": "GitHub repository homepage_url for SocketDev/socket-cli: \"https://socket.dev/npm/package/socket\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:soupsieve",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/facelessuser/soupsieve",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://facelessuser.github.io/soupsieve/",
+          "evidence_note": "GitHub repository homepage_url for facelessuser/soupsieve: \"https://facelessuser.github.io/soupsieve/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:spdx-license-ids",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/jslicense/spdx-license-ids",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://spdx.org/licenses/",
+          "evidence_note": "GitHub repository homepage_url for jslicense/spdx-license-ids: \"https://spdx.org/licenses/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:sqlglot",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tobymao/sqlglot",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://sqlglot.com/",
+          "evidence_note": "GitHub repository homepage_url for tobymao/sqlglot: \"https://sqlglot.com/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:stripe-react-stripe-js",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/stripe/react-stripe-js",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://stripe.com/docs/stripe-js/react",
+          "evidence_note": "GitHub repository homepage_url for stripe/react-stripe-js: \"https://stripe.com/docs/stripe-js/react\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:stylus",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/stylus/stylus",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://stylus-lang.com",
+          "evidence_note": "GitHub repository homepage_url for stylus/stylus: \"https://stylus-lang.com\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:superstruct",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ianstormtaylor/superstruct",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://docs.superstructjs.org",
+          "evidence_note": "GitHub repository homepage_url for ianstormtaylor/superstruct: \"https://docs.superstructjs.org\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:syncpack",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/JamieMason/syncpack",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://syncpack.dev/",
+          "evidence_note": "GitHub repository homepage_url for JamieMason/syncpack: \"https://syncpack.dev/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:ta",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/bukosabino/ta",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://technical-analysis-library-in-python.readthedocs.io/en/latest/",
+          "evidence_note": "GitHub repository homepage_url for bukosabino/ta: \"https://technical-analysis-library-in-python.readthedocs.io/en/latest/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:ta-lib",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/TA-Lib/ta-lib",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://ta-lib.org/",
+          "evidence_note": "GitHub repository homepage_url for TA-Lib/ta-lib: \"https://ta-lib.org/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:tabulate",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/astanin/python-tabulate",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://pypi.org/project/tabulate/",
+          "evidence_note": "GitHub repository homepage_url for astanin/python-tabulate: \"https://pypi.org/project/tabulate/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:termcolor",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/termcolor/termcolor",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://pypi.org/project/termcolor/",
+          "evidence_note": "GitHub repository homepage_url for termcolor/termcolor: \"https://pypi.org/project/termcolor/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:testcontainers",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testcontainers/testcontainers-node",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://testcontainers.com",
+          "evidence_note": "GitHub repository homepage_url for testcontainers/testcontainers-node: \"https://testcontainers.com\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:testcontainers-postgresql",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testcontainers/testcontainers-node",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://testcontainers.com",
+          "evidence_note": "GitHub repository homepage_url for testcontainers/testcontainers-node: \"https://testcontainers.com\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:testing-library-angular",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testing-library/angular-testing-library",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://testing-library.com/angular",
+          "evidence_note": "GitHub repository homepage_url for testing-library/angular-testing-library: \"https://testing-library.com/angular\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:testing-library-react",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testing-library/react-testing-library",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://testing-library.com/react",
+          "evidence_note": "GitHub repository homepage_url for testing-library/react-testing-library: \"https://testing-library.com/react\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:testing-library-svelte",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testing-library/svelte-testing-library",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://testing-library.com/docs/svelte-testing-library/intro",
+          "evidence_note": "GitHub repository homepage_url for testing-library/svelte-testing-library: \"https://testing-library.com/docs/svelte-testing-library/intro\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:testing-library-user-event",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/testing-library/user-event",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://testing-library.com/user-event",
+          "evidence_note": "GitHub repository homepage_url for testing-library/user-event: \"https://testing-library.com/user-event\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:text-unidecode",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/kmike/text-unidecode",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://pypi.python.org/pypi/text-unidecode/",
+          "evidence_note": "GitHub repository homepage_url for kmike/text-unidecode: \"https://pypi.python.org/pypi/text-unidecode/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:textlint",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/textlint/textlint",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://textlint.org",
+          "evidence_note": "GitHub repository homepage_url for textlint/textlint: \"https://textlint.org\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:three-mesh-bvh",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/gkjohnson/three-mesh-bvh",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://gkjohnson.github.io/three-mesh-bvh/raycast.html",
+          "evidence_note": "GitHub repository homepage_url for gkjohnson/three-mesh-bvh: \"https://gkjohnson.github.io/three-mesh-bvh/raycast.html\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:tinycolor2",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/bgrins/TinyColor",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://bgrins.github.io/TinyColor/",
+          "evidence_note": "GitHub repository homepage_url for bgrins/TinyColor: \"https://bgrins.github.io/TinyColor/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:tokenizers",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/huggingface/tokenizers",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://huggingface.co/docs/tokenizers",
+          "evidence_note": "GitHub repository homepage_url for huggingface/tokenizers: \"https://huggingface.co/docs/tokenizers\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:ts-loader",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/TypeStrong/ts-loader",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://johnnyreilly.com/typescript-7-1-ts-loader-beta",
+          "evidence_note": "GitHub repository homepage_url for TypeStrong/ts-loader: \"https://johnnyreilly.com/typescript-7-1-ts-loader-beta\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:tsx",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/privatenumber/tsx",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://tsx.hirok.io",
+          "evidence_note": "GitHub repository homepage_url for privatenumber/tsx: \"https://tsx.hirok.io\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:turndown",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/mixmark-io/turndown",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://mixmark-io.github.io/turndown",
+          "evidence_note": "GitHub repository homepage_url for mixmark-io/turndown: \"https://mixmark-io.github.io/turndown\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:tus-js-client",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/tus/tus-js-client",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://tus.io/",
+          "evidence_note": "GitHub repository homepage_url for tus/tus-js-client: \"https://tus.io/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:twisted",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/twisted/twisted",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://twisted.org",
+          "evidence_note": "GitHub repository homepage_url for twisted/twisted: \"https://twisted.org\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:typescript-eslint",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://typescript-eslint.io",
+          "evidence_note": "GitHub repository homepage_url for typescript-eslint/typescript-eslint: \"https://typescript-eslint.io\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:typescript-eslint-eslint-plugin",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://typescript-eslint.io",
+          "evidence_note": "GitHub repository homepage_url for typescript-eslint/typescript-eslint: \"https://typescript-eslint.io\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:typescript-eslint-parser",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://typescript-eslint.io",
+          "evidence_note": "GitHub repository homepage_url for typescript-eslint/typescript-eslint: \"https://typescript-eslint.io\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:ujson",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ultrajson/ultrajson",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://pypi.org/project/ujson/",
+          "evidence_note": "GitHub repository homepage_url for ultrajson/ultrajson: \"https://pypi.org/project/ujson/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:ultralight",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ultralight-ux/Ultralight",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://ultralig.ht",
+          "evidence_note": "GitHub repository homepage_url for ultralight-ux/Ultralight: \"https://ultralig.ht\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:undetected-chromedriver",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/ultrafunkamsterdam/undetected-chromedriver",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://github.com/UltrafunkAmsterdam/undetected-chromedriver",
+          "evidence_note": "GitHub repository homepage_url for ultrafunkamsterdam/undetected-chromedriver: \"https://github.com/UltrafunkAmsterdam/undetected-chromedriver\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:uritemplate",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/python-hyper/uritemplate",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://uritemplate.readthedocs.io/en/latest/",
+          "evidence_note": "GitHub repository homepage_url for python-hyper/uritemplate: \"https://uritemplate.readthedocs.io/en/latest/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:urql",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/urql-graphql/urql",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://urql.dev",
+          "evidence_note": "GitHub repository homepage_url for urql-graphql/urql: \"https://urql.dev\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:vega",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/vega/vega",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://vega.github.io/vega",
+          "evidence_note": "GitHub repository homepage_url for vega/vega: \"https://vega.github.io/vega\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:vercel-analytics",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/vercel/analytics",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://vercel.com/analytics",
+          "evidence_note": "GitHub repository homepage_url for vercel/analytics: \"https://vercel.com/analytics\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:vercel-speed-insights",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/vercel/speed-insights",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://vercel.com/docs/speed-insights",
+          "evidence_note": "GitHub repository homepage_url for vercel/speed-insights: \"https://vercel.com/docs/speed-insights\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:virtua",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/inokawa/virtua",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://inokawa.github.io/virtua/",
+          "evidence_note": "GitHub repository homepage_url for inokawa/virtua: \"https://inokawa.github.io/virtua/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:visx-responsive",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/airbnb/visx",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://visx.airbnb.tech",
+          "evidence_note": "GitHub repository homepage_url for airbnb/visx: \"https://visx.airbnb.tech\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:visx-scale",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/airbnb/visx",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://visx.airbnb.tech",
+          "evidence_note": "GitHub repository homepage_url for airbnb/visx: \"https://visx.airbnb.tech\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:vite-plugin-pwa",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/vite-pwa/vite-plugin-pwa",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://vite-pwa-org.netlify.app/",
+          "evidence_note": "GitHub repository homepage_url for vite-pwa/vite-plugin-pwa: \"https://vite-pwa-org.netlify.app/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:vue-i18n",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/intlify/vue-i18n",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://vue-i18n.intlify.dev",
+          "evidence_note": "GitHub repository homepage_url for intlify/vue-i18n: \"https://vue-i18n.intlify.dev\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:wcmatch",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/facelessuser/wcmatch",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://facelessuser.github.io/wcmatch/",
+          "evidence_note": "GitHub repository homepage_url for facelessuser/wcmatch: \"https://facelessuser.github.io/wcmatch/\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:web-vitals",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/GoogleChrome/web-vitals",
+      "fields": {
+        "links.documentation": {
+          "before": null,
+          "draft_after": "https://web.dev/vitals",
+          "evidence_note": "GitHub repository homepage_url for GoogleChrome/web-vitals: \"https://web.dev/vitals\""
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "record_id": "mcp:docs7",
+      "source_url": "https://api.github.com/repos/upstash/docs7",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "mcp:github-mcp-server",
+      "source_url": "https://api.github.com/repos/github/github-mcp-server",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "mcp:storytold-craft-anything",
+      "source_url": "https://api.github.com/repos/storytold/craft-anything",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "resource:arc-agi",
+      "source_url": "https://api.github.com/repos/arcprize/ARC-AGI",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "resource:spiffe-specification",
+      "source_url": "https://api.github.com/repos/spiffe/spiffe",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "skill:samber-caveman",
+      "source_url": "https://api.github.com/repos/samber/cc-skills-caveman",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "skill:samber-ponytail",
+      "source_url": "https://api.github.com/repos/samber/cc-skills-ponytail",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:aiofiles",
+      "source_url": "https://api.github.com/repos/Tinche/aiofiles",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:alembic",
+      "source_url": "https://api.github.com/repos/sqlalchemy/alembic",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:amqp",
+      "source_url": "https://api.github.com/repos/celery/py-amqp",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:amqp-connection-manager",
+      "source_url": "https://api.github.com/repos/jwalton/node-amqp-connection-manager",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:async-timeout",
+      "source_url": "https://api.github.com/repos/aio-libs/async-timeout",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:attrs",
+      "source_url": "https://api.github.com/repos/sponsors/hynek",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:auth0-auth0-react",
+      "source_url": "https://api.github.com/repos/auth0/auth0-react",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:await-to-js",
+      "source_url": "https://api.github.com/repos/scopsy/await-to-js",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:babel-loader",
+      "source_url": "https://api.github.com/repos/babel/babel-loader",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:backoff",
+      "source_url": "https://api.github.com/repos/litl/backoff",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:bark",
+      "source_url": "https://api.github.com/repos/suno-ai/bark",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:basic-auth",
+      "source_url": "https://api.github.com/repos/jshttp/basic-auth",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:beego",
+      "source_url": "https://api.github.com/repos/beego/beego",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:billiard",
+      "source_url": "https://api.github.com/repos/celery/billiard",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:botbuilder-core",
+      "source_url": "https://api.github.com/repos/Microsoft/botbuilder-python",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:bottleneck",
+      "source_url": "https://api.github.com/repos/SGrondin/bottleneck",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:brotli",
+      "source_url": "https://api.github.com/repos/google/brotli",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:browser-image-compression",
+      "source_url": "https://api.github.com/repos/Donaldcwl/browser-image-compression",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:c3",
+      "source_url": "https://api.github.com/repos/c3lang/c3",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:cachetools",
+      "source_url": "https://api.github.com/repos/tkem/cachetools",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:cassandra-driver",
+      "source_url": "https://api.github.com/repos/apache/cassandra-nodejs-driver",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:chardet",
+      "source_url": "https://api.github.com/repos/chardet/chardet",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:citty",
+      "source_url": "https://api.github.com/repos/unjs/citty",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:cjs-module-lexer",
+      "source_url": "https://api.github.com/repos/nodejs/cjs-module-lexer",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:class-transformer",
+      "source_url": "https://api.github.com/repos/typestack/class-transformer",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:cli-spinners",
+      "source_url": "https://api.github.com/repos/sindresorhus/cli-spinners",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:clip",
+      "source_url": "https://api.github.com/repos/openai/CLIP",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:cloudpickle",
+      "source_url": "https://api.github.com/repos/cloudpipe/cloudpickle",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:codex",
+      "source_url": "https://api.github.com/repos/openai/codex",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:colorama",
+      "source_url": "https://api.github.com/repos/tartley/colorama",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:colorette",
+      "source_url": "https://api.github.com/repos/jorgebucaran/colorette",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:commitizen",
+      "source_url": "https://api.github.com/repos/commitizen/cz-cli",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:compare-versions",
+      "source_url": "https://api.github.com/repos/omichelsen/compare-versions",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:compression",
+      "source_url": "https://api.github.com/repos/expressjs/compression",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:consola",
+      "source_url": "https://api.github.com/repos/unjs/consola",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:constructs",
+      "source_url": "https://api.github.com/repos/aws/constructs",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:cookie-parser",
+      "source_url": "https://api.github.com/repos/expressjs/cookie-parser",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:copy-webpack-plugin",
+      "source_url": "https://api.github.com/repos/webpack/copy-webpack-plugin",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:cors",
+      "source_url": "https://api.github.com/repos/expressjs/cors",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:crypto-js",
+      "source_url": "https://api.github.com/repos/brix/crypto-js",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:css-loader",
+      "source_url": "https://api.github.com/repos/webpack/css-loader",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:currency-js",
+      "source_url": "https://api.github.com/repos/scurker/currency",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:cytoscape",
+      "source_url": "https://api.github.com/repos/cytoscape/cytoscape",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:datadog-browser-rum",
+      "source_url": "https://api.github.com/repos/DataDog/browser-sdk",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:date-fns-tz",
+      "source_url": "https://api.github.com/repos/marnusw/date-fns-tz",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:debounce",
+      "source_url": "https://api.github.com/repos/sindresorhus/debounce",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:deck-gl-core",
+      "source_url": "https://api.github.com/repos/visgl/deck",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:deck-gl-layers",
+      "source_url": "https://api.github.com/repos/visgl/deck",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:decorator",
+      "source_url": "https://api.github.com/repos/micheles/decorator",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:dedent",
+      "source_url": "https://api.github.com/repos/dmnd/dedent",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:deep-equal",
+      "source_url": "https://api.github.com/repos/inspect-js/node-deep-equal",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:deepmerge",
+      "source_url": "https://api.github.com/repos/TehShrike/deepmerge",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:defusedxml",
+      "source_url": "https://api.github.com/repos/tiran/defusedxml",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:degit",
+      "source_url": "https://api.github.com/repos/Rich-Harris/degit",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:depcheck",
+      "source_url": "https://api.github.com/repos/depcheck/depcheck",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:deprecated",
+      "source_url": "https://api.github.com/repos/laurent-laporte-pro/deprecated",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:dexie",
+      "source_url": "https://api.github.com/repos/dexie/Dexie",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:dill",
+      "source_url": "https://api.github.com/repos/uqfoundation/dill",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:distlib",
+      "source_url": "https://api.github.com/repos/pypa/distlib",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:dokuwiki",
+      "source_url": "https://api.github.com/repos/dokuwiki/dokuwiki",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:durationpy",
+      "source_url": "https://api.github.com/repos/icholy/durationpy",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:ejs",
+      "source_url": "https://api.github.com/repos/mde/ejs",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:emittery",
+      "source_url": "https://api.github.com/repos/sindresorhus/emittery",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:empathic",
+      "source_url": "https://api.github.com/repos/lukeed/empathic",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:enhanced-resolve",
+      "source_url": "https://api.github.com/repos/webpack/enhanced-resolve",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:env-paths",
+      "source_url": "https://api.github.com/repos/sindresorhus/env-paths",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:escape-html",
+      "source_url": "https://api.github.com/repos/component/escape-html",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:eslint-config-airbnb",
+      "source_url": "https://api.github.com/repos/airbnb/javascript",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:eslint-plugin-import",
+      "source_url": "https://api.github.com/repos/import-js/eslint-plugin-import",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:eslint-plugin-n",
+      "source_url": "https://api.github.com/repos/eslint-community/eslint-plugin-n",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:eslint-plugin-promise",
+      "source_url": "https://api.github.com/repos/eslint-community/eslint-plugin-promise",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:eslint-plugin-react",
+      "source_url": "https://api.github.com/repos/jsx-eslint/eslint-plugin-react",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:eslint-plugin-security",
+      "source_url": "https://api.github.com/repos/eslint-community/eslint-plugin-security",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:eslint-plugin-unicorn",
+      "source_url": "https://api.github.com/repos/sindresorhus/eslint-plugin-unicorn",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:ete3",
+      "source_url": "https://api.github.com/repos/etetoolkit/ete",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:exllamav2",
+      "source_url": "https://api.github.com/repos/turboderp/exllamav2",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:express-session",
+      "source_url": "https://api.github.com/repos/expressjs/session",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:fabric",
+      "source_url": "https://api.github.com/repos/fabricjs/fabric",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:fast-csv",
+      "source_url": "https://api.github.com/repos/C2FO/fast-csv",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:faster-whisper",
+      "source_url": "https://api.github.com/repos/SYSTRAN/faster-whisper",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:figures",
+      "source_url": "https://api.github.com/repos/sindresorhus/figures",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:firebase-tools",
+      "source_url": "https://api.github.com/repos/firebase/firebase-tools",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:gbstudio",
+      "source_url": "https://api.github.com/repos/chrismaltby/gbstudio",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:get-port",
+      "source_url": "https://api.github.com/repos/sindresorhus/get-port",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:ghidra",
+      "source_url": "https://api.github.com/repos/NationalSecurityAgency/ghidra",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:giget",
+      "source_url": "https://api.github.com/repos/unjs/giget",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:glab",
+      "source_url": "https://api.github.com/repos/gitlab-org/cli",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:go-fuzz",
+      "source_url": "https://api.github.com/repos/dvyukov/go-fuzz",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:googlemaps-js-api-loader",
+      "source_url": "https://api.github.com/repos/googlemaps/js-api-loader",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:gperftools",
+      "source_url": "https://api.github.com/repos/gperftools/gperftools",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:granian",
+      "source_url": "https://api.github.com/repos/sponsors/gi0baro",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:grape",
+      "source_url": "https://api.github.com/repos/ruby-grape/grape",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:groq-sdk",
+      "source_url": "https://api.github.com/repos/groq/groq-typescript",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:gunicorn",
+      "source_url": "https://api.github.com/repos/benoitc/gunicorn",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:hot-shots",
+      "source_url": "https://api.github.com/repos/bdeitte/hot-shots",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:howler",
+      "source_url": "https://api.github.com/repos/goldfire/howler",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:html-webpack-plugin",
+      "source_url": "https://api.github.com/repos/jantimon/html-webpack-plugin",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:httptools",
+      "source_url": "https://api.github.com/repos/MagicStack/httptools",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:httpx-sse",
+      "source_url": "https://api.github.com/repos/florimondmanca/httpx-sse",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:hydra-core",
+      "source_url": "https://api.github.com/repos/hydra-ecosystem/hydra",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:hygen",
+      "source_url": "https://api.github.com/repos/jondot/hygen",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:idb-keyval",
+      "source_url": "https://api.github.com/repos/jakearchibald/idb-keyval",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:ignore",
+      "source_url": "https://api.github.com/repos/kaelzhang/node-ignore",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:import-meta-resolve",
+      "source_url": "https://api.github.com/repos/wooorm/import-meta-resolve",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:interactjs",
+      "source_url": "https://api.github.com/repos/taye/interact",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:invoke",
+      "source_url": "https://api.github.com/repos/pyinvoke/invoke",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:is-installed-globally",
+      "source_url": "https://api.github.com/repos/sindresorhus/is-installed-globally",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:isodate",
+      "source_url": "https://api.github.com/repos/gweis/isodate",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:jackson",
+      "source_url": "https://api.github.com/repos/FasterXML/jackson-databind",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:jdbi",
+      "source_url": "https://api.github.com/repos/jdbi/jdbi",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:jmespath",
+      "source_url": "https://api.github.com/repos/jmespath/jmespath.py",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:joserfc",
+      "source_url": "https://api.github.com/repos/sponsors/authlib",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:js-cookie",
+      "source_url": "https://api.github.com/repos/js-cookie/js-cookie",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:js-joda-core",
+      "source_url": "https://api.github.com/repos/js-joda/js-joda",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:jsbarcode",
+      "source_url": "https://api.github.com/repos/lindell/JsBarcode",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:jshint",
+      "source_url": "https://api.github.com/repos/jshint/jshint",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:json-schema",
+      "source_url": "https://api.github.com/repos/kriszyp/json-schema",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:json-stringify-safe",
+      "source_url": "https://api.github.com/repos/isaacs/json-stringify-safe",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:jsonref",
+      "source_url": "https://api.github.com/repos/gazpachoking/jsonref",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:karma",
+      "source_url": "https://api.github.com/repos/karma-runner/karma",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:kill-port",
+      "source_url": "https://api.github.com/repos/tiaanduplessis/kill-port",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:kleur",
+      "source_url": "https://api.github.com/repos/lukeed/kleur",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:kokoro",
+      "source_url": "https://api.github.com/repos/hexgrad/kokoro",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:less",
+      "source_url": "https://api.github.com/repos/less/less",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:less-loader",
+      "source_url": "https://api.github.com/repos/webpack/less-loader",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:lottie-web",
+      "source_url": "https://api.github.com/repos/airbnb/lottie-web",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:luigi",
+      "source_url": "https://api.github.com/repos/spotify/luigi",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:madge",
+      "source_url": "https://api.github.com/repos/pahen/madge",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:make-dir",
+      "source_url": "https://api.github.com/repos/sindresorhus/make-dir",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:manypkg-cli",
+      "source_url": "https://api.github.com/repos/Thinkmill/manypkg",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:martini",
+      "source_url": "https://api.github.com/repos/go-martini/martini",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:mccabe",
+      "source_url": "https://api.github.com/repos/pycqa/mccabe",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:memoize-one",
+      "source_url": "https://api.github.com/repos/alexreardon/memoize-one",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:memory-cache",
+      "source_url": "https://api.github.com/repos/ptarjan/node-cache",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:meow",
+      "source_url": "https://api.github.com/repos/sindresorhus/meow",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:mini-css-extract-plugin",
+      "source_url": "https://api.github.com/repos/webpack/mini-css-extract-plugin",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:mistune",
+      "source_url": "https://api.github.com/repos/sponsors/lepture",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:mkdirp",
+      "source_url": "https://api.github.com/repos/isaacs/node-mkdirp",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:morgan",
+      "source_url": "https://api.github.com/repos/expressjs/morgan",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:msgpackr",
+      "source_url": "https://api.github.com/repos/kriszyp/msgpackr",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:multiformats",
+      "source_url": "https://api.github.com/repos/multiformats/js-multiformats",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:nest-asyncio",
+      "source_url": "https://api.github.com/repos/erdewit/nest_asyncio",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:nock",
+      "source_url": "https://api.github.com/repos/nock/nock",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:node-cache",
+      "source_url": "https://api.github.com/repos/node-cache/node-cache",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:nodemailer",
+      "source_url": "https://api.github.com/repos/nodemailer/nodemailer",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:nodemon",
+      "source_url": "https://api.github.com/repos/remy/nodemon",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:npm-normalize-package-bin",
+      "source_url": "https://api.github.com/repos/npm/npm-normalize-package-bin",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:npm-run-all",
+      "source_url": "https://api.github.com/repos/mysticatea/npm-run-all",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:numeral",
+      "source_url": "https://api.github.com/repos/adamwdraper/Numeral-js",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:oauth4webapi",
+      "source_url": "https://api.github.com/repos/panva/oauth4webapi",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:ofetch",
+      "source_url": "https://api.github.com/repos/unjs/ofetch",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:orjson",
+      "source_url": "https://api.github.com/repos/ijl/orjson",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:p-map",
+      "source_url": "https://api.github.com/repos/sindresorhus/p-map",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:p-retry",
+      "source_url": "https://api.github.com/repos/sindresorhus/p-retry",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:p-timeout",
+      "source_url": "https://api.github.com/repos/sindresorhus/p-timeout",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pandocfilters",
+      "source_url": "https://api.github.com/repos/jgm/pandocfilters",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:papaparse",
+      "source_url": "https://api.github.com/repos/mholt/PapaParse",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:parler-tts",
+      "source_url": "https://api.github.com/repos/huggingface/parler-tts",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pathspec",
+      "source_url": "https://api.github.com/repos/cpburnz/python-pathspec",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pdfjs-dist",
+      "source_url": "https://api.github.com/repos/mozilla/pdf",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:pdfmake",
+      "source_url": "https://api.github.com/repos/bpampuch/pdfmake",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:pg-mem",
+      "source_url": "https://api.github.com/repos/oguimbal/pg-mem",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pgvector",
+      "source_url": "https://api.github.com/repos/pgvector/pgvector",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:phonenumbers",
+      "source_url": "https://api.github.com/repos/daviddrysdale/python-phonenumbers",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:photino",
+      "source_url": "https://api.github.com/repos/Photino/Photino",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pino",
+      "source_url": "https://api.github.com/repos/pinojs/pino",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:pkgroll",
+      "source_url": "https://api.github.com/repos/privatenumber/pkgroll",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:playwright-stealth",
+      "source_url": "https://api.github.com/repos/Mattwmaster58/playwright_stealth",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:plop",
+      "source_url": "https://api.github.com/repos/plopjs/plop",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:polka",
+      "source_url": "https://api.github.com/repos/lukeed/polka",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:postcss-import",
+      "source_url": "https://api.github.com/repos/postcss/postcss-import",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:postcss-loader",
+      "source_url": "https://api.github.com/repos/webpack/postcss-loader",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:postcss-nested",
+      "source_url": "https://api.github.com/repos/postcss/postcss-nested",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:postprocessing",
+      "source_url": "https://api.github.com/repos/pmndrs/postprocessing",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pulumi-aws",
+      "source_url": "https://api.github.com/repos/pulumi/pulumi-aws",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pulumi-docker",
+      "source_url": "https://api.github.com/repos/pulumi/pulumi-docker",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pulumi-gcp",
+      "source_url": "https://api.github.com/repos/pulumi/pulumi-gcp",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pyfiglet",
+      "source_url": "https://api.github.com/repos/pwaller/pyfiglet",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pyopengl",
+      "source_url": "https://api.github.com/repos/mcfletch/pyopengl",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pyparsing",
+      "source_url": "https://api.github.com/repos/pyparsing/pyparsing",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pytelegrambotapi",
+      "source_url": "https://api.github.com/repos/eternnoir/pyTelegramBotAPI",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pytest-cov",
+      "source_url": "https://api.github.com/repos/pytest-dev/pytest-cov",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pytest-json-ctrf",
+      "source_url": "https://api.github.com/repos/infopulse/pytest-common-test-report-json",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pytest-timeout",
+      "source_url": "https://api.github.com/repos/pytest-dev/pytest-timeout",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:python-dateutil",
+      "source_url": "https://api.github.com/repos/dateutil/dateutil",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:python-docx",
+      "source_url": "https://api.github.com/repos/python-openxml/python-docx",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:python-pptx",
+      "source_url": "https://api.github.com/repos/scanny/python-pptx",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:python-slugify",
+      "source_url": "https://api.github.com/repos/un33k/python-slugify",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pytz",
+      "source_url": "https://api.github.com/repos/stub42/pytz",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pyyaml",
+      "source_url": "https://api.github.com/repos/yaml/pyyaml",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:pyzmq",
+      "source_url": "https://api.github.com/repos/zeromq/pyzmq",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:questionary",
+      "source_url": "https://api.github.com/repos/tmbo/questionary",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:rate-limiter-flexible",
+      "source_url": "https://api.github.com/repos/animir/node-rate-limiter-flexible",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:rdkit",
+      "source_url": "https://api.github.com/repos/kuelumbus/rdkit-pypi",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:react-native-appsflyer",
+      "source_url": "https://api.github.com/repos/AppsFlyerSDK/appsflyer-react-native-plugin",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:react-native-community-cli",
+      "source_url": "https://api.github.com/repos/react-native-community/cli",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:react-native-community-netinfo",
+      "source_url": "https://api.github.com/repos/react-native-netinfo/react-native-netinfo",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:react-native-fs",
+      "source_url": "https://api.github.com/repos/itinance/react-native-fs",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:react-native-keychain",
+      "source_url": "https://api.github.com/repos/oblador/react-native-keychain",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:react-native-maps",
+      "source_url": "https://api.github.com/repos/react-native-maps/react-native-maps",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:react-native-permissions",
+      "source_url": "https://api.github.com/repos/zoontek/react-native-permissions",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:react-native-svg",
+      "source_url": "https://api.github.com/repos/software-mansion/react-native-svg",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:react-spring-core",
+      "source_url": "https://api.github.com/repos/pmndrs/react-spring",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:redshift-connector",
+      "source_url": "https://api.github.com/repos/aws/amazon-redshift-python-driver",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:redux-persist",
+      "source_url": "https://api.github.com/repos/rt2zz/redux-persist",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:redux-thunk",
+      "source_url": "https://api.github.com/repos/reduxjs/redux-thunk",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:regex",
+      "source_url": "https://api.github.com/repos/mrabarnett/mrab-regex",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:release-it",
+      "source_url": "https://api.github.com/repos/release-it/release-it",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:requests-aws4auth",
+      "source_url": "https://api.github.com/repos/tedder/requests-aws4auth",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:responses",
+      "source_url": "https://api.github.com/repos/getsentry/responses",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:restfox",
+      "source_url": "https://api.github.com/repos/restfox/restfox",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:rfc3339-validator",
+      "source_url": "https://api.github.com/repos/naimetti/rfc3339-validator",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:rfdc",
+      "source_url": "https://api.github.com/repos/davidmarkclements/rfdc",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:rimraf",
+      "source_url": "https://api.github.com/repos/isaacs/rimraf",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:rollup-plugin-dts",
+      "source_url": "https://api.github.com/repos/Swatinem/rollup-plugin-dts",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:rollup-plugin-visualizer",
+      "source_url": "https://api.github.com/repos/btd/rollup-plugin-visualizer",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:rr",
+      "source_url": "https://api.github.com/repos/rr-debugger/rr",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:run-applescript",
+      "source_url": "https://api.github.com/repos/sindresorhus/run-applescript",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:s3fs",
+      "source_url": "https://api.github.com/repos/fsspec/s3fs",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:safe-stable-stringify",
+      "source_url": "https://api.github.com/repos/BridgeAR/safe-stable-stringify",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:sass-loader",
+      "source_url": "https://api.github.com/repos/webpack/sass-loader",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:sax",
+      "source_url": "https://api.github.com/repos/isaacs/sax-js",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:schema",
+      "source_url": "https://api.github.com/repos/keleshev/schema",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:schema-utils",
+      "source_url": "https://api.github.com/repos/webpack/schema-utils",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:sciter",
+      "source_url": "https://api.github.com/repos/c-smile/sciter-sdk",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:segment-anything",
+      "source_url": "https://api.github.com/repos/facebookresearch/segment-anything",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:sequelize-cli",
+      "source_url": "https://api.github.com/repos/sequelize/cli",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:serialize-javascript",
+      "source_url": "https://api.github.com/repos/yahoo/serialize-javascript",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:serve-static",
+      "source_url": "https://api.github.com/repos/expressjs/serve-static",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:shiki",
+      "source_url": "https://api.github.com/repos/shikijs/shiki",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:sigma",
+      "source_url": "https://api.github.com/repos/jacomyal/sigma",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:simple-git",
+      "source_url": "https://api.github.com/repos/steveukx/git-js",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:sinclair-typebox",
+      "source_url": "https://api.github.com/repos/sinclairzx81/sinclair-typebox",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:sinonjs-fake-timers",
+      "source_url": "https://api.github.com/repos/sinonjs/fake-timers",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:slate",
+      "source_url": "https://api.github.com/repos/ianstormtaylor/slate",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:slugify",
+      "source_url": "https://api.github.com/repos/simov/slugify",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:smart-open",
+      "source_url": "https://api.github.com/repos/piskvorky/smart_open",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:snowflake-connector-python",
+      "source_url": "https://api.github.com/repos/snowflakedb/drivers",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:soapui",
+      "source_url": "https://api.github.com/repos/SmartBear/soapui",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:solana-web3-js",
+      "source_url": "https://api.github.com/repos/solana-foundation/solana-web3",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:spdx-correct",
+      "source_url": "https://api.github.com/repos/jslicense/spdx-correct",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:spdx-expression-parse",
+      "source_url": "https://api.github.com/repos/jslicense/spdx-expression-parse",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:speakeasy",
+      "source_url": "https://api.github.com/repos/speakeasyjs/speakeasy",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:sqlalchemy-utils",
+      "source_url": "https://api.github.com/repos/kvesteri/sqlalchemy-utils",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:sqlparse",
+      "source_url": "https://api.github.com/repos/andialbrecht/sqlparse",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:sse-starlette",
+      "source_url": "https://api.github.com/repos/sysid/sse-starlette",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:standard-version",
+      "source_url": "https://api.github.com/repos/conventional-changelog/standard-version",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:strawberry-graphql",
+      "source_url": "https://api.github.com/repos/sponsors/strawberry-graphql",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:stringify-object",
+      "source_url": "https://api.github.com/repos/sindresorhus/stringify-object",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:style-loader",
+      "source_url": "https://api.github.com/repos/webpack-contrib/style-loader",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:stylelint-config-standard",
+      "source_url": "https://api.github.com/repos/stylelint/stylelint-config-standard",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:swagger-ui-express",
+      "source_url": "https://api.github.com/repos/scottie1984/swagger-ui-express",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:swc-cli",
+      "source_url": "https://api.github.com/repos/swc-project/pkgs",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:swc-jest",
+      "source_url": "https://api.github.com/repos/swc-project/pkgs",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:tables",
+      "source_url": "https://api.github.com/repos/PyTables/PyTables",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:tapable",
+      "source_url": "https://api.github.com/repos/webpack/tapable",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:taskiq",
+      "source_url": "https://api.github.com/repos/taskiq-python/taskiq",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:temporalio",
+      "source_url": "https://api.github.com/repos/temporalio/sdk-python",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:tenacity",
+      "source_url": "https://api.github.com/repos/jd/tenacity",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:terminal-link",
+      "source_url": "https://api.github.com/repos/sindresorhus/terminal-link",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:terser-webpack-plugin",
+      "source_url": "https://api.github.com/repos/webpack/minimizer-webpack-plugin",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:testing-library-vue",
+      "source_url": "https://api.github.com/repos/testing-library/vue-testing-library",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:text-table",
+      "source_url": "https://api.github.com/repos/substack/text-table",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:threadpoolctl",
+      "source_url": "https://api.github.com/repos/joblib/threadpoolctl",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:tiktoken",
+      "source_url": "https://api.github.com/repos/openai/tiktoken",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:tinymce-tinymce-react",
+      "source_url": "https://api.github.com/repos/tinymce/tinymce-react",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:together",
+      "source_url": "https://api.github.com/repos/togethercomputer/together-py",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:toml",
+      "source_url": "https://api.github.com/repos/uiri/toml",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:tomli",
+      "source_url": "https://api.github.com/repos/hukkin/tomli",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:tomli-w",
+      "source_url": "https://api.github.com/repos/hukkin/tomli-w",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:tomlkit",
+      "source_url": "https://api.github.com/repos/python-poetry/tomlkit",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:toolz",
+      "source_url": "https://api.github.com/repos/pytoolz/toolz",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:tree-kill",
+      "source_url": "https://api.github.com/repos/pkrumins/node-tree-kill",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:ts-prune",
+      "source_url": "https://api.github.com/repos/nadeesha/ts-prune",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:type-fest",
+      "source_url": "https://api.github.com/repos/sindresorhus/type-fest",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:typeguard",
+      "source_url": "https://api.github.com/repos/agronholm/typeguard",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:types-express",
+      "source_url": "https://api.github.com/repos/DefinitelyTyped/DefinitelyTyped",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:types-node",
+      "source_url": "https://api.github.com/repos/DefinitelyTyped/DefinitelyTyped",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:types-react",
+      "source_url": "https://api.github.com/repos/DefinitelyTyped/DefinitelyTyped",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:types-react-dom",
+      "source_url": "https://api.github.com/repos/DefinitelyTyped/DefinitelyTyped",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:tzlocal",
+      "source_url": "https://api.github.com/repos/regebro/tzlocal",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:ulid",
+      "source_url": "https://api.github.com/repos/ulid/javascript",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:unbuild",
+      "source_url": "https://api.github.com/repos/unjs/unbuild",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:uncalled-for",
+      "source_url": "https://api.github.com/repos/chrisguidry/uncalled-for",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:uvloop",
+      "source_url": "https://api.github.com/repos/MagicStack/uvloop",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:validate-npm-package-name",
+      "source_url": "https://api.github.com/repos/npm/validate-npm-package-name",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:validators",
+      "source_url": "https://api.github.com/repos/python-validators/validators",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:victory",
+      "source_url": "https://api.github.com/repos/FormidableLabs/victory",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:virtualenv",
+      "source_url": "https://api.github.com/repos/sponsors/gaborbernat",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:vite-node",
+      "source_url": "https://api.github.com/repos/antfu-collective/vite-node",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:vitejs-plugin-react",
+      "source_url": "https://api.github.com/repos/vitejs/vite-plugin-react",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:vitejs-plugin-vue",
+      "source_url": "https://api.github.com/repos/vitejs/vite-plugin-vue",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:w3lib",
+      "source_url": "https://api.github.com/repos/scrapy/w3lib",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:wait-on",
+      "source_url": "https://api.github.com/repos/jeffbski/wait-on",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:watchdog",
+      "source_url": "https://api.github.com/repos/gorakhargosh/watchdog",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:watchpack",
+      "source_url": "https://api.github.com/repos/webpack/watchpack",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:wcwidth",
+      "source_url": "https://api.github.com/repos/jquast/wcwidth",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:whisper-cpp",
+      "source_url": "https://api.github.com/repos/ggml-org/whisper.cpp",
+      "reason": "missing homepage_url in GitHub response"
+    },
+    {
+      "record_id": "tech:winston",
+      "source_url": "https://api.github.com/repos/winstonjs/winston",
+      "reason": "homepage_url is not an https URL"
+    },
+    {
+      "record_id": "tech:yup",
+      "source_url": "https://api.github.com/repos/jquense/yup",
+      "reason": "missing homepage_url in GitHub response"
+    }
+  ]
+}

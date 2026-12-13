@@ -55,6 +55,46 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "requires", status: "verified", conditions: "Kivy applications are written in Python.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:flutter", relation: "alternative_to", status: "conditional", conditions: "Flutter builds Dart applications with its own engine; Kivy builds Python applications with custom OpenGL widgets.", evidence_ids: ["ev-002"]}
+  - target_id: tech:docutils
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:responses
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -67,6 +107,66 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms kivy latest stable version 2.3.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/kivy/json","source_tier":"tier2_registry_advisory","version_scope":"2.3.2","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:kivy: versions.tracked_majors (source: https://pypi.org/pypi/kivy/json).'
+    source_url: https://pypi.org/pypi/kivy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:kivy: PyPI requires_dist of kivy@2.3.2: docutils (source: https://pypi.org/pypi/kivy/json).'
+    source_url: https://pypi.org/pypi/kivy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:kivy: PyPI requires_dist of kivy@2.3.2: pygments (source: https://pypi.org/pypi/kivy/json).'
+    source_url: https://pypi.org/pypi/kivy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:kivy: PyPI requires_dist of kivy@2.3.2: requests (source: https://pypi.org/pypi/kivy/json).'
+    source_url: https://pypi.org/pypi/kivy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:kivy: PyPI requires_dist of kivy@2.3.2: pillow<11,>=9.5.0; python_version < "3.14" and extra == "base" (source: https://pypi.org/pypi/kivy/json).'
+    source_url: https://pypi.org/pypi/kivy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:kivy: PyPI requires_dist of kivy@2.3.2: pytest<9.2,>=3.6; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
+    source_url: https://pypi.org/pypi/kivy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:kivy: PyPI requires_dist of kivy@2.3.2: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
+    source_url: https://pypi.org/pypi/kivy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:kivy: PyPI requires_dist of kivy@2.3.2: pytest-asyncio!=0.11.0; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
+    source_url: https://pypi.org/pypi/kivy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:kivy: PyPI requires_dist of kivy@2.3.2: pytest-timeout; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
+    source_url: https://pypi.org/pypi/kivy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:kivy: PyPI requires_dist of kivy@2.3.2: sphinx~=6.2.1; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
+    source_url: https://pypi.org/pypi/kivy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:responses for tech:kivy: PyPI requires_dist of kivy@2.3.2: responses; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
     source_url: https://pypi.org/pypi/kivy/json
     source_tier: tier2_registry_advisory
     version_scope: null

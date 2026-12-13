@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "This entry is the Rust tracing crate from tokio-rs/tracing, not the general distributed-tracing concept; the crate ships spans and events, subscribers collect them."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "0.1.44", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.1.44", "lts": null, "tracked_majors": [{major: "0", status: "current", released_at: "2017-11-27"}]}
 fit:
   use_when:
     - statement: "You instrument Rust code with structured spans and events and want whatever collector a downstream binary installs, runtime-agnostic."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The tokio-rs/tracing repository LICENSE file and README state tracing is licensed under the MIT license.", "source_url": "https://github.com/tokio-rs/tracing/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "tracing README describes a framework for instrumenting Rust programs for structured, event-based diagnostics, Tokio-maintained, runtime not required.", "source_url": "https://github.com/tokio-rs/tracing", "source_tier": "tier1_official_primary", "version_scope": "0.1.x", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.1.44 confirmed via crates.io tracing crate: max_stable_version / default_version 0.1.44 (crates.io API for crates/tracing). (accessed 2026-12-12).", "source_url": "https://crates.io/crates/tracing", "source_tier": "tier1_official_primary", "version_scope": "0.1.44", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tracing: versions.tracked_majors (source: https://crates.io/api/v1/crates/tracing/versions).'
+    source_url: https://crates.io/api/v1/crates/tracing/versions
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable tracing 0.1.x minor was not recorded; pin the tracing crate version in Cargo.lock before production."
   - "Which Subscriber a deployment needs (fmt, JSON, OpenTelemetry bridge, file appender) was not recorded; subscribers are separate crates."

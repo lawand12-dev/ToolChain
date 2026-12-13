@@ -59,7 +59,13 @@ versions:
   scheme: semver
   latest_stable: "1.25.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-06-20"
+    - major: '1'
+      status: current
+      released_at: "2025-05-14"
 fit:
   use_when:
   - statement: You are building LLM applications or agents in Java/Kotlin on the JVM and want a unified provider API.

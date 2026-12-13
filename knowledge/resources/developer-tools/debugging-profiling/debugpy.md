@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "debugpy", github_repo: "microsoft/debugpy"}
 links:
   official_site: "https://aka.ms/debugpy"
-  documentation: null
+  documentation: https://pypi.org/project/debugpy/
   repository: "https://github.com/microsoft/debugpy"
   changelog: null
   pricing: null
@@ -45,6 +45,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:debugpy: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/debugpy/json).'
     source_url: https://pypi.org/pypi/debugpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:debugpy: links.documentation (source: https://github.com/microsoft/debugpy).'
+    source_url: https://github.com/microsoft/debugpy
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

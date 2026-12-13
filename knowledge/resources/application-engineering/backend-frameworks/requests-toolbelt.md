@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "requests-toolbelt", github_repo: "requests/toolbelt"}
 links:
   official_site: "https://toolbelt.readthedocs.io/"
-  documentation: null
+  documentation: https://toolbelt.readthedocs.org
   repository: "https://github.com/requests/toolbelt"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:requests-toolbelt: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/requests-toolbelt/json).'
     source_url: https://pypi.org/pypi/requests-toolbelt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:requests-toolbelt: links.documentation (source: https://github.com/requests/toolbelt).'
+    source_url: https://github.com/requests/toolbelt
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

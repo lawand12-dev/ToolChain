@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pdfminer-six", github_repo: "pdfminer/pdfminer.six"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://pdfminersix.readthedocs.io
   repository: "https://github.com/pdfminer/pdfminer.six"
   changelog: null
   pricing: null
@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pdfminer-six version 20260107 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pdfminer-six/json", "source_tier": "tier2_registry_advisory", "version_scope": "20260107", "observed_at": "2026-12-12"}
@@ -45,6 +53,24 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms pdfminer-six module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pdfminer-six/json","source_tier":"tier2_registry_advisory","version_scope":"20260107","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:pdfminer-six: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pdfminer-six/json).'
+    source_url: https://pypi.org/pypi/pdfminer-six/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:pdfminer-six: links.documentation (source: https://github.com/pdfminer/pdfminer.six).'
+    source_url: https://github.com/pdfminer/pdfminer.six
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:pdfminer-six: PyPI requires_dist of pdfminer-six@20260107: cryptography>=36.0.0 (source: https://pypi.org/pypi/pdfminer-six/json).'
+    source_url: https://pypi.org/pypi/pdfminer-six/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:pdfminer-six: PyPI requires_dist of pdfminer-six@20260107: Pillow; extra == "image" (source: https://pypi.org/pypi/pdfminer-six/json).'
     source_url: https://pypi.org/pypi/pdfminer-six/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -40,6 +40,74 @@ fit:
 relationships:
   - {"target_id": "tech:pip", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Setuptools facilitates packaging Python projects that can be installed with pip and uploaded to PyPI.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Setuptools is designed to facilitate packaging Python projects.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:virtualenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:wheel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:build
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:filelock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:tomli-w
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pyproject-hooks
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:more-itertools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:importlib-metadata
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:tomli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists setuptools version 84.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/setuptools/json", "source_tier": "tier2_registry_advisory", "version_scope": "84.2.1", "observed_at": "2026-12-12"}
@@ -55,6 +123,108 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:setuptools: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pypa/setuptools).'
     source_url: https://github.com/pypa/setuptools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: pytest!=8.1.*,>=6; extra == "test" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: virtualenv>=13.0.0; extra == "test" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: wheel>=0.44.0; extra == "test" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: packaging>=26.3; extra == "test" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: pytest-xdist>=3; extra == "test" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:build for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: build[virtualenv]>=1.0.3; extra == "test" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: filelock>=3.4.0; extra == "test" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: tomli-w>=1.0.0; extra == "test" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: pytest-timeout; extra == "test" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pyproject-hooks for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: pyproject-hooks!=1.1; extra == "test" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: sphinx>=3.5; extra == "doc" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:more-itertools for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: more_itertools>=8.8; extra == "core" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: importlib_metadata>=6; python_version < "3.10" and extra == "core" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: tomli>=2.0.1; python_version < "3.11" and extra == "core" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: ruff>=0.13.0; sys_platform != "cygwin" and extra == "check" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: pytest-cov; extra == "cover" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:setuptools: PyPI requires_dist of setuptools@84.2.1: mypy==1.18.*; extra == "type" (source: https://pypi.org/pypi/setuptools/json).'
+    source_url: https://pypi.org/pypi/setuptools/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

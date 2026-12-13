@@ -91,6 +91,10 @@ relationships:
     conditions: "Both profile and debug running programs, with py-spy targeting Python processes and Delve targeting Go programs."
     status: "verified"
     evidence_ids: ["ev-004"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -122,6 +126,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.4.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:py-spy: PyPI requires_dist of py-spy@0.4.4: numpy; extra == "test" (source: https://pypi.org/pypi/py-spy/json).'
+    source_url: https://pypi.org/pypi/py-spy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Support for very new CPython minor versions and free-threaded builds should be checked per release."
 spec:

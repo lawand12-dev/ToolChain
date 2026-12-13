@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pyinstrument", github_repo: "joerick/pyinstrument"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://pyinstrument.readthedocs.io/
   repository: "https://github.com/joerick/pyinstrument"
   changelog: null
   pricing: null
@@ -37,13 +37,109 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:trio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:greenlet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pytest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:ipython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:django
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pyinstrument version 5.1.4 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyinstrument/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.1.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 9,535,936 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/pyinstrument", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:pyinstrument: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pyinstrument/json).'
+    source_url: https://pypi.org/pypi/pyinstrument/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pyinstrument: links.documentation (source: https://github.com/joerick/pyinstrument).'
+    source_url: https://github.com/joerick/pyinstrument
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:pyinstrument: PyPI requires_dist of pyinstrument@5.1.4: pytest; extra == "test" (source: https://pypi.org/pypi/pyinstrument/json).'
+    source_url: https://pypi.org/pypi/pyinstrument/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:trio for tech:pyinstrument: PyPI requires_dist of pyinstrument@5.1.4: trio; extra == "test" (source: https://pypi.org/pypi/pyinstrument/json).'
+    source_url: https://pypi.org/pypi/pyinstrument/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:greenlet for tech:pyinstrument: PyPI requires_dist of pyinstrument@5.1.4: greenlet>=3; extra == "test" (source: https://pypi.org/pypi/pyinstrument/json).'
+    source_url: https://pypi.org/pypi/pyinstrument/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:pyinstrument: PyPI requires_dist of pyinstrument@5.1.4: pytest-asyncio==0.23.8; extra == "test" (source: https://pypi.org/pypi/pyinstrument/json).'
+    source_url: https://pypi.org/pypi/pyinstrument/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:pyinstrument: PyPI requires_dist of pyinstrument@5.1.4: ipython; extra == "test" (source: https://pypi.org/pypi/pyinstrument/json).'
+    source_url: https://pypi.org/pypi/pyinstrument/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:pyinstrument: PyPI requires_dist of pyinstrument@5.1.4: click; extra == "bin" (source: https://pypi.org/pypi/pyinstrument/json).'
+    source_url: https://pypi.org/pypi/pyinstrument/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:pyinstrument: PyPI requires_dist of pyinstrument@5.1.4: sphinx==7.4.7; extra == "docs" (source: https://pypi.org/pypi/pyinstrument/json).'
+    source_url: https://pypi.org/pypi/pyinstrument/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:pyinstrument: PyPI requires_dist of pyinstrument@5.1.4: numpy; extra == "examples" (source: https://pypi.org/pypi/pyinstrument/json).'
+    source_url: https://pypi.org/pypi/pyinstrument/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:django for tech:pyinstrument: PyPI requires_dist of pyinstrument@5.1.4: django; extra == "examples" (source: https://pypi.org/pypi/pyinstrument/json).'
     source_url: https://pypi.org/pypi/pyinstrument/json
     source_tier: tier2_registry_advisory
     version_scope: null

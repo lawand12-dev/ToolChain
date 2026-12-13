@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "2.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2009-03-05"
 fit:
   use_when:
     - statement: "Java/Groovy services wanting readable specifications, data tables, and integrated mocks/stubs."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "2.5"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:spock: versions.tracked_majors (source: https://search.maven.org/solrsearch/select?q=g:org.spockframework+AND+a:spock-core&core=gav&rows=200&wt=json).'
+    source_url: https://search.maven.org/solrsearch/select?q=g:org.spockframework+AND+a:spock-core&core=gav&rows=200&wt=json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Spock version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "Spock/Groovy/JUnit version compatibility matrix changes per release; verify the trio for the pinned Spock major."

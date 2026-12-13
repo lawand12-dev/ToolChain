@@ -168,17 +168,17 @@ evidence:
     version_scope: null
     observed_at: 2026-12-11
   - id: ev-006
-    claim: "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/resend
-    source_tier: tier2_registry_advisory
+    claim: "Official resend-node GitHub release v6.0.0 published 2025-08-07 confirms tracked major 6 released_at 2025-08-07."
+    source_url: https://github.com/resend/resend-node/releases/tag/v6.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-007
-    claim: "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/resend
-    source_tier: tier2_registry_advisory
+    claim: "Official resend-node GitHub release v6.0.0 published 2025-08-07 confirms tracked major 6 released_at 2025-08-07."
+    source_url: https://github.com/resend/resend-node/releases/tag/v6.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-008
     claim: "Official Y Combinator directory page lists this company in the Winter 2023 batch (Active)."
     source_url: https://www.ycombinator.com/companies/resend

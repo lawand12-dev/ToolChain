@@ -20,6 +20,22 @@ pricing:
   summary: "Stoplight offers a free start with Pro and Enterprise plans named on official pages; current tiers, prices, and limits were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free column in the official plan comparison (no workspace plan price); open-source tier per comparison table
+    - name: Basic
+      price_usd_month: 44
+      summary: $44/month billed annually ($56/month billed monthly); $11 per additional user billed annually ($14 monthly); first 3 users free; design an API as an individual; OpenAPI visual designer, interactive docs, instant mock servers
+    - name: Startup
+      price_usd_month: 113
+      summary: $113/month billed annually ($147/month billed monthly); $11 per additional user billed annually; first 8 users free; private projects, multi-branch support, custom domains and theming
+    - name: Pro Team
+      price_usd_month: 362
+      summary: $362/month billed annually ($453/month billed monthly); $22 per additional user billed annually ($27 monthly); first 15 users free; up to 20 teams, shared style guides, workspace groups, remove Stoplight branding, self-hosted Git providers
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales to get a quote on pricing for an API program at scale
 platforms: ["cloud", "browser"]
 languages: ["OpenAPI", "JSON Schema"]
 software_status:
@@ -56,6 +72,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Stoplight presents its hosted Platform at stoplight.io under SmartBear with free start and Pro/Enterprise plans, so no SPDX license identifier is claimed here.", source_url: "https://stoplight.io/api-design", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Stoplight pages describe a visual OpenAPI and JSON Schema designer with style guides, mock servers, reusable components, live previews, and Git workflows.", source_url: "https://stoplight.io/api-design", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:stoplight: pricing.tiers (source: https://stoplight.io/pricing).'
+    source_url: https://stoplight.io/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact plan tiers, prices, and feature limits were not verified in this revision; check official Stoplight pricing."
   - "Data residency, retention, and compliance certifications were not verified in this revision."

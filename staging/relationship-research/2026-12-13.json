@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "notes": [
+      "staging only: research-lane drafts from official integration/compatibility statements; leader applies (with elite-source skip). No knowledge edits made by this lane.",
+      "selection: rankTargets replica (packages/catalog-core/src/perfect.ts: priority_score = collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json, evals/tasks.jsonl; tie-breaks score desc, collections/playbooks/evals desc, tier asc, id asc) over generated/catalog.json records with zero relationships and links.official_site present (213-record pool; every record in the pool scores 0 / tier thin, so id asc decides). Top 8: plugin:opencode-plugins, resource:arc-agi, resource:clickbench, resource:cursor-rules, resource:did-specification, resource:javascript-info, resource:json-schema-specification, resource:oauth-2-specification.",
+      "relation_candidate \"works_with\" used only where the official text classifies the named product as supporting the record's standard; status_candidate \"unknown\" kept for every edge (leader conservative, even where a statement looks certified).",
+      "target-style rule applied literally (see staging/relationship-drafts/2026-12-13-verified-report.md): edges INTO a record whose .md relationships block is stagehand-style (0-indent block sequence, first item not matching ^ {2}-) are skipped and noted. tech:opencode is stagehand-style; tech:ajv is 2-space-indented and supported. Both SOURCE records here (plugin:opencode-plugins, resource:json-schema-specification) have relationships: [] in their .md files.",
+      "the single drafted edge rests on an official tools-table classification, not a prose 'supports' sentence; leader may skip it at the elite-source/conservative pass. Evidence note states this explicitly."
+    ]
+  },
+  "observed_at": "2026-12-13",
+  "source": "official sites of the 8 selected records (Craft Anything rendered browser captures, 8 pages attempted / 4 clean / 4 discarded contaminated; Context.dev site-restricted web-search, 8 sequential compact requests)",
+  "generated_by": "research lane draft 2026-12-13 (relationship-research)",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "records_examined": 8,
+    "records_with_edges": 1,
+    "edges_total": 1,
+    "craft_pages_attempted": 8,
+    "craft_pages_clean": 4,
+    "craft_pages_discarded_contaminated": 4,
+    "context_requests": 8,
+    "context_empty_result_requests": 2,
+    "skipped_stagehand_style_target": 1,
+    "skipped_unmapped_named_products": 7,
+    "skipped_ambiguous_subject_or_cross_document": 2,
+    "selected_record_ids": [
+      "plugin:opencode-plugins",
+      "resource:arc-agi",
+      "resource:clickbench",
+      "resource:cursor-rules",
+      "resource:did-specification",
+      "resource:javascript-info",
+      "resource:json-schema-specification",
+      "resource:oauth-2-specification"
+    ]
+  },
+  "edges": [
+    {
+      "record_id": "resource:json-schema-specification",
+      "target_id": "tech:ajv",
+      "relation_candidate": "works_with",
+      "status_candidate": "unknown",
+      "evidence_note": "Official JSON Schema Tools page lists ajv under its validator tooling table: section 'JSON Schema Tooling > Validator', row '| ajv | JavaScript | ... | MIT |' - i.e. the official site classifies Ajv as a JSON Schema validator implementation (supports the standard). Classification-by-table on https://json-schema.org/tools, not a prose 'supports' sentence; drafted as works_with only, never stronger. First explicit mentions on that page ahead of ajv (Bowtie, @cfworker/json-schema, @exodus/schemasafe, @hyperjump/json-schema, @imhonglu/json-schema) map to no catalog record and were skipped.",
+      "source_url": "https://json-schema.org/tools"
+    }
+  ]
+}

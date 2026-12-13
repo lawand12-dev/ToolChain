@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "Flask-SQLAlchemy", github_repo: "pallets-eco/flask-sqlalchemy"}
 links:
   official_site: "https://flask-sqlalchemy.palletsprojects.com"
-  documentation: null
+  documentation: https://flask-sqlalchemy.readthedocs.io
   repository: "https://github.com/pallets-eco/flask-sqlalchemy"
   changelog: null
   pricing: null
@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:flask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:sqlalchemy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists Flask-SQLAlchemy version 3.1.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/Flask-SQLAlchemy/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.1", "observed_at": "2026-12-12"}
@@ -52,6 +60,18 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:flask-sqlalchemy: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pallets-eco/flask-sqlalchemy).'
     source_url: https://github.com/pallets-eco/flask-sqlalchemy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:flask for tech:flask-sqlalchemy: PyPI requires_dist of Flask-SQLAlchemy@3.1.1: flask>=2.2.5 (source: https://pypi.org/pypi/Flask-SQLAlchemy/json).'
+    source_url: https://pypi.org/pypi/Flask-SQLAlchemy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:flask-sqlalchemy: PyPI requires_dist of Flask-SQLAlchemy@3.1.1: sqlalchemy>=2.0.16 (source: https://pypi.org/pypi/Flask-SQLAlchemy/json).'
+    source_url: https://pypi.org/pypi/Flask-SQLAlchemy/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

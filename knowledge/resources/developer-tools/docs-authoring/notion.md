@@ -21,6 +21,19 @@ pricing:
   summary: "Freemium hosted plans; exact current tiers and limits were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: '$0 per seat/month: for individuals to organize personal projects and life; limited block storage, uploads up to 5 MB/file, 7-day page history, up to 10 external guests (comparison table)'
+    - name: Plus
+      price_usd_month: 12
+      summary: '$12/seat/month billed monthly ($10/seat/month billed annually): for small teams/professionals; everything in Free plus limited storage, trial AI, basic/custom forms, basic/custom sites, Notion Calendar, databases'
+    - name: Business
+      price_usd_month: 24
+      summary: '$24/seat/month billed monthly ($20/seat/month billed annually): for growing businesses; everything in Plus plus Notion Agent, custom agents, Notetaker, Enterprise Search (beta), SAML SSO, granular database permissions'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom pricing/contact sales (visible card): for organizations needing scalability, control and security; SCIM, audit log, advanced security, DLP/SIEM connections, domain management. Embedded data differs — see note'
 platforms: ["cloud", "browser", "macos", "windows", "ios", "android"]
 languages: ["JavaScript", "TypeScript", "Python"]
 software_status:
@@ -57,6 +70,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Notion developer documentation covers the API for pages, databases and blocks with token and OAuth authentication.", source_url: "https://developers.notion.com/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Notion site describes the all-in-one workspace for docs, notes, projects and knowledge organisation.", source_url: "https://www.notion.com/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:notion: pricing.tiers (source: https://www.notion.com/pricing).'
+    source_url: https://www.notion.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Distinct from mcp:notion: that record is the agent/MCP server for Notion; this record (tech:notion) is the hosted Notion workspace product."
   - "Latest stable release is not pinned for this rolling hosted service (null), and exact plan pricing was not pinned in this revision."

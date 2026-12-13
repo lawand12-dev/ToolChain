@@ -31,6 +31,16 @@ pricing:
   summary: "BSD-3-Clause software free to self-host; Appwrite Cloud has free and paid tiers whose current limits/prices are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: 'Free tier: 2 projects, 1 TablesDB/1 bucket/2 functions per project, unlimited hosted sites/requests, 75K MAU, 500K reads, 250K writes, 2GB storage, 5GB bandwidth, 750K executions, 1 member; projects pause after 1 week inactivity'
+    - name: Pro
+      price_usd_month: 25
+      summary: 'From $25/month pay-as-you-go (includes $10 compute credits/mo per project), no pausing, unlimited databases/buckets/functions/members, 200K MAU, 1.75M reads, 750K writes, 150GB storage, 2TB bandwidth, daily backups, email support'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom pricing via contact sales: uptime SLAs, 24/7 private Slack, success manager, SSO, custom org roles, SOC-2/HIPAA/BAA, activity logs, 90-day retention, custom backups, advanced self-hosting'
 platforms: ["linux", "macos", "windows", "browser", "cloud", "ios", "android"]
 languages: ["PHP", "TypeScript"]
 software_status:
@@ -96,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.8.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:appwrite: pricing.tiers (source: https://appwrite.io/pricing).'
+    source_url: https://appwrite.io/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest Appwrite release and current Cloud free/paid tier limits are not pinned here; check appwrite/appwrite releases and official pricing before committing."
 spec:

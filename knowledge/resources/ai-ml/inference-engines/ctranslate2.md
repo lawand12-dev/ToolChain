@@ -72,6 +72,14 @@ fit:
 relationships:
   - {"target_id": "tech:faster-whisper", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Faster Whisper inference is built on CTranslate2 converted Whisper models.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:onnx-runtime", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Local optimized-inference alternative with a different model-conversion ecosystem.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -84,6 +92,18 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms ctranslate2 latest stable version 4.9.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ctranslate2/json","source_tier":"tier2_registry_advisory","version_scope":"4.9.2","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:ctranslate2: versions.tracked_majors (source: https://pypi.org/pypi/ctranslate2/json).'
+    source_url: https://pypi.org/pypi/ctranslate2/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:ctranslate2: PyPI requires_dist of ctranslate2@4.9.3: numpy (source: https://pypi.org/pypi/ctranslate2/json).'
+    source_url: https://pypi.org/pypi/ctranslate2/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:ctranslate2: PyPI requires_dist of ctranslate2@4.9.3: pyyaml<7,>=5.3 (source: https://pypi.org/pypi/ctranslate2/json).'
     source_url: https://pypi.org/pypi/ctranslate2/json
     source_tier: tier2_registry_advisory
     version_scope: null

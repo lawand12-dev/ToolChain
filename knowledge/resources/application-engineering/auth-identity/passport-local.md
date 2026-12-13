@@ -12,7 +12,7 @@ tags: ["javascript"]
 external_ids: {npm_package: "passport-local", github_repo: "jaredhanson/passport-local"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.passportjs.org/packages/passport-local/?utm_source=github&utm_medium=referral&utm_campaign=passport-local&utm_content=about
   repository: "https://github.com/jaredhanson/passport-local"
   changelog: null
   pricing: null
@@ -54,6 +54,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:passport-local: maintainer.name, maintainer.type (source: https://registry.npmjs.org/passport-local).'
     source_url: https://registry.npmjs.org/passport-local
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:passport-local: links.documentation (source: https://github.com/jaredhanson/passport-local).'
+    source_url: https://github.com/jaredhanson/passport-local
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

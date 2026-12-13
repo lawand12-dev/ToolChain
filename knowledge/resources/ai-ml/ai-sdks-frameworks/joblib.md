@@ -37,7 +37,59 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:cloudpickle
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:lz4
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:threadpoolctl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists joblib version 1.6.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/joblib/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.6.0", "observed_at": "2026-12-12"}
@@ -52,6 +104,84 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:joblib: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/joblib/joblib).'
     source_url: https://github.com/joblib/joblib
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:joblib: PyPI requires_dist of joblib@1.6.0: cloudpickle>=3.0 (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:lz4 for tech:joblib: PyPI requires_dist of joblib@1.6.0: lz4; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:joblib: PyPI requires_dist of joblib@1.6.0: numpy; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:joblib: PyPI requires_dist of joblib@1.6.0: pytest; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:joblib: PyPI requires_dist of joblib@1.6.0: pytest-asyncio; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:joblib: PyPI requires_dist of joblib@1.6.0: pytest-cov; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:joblib: PyPI requires_dist of joblib@1.6.0: pytest-timeout; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:threadpoolctl for tech:joblib: PyPI requires_dist of joblib@1.6.0: threadpoolctl; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:joblib: PyPI requires_dist of joblib@1.6.0: matplotlib; extra == "docs" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:joblib: PyPI requires_dist of joblib@1.6.0: pandas; extra == "docs" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:joblib: PyPI requires_dist of joblib@1.6.0: psutil; extra == "docs" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:joblib: PyPI requires_dist of joblib@1.6.0: sphinx; extra == "docs" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:joblib: PyPI requires_dist of joblib@1.6.0: tqdm; extra == "docs" (source: https://pypi.org/pypi/joblib/json).'
+    source_url: https://pypi.org/pypi/joblib/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

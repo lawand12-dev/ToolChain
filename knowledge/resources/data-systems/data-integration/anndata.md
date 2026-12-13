@@ -37,7 +37,47 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:h5py
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:zarr
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:dask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:xarray
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists anndata version 0.14.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/anndata/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.14.0", "observed_at": "2026-12-12"}
@@ -46,6 +86,66 @@ evidence:
   - {"id":"ev-004","claim":"PyPI registry confirms anndata module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/anndata/json","source_tier":"tier2_registry_advisory","version_scope":"0.14.0","observed_at":"2026-12-12"}
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:anndata: maintainer.name, maintainer.type (source: https://pypi.org/pypi/anndata/json).'
+    source_url: https://pypi.org/pypi/anndata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:anndata: PyPI requires_dist of anndata@0.14.0: h5py>=3.12 (source: https://pypi.org/pypi/anndata/json).'
+    source_url: https://pypi.org/pypi/anndata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:anndata: PyPI requires_dist of anndata@0.14.0: numpy>=2.2 (source: https://pypi.org/pypi/anndata/json).'
+    source_url: https://pypi.org/pypi/anndata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:anndata: PyPI requires_dist of anndata@0.14.0: packaging>=24.2 (source: https://pypi.org/pypi/anndata/json).'
+    source_url: https://pypi.org/pypi/anndata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:anndata: PyPI requires_dist of anndata@0.14.0: pandas>=2.3 (source: https://pypi.org/pypi/anndata/json).'
+    source_url: https://pypi.org/pypi/anndata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:anndata: PyPI requires_dist of anndata@0.14.0: scipy!=1.17,>=1.15 (source: https://pypi.org/pypi/anndata/json).'
+    source_url: https://pypi.org/pypi/anndata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:zarr for tech:anndata: PyPI requires_dist of anndata@0.14.0: zarr>=3.1 (source: https://pypi.org/pypi/anndata/json).'
+    source_url: https://pypi.org/pypi/anndata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:dask for tech:anndata: PyPI requires_dist of anndata: dask!=2024.8.*,!=2024.9.*,!=2025.2.*,!=2025.3.*,!=2025.4.*,!=2025.5.*,!=2025.6.*,!=2025.7.*,!=2025.8.* (source: https://pypi.org/pypi/anndata/json).'
+    source_url: https://pypi.org/pypi/anndata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:anndata: PyPI requires_dist of anndata@0.14.0: aiohttp; extra == "lazy" (source: https://pypi.org/pypi/anndata/json).'
+    source_url: https://pypi.org/pypi/anndata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:anndata: PyPI requires_dist of anndata@0.14.0: requests; extra == "lazy" (source: https://pypi.org/pypi/anndata/json).'
+    source_url: https://pypi.org/pypi/anndata/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:anndata: PyPI requires_dist of anndata@0.14.0: xarray>=2025.6.1; extra == "lazy" (source: https://pypi.org/pypi/anndata/json).'
     source_url: https://pypi.org/pypi/anndata/json
     source_tier: tier2_registry_advisory
     version_scope: null

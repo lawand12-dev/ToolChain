@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:tinycss2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists cssselect2 version 0.10.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/cssselect2/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.10.1", "observed_at": "2026-12-12"}
@@ -52,6 +68,30 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:cssselect2: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Kozea/cssselect2).'
     source_url: https://github.com/Kozea/cssselect2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:tinycss2 for tech:cssselect2: PyPI requires_dist of cssselect2@0.10.1: tinycss2 (source: https://pypi.org/pypi/cssselect2/json).'
+    source_url: https://pypi.org/pypi/cssselect2/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:cssselect2: PyPI requires_dist of cssselect2@0.10.1: sphinx; extra == "doc" (source: https://pypi.org/pypi/cssselect2/json).'
+    source_url: https://pypi.org/pypi/cssselect2/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:cssselect2: PyPI requires_dist of cssselect2@0.10.1: pytest; extra == "test" (source: https://pypi.org/pypi/cssselect2/json).'
+    source_url: https://pypi.org/pypi/cssselect2/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:cssselect2: PyPI requires_dist of cssselect2@0.10.1: ruff; extra == "test" (source: https://pypi.org/pypi/cssselect2/json).'
+    source_url: https://pypi.org/pypi/cssselect2/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

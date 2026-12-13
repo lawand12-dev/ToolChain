@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@simplewebauthn/server", github_repo: "MasterKale/SimpleWebAuthn"}
 links:
   official_site: "https://github.com/MasterKale/SimpleWebAuthn/tree/master/packages/server#readme"
-  documentation: null
+  documentation: https://simplewebauthn.dev
   repository: "https://github.com/MasterKale/SimpleWebAuthn"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:simplewebauthn-server: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40simplewebauthn%2Fserver).'
     source_url: https://registry.npmjs.org/%40simplewebauthn%2Fserver
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:simplewebauthn-server: links.documentation (source: https://github.com/MasterKale/SimpleWebAuthn).'
+    source_url: https://github.com/MasterKale/SimpleWebAuthn
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

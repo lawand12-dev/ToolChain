@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "final-form", github_repo: "final-form/final-form"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://final-form.org
   repository: "https://github.com/final-form/final-form"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:final-form: maintainer.name, maintainer.type (source: https://registry.npmjs.org/final-form).'
     source_url: https://registry.npmjs.org/final-form
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:final-form: links.documentation (source: https://github.com/final-form/final-form).'
+    source_url: https://github.com/final-form/final-form
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

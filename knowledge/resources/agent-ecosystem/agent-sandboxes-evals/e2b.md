@@ -136,6 +136,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:attrs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: "PyPI"
@@ -175,6 +183,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:e2b: PyPI requires_dist of e2b-code-interpreter@2.11.14: httpx<1.0.0,>=0.20.0 (source: https://pypi.org/pypi/e2b-code-interpreter/json).'
+    source_url: https://pypi.org/pypi/e2b-code-interpreter/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:e2b: PyPI requires_dist of e2b-code-interpreter@2.11.14: attrs>=21.3.0 (source: https://pypi.org/pypi/e2b-code-interpreter/json).'
+    source_url: https://pypi.org/pypi/e2b-code-interpreter/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact E2B Cloud per-second vCPU/RAM pricing, maximum session durations, and enterprise SOC 2 / BYOC terms should be verified on e2b.dev/pricing."
 spec:

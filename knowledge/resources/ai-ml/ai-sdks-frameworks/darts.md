@@ -64,6 +64,90 @@ relationships:
   - {"target_id": "tech:pandas", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Darts TimeSeries objects are built from and convert back to pandas DataFrames.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Darts deep-learning forecasters run on PyTorch when the torch extra is installed.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:prophet", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Broad forecasting library with many model families versus Prophet's single additive ds/y model.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:joblib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:narwhals
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:shap
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:statsmodels
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:xarray
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:numba
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:llvmlite
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:catboost
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:lightgbm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:prophet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:xgboost
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -76,6 +160,132 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms darts latest stable version 0.48.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/darts/json","source_tier":"tier2_registry_advisory","version_scope":"0.48.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:darts: versions.tracked_majors (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:darts: PyPI requires_dist of darts@0.48.1: joblib>=0.16.0 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:darts: PyPI requires_dist of darts@0.48.1: matplotlib>=3.3.0 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:narwhals for tech:darts: PyPI requires_dist of darts@0.48.1: narwhals>=1.25.1 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:darts: PyPI requires_dist of darts@0.48.1: numpy>=1.26.0 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:darts: PyPI requires_dist of darts@0.48.1: pandas>=2.2.0 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:darts: PyPI requires_dist of darts@0.48.1: requests>=2.22.0 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:darts: PyPI requires_dist of darts@0.48.1: scikit-learn>=1.6.0 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:darts: PyPI requires_dist of darts@0.48.1: scipy>=1.3.2 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:shap for tech:darts: PyPI requires_dist of darts@0.48.1: shap>=0.40.0 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:statsmodels for tech:darts: PyPI requires_dist of darts@0.48.1: statsmodels>=0.14.0 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:darts: PyPI requires_dist of darts@0.48.1: tqdm>=4.60.0 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:darts: PyPI requires_dist of darts@0.48.1: xarray>=0.17.0 (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:numba for tech:darts: PyPI requires_dist of darts@0.48.1: numba<0.63; sys_platform == "darwin" and platform_machine == "x86_64" (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:llvmlite for tech:darts: PyPI requires_dist of darts@0.48.1: llvmlite<0.46; sys_platform == "darwin" and platform_machine == "x86_64" (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:darts: PyPI requires_dist of darts@0.48.1: torch>=2.6.0; extra == "torch" (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:darts: PyPI requires_dist of darts@0.48.1: huggingface-hub>=0.35.3; extra == "torch" (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:darts: PyPI requires_dist of darts@0.48.1: safetensors>=0.6.2; extra == "torch" (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:catboost for tech:darts: PyPI requires_dist of darts@0.48.1: catboost>=1.0.6; extra == "notorch" (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:lightgbm for tech:darts: PyPI requires_dist of darts@0.48.1: lightgbm>=3.2.0; extra == "notorch" (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:prophet for tech:darts: PyPI requires_dist of darts@0.48.1: prophet>=1.1.1; extra == "notorch" (source: https://pypi.org/pypi/darts/json).'
+    source_url: https://pypi.org/pypi/darts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:xgboost for tech:darts: PyPI requires_dist of darts@0.48.1: xgboost>=2.1.4; extra == "notorch" (source: https://pypi.org/pypi/darts/json).'
     source_url: https://pypi.org/pypi/darts/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -53,6 +53,14 @@ relationships:
   - {target_id: "tech:typescript", relation: "works_with", conditions: "AdonisJS v6 is implemented and consumed primarily with TypeScript types.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:postgresql", relation: "works_with", conditions: "AdonisJS Lucid ORM integrates with PostgreSQL through its database drivers.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:sqlite", relation: "works_with", conditions: "AdonisJS supports SQLite for local development through Lucid/driver configuration.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: tech:he
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:string-width
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -82,6 +90,18 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:he for tech:adonisjs: npm registry dependencies of @adonisjs/core@7.7.2: he ^2.0.0 (source: https://registry.npmjs.org/%40adonisjs%2Fcore).'
+    source_url: https://registry.npmjs.org/%40adonisjs%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:string-width for tech:adonisjs: npm registry dependencies of @adonisjs/core@7.7.2: string-width ^9.0.0 (source: https://registry.npmjs.org/%40adonisjs%2Fcore).'
+    source_url: https://registry.npmjs.org/%40adonisjs%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Exact latest stable patch version was not verified in this revision; check the official AdonisJS releases."]
 spec:
   domain: "http_web_backend"

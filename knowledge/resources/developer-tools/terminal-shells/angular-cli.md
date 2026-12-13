@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@angular/cli", github_repo: "angular/angular-cli"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://cli.angular.dev
   repository: "https://github.com/angular/angular-cli"
   changelog: null
   pricing: null
@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:modelcontextprotocol-server
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:npm-package-arg
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @angular/cli version 22.3.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@angular%2fcli", "source_tier": "tier2_registry_advisory", "version_scope": "22.3.1", "observed_at": "2026-12-12"}
@@ -46,6 +66,36 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:angular-cli: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/angular/angular-cli).'
     source_url: https://github.com/angular/angular-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-server for tech:angular-cli: npm registry dependencies of @angular/cli@22.3.1: @modelcontextprotocol/server 2.4.0 (source: https://registry.npmjs.org/%40angular%2Fcli).'
+    source_url: https://registry.npmjs.org/%40angular%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:npm-package-arg for tech:angular-cli: npm registry dependencies of @angular/cli@22.3.1: npm-package-arg 14.0.0 (source: https://registry.npmjs.org/%40angular%2Fcli).'
+    source_url: https://registry.npmjs.org/%40angular%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:angular-cli: npm registry dependencies of @angular/cli@22.3.1: semver 7.8.6 (source: https://registry.npmjs.org/%40angular%2Fcli).'
+    source_url: https://registry.npmjs.org/%40angular%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:angular-cli: npm registry dependencies of @angular/cli@22.3.1: yargs 18.2.0 (source: https://registry.npmjs.org/%40angular%2Fcli).'
+    source_url: https://registry.npmjs.org/%40angular%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:zod for tech:angular-cli: npm registry dependencies of @angular/cli@22.3.1: zod 4.6.7 (source: https://registry.npmjs.org/%40angular%2Fcli).'
+    source_url: https://registry.npmjs.org/%40angular%2Fcli
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

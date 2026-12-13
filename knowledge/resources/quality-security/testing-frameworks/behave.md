@@ -52,6 +52,58 @@ fit:
 relationships:
   - {target_id: "tech:cucumber", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare Behave's Python Gherkin runner with Cucumber's cross-language BDD runners when the stack is not Python-only.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:python", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Behave step definitions, fixtures, and hooks are Python code executed by the project's Python interpreter/venv.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:tomli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:toml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:build
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:tox
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:virtualenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:invoke
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:chardet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -64,6 +116,84 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms behave/behave latest stable version 1.3.3 (accessed 2026-12-12).","source_url":"https://github.com/behave/behave/releases/tag/v1.3.3","source_tier":"tier2_registry_advisory","version_scope":"1.3.3","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:behave: versions.tracked_majors (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:behave: PyPI requires_dist of behave@1.3.3: colorama>=0.3.7 (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:behave: PyPI requires_dist of behave@1.3.3: tomli>=1.1.0; python_version >= "3.0" and python_version < "3.11" (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:toml for tech:behave: PyPI requires_dist of behave@1.3.3: toml>=0.10.2; python_version < "3.0" (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:build for tech:behave: PyPI requires_dist of behave@1.3.3: build>=0.5.1; extra == "develop" (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:behave: PyPI requires_dist of behave@1.3.3: coverage>=5.0; extra == "develop" (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:behave: PyPI requires_dist of behave@1.3.3: pytest<5.0,>=4.2; python_version < "3.0" and extra == "develop" (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:behave: PyPI requires_dist of behave@1.3.3: pytest-cov; extra == "develop" (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:tox for tech:behave: PyPI requires_dist of behave@1.3.3: tox<4.0,>=3.28.0; extra == "develop" (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:behave: PyPI requires_dist of behave@1.3.3: virtualenv>=20.26.6; python_version >= "3.7" and extra == "develop" (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:invoke for tech:behave: PyPI requires_dist of behave@1.3.3: invoke<2.0,>=1.7.0; python_version < "3.6" and extra == "develop" (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:behave: PyPI requires_dist of behave@1.3.3: ruff; python_version >= "3.7" and extra == "develop" (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:behave: PyPI requires_dist of behave@1.3.3: sphinx>=7.4.0; python_version >= "3.7" and extra == "docs" (source: https://pypi.org/pypi/behave/json).'
+    source_url: https://pypi.org/pypi/behave/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:chardet for tech:behave: PyPI requires_dist of behave@1.3.3: chardet; extra == "testing" (source: https://pypi.org/pypi/behave/json).'
     source_url: https://pypi.org/pypi/behave/json
     source_tier: tier2_registry_advisory
     version_scope: null

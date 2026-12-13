@@ -92,6 +92,30 @@ relationships:
     conditions: "Workers plus D1/R2/Queues provides an edge-native serverless backend alternative to Postgres-centered BaaS hosting."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:cloudflare-workers-types
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:devtools-protocol
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:esbuild
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:path-to-regexp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:undici
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:unenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "npm"
@@ -149,6 +173,42 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:cloudflare-workers-types for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: @cloudflare/workers-types 5.20261208.1 (source: https://registry.npmjs.org/wrangler).'
+    source_url: https://registry.npmjs.org/wrangler
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:devtools-protocol for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: devtools-protocol 0.0.1182435 (source: https://registry.npmjs.org/wrangler).'
+    source_url: https://registry.npmjs.org/wrangler
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:esbuild for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: esbuild 0.28.2 (source: https://registry.npmjs.org/wrangler).'
+    source_url: https://registry.npmjs.org/wrangler
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:path-to-regexp for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: path-to-regexp 6.3.0 (source: https://registry.npmjs.org/wrangler).'
+    source_url: https://registry.npmjs.org/wrangler
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:undici for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: undici 8.13.1 (source: https://registry.npmjs.org/wrangler).'
+    source_url: https://registry.npmjs.org/wrangler
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:unenv for tech:cloudflare-workers: npm registry dependencies of wrangler@4.173.1: unenv 2.0.0-rc.24 (source: https://registry.npmjs.org/wrangler).'
+    source_url: https://registry.npmjs.org/wrangler
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact per-million request and CPU-ms overage prices or Enterprise SLA terms should be re-checked on the live pricing page before budgeting."
 spec:

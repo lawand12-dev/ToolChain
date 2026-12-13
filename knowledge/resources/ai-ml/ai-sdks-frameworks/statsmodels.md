@@ -64,6 +64,78 @@ relationships:
   - {"target_id": "tech:numpy", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "statsmodels estimators operate on NumPy arrays and pandas objects across the Python stats stack.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:scipy", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "statsmodels builds on SciPy distributions, optimisation, and special functions.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:pandas", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Formula API and result summaries consume and index pandas DataFrames.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:cython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:setuptools-scm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:joblib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:polars
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -76,6 +148,114 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms statsmodels latest stable version 0.15.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/statsmodels/json","source_tier":"tier2_registry_advisory","version_scope":"0.15.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:statsmodels: versions.tracked_majors (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: numpy<3,>=1.23.5 (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: scipy!=1.9.2,>=1.8 (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: pandas!=2.1.0,>=1.4 (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: packaging>=21.3 (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: pytest<10,>=8.4.1; extra == "test" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: pytest-xdist; extra == "test" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: pytest-cov; extra == "test" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: coverage[toml]; extra == "test" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: sphinx; extra == "doc" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: pyyaml; extra == "doc" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: jinja2; extra == "doc" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:cython for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: cython<4,>=3.0.10; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:setuptools-scm for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: setuptools_scm~=9.0; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: matplotlib>=3; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: colorama; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: joblib; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: ruff; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
+    source_url: https://pypi.org/pypi/statsmodels/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:polars for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: polars>=1.0.0; extra == "polars" (source: https://pypi.org/pypi/statsmodels/json).'
     source_url: https://pypi.org/pypi/statsmodels/json
     source_tier: tier2_registry_advisory
     version_scope: null

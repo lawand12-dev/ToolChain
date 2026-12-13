@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-native-mmkv", github_repo: "mrousavy/react-native-mmkv"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://mrousavy.com
   repository: "https://github.com/mrousavy/react-native-mmkv"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:react-native-mmkv: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-native-mmkv).'
     source_url: https://registry.npmjs.org/react-native-mmkv
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-native-mmkv: links.documentation (source: https://github.com/margelo/react-native-mmkv).'
+    source_url: https://github.com/margelo/react-native-mmkv
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

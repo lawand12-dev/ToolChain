@@ -1,0 +1,122 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/craft-pricing-apply.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:freestyle",
+      "path": "agent-ecosystem/agent-sandboxes-evals/freestyle.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "$0 forever; up to 10 concurrent VMs and 10 saved VMs; allowances are hard stops on Free (no paid overage); 50 GB data transfer included"
+            },
+            {
+              "name": "Hobby",
+              "price_usd_month": 50,
+              "summary": "$50/month + usage over $50/month; up to 40 concurrent VMs and 200 saved VMs; for growing projects that need more power"
+            },
+            {
+              "name": "Pro",
+              "price_usd_month": 500,
+              "summary": "$500/month + usage over $500/month; up to 400 concurrent VMs and 4,000 saved VMs; for teams and production applications"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing, contact sales; all Pro features plus critical security, performance, and platform SLAs"
+            },
+            {
+              "name": "Freestyle Metal",
+              "price_usd_month": null,
+              "summary": "Separate Metal product banner-advertised on the pricing page at $20k/year for up to 100k concurrent sandboxes; not a standard plan tier and no monthly price published"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": null,
+      "evidences": [],
+      "evidence_skipped_reason": "evidence append unsupported: \"evidence\" block is not a sequence"
+    },
+    {
+      "record_id": "tech:stoplight",
+      "path": "application-engineering/api-protocols/stoplight.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "Free column in the official plan comparison (no workspace plan price); open-source tier per comparison table"
+            },
+            {
+              "name": "Basic",
+              "price_usd_month": 44,
+              "summary": "$44/month billed annually ($56/month billed monthly); $11 per additional user billed annually ($14 monthly); first 3 users free; design an API as an individual; OpenAPI visual designer, interactive docs, instant mock servers"
+            },
+            {
+              "name": "Startup",
+              "price_usd_month": 113,
+              "summary": "$113/month billed annually ($147/month billed monthly); $11 per additional user billed annually; first 8 users free; private projects, multi-branch support, custom domains and theming"
+            },
+            {
+              "name": "Pro Team",
+              "price_usd_month": 362,
+              "summary": "$362/month billed annually ($453/month billed monthly); $22 per additional user billed annually ($27 monthly); first 15 users free; up to 20 teams, shared style guides, workspace groups, remove Stoplight branding, self-hosted Git providers"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing; contact sales to get a quote on pricing for an API program at scale"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://stoplight.io/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://stoplight.io/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 2,
+    "applied_records": 2,
+    "applied_fields": 2,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 1
+  }
+}

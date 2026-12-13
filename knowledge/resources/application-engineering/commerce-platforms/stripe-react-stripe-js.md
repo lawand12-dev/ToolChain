@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@stripe/react-stripe-js", github_repo: "stripe/react-stripe-js"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://stripe.com/docs/stripe-js/react
   repository: "https://github.com/stripe/react-stripe-js"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:stripe-react-stripe-js: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40stripe%2Freact-stripe-js).'
     source_url: https://registry.npmjs.org/%40stripe%2Freact-stripe-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:stripe-react-stripe-js: links.documentation (source: https://github.com/stripe/react-stripe-js).'
+    source_url: https://github.com/stripe/react-stripe-js
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

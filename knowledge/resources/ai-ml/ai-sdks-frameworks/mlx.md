@@ -63,6 +63,26 @@ fit:
 relationships:
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "MLX-LM ecosystem runs converted Hugging Face checkpoints through MLX inference.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:pytorch", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Apple-silicon-native array framework alternative for local Mac development.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -75,6 +95,36 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms mlx latest stable version 0.32.5 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mlx/json","source_tier":"tier2_registry_advisory","version_scope":"0.32.5","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:mlx: versions.tracked_majors (source: https://pypi.org/pypi/mlx/json).'
+    source_url: https://pypi.org/pypi/mlx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:mlx: PyPI requires_dist of mlx@0.32.5: numpy>=2; extra == "dev" (source: https://pypi.org/pypi/mlx/json).'
+    source_url: https://pypi.org/pypi/mlx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:mlx: PyPI requires_dist of mlx@0.32.5: pytest; extra == "dev" (source: https://pypi.org/pypi/mlx/json).'
+    source_url: https://pypi.org/pypi/mlx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:mlx: PyPI requires_dist of mlx@0.32.5: pytest-xdist; extra == "dev" (source: https://pypi.org/pypi/mlx/json).'
+    source_url: https://pypi.org/pypi/mlx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:mlx: PyPI requires_dist of mlx@0.32.5: torch>=2.9; extra == "dev" (source: https://pypi.org/pypi/mlx/json).'
+    source_url: https://pypi.org/pypi/mlx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:mlx: PyPI requires_dist of mlx@0.32.5: sphinx; extra == "docs" (source: https://pypi.org/pypi/mlx/json).'
     source_url: https://pypi.org/pypi/mlx/json
     source_tier: tier2_registry_advisory
     version_scope: null

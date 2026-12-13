@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "python-telegram-bot", github_repo: "python-telegram-bot/python-telegram-bot"}
 links:
   official_site: "https://docs.python-telegram-bot.org"
-  documentation: null
+  documentation: https://python-telegram-bot.org
   repository: "https://github.com/python-telegram-bot/python-telegram-bot"
   changelog: null
   pricing: null

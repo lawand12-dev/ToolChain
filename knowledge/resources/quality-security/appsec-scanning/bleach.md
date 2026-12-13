@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "bleach", github_repo: "mozilla/bleach"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://bleach.readthedocs.io/en/latest/
   repository: "https://github.com/mozilla/bleach"
   changelog: null
   pricing: null
@@ -43,7 +43,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:tinycss2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists bleach version 6.4.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/bleach/json", "source_tier": "tier2_registry_advisory", "version_scope": "6.4.0", "observed_at": "2026-12-12"}
@@ -53,6 +57,18 @@ evidence:
   - {"id":"ev-005","claim":"PyPI registry confirms bleach module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/bleach/json","source_tier":"tier2_registry_advisory","version_scope":"6.4.0","observed_at":"2026-12-12"}
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:bleach: maintainer.name, maintainer.type (source: https://pypi.org/pypi/bleach/json).'
+    source_url: https://pypi.org/pypi/bleach/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:bleach: links.documentation (source: https://github.com/mozilla/bleach).'
+    source_url: https://github.com/mozilla/bleach
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tinycss2 for tech:bleach: PyPI requires_dist of bleach@6.4.0: tinycss2>=1.1.0; extra == "css" (source: https://pypi.org/pypi/bleach/json).'
     source_url: https://pypi.org/pypi/bleach/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -52,6 +52,10 @@ relationships:
   - {target_id: "tech:react", relation: "requires", conditions: "Remix applications render React components through nested route modules.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nodejs", relation: "works_with", conditions: "Remix v2 commonly runs on Node.js via remix-serve or a custom server adapter.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", conditions: "Remix routes and loaders are commonly typed with TypeScript.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: tech:react-router
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -81,6 +85,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:react-router for tech:remix: npm registry dependencies of @remix-run/react@2.17.5: react-router 6.30.4 (source: https://registry.npmjs.org/%40remix-run%2Freact).'
+    source_url: https://registry.npmjs.org/%40remix-run%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Exact latest Remix v2 patch was not verified in this revision; official docs direct new users to React Router v7."]
 spec:
   domain: "fullstack_web"

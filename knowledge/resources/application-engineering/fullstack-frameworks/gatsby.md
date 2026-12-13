@@ -49,6 +49,86 @@ fit:
 relationships:
   - {target_id: "tech:astro", relation: "alternative_to", status: "conditional", conditions: "Astro is an actively developed content-focused generator; Gatsby is a maintenance-mode React SSG with a GraphQL layer.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nextjs", relation: "alternative_to", status: "conditional", conditions: "Next.js supports static generation plus server rendering; Gatsby focuses on build-time static React sites.", evidence_ids: ["ev-002"]}
+  - target_id: tech:babel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:typescript-eslint-eslint-plugin
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:typescript-eslint-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:acorn-walk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:autoprefixer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:axios
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:babel-loader
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:body-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:compression
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:cors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:css-loader
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:date-fns
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:deepmerge
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:enhanced-resolve
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:eslint
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +139,126 @@ evidence:
   - {id: "ev-001", claim: "Gatsby is distributed under the MIT License in the gatsbyjs/gatsby repository on GitHub.", source_url: "https://github.com/gatsbyjs/gatsby/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Gatsby documentation describes static generation, the GraphQL data layer, plugins, and file-system routing.", source_url: "https://www.gatsbyjs.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms gatsby latest stable version 5.16.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/gatsby","source_tier":"tier2_registry_advisory","version_scope":"5.16.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:babel for tech:gatsby: npm registry dependencies of gatsby@5.16.1: @babel/core ^7.20.12 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:typescript-eslint-eslint-plugin for tech:gatsby: npm registry dependencies of gatsby@5.16.1: @typescript-eslint/eslint-plugin ^5.60.1 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:typescript-eslint-parser for tech:gatsby: npm registry dependencies of gatsby@5.16.1: @typescript-eslint/parser ^5.60.1 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:acorn-walk for tech:gatsby: npm registry dependencies of gatsby@5.16.1: acorn-walk ^8.2.0 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:autoprefixer for tech:gatsby: npm registry dependencies of gatsby@5.16.1: autoprefixer ^10.4.14 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:axios for tech:gatsby: npm registry dependencies of gatsby@5.16.1: axios ^1.6.4 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:babel-loader for tech:gatsby: npm registry dependencies of gatsby@5.16.1: babel-loader ^8.3.0 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:body-parser for tech:gatsby: npm registry dependencies of gatsby@5.16.1: body-parser ^2.2.2 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:gatsby: npm registry dependencies of gatsby@5.16.1: chalk ^4.1.2 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:gatsby: npm registry dependencies of gatsby@5.16.1: chokidar ^3.6.0 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:compression for tech:gatsby: npm registry dependencies of gatsby@5.16.1: compression ^1.7.4 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:gatsby: npm registry dependencies of gatsby@5.16.1: cookie ^0.5.0 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:cors for tech:gatsby: npm registry dependencies of gatsby@5.16.1: cors ^2.8.5 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:css-loader for tech:gatsby: npm registry dependencies of gatsby@5.16.1: css-loader ^5.2.7 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:date-fns for tech:gatsby: npm registry dependencies of gatsby@5.16.1: date-fns ^2.30.0 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:gatsby: npm registry dependencies of gatsby@5.16.1: debug ^4.3.4 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:deepmerge for tech:gatsby: npm registry dependencies of gatsby@5.16.1: deepmerge ^4.3.1 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:dotenv for tech:gatsby: npm registry dependencies of gatsby@5.16.1: dotenv ^8.6.0 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:enhanced-resolve for tech:gatsby: npm registry dependencies of gatsby@5.16.1: enhanced-resolve ^5.15.0 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:eslint for tech:gatsby: npm registry dependencies of gatsby@5.16.1: eslint ^7.32.0 (source: https://registry.npmjs.org/gatsby).'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Gatsby releases."
   - "The maintenance support horizon for Gatsby 5 was not pinned in this revision."

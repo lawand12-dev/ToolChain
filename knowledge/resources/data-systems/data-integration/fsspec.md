@@ -39,6 +39,102 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:gcs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "fsspec documents accessing GCS through its ecosystem of filesystem implementations such as gcsfs installed as an optional dependency.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:dask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:paramiko
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:s3fs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pytest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:pytest-mock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:aiobotocore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:xarray
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:zarr
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:cloudpickle
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:lz4
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
+  - target_id: tech:zstandard
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-030"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists fsspec version 2026.9.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/fsspec/json", "source_tier": "tier2_registry_advisory", "version_scope": "2026.9.0", "observed_at": "2026-12-12"}
@@ -54,6 +150,150 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:fsspec: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/fsspec/filesystem_spec).'
     source_url: https://github.com/fsspec/filesystem_spec
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: pyarrow>=1; extra == "arrow" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:dask for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: dask; extra == "dask" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: ruff>=0.5; extra == "dev" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: sphinx; extra == "doc" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: requests; extra == "dropbox" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: aiohttp!=4.0.0a0,!=4.0.0a1; extra == "full" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:paramiko for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: paramiko; extra == "full" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: s3fs>=2026.6.0; extra == "full" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: tqdm; extra == "full" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: numpy; extra == "test" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: pytest; extra == "test" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: pytest-asyncio!=0.22.0; extra == "test" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: pytest-cov; extra == "test" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: pytest-mock; extra == "test" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:aiobotocore for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: aiobotocore<3.0.0,>=2.5.4; extra == "test-downstream" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: pytest-timeout; extra == "test-downstream" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: xarray; extra == "test-downstream" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:zarr for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: zarr; extra == "test-downstream" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: cloudpickle; extra == "test-full" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: jinja2; extra == "test-full" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:lz4 for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: lz4; extra == "test-full" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: pandas<3.0.0; extra == "test-full" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: urllib3; extra == "test-full" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-030
+    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:fsspec: PyPI requires_dist of fsspec@2026.9.0: zstandard; python_version < "3.14" and extra == "test-full" (source: https://pypi.org/pypi/fsspec/json).'
+    source_url: https://pypi.org/pypi/fsspec/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

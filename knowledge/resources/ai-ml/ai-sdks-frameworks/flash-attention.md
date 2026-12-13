@@ -69,6 +69,10 @@ fit:
 relationships:
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "FlashAttention kernels are consumed from PyTorch training/inference code.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Transformers can dispatch attention to FlashAttention implementations when installed.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -81,6 +85,12 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms flash-attn latest stable version 2.8.3.post2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flash-attn/json","source_tier":"tier2_registry_advisory","version_scope":"2.8.3.post2","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:flash-attention: versions.tracked_majors (source: https://pypi.org/pypi/flash-attn/json).'
+    source_url: https://pypi.org/pypi/flash-attn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:flash-attention: PyPI requires_dist of flash-attn@2.8.3.post2: torch (source: https://pypi.org/pypi/flash-attn/json).'
     source_url: https://pypi.org/pypi/flash-attn/json
     source_tier: tier2_registry_advisory
     version_scope: null

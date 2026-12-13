@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "llvmlite", github_repo: "numba/llvmlite"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://llvmlite.pydata.org/
   repository: "https://github.com/numba/llvmlite"
   changelog: null
   pricing: null

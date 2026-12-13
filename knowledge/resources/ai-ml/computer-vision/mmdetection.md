@@ -69,6 +69,66 @@ fit:
 relationships:
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "MMDetection models are implemented and trained on PyTorch with mmcv.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:ultralytics", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Applied detection framework alternative to this modular research toolbox.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:shapely
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:cython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:nltk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:onnx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:onnx-runtime
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:prettytable
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -81,6 +141,96 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms mmdet latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mmdet/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:mmdetection: versions.tracked_majors (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: matplotlib (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: numpy (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: scipy (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:shapely for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: shapely (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: tqdm (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:cython for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: cython ; extra == ''all'' (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: scikit-learn ; extra == ''all'' (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: nltk ; extra == ''multimodal'' (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: transformers ; extra == ''multimodal'' (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: onnx ==1.7.0 ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: onnxruntime >=1.8.0 ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:prettytable for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: prettytable ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: protobuf <=3.20.1 ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: psutil ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: pytest ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
     source_url: https://pypi.org/pypi/mmdet/json
     source_tier: tier2_registry_advisory
     version_scope: null

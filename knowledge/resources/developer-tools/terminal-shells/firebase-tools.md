@@ -37,7 +37,87 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:electric-sql-pglite
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:modelcontextprotocol-sdk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:ajv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:ajv-formats
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:body-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:colorette
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:cors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:cross-env
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:cross-spawn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:csv-parse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:express
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:google-auth-library
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:ignore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:js-yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:jsonwebtoken
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:libsodium-wrappers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists firebase-tools version 15.39.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/firebase-tools", "source_tier": "tier2_registry_advisory", "version_scope": "15.39.0", "observed_at": "2026-12-12"}
@@ -45,6 +125,126 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:firebase-tools: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/firebase/firebase-tools).'
     source_url: https://github.com/firebase/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:electric-sql-pglite for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: @electric-sql/pglite ^0.3.3 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-sdk for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: @modelcontextprotocol/sdk ^1.32.2 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: ajv ^8.17.1 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:ajv-formats for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: ajv-formats 3.0.1 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:body-parser for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: body-parser ^1.20.9 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: chokidar ^4.0.3 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:colorette for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: colorette ^2.0.19 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: commander ^5.1.0 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:cors for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: cors ^2.8.5 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:cross-env for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: cross-env ^7.0.3 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: cross-spawn ^7.1.2 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:csv-parse for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: csv-parse ^7.0.2 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:express for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: express ^4.16.4 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: fs-extra ^10.1.0 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:glob for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: glob ^14.0.6 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:google-auth-library for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: google-auth-library ^9.11.0 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: ignore ^7.0.4 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: js-yaml ^4.2.0 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:jsonwebtoken for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: jsonwebtoken ^9.0.2 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:libsodium-wrappers for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: libsodium-wrappers ^0.7.10 (source: https://registry.npmjs.org/firebase-tools).'
+    source_url: https://registry.npmjs.org/firebase-tools
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "11.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: null
 fit:
   use_when:
     - {statement: "You build ASP.NET Core apps and need realtime updates (chat, dashboards, notifications) with typed hub methods.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,12 @@ evidence:
   - {id: "ev-001", claim: "SignalR is distributed under the MIT License in the dotnet/SignalR repository on GitHub.", source_url: "https://github.com/dotnet/SignalR/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Microsoft documentation introduces ASP.NET Core SignalR, hubs, transports, authentication, scale-out, and client libraries.", source_url: "https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @microsoft/signalr latest stable version 11.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@microsoft%2fsignalr","source_tier":"tier2_registry_advisory","version_scope":"11.0.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:signalr: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.signalr/index.json).'
+    source_url: https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.signalr/index.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official ASP.NET Core releases."
   - "SignalR development now lives in the dotnet/aspnetcore repository; current package ownership was not pinned beyond official docs."

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "wsproto", github_repo: "python-hyper/wsproto"}
 links:
   official_site: "https://python-hyper.org/"
-  documentation: null
+  documentation: https://wsproto.readthedocs.io/
   repository: "https://github.com/python-hyper/wsproto"
   changelog: null
   pricing: null

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "fast-xml-parser", github_repo: "NaturalIntelligence/fast-xml-parser"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://naturalintelligence.github.io/fast-xml-parser/
   repository: "https://github.com/NaturalIntelligence/fast-xml-parser"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:fast-xml-parser: maintainer.name, maintainer.type (source: https://registry.npmjs.org/fast-xml-parser).'
     source_url: https://registry.npmjs.org/fast-xml-parser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:fast-xml-parser: links.documentation (source: https://github.com/NaturalIntelligence/fast-xml-parser).'
+    source_url: https://github.com/NaturalIntelligence/fast-xml-parser
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -142,17 +142,17 @@ evidence:
     version_scope: 0.x
     observed_at: '2026-12-11'
   - id: ev-005
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/drizzle-orm
-    source_tier: tier2_registry_advisory
+    claim: "Official Drizzle GitHub release 0.45.4 is marked Latest, published 2026-10-08, confirming the tracked 0.x major line."
+    source_url: https://github.com/drizzle-team/drizzle-orm/releases/tag/0.45.4
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-006
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/drizzle-orm
-    source_tier: tier2_registry_advisory
+    claim: "Official Drizzle GitHub release 0.45.4 is marked Latest, published 2026-10-08, confirming the tracked 0.x major line."
+    source_url: https://github.com/drizzle-team/drizzle-orm/releases/tag/0.45.4
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
 unknowns:
   - Exact stable 1.0.0 GA release date is unverified in this revision.
 spec:

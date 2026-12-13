@@ -17,7 +17,7 @@ external_ids:
   github_repo: "KDE/heaptrack"
 links:
   official_site: "https://apps.kde.org/heaptrack/"
-  documentation: null
+  documentation: https://invent.kde.org/sdk/heaptrack
   repository: "https://github.com/KDE/heaptrack"
 license:
   spdx: null
@@ -60,6 +60,12 @@ evidence:
   - {id: "ev-002", claim: "KDE application pages and the heaptrack README document launch modes, trace output, and the GUI analysis tool.", source_url: "https://apps.kde.org/heaptrack/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms KDE/heaptrack latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://github.com/KDE/heaptrack/releases/tag/v1.3.0","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo LICENSES directory includes GPL-2.0-or-later license text ('free software... GNU General Public License... version 2 or later'), per official repo LICENSES file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/KDE/heaptrack/master/LICENSES/GPL-2.0-or-later.txt", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:heaptrack: links.documentation (source: https://github.com/KDE/heaptrack).'
+    source_url: https://github.com/KDE/heaptrack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check apps.kde.org before citing one."
   - "No single SPDX identifier is recorded here; heaptrack licence terms were not pinned, so check the repository before redistributing builds."

@@ -17,7 +17,7 @@ external_ids:
   github_repo: "TriliumNext/Trilium"
 links:
   official_site: null
-  documentation: null
+  documentation: https://triliumnotes.org
   repository: "https://github.com/TriliumNext/Trilium"
 license:
   spdx: "AGPL-3.0-only"
@@ -60,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "The official TriliumNext/Trilium repository publishes Trilium Notes under the GNU Affero General Public License v3.", source_url: "https://github.com/TriliumNext/Trilium", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The TriliumNext repository README documents installation, features, and the self-hosted note server.", source_url: "https://github.com/TriliumNext/Trilium#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms TriliumNext/Trilium latest stable version 0.108.1 (accessed 2026-12-12).","source_url":"https://github.com/TriliumNext/Trilium/releases/tag/v0.108.1","source_tier":"tier2_registry_advisory","version_scope":"0.108.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:trilium: links.documentation (source: https://github.com/TriliumNext/Trilium).'
+    source_url: https://github.com/TriliumNext/Trilium
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Data lives in Trilium's own store (exportable); plan export/backup before committing a knowledge base to it."

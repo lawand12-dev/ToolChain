@@ -37,7 +37,39 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:azure-identity
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:hosted-git-info
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:marked
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:parse5
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:xml2js
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @vscode/vsce version 4.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@vscode%2fvsce", "source_tier": "tier2_registry_advisory", "version_scope": "4.1.1", "observed_at": "2026-12-12"}
@@ -45,6 +77,54 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:vscode-vsce: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/microsoft/vscode-vsce).'
     source_url: https://github.com/microsoft/vscode-vsce
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:azure-identity for tech:vscode-vsce: npm registry dependencies of @vscode/vsce@4.1.1: @azure/identity ^4.13.2 (source: https://registry.npmjs.org/%40vscode%2Fvsce).'
+    source_url: https://registry.npmjs.org/%40vscode%2Fvsce
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:vscode-vsce: npm registry dependencies of @vscode/vsce@4.1.1: commander ^12.1.0 (source: https://registry.npmjs.org/%40vscode%2Fvsce).'
+    source_url: https://registry.npmjs.org/%40vscode%2Fvsce
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:hosted-git-info for tech:vscode-vsce: npm registry dependencies of @vscode/vsce@4.1.1: hosted-git-info ^4.1.0 (source: https://registry.npmjs.org/%40vscode%2Fvsce).'
+    source_url: https://registry.npmjs.org/%40vscode%2Fvsce
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:marked for tech:vscode-vsce: npm registry dependencies of @vscode/vsce@4.1.1: marked ^18.0.11 (source: https://registry.npmjs.org/%40vscode%2Fvsce).'
+    source_url: https://registry.npmjs.org/%40vscode%2Fvsce
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:vscode-vsce: npm registry dependencies of @vscode/vsce@4.1.1: minimatch ^10.2.6 (source: https://registry.npmjs.org/%40vscode%2Fvsce).'
+    source_url: https://registry.npmjs.org/%40vscode%2Fvsce
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:parse5 for tech:vscode-vsce: npm registry dependencies of @vscode/vsce@4.1.1: parse5 ^8.0.1 (source: https://registry.npmjs.org/%40vscode%2Fvsce).'
+    source_url: https://registry.npmjs.org/%40vscode%2Fvsce
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:vscode-vsce: npm registry dependencies of @vscode/vsce@4.1.1: semver ^7.8.5 (source: https://registry.npmjs.org/%40vscode%2Fvsce).'
+    source_url: https://registry.npmjs.org/%40vscode%2Fvsce
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:xml2js for tech:vscode-vsce: npm registry dependencies of @vscode/vsce@4.1.1: xml2js ^0.5.0 (source: https://registry.npmjs.org/%40vscode%2Fvsce).'
+    source_url: https://registry.npmjs.org/%40vscode%2Fvsce
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

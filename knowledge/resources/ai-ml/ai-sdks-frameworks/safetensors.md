@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "safetensors", github_repo: "huggingface/safetensors"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://huggingface.co/docs/safetensors
   repository: "https://github.com/huggingface/safetensors"
   changelog: null
   pricing: null

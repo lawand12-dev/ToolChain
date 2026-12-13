@@ -18,7 +18,7 @@ external_ids:
   pypi_package: "cactus-compute"
 links:
   official_site: "https://cactuscompute.com"
-  documentation: null
+  documentation: https://docs.cactuscompute.com/latest/
   repository: "https://github.com/cactus-compute/cactus"
   changelog: null
   pricing: null
@@ -76,6 +76,50 @@ relationships:
     conditions: "Cactus Compute runs on-device inference locally without a server, while Ollama is a local open-weight LLM runner with an HTTP inference server."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:jax
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:whisper
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:moonshine
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:mlx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -103,6 +147,78 @@ evidence:
     observed_at: "2026-12-12"
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:cactus-compute: versions.latest_stable (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:cactus-compute: links.documentation (source: https://docs.cactuscompute.com/latest/).'
+    source_url: https://docs.cactuscompute.com/latest/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: huggingface_hub (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: Pillow>=10 (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: pydantic>=2.11 (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: numpy; extra == "train" (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:jax for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: jax; extra == "train" (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: safetensors; extra == "train" (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:whisper for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: openai-whisper; extra == "compare" (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:moonshine for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: moonshine-voice; extra == "compare" (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: pytest; extra == "test" (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:mlx for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: mlx[cpu]; extra == "mlx" (source: https://pypi.org/pypi/cactus-compute/json).'
+    source_url: https://pypi.org/pypi/cactus-compute/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:cactus-compute: PyPI requires_dist of cactus-compute: transformers==5.22.2 (source: https://pypi.org/pypi/cactus-compute/json).'
     source_url: https://pypi.org/pypi/cactus-compute/json
     source_tier: tier2_registry_advisory
     version_scope: null

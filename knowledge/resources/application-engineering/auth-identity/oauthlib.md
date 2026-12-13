@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "oauthlib", github_repo: "oauthlib/oauthlib"}
 links:
   official_site: "https://oauthlib.readthedocs.io/"
-  documentation: null
+  documentation: https://oauthlib.readthedocs.io/en/latest/
   repository: "https://github.com/oauthlib/oauthlib"
   changelog: null
   pricing: null
@@ -43,7 +43,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pyjwt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:blinker
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists oauthlib version 4.0.1 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/oauthlib/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.1", "observed_at": "2026-12-12"}
@@ -53,6 +65,30 @@ evidence:
   - {"id":"ev-005","claim":"PyPI registry confirms oauthlib module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/oauthlib/json","source_tier":"tier2_registry_advisory","version_scope":"4.0.1","observed_at":"2026-12-12"}
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:oauthlib: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/oauthlib/json).'
+    source_url: https://pypi.org/pypi/oauthlib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:oauthlib: links.documentation (source: https://github.com/oauthlib/oauthlib).'
+    source_url: https://github.com/oauthlib/oauthlib
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:oauthlib: PyPI requires_dist of oauthlib@4.0.1: cryptography>=3.0.0; extra == "rsa" (source: https://pypi.org/pypi/oauthlib/json).'
+    source_url: https://pypi.org/pypi/oauthlib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:oauthlib: PyPI requires_dist of oauthlib@4.0.1: pyjwt<3,>=2.0.0; extra == "signedtoken" (source: https://pypi.org/pypi/oauthlib/json).'
+    source_url: https://pypi.org/pypi/oauthlib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:blinker for tech:oauthlib: PyPI requires_dist of oauthlib@4.0.1: blinker>=1.4.0; extra == "signals" (source: https://pypi.org/pypi/oauthlib/json).'
     source_url: https://pypi.org/pypi/oauthlib/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "ptyprocess", github_repo: "pexpect/ptyprocess"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://ptyprocess.readthedocs.io/en/latest/
   repository: "https://github.com/pexpect/ptyprocess"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:ptyprocess: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/ptyprocess/json).'
     source_url: https://pypi.org/pypi/ptyprocess/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:ptyprocess: links.documentation (source: https://github.com/pexpect/ptyprocess).'
+    source_url: https://github.com/pexpect/ptyprocess
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

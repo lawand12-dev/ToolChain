@@ -106,6 +106,102 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:wheel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:accelerate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:peft
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:diffusers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:trl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:nest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:structlog
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:uvicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-030"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-031"]
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -157,6 +253,150 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: wheel>=0.42.0 (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: packaging (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: torch<2.15.0,>=2.4.0 (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: numpy (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: tqdm (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: psutil (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: protobuf (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: datasets!=4.0.*,!=4.1.0,!=4.4.*,!=4.5.0,<5.0.0,>=3.4.1 (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: accelerate>=0.34.1 (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:peft for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: peft!=0.11.0,>=0.18.0 (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: huggingface_hub>=0.34.0 (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:diffusers for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: diffusers (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:trl for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: trl!=0.19.0,<=1.19.0,>=0.18.2 (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:typer for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: typer<0.29,>=0.19.0 (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:rich for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: rich (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: pydantic (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: pyyaml (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:nest-asyncio for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: nest-asyncio (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:structlog for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: structlog>=24.1.0 (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: click>=8.0 (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: fastapi==0.141.1; python_version >= "3.10" and extra == "studio" (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: uvicorn==0.52.1; python_version >= "3.10" and extra == "studio" (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-030
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: matplotlib==3.10.9; extra == "studio" (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-031
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:unsloth: PyPI requires_dist of unsloth: pandas==2.3.3 (source: https://pypi.org/pypi/unsloth/json).'
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact speedup and VRAM savings depend on model architecture, sequence length, and CUDA/PyTorch driver pairings.
 spec:

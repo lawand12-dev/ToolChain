@@ -57,6 +57,18 @@ fit:
 relationships:
   - {target_id: tech:kafka, relation: works_with, status: conditional, conditions: "Bytewax dataflows commonly use Kafka inputs and outputs through its Kafka connector.", evidence_ids: ["ev-002"]}
   - {target_id: tech:dbt, relation: alternative_to, status: conditional, conditions: "Both build data pipelines; Bytewax processes live streams while dbt transforms warehouse tables in batches.", evidence_ids: ["ev-002"]}
+  - target_id: tech:prometheus-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:confluent-kafka
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -72,6 +84,24 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms bytewax/bytewax latest stable version 0.21.1 (accessed 2026-12-12).","source_url":"https://github.com/bytewax/bytewax/releases/tag/v0.21.1","source_tier":"tier2_registry_advisory","version_scope":"0.21.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:bytewax: versions.tracked_majors (source: https://pypi.org/pypi/bytewax/json).'
+    source_url: https://pypi.org/pypi/bytewax/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:bytewax: PyPI requires_dist of bytewax@0.21.1: prometheus-client>=0.18 (source: https://pypi.org/pypi/bytewax/json).'
+    source_url: https://pypi.org/pypi/bytewax/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:bytewax: PyPI requires_dist of bytewax@0.21.1: requests>=2.0; extra == "kafka" (source: https://pypi.org/pypi/bytewax/json).'
+    source_url: https://pypi.org/pypi/bytewax/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:confluent-kafka for tech:bytewax: PyPI requires_dist of bytewax@0.21.1: confluent-kafka>=2.0.2; extra == "kafka" (source: https://pypi.org/pypi/bytewax/json).'
     source_url: https://pypi.org/pypi/bytewax/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@adyen/adyen-web", github_repo: "Adyen/adyen-web"}
 links:
   official_site: "https://docs.adyen.com/checkout"
-  documentation: null
+  documentation: https://docs.adyen.com/online-payments
   repository: "https://github.com/Adyen/adyen-web"
   changelog: null
   pricing: null
@@ -67,6 +67,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:preact for tech:adyen-adyen-web: npm registry dependencies of @adyen/adyen-web@6.50.0: 10.29.8 (source: https://registry.npmjs.org/%40adyen%2Fadyen-web).'
     source_url: https://registry.npmjs.org/%40adyen%2Fadyen-web
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:adyen-adyen-web: links.documentation (source: https://github.com/Adyen/adyen-web).'
+    source_url: https://github.com/Adyen/adyen-web
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

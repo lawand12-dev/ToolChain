@@ -41,9 +41,15 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 3.5.19
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2010-07-27"
+    - major: '3'
+      status: current
+      released_at: "2010-05-20"
 fit:
   use_when:
     - {statement: "Java applications wanting explicit SQL with result mapping to objects instead of generated criteria or lazy entity graphs.", evidence_ids: ["ev-002"]}
@@ -68,6 +74,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "MyBatis GitHub repository publishes MyBatis under the Apache License 2.0.", source_url: https://github.com/mybatis/mybatis-3, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official MyBatis documentation covers mapper XML, annotations, dynamic SQL, and result mapping.", source_url: https://mybatis.org/mybatis-3/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:mybatis: versions.tracked_majors, versions.latest_stable (source: https://search.maven.org/solrsearch/select?q=g:org.mybatis+AND+a:mybatis&core=gav&rows=200&wt=json).'
+    source_url: https://search.maven.org/solrsearch/select?q=g:org.mybatis+AND+a:mybatis&core=gav&rows=200&wt=json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "MyBatis Spring integration and generator behaviour per major version were not verified in this record."

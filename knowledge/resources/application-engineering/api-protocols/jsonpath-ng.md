@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "jsonpath-ng", github_repo: "jsonpath-ng/jsonpath-ng"}
 links:
   official_site: "https://jsonpath-ng.readthedocs.io/en/latest/"
-  documentation: null
+  documentation: https://jsonpath-ng.readthedocs.io/
   repository: "https://github.com/jsonpath-ng/jsonpath-ng"
   changelog: null
   pricing: null

@@ -17,7 +17,7 @@ external_ids:
   github_repo: "IDEA-Research/GroundingDINO"
 links:
   official_site: null
-  documentation: null
+  documentation: https://arxiv.org/abs/2303.05499
   repository: "https://github.com/IDEA-Research/GroundingDINO"
   changelog: "https://github.com/IDEA-Research/GroundingDINO/releases"
   pricing: null
@@ -68,6 +68,12 @@ evidence:
   - {"id": "ev-001", "claim": "The IDEA-Research/GroundingDINO repository is Apache-2.0 licensed and presents open-set detection.", "source_url": "https://github.com/IDEA-Research/GroundingDINO", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Grounding DINO README documents installation, checkpoints, and text-prompted inference demos.", "source_url": "https://github.com/IDEA-Research/GroundingDINO#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms IDEA-Research/GroundingDINO latest stable version 0.1.0-alpha2 (accessed 2026-12-12).","source_url":"https://github.com/IDEA-Research/GroundingDINO/releases/tag/v0.1.0-alpha2","source_tier":"tier2_registry_advisory","version_scope":"0.1.0-alpha2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:grounding-dino: links.documentation (source: https://github.com/IDEA-Research/GroundingDINO).'
+    source_url: https://github.com/IDEA-Research/GroundingDINO
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Checkpoint variants (Swin-T/Swin-B) and matching config files must be pinned together; scores need per-prompt thresholds."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

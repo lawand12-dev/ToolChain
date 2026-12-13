@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "setuptools-scm", github_repo: "pypa/setuptools-scm"}
 links:
   official_site: "https://setuptools-scm.readthedocs.io/"
-  documentation: null
+  documentation: https://setuptools-scm.readthedocs.io/en/latest/
   repository: "https://github.com/pypa/setuptools-scm"
   changelog: null
   pricing: null

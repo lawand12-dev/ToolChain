@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@anthropic-ai/sdk", github_repo: "anthropics/anthropic-sdk-typescript"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.npmjs.com/package/@anthropic-ai/sdk
   repository: "https://github.com/anthropics/anthropic-sdk-typescript"
   changelog: null
   pricing: null
@@ -60,6 +60,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:anthropic-ai-sdk: npm registry dependencies of @anthropic-ai/sdk@1.20.0: ^1.4.1 (source: https://registry.npmjs.org/%40anthropic-ai%2Fsdk).'
     source_url: https://registry.npmjs.org/%40anthropic-ai%2Fsdk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:anthropic-ai-sdk: links.documentation (source: https://github.com/anthropics/anthropic-sdk-typescript).'
+    source_url: https://github.com/anthropics/anthropic-sdk-typescript
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

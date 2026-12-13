@@ -110,6 +110,86 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:ansi-styles
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:cli-spinners
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:cliui
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:dotenv-expand
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:ejs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:escape-string-regexp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:figures
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:ignore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:log-symbols
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:minimist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:ora
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:picocolors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:smol-toml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:string-width
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:strip-ansi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:supports-color
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -161,6 +241,126 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:ansi-styles for tech:nx: npm registry dependencies of nx@24.1.1: ansi-styles 4.3.0 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:nx: npm registry dependencies of nx@24.1.1: chalk 4.1.2 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:cli-spinners for tech:nx: npm registry dependencies of nx@24.1.1: cli-spinners 2.6.1 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:cliui for tech:nx: npm registry dependencies of nx@24.1.1: cliui 8.0.1 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:dotenv for tech:nx: npm registry dependencies of nx@24.1.1: dotenv 16.4.7 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:dotenv-expand for tech:nx: npm registry dependencies of nx@24.1.1: dotenv-expand 12.0.3 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:ejs for tech:nx: npm registry dependencies of nx@24.1.1: ejs 5.0.1 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:escape-string-regexp for tech:nx: npm registry dependencies of nx@24.1.1: escape-string-regexp 1.0.5 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:figures for tech:nx: npm registry dependencies of nx@24.1.1: figures 3.2.0 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:nx: npm registry dependencies of nx@24.1.1: ignore 7.0.12 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:log-symbols for tech:nx: npm registry dependencies of nx@24.1.1: log-symbols 4.1.0 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:nx: npm registry dependencies of nx@24.1.1: minimatch 11.0.8 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:nx: npm registry dependencies of nx@24.1.1: minimist 1.2.8 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:ora for tech:nx: npm registry dependencies of nx@24.1.1: ora 5.4.1 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:picocolors for tech:nx: npm registry dependencies of nx@24.1.1: picocolors 1.1.1 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:nx: npm registry dependencies of nx@24.1.1: semver 7.8.6 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:smol-toml for tech:nx: npm registry dependencies of nx@24.1.1: smol-toml 1.9.0 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:string-width for tech:nx: npm registry dependencies of nx@24.1.1: string-width 4.2.3 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:strip-ansi for tech:nx: npm registry dependencies of nx@24.1.1: strip-ansi 6.0.1 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:nx: npm registry dependencies of nx@24.1.1: supports-color 7.2.0 (source: https://registry.npmjs.org/nx).'
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact self-hosted Nx Cloud enterprise licensing terms vary by contract and must be verified with the vendor.
 spec:

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "syncpack", github_repo: "JamieMason/syncpack"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://syncpack.dev/
   repository: "https://github.com/JamieMason/syncpack"
   changelog: null
   pricing: null

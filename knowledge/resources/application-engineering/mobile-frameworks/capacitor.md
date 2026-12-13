@@ -52,6 +52,10 @@ relationships:
   - {target_id: "tech:typescript", relation: "works_with", conditions: "Capacitor configuration and plugins use a TypeScript API surface.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:react-native", relation: "alternative_to", conditions: "Capacitor wraps a web app/WebView; React Native renders native components from JavaScript/TypeScript.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:expo", relation: "alternative_to", conditions: "Capacitor packages existing web builds for native shells; Expo provides a React Native runtime and managed tooling.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -70,17 +74,23 @@ evidence:
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
   - id: ev-003
-    claim: "npm registry confirms @capacitor/core latest stable version 9.2.0 (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/@capacitor%2fcore
-    source_tier: tier2_registry_advisory
+    claim: "Official ionic-team/capacitor releases page lists \"9.2.0 Latest\" and core/package.json at tag 9.2.0 declares \"@capacitor/core\" version \"9.2.0\"."
+    source_url: https://github.com/ionic-team/capacitor/blob/9.2.0/core/package.json
+    source_tier: tier1_official_primary
     version_scope: "9.2.0"
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-004
-    claim: "Tracked majors (9) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40capacitor%2Fcore
-    source_tier: tier2_registry_advisory
+    claim: "Official ionic-team/capacitor releases page lists 9.0.0 released 30 Nov 2026 (scraped 2026-12-13), confirming tracked major 9 released_at 2026-11-30."
+    source_url: https://github.com/ionic-team/capacitor/releases
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
+  - id: ev-005
+    claim: "@capacitor/core@9.2.0 (official ionic-team/capacitor core/package.json at tag 9.2.0) declares \"tslib\": \"^2.1.0\"."
+    source_url: https://github.com/ionic-team/capacitor/blob/9.2.0/core/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Exact latest Capacitor major/patch was not verified in this revision; check official Capacitor releases."]
 spec:
   domain: "cross_platform_mobile"

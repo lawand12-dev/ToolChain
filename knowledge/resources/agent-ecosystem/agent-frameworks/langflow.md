@@ -75,6 +75,18 @@ relationships:
     conditions: "Langflow is a visual Python framework for building agents and flows, while Dify is an agent platform with a visual workflow studio and RAG pipelines."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: tech:oauthlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:clickhouse-connect
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:sentence-transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -108,6 +120,24 @@ evidence:
     observed_at: "2026-12-12"
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:langflow: versions.tracked_majors (source: https://pypi.org/pypi/langflow/json).'
+    source_url: https://pypi.org/pypi/langflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:oauthlib for tech:langflow: PyPI requires_dist of langflow@1.14.0: oauthlib<5.0.0,>=4.0.1 (source: https://pypi.org/pypi/langflow/json).'
+    source_url: https://pypi.org/pypi/langflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:clickhouse-connect for tech:langflow: PyPI requires_dist of langflow@1.14.0: clickhouse-connect==0.7.19; extra == "clickhouse-connect" (source: https://pypi.org/pypi/langflow/json).'
+    source_url: https://pypi.org/pypi/langflow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:sentence-transformers for tech:langflow: PyPI requires_dist of langflow@1.14.0: sentence-transformers>=2.3.1; extra == "local" (source: https://pypi.org/pypi/langflow/json).'
     source_url: https://pypi.org/pypi/langflow/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -91,6 +91,22 @@ relationships:
     conditions: "Both drive browsers programmatically; Puppeteer is Node/CDP-first for Chromium, Selenium is multi-language W3C WebDriver."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:trio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:websocket-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:ws
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -122,6 +138,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:trio for tech:selenium: PyPI requires_dist of selenium@4.55.0: trio<1.0,>=0.31.0 (source: https://pypi.org/pypi/selenium/json).'
+    source_url: https://pypi.org/pypi/selenium/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:selenium: PyPI requires_dist of selenium@4.55.0: urllib3[socks]<3.0,>=2.6.3 (source: https://pypi.org/pypi/selenium/json).'
+    source_url: https://pypi.org/pypi/selenium/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:websocket-client for tech:selenium: PyPI requires_dist of selenium@4.55.0: websocket-client<2.0,>=1.8.0 (source: https://pypi.org/pypi/selenium/json).'
+    source_url: https://pypi.org/pypi/selenium/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:ws for tech:selenium: npm registry dependencies of selenium-webdriver@4.55.0: ws ^8.23.1 (source: https://registry.npmjs.org/selenium-webdriver).'
+    source_url: https://registry.npmjs.org/selenium-webdriver
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact Selenium Manager driver resolution behavior for pinned browser versions in air-gapped CI should be verified in the 4.55.0 release notes when pre-provisioning drivers."
 spec:

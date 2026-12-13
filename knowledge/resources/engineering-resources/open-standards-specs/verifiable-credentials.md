@@ -17,7 +17,7 @@ external_ids:
   github_repo: "w3c/vc-data-model"
 links:
   official_site: "https://www.w3.org/TR/vc-data-model-2.0/"
-  documentation: null
+  documentation: https://w3c.github.io/vc-data-model/
   repository: "https://github.com/w3c/vc-data-model"
   changelog: null
 license:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The W3C Verifiable Credentials Data Model v2.0 Recommendation (15 May 2025) specifies an extensible credential data model, securing mechanisms, and an issuer-holder-verifier ecosystem.", source_url: "https://www.w3.org/TR/vc-data-model-2.0/", source_tier: "tier1_official_primary", version_scope: "Verifiable Credentials Data Model v2.0", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The w3c/vc-data-model repository is the W3C Verifiable Credentials v2.0 specification source, linked from the Recommendation feedback/commit history.", source_url: "https://github.com/w3c/vc-data-model", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to resource:verifiable-credentials: links.documentation (source: https://github.com/w3c/vc-data-model).'
+    source_url: https://github.com/w3c/vc-data-model
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow W3C document terms for reproduction."
   - "Securing mechanisms (for example Data Integrity proofs and JOSE/COSE enveloping proofs) are separate specifications; record which profiles and versions your implementation targets, including v1.1 interop needs."

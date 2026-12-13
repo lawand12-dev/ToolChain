@@ -103,6 +103,10 @@ relationships:
     status: verified
     evidence_ids:
       - ev-002
+  - target_id: tech:types-node
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -149,6 +153,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:types-node for tech:electron: npm registry dependencies of electron@45.7.0: @types/node ^24.9.0 (source: https://registry.npmjs.org/electron).'
+    source_url: https://registry.npmjs.org/electron
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Code-signing and notarization costs depend on Apple Developer and Windows EV certificate providers.
 spec:

@@ -21,6 +21,16 @@ pricing:
   summary: "Logto Cloud offers free and paid plans; confirm current Logto pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: '$0/mo: up to 50,000 MAU, 50K tokens, user authentication, machine-to-machine; no credit card required'
+    - name: Pro
+      price_usd_month: 24
+      summary: 'From $24/mo: 50K free tokens then usage-billed, unlimited MAU/applications, custom claims/user impersonation, premium features per comparison table'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom pricing, no fixed monthly price shown: expanded MAU and token limits, unlimited applications, premium support, dedicated solution engineer, SLA, console SSO, custom token claims, tenant members at extra cost'
 platforms: ["cloud", "linux", "browser"]
 languages: ["TypeScript"]
 software_status:
@@ -58,6 +68,12 @@ evidence:
   - {id: "ev-001", claim: "Logto presents Logto Cloud and self-hostable customer identity on logto.io as its official product site.", source_url: "https://logto.io", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Logto documentation covers getting started, authentication flows, organizations/RBAC, and SDK integration.", source_url: "https://docs.logto.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms logto-io/logto license MPL-2.0 (accessed 2026-12-12).","source_url":"https://github.com/logto-io/logto/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:logto: pricing.tiers (source: https://logto.io/pricing).'
+    source_url: https://logto.io/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version was not verified in this revision; check official Logto releases."
   - "Logto Cloud pricing, MAU limits, and the open-core/proprietary feature boundary were not verified in this revision."

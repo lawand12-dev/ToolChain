@@ -62,6 +62,102 @@ relationships:
   - {"target_id": "tech:axolotl", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Axolotl emphasises declarative multi-GPU YAML configs over LLaMA Factory's unified CLI/Web UI.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:unsloth", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Unsloth emphasises single-GPU Triton-accelerated fine-tuning speed.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:trl", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "TRL provides lower-level post-training components rather than a unified app.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:accelerate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:av
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:fire
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:gradio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:omegaconf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:peft
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:sse-starlette
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:tiktoken
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:torchaudio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:trl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:uvicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -74,6 +170,150 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms llamafactory latest stable version 0.9.5 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/llamafactory/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.5","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:llamafactory: versions.tracked_majors (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: accelerate<=1.11.0,>=1.3.0 (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:av for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: av<=16.0.0,>=10.0.0 (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: datasets<=4.0.0,>=2.16.0 (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: fastapi (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:fire for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: fire (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:gradio for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: gradio<=5.50.0,>=4.38.0 (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: matplotlib>=3.7.0 (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: numpy (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: omegaconf (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: packaging (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: pandas (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:peft for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: peft<=0.18.1,>=0.18.0 (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: protobuf (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: pydantic (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: pyyaml (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: safetensors (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: scipy (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:sse-starlette for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: sse-starlette (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: tiktoken (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: torch>=2.4.0 (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:torchaudio for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: torchaudio>=2.4.0 (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: transformers!=4.52.0,!=4.57.0,<=5.6.0,>=4.55.0 (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:trl for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: trl<=0.24.0,>=0.18.0 (source: https://pypi.org/pypi/llamafactory/json).'
+    source_url: https://pypi.org/pypi/llamafactory/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:llamafactory: PyPI requires_dist of llamafactory@0.9.5: uvicorn (source: https://pypi.org/pypi/llamafactory/json).'
     source_url: https://pypi.org/pypi/llamafactory/json
     source_tier: tier2_registry_advisory
     version_scope: null

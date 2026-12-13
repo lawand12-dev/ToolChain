@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-qr-code", github_repo: "rosskhanas/react-qr-code"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://rosskhanas.github.io/react-qr-code/
   repository: "https://github.com/rosskhanas/react-qr-code"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:react-qr-code: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-qr-code).'
     source_url: https://registry.npmjs.org/react-qr-code
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:react-qr-code: links.documentation (source: https://github.com/rosskhanas/react-qr-code).'
+    source_url: https://github.com/rosskhanas/react-qr-code
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

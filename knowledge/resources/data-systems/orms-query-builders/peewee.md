@@ -69,6 +69,34 @@ fit:
 relationships:
   - {target_id: tech:sqlalchemy, relation: alternative_to, status: conditional, conditions: "Both map Python objects to SQL databases; Peewee is a compact model-centric ORM while SQLAlchemy provides Core and ORM layers at larger scale.", evidence_ids: ["ev-002"]}
   - {target_id: tech:sqlite, relation: works_with, status: conditional, conditions: "Peewee commonly runs on embedded SQLite for scripts and small services while also supporting PostgreSQL and MySQL.", evidence_ids: ["ev-002"]}
+  - target_id: tech:pymysql
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:psycopg2-binary
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:psycopg
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:aiosqlite
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:greenlet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:aiomysql
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:asyncpg
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -84,6 +112,48 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms coleifer/peewee latest stable version 4.5.3 (accessed 2026-12-12).","source_url":"https://github.com/coleifer/peewee/releases/tag/4.5.3","source_tier":"tier2_registry_advisory","version_scope":"4.5.3","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:peewee: versions.tracked_majors (source: https://pypi.org/pypi/peewee/json).'
+    source_url: https://pypi.org/pypi/peewee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:pymysql for tech:peewee: PyPI requires_dist of peewee@4.5.3: pymysql; extra == "mysql" (source: https://pypi.org/pypi/peewee/json).'
+    source_url: https://pypi.org/pypi/peewee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:psycopg2-binary for tech:peewee: PyPI requires_dist of peewee@4.5.3: psycopg2-binary; extra == "postgres" (source: https://pypi.org/pypi/peewee/json).'
+    source_url: https://pypi.org/pypi/peewee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:psycopg for tech:peewee: PyPI requires_dist of peewee@4.5.3: psycopg[binary]; extra == "psycopg3" (source: https://pypi.org/pypi/peewee/json).'
+    source_url: https://pypi.org/pypi/peewee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:peewee: PyPI requires_dist of peewee@4.5.3: aiosqlite; extra == "aiosqlite" (source: https://pypi.org/pypi/peewee/json).'
+    source_url: https://pypi.org/pypi/peewee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:greenlet for tech:peewee: PyPI requires_dist of peewee@4.5.3: greenlet; extra == "aiosqlite" (source: https://pypi.org/pypi/peewee/json).'
+    source_url: https://pypi.org/pypi/peewee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:aiomysql for tech:peewee: PyPI requires_dist of peewee@4.5.3: aiomysql; extra == "aiomysql" (source: https://pypi.org/pypi/peewee/json).'
+    source_url: https://pypi.org/pypi/peewee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:asyncpg for tech:peewee: PyPI requires_dist of peewee@4.5.3: asyncpg; extra == "asyncpg" (source: https://pypi.org/pypi/peewee/json).'
     source_url: https://pypi.org/pypi/peewee/json
     source_tier: tier2_registry_advisory
     version_scope: null

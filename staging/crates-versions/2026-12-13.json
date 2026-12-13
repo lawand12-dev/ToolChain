@@ -1,0 +1,515 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "crates.io API (crates.io/api/v1/crates)",
+  "generated_by": "scripts/draft-crates-versions.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 200,
+    "selected": 22,
+    "succeeded": 22,
+    "failed": 0,
+    "drafted": {
+      "versions_tracked_majors": 22,
+      "versions_latest_stable": 0
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 200,
+      "selected": 22,
+      "succeeded": 22,
+      "failed": 0,
+      "drafted": {
+        "versions_tracked_majors": 22,
+        "versions_latest_stable": 0
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:actix-web",
+      "package_name": "actix-web",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/actix-web/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2017-10-23"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2019-06-05"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2019-12-25"
+            },
+            {
+              "major": "3",
+              "status": "unknown",
+              "released_at": "2020-09-11"
+            },
+            {
+              "major": "4",
+              "status": "current",
+              "released_at": "2022-02-25"
+            }
+          ],
+          "evidence_note": "crates.io release history for actix-web: 5 major(s) (0, 1, 2, 3, 4)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:anyhow",
+      "package_name": "anyhow",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/anyhow/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2019-10-05"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2019-10-07"
+            }
+          ],
+          "evidence_note": "crates.io release history for anyhow: 2 major(s) (0, 1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:axum",
+      "package_name": "axum",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/axum/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2021-07-22"
+            }
+          ],
+          "evidence_note": "crates.io release history for axum: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:bevy",
+      "package_name": "bevy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/bevy/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2020-01-18"
+            }
+          ],
+          "evidence_note": "crates.io release history for bevy: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:candle",
+      "package_name": "candle-core",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/candle-core/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2023-08-02"
+            }
+          ],
+          "evidence_note": "crates.io release history for candle-core: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cargo-fuzz",
+      "package_name": "cargo-fuzz",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/cargo-fuzz/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2017-02-21"
+            }
+          ],
+          "evidence_note": "crates.io release history for cargo-fuzz: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cranelift",
+      "package_name": "cranelift-codegen",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/cranelift-codegen/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2018-07-13"
+            }
+          ],
+          "evidence_note": "crates.io release history for cranelift-codegen: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:diesel",
+      "package_name": "diesel",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/diesel/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2015-11-29"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2018-01-02"
+            },
+            {
+              "major": "2",
+              "status": "current",
+              "released_at": "2022-08-29"
+            }
+          ],
+          "evidence_note": "crates.io release history for diesel: 3 major(s) (0, 1, 2)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jujutsu",
+      "package_name": "jj-cli",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/jj-cli/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2023-07-16"
+            }
+          ],
+          "evidence_note": "crates.io release history for jj-cli: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:loco",
+      "package_name": "loco",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/loco/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2024-06-23"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-07-29"
+            }
+          ],
+          "evidence_note": "crates.io release history for loco: 2 major(s) (0, 1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mistral-rs",
+      "package_name": "mistralrs",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/mistralrs/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2026-01-28"
+            }
+          ],
+          "evidence_note": "crates.io release history for mistralrs: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:poem",
+      "package_name": "poem",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/poem/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-08-05"
+            },
+            {
+              "major": "1",
+              "status": "unknown",
+              "released_at": "2021-10-09"
+            },
+            {
+              "major": "2",
+              "status": "unknown",
+              "released_at": "2024-01-06"
+            },
+            {
+              "major": "3",
+              "status": "current",
+              "released_at": "2024-03-30"
+            }
+          ],
+          "evidence_note": "crates.io release history for poem: 4 major(s) (0, 1, 2, 3)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rig",
+      "package_name": "rig-core",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/rig-core/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2024-05-29"
+            }
+          ],
+          "evidence_note": "crates.io release history for rig-core: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rocket",
+      "package_name": "rocket",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/rocket/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2016-12-23"
+            }
+          ],
+          "evidence_note": "crates.io release history for rocket: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:salvo",
+      "package_name": "salvo",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/salvo/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2020-02-04"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2026-09-24"
+            }
+          ],
+          "evidence_note": "crates.io release history for salvo: 2 major(s) (0, 1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:serde",
+      "package_name": "serde",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/serde/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "unknown",
+              "released_at": "2014-12-05"
+            },
+            {
+              "major": "1",
+              "status": "current",
+              "released_at": "2017-04-20"
+            }
+          ],
+          "evidence_note": "crates.io release history for serde: 2 major(s) (0, 1)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sqlx",
+      "package_name": "sqlx",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/sqlx/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2019-06-06"
+            }
+          ],
+          "evidence_note": "crates.io release history for sqlx: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tantivy",
+      "package_name": "tantivy",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/tantivy/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2016-08-11"
+            }
+          ],
+          "evidence_note": "crates.io release history for tantivy: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tide",
+      "package_name": "tide",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/tide/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2018-08-10"
+            }
+          ],
+          "evidence_note": "crates.io release history for tide: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tracing",
+      "package_name": "tracing",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/tracing/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2017-11-27"
+            }
+          ],
+          "evidence_note": "crates.io release history for tracing: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:warp-rs",
+      "package_name": "warp",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/warp/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2018-03-29"
+            }
+          ],
+          "evidence_note": "crates.io release history for warp: 1 major(s) (0)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:wasm-bindgen",
+      "package_name": "wasm-bindgen",
+      "observed_at": "2026-12-13",
+      "source_url": "https://crates.io/api/v1/crates/wasm-bindgen/versions",
+      "fields": {
+        "versions.tracked_majors": {
+          "before": [],
+          "draft_after": [
+            {
+              "major": "0",
+              "status": "current",
+              "released_at": "2018-03-06"
+            }
+          ],
+          "evidence_note": "crates.io release history for wasm-bindgen: 1 major(s) (0)"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

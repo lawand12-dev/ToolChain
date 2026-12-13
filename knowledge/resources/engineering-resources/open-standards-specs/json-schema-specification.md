@@ -50,7 +50,11 @@ fit:
     - {statement: "Your data is not JSON; use the native validation of your format instead of translating through JSON Schema.", evidence_ids: ["ev-001"]}
   tradeoffs:
     - {statement: "Language-neutral validation vocabulary implemented everywhere, traded against draft/version skew between validators.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: tech:ajv
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -60,6 +64,12 @@ evidence:
   - {id: "ev-002", claim: "The official JSON Schema specification page describes JSON Schema as a vocabulary for validating JSON document structure.", source_url: "https://json-schema.org/specification", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/json-schema-org/json-schema-spec/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 2020-12 confirmed via Official JSON Schema specification page: 'The current version is 2020-12' (previous version 2019-09). (accessed 2026-12-12).", "source_url": "https://json-schema.org/specification", "source_tier": "tier1_official_primary", "version_scope": "2020-12", "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:ajv for resource:json-schema-specification: Official JSON Schema Tools page lists ajv under its validator tooling table: section ''JSON Schema Tooling > Validator'', row ''| ajv | JavaScript | ... | MIT |'' -…'
+    source_url: https://json-schema.org/tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact licence expression of the specification repository was not verified for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable spec version/draft number was not pinned for this record; declare the $schema draft your validators implement."

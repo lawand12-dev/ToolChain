@@ -59,6 +59,58 @@ fit:
     - {"statement": "Free local synthesis trades against naturalness ceilings, GPL obligations, and per-voice licence/model management.", "evidence_ids": ["ev-001"]}
 relationships:
   - {"target_id": "tech:elevenlabs", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Offline self-hosted TTS instead of ElevenLabs' hosted speech API.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:onnx-runtime
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:lightning
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:onnx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:cython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:librosa
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:build
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:flask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -71,6 +123,84 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms piper-tts latest stable version 1.9.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/piper-tts/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/piper-tts/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/piper-tts/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:piper: PyPI requires_dist of piper-tts@1.9.1: onnxruntime<2,>=1 (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:piper: PyPI requires_dist of piper-tts@1.9.1: torch<3,>=2.5; extra == "train" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:lightning for tech:piper: PyPI requires_dist of piper-tts@1.9.1: lightning<3,>=2; extra == "train" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:piper: PyPI requires_dist of piper-tts@1.9.1: onnx<2,>=1; extra == "train" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:cython for tech:piper: PyPI requires_dist of piper-tts@1.9.1: cython<4,>=3; extra == "train" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:librosa for tech:piper: PyPI requires_dist of piper-tts@1.9.1: librosa<1; extra == "train" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:piper: PyPI requires_dist of piper-tts@1.9.1: mypy==1.14.0; extra == "dev" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:piper: PyPI requires_dist of piper-tts@1.9.1: pytest==8.3.4; extra == "dev" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:build for tech:piper: PyPI requires_dist of piper-tts@1.9.1: build==1.2.2; extra == "dev" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:flask for tech:piper: PyPI requires_dist of piper-tts@1.9.1: flask<4,>=3; extra == "http" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:piper: PyPI requires_dist of piper-tts@1.9.1: transformers<6,>=4; extra == "zh" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:piper: PyPI requires_dist of piper-tts@1.9.1: pandas<3,>=2; extra == "th" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:piper: PyPI requires_dist of piper-tts@1.9.1: requests<3,>=2; extra == "th" (source: https://pypi.org/pypi/piper-tts/json).'
+    source_url: https://pypi.org/pypi/piper-tts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Maintained lineage (original piper vs piper1-gpl) and voice licensing vary; confirm the exact build and voice you pin."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

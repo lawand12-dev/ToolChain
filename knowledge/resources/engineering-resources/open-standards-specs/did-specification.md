@@ -17,7 +17,7 @@ external_ids:
   github_repo: "w3c/did-core"
 links:
   official_site: "https://www.w3.org/TR/did-core/"
-  documentation: null
+  documentation: https://www.w3.org/TR/did/upcoming
   repository: "https://github.com/w3c/did-core"
   changelog: null
 license:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The W3C Decentralized Identifiers (DIDs) v1.0 Recommendation (19 July 2022) specifies DID syntax, a common data model, core properties, representations, operations, and resolution.", source_url: "https://www.w3.org/TR/did-core/", source_tier: "tier1_official_primary", version_scope: "Decentralized Identifiers (DIDs) v1.0", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The w3c/did-core repository is the W3C specification source for Decentralized Identifier Specification v1.0, linked from the Recommendation feedback/commit history.", source_url: "https://github.com/w3c/did-core", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to resource:did-specification: links.documentation (source: https://github.com/w3c/did).'
+    source_url: https://github.com/w3c/did
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow W3C document terms for reproduction/permissive document licence."
   - "Concrete DID methods are separate specifications evolving outside this core document; record the exact method specification and version your implementation targets."

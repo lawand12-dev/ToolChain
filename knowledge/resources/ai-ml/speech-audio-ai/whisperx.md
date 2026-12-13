@@ -61,6 +61,46 @@ fit:
 relationships:
   - {"target_id": "tech:faster-whisper", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "WhisperX runs its batched transcription on faster-whisper models.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:deepgram", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Self-hosted diarised transcription instead of Deepgram's hosted speech API.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:ctranslate2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:nltk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:omegaconf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:torchaudio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -72,6 +112,66 @@ evidence:
   - {"id": "ev-002", "claim": "The WhisperX README documents load_model/transcribe plus alignment and speaker-assignment workflows.", "source_url": "https://github.com/m-bain/whisperx#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms whisperx latest stable version 3.8.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/whisperx/json","source_tier":"tier2_registry_advisory","version_scope":"3.8.6","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/whisperx/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:ctranslate2 for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: ctranslate2>=4.5.0 (source: https://pypi.org/pypi/whisperx/json).'
+    source_url: https://pypi.org/pypi/whisperx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: nltk>=3.9.1 (source: https://pypi.org/pypi/whisperx/json).'
+    source_url: https://pypi.org/pypi/whisperx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: numpy>=2.1.0 (source: https://pypi.org/pypi/whisperx/json).'
+    source_url: https://pypi.org/pypi/whisperx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: omegaconf>=2.3.0 (source: https://pypi.org/pypi/whisperx/json).'
+    source_url: https://pypi.org/pypi/whisperx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: pandas>=2.2.3 (source: https://pypi.org/pypi/whisperx/json).'
+    source_url: https://pypi.org/pypi/whisperx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: huggingface-hub<1.0.0 (source: https://pypi.org/pypi/whisperx/json).'
+    source_url: https://pypi.org/pypi/whisperx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: torch~=2.8.0 (source: https://pypi.org/pypi/whisperx/json).'
+    source_url: https://pypi.org/pypi/whisperx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:torchaudio for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: torchaudio~=2.8.0 (source: https://pypi.org/pypi/whisperx/json).'
+    source_url: https://pypi.org/pypi/whisperx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: transformers>=4.48.0 (source: https://pypi.org/pypi/whisperx/json).'
+    source_url: https://pypi.org/pypi/whisperx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: pytest; extra == "dev" (source: https://pypi.org/pypi/whisperx/json).'
+    source_url: https://pypi.org/pypi/whisperx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Alignment languages, diarisation models, and batch-size behaviour vary by release; pin whisperx and the HF diarisation model together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

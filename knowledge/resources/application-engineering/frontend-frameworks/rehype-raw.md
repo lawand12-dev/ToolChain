@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "rehype-raw", github_repo: "rehypejs/rehype-raw"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://unifiedjs.com
   repository: "https://github.com/rehypejs/rehype-raw"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:rehype-raw: maintainer.name, maintainer.type (source: https://registry.npmjs.org/rehype-raw).'
     source_url: https://registry.npmjs.org/rehype-raw
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:rehype-raw: links.documentation (source: https://github.com/rehypejs/rehype-raw).'
+    source_url: https://github.com/rehypejs/rehype-raw
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

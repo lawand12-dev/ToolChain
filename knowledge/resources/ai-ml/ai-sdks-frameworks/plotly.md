@@ -37,7 +37,83 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:narwhals
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:build
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:geopandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:polars
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pytz
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:statsmodels
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:xarray
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists plotly version 7.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/plotly/json", "source_tier": "tier2_registry_advisory", "version_scope": "7.2.0", "observed_at": "2026-12-12"}
@@ -52,6 +128,120 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:plotly: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/plotly/plotly.py).'
     source_url: https://github.com/plotly/plotly.py
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:narwhals for tech:plotly: PyPI requires_dist of plotly@7.2.0: narwhals>=1.15.1 (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:plotly: PyPI requires_dist of plotly@7.2.0: packaging (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:build for tech:plotly: PyPI requires_dist of plotly@7.2.0: build; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:geopandas for tech:plotly: PyPI requires_dist of plotly@7.2.0: geopandas; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:plotly: PyPI requires_dist of plotly@7.2.0: numpy>=1.22; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:plotly: PyPI requires_dist of plotly@7.2.0: orjson; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:plotly: PyPI requires_dist of plotly@7.2.0: pandas; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:plotly: PyPI requires_dist of plotly@7.2.0: pillow; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:polars for tech:plotly: PyPI requires_dist of plotly@7.2.0: polars[timezone]; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:plotly: PyPI requires_dist of plotly@7.2.0: pyarrow; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:plotly: PyPI requires_dist of plotly@7.2.0: pytest; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:plotly: PyPI requires_dist of plotly@7.2.0: pytz; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:plotly: PyPI requires_dist of plotly@7.2.0: requests; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:plotly: PyPI requires_dist of plotly@7.2.0: ruff==0.11.12; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:plotly: PyPI requires_dist of plotly@7.2.0: scipy; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:statsmodels for tech:plotly: PyPI requires_dist of plotly@7.2.0: statsmodels; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:plotly: PyPI requires_dist of plotly@7.2.0: xarray; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:plotly: PyPI requires_dist of plotly@7.2.0: matplotlib; extra == "dev-matplotlib" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:plotly: PyPI requires_dist of plotly@7.2.0: setuptools<82; extra == "dev-pandas1" (source: https://pypi.org/pypi/plotly/json).'
+    source_url: https://pypi.org/pypi/plotly/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

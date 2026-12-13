@@ -405,10 +405,15 @@ const EMPTY_FLOW_TOKEN = `(null|~|""|''|"unknown"|'unknown'|unknown)`;
  * not found exactly once (caller reports unsupported).
  */
 function flowScalarReplacement(line: string, key: string, rawValue: string): string | null {
-  const pattern = new RegExp(`(^|[,{]\\s*${key}\\s*:\\s*)${EMPTY_FLOW_TOKEN}(\\s*(?=[,}]))`, "g");
+  const pattern = new RegExp(
+    `(^|[,{]\\s*["']?${key}["']?\\s*:\\s*)${EMPTY_FLOW_TOKEN}(\\s*(?=[,}]))`,
+    "g",
+  );
   const matches = line.match(pattern);
   if (matches?.length !== 1) return null;
-  const single = new RegExp(`(^|[,{]\\s*${key}\\s*:\\s*)${EMPTY_FLOW_TOKEN}(\\s*(?=[,}]))`);
+  const single = new RegExp(
+    `(^|[,{]\\s*["']?${key}["']?\\s*:\\s*)${EMPTY_FLOW_TOKEN}(\\s*(?=[,}]))`,
+  );
   return line.replace(single, (_m, prefix: string) => `${prefix}${JSON.stringify(rawValue)}`);
 }
 
@@ -522,14 +527,26 @@ function setSequenceField(
   if (topRest.startsWith("{")) {
     if (!flowText) return fail(`"${parentKey}.${childKey}" flow items could not be built`);
     const line = lines[topIdx] ?? "";
-    const pattern = new RegExp(`(^|[,{]\\s*${childKey}\\s*:\\s*)\\[\\]`, "g");
+    const pattern = new RegExp(`(^|[,{]\\s*["']?${childKey}["']?\\s*:\\s*)\\[\\]`, "g");
     const matches = line.match(pattern);
-    if (matches?.length !== 1) {
-      return fail(`"${parentKey}.${childKey}" flow value is not a single []`);
+    if (matches?.length === 1) {
+      const single = new RegExp(`(^|[,{]\\s*["']?${childKey}["']?\\s*:\\s*)\\[\\]`);
+      lines[topIdx] = line.replace(single, (_m, prefix: string) => `${prefix}${flowText}`);
+      return ok;
     }
-    const single = new RegExp(`(^|[,{]\\s*${childKey}\\s*:\\s*)\\[\\]`);
-    lines[topIdx] = line.replace(single, (_m, prefix: string) => `${prefix}${flowText}`);
-    return ok;
+    // No existing `childKey: []` — insert the key into the flow map when it
+    // is absent entirely (e.g. `pricing: {"model": ...}` with no tiers key).
+    const keyPresent = new RegExp(`["']?${childKey}["']?\\s*:`).test(line);
+    const closeIdx = line.lastIndexOf("}");
+    if (!keyPresent && closeIdx > 0 && line.slice(closeIdx + 1).trim() === "") {
+      const inner = line.slice(0, closeIdx).trimEnd();
+      const quote = line.includes('"') ? '"' : "";
+      const comma = inner.endsWith("{") ? "" : ", ";
+      const renderedKey = quote ? `"${childKey}"` : childKey;
+      lines[topIdx] = `${inner}${comma}${renderedKey}: ${flowText}}`;
+      return ok;
+    }
+    return fail(`"${parentKey}.${childKey}" flow value is not a single []`);
   }
   if (topRest !== "") {
     return fail(`parent "${parentKey}" is inline (flow/null), expected a block`);

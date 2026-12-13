@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pytokens", github_repo: "tusharsadhwani/pytokens"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://pypi.org/p/pytokens
   repository: "https://github.com/tusharsadhwani/pytokens"
   changelog: null
   pricing: null

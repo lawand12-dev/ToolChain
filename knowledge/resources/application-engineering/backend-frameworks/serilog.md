@@ -46,7 +46,22 @@ versions:
   scheme: "semver"
   latest_stable: "4.4.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: null
+    - major: '1'
+      status: unknown
+      released_at: null
+    - major: '2'
+      status: unknown
+      released_at: null
+    - major: '3'
+      status: unknown
+      released_at: null
+    - major: '4'
+      status: current
+      released_at: null
 fit:
   use_when:
     - {statement: "A .NET service needs structured, levelled logging with scopes/context enrichment and sinks beyond the console.", evidence_ids: ["ev-002"]}
@@ -72,6 +87,12 @@ evidence:
   - {id: "ev-001", claim: "The serilog/serilog repository publishes Serilog under the Apache License 2.0.", source_url: "https://github.com/serilog/serilog", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Serilog site and repository describe structured logging, enrichment, and sink packages via NuGet.", source_url: "https://serilog.net/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 4.4.2 confirmed via NuGet Serilog package versions: highest stable (non-prerelease) version is 4.4.2; the only later entries are 4.4.3-dev-* prerelease builds (flat-container index). (accessed 2026-12-12).", "source_url": "https://www.nuget.org/packages/Serilog", "source_tier": "tier1_official_primary", "version_scope": "4.4.2", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:serilog: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/serilog/index.json).'
+    source_url: https://api.nuget.org/v3-flatcontainer/serilog/index.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Serilog version was not verified in this revision; versions.latest_stable is intentionally null."
   - "Individual sink package maintenance and versions were not verified in this record; vet each sink before production use."

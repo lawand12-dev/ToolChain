@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pexpect
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:wheel
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists argcomplete version 3.9.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/argcomplete/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.9.1", "observed_at": "2026-12-12"}
@@ -46,6 +66,36 @@ evidence:
   - {"id":"ev-004","claim":"PyPI registry confirms argcomplete module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/argcomplete/json","source_tier":"tier2_registry_advisory","version_scope":"3.9.1","observed_at":"2026-12-12"}
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:argcomplete: maintainer.name, maintainer.type (source: https://pypi.org/pypi/argcomplete/json).'
+    source_url: https://pypi.org/pypi/argcomplete/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:argcomplete: PyPI requires_dist of argcomplete@3.9.1: coverage; extra == "test" (source: https://pypi.org/pypi/argcomplete/json).'
+    source_url: https://pypi.org/pypi/argcomplete/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:argcomplete: PyPI requires_dist of argcomplete@3.9.1: mypy; extra == "test" (source: https://pypi.org/pypi/argcomplete/json).'
+    source_url: https://pypi.org/pypi/argcomplete/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pexpect for tech:argcomplete: PyPI requires_dist of argcomplete@3.9.1: pexpect; extra == "test" (source: https://pypi.org/pypi/argcomplete/json).'
+    source_url: https://pypi.org/pypi/argcomplete/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:argcomplete: PyPI requires_dist of argcomplete@3.9.1: ruff; extra == "test" (source: https://pypi.org/pypi/argcomplete/json).'
+    source_url: https://pypi.org/pypi/argcomplete/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:argcomplete: PyPI requires_dist of argcomplete@3.9.1: wheel; extra == "test" (source: https://pypi.org/pypi/argcomplete/json).'
     source_url: https://pypi.org/pypi/argcomplete/json
     source_tier: tier2_registry_advisory
     version_scope: null

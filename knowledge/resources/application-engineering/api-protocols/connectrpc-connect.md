@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@connectrpc/connect", github_repo: "connectrpc/connect-es"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://connectrpc.com
   repository: "https://github.com/connectrpc/connect-es"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:connectrpc-connect: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40connectrpc%2Fconnect).'
     source_url: https://registry.npmjs.org/%40connectrpc%2Fconnect
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:connectrpc-connect: links.documentation (source: https://github.com/connectrpc/connect-es).'
+    source_url: https://github.com/connectrpc/connect-es
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

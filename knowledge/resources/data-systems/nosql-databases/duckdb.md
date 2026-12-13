@@ -126,6 +126,26 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-003"
+  - target_id: tech:ipython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:fsspec
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -161,6 +181,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:duckdb: PyPI requires_dist of duckdb@2.0.1: ipython; extra == "all" (source: https://pypi.org/pypi/duckdb/json).'
+    source_url: https://pypi.org/pypi/duckdb/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:duckdb: PyPI requires_dist of duckdb@2.0.1: fsspec; extra == "all" (source: https://pypi.org/pypi/duckdb/json).'
+    source_url: https://pypi.org/pypi/duckdb/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:duckdb: PyPI requires_dist of duckdb@2.0.1: numpy; extra == "all" (source: https://pypi.org/pypi/duckdb/json).'
+    source_url: https://pypi.org/pypi/duckdb/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:duckdb: PyPI requires_dist of duckdb@2.0.1: pandas; extra == "all" (source: https://pypi.org/pypi/duckdb/json).'
+    source_url: https://pypi.org/pypi/duckdb/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:duckdb: PyPI requires_dist of duckdb@2.0.1: pyarrow; extra == "all" (source: https://pypi.org/pypi/duckdb/json).'
+    source_url: https://pypi.org/pypi/duckdb/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Storage file compatibility across future 2.x minor versions should be verified against DuckDB release notes before upgrading shared persistent files."
 spec:

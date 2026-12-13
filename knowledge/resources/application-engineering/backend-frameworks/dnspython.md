@@ -37,7 +37,43 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:hypercorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:h2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:trio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists dnspython version 2.9.2 under license ISC (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/dnspython/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.9.2", "observed_at": "2026-12-12"}
@@ -45,6 +81,60 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms dnspython module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/dnspython/json","source_tier":"tier2_registry_advisory","version_scope":"2.9.2","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:dnspython: maintainer.name, maintainer.type (source: https://pypi.org/pypi/dnspython/json).'
+    source_url: https://pypi.org/pypi/dnspython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: coverage>=7.15; extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
+    source_url: https://pypi.org/pypi/dnspython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:hypercorn for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: hypercorn>=0.18.0; extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
+    source_url: https://pypi.org/pypi/dnspython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: pytest>=9.1; extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
+    source_url: https://pypi.org/pypi/dnspython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: pytest-cov>=7.1; extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
+    source_url: https://pypi.org/pypi/dnspython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: ruff>=0.16.0; extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
+    source_url: https://pypi.org/pypi/dnspython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: sphinx>=9.1.0; python_full_version >= "3.12" and extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
+    source_url: https://pypi.org/pypi/dnspython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: cryptography>=50; extra == "dnssec" (source: https://pypi.org/pypi/dnspython/json).'
+    source_url: https://pypi.org/pypi/dnspython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:h2 for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: h2>=4.4; extra == "doh" (source: https://pypi.org/pypi/dnspython/json).'
+    source_url: https://pypi.org/pypi/dnspython/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:trio for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: trio>=0.34; extra == "trio" (source: https://pypi.org/pypi/dnspython/json).'
     source_url: https://pypi.org/pypi/dnspython/json
     source_tier: tier2_registry_advisory
     version_scope: null

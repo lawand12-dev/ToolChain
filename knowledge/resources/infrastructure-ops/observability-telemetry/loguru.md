@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "loguru", github_repo: "Delgan/loguru"}
 links:
   official_site: "https://loguru.readthedocs.io/en/stable/index.html"
-  documentation: null
+  documentation: https://loguru.readthedocs.io
   repository: "https://github.com/Delgan/loguru"
   changelog: null
   pricing: null
@@ -37,7 +37,35 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:tox
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:build
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists loguru version 0.8.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/loguru/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.8.0", "observed_at": "2026-12-12"}
@@ -52,6 +80,48 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:loguru: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Delgan/loguru).'
     source_url: https://github.com/Delgan/loguru
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:loguru: PyPI requires_dist of loguru@0.8.0: colorama>=0.3.4; sys_platform == "win32" (source: https://pypi.org/pypi/loguru/json).'
+    source_url: https://pypi.org/pypi/loguru/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tox for tech:loguru: PyPI requires_dist of loguru@0.8.0: tox==3.27.1; extra == "dev" and python_version < "3.8" (source: https://pypi.org/pypi/loguru/json).'
+    source_url: https://pypi.org/pypi/loguru/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:loguru: PyPI requires_dist of loguru@0.8.0: pytest==6.1.2; extra == "dev" and python_version < "3.8" (source: https://pypi.org/pypi/loguru/json).'
+    source_url: https://pypi.org/pypi/loguru/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:loguru: PyPI requires_dist of loguru@0.8.0: pytest-cov==2.12.1; extra == "dev" and python_version < "3.8" (source: https://pypi.org/pypi/loguru/json).'
+    source_url: https://pypi.org/pypi/loguru/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:loguru: PyPI requires_dist of loguru@0.8.0: mypy==v0.910; extra == "dev" and python_version < "3.6" (source: https://pypi.org/pypi/loguru/json).'
+    source_url: https://pypi.org/pypi/loguru/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:loguru: PyPI requires_dist of loguru@0.8.0: Sphinx==8.2.1; extra == "dev" and python_version >= "3.11" (source: https://pypi.org/pypi/loguru/json).'
+    source_url: https://pypi.org/pypi/loguru/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:build for tech:loguru: PyPI requires_dist of loguru@0.8.0: build==1.6.1; extra == "dev" and python_version >= "3.11" (source: https://pypi.org/pypi/loguru/json).'
+    source_url: https://pypi.org/pypi/loguru/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

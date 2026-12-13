@@ -33,9 +33,15 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.20.6
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-04-23"
+    - major: '1'
+      status: current
+      released_at: "2015-08-15"
 fit:
   use_when:
     - {statement: "You build Elixir HTTP handling with Phoenix or a custom Plug pipeline and need the standard Plug.Conn interface and adapters.", evidence_ids: ["ev-002"]}
@@ -57,6 +63,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Plug is distributed under the Apache-2.0 License in the elixir-plug/plug repository on GitHub.", source_url: "https://github.com/elixir-plug/plug", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Plug documentation on HexDocs covers Plug.Conn, adapters, parsers, sessions, and writing custom plugs.", source_url: "https://hexdocs.pm/plug/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:plug: versions.tracked_majors, versions.latest_stable (source: https://hex.pm/api/packages/plug).'
+    source_url: https://hex.pm/api/packages/plug
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Plug version was not verified in this revision; check the official Plug releases on Hex/GitHub."
   - "Exact recommended web-server adapter pairing (Bandit/Cowboy) for the adopted Plug release was not pinned in this revision."

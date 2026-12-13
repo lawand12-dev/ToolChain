@@ -115,6 +115,18 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:langgraph
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:fastmcp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "PyPI"
@@ -148,6 +160,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:langgraph for tech:langchain: PyPI requires_dist of langchain@1.6.0: langgraph<1.4.0,>=1.3.2 (source: https://pypi.org/pypi/langchain/json).'
+    source_url: https://pypi.org/pypi/langchain/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:langchain: PyPI requires_dist of langchain@1.6.0: pydantic>=2.7.4 (source: https://pypi.org/pypi/langchain/json).'
+    source_url: https://pypi.org/pypi/langchain/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:fastmcp for tech:langchain: PyPI requires_dist of langchain@1.6.0: fastmcp>=4.0.11; extra == "mcp" (source: https://pypi.org/pypi/langchain/json).'
+    source_url: https://pypi.org/pypi/langchain/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Integration packages version independently; pin partner packages (e.g. langchain-openai) alongside langchain core."
 spec:

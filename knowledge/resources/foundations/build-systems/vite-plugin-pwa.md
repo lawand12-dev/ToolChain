@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "vite-plugin-pwa", github_repo: "vite-pwa/vite-plugin-pwa"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://vite-pwa-org.netlify.app/
   repository: "https://github.com/vite-pwa/vite-plugin-pwa"
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists vite-plugin-pwa version 2.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/vite-plugin-pwa", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.0", "observed_at": "2026-12-12"}
@@ -45,6 +49,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:vite-plugin-pwa: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/vite-pwa/vite-plugin-pwa).'
     source_url: https://github.com/vite-pwa/vite-plugin-pwa
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:vite-plugin-pwa: npm registry dependencies of vite-plugin-pwa@2.0.0: debug ^4.3.6 (source: https://registry.npmjs.org/vite-plugin-pwa).'
+    source_url: https://registry.npmjs.org/vite-plugin-pwa
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

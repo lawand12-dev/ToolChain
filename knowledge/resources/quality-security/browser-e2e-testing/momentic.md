@@ -15,7 +15,7 @@ maintainer:
   url: "https://momentic.ai"
 links:
   official_site: "https://momentic.ai"
-  documentation: null
+  documentation: https://momentic.ai/docs
   repository: null
   changelog: null
   pricing: "https://momentic.ai/pricing"
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:momentic: links.documentation (source: https://momentic.ai/docs).'
+    source_url: https://momentic.ai/docs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Current per-step and per-minute usage rates should be checked on the official pricing page before budgeting at scale."
   - "Data retention beyond plan defaults and deployment regions are not pinned here."

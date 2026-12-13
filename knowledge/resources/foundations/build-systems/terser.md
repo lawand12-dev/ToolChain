@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:acorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists terser version 5.51.4 under license BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/terser", "source_tier": "tier2_registry_advisory", "version_scope": "5.51.4", "observed_at": "2026-12-12"}
@@ -45,6 +53,18 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:terser: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/terser/terser).'
     source_url: https://github.com/terser/terser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:acorn for tech:terser: npm registry dependencies of terser@5.51.4: acorn ^8.15.0 (source: https://registry.npmjs.org/terser).'
+    source_url: https://registry.npmjs.org/terser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:terser: npm registry dependencies of terser@5.51.4: commander ^2.20.0 (source: https://registry.npmjs.org/terser).'
+    source_url: https://registry.npmjs.org/terser
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

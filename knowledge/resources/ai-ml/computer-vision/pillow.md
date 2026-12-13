@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "pillow", github_repo: "python-pillow/Pillow"}
 links:
   official_site: "https://pillow.readthedocs.io"
-  documentation: null
+  documentation: https://python-pillow.org
   repository: "https://github.com/python-pillow/Pillow"
   changelog: null
   pricing: null
@@ -37,7 +37,51 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:defusedxml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pillow version 13.0.0 under license MIT-CMU (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pillow/json", "source_tier": "tier2_registry_advisory", "version_scope": "13.0.0", "observed_at": "2026-12-12"}
@@ -52,6 +96,72 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:pillow: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-pillow/Pillow).'
     source_url: https://github.com/python-pillow/Pillow
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:pillow: PyPI requires_dist of pillow@13.0.0: sphinx>=8.2; extra == "docs" (source: https://pypi.org/pypi/pillow/json).'
+    source_url: https://pypi.org/pypi/pillow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:pillow: PyPI requires_dist of pillow@13.0.0: pyarrow; extra == "test-arrow" (source: https://pypi.org/pypi/pillow/json).'
+    source_url: https://pypi.org/pypi/pillow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:pillow: PyPI requires_dist of pillow@13.0.0: coverage>=7.4.2; extra == "tests" (source: https://pypi.org/pypi/pillow/json).'
+    source_url: https://pypi.org/pypi/pillow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:defusedxml for tech:pillow: PyPI requires_dist of pillow@13.0.0: defusedxml; extra == "tests" (source: https://pypi.org/pypi/pillow/json).'
+    source_url: https://pypi.org/pypi/pillow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:pillow: PyPI requires_dist of pillow@13.0.0: packaging; extra == "tests" (source: https://pypi.org/pypi/pillow/json).'
+    source_url: https://pypi.org/pypi/pillow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:pillow: PyPI requires_dist of pillow@13.0.0: psutil; (sys_platform == "linux" or sys_platform == "darwin") and extra == "tests" (source: https://pypi.org/pypi/pillow/json).'
+    source_url: https://pypi.org/pypi/pillow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:pillow: PyPI requires_dist of pillow@13.0.0: pytest; extra == "tests" (source: https://pypi.org/pypi/pillow/json).'
+    source_url: https://pypi.org/pypi/pillow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:pillow: PyPI requires_dist of pillow@13.0.0: pytest-cov; extra == "tests" (source: https://pypi.org/pypi/pillow/json).'
+    source_url: https://pypi.org/pypi/pillow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:pillow: PyPI requires_dist of pillow@13.0.0: pytest-timeout; extra == "tests" (source: https://pypi.org/pypi/pillow/json).'
+    source_url: https://pypi.org/pypi/pillow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:pillow: PyPI requires_dist of pillow@13.0.0: pytest-xdist; extra == "tests" (source: https://pypi.org/pypi/pillow/json).'
+    source_url: https://pypi.org/pypi/pillow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:pillow: PyPI requires_dist of pillow@13.0.0: setuptools; extra == "tests" (source: https://pypi.org/pypi/pillow/json).'
+    source_url: https://pypi.org/pypi/pillow/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

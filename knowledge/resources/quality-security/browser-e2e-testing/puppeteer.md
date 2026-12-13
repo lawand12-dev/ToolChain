@@ -90,6 +90,14 @@ relationships:
     conditions: "Puppeteer controls Chrome through the Chrome DevTools Protocol that also powers Chrome DevTools features."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: tech:devtools-protocol
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:lilconfig
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -121,6 +129,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "26.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:devtools-protocol for tech:puppeteer: npm registry dependencies of puppeteer@26.1.0: devtools-protocol 0.0.1734725 (source: https://registry.npmjs.org/puppeteer).'
+    source_url: https://registry.npmjs.org/puppeteer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:lilconfig for tech:puppeteer: npm registry dependencies of puppeteer@26.1.0: lilconfig ^3.1.5 (source: https://registry.npmjs.org/puppeteer).'
+    source_url: https://registry.npmjs.org/puppeteer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The monorepo also releases puppeteer-core and @puppeteer/browsers on their own cadences (e.g. browsers-v3.3.2 was the most recent combined /releases/latest); pin the puppeteer package version you install."
 spec:

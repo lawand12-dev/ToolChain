@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@langchain/langgraph", github_repo: "langchain-ai/langgraphjs"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://docs.langchain.com/oss/javascript/langgraph/
   repository: "https://github.com/langchain-ai/langgraphjs"
   changelog: null
   pricing: null

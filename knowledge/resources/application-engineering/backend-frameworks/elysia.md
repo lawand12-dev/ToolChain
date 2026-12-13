@@ -49,6 +49,10 @@ relationships:
   - {target_id: "tech:bun", relation: "requires", status: "verified", conditions: "Elysia is built for the Bun runtime and its native APIs.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:hono", relation: "alternative_to", status: "conditional", conditions: "Hono targets portable edge/web-standard runtimes; Elysia targets Bun specifically.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:express", relation: "alternative_to", status: "conditional", conditions: "Express is Node.js middleware-first minimalism; Elysia is Bun-first with integrated typing/validation.", evidence_ids: ["ev-002"]}
+  - target_id: tech:cookie
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "Elysia is distributed under the MIT License in the elysiajs/elysia repository on GitHub.", source_url: "https://github.com/elysiajs/elysia/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Elysia tutorial/documentation covers routing, validation, WebSockets, and Bun usage.", source_url: "https://elysiajs.com/tutorial", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms elysia latest stable version 1.4.32 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/elysia","source_tier":"tier2_registry_advisory","version_scope":"1.4.32","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:elysia: npm registry dependencies of elysia@1.4.32: cookie ^1.1.1 (source: https://registry.npmjs.org/elysia).'
+    source_url: https://registry.npmjs.org/elysia
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Elysia releases."
   - "Exact Bun version compatibility windows were not pinned in this revision."

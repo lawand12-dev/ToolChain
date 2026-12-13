@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pyperclip", github_repo: "asweigart/pyperclip"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://pypi.python.org/pypi/pyperclip
   repository: "https://github.com/asweigart/pyperclip"
   changelog: null
   pricing: null

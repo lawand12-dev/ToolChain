@@ -123,6 +123,62 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:anyio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:google-auth
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:tenacity
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:websockets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:distro
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:pyopenssl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
 security:
   execution_model: remote_api
   osv_ecosystem: PyPI
@@ -168,6 +224,90 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: anyio<5.0.0,>=4.8.0 (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:google-auth for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: google-auth[requests]<3.0.0,>=2.56.0 (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: pydantic<3.0.0,>=2.12.5 (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: requests<3.0.0,>=2.28.1 (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: tenacity<9.2.0,>=8.2.3 (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: websockets<18.0,>=13.0.0 (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:distro for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: distro<2,>=1.7.0 (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: aiohttp<4.0.0,>=3.10.11; extra == "aiohttp" (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: httpx<1.0.0,>=0.28.1; extra == "httpx" (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: protobuf; extra == "local-tokenizer" (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: pillow; extra == "local-tokenizer-transformers" (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: torch; extra == "local-tokenizer-transformers" (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: transformers; extra == "local-tokenizer-transformers" (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:pyopenssl for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: pyopenssl; extra == "pyopenssl" (source: https://pypi.org/pypi/google-genai/json).'
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact free-tier RPM/RPD quotas and paid per-token prices vary by Gemini Flash/Pro model version.
 spec:

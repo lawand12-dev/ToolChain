@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "argon2", github_repo: "ranisalt/node-argon2"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://npmjs.com/package/argon2
   repository: "https://github.com/ranisalt/node-argon2"
   changelog: null
   pricing: null
@@ -58,6 +58,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship requires tech:cross-env for tech:argon2: npm registry dependencies of argon2@0.45.3: ^10.1.0 (source: https://registry.npmjs.org/argon2).'
     source_url: https://registry.npmjs.org/argon2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:argon2: links.documentation (source: https://github.com/ranisalt/node-argon2).'
+    source_url: https://github.com/ranisalt/node-argon2
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

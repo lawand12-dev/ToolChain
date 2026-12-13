@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://www.sap.com/products/technology-platform/hana.html"
   documentation: "https://help.sap.com/docs/hana"
-  repository: null
+  repository: https://github.com/sap-architecture/sap-hana
 license:
   spdx: null
   status: unknown
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "SAP publishes SAP HANA as its in-memory database platform for transactional and analytical applications.", source_url: https://www.sap.com/products/technology-platform/hana.html, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official SAP HANA documentation covers SQL, administration, clustering, and SAP application integration.", source_url: https://help.sap.com/docs/hana, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:sap-hana: links.repository (source: https://github.com/sap-architecture/sap-hana).'
+    source_url: https://github.com/sap-architecture/sap-hana
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact SAP HANA license metrics, edition boundaries, and supported release versions were not verified in this record."

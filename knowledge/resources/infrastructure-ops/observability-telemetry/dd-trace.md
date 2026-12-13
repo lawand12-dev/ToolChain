@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "dd-trace", github_repo: "DataDog/dd-trace-js"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://docs.datadoghq.com/tracing/
   repository: "https://github.com/DataDog/dd-trace-js"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:dd-trace: maintainer.name, maintainer.type (source: https://registry.npmjs.org/dd-trace).'
     source_url: https://registry.npmjs.org/dd-trace
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:dd-trace: links.documentation (source: https://github.com/DataDog/dd-trace-js).'
+    source_url: https://github.com/DataDog/dd-trace-js
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

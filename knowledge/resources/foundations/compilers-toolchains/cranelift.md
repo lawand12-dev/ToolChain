@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Lives in the bytecodealliance/wasmtime repository shared with Wasmtime; repository link omitted here to keep catalog repository URLs unique."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "0.138.1", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.138.1", "lts": null, "tracked_majors": [{major: "0", status: "current", released_at: "2018-07-13"}]}
 fit:
   use_when:
     - statement: "You embed a JIT or AOT compiler backend in Rust and want fast machine-code emission without LLVM's build weight."
@@ -50,6 +50,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:cranelift: links.repository (source: https://crates.io/api/v1/crates/cranelift-codegen).'
     source_url: https://crates.io/api/v1/crates/cranelift-codegen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:cranelift: versions.tracked_majors (source: https://crates.io/api/v1/crates/cranelift-codegen/versions).'
+    source_url: https://crates.io/api/v1/crates/cranelift-codegen/versions
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

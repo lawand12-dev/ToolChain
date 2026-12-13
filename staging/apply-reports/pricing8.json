@@ -1,0 +1,89 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/pricing8-final.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:notion",
+      "path": "developer-tools/docs-authoring/notion.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Free",
+              "price_usd_month": 0,
+              "summary": "$0 per seat/month: for individuals to organize personal projects and life; limited block storage, uploads up to 5 MB/file, 7-day page history, up to 10 external guests (comparison table)"
+            },
+            {
+              "name": "Plus",
+              "price_usd_month": 12,
+              "summary": "$12/seat/month billed monthly ($10/seat/month billed annually): for small teams/professionals; everything in Free plus limited storage, trial AI, basic/custom forms, basic/custom sites, Notion Calendar, databases"
+            },
+            {
+              "name": "Business",
+              "price_usd_month": 24,
+              "summary": "$24/seat/month billed monthly ($20/seat/month billed annually): for growing businesses; everything in Plus plus Notion Agent, custom agents, Notetaker, Enterprise Search (beta), SAML SSO, granular database permissions"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing/contact sales (visible card): for organizations needing scalability, control and security; SCIM, audit log, advanced security, DLP/SIEM connections, domain management. Embedded data differs — see note"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://www.notion.com/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://www.notion.com/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "record_id": "tech:sonarcloud",
+      "path": "quality-security/static-analysis-typing/sonarcloud.md",
+      "kind": "registry",
+      "field": "pricing.tiers",
+      "reason": "unsupported structure: \"pricing.tiers\" flow value is not a single []"
+    },
+    {
+      "record_id": "tech:sonarcloud",
+      "path": "quality-security/static-analysis-typing/sonarcloud.md",
+      "kind": "registry",
+      "reason": "no applicable fields (all candidate fields unsupported)"
+    }
+  ],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 2,
+    "applied_records": 1,
+    "applied_fields": 1,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 2,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 1
+  }
+}

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "distro", github_repo: "python-distro/distro"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://distro.readthedocs.io/
   repository: "https://github.com/python-distro/distro"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:distro: maintainer.name, maintainer.type (source: https://pypi.org/pypi/distro/json).'
     source_url: https://pypi.org/pypi/distro/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:distro: links.documentation (source: https://github.com/python-distro/distro).'
+    source_url: https://github.com/python-distro/distro
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

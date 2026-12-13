@@ -15,7 +15,7 @@ maintainer:
   url: "https://ryvn.ai"
 links:
   official_site: "https://ryvn.ai"
-  documentation: null
+  documentation: https://ryvn.ai/docs
   repository: null
   changelog: null
   pricing: "https://ryvn.ai/pricing"
@@ -88,6 +88,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ryvn: links.documentation (source: https://ryvn.ai/docs).'
+    source_url: https://ryvn.ai/docs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "No public prices are listed on the pricing page (demo-gated Starter/Custom), so no pricing tiers are pinned here."
   - "Exact API/auth surface beyond the Ryvn CLI, Helm/Terraform and GitOps support named on the pricing page was not pinned here."

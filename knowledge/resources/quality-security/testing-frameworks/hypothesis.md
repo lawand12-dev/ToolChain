@@ -92,6 +92,62 @@ relationships:
     conditions: "Compare generated property-based examples with fixed pytest examples and fixtures."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: tech:sortedcontainers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:python-dateutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:django
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:hypercorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:trio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:watchdog
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:lark
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pytz
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -119,6 +175,90 @@ evidence:
     observed_at: '2026-12-12'
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:hypothesis: versions.tracked_majors (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:sortedcontainers for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: sortedcontainers<3.0.0,>=2.1.0 (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: click>=7.0; extra == "cli" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:rich for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: rich>=9.0.0; extra == "cli" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: python-dateutil>=1.4; extra == "dateutil" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:django for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: django>=5.2; extra == "django" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:hypercorn for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: hypercorn>=0.14.0; extra == "fuzz" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: psutil>=3.0.0; extra == "fuzz" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: pytest>=7.0.0; extra == "fuzz" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:trio for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: trio>=0.22.1; extra == "fuzz" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:watchdog for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: watchdog>=4.0.0; extra == "fuzz" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:lark for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: lark>=0.10.1; extra == "lark" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: numpy>=1.23.2; extra == "numpy" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: pandas>=1.5; extra == "pandas" (source: https://pypi.org/pypi/hypothesis/json).'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: pytz>=2014.1; extra == "pytz" (source: https://pypi.org/pypi/hypothesis/json).'
     source_url: https://pypi.org/pypi/hypothesis/json
     source_tier: tier2_registry_advisory
     version_scope: null

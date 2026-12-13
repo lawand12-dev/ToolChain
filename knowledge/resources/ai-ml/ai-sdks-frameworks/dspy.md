@@ -113,6 +113,102 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-003"
+  - target_id: tech:regex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:jsonschema
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:anyio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:cachetools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:cloudpickle
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:openai-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:anthropic-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:mcp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:tenacity
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:pytest-mock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:pytest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:virtualenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:build
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "PyPI"
@@ -146,6 +242,150 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.5.0"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:regex for tech:dspy: PyPI requires_dist of dspy@3.5.0: regex>=2023.10.3 (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:dspy: PyPI requires_dist of dspy@3.5.0: orjson>=3.9.0 (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:dspy: PyPI requires_dist of dspy@3.5.0: tqdm>=4.66.1 (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:dspy: PyPI requires_dist of dspy@3.5.0: requests>=2.31.0 (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:dspy: PyPI requires_dist of dspy@3.5.0: pydantic>=2.11.0 (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:dspy: PyPI requires_dist of dspy@3.5.0: pyyaml>=6.0.1 (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:dspy: PyPI requires_dist of dspy@3.5.0: jsonschema>=4.0.0 (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:dspy: PyPI requires_dist of dspy@3.5.0: anyio (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:dspy: PyPI requires_dist of dspy@3.5.0: cachetools>=5.5.0 (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:dspy: PyPI requires_dist of dspy@3.5.0: cloudpickle>=3.1.2 (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:dspy: PyPI requires_dist of dspy@3.5.0: openai>=1.66.2; extra == "openai" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for tech:dspy: PyPI requires_dist of dspy@3.5.0: anthropic<1.0.0,>=0.18.0; extra == "anthropic" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:dspy: PyPI requires_dist of dspy@3.5.0: mcp; python_version >= "3.10" and extra == "mcp" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:dspy: PyPI requires_dist of dspy@3.5.0: numpy>=1.26.0; extra == "numpy" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:dspy: PyPI requires_dist of dspy@3.5.0: tenacity>=8.2.3; extra == "litellm" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:dspy: PyPI requires_dist of dspy@3.5.0: pytest>=6.2.5; extra == "dev" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:dspy: PyPI requires_dist of dspy@3.5.0: pytest-mock>=3.12.0; extra == "dev" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:dspy: PyPI requires_dist of dspy@3.5.0: pytest-asyncio>=0.26.0; extra == "dev" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:dspy: PyPI requires_dist of dspy@3.5.0: pytest-xdist>=3.5.0; extra == "dev" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:dspy: PyPI requires_dist of dspy@3.5.0: ruff>=0.3.0; extra == "dev" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:dspy: PyPI requires_dist of dspy@3.5.0: virtualenv>=21.14.12; extra == "dev" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:dspy: PyPI requires_dist of dspy@3.5.0: pillow>=10.1.0; extra == "dev" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:build for tech:dspy: PyPI requires_dist of dspy@3.5.0: build>=1.0.3; extra == "dev" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:dspy: PyPI requires_dist of dspy@3.5.0: datasets>=2.14.6; extra == "test-extras" (source: https://pypi.org/pypi/dspy/json).'
+    source_url: https://pypi.org/pypi/dspy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Optimizer quality is metric-sensitive; hold out a dev set that matches production traffic before trusting gains."
 spec:

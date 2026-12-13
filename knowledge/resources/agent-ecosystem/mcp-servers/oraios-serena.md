@@ -19,7 +19,7 @@ external_ids:
   pypi_package: "serena-agent"
 links:
   official_site: null
-  documentation: null
+  documentation: https://oraios.github.io/serena
   repository: "https://github.com/oraios/serena"
   changelog: "https://github.com/oraios/serena/releases"
   security_advisories: "https://github.com/oraios/serena/security/advisories"
@@ -91,6 +91,106 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:anthropic-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:beautifulsoup4
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:docstring-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:filelock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:flask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:joblib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:mcp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pathspec
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:python-multipart
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:regex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:ruamel-yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:tiktoken
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:werkzeug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
+  - target_id: tech:agno
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-030"]
+  - target_id: tech:sqlalchemy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-031"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -128,6 +228,162 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Official Serena documentation at oraios.github.io/serena (record links.documentation) is live, headed 'Serena Documentation - Home'."
+    source_url: https://oraios.github.io/serena
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires anthropic==0.117.0."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires beautifulsoup4==4.14.2."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires click==8.3.1."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires cryptography==50.0.0."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires docstring_parser==0.17.0."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires filelock==3.25.2."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires flask==3.1.3."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires jinja2==3.1.6."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires joblib==1.5.1."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires mcp==2.2.0."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires pathspec==0.12.1."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires psutil==7.0.0."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires pydantic==2.12.5."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires python-dotenv==1.2.2."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires python-multipart==0.0.31."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires pyyaml==6.0.2."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires regex==2026.2.28."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires requests==2.33.0."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires ruamel.yaml==0.18.14."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires tiktoken==0.12.0."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires tqdm==4.67.1."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires urllib3==2.8.0."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) requires werkzeug==3.1.7."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-030
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) declares agno==2.6.6 under optional extra agno."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-031
+    claim: "serena-agent@2.1.0 (official oraios/serena pyproject.toml at tag v2.1.0) declares sqlalchemy==2.0.41 under optional extra agno."
+    source_url: https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact LSP feature parity varies by language server backend (for example Pyright vs rust-analyzer vs gopls) and should be tested per repository."
 spec:

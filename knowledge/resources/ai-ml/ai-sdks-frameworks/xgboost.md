@@ -61,6 +61,34 @@ fit:
 relationships:
   - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "XGBoost exposes a scikit-learn-compatible estimator API used after sklearn preprocessing.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:pandas", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "DataFrame inputs feed XGBoost DMatrix/training directly from pandas frames.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:dask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:cloudpickle
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -72,6 +100,48 @@ evidence:
   - {"id": "ev-002", "claim": "XGBoost documentation covers training, prediction, and the scikit-learn API.", "source_url": "https://xgboost.readthedocs.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms xgboost latest stable version 3.4.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/xgboost/json","source_tier":"tier2_registry_advisory","version_scope":"3.4.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/xgboost/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: numpy (source: https://pypi.org/pypi/xgboost/json).'
+    source_url: https://pypi.org/pypi/xgboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: scipy (source: https://pypi.org/pypi/xgboost/json).'
+    source_url: https://pypi.org/pypi/xgboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: pandas>=1.2; extra == "pandas" (source: https://pypi.org/pypi/xgboost/json).'
+    source_url: https://pypi.org/pypi/xgboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: scikit-learn; extra == "scikit-learn" (source: https://pypi.org/pypi/xgboost/json).'
+    source_url: https://pypi.org/pypi/xgboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:dask for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: dask; extra == "dask" (source: https://pypi.org/pypi/xgboost/json).'
+    source_url: https://pypi.org/pypi/xgboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: matplotlib; extra == "plotting" (source: https://pypi.org/pypi/xgboost/json).'
+    source_url: https://pypi.org/pypi/xgboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: cloudpickle; extra == "pyspark" (source: https://pypi.org/pypi/xgboost/json).'
+    source_url: https://pypi.org/pypi/xgboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "GPU histogram/device support and optional interfaces vary by build; pin wheel, CUDA build, and driver together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

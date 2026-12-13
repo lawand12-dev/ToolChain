@@ -47,6 +47,14 @@ fit:
     - {statement: "NW.js is simpler than Electron for trusted local tools, but direct Node access from the web context demands a stricter trust boundary.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:electron", relation: "alternative_to", status: "conditional", conditions: "Electron is the multi-process desktop framework alternative; NW.js uses a single Chromium/Node window model.", evidence_ids: ["ev-002"]}
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,6 +65,18 @@ evidence:
   - {id: "ev-001", claim: "NW.js is distributed under the MIT License in the nwjs/nw.js repository on GitHub.", source_url: "https://github.com/nwjs/nw.js/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official NW.js site describes building desktop apps with HTML/JavaScript and Node.js APIs in a Chromium window.", source_url: "https://nwjs.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms nw latest stable version 0.121.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/nw","source_tier":"tier2_registry_advisory","version_scope":"0.121.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:nwjs: npm registry dependencies of nw@0.121.0: commander ^15.1.0 (source: https://registry.npmjs.org/nw).'
+    source_url: https://registry.npmjs.org/nw
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:nwjs: npm registry dependencies of nw@0.121.0: semver ^7.8.6 (source: https://registry.npmjs.org/nw).'
+    source_url: https://registry.npmjs.org/nw
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official NW.js releases."
 spec:

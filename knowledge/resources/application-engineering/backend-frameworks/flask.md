@@ -51,6 +51,42 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "works_with", conditions: "Flask applications are written in Python using WSGI request and response objects.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:postgresql", relation: "works_with", conditions: "Flask services commonly connect to PostgreSQL through an application-chosen ORM or DB-API driver.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: tech:blinker
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:importlib-metadata
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:itsdangerous
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:markupsafe
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:werkzeug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:asgiref
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -80,6 +116,60 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:blinker for tech:flask: PyPI requires_dist of Flask@3.1.3: blinker>=1.9.0 (source: https://pypi.org/pypi/Flask/json).'
+    source_url: https://pypi.org/pypi/Flask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:flask: PyPI requires_dist of Flask@3.1.3: click>=8.1.3 (source: https://pypi.org/pypi/Flask/json).'
+    source_url: https://pypi.org/pypi/Flask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:flask: PyPI requires_dist of Flask@3.1.3: importlib-metadata>=3.6.0; python_version < "3.10" (source: https://pypi.org/pypi/Flask/json).'
+    source_url: https://pypi.org/pypi/Flask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:itsdangerous for tech:flask: PyPI requires_dist of Flask@3.1.3: itsdangerous>=2.2.0 (source: https://pypi.org/pypi/Flask/json).'
+    source_url: https://pypi.org/pypi/Flask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:flask: PyPI requires_dist of Flask@3.1.3: jinja2>=3.1.2 (source: https://pypi.org/pypi/Flask/json).'
+    source_url: https://pypi.org/pypi/Flask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:markupsafe for tech:flask: PyPI requires_dist of Flask@3.1.3: markupsafe>=2.1.1 (source: https://pypi.org/pypi/Flask/json).'
+    source_url: https://pypi.org/pypi/Flask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:werkzeug for tech:flask: PyPI requires_dist of Flask@3.1.3: werkzeug>=3.1.0 (source: https://pypi.org/pypi/Flask/json).'
+    source_url: https://pypi.org/pypi/Flask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:asgiref for tech:flask: PyPI requires_dist of Flask@3.1.3: asgiref>=3.2; extra == "async" (source: https://pypi.org/pypi/Flask/json).'
+    source_url: https://pypi.org/pypi/Flask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:flask: PyPI requires_dist of Flask@3.1.3: python-dotenv; extra == "dotenv" (source: https://pypi.org/pypi/Flask/json).'
+    source_url: https://pypi.org/pypi/Flask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Exact latest stable patch version was not verified in this revision; check the official Flask changelog."]
 spec:
   domain: "http_web_backend"

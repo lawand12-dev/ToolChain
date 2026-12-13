@@ -63,6 +63,78 @@ fit:
 relationships:
   - {target_id: tech:mongodb, relation: works_with, status: conditional, conditions: "Beanie maps Python models to MongoDB collections, so a reachable MongoDB database is required at runtime.", evidence_ids: ["ev-002"]}
   - {target_id: tech:sqlalchemy, relation: alternative_to, status: conditional, conditions: "Both map Python objects to a database; Beanie targets MongoDB documents with Pydantic models while SQLAlchemy targets relational SQL.", evidence_ids: ["ev-002"]}
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pymongo
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:tomli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tomli-w
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:markdown
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:mkdocs-material
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pytest-asyncio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:dnspython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:ruff
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:httpx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:pydantic-settings
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -78,6 +150,114 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms roman-right/beanie latest stable version 2.2.0 (accessed 2026-12-12).","source_url":"https://github.com/roman-right/beanie/releases/tag/2.2.0","source_tier":"tier2_registry_advisory","version_scope":"2.2.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:beanie: versions.tracked_majors (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:beanie: PyPI requires_dist of beanie@2.2.0: pydantic<3.0,>=2.4 (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:beanie: PyPI requires_dist of beanie@2.2.0: click>=7 (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pymongo for tech:beanie: PyPI requires_dist of beanie@2.2.0: pymongo!=4.15.0,<5.0.0,>=4.11.0 (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:beanie: PyPI requires_dist of beanie@2.2.0: tomli<3.0.0,>=2.2.1; extra == "ci" and python_version < "3.11" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:beanie: PyPI requires_dist of beanie@2.2.0: tomli-w<2.0.0,>=1.0.0; extra == "ci" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:beanie: PyPI requires_dist of beanie@2.2.0: requests; extra == "ci" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:beanie: PyPI requires_dist of beanie@2.2.0: Pygments>=2.8.0; extra == "doc" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:markdown for tech:beanie: PyPI requires_dist of beanie@2.2.0: Markdown>=3.3; extra == "doc" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:mkdocs-material for tech:beanie: PyPI requires_dist of beanie@2.2.0: mkdocs-material>=9.0; extra == "doc" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:beanie: PyPI requires_dist of beanie@2.2.0: jinja2>=3.0.3; extra == "doc" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:beanie: PyPI requires_dist of beanie@2.2.0: pytest>=9.0.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:beanie: PyPI requires_dist of beanie@2.2.0: pytest-asyncio>=1.3.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:beanie: PyPI requires_dist of beanie@2.2.0: pytest-cov>=7.0.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:dnspython for tech:beanie: PyPI requires_dist of beanie@2.2.0: dnspython>=2.1.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:beanie: PyPI requires_dist of beanie@2.2.0: ruff==0.14.14; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:beanie: PyPI requires_dist of beanie@2.2.0: httpx>=0.23.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:beanie: PyPI requires_dist of beanie@2.2.0: fastapi<0.130.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:beanie: PyPI requires_dist of beanie@2.2.0: pydantic-settings>=2; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
     source_url: https://pypi.org/pypi/beanie/json
     source_tier: tier2_registry_advisory
     version_scope: null

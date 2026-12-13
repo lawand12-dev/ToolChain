@@ -65,7 +65,27 @@ fit:
   tradeoffs:
     - statement: "Always-on AI scanning plus autofix and PR reviews in one platform, traded against custom Enterprise pricing/pooled AI-credit rates and sending code context to a vendor platform (mitigated by BYO options)."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:greptile
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:caution
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:cubic
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:ellipsis
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:gitcafe
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -91,6 +111,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship works_with tech:greptile for tech:openhack: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
+    source_url: https://toolchain.run/collections#yc-developer-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:caution for tech:openhack: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
+    source_url: https://toolchain.run/collections#yc-developer-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:cubic for tech:openhack: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
+    source_url: https://toolchain.run/collections#yc-developer-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:ellipsis for tech:openhack: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
+    source_url: https://toolchain.run/collections#yc-developer-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:gitcafe for tech:openhack: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
+    source_url: https://toolchain.run/collections#yc-developer-startups
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Enterprise/workload rates beyond the free allowances are custom and were not pinned here; obtain a quote for scan/PR-review volume."
   - "Exact model-routing and data-retention behavior for AI scanning was not pinned here; check official docs/privacy terms before connecting production repositories."

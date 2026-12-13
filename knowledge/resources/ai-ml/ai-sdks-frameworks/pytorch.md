@@ -59,6 +59,34 @@ fit:
 relationships:
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Hugging Face Transformers models are implemented and run as PyTorch modules.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:axolotl", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Axolotl fine-tuning runs on PyTorch with DeepSpeed/FSDP distributed training.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:filelock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:sympy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:networkx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:fsspec
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -71,6 +99,48 @@ evidence:
   - {"id": "ev-003", "claim": "PyPI registry confirms torch 2.15.0 as the latest stable release (info.version).", "source_url": "https://pypi.org/pypi/torch/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.15.0", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/torch/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/torch/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:pytorch: PyPI requires_dist of torch@2.15.0: filelock (source: https://pypi.org/pypi/torch/json).'
+    source_url: https://pypi.org/pypi/torch/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:pytorch: PyPI requires_dist of torch@2.15.0: setuptools>=77.0.3 (source: https://pypi.org/pypi/torch/json).'
+    source_url: https://pypi.org/pypi/torch/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:sympy for tech:pytorch: PyPI requires_dist of torch@2.15.0: sympy>=1.13.3 (source: https://pypi.org/pypi/torch/json).'
+    source_url: https://pypi.org/pypi/torch/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:networkx for tech:pytorch: PyPI requires_dist of torch@2.15.0: networkx>=2.5.1 (source: https://pypi.org/pypi/torch/json).'
+    source_url: https://pypi.org/pypi/torch/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:pytorch: PyPI requires_dist of torch@2.15.0: jinja2 (source: https://pypi.org/pypi/torch/json).'
+    source_url: https://pypi.org/pypi/torch/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:pytorch: PyPI requires_dist of torch@2.15.0: fsspec>=0.8.5 (source: https://pypi.org/pypi/torch/json).'
+    source_url: https://pypi.org/pypi/torch/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:pytorch: PyPI requires_dist of torch@2.15.0: pyyaml; extra == "pyyaml" (source: https://pypi.org/pypi/torch/json).'
+    source_url: https://pypi.org/pypi/torch/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Pin the torch wheel (CPU/CUDA variant) from pytorch.org for your platform.", "Checkpoint (.pt/.pth pickle) loading executes arbitrary code; exact parity with safetensors depends on the saved architecture."]
 spec:
   package_ecosystem: "PyPI"

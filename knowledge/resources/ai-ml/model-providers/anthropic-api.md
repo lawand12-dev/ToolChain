@@ -114,6 +114,34 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:anyio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:docstring-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:boto3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:google-auth
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:mcp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: remote_api
   osv_ecosystem: PyPI
@@ -161,6 +189,48 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: anyio<5,>=4.1.0 (source: https://pypi.org/pypi/anthropic/json).'
+    source_url: https://pypi.org/pypi/anthropic/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:docstring-parser for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: docstring-parser<1,>=0.15 (source: https://pypi.org/pypi/anthropic/json).'
+    source_url: https://pypi.org/pypi/anthropic/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: pydantic<3,>=1.10.0 (source: https://pypi.org/pypi/anthropic/json).'
+    source_url: https://pypi.org/pypi/anthropic/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: aiohttp<4,>=3.10.0; extra == "aiohttp" (source: https://pypi.org/pypi/anthropic/json).'
+    source_url: https://pypi.org/pypi/anthropic/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: boto3<2,>=1.28.57; extra == "aws" (source: https://pypi.org/pypi/anthropic/json).'
+    source_url: https://pypi.org/pypi/anthropic/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:google-auth for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: google-auth[requests]<3,>=2; extra == "google-cloud" (source: https://pypi.org/pypi/anthropic/json).'
+    source_url: https://pypi.org/pypi/anthropic/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: mcp<3,>=1.0; python_version >= "3.10" and extra == "mcp" (source: https://pypi.org/pypi/anthropic/json).'
+    source_url: https://pypi.org/pypi/anthropic/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact per-million-token rates and regional Bedrock/Vertex availability vary over time per model release.
 spec:

@@ -91,6 +91,54 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-001"
+  - target_id: tech:apidevtools-json-schema-ref-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:aws-sdk-credential-providers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:axios
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:chai
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:csv-parse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:js-yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:qs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:yargs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -122,6 +170,78 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:apidevtools-json-schema-ref-parser for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: @apidevtools/json-schema-ref-parser 14.2.1 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:aws-sdk-credential-providers for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: @aws-sdk/credential-providers 3.1019.0 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:axios for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: axios 1.21.0 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:chai for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: chai ^4.3.7 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: chalk ^3.0.0 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:csv-parse for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: csv-parse ^5.5.6 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: debug ^4.4.3 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: fs-extra ^10.1.0 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: js-yaml 4.3.2 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: lodash 4.18.1 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:qs for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: qs 6.16.1 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: yargs ^17.6.2 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
+    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact feature boundary between the open-source MIT build and commercial Golden/Pro/Enterprise tiers can shift across major releases and should be checked on usebruno.com."
 spec:

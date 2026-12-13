@@ -49,6 +49,86 @@ fit:
 relationships:
   - {target_id: "tech:nextjs", relation: "alternative_to", status: "conditional", conditions: "Next.js is the actively developed React full-stack framework; Blitz.js adds auth and data-layer conventions in maintenance mode.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:react", relation: "requires", status: "verified", conditions: "Blitz.js applications render React pages and components.", evidence_ids: ["ev-002"]}
+  - target_id: tech:arg
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:boxen
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:cross-spawn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:dotenv-expand
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:esbuild
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:globby
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:got
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:node-fetch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:ora
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:prompts
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:recast
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:rimraf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:supports-color
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:ts-node
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +139,126 @@ evidence:
   - {id: "ev-001", claim: "Blitz.js is distributed under the MIT License in the blitz-js/blitz repository on GitHub.", source_url: "https://github.com/blitz-js/blitz/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Blitz.js documentation describes full-stack React pages, routing, authentication, and the data layer.", source_url: "https://blitzjs.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms blitz latest stable version 3.0.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/blitz","source_tier":"tier2_registry_advisory","version_scope":"3.0.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:arg for tech:blitzjs: npm registry dependencies of blitz@3.0.2: arg 5.0.1 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:boxen for tech:blitzjs: npm registry dependencies of blitz@3.0.2: boxen 7.0.0 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:blitzjs: npm registry dependencies of blitz@3.0.2: chalk ^4.1.0 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:blitzjs: npm registry dependencies of blitz@3.0.2: chokidar 3.5.3 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:blitzjs: npm registry dependencies of blitz@3.0.2: cross-spawn 7.0.3 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:blitzjs: npm registry dependencies of blitz@3.0.2: debug 4.3.3 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:dotenv for tech:blitzjs: npm registry dependencies of blitz@3.0.2: dotenv 16.0.0 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:dotenv-expand for tech:blitzjs: npm registry dependencies of blitz@3.0.2: dotenv-expand 8.0.3 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:esbuild for tech:blitzjs: npm registry dependencies of blitz@3.0.2: esbuild 0.14.34 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:blitzjs: npm registry dependencies of blitz@3.0.2: fs-extra 10.0.1 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:globby for tech:blitzjs: npm registry dependencies of blitz@3.0.2: globby 13.1.2 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:got for tech:blitzjs: npm registry dependencies of blitz@3.0.2: got ^11.8.1 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:node-fetch for tech:blitzjs: npm registry dependencies of blitz@3.0.2: node-fetch 3.2.3 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:ora for tech:blitzjs: npm registry dependencies of blitz@3.0.2: ora 5.3.0 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:prompts for tech:blitzjs: npm registry dependencies of blitz@3.0.2: prompts 2.4.2 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:recast for tech:blitzjs: npm registry dependencies of blitz@3.0.2: recast 0.20.5 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:rimraf for tech:blitzjs: npm registry dependencies of blitz@3.0.2: rimraf 3.0.2 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:blitzjs: npm registry dependencies of blitz@3.0.2: semver 7.3.8 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:blitzjs: npm registry dependencies of blitz@3.0.2: supports-color 8.1.1 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:ts-node for tech:blitzjs: npm registry dependencies of blitz@3.0.2: ts-node 10.9.1 (source: https://registry.npmjs.org/blitz).'
+    source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Blitz.js releases."
   - "The maintenance support horizon and migration path from Blitz.js were not pinned in this revision."

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "mplfinance", github_repo: "matplotlib/mplfinance"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://pypi.org/project/mplfinance/
   repository: "https://github.com/matplotlib/mplfinance"
   changelog: null
   pricing: null
@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists mplfinance version 0.12.10b0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/mplfinance/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.12.10b0", "observed_at": "2026-12-12"}
@@ -45,6 +53,24 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms mplfinance module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mplfinance/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.10b0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:mplfinance: maintainer.name, maintainer.type (source: https://pypi.org/pypi/mplfinance/json).'
+    source_url: https://pypi.org/pypi/mplfinance/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:mplfinance: links.documentation (source: https://github.com/matplotlib/mplfinance).'
+    source_url: https://github.com/matplotlib/mplfinance
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:mplfinance: PyPI requires_dist of mplfinance@0.12.10b0: matplotlib (source: https://pypi.org/pypi/mplfinance/json).'
+    source_url: https://pypi.org/pypi/mplfinance/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:mplfinance: PyPI requires_dist of mplfinance@0.12.10b0: pandas (source: https://pypi.org/pypi/mplfinance/json).'
     source_url: https://pypi.org/pypi/mplfinance/json
     source_tier: tier2_registry_advisory
     version_scope: null

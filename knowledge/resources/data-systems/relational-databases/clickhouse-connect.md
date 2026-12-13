@@ -37,7 +37,51 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:lz4
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:sqlalchemy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:alembic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:polars
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:tzlocal
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists clickhouse-connect version 1.14.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/clickhouse-connect/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.14.0", "observed_at": "2026-12-12"}
@@ -45,6 +89,72 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms clickhouse-connect module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/clickhouse-connect/json","source_tier":"tier2_registry_advisory","version_scope":"1.14.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:clickhouse-connect: maintainer.name, maintainer.type (source: https://pypi.org/pypi/clickhouse-connect/json).'
+    source_url: https://pypi.org/pypi/clickhouse-connect/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:clickhouse-connect: PyPI requires_dist of clickhouse-connect@1.14.0: urllib3>=1.26 (source: https://pypi.org/pypi/clickhouse-connect/json).'
+    source_url: https://pypi.org/pypi/clickhouse-connect/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:lz4 for tech:clickhouse-connect: PyPI requires_dist of clickhouse-connect@1.14.0: lz4; python_version < "3.14" (source: https://pypi.org/pypi/clickhouse-connect/json).'
+    source_url: https://pypi.org/pypi/clickhouse-connect/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:clickhouse-connect: PyPI requires_dist of clickhouse-connect@1.14.0: sqlalchemy<3.0,>=1.4.40; extra == "sqlalchemy" (source: https://pypi.org/pypi/clickhouse-connect/json).'
+    source_url: https://pypi.org/pypi/clickhouse-connect/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:clickhouse-connect: PyPI requires_dist of clickhouse-connect@1.14.0: aiohttp>=3.9.0; extra == "sqlalchemy-async" (source: https://pypi.org/pypi/clickhouse-connect/json).'
+    source_url: https://pypi.org/pypi/clickhouse-connect/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:alembic for tech:clickhouse-connect: PyPI requires_dist of clickhouse-connect@1.14.0: alembic>=1.18; extra == "alembic" (source: https://pypi.org/pypi/clickhouse-connect/json).'
+    source_url: https://pypi.org/pypi/clickhouse-connect/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:clickhouse-connect: PyPI requires_dist of clickhouse-connect@1.14.0: numpy; extra == "numpy" (source: https://pypi.org/pypi/clickhouse-connect/json).'
+    source_url: https://pypi.org/pypi/clickhouse-connect/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:clickhouse-connect: PyPI requires_dist of clickhouse-connect@1.14.0: pandas<4,>=2; extra == "pandas" (source: https://pypi.org/pypi/clickhouse-connect/json).'
+    source_url: https://pypi.org/pypi/clickhouse-connect/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:polars for tech:clickhouse-connect: PyPI requires_dist of clickhouse-connect@1.14.0: polars>=1.0; extra == "polars" (source: https://pypi.org/pypi/clickhouse-connect/json).'
+    source_url: https://pypi.org/pypi/clickhouse-connect/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:clickhouse-connect: PyPI requires_dist of clickhouse-connect@1.14.0: pyarrow>=26.0; python_version >= "3.15" and extra == "arrow" (source: https://pypi.org/pypi/clickhouse-connect/json).'
+    source_url: https://pypi.org/pypi/clickhouse-connect/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:clickhouse-connect: PyPI requires_dist of clickhouse-connect@1.14.0: orjson; extra == "orjson" (source: https://pypi.org/pypi/clickhouse-connect/json).'
+    source_url: https://pypi.org/pypi/clickhouse-connect/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:tzlocal for tech:clickhouse-connect: PyPI requires_dist of clickhouse-connect@1.14.0: tzlocal>=4.0; extra == "tzlocal" (source: https://pypi.org/pypi/clickhouse-connect/json).'
     source_url: https://pypi.org/pypi/clickhouse-connect/json
     source_tier: tier2_registry_advisory
     version_scope: null

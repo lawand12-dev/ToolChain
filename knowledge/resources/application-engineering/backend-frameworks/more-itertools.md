@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "more-itertools", github_repo: "more-itertools/more-itertools"}
 links:
   official_site: "https://more-itertools.readthedocs.io/en/stable/"
-  documentation: null
+  documentation: https://more-itertools.rtfd.io
   repository: "https://github.com/more-itertools/more-itertools"
   changelog: null
   pricing: null

@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 8 pricing: Craft Anything rendered browser captures first (official pricing pages, open+capture back-to-back per target in a single sequential script, captured title/URL verified against the target product before drafting), Context.dev only where the Craft capture was invalid/incomplete. Craft pages used: 3 of 3 — tech:spacelift open ev_e46e21b1a3ac69eec3dd7cf8fc7c6141b64e64c5e8eb7571fda4bc4105d7cac9 showed the correct Spacelift pricing title/URL (https://spacelift.io/pricing) but the immediately following capture ev_d659a19e239033b8fafd1e522f4c1ef184bd108a383a9c37f6444e8b5da3cdc9 served https://cocodataset.org/ (COCO) content with zero Spacelift mentions, so it was discarded and nothing from it was drafted (same concurrent-navigation pattern as batch 7; curl -I on the catalog URL returns 200 with no redirect); tech:notion open ev_973d2a1cee0baa5044f2b2d950381f8d8cd9ac0a7240a6e2dc064cf744445809 + capture ev_194c9efc9dfbe3616107e263049ad9b50737035c80f9f746aecd0b0993b365fa valid (notion.com/pricing title/URL match, unchanged between open and capture); tech:sonarcloud open ev_b18e2e545af66ffef9c9a6ead19cd5f5fccd8dcdf3fd8681fd451176e70b3426 + capture ev_f57354808747264ff7202378e76c61ba0f320f03de76c25054ceacb72055f82b valid as the same-vendor official page — the catalog URL https://sonarcloud.io/pricing 308-redirects to https://www.sonarsource.com/plans-and-pricing/#sonarcloud (curl -L confirmed; the record's official_site is already sonarsource.com, the page covers SonarQube Cloud = the rebranded SonarCloud hosted service, and its FAQ names the SonarQube Cloud Team plan pricing — this is NOT a different-product redirect like batch 6 tech:cursor -> grok.com, so it was drafted with the rename/redirect caveat in the review note). Context calls attempted: 3 successful of 4 allowed, sequential — web-answers fast for tech:notion (769730bd-1539-4e47-b37f-88671730cf37; corroborated the $10/$20 annual USD figures but mislabeled them as monthly-billed and returned partial=true, so the monthly/annual USD variants were taken from the USD plan JSON embedded in the Craft-rendered Notion HTML unit_amounts instead), web-answers fast for tech:spacelift (41f2cb10-2c21-486c-b9c0-13db4c0b093c; named only Free/Enterprise and misattributed the $399 Starter price to Enterprise), and a web-scrape highlights verification on the Spacelift page (3ad58d35-8ef8-4852-9093-3620cb4cde2c; headings confirm Free $0 / Starter $399 / Business / Enterprise tiers, the $399/mo feature list, and the FAQ monthly-Starter/Enterprise-billing text). Selection recomputed from generated/catalog.json: pricing.model in paid/freemium/usage_based/enterprise, pricing.tiers missing/empty, links.pricing present, excluding every record already drafted/applied/held in batches 1-7 (tech:neon, tech:upstash, tech:cloudflare-pages, tech:anthropic-api, tech:shopify, tech:stripe-node, tech:together-ai, tech:github-actions, tech:openrouter, tech:runpod, tech:openai-api, tech:helicone, tech:braintrust, tech:greptile, tech:arize, tech:freestyle, tech:stoplight, tech:passbolt, tech:appwrite, tech:ngrok, tech:cursor, tech:descope, tech:logto, tech:fusionauth — 136 candidates remain, batch 7's 139 minus the batch-7 exclusions). Ranked by generated/indexes/collections.json member count desc: maximum count in the remaining pool is still 1 (the same 34-record tie cohort; no count>=2 records remain) and no record in that cohort qualifies under the batch rule per the batch-5/6/7 determination (named-plan records there are licence-only tech:ag-grid/tech:highcharts or custom/sales-gated tech:ryvn/tech:onlook/tech:paradedb/tech:superglue, the rest pure usage-priced; tech:tiptap's licence/cloud mix remains unresolved and was not selected). Selection therefore fell through to the count=0 cohort (102 records) following the batch-7 next-targets queue: tech:sonarcloud (pricing summary: free for public open-source projects, paid plans for private code), tech:spacelift (pricing summary: free and paid tiers by users/stacks/features), tech:notion (hosted workspace SaaS with named Free/Plus/Business/Enterprise plans). Redirect pre-check (curl -IL) on the queue: spacelift.io/pricing 200 no redirect, notion.com/pricing 200 no redirect, sonarcloud.io/pricing 308 to the same vendor's anchored plans page (accepted, see above); no record whose pricing URL redirects to a different product was drafted this batch — the cursor->grok precedent was not repeated. Never-invent rule applied: custom/contact-sales tiers carry price_usd_month null; annual variants are recorded in tier summaries alongside the monthly-billed price, never converted silently (Notion EUR-rendered card prices were NOT converted — USD figures come from the page's own USD plan data). Every tier summary is <=240 chars, verified programmatically. CONFIDENCE BASIS FOR THE LEADER (tier-routing): these are fields-shape pricing drafts, which by apply-staging kind inference route as registry/tier2 evidence regardless of the evidence strength below; the confidence values here describe the PRICING EVIDENCE only. tech:notion and tech:sonarcloud rest on Craft-rendered captures (highest pricing evidence in this file — if the leader wants a tier1-evidence lane for pricing, these two carry it; tech:spacelift is Context answer+scrape only and must not be treated as tier1 evidence). Drafts only — leader applies selectively after review, and leader-side elite-record skipping still applies.",
+  "requests_used": 3,
+  "drafts": [
+    {
+      "record_id": "tech:spacelift",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://spacelift.io/pricing",
+      "context_request_id": "41f2cb10-2c21-486c-b9c0-13db4c0b093c",
+      "verification_request_id": "3ad58d35-8ef8-4852-9093-3620cb4cde2c",
+      "verification": {
+        "method": "context-answer",
+        "evidence_ids": [
+          "41f2cb10-2c21-486c-b9c0-13db4c0b093c",
+          "3ad58d35-8ef8-4852-9093-3620cb4cde2c"
+        ],
+        "request_ids": [
+          "41f2cb10-2c21-486c-b9c0-13db4c0b093c",
+          "3ad58d35-8ef8-4852-9093-3620cb4cde2c"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0: free plan listed on the official pricing page; extracted text does not specify its user/worker/stack limits"
+        },
+        {
+          "name": "Starter",
+          "price_usd_month": 399,
+          "summary": "$399/month monthly subscription (FAQ: Starter paid monthly by credit card): 10 users, 2 public workers, OIDC integrations, private module registry, webhooks, Policy as Code, notifications, custom tasks, Day 2 automation"
+        },
+        {
+          "name": "Business",
+          "price_usd_month": null,
+          "summary": "Paid tier listed between Starter and Enterprise on the official page; no fixed monthly price appears in the extracted answer/highlights text — null means not extracted, not confirmed custom-only"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Starts at 5 workers (public or private): concurrent VCS connections, audit trail, SAML SSO, OIDC API keys, MFA, enhanced/gold support; self-hosted/FedRAMP/single-tenant on request; no fixed price extracted"
+        }
+      ],
+      "review_note": "Medium, conditional: the Craft rendered capture attempted for this target is invalid — web_site_open (ev_e46e21b1a3ac69eec3dd7cf8fc7c6141b64e64c5e8eb7571fda4bc4105d7cac9) showed 'Plans and Pricing | Free plan | Spacelift' at https://spacelift.io/pricing, but the capture taken immediately after in the same script (ev_d659a19e239033b8fafd1e522f4c1ef184bd108a383a9c37f6444e8b5da3cdc9) served https://cocodataset.org/ content (COCO dataset site, zero Spacelift mentions); curl -I/L on the catalog URL returns 200 with no redirect, so this is the batch-7 concurrent-navigation-in-shared-Craft-session pattern, not a server redirect. COCO content was not drafted. The draft rests on two official-page-only Context calls: the web-answers call (fast) listed only Free $0 and an 'Enterprise $399 annual' tier, but the verification highlights scrape shows the page headings are Free $0 / Starter $399 / Business / Enterprise, the '$399 /mo' feature list (10 users, 2 public workers, OIDC, private module registry, webhooks, Policy as Code, notifications, custom tasks, Day 2 automation), Enterprise features (starts at 5 workers, audit trail, SAML SSO, OIDC API keys, MFA, enhanced/gold support; self-hosted/FedRAMP/single-tenant on request), and FAQ text ('the monthly subscription for the Starter plan can be paid for via a credit card'; Enterprise via PO/invoice or card monthly/annual). The $399 figure is therefore drafted on Starter (monthly-billed basis per the FAQ), NOT on Enterprise as the raw answer labeled it. No fixed price for Business or Enterprise appears in either extracted text: their nulls mean 'not extracted', NOT confirmed custom-only. Recommendation: apply Free $0 + Starter $399 only, or hold Business/Enterprise until a Craft capture in an uncontended session reads their card prices. A Craft re-capture would also upgrade this record from medium to high."
+    },
+    {
+      "record_id": "tech:notion",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://www.notion.com/pricing",
+      "context_request_id": "769730bd-1539-4e47-b37f-88671730cf37",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_973d2a1cee0baa5044f2b2d950381f8d8cd9ac0a7240a6e2dc064cf744445809",
+          "ev_194c9efc9dfbe3616107e263049ad9b50737035c80f9f746aecd0b0993b365fa"
+        ],
+        "request_ids": [
+          "769730bd-1539-4e47-b37f-88671730cf37"
+        ]
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0 per seat/month: for individuals to organize personal projects and life; limited block storage, uploads up to 5 MB/file, 7-day page history, up to 10 external guests (comparison table)"
+        },
+        {
+          "name": "Plus",
+          "price_usd_month": 12,
+          "summary": "$12/seat/month billed monthly ($10/seat/month billed annually): for small teams/professionals; everything in Free plus limited storage, trial AI, basic/custom forms, basic/custom sites, Notion Calendar, databases"
+        },
+        {
+          "name": "Business",
+          "price_usd_month": 24,
+          "summary": "$24/seat/month billed monthly ($20/seat/month billed annually): for growing businesses; everything in Plus plus Notion Agent, custom agents, Notetaker, Enterprise Search (beta), SAML SSO, granular database permissions"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing/contact sales (visible card): for organizations needing scalability, control and security; SCIM, audit log, advanced security, DLP/SIEM connections, domain management. Embedded data differs — see note"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis): the capture (open and capture title/URL both 'Notion Pricing Plans: Free, Plus, Business, & Enterprise.' at notion.com/pricing) renders the EUR locale by default (yearly billing toggle selected, selectedCurrencyToShow EUR; visible cards Free €0 / Plus €9.50 / Business €19.50 per seat/month, Enterprise 'Custom pricing'). EUR figures were NOT converted. The USD monthly/annual variants come from the plan JSON embedded in the same Craft-rendered HTML: plus USD month unit_amount 1200 cents = $12/seat/month billed monthly, year 12000 = $10/seat/month billed annually; business USD month 2400 = $24 monthly, year 24000 = $20 annually; student/free USD 0 both intervals. Paid tiers are drafted once at the monthly-billed price with the annual variant in the summary (batch-6 ngrok precedent). One Context web-answers call (fast, official page only, request 769730bd-1539-4e47-b37f-88671730cf37) corroborated the $10/$20 annual USD figures but mislabeled them as the monthly-billing field and returned partial=true, so it was used as corroboration only, not for the interval assignment. ENTERPRISE DISCREPANCY (leader decision): the visible card says Custom pricing/Contact Sales, but the embedded plan JSON also carries enterprise USD unit_amounts (month 3500 = $35/seat/month, year 33600 = $28/seat/month billed annually). Because the rendered card — the customer-facing price — says custom, Enterprise is drafted null/custom; if the leader prefers the embedded-data price, it is $35 monthly-billed ($28 annual) per seat — spot-check on the live page before overriding."
+    },
+    {
+      "record_id": "tech:sonarcloud",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://sonarcloud.io/pricing",
+      "verification": {
+        "method": "craft-rendered-capture",
+        "evidence_ids": [
+          "ev_b18e2e545af66ffef9c9a6ead19cd5f5fccd8dcdf3fd8681fd451176e70b3426",
+          "ev_f57354808747264ff7202378e76c61ba0f320f03de76c25054ceacb72055f82b"
+        ],
+        "request_ids": []
+      },
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0: free tier for private projects up to 50k LOC (no card, no expiry); public OSI-licensed OSS repos free forever; SonarQube for IDE always free"
+        },
+        {
+          "name": "Team",
+          "price_usd_month": 34,
+          "summary": "$34/month starting price, monthly invoiced (upfront max private LOC; $34 covers up to 100k LOC, higher increments cost more): under 50 developers, 35+ languages, EU/US region, 14-day trial"
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Contact sales, tailored annual pricing: over 50 developers, whole platform incl. 45+ languages, SSO/SCIM, portfolios, OWASP/MISRA reporting, zero retention/BYOK with LLMs; no fixed price shown"
+        }
+      ],
+      "review_note": "High (Craft-rendered basis), with rename/redirect caveats for the leader: the catalog URL https://sonarcloud.io/pricing 308-redirects to https://www.sonarsource.com/plans-and-pricing/#sonarcloud (curl -L; open and capture agree on final URL/title 'Plans & Pricing: Enterprise & Team Plans for Developers | Sonar'). This is the same vendor's official plans page (the record's official_site is already sonarsource.com/products/sonarcloud/) and the page's FAQ prices the hosted service under its current name SonarQube Cloud ('there is a Team Plan available for SonarQube Cloud: prices start at $34 per month', 'SonarQube Cloud features a free tier'); it is not a different-product redirect (contrast batch 6 cursor->grok.com). Tier mapping from the rendered cards + FAQ: Free tier (Developers card: SonarQube free for private projects up to 50k LOC, no card/no expiry; separate OSS maintainers card free for public OSI-licensed repos; FAQ confirms the 50k LoC free tier); Team 'Starts at $34 monthly' (FAQ: two paid plans Team/Enterprise, pay upfront for a maximum number of private LOC, pricing starts at $34 monthly for up to 100k LOC, other increments available, Team invoiced monthly — so $34 is a LOC-capped starting price, not a flat/seat price, and is recorded with that basis); Enterprise contact-sales/tailored annual (FAQ: annual pricing tailored per organization via sales; card: over 50 developers, 45+ languages, SSO/SCIM, portfolios, OWASP/MISRA, zero data retention/BYOK). Excluded deliberately: the Gitar AI Code Review add-on card ($20/user/mo billed annually) and SonarQube Server editions (Developer/Enterprise/Data Center per instance per year) are separate products, not SonarCloud tiers. Leader caveat: tier names are the current SonarQube names (Free/Team/Enterprise); applying them to the tech:sonarcloud record implicitly accepts the SonarCloud -> SonarQube Cloud rename."
+    }
+  ]
+}

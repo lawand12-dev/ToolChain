@@ -49,6 +49,22 @@ fit:
 relationships:
   - {target_id: "tech:nestjs", relation: "alternative_to", status: "conditional", conditions: "NestJS uses Angular-inspired modules and DI; Foal uses controllers and hooks without that architecture.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:express", relation: "alternative_to", status: "conditional", conditions: "Express is minimal middleware routing; Foal adds TypeScript controllers, hooks, and validation conventions.", evidence_ids: ["ev-002"]}
+  - target_id: tech:ajv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:ajv-formats
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:cookie-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:morgan
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,6 +75,30 @@ evidence:
   - {id: "ev-001", claim: "FoalTS is distributed under the MIT License in the foalts/foal repository on GitHub.", source_url: "https://github.com/foalts/foal/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official FoalTS documentation describes controllers, hooks, REST APIs, validation, and authentication.", source_url: "https://foalts.org/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @foal/core latest stable version 5.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@foal%2fcore","source_tier":"tier2_registry_advisory","version_scope":"5.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:foal: npm registry dependencies of @foal/core@5.3.0: ajv ~8.20.0 (source: https://registry.npmjs.org/%40foal%2Fcore).'
+    source_url: https://registry.npmjs.org/%40foal%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:ajv-formats for tech:foal: npm registry dependencies of @foal/core@5.3.0: ajv-formats ~2.1.1 (source: https://registry.npmjs.org/%40foal%2Fcore).'
+    source_url: https://registry.npmjs.org/%40foal%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:cookie-parser for tech:foal: npm registry dependencies of @foal/core@5.3.0: cookie-parser ~1.4.7 (source: https://registry.npmjs.org/%40foal%2Fcore).'
+    source_url: https://registry.npmjs.org/%40foal%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:morgan for tech:foal: npm registry dependencies of @foal/core@5.3.0: morgan ~1.11.0 (source: https://registry.npmjs.org/%40foal%2Fcore).'
+    source_url: https://registry.npmjs.org/%40foal%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official FoalTS releases."
   - "Supported Node.js version windows were not pinned in this revision."

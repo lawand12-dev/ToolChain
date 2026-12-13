@@ -61,6 +61,66 @@ fit:
 relationships:
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "AudioCraft models are also exposed through the Transformers ecosystem for some pipelines.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:whisper", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Speech-audio alternative across generation vs recognition tasks in the same stack.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:av
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:hydra-core
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:spacy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:torchaudio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:librosa
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:gradio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:mypy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -73,6 +133,96 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms audiocraft latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/audiocraft/json","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/audiocraft/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/audiocraft/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:av for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: av==11.0.0 (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:hydra-core for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: hydra-core>=1.1 (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: numpy (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:spacy for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: spacy>=3.6.1 (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: torch==2.1.0 (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:torchaudio for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: torchaudio<2.1.2,>=2.0.0 (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: huggingface_hub (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: tqdm (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: transformers>=4.31.0 (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:librosa for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: librosa (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:gradio for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: gradio (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: protobuf (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: coverage; extra == "dev" (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: mypy; extra == "dev" (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:audiocraft: PyPI requires_dist of audiocraft@1.3.0: pytest; extra == "dev" (source: https://pypi.org/pypi/audiocraft/json).'
+    source_url: https://pypi.org/pypi/audiocraft/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Checkpoint sizes, licences, and generation APIs vary by model (MusicGen/AudioGen/EnCodec); pin audiocraft with the checkpoint."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

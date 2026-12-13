@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "pymupdf", github_repo: "pymupdf/pymupdf"}
 links:
   official_site: "https://pymupdf.readthedocs.io/"
-  documentation: null
+  documentation: https://pymupdf.io/?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=about&utm_term=docs
   repository: "https://github.com/pymupdf/pymupdf"
   changelog: null
   pricing: null
@@ -43,7 +43,31 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:networkx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:onnx-runtime
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:tabulate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pymupdf version 2.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pymupdf/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.2", "observed_at": "2026-12-12"}
@@ -53,6 +77,48 @@ evidence:
   - {"id":"ev-005","claim":"PyPI registry confirms pymupdf module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pymupdf/json","source_tier":"tier2_registry_advisory","version_scope":"2.2","observed_at":"2026-12-12"}
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:pymupdf: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pymupdf/json).'
+    source_url: https://pypi.org/pypi/pymupdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:pymupdf: links.documentation (source: https://github.com/pymupdf/PyMuPDF).'
+    source_url: https://github.com/pymupdf/PyMuPDF
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:networkx for tech:pymupdf: PyPI requires_dist of pymupdf@2.2: networkx (source: https://pypi.org/pypi/pymupdf/json).'
+    source_url: https://pypi.org/pypi/pymupdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:pymupdf: PyPI requires_dist of pymupdf@2.2: numpy (source: https://pypi.org/pypi/pymupdf/json).'
+    source_url: https://pypi.org/pypi/pymupdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:pymupdf: PyPI requires_dist of pymupdf@2.2: onnxruntime (source: https://pypi.org/pypi/pymupdf/json).'
+    source_url: https://pypi.org/pypi/pymupdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:pymupdf: PyPI requires_dist of pymupdf@2.2: pyyaml (source: https://pypi.org/pypi/pymupdf/json).'
+    source_url: https://pypi.org/pypi/pymupdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:pymupdf: PyPI requires_dist of pymupdf@2.2: psutil (source: https://pypi.org/pypi/pymupdf/json).'
+    source_url: https://pypi.org/pypi/pymupdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:pymupdf: PyPI requires_dist of pymupdf@2.2: tabulate (source: https://pypi.org/pypi/pymupdf/json).'
     source_url: https://pypi.org/pypi/pymupdf/json
     source_tier: tier2_registry_advisory
     version_scope: null

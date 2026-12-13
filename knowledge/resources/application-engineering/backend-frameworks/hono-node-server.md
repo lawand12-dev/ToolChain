@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@hono/node-server", github_repo: "honojs/node-server"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://hono.dev
   repository: "https://github.com/honojs/node-server"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:hono-node-server: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40hono%2Fnode-server).'
     source_url: https://registry.npmjs.org/%40hono%2Fnode-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:hono-node-server: links.documentation (source: https://github.com/honojs/node-server).'
+    source_url: https://github.com/honojs/node-server
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

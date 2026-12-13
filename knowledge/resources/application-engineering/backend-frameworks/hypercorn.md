@@ -37,7 +37,31 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:h11
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:h2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:tomli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:wsproto
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:trio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:uvloop
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists Hypercorn version 0.18.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/Hypercorn/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.18.0", "observed_at": "2026-12-12"}
@@ -45,6 +69,42 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms Hypercorn module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/Hypercorn/json","source_tier":"tier2_registry_advisory","version_scope":"0.18.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:hypercorn: versions.tracked_majors (source: https://pypi.org/pypi/Hypercorn/json).'
+    source_url: https://pypi.org/pypi/Hypercorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:h11 for tech:hypercorn: PyPI requires_dist of Hypercorn@0.18.0: h11 (source: https://pypi.org/pypi/Hypercorn/json).'
+    source_url: https://pypi.org/pypi/Hypercorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:h2 for tech:hypercorn: PyPI requires_dist of Hypercorn@0.18.0: h2>=4.3.0 (source: https://pypi.org/pypi/Hypercorn/json).'
+    source_url: https://pypi.org/pypi/Hypercorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:hypercorn: PyPI requires_dist of Hypercorn@0.18.0: tomli; python_version < "3.11" (source: https://pypi.org/pypi/Hypercorn/json).'
+    source_url: https://pypi.org/pypi/Hypercorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:wsproto for tech:hypercorn: PyPI requires_dist of Hypercorn@0.18.0: wsproto>=0.14.0 (source: https://pypi.org/pypi/Hypercorn/json).'
+    source_url: https://pypi.org/pypi/Hypercorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:trio for tech:hypercorn: PyPI requires_dist of Hypercorn@0.18.0: trio; extra == "trio" (source: https://pypi.org/pypi/Hypercorn/json).'
+    source_url: https://pypi.org/pypi/Hypercorn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:hypercorn: PyPI requires_dist of Hypercorn@0.18.0: uvloop; extra == "uvloop" (source: https://pypi.org/pypi/Hypercorn/json).'
     source_url: https://pypi.org/pypi/Hypercorn/json
     source_tier: tier2_registry_advisory
     version_scope: null

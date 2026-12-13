@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "tokenizers", github_repo: "huggingface/tokenizers"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://huggingface.co/docs/tokenizers
   repository: "https://github.com/huggingface/tokenizers"
   changelog: null
   pricing: null

@@ -127,6 +127,18 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:dompurify
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:preact
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:web-vitals
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: remote_api
   osv_ecosystem: npm
@@ -183,6 +195,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:dompurify for tech:posthog: npm registry dependencies of posthog-js@1.458.9: dompurify ^3.5.0 (source: https://registry.npmjs.org/posthog-js).'
+    source_url: https://registry.npmjs.org/posthog-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:preact for tech:posthog: npm registry dependencies of posthog-js@1.458.9: preact ^10.29.3 (source: https://registry.npmjs.org/posthog-js).'
+    source_url: https://registry.npmjs.org/posthog-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:web-vitals for tech:posthog: npm registry dependencies of posthog-js@1.458.9: web-vitals ^6.2.1 (source: https://registry.npmjs.org/posthog-js).'
+    source_url: https://registry.npmjs.org/posthog-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact free monthly event/replay quotas and add-on module prices are subject to pricing updates.
 spec:

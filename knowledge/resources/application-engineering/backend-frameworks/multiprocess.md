@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:dill
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists multiprocess version 0.70.19 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/multiprocess/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.70.19", "observed_at": "2026-12-12"}
@@ -45,6 +49,12 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms multiprocess module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/multiprocess/json","source_tier":"tier2_registry_advisory","version_scope":"0.70.19","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:multiprocess: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/multiprocess/json).'
+    source_url: https://pypi.org/pypi/multiprocess/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:dill for tech:multiprocess: PyPI requires_dist of multiprocess@0.70.19: dill>=0.4.1 (source: https://pypi.org/pypi/multiprocess/json).'
     source_url: https://pypi.org/pypi/multiprocess/json
     source_tier: tier2_registry_advisory
     version_scope: null

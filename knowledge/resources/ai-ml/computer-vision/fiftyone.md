@@ -67,6 +67,106 @@ relationships:
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "FiftyOne integrates with PyTorch/TensorFlow model evaluation and prediction imports.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:ultralytics", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "YOLO-format predictions and datasets import into FiftyOne for visual evaluation.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:opencv", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "FiftyOne datasets commonly wrap OpenCV-decoded frames and image directories.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:deprecated
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:aiofiles
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:argcomplete
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:beautifulsoup4
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:boto3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:cachetools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:dacite
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:dill
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:hypercorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:jsonpatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:motor
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:plotly
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:pymongo
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:pytz
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:regex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:sse-starlette
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:strawberry-graphql
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:graphql-core
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:tabulate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -79,6 +179,156 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms fiftyone latest stable version 1.22.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fiftyone/json","source_tier":"tier2_registry_advisory","version_scope":"1.22.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:fiftyone: versions.tracked_majors (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:deprecated for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: Deprecated (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: packaging (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: setuptools (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:aiofiles for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: aiofiles<26,>=20 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:argcomplete for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: argcomplete<4,>=2 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: beautifulsoup4<5,>=2 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: boto3<2,>=1 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: cachetools<8,>=5 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:dacite for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: dacite<2,>=1.6.0 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:dill for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: dill<0.5,>=0.1 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:hypercorn for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: hypercorn<0.19,>=0.13.2 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: Jinja2<4,>=3 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:jsonpatch for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: jsonpatch<2,>=1 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:motor for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: motor~=3.6.0 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: Pillow>=12.2 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:plotly for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: plotly<7,>=6.1.1 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: psutil<8,>=5 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:pymongo for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: pymongo~=4.9.2 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: pytz (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: PyYAML<7,>=4 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:regex for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: regex (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:sse-starlette for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: sse-starlette<4,>=0.10.3 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:strawberry-graphql for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: strawberry-graphql<0.317.0,>=0.315.7 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:graphql-core for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: graphql-core<3.3,>=3.2 (source: https://pypi.org/pypi/fiftyone/json).'
+    source_url: https://pypi.org/pypi/fiftyone/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: tabulate<0.11,>=0.7 (source: https://pypi.org/pypi/fiftyone/json).'
     source_url: https://pypi.org/pypi/fiftyone/json
     source_tier: tier2_registry_advisory
     version_scope: null

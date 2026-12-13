@@ -146,17 +146,17 @@ evidence:
     version_scope: "2.x"
     observed_at: "2026-12-11"
   - id: ev-005
-    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/turbo
-    source_tier: tier2_registry_advisory
+    claim: "Official Turborepo GitHub release v2.0.0 published 2024-06-04 confirms tracked major 2 released_at 2024-06-04."
+    source_url: https://github.com/vercel/turborepo/releases/tag/v2.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-006
-    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/turbo
-    source_tier: tier2_registry_advisory
+    claim: "Official Turborepo GitHub release v2.0.0 published 2024-06-04 confirms tracked major 2 released_at 2024-06-04."
+    source_url: https://github.com/vercel/turborepo/releases/tag/v2.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
 unknowns:
   - "Self-hosted remote cache server performance depends on the chosen third-party implementation and object storage backend."
 spec:

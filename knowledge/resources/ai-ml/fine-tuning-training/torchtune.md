@@ -64,6 +64,66 @@ relationships:
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Torchtune recipes run on PyTorch tensors, distributed training, and checkpoint formats.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:trl", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both fine-tune LLMs; Torchtune is PyTorch-recipe/CLI driven, TRL is Hugging Face Trainer based.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:axolotl", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Torchtune offers PyTorch-official recipes while Axolotl offers a YAML-config training application.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:tiktoken
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tokenizers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:omegaconf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:mlflow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pytest-mock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -76,6 +136,96 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms torchtune latest stable version 0.6.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/torchtune/json","source_tier":"tier2_registry_advisory","version_scope":"0.6.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:torchtune: versions.tracked_majors (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: datasets (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: huggingface_hub[hf_transfer] (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: safetensors (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: tiktoken (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: tokenizers (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: numpy (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: tqdm (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: omegaconf (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: psutil (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: Pillow>=9.4.0 (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:mlflow for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: mlflow; extra == "dev" (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: pytest==7.4.0; extra == "dev" (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: pytest-mock; extra == "dev" (source: https://pypi.org/pypi/torchtune/json).'
+    source_url: https://pypi.org/pypi/torchtune/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: urllib3<2.0.0; extra == "dev" (source: https://pypi.org/pypi/torchtune/json).'
     source_url: https://pypi.org/pypi/torchtune/json
     source_tier: tier2_registry_advisory
     version_scope: null

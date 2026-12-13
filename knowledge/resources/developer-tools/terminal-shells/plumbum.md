@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:paramiko
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists plumbum version 2.0.2 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/plumbum/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.2", "observed_at": "2026-12-12"}
@@ -52,6 +56,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:plumbum: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/tomerfiliba/plumbum).'
     source_url: https://github.com/tomerfiliba/plumbum
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:paramiko for tech:plumbum: PyPI requires_dist of plumbum@2.0.2: paramiko; extra == "ssh" (source: https://pypi.org/pypi/plumbum/json).'
+    source_url: https://pypi.org/pypi/plumbum/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

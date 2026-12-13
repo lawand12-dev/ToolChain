@@ -37,7 +37,43 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:ajv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:execa
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:rxjs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:tree-kill
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:tslib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @stryker-mutator/core version 10.1.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@stryker-mutator%2fcore", "source_tier": "tier2_registry_advisory", "version_scope": "10.1.1", "observed_at": "2026-12-12"}
@@ -45,6 +81,60 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:stryker-mutator-core: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/stryker-mutator/stryker-js).'
     source_url: https://github.com/stryker-mutator/stryker-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:stryker-mutator-core: npm registry dependencies of @stryker-mutator/core@10.1.1: ajv ~8.20.0 (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore).'
+    source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:stryker-mutator-core: npm registry dependencies of @stryker-mutator/core@10.1.1: chalk ~5.6.0 (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore).'
+    source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:stryker-mutator-core: npm registry dependencies of @stryker-mutator/core@10.1.1: commander ~14.0.0 (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore).'
+    source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:execa for tech:stryker-mutator-core: npm registry dependencies of @stryker-mutator/core@10.1.1: execa ~9.6.0 (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore).'
+    source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:stryker-mutator-core: npm registry dependencies of @stryker-mutator/core@10.1.1: minimatch ~10.2.4 (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore).'
+    source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:rxjs for tech:stryker-mutator-core: npm registry dependencies of @stryker-mutator/core@10.1.1: rxjs ~7.8.1 (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore).'
+    source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:stryker-mutator-core: npm registry dependencies of @stryker-mutator/core@10.1.1: semver ^7.6.3 (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore).'
+    source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:tree-kill for tech:stryker-mutator-core: npm registry dependencies of @stryker-mutator/core@10.1.1: tree-kill ~1.2.2 (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore).'
+    source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:stryker-mutator-core: npm registry dependencies of @stryker-mutator/core@10.1.1: tslib 2.8.1 (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore).'
+    source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

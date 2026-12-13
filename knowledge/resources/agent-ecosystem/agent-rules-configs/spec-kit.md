@@ -90,6 +90,58 @@ relationships:
     conditions: "Spec Kit CLI is distributed as a Python tool run through Python packaging runners such as uvx or pipx."
     status: "verified"
     evidence_ids: ["ev-004"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:lark
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:mcp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pathspec
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
 security:
   execution_model: "prompt_instructions"
   osv_ecosystem: "PyPI"
@@ -121,6 +173,84 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: click>=8.2.1 (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:lark for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: lark<2.0.0,>=1.3.1 (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: mcp<3.0.0,>=2.2.0 (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: packaging>=23.0 (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pathspec for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pathspec>=0.12.0 (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pydantic<3.0.0,>=2.13.0 (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pyyaml>=6.0 (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:rich for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: rich (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:typer for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: typer>=0.24.0 (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: cryptography; extra == "test" (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pytest-cov>=4.0; extra == "test" (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pytest-xdist>=3.0; extra == "test" (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pytest>=7.0; extra == "test" (source: https://pypi.org/pypi/specify-cli/json).'
+    source_url: https://pypi.org/pypi/specify-cli/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported-agent list and template script details change per release; confirm the exact `--ai` agent names for v1.5.0 in its release notes."
 spec:

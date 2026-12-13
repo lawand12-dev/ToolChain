@@ -118,6 +118,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-003"
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:xxhash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -151,6 +159,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "langgraph@1.3.3 (official langchain-ai/langgraph libs/langgraph/pyproject.toml at tag 1.3.3) requires pydantic>=2.7.4."
+    source_url: https://github.com/langchain-ai/langgraph/blob/1.3.3/libs/langgraph/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: "langgraph@1.3.3 (official langchain-ai/langgraph libs/langgraph/pyproject.toml at tag 1.3.3) requires xxhash>=3.5.0."
+    source_url: https://github.com/langchain-ai/langgraph/blob/1.3.3/libs/langgraph/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Managed LangGraph Platform pricing and enterprise deployment licensing are separate from the MIT open-source library and should be verified directly with LangChain."
 spec:

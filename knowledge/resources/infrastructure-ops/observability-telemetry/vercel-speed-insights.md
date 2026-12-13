@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@vercel/speed-insights", github_repo: "vercel/speed-insights"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://vercel.com/docs/speed-insights
   repository: "https://github.com/vercel/speed-insights"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:vercel-speed-insights: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40vercel%2Fspeed-insights).'
     source_url: https://registry.npmjs.org/%40vercel%2Fspeed-insights
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:vercel-speed-insights: links.documentation (source: https://github.com/vercel/speed-insights).'
+    source_url: https://github.com/vercel/speed-insights
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

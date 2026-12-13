@@ -65,6 +65,106 @@ relationships:
   - {"target_id": "tech:vllm", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "vLLM offers JIT GPU serving without per-model TensorRT compilation.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:sglang", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "SGLang offers structured-generation serving as an alternative GPU engine.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Imports and converts Hugging Face model checkpoints into TensorRT engines.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:accelerate
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:build
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:diffusers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:safetensors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:lark
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:openai-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:h5py
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:prometheus-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pydantic-settings
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:omegaconf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:datasets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:pyzmq
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:uvicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:peft
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -77,6 +177,156 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms tensorrt-llm latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tensorrt-llm/json","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:tensorrt-llm: versions.tracked_majors (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: accelerate>=1.15.0 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:build for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: build (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:diffusers for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: diffusers<0.41,>=0.40.0 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: safetensors>=0.8.0 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:lark for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: lark (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: numpy<2.4,>=2.0.0 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: openai (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: psutil (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: pandas (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: h5py==3.12.1 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: torch<=2.14.0,>=2.14.0a0 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: transformers==5.5.4 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: prometheus_client (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: pydantic>=2.9.1 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: pydantic-settings[yaml] (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: omegaconf (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: pillow (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: datasets (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: click>=8.4.2 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:pyzmq for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: pyzmq (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: fastapi>=0.136.3 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: uvicorn (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: setuptools<80 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: packaging>=24.2 (source: https://pypi.org/pypi/tensorrt-llm/json).'
+    source_url: https://pypi.org/pypi/tensorrt-llm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:peft for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: peft<0.19.0,>=0.18.1 (source: https://pypi.org/pypi/tensorrt-llm/json).'
     source_url: https://pypi.org/pypi/tensorrt-llm/json
     source_tier: tier2_registry_advisory
     version_scope: null

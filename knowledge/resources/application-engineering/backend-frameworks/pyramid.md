@@ -49,6 +49,10 @@ relationships:
   - {target_id: "tech:python", relation: "requires", status: "verified", conditions: "Pyramid applications are written in Python.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:flask", relation: "alternative_to", status: "conditional", conditions: "Flask is a microframework with extensions; Pyramid emphasizes configuration, routing, and traversal components.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:django", relation: "alternative_to", status: "conditional", conditions: "Django bundles ORM, admin, and forms; Pyramid leaves those choices to separate libraries.", evidence_ids: ["ev-002"]}
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -60,6 +64,12 @@ evidence:
   - {id: "ev-002", claim: "Official Pyramid documentation presents Pyramid as a small, surveyable Python web framework built from composable components.", source_url: "https://docs.pylonsproject.org/projects/pyramid/en/latest/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms pyramid latest stable version 2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyramid/json","source_tier":"tier2_registry_advisory","version_scope":"2.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/pyramid/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:pyramid: PyPI requires_dist of pyramid@2.1: setuptools<82 (source: https://pypi.org/pypi/pyramid/json).'
+    source_url: https://pypi.org/pypi/pyramid/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable pyramid version was not pinned in this revision; check official Pyramid releases."
   - "Exact supported Python range per Pyramid release was not pinned in this revision."

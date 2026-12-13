@@ -40,9 +40,36 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 8.1.8
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2012-02-05"
+    - major: '1'
+      status: unknown
+      released_at: "2012-04-10"
+    - major: '2'
+      status: unknown
+      released_at: "2012-06-01"
+    - major: '3'
+      status: unknown
+      released_at: "2014-03-28"
+    - major: '4'
+      status: unknown
+      released_at: "2015-11-16"
+    - major: '5'
+      status: unknown
+      released_at: "2017-04-25"
+    - major: '6'
+      status: unknown
+      released_at: "2019-08-30"
+    - major: '7'
+      status: unknown
+      released_at: "2022-10-27"
+    - major: '8'
+      status: current
+      released_at: "2025-03-05"
 fit:
   use_when:
     - {statement: "Ruby applications need background jobs on Redis with retries, scheduling, uniqueness, and batching middleware.", evidence_ids: ["ev-002"]}
@@ -66,6 +93,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Sidekiq GitHub repository publishes Sidekiq open source under the LGPL-3.0 license.", source_url: "https://github.com/sidekiq/sidekiq", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Sidekiq wiki covers queues, retries, middleware, scheduling, and the Web UI.", source_url: "https://github.com/sidekiq/sidekiq/wiki", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:sidekiq: versions.tracked_majors, versions.latest_stable (source: https://rubygems.org/api/v1/versions/sidekiq.json).'
+    source_url: https://rubygems.org/api/v1/versions/sidekiq.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Sidekiq Pro and Enterprise feature boundaries and pricing were not verified in this record."

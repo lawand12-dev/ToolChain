@@ -29,6 +29,16 @@ pricing:
   summary: "Free starter tier plus paid plans scaling with evaluation/monitoring usage, per official pricing page."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Starter
+      price_usd_month: 0
+      summary: 'Free tier: 10 Braintrust credits, 1 GB processed data, 10k scores, 14-day data retention, unlimited users/projects/datasets/playgrounds/experiments; additional data/scores billed as used'
+    - name: Pro
+      price_usd_month: 249
+      summary: 100 Braintrust credits, 5 GB processed data, 50k scores, 30-day data retention, custom charts, environments, priority support, RBAC; fixed fee plus overage for extra data/scores
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom pricing: advanced data retention/export, RBAC, premium support, on-prem or hosted deployment for high-volume or privacy-sensitive workloads'
 platforms: ["cloud", "browser"]
 languages: ["Python", "TypeScript"]
 software_status:
@@ -65,6 +75,12 @@ evidence:
   - {"id": "ev-001", "claim": "Braintrust is a hosted platform for AI evaluation, monitoring, and observability per its official site and docs.", "source_url": "https://www.braintrust.dev/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Braintrust documentation covers evals, scorers, datasets, and production tracing/logging for LLM applications.", "source_url": "https://www.braintrust.dev/docs/guides/evals", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Braintrust offers a free starter tier and paid plans with transparent pricing per its official pricing page.", "source_url": "https://www.braintrust.dev/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:braintrust: pricing.tiers (source: https://www.braintrust.dev/pricing).'
+    source_url: https://www.braintrust.dev/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Exact plan quotas, per-unit pricing, and retention windows were not pinned here; check the pricing page at adoption.", "Data-residency/region options for traces were not verified in this entry."]
 spec:
   service_model: "saas_api"

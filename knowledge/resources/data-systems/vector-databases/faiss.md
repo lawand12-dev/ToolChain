@@ -59,6 +59,14 @@ relationships:
   - {target_id: tech:hnswlib, relation: alternative_to, status: conditional, conditions: "Both embed vector indexes in applications; Faiss additionally provides IVF and quantization families while HNSWLib focuses on HNSW graphs.", evidence_ids: ["ev-002"]}
   - {target_id: tech:pgvector, relation: alternative_to, status: conditional, conditions: "Both support similarity search; Faiss is an embeddable C++/Python library while pgvector stores vectors and indexes inside PostgreSQL SQL.", evidence_ids: ["ev-002"]}
   - {target_id: tech:milvus, relation: works_with, status: conditional, conditions: "Faiss indexes can be embedded by larger vector systems; system-level replication and APIs belong to those systems, not Faiss.", evidence_ids: ["ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -74,6 +82,18 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms facebookresearch/faiss latest stable version 1.16.1 (accessed 2026-12-12).","source_url":"https://github.com/facebookresearch/faiss/releases/tag/v1.16.1","source_tier":"tier2_registry_advisory","version_scope":"1.16.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:faiss: versions.tracked_majors (source: https://pypi.org/pypi/faiss-cpu/json).'
+    source_url: https://pypi.org/pypi/faiss-cpu/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:faiss: PyPI requires_dist of faiss-cpu@1.16.1: numpy>=1.25 (source: https://pypi.org/pypi/faiss-cpu/json).'
+    source_url: https://pypi.org/pypi/faiss-cpu/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:faiss: PyPI requires_dist of faiss-cpu@1.16.1: packaging (source: https://pypi.org/pypi/faiss-cpu/json).'
     source_url: https://pypi.org/pypi/faiss-cpu/json
     source_tier: tier2_registry_advisory
     version_scope: null

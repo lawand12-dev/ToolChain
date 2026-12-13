@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@pulumi/kubernetes", github_repo: "pulumi/pulumi-kubernetes"}
 links:
   official_site: "https://pulumi.com"
-  documentation: null
+  documentation: https://www.pulumi.com/docs/reference/clouds/kubernetes/
   repository: "https://github.com/pulumi/pulumi-kubernetes"
   changelog: null
   pricing: null
@@ -40,6 +40,10 @@ fit:
 relationships:
   - {"target_id": "tech:kubernetes", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The Pulumi Kubernetes provider deploys Kubernetes resources from YAML manifests and Helm charts using kubeconfig credentials.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:pulumi", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "@pulumi/kubernetes is installed as a Pulumi resource provider for deploying Kubernetes resources from Pulumi programs.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:glob
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @pulumi/kubernetes version 4.35.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@pulumi%2fkubernetes", "source_tier": "tier2_registry_advisory", "version_scope": "4.35.2", "observed_at": "2026-12-12"}
@@ -48,6 +52,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:pulumi-kubernetes: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pulumi/pulumi-kubernetes).'
     source_url: https://github.com/pulumi/pulumi-kubernetes
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:glob for tech:pulumi-kubernetes: npm registry dependencies of @pulumi/kubernetes@4.35.2: glob ^14.0.2 (source: https://registry.npmjs.org/%40pulumi%2Fkubernetes).'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fkubernetes
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

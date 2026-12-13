@@ -102,6 +102,42 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "requires", status: "verified", conditions: "CherryPy applications are Python classes dispatched to URL paths by the CherryPy engine.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:pyramid", relation: "alternative_to", status: "conditional", conditions: "Pyramid focuses on flexible routing and application scaffolding; CherryPy focuses on object dispatch over its own server and tools.", evidence_ids: ["ev-002"]}
+  - target_id: tech:more-itertools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:importlib-metadata
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:docutils
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pyopenssl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:requests-toolbelt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "PyPI"
@@ -114,6 +150,60 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms cherrypy latest stable version 18.10.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cherrypy/json","source_tier":"tier2_registry_advisory","version_scope":"18.10.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:cherrypy: versions.tracked_majors (source: https://pypi.org/pypi/cherrypy/json).'
+    source_url: https://pypi.org/pypi/cherrypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:more-itertools for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: more-itertools (source: https://pypi.org/pypi/cherrypy/json).'
+    source_url: https://pypi.org/pypi/cherrypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: importlib-metadata; python_version <= "3.7" (source: https://pypi.org/pypi/cherrypy/json).'
+    source_url: https://pypi.org/pypi/cherrypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: sphinx; extra == "docs" (source: https://pypi.org/pypi/cherrypy/json).'
+    source_url: https://pypi.org/pypi/cherrypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: docutils; extra == "docs" (source: https://pypi.org/pypi/cherrypy/json).'
+    source_url: https://pypi.org/pypi/cherrypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pyopenssl for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: pyOpenSSL; extra == "ssl" (source: https://pypi.org/pypi/cherrypy/json).'
+    source_url: https://pypi.org/pypi/cherrypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: pytest>=5.3.5; extra == "testing" (source: https://pypi.org/pypi/cherrypy/json).'
+    source_url: https://pypi.org/pypi/cherrypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: pytest-cov; extra == "testing" (source: https://pypi.org/pypi/cherrypy/json).'
+    source_url: https://pypi.org/pypi/cherrypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:requests-toolbelt for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: requests-toolbelt; extra == "testing" (source: https://pypi.org/pypi/cherrypy/json).'
+    source_url: https://pypi.org/pypi/cherrypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: setuptools; extra == "testing" (source: https://pypi.org/pypi/cherrypy/json).'
     source_url: https://pypi.org/pypi/cherrypy/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -44,7 +44,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.12.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2026-08-17"
 fit:
   use_when:
     - statement: "A Go codebase wants concise assertions, mock expectations, or suite setup beyond the standard testing package."
@@ -95,6 +98,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.12.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:testify: versions.tracked_majors (source: https://proxy.golang.org/github.com/stretchr/testify/@v/list).'
+    source_url: https://proxy.golang.org/github.com/stretchr/testify/@v/list
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable testify version was not pinned in this entry; check GitHub releases before pinning in go.mod."
   - "Whether a package should use assert, require, mock, or suite needs per-company or per-repository conventions."

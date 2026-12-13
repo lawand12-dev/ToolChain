@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Thread-per-core design on io_uring; Linux-only benefit must be measured against Tokio before adoption."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.7.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You run latency-sensitive Linux services where io_uring and thread-per-core execution measurably beat a shared-thread runtime."
@@ -44,6 +44,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "opens
 evidence:
   - {"id": "ev-001", "claim": "The DataDog/glommio repository LICENSE states Glommio is distributed under the MIT License.", "source_url": "https://github.com/DataDog/glommio/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Glommio documentation describes a thread-per-core Rust async runtime built on io_uring for networking and storage.", "source_url": "https://docs.rs/glommio/latest/glommio/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:glommio: versions.latest_stable (source: https://github.com/DataDog/glommio/releases/tag/v0.7.0).'
+    source_url: https://github.com/DataDog/glommio/releases/tag/v0.7.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable glommio minor and release cadence were not recorded; benchmark on target kernels before adopting for production services."
 spec:

@@ -42,7 +42,16 @@ versions:
   scheme: semver
   latest_stable: "3.3.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2015-03-24"
+    - major: '2'
+      status: unknown
+      released_at: "2015-11-09"
+    - major: '3'
+      status: current
+      released_at: "2021-02-21"
 fit:
   use_when:
     - {statement: "JVM applications needing a fast in-process local cache with strong eviction and optional async loading.", evidence_ids: ["ev-002"]}
@@ -67,6 +76,12 @@ evidence:
   - {id: ev-001, claim: "Caffeine GitHub repository publishes Caffeine under the Apache License 2.0.", source_url: https://github.com/ben-manes/caffeine, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Caffeine wiki documentation covers CacheBuilder options, loading caches, eviction, and statistics.", source_url: https://github.com/ben-manes/caffeine/wiki, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms ben-manes/caffeine latest stable version 3.3.1 (accessed 2026-12-12).","source_url":"https://github.com/ben-manes/caffeine/releases/tag/v3.3.1","source_tier":"tier2_registry_advisory","version_scope":"3.3.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:caffeine: versions.tracked_majors (source: https://search.maven.org/solrsearch/select?q=g:com.github.ben-manes.caffeine+AND+a:caffeine&core=gav&rows=200&wt=json).'
+    source_url: https://search.maven.org/solrsearch/select?q=g:com.github.ben-manes.caffeine+AND+a:caffeine&core=gav&rows=200&wt=json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Caffeine release compatibility with JDK versions was not verified in this record."

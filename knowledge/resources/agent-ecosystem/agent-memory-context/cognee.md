@@ -66,6 +66,106 @@ fit:
 relationships:
   - {"target_id": "tech:llama-index", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both support document-grounded LLM apps; Cognee emphasises persistent graph memory, LlamaIndex emphasises indexing/query engines.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:ragflow", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Open-source RAG product alternative focused on end-to-end retrieval apps rather than an embeddable memory library.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:aiofiles
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:aiosqlite
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:alembic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:cbor2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:cryptography
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:dlt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:filelock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:gunicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:litellm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:networkx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:onnx-runtime
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:openai-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:pydantic-settings
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:pypdf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:python-dotenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:python-multipart
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:sqlalchemy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -78,6 +178,156 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms cognee latest stable version 1.6.12 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cognee/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.12","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:cognee: versions.tracked_majors (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:aiofiles for tech:cognee: PyPI requires_dist of cognee@1.6.12: aiofiles>=23.2.1 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:cognee: PyPI requires_dist of cognee@1.6.12: aiohttp<4.0.0,>=3.13.5 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:cognee: PyPI requires_dist of cognee@1.6.12: aiosqlite<1.0.0,>=0.20.0 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:alembic for tech:cognee: PyPI requires_dist of cognee@1.6.12: alembic<2,>=1.13.3 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:cbor2 for tech:cognee: PyPI requires_dist of cognee@1.6.12: cbor2>=5.8.0 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:cognee: PyPI requires_dist of cognee@1.6.12: cryptography<51,>=43.0.0 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:dlt for tech:cognee: PyPI requires_dist of cognee@1.6.12: dlt[sqlalchemy]<1.31,>=1.9.0 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:cognee: PyPI requires_dist of cognee@1.6.12: fastapi<1.0.0,>=0.116.2 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:cognee: PyPI requires_dist of cognee@1.6.12: filelock>=3.12.0 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:gunicorn for tech:cognee: PyPI requires_dist of cognee@1.6.12: gunicorn<24,>=20.1.0 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:cognee: PyPI requires_dist of cognee@1.6.12: huggingface-hub<1,>=0.34 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:cognee: PyPI requires_dist of cognee@1.6.12: jinja2<4,>=3.1.3 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:litellm for tech:cognee: PyPI requires_dist of cognee@1.6.12: litellm<2.0.0,>=1.102.2 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:networkx for tech:cognee: PyPI requires_dist of cognee@1.6.12: networkx<4,>=3.4.2 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:cognee: PyPI requires_dist of cognee@1.6.12: numpy<=4.0.0,>=1.26.4 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:cognee: PyPI requires_dist of cognee: onnxruntime<=1.23.2 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:cognee: PyPI requires_dist of cognee@1.6.12: openai>=1.80.1 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:cognee: PyPI requires_dist of cognee@1.6.12: packaging>=24.0 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:cognee: PyPI requires_dist of cognee@1.6.12: pandas<4.0.0,>=2.2.2 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:cognee: PyPI requires_dist of cognee@1.6.12: pydantic-settings!=2.12.*,!=2.13.*,!=2.14.0,!=2.14.1,<3,>=2.7.0 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:cognee: PyPI requires_dist of cognee@1.6.12: pydantic>=2.13 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:pypdf for tech:cognee: PyPI requires_dist of cognee@1.6.12: pypdf<7.0.0,>=6.6.2 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:cognee: PyPI requires_dist of cognee@1.6.12: python-dotenv<2.0.0,>=1.0.1 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:python-multipart for tech:cognee: PyPI requires_dist of cognee@1.6.12: python-multipart<1.0.0,>=0.0.22 (source: https://pypi.org/pypi/cognee/json).'
+    source_url: https://pypi.org/pypi/cognee/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:cognee: PyPI requires_dist of cognee@1.6.12: sqlalchemy<3.0.0,>=2.0.39 (source: https://pypi.org/pypi/cognee/json).'
     source_url: https://pypi.org/pypi/cognee/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -62,6 +62,106 @@ relationships:
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Ultralytics YOLO models are implemented and trained in PyTorch.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:opencv", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Ultralytics uses OpenCV-style image handling across predict/train pipelines.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:segment-anything", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Promptable segmentation alternative to YOLO's class-based segmentation models.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:opencv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pillow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:polars
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:ipython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:onnx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:onnx-runtime
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:openvino
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:tensorflow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:h5py
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:shapely
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:streamlit
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
+  - target_id: tech:flask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-030"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -74,6 +174,156 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms ultralytics latest stable version 8.4.235 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ultralytics/json","source_tier":"tier2_registry_advisory","version_scope":"8.4.235","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/ultralytics/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/ultralytics/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: numpy>=1.23.0; platform_system != "Darwin" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: matplotlib>=3.3.0 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:opencv for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: opencv-python!=4.13.0.90,>=4.7.0 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: pillow>=7.1.2 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: requests>=2.23.0 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: torch>=1.8.0 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: psutil>=5.8.0 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:polars for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: polars>=0.20.4 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: ipython; extra == "dev" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: pytest; extra == "dev" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: pytest-xdist>=3.0.0; extra == "dev" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: coverage[toml]; extra == "dev" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: onnx>=1.12.0; platform_system != "Darwin" and extra == "export-base" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:ultralytics: PyPI requires_dist of ultralytics: onnxruntime<1.20.0 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:openvino for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: openvino>=2024.0.0; extra == "export-openvino" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:ultralytics: PyPI requires_dist of ultralytics: packaging>=26.0 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: setuptools<81.0.0; python_version >= "3.9" and extra == "export-legacy-torch" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:tensorflow for tech:ultralytics: PyPI requires_dist of ultralytics: tensorflow<=2.19.0,>=2.0.0 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: h5py!=3.11.0; platform_machine == "aarch64" and extra == "export-tensorflow" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:ultralytics: PyPI requires_dist of ultralytics: scikit-learn>=1.3.2 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:typer for tech:ultralytics: PyPI requires_dist of ultralytics: typer<0.29.0 (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:shapely for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: shapely>=2.0.0; extra == "solutions" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:streamlit for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: streamlit>=1.51.0; python_version >= "3.10" and extra == "solutions" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-030
+    claim: 'Staging draft evidence: relationship requires tech:flask for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: flask>=3.0.1; extra == "solutions" (source: https://pypi.org/pypi/ultralytics/json).'
+    source_url: https://pypi.org/pypi/ultralytics/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Model names, task heads, and export formats rotate across YOLO releases; pin the package and weights file together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

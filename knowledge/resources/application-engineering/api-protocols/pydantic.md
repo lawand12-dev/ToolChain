@@ -111,6 +111,10 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:email-validator
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -142,6 +146,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:email-validator for tech:pydantic: PyPI requires_dist of pydantic@2.14.4: email-validator>=2.0.0; extra == "email" (source: https://pypi.org/pypi/pydantic/json).'
+    source_url: https://pypi.org/pypi/pydantic/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Python 3.15 support was initial in 2.14.0b1; verify wheel availability for newer CPython versions."
 spec:

@@ -29,6 +29,19 @@ pricing:
   summary: "Free tier plus usage-based paid plans scaling by logged requests/storage, per official pricing page."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Hobby
+      price_usd_month: 0
+      summary: 'Free tier: 10,000 requests/mo, 1 GB storage, 1 seat, 1 organization, 7-day retention, 10 logs/min ingestion'
+    - name: Pro
+      price_usd_month: 79
+      summary: '$79/mo: unlimited seats, 1 organization, 10K free requests + usage-based thereafter, 1 GB free storage + usage-based, 1-month retention, 1,000 logs/min ingestion; 7-day free trial'
+    - name: Team
+      price_usd_month: 799
+      summary: '$799/mo: unlimited seats, 5 organizations, 10K free requests + usage-based thereafter, 1 GB free storage + usage-based, 3-month retention, 15,000 logs/min ingestion; 7-day free trial'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom pricing (contact sales): unlimited organizations, forever retention, 30,000 logs/min ingestion, 1,000 API calls/min'
 platforms: ["cloud", "browser"]
 languages: ["Python", "TypeScript", "HTTP/JSON"]
 software_status:
@@ -63,6 +76,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Helicone is an LLM observability/gateway platform whose official pricing page describes usage-based plans.", "source_url": "https://www.helicone.ai/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Helicone documentation covers request logging, gateway routing, caching, and cost/latency analytics for LLM calls.", "source_url": "https://docs.helicone.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:helicone: pricing.tiers (source: https://www.helicone.ai/pricing).'
+    source_url: https://www.helicone.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["Exact free-tier quotas, overage prices, and retention windows were not pinned here; check the pricing page at adoption.", "Whether the open-source gateway components change the hosted service terms was not asserted in this entry."]
 spec:
   service_model: "saas_api"

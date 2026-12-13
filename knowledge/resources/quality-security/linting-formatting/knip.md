@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:picomatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:smol-toml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists knip version 6.55.0 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/knip", "source_tier": "tier2_registry_advisory", "version_scope": "6.55.0", "observed_at": "2026-12-12"}
@@ -45,6 +57,24 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:knip: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/webpro-nl/knip).'
     source_url: https://github.com/webpro-nl/knip
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:knip: npm registry dependencies of knip@6.56.0: picomatch ^4.0.7 (source: https://registry.npmjs.org/knip).'
+    source_url: https://registry.npmjs.org/knip
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:smol-toml for tech:knip: npm registry dependencies of knip@6.56.0: smol-toml ^1.9.1 (source: https://registry.npmjs.org/knip).'
+    source_url: https://registry.npmjs.org/knip
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:knip: npm registry dependencies of knip@6.56.0: yaml ^2.9.1 (source: https://registry.npmjs.org/knip).'
+    source_url: https://registry.npmjs.org/knip
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

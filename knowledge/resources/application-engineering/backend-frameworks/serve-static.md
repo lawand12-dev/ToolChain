@@ -40,6 +40,10 @@ fit:
 relationships:
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Serve-static's examples include serving files with a vanilla node.js http server.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:express", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Serve-static is the Express project's middleware that creates a new middleware function to serve files from a root directory.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:escape-html
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists serve-static version 2.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/serve-static", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.1", "observed_at": "2026-12-12"}
@@ -48,6 +52,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:serve-static: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/expressjs/serve-static).'
     source_url: https://github.com/expressjs/serve-static
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:escape-html for tech:serve-static: npm registry dependencies of serve-static@2.2.1: escape-html ^1.0.3 (source: https://registry.npmjs.org/serve-static).'
+    source_url: https://registry.npmjs.org/serve-static
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

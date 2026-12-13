@@ -103,6 +103,26 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:chai
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:es-module-lexer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:magic-string
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:picomatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:why-is-node-running
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -136,17 +156,47 @@ evidence:
     version_scope: 5.x
     observed_at: '2026-12-11'
   - id: ev-005
-    claim: "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/vitest
-    source_tier: tier2_registry_advisory
+    claim: "Official Vitest GitHub release v5.0.0 published 2026-09-03; releases page marks v5.1.2 Latest (25 Nov 2026), confirming tracked major 5."
+    source_url: https://github.com/vitest-dev/vitest/releases/tag/v5.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-006
-    claim: "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/vitest
-    source_tier: tier2_registry_advisory
+    claim: "Official Vitest GitHub release v5.0.0 published 2026-09-03; releases page marks v5.1.2 Latest (25 Nov 2026), confirming tracked major 5."
+    source_url: https://github.com/vitest-dev/vitest/releases/tag/v5.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
+  - id: ev-007
+    claim: "vitest@5.1.2 (official vitest-dev/vitest packages/vitest/package.json at tag v5.1.2; catalog: resolved in root pnpm-workspace.yaml) depends on chai ^6.3.0."
+    source_url: https://github.com/vitest-dev/vitest/blob/v5.1.2/pnpm-workspace.yaml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: "vitest@5.1.2 (official vitest-dev/vitest packages/vitest/package.json at tag v5.1.2) depends on es-module-lexer ^2.3.2."
+    source_url: https://github.com/vitest-dev/vitest/blob/v5.1.2/packages/vitest/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: "vitest@5.1.2 (official vitest-dev/vitest packages/vitest/package.json at tag v5.1.2; catalog: resolved in root pnpm-workspace.yaml) depends on magic-string ^1.4.5."
+    source_url: https://github.com/vitest-dev/vitest/blob/v5.1.2/pnpm-workspace.yaml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: "vitest@5.1.2 (official vitest-dev/vitest packages/vitest/package.json at tag v5.1.2) depends on picomatch ^4.0.7."
+    source_url: https://github.com/vitest-dev/vitest/blob/v5.1.2/packages/vitest/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: "vitest@5.1.2 (official vitest-dev/vitest packages/vitest/package.json at tag v5.1.2) depends on why-is-node-running 3.2.1."
+    source_url: https://github.com/vitest-dev/vitest/blob/v5.1.2/packages/vitest/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Long-term browser-mode stabilization details across all CI providers require re-verification per minor release.
 spec:

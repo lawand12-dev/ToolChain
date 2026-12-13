@@ -17,7 +17,7 @@ external_ids:
   github_repo: "LostRuins/KoboldCpp"
 links:
   official_site: "https://koboldai.org"
-  documentation: null
+  documentation: https://koboldcpp.net
   repository: "https://github.com/LostRuins/KoboldCpp"
   changelog: "https://github.com/LostRuins/KoboldCpp/releases"
   pricing: null
@@ -68,6 +68,12 @@ evidence:
   - {"id": "ev-001", "claim": "The LostRuins/KoboldCpp repository provides KoboldCpp as a self-contained local text-generation application.", "source_url": "https://github.com/LostRuins/KoboldCpp", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The KoboldCpp README documents running local models with its UI and generation settings.", "source_url": "https://github.com/LostRuins/KoboldCpp#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms LostRuins/KoboldCpp license AGPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/LostRuins/KoboldCpp/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:koboldcpp: links.documentation (source: https://github.com/LostRuins/koboldcpp).'
+    source_url: https://github.com/LostRuins/koboldcpp
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact licence terms for the combined application were not pinned to an SPDX identifier in this record."
   - "Supported model formats and GPU backends vary by release build; pin the release you tested."

@@ -37,7 +37,91 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:boto3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:deltalake
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:geopandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pyproj
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:async-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pymysql
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:openpyxl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:jsonpath-ng
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:requests-aws4auth
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:oracledb
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:pg8000
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:pyiceberg
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:ray
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:redshift-connector
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists awswrangler version 3.18.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/awswrangler/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.18.0", "observed_at": "2026-12-12"}
@@ -46,6 +130,132 @@ evidence:
   - {"id":"ev-004","claim":"PyPI registry confirms awswrangler module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/awswrangler/json","source_tier":"tier2_registry_advisory","version_scope":"3.18.0","observed_at":"2026-12-12"}
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:awswrangler: maintainer.name, maintainer.type (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: boto3<2,>=1.20.32 (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: numpy<3.0,>=1.26 (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: packaging<27.0,>=21.1 (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pandas<4.0.0,>=1.2.0 (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pyarrow<27.0.0,>=8.0.0 (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: setuptools; python_version >= "3.12" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:deltalake for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: deltalake<1.7.0,>=0.18.0; extra == "deltalake" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:geopandas for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: geopandas<2,>=1.0.0; extra == "geopandas" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pyproj for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pyproj<3.7.2,>=3.6; extra == "geopandas" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: aiohttp<4,>=3.12.14; extra == "gremlin" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:async-timeout for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: async-timeout<6.0.0,>=4.0.3; extra == "gremlin" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: requests<3,>=2.33.0; extra == "gremlin" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pymysql for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pymysql<2,>=1.0.0; extra == "mysql" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:openpyxl for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: openpyxl<4,>=3.0.0; extra == "openpyxl" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:jsonpath-ng for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: jsonpath-ng<2,>=1.5.3; extra == "opensearch" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:requests-aws4auth for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: requests-aws4auth<2,>=1.1.1; extra == "opensearch" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:oracledb for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: oracledb<27,>=1; extra == "oracle" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:pg8000 for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pg8000<2,>=1.29.0; extra == "postgres" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:pyiceberg for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pyiceberg[pyarrow]<1,>=0.7.0; extra == "pyiceberg" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:ray for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: ray[data,default]<3,>=2.55.0; python_version < "3.15" and extra == "ray" (source: https://pypi.org/pypi/awswrangler/json).'
+    source_url: https://pypi.org/pypi/awswrangler/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:redshift-connector for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: redshift-connector<3,>=2.0.0; extra == "redshift" (source: https://pypi.org/pypi/awswrangler/json).'
     source_url: https://pypi.org/pypi/awswrangler/json
     source_tier: tier2_registry_advisory
     version_scope: null

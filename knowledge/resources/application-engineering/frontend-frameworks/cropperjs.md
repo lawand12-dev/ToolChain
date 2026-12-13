@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "cropperjs", github_repo: "fengyuanchen/cropperjs"}
 links:
   official_site: "https://github.com/fengyuanchen/cropperjs/tree/main/packages/cropperjs/#readme"
-  documentation: null
+  documentation: https://fengyuanchen.github.io/cropperjs/
   repository: "https://github.com/fengyuanchen/cropperjs"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:cropperjs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/cropperjs).'
     source_url: https://registry.npmjs.org/cropperjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:cropperjs: links.documentation (source: https://github.com/fengyuanchen/cropperjs).'
+    source_url: https://github.com/fengyuanchen/cropperjs
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

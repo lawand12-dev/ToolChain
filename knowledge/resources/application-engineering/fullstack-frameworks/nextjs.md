@@ -126,6 +126,10 @@ relationships:
     status: verified
     evidence_ids:
       - ev-002
+  - target_id: tech:postcss
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -158,6 +162,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 16.x
     observed_at: '2026-12-11'
+  - id: ev-005
+    claim: "next@16.5.1 (official vercel/next.js packages/next/package.json at tag v16.5.1) depends on postcss 8.5.23."
+    source_url: https://github.com/vercel/next.js/blob/v16.5.1/packages/next/package.json
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Self-hosted multi-region ISR cache consistency behavior varies across third-party cache adapters and was not benchmarked here.
 spec:

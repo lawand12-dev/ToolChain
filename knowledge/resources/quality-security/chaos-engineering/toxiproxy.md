@@ -17,7 +17,7 @@ external_ids:
   github_repo: "Shopify/toxiproxy"
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/shopify/toxiproxy
   repository: "https://github.com/Shopify/toxiproxy"
   changelog: null
   pricing: null
@@ -103,6 +103,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.13.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:toxiproxy: links.documentation (source: https://github.com/Shopify/toxiproxy).'
+    source_url: https://github.com/Shopify/toxiproxy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Toxiproxy version was not pinned in this entry; check GitHub releases before pinning."
   - "Client library maturity varies by language; verify the client you import."

@@ -63,6 +63,10 @@ fit:
 relationships:
   - {"target_id": "tech:pytorch", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "RWKV reference training/inference code is implemented in PyTorch.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:transformers", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Recurrent-architecture alternative to mainstream Transformer implementations.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:tokenizers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -75,6 +79,12 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms rwkv latest stable version 0.8.32 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rwkv/json","source_tier":"tier2_registry_advisory","version_scope":"0.8.32","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:rwkv: versions.tracked_majors (source: https://pypi.org/pypi/rwkv/json).'
+    source_url: https://pypi.org/pypi/rwkv/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:rwkv: PyPI requires_dist of rwkv@0.8.32: tokenizers>=0.13.2 (source: https://pypi.org/pypi/rwkv/json).'
     source_url: https://pypi.org/pypi/rwkv/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -854,6 +854,120 @@ ${UNKNOWN_BODY}`,
     );
   });
 
+  it("applies versions.latest_stable inside a quoted-key flow versions line", () => {
+    const f = setup();
+    writeFileSync(
+      join(f.recordsDir, "flowy.md"),
+      `---
+schema_version: 2.0.0
+id: tech:flowy
+kind: library
+name: Flowy
+versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+evidence:
+  - id: ev-001
+    claim: Existing flowy claim.
+    source_url: https://flowy.example
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-01-01"
+unknowns:
+  - Flowy unknown.
+---
+${UNKNOWN_BODY}`,
+      "utf8",
+    );
+    const path = join(f.root, "flowy-drafts.json");
+    writeFileSync(
+      path,
+      `${JSON.stringify({
+        observed_at: "2026-12-13",
+        drafts: [
+          {
+            record_id: "tech:flowy",
+            observed_at: "2026-12-13",
+            source_url: "https://github.com/example/flowy/releases/tag/v1.2.3",
+            fields: {
+              "versions.latest_stable": {
+                before: null,
+                draft_after: "1.2.3",
+                evidence_note: "GitHub latest release tag",
+              },
+            },
+          },
+        ],
+      })}\n`,
+      "utf8",
+    );
+    const report = applyStagingDrafts({
+      draftPaths: [path],
+      recordsDir: f.recordsDir,
+      dryRun: false,
+    });
+    expect(report.summary.applied_fields).toBe(1);
+    expect(frontmatter(join(f.recordsDir, "flowy.md"))["versions"]).toMatchObject({
+      scheme: "semver",
+      latest_stable: "1.2.3",
+    });
+  });
+
+  it("inserts pricing.tiers into a flow pricing map that has no tiers key", () => {
+    const f = setup();
+    writeFileSync(
+      join(f.recordsDir, "flowprice.md"),
+      `---
+schema_version: 2.0.0
+id: tech:flowprice
+kind: library
+name: FlowPrice
+pricing: {"model": "freemium", "summary": "Has flow pricing.", "status": "unknown", "evidence_ids": ["ev-001"]}
+evidence:
+  - id: ev-001
+    claim: Existing flowprice claim.
+    source_url: https://flowprice.example
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-01-01"
+unknowns:
+  - FlowPrice unknown.
+---
+${UNKNOWN_BODY}`,
+      "utf8",
+    );
+    const path = join(f.root, "flowprice-drafts.json");
+    writeFileSync(
+      path,
+      `${JSON.stringify({
+        observed_at: "2026-12-13",
+        drafts: [
+          {
+            record_id: "tech:flowprice",
+            observed_at: "2026-12-13",
+            source_url: "https://flowprice.example/pricing",
+            fields: {
+              "pricing.tiers": {
+                before: null,
+                draft_after: [{ name: "Pro", price_usd_month: 10, summary: "Pro tier." }],
+                evidence_note: "Official pricing page",
+              },
+            },
+          },
+        ],
+      })}\n`,
+      "utf8",
+    );
+    const report = applyStagingDrafts({
+      draftPaths: [path],
+      recordsDir: f.recordsDir,
+      dryRun: false,
+    });
+    expect(report.summary.applied_fields).toBe(1);
+    expect(frontmatter(join(f.recordsDir, "flowprice.md"))["pricing"]).toMatchObject({
+      model: "freemium",
+      tiers: [{ name: "Pro", price_usd_month: 10, summary: "Pro tier." }],
+    });
+  });
+
   it("relationships: long evidence claims are capped at the 260-char schema limit", () => {
     const { f, path } = writeEdgeFixture("edges-long.json", {
       observed_at: "2026-12-13",

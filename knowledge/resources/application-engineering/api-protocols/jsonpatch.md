@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "jsonpatch", github_repo: "stefankoegl/python-json-patch"}
 links:
   official_site: "https://python-json-patch.readthedocs.io/"
-  documentation: null
+  documentation: https://python-json-patch.readthedocs.org/
   repository: "https://github.com/stefankoegl/python-json-patch"
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:jsonpointer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists jsonpatch version 1.48 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/jsonpatch/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.48", "observed_at": "2026-12-12"}
@@ -45,6 +49,18 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms jsonpatch module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jsonpatch/json","source_tier":"tier2_registry_advisory","version_scope":"1.48","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:jsonpatch: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/jsonpatch/json).'
+    source_url: https://pypi.org/pypi/jsonpatch/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:jsonpatch: links.documentation (source: https://github.com/stefankoegl/python-json-patch).'
+    source_url: https://github.com/stefankoegl/python-json-patch
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:jsonpointer for tech:jsonpatch: PyPI requires_dist of jsonpatch@1.48: jsonpointer>=3.8 (source: https://pypi.org/pypi/jsonpatch/json).'
     source_url: https://pypi.org/pypi/jsonpatch/json
     source_tier: tier2_registry_advisory
     version_scope: null

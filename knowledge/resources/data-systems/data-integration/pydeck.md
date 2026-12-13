@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "pydeck", github_repo: "visgl/deck.gl"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://deck.gl
   repository: "https://github.com/visgl/deck.gl"
   changelog: null
   pricing: null
@@ -43,7 +43,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:traitlets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pydeck version 0.9.4 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pydeck/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.9.4", "observed_at": "2026-12-12"}
@@ -53,6 +65,30 @@ evidence:
   - {"id":"ev-005","claim":"PyPI registry confirms pydeck module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pydeck/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.4","observed_at":"2026-12-12"}
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:pydeck: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pydeck/json).'
+    source_url: https://pypi.org/pypi/pydeck/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:pydeck: links.documentation (source: https://github.com/visgl/deck.gl).'
+    source_url: https://github.com/visgl/deck.gl
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:pydeck: PyPI requires_dist of pydeck@0.9.4: jinja2>=2.10.1 (source: https://pypi.org/pypi/pydeck/json).'
+    source_url: https://pypi.org/pypi/pydeck/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:pydeck: PyPI requires_dist of pydeck@0.9.4: numpy>=1.16.4 (source: https://pypi.org/pypi/pydeck/json).'
+    source_url: https://pypi.org/pypi/pydeck/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:traitlets for tech:pydeck: PyPI requires_dist of pydeck@0.9.4: traitlets>=4.3.2; extra == "jupyter" (source: https://pypi.org/pypi/pydeck/json).'
     source_url: https://pypi.org/pypi/pydeck/json
     source_tier: tier2_registry_advisory
     version_scope: null

@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pygame-ce", github_repo: "pygame-community/pygame-ce"}
 links:
   official_site: "https://pyga.me/docs"
-  documentation: null
+  documentation: https://pyga.me
   repository: "https://github.com/pygame-community/pygame-ce"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:pygame-ce: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pygame-ce/json).'
     source_url: https://pypi.org/pypi/pygame-ce/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:pygame-ce: links.documentation (source: https://github.com/pygame-community/pygame-ce).'
+    source_url: https://github.com/pygame-community/pygame-ce
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

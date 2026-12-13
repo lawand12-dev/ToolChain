@@ -79,6 +79,10 @@ relationships:
   - {"target_id": "tech:onnx", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "ONNX models are converted to OpenVINO IR for optimised Intel-device inference.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:onnx-runtime", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Cross-vendor ONNX inference alternative to OpenVINO's Intel-optimised runtime.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "PyTorch models are exported/converted into OpenVINO IR for deployment.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -91,6 +95,12 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms openvino latest stable version 2026.5.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/openvino/json","source_tier":"tier2_registry_advisory","version_scope":"2026.5.1","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:openvino: versions.tracked_majors (source: https://pypi.org/pypi/openvino/json).'
+    source_url: https://pypi.org/pypi/openvino/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:openvino: PyPI requires_dist of openvino@2026.5.1: numpy<2.6.0,>=1.16.6 (source: https://pypi.org/pypi/openvino/json).'
     source_url: https://pypi.org/pypi/openvino/json
     source_tier: tier2_registry_advisory
     version_scope: null

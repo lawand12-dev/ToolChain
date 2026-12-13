@@ -37,7 +37,39 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pyproject-hooks
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:importlib-metadata
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tomli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:keyring
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:uv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:virtualenv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists build version 1.6.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/build/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.6.1", "observed_at": "2026-12-12"}
@@ -51,6 +83,54 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:build: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pypa/build).'
     source_url: https://github.com/pypa/build
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:build: PyPI requires_dist of build@1.6.1: packaging>=24.0 (source: https://pypi.org/pypi/build/json).'
+    source_url: https://pypi.org/pypi/build/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pyproject-hooks for tech:build: PyPI requires_dist of build@1.6.1: pyproject_hooks (source: https://pypi.org/pypi/build/json).'
+    source_url: https://pypi.org/pypi/build/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:build: PyPI requires_dist of build@1.6.1: colorama; os_name == "nt" (source: https://pypi.org/pypi/build/json).'
+    source_url: https://pypi.org/pypi/build/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:build: PyPI requires_dist of build@1.6.1: importlib-metadata>=4.6; python_full_version < "3.10.2" (source: https://pypi.org/pypi/build/json).'
+    source_url: https://pypi.org/pypi/build/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:build: PyPI requires_dist of build@1.6.1: tomli>=1.1.0; python_version < "3.11" (source: https://pypi.org/pypi/build/json).'
+    source_url: https://pypi.org/pypi/build/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:keyring for tech:build: PyPI requires_dist of build@1.6.1: keyring; extra == "keyring" (source: https://pypi.org/pypi/build/json).'
+    source_url: https://pypi.org/pypi/build/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:uv for tech:build: PyPI requires_dist of build@1.6.1: uv>=0.1.18; extra == "uv" (source: https://pypi.org/pypi/build/json).'
+    source_url: https://pypi.org/pypi/build/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:build: PyPI requires_dist of build@1.6.1: virtualenv>=20.36.1; extra == "virtualenv" (source: https://pypi.org/pypi/build/json).'
+    source_url: https://pypi.org/pypi/build/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

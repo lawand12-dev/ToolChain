@@ -61,6 +61,38 @@ fit:
 relationships:
   - {"target_id": "tech:whisperx", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "WhisperX builds its transcription pipeline on faster-whisper models.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:deepgram", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Self-hosted local transcription instead of Deepgram's hosted speech API.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:ctranslate2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:tokenizers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:onnx-runtime
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:av
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:transformers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -73,6 +105,54 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms faster-whisper latest stable version 1.2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/faster-whisper/json","source_tier":"tier2_registry_advisory","version_scope":"1.2.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/faster-whisper/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/faster-whisper/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:ctranslate2 for tech:faster-whisper: PyPI requires_dist of faster-whisper@1.2.1: ctranslate2<5,>=4.0 (source: https://pypi.org/pypi/faster-whisper/json).'
+    source_url: https://pypi.org/pypi/faster-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:faster-whisper: PyPI requires_dist of faster-whisper@1.2.1: huggingface-hub>=0.21 (source: https://pypi.org/pypi/faster-whisper/json).'
+    source_url: https://pypi.org/pypi/faster-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:faster-whisper: PyPI requires_dist of faster-whisper@1.2.1: tokenizers<1,>=0.13 (source: https://pypi.org/pypi/faster-whisper/json).'
+    source_url: https://pypi.org/pypi/faster-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:faster-whisper: PyPI requires_dist of faster-whisper@1.2.1: onnxruntime<2,>=1.14 (source: https://pypi.org/pypi/faster-whisper/json).'
+    source_url: https://pypi.org/pypi/faster-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:av for tech:faster-whisper: PyPI requires_dist of faster-whisper@1.2.1: av>=11 (source: https://pypi.org/pypi/faster-whisper/json).'
+    source_url: https://pypi.org/pypi/faster-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:faster-whisper: PyPI requires_dist of faster-whisper@1.2.1: tqdm (source: https://pypi.org/pypi/faster-whisper/json).'
+    source_url: https://pypi.org/pypi/faster-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:faster-whisper: PyPI requires_dist of faster-whisper@1.2.1: transformers[torch]>=4.23; extra == "conversion" (source: https://pypi.org/pypi/faster-whisper/json).'
+    source_url: https://pypi.org/pypi/faster-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:faster-whisper: PyPI requires_dist of faster-whisper@1.2.1: pytest==7.*; extra == "dev" (source: https://pypi.org/pypi/faster-whisper/json).'
+    source_url: https://pypi.org/pypi/faster-whisper/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Model size, compute_type, and device choices change speed/accuracy materially; benchmark per hardware and language."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

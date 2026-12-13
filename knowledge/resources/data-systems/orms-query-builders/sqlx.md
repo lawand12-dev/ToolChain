@@ -43,7 +43,10 @@ versions:
   scheme: semver
   latest_stable: 0.9.1
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-12-28"
 fit:
   use_when:
     - {statement: "Rust services need SQL checked against a live database at compile time with typed result rows.", evidence_ids: ["ev-002"]}
@@ -71,6 +74,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:sqlx: versions.latest_stable (source: https://crates.io/api/v1/crates/sqlx).'
     source_url: https://crates.io/api/v1/crates/sqlx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sqlx: versions.tracked_majors (source: https://crates.io/api/v1/crates/sqlx/versions).'
+    source_url: https://crates.io/api/v1/crates/sqlx/versions
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

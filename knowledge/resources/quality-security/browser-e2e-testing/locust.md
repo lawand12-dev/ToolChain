@@ -71,6 +71,50 @@ relationships:
     conditions: "Locust user classes are written in Python and run with the locust CLI."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: tech:flask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:gevent
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:msgpack
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:python-socketio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:pyzmq
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:werkzeug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:dnspython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -98,6 +142,72 @@ evidence:
     observed_at: '2026-12-12'
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:locust: versions.tracked_majors (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:flask for tech:locust: PyPI requires_dist of locust@2.48.0: flask>=2.0.0 (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:gevent for tech:locust: PyPI requires_dist of locust@2.48.0: gevent>=24.11.1 (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:locust: PyPI requires_dist of locust@2.48.0: msgpack>=1.0.0 (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:locust: PyPI requires_dist of locust@2.48.0: psutil>=5.9.1 (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:locust: PyPI requires_dist of locust@2.48.0: pytest<10,>=8.3.3 (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:python-socketio for tech:locust: PyPI requires_dist of locust@2.48.0: python-socketio[client]>=5.13.0 (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:pyzmq for tech:locust: PyPI requires_dist of locust@2.48.0: pyzmq>=25.0.0 (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:locust: PyPI requires_dist of locust@2.48.0: requests>=2.33.1 (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:locust: PyPI requires_dist of locust@2.48.0: urllib3>=2.8.0 (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:werkzeug for tech:locust: PyPI requires_dist of locust@2.48.0: werkzeug>=2.0.0 (source: https://pypi.org/pypi/locust/json).'
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:dnspython for tech:locust: PyPI requires_dist of locust@2.48.0: dnspython>=2.9.2; extra == "dns" (source: https://pypi.org/pypi/locust/json).'
     source_url: https://pypi.org/pypi/locust/json
     source_tier: tier2_registry_advisory
     version_scope: null

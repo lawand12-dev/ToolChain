@@ -57,6 +57,58 @@ fit:
 relationships:
   - {target_id: tech:kafka, relation: works_with, status: conditional, conditions: "Faust applications consume and produce Kafka topics as their streaming transport.", evidence_ids: ["ev-002"]}
   - {target_id: tech:redis, relation: works_with, status: conditional, conditions: "Faust commonly uses Redis or RocksDB-backed tables to persist streaming state.", evidence_ids: ["ev-002"]}
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:croniter
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:confluent-kafka
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:uvloop
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:cython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:fastapi
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:uvicorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:prometheus-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:dnspython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -72,6 +124,84 @@ evidence:
   - {"id":"ev-003","claim":"GitHub latest release confirms faust-streaming/faust latest stable version 0.15.5 (accessed 2026-12-12).","source_url":"https://github.com/faust-streaming/faust/releases/tag/v0.15.5","source_tier":"tier2_registry_advisory","version_scope":"0.15.5","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:faust: versions.tracked_majors (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: aiohttp<4.0,>=3.8.0 (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: click<8.4,>=6.7 (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: croniter>=0.3.16 (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: packaging>=20.0 (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:confluent-kafka for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: confluent-kafka>=2.0.0; extra == "ckafka" (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: orjson<4.0,>=2.0; extra == "orjson" (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: uvloop>=0.8.1; extra == "uvloop" (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:cython for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: cython; extra == "cython" (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: fastapi>=0.100.0; extra == "fastapi" (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: uvicorn>=0.27.0; extra == "fastapi" (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: prometheus_client; extra == "prometheus" (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: pyyaml>=5.1; extra == "yaml" (source: https://pypi.org/pypi/faust-streaming/json).'
+    source_url: https://pypi.org/pypi/faust-streaming/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:dnspython for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: dnspython; extra == "eventlet" (source: https://pypi.org/pypi/faust-streaming/json).'
     source_url: https://pypi.org/pypi/faust-streaming/json
     source_tier: tier2_registry_advisory
     version_scope: null

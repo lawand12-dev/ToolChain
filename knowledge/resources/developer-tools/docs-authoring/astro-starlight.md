@@ -82,6 +82,26 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:hast-util-to-html
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:i18next
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:magic-string
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:unified
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -125,6 +145,36 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:hast-util-to-html for tech:astro-starlight: npm registry dependencies of @astrojs/starlight@0.43.3: hast-util-to-html ^9.0.5 (source: https://registry.npmjs.org/%40astrojs%2Fstarlight).'
+    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:i18next for tech:astro-starlight: npm registry dependencies of @astrojs/starlight@0.43.3: i18next ^27.0.1 (source: https://registry.npmjs.org/%40astrojs%2Fstarlight).'
+    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:astro-starlight: npm registry dependencies of @astrojs/starlight@0.43.3: magic-string ^1.2.3 (source: https://registry.npmjs.org/%40astrojs%2Fstarlight).'
+    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:unified for tech:astro-starlight: npm registry dependencies of @astrojs/starlight@0.43.3: unified ^11.0.5 (source: https://registry.npmjs.org/%40astrojs%2Fstarlight).'
+    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:astro-starlight: npm registry dependencies of @astrojs/starlight@0.43.3: yaml ^2.9.1 (source: https://registry.npmjs.org/%40astrojs%2Fstarlight).'
+    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact 1.0.0 stable release timeline is not pinned."
 spec:

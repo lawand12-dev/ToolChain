@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "idb", github_repo: "jakearchibald/idb"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://www.npmjs.com/package/idb
   repository: "https://github.com/jakearchibald/idb"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:idb: maintainer.name, maintainer.type (source: https://registry.npmjs.org/idb).'
     source_url: https://registry.npmjs.org/idb
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:idb: links.documentation (source: https://github.com/jakearchibald/idb).'
+    source_url: https://github.com/jakearchibald/idb
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

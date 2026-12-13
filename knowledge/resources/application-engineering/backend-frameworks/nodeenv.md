@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "nodeenv", github_repo: "ekalinin/nodeenv"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://ekalinin.github.io/nodeenv/
   repository: "https://github.com/ekalinin/nodeenv"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:nodeenv: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/nodeenv/json).'
     source_url: https://pypi.org/pypi/nodeenv/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:nodeenv: links.documentation (source: https://github.com/ekalinin/nodeenv).'
+    source_url: https://github.com/ekalinin/nodeenv
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

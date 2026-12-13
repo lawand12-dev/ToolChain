@@ -63,6 +63,34 @@ fit:
 relationships:
   - {"target_id": "tech:pytorch", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "fairseq models and training loops are implemented in PyTorch.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:transformers", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Modern maintained sequence-model alternative to fairseq for new translation/NLP work.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:cython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:hydra-core
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:omegaconf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:regex
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:torchaudio
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -75,6 +103,48 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms fairseq latest stable version 0.12.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fairseq/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.2","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:fairseq: versions.tracked_majors (source: https://pypi.org/pypi/fairseq/json).'
+    source_url: https://pypi.org/pypi/fairseq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cython for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: cython (source: https://pypi.org/pypi/fairseq/json).'
+    source_url: https://pypi.org/pypi/fairseq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:hydra-core for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: hydra-core (<1.1,>=1.0.7) (source: https://pypi.org/pypi/fairseq/json).'
+    source_url: https://pypi.org/pypi/fairseq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: omegaconf (<2.1) (source: https://pypi.org/pypi/fairseq/json).'
+    source_url: https://pypi.org/pypi/fairseq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:regex for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: regex (source: https://pypi.org/pypi/fairseq/json).'
+    source_url: https://pypi.org/pypi/fairseq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: tqdm (source: https://pypi.org/pypi/fairseq/json).'
+    source_url: https://pypi.org/pypi/fairseq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:torchaudio for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: torchaudio (>=0.8.0) (source: https://pypi.org/pypi/fairseq/json).'
+    source_url: https://pypi.org/pypi/fairseq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: numpy (<1.20.0) ; python_version < "3.7" (source: https://pypi.org/pypi/fairseq/json).'
     source_url: https://pypi.org/pypi/fairseq/json
     source_tier: tier2_registry_advisory
     version_scope: null

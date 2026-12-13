@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "spdx-license-ids", github_repo: "jslicense/spdx-license-ids"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://spdx.org/licenses/
   repository: "https://github.com/jslicense/spdx-license-ids"
   changelog: null
   pricing: null

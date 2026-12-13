@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "amqplib", github_repo: "amqp-node/amqplib"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://amqp-node.github.io/amqplib/
   repository: "https://github.com/amqp-node/amqplib"
   changelog: null
   pricing: null
@@ -47,6 +47,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:amqplib: maintainer.name, maintainer.type (source: https://registry.npmjs.org/amqplib).'
     source_url: https://registry.npmjs.org/amqplib
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:amqplib: links.documentation (source: https://github.com/amqp-node/amqplib).'
+    source_url: https://github.com/amqp-node/amqplib
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

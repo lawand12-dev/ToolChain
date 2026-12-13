@@ -43,7 +43,37 @@ versions:
   scheme: semver
   latest_stable: "10.6.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2006-06-11"
+    - major: '2'
+      status: unknown
+      released_at: "2006-06-11"
+    - major: '3'
+      status: unknown
+      released_at: "2009-11-25"
+    - major: '4'
+      status: unknown
+      released_at: "2012-10-11"
+    - major: '5'
+      status: unknown
+      released_at: "2015-02-19"
+    - major: '6'
+      status: unknown
+      released_at: "2016-04-07"
+    - major: '7'
+      status: unknown
+      released_at: "2017-09-19"
+    - major: '8'
+      status: unknown
+      released_at: "2019-03-13"
+    - major: '9'
+      status: unknown
+      released_at: "2021-12-07"
+    - major: '10'
+      status: current
+      released_at: "2024-10-14"
 fit:
   use_when:
     - {statement: "A Java application needs embedded full-text search with analyzers, relevance scoring, and near-real-time indexing.", evidence_ids: ["ev-002"]}
@@ -69,6 +99,12 @@ evidence:
   - {id: ev-001, claim: "Apache Lucene GitHub repository publishes Lucene under the Apache License 2.0.", source_url: "https://github.com/apache/lucene", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Lucene documentation covers indexes, analyzers, queries, scoring, and the Java APIs.", source_url: "https://lucene.apache.org/core/documentation.html", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 10.6.1 confirmed via Official Apache Lucene homepage: 'Apache Lucene 10.6.1 available (08.Dec)'; Maven Central lucene-core metadata release = 10.6.1. (accessed 2026-12-12).", "source_url": "https://lucene.apache.org/", "source_tier": "tier1_official_primary", "version_scope": "10.6.1", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lucene: versions.tracked_majors (source: https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json).'
+    source_url: https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Lucene version compatibility across distributions such as Elasticsearch and Solr was not verified in this record."

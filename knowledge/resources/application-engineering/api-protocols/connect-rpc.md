@@ -38,6 +38,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "2.2.0"
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: null
+    - major: '1'
+      status: current
+      released_at: "2026-10-14"
 fit:
   use_when:
     - {statement: "You are building Protobuf RPC in Go and want handlers on net/http that also speak gRPC and gRPC-Web for browsers.", evidence_ids: ["ev-002"]}
@@ -74,6 +81,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.2.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:connect-rpc: versions.tracked_majors (source: https://proxy.golang.org/connectrpc.com/connect/@v/list).'
+    source_url: https://proxy.golang.org/connectrpc.com/connect/@v/list
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: []
 spec:
   package_ecosystem: "go"

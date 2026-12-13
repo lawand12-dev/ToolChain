@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:hypothesis
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pynacl version 1.6.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pynacl/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.6.2", "observed_at": "2026-12-12"}
@@ -52,6 +72,36 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:pynacl: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pyca/pynacl).'
     source_url: https://github.com/pyca/pynacl
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:pynacl: PyPI requires_dist of pynacl@1.6.2: pytest>=7.4.0; extra == "tests" (source: https://pypi.org/pypi/pynacl/json).'
+    source_url: https://pypi.org/pypi/pynacl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:pynacl: PyPI requires_dist of pynacl@1.6.2: pytest-cov>=2.10.1; extra == "tests" (source: https://pypi.org/pypi/pynacl/json).'
+    source_url: https://pypi.org/pypi/pynacl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:pynacl: PyPI requires_dist of pynacl@1.6.2: pytest-xdist>=3.5.0; extra == "tests" (source: https://pypi.org/pypi/pynacl/json).'
+    source_url: https://pypi.org/pypi/pynacl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:hypothesis for tech:pynacl: PyPI requires_dist of pynacl@1.6.2: hypothesis>=3.27.0; extra == "tests" (source: https://pypi.org/pypi/pynacl/json).'
+    source_url: https://pypi.org/pypi/pynacl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:pynacl: PyPI requires_dist of pynacl@1.6.2: sphinx<7; extra == "docs" (source: https://pypi.org/pypi/pynacl/json).'
+    source_url: https://pypi.org/pypi/pynacl/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

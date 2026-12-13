@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "2.14.8"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2009-07-25"
+    - major: '1'
+      status: unknown
+      released_at: "2009-07-25"
+    - major: '2'
+      status: unknown
+      released_at: "2010-10-10"
+    - major: '3'
+      status: unknown
+      released_at: "2014-06-02"
 fit:
   use_when:
     - statement: "A Ruby or Rails codebase wants readable BDD-style examples with built-in mocks, shared examples, and rich failure messages."
@@ -89,6 +101,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.14.8"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:rspec: versions.tracked_majors (source: https://rubygems.org/api/v1/versions/rspec.json).'
+    source_url: https://rubygems.org/api/v1/versions/rspec.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable RSpec gem versions were not pinned in this entry; check official releases before pinning in CI."
   - "Whether the meta-gem version you pin matches rspec-core, rspec-mocks, and rspec-expectations versions needs per-release checks."

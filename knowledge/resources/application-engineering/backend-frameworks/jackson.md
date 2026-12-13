@@ -33,9 +33,12 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 2.19.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2012-09-06"
 fit:
   use_when:
     - {statement: "You need to serialise Java objects to JSON and bind JSON payloads back to POJOs, records, or tree nodes in JVM services.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Jackson databind is distributed under the Apache License 2.0 in the FasterXML/jackson-databind repository LICENSE file on GitHub.", source_url: "https://github.com/FasterXML/jackson-databind/blob/2.x/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official jackson-databind README describes data binding of JSON to Java objects via ObjectMapper on top of the Jackson core parser and generator.", source_url: "https://github.com/FasterXML/jackson-databind#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:jackson: versions.tracked_majors, versions.latest_stable (source: https://search.maven.org/solrsearch/select?q=g:com.fasterxml.jackson.core+AND+a:jackson-databind&core=gav&rows=200&wt=json).'
+    source_url: https://search.maven.org/solrsearch/select?q=g:com.fasterxml.jackson.core+AND+a:jackson-databind&core=gav&rows=200&wt=json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Jackson releases on Maven Central."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

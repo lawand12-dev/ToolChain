@@ -29,6 +29,19 @@ pricing:
   summary: "Proprietary agent/cloud platform with a free tier and paid plans by endpoints/domains/features; current limits/prices belong on official ngrok pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: '$0: $5 of one-time included usage (no additional usage beyond credit), up to 3 online endpoints, 1GB data transfer, 20k HTTP/S requests, interstitial page on HTTP/S endpoints, assigned dev domain for public endpoints, 1 team member'
+    - name: Hobbyist
+      price_usd_month: 10
+      summary: '$10/month monthly-billed or $8/month billed annually ($96/yr): $10 monthly included usage (stops at credit end), up to 3 online endpoints, 5GB transfer, 100k HTTP/S requests, no interstitial, ngrok-branded domains, 1 member'
+    - name: Pay-as-you-go
+      price_usd_month: 20
+      summary: '$20/month base + usage ($20 included): unlimited endpoints/transfer/requests (5GB/100k included), no interstitial, own domain, unlimited members (3 included then $5/user), SSO/RBAC, wildcard endpoints, mTLS'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom sales pricing, no fixed monthly price: SSO/SAML+SCIM, SLAs, dedicated support, contracts/invoicing, SOC 2 reports, AWS Marketplace purchase option'
 platforms: ["linux", "macos", "windows", "cloud"]
 software_status:
   state: "active"
@@ -87,6 +100,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:ngrok: pricing.tiers (source: https://ngrok.com/pricing).'
+    source_url: https://ngrok.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current agent version, free/paid plan limits (domains, reserved endpoints, sessions), and regions are not pinned here; check official ngrok pricing/docs before relying on tunnels in production."
 spec:

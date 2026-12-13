@@ -134,27 +134,27 @@ evidence:
     version_scope: "1.x"
     observed_at: "2026-12-11"
   - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:jose for tech:better-auth: npm registry dependencies of better-auth@1.7.30: ^6.2.3 (source: https://registry.npmjs.org/better-auth).'
-    source_url: https://registry.npmjs.org/better-auth
-    source_tier: tier2_registry_advisory
+    claim: 'better-auth@1.7.30 (official repo package.json at tag v1.7.30) depends on jose ^6.2.3.'
+    source_url: https://github.com/better-auth/better-auth/blob/v1.7.30/packages/better-auth/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:kysely for tech:better-auth: npm registry dependencies of better-auth@1.7.30: ^0.28.17 || ^0.29.0 (source: https://registry.npmjs.org/better-auth).'
-    source_url: https://registry.npmjs.org/better-auth
-    source_tier: tier2_registry_advisory
+    claim: 'better-auth@1.7.30 (official repo package.json at tag v1.7.30) depends on kysely via catalog:, pinned in pnpm-workspace.yaml catalog as ^0.28.17 || ^0.29.0.'
+    source_url: https://github.com/better-auth/better-auth/blob/v1.7.30/packages/better-auth/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:nanostores for tech:better-auth: npm registry dependencies of better-auth@1.7.30: ^1.3.0 (source: https://registry.npmjs.org/better-auth).'
-    source_url: https://registry.npmjs.org/better-auth
-    source_tier: tier2_registry_advisory
+    claim: 'better-auth@1.7.30 (official repo package.json at tag v1.7.30) depends on nanostores via catalog:, pinned in pnpm-workspace.yaml catalog as ^1.3.0.'
+    source_url: https://github.com/better-auth/better-auth/blob/v1.7.30/packages/better-auth/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:better-auth: npm registry dependencies of better-auth@1.7.30: ^4.6.6 (source: https://registry.npmjs.org/better-auth).'
-    source_url: https://registry.npmjs.org/better-auth
-    source_tier: tier2_registry_advisory
+    claim: 'better-auth@1.7.30 (official repo package.json at tag v1.7.30) depends on zod via catalog:, pinned in pnpm-workspace.yaml catalog as ^4.6.6.'
+    source_url: https://github.com/better-auth/better-auth/blob/v1.7.30/packages/better-auth/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

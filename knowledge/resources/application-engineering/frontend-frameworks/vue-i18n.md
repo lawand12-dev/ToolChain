@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "vue-i18n", github_repo: "intlify/vue-i18n"}
 links:
   official_site: "https://github.com/intlify/vue-i18n/tree/master/packages/vue-i18n#readme"
-  documentation: null
+  documentation: https://vue-i18n.intlify.dev
   repository: "https://github.com/intlify/vue-i18n"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:vue-i18n: maintainer.name, maintainer.type (source: https://registry.npmjs.org/vue-i18n).'
     source_url: https://registry.npmjs.org/vue-i18n
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:vue-i18n: links.documentation (source: https://github.com/intlify/vue-i18n).'
+    source_url: https://github.com/intlify/vue-i18n
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -64,6 +64,106 @@ relationships:
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "GluonTS PyTorch estimators train GluonTS forecasting models on PyTorch.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:pandas", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Pandas-shaped series are converted into GluonTS datasets for training and prediction.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:prophet", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Probabilistic many-series forecasting library versus Prophet's additive ds/y business forecasting.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:toolz
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:docutils
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:flask
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:ipython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:lxml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:s3fs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
+  - target_id: tech:ujson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-026"]
+  - target_id: tech:waitress
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-027"]
+  - target_id: tech:statsmodels
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-028"]
+  - target_id: tech:prophet
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-029"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -76,6 +176,156 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms gluonts latest stable version 0.17.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/gluonts/json","source_tier":"tier2_registry_advisory","version_scope":"0.17.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:gluonts: versions.tracked_majors (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: numpy<3,>=1.16; python_version < "3.12" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pandas<3,>=1.4 (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pydantic<3,>=1.7 (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:toolz for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: toolz~=0.10 (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: tqdm~=4.23 (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pyarrow; extra == "arrow" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: click; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: docutils~=0.19.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:flask for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: flask~=3.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: ipython; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: lxml~=5.1.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: matplotlib~=3.6; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: orjson; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pytest-cov<5.0,>4.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pytest-timeout<3.0,>2.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pytest-xdist<4.0,>3.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pytest>7.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: requests; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: s3fs~=0.6; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: setuptools<71; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: sphinx~=5.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: relationship requires tech:ujson for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: ujson; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-027
+    claim: 'Staging draft evidence: relationship requires tech:waitress for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: waitress~=3.0.1; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-028
+    claim: 'Staging draft evidence: relationship requires tech:statsmodels for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: statsmodels~=0.11; extra == "m-competitions" (source: https://pypi.org/pypi/gluonts/json).'
+    source_url: https://pypi.org/pypi/gluonts/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: relationship requires tech:prophet for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: prophet~=1.0; extra == "prophet" (source: https://pypi.org/pypi/gluonts/json).'
     source_url: https://pypi.org/pypi/gluonts/json
     source_tier: tier2_registry_advisory
     version_scope: null

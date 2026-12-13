@@ -373,14 +373,20 @@ firewall enforcement is the fix path — see
 
 Promotion waves landed 2026-12-13. Final re-measurement
 (`npm run report:perfect --silent`, validate/check:data errors 0):
-thin 1534, core-or-above 1692, strict-or-above 1060, elite 147 of 3226
+thin 1374, core-or-above 1852, strict-or-above 1177, elite 131 of 3226
 records (baseline thin 1886 / core-or-above 1340 / strict-or-above
-1002 / elite 149). Remaining gaps: relationships_lt_3 2596,
-evidence_not_all_tier1 2125, missing_tracked_majors 1688,
-missing_docs_link 1391, no_relationships 808, missing_license_spdx
-523, missing_repo_link 523, evidence_lt_3 424, pricing_missing_tiers
-414, missing_spec 194, version_unpinned 190, pricing_unknown 71,
-missing_maintainer 18.
+1002 / elite 149). Remaining gaps: evidence_not_all_tier1 2251,
+relationships_lt_3 2250, missing_tracked_majors 1617,
+missing_docs_link 1091, missing_license_spdx 523, missing_repo_link
+521, no_relationships 512, pricing_missing_tiers 400, evidence_lt_3
+386, missing_spec 194, version_unpinned 176, pricing_unknown 71,
+missing_maintainer 18. Elite is below baseline because tier-2
+registry/edges evidence appended to formerly all-tier-1 records
+demotes elite → strict; 17 records were restored to elite by tier-1
+evidence replacements from pinned official files (vitest, drizzle-orm,
+better-auth, supabase, langfuse, mem0, prisma, backbone, turborepo,
+transformers, serena, langgraph), and sprint applies now skip
+currently-elite source records.
 
 Lane outcomes (all applied via `scripts/apply-staging-drafts.ts`):
 tracked-majors `unknown` enum + npm batches (619 records across the
@@ -400,8 +406,20 @@ pricing tiers applied; RunPod/OpenAI synthesized-tier drafts left
 unapplied in staging). Closed without apply: spec backfill (25 library
 candidates all no-format per `scripts/backfill-spec.ts` dry-run; other
 kinds require non-derivable fields) and license-expression lane
-(npm license pool exhausted). Crates tracked majors (10 records) not
-drafted. The real-agent trap-eval landed 2026-12-13 (n = 7, one sample
+(npm license pool exhausted). Sprint waves after the first merge added:
+PyPI dependency edges (3380 applied), npm external-id edges (809),
+GitHub homepage documentation links (281), GitHub latest-release pins
+(versioned schemes only), crates tracked majors (22, yanked excluded),
+other-ecosystem tracked majors (49: Go/Maven/NuGet/RubyGems/Hex/
+Packagist), Context.dev+Craft batches 4–8 (docs links and named-plan
+pricing verified on rendered official pages; synthesized/incomplete
+tiers held in staging), verified collection co-membership edges (187,
+status unknown), and tier-1 evidence replacements (38 entries across
+12 records, claims narrowed to pinned-tag official facts). Held
+unapplied in staging: Luma docs (firewall-unverifiable), FusionAuth
+pricing (MAU-dependent tiers unextracted), Spacelift pricing
+(conditionals only), e2b/duckdb/context-dev evidence (no official
+pinned-tag source found). The real-agent trap-eval landed 2026-12-13 (n = 7, one sample
 per cell): pass 5/7 with ToolChain vs 3/7 without, fabricated 0 vs 1,
 expected package 5/7 vs 4/7; both fail Apollo 4.x EOL and Pydantic 1.x
 prompt-mandated versions despite tool calls, so the CI firewall action

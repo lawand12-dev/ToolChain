@@ -90,6 +90,10 @@ relationships:
     conditions: "LlamaIndex indexes documents in Qdrant as a vector store for retrieval workloads."
     status: "verified"
     evidence_ids: ["ev-004"]
+  - target_id: tech:nltk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -121,6 +125,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.14.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:llama-index: PyPI requires_dist of llama-index@0.14.26: nltk>=3.9.3 (source: https://pypi.org/pypi/llama-index/json).'
+    source_url: https://pypi.org/pypi/llama-index/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Integration packages (llama-index-*) version independently of the core 0.14.26 release; pin each integration package you install."
 spec:

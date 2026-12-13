@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@testing-library/react", github_repo: "testing-library/react-testing-library"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://testing-library.com/react
   repository: "https://github.com/testing-library/react-testing-library"
   changelog: null
   pricing: null

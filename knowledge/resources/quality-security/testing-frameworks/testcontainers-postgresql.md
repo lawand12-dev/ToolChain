@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@testcontainers/postgresql", github_repo: "testcontainers/testcontainers-node"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://testcontainers.com
   repository: https://github.com/testcontainers/testcontainers-node
   changelog: null
   pricing: null
@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:testcontainers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @testcontainers/postgresql version 12.2.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@testcontainers%2fpostgresql", "source_tier": "tier2_registry_advisory", "version_scope": "12.2.2", "observed_at": "2026-12-12"}
@@ -45,6 +49,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:testcontainers-postgresql: links.repository (source: https://github.com/testcontainers/testcontainers-node).'
     source_url: https://github.com/testcontainers/testcontainers-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:testcontainers for tech:testcontainers-postgresql: npm registry dependencies of @testcontainers/postgresql@12.2.2: testcontainers ^12.2.2 (source: https://registry.npmjs.org/%40testcontainers%2Fpostgresql).'
+    source_url: https://registry.npmjs.org/%40testcontainers%2Fpostgresql
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

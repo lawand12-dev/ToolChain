@@ -104,6 +104,54 @@ relationships:
     conditions: "Cypress runs as a Node.js application and requires a supported Node.js runtime."
     status: "verified"
     evidence_ids: ["ev-004"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:dayjs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:debug
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:execa
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:fs-extra
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:is-installed-globally
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:lodash
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:log-symbols
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:minimist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:supports-color
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:tree-kill
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -141,6 +189,78 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:cypress: npm registry dependencies of cypress@16.5.1: chalk ^4.1.0 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:cypress: npm registry dependencies of cypress@16.5.1: commander ^6.2.1 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:dayjs for tech:cypress: npm registry dependencies of cypress@16.5.1: dayjs ^1.11.23 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:debug for tech:cypress: npm registry dependencies of cypress@16.5.1: debug ^4.3.4 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:execa for tech:cypress: npm registry dependencies of cypress@16.5.1: execa 4.1.0 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:cypress: npm registry dependencies of cypress@16.5.1: fs-extra ^9.1.0 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:is-installed-globally for tech:cypress: npm registry dependencies of cypress@16.5.1: is-installed-globally ~0.4.0 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:cypress: npm registry dependencies of cypress@16.5.1: lodash ^4.17.23 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:log-symbols for tech:cypress: npm registry dependencies of cypress@16.5.1: log-symbols ^4.0.0 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:cypress: npm registry dependencies of cypress@16.5.1: minimist ^1.2.8 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:cypress: npm registry dependencies of cypress@16.5.1: supports-color ^8.1.1 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:tree-kill for tech:cypress: npm registry dependencies of cypress@16.5.1: tree-kill 1.2.2 (source: https://registry.npmjs.org/cypress).'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Cypress Cloud free/paid recording and parallelization quotas change over time; verify on cypress.io/pricing before committing CI budgets."
 spec:

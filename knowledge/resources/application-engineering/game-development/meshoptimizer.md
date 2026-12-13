@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "meshoptimizer", github_repo: "zeux/meshoptimizer"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://meshoptimizer.org/
   repository: "https://github.com/zeux/meshoptimizer"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:meshoptimizer: maintainer.name, maintainer.type (source: https://registry.npmjs.org/meshoptimizer).'
     source_url: https://registry.npmjs.org/meshoptimizer
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:meshoptimizer: links.documentation (source: https://github.com/zeux/meshoptimizer).'
+    source_url: https://github.com/zeux/meshoptimizer
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

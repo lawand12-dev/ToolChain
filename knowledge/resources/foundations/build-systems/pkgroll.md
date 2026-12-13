@@ -37,7 +37,31 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:rollup-plugin-commonjs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:cjs-module-lexer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:esbuild
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:magic-string
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:rollup
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists pkgroll version 2.29.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/pkgroll", "source_tier": "tier2_registry_advisory", "version_scope": "2.29.1", "observed_at": "2026-12-12"}
@@ -45,6 +69,42 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:pkgroll: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/privatenumber/pkgroll).'
     source_url: https://github.com/privatenumber/pkgroll
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:rollup-plugin-commonjs for tech:pkgroll: npm registry dependencies of pkgroll@2.29.1: @rollup/plugin-commonjs ^29.0.3 (source: https://registry.npmjs.org/pkgroll).'
+    source_url: https://registry.npmjs.org/pkgroll
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:cjs-module-lexer for tech:pkgroll: npm registry dependencies of pkgroll@2.29.1: cjs-module-lexer ^2.2.1 (source: https://registry.npmjs.org/pkgroll).'
+    source_url: https://registry.npmjs.org/pkgroll
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:esbuild for tech:pkgroll: npm registry dependencies of pkgroll@2.29.1: esbuild ^0.28.2 (source: https://registry.npmjs.org/pkgroll).'
+    source_url: https://registry.npmjs.org/pkgroll
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:pkgroll: npm registry dependencies of pkgroll@2.29.1: magic-string ^1.2.2 (source: https://registry.npmjs.org/pkgroll).'
+    source_url: https://registry.npmjs.org/pkgroll
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:rollup for tech:pkgroll: npm registry dependencies of pkgroll@2.29.1: rollup ^4.62.5 (source: https://registry.npmjs.org/pkgroll).'
+    source_url: https://registry.npmjs.org/pkgroll
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:pkgroll: npm registry dependencies of pkgroll@2.29.1: yaml ^2.9.0 (source: https://registry.npmjs.org/pkgroll).'
+    source_url: https://registry.npmjs.org/pkgroll
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

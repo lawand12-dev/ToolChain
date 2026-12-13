@@ -39,6 +39,26 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:gunicorn", relation: "alternative_to", status: "conditional", conditions: "Waitress is a WSGI server for Python applications, while Gunicorn is a Unix WSGI server supporting pre-fork workers and production deployments.", evidence_ids: ["ev-001"]}
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:docutils
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:coverage
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists waitress version 3.0.2 under license Zope Public License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/waitress/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.2", "observed_at": "2026-12-12"}
@@ -46,6 +66,36 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms waitress module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/waitress/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.2","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:waitress: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/waitress/json).'
+    source_url: https://pypi.org/pypi/waitress/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:waitress: PyPI requires_dist of waitress@3.0.2: Sphinx>=1.8.1; extra == "docs" (source: https://pypi.org/pypi/waitress/json).'
+    source_url: https://pypi.org/pypi/waitress/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:waitress: PyPI requires_dist of waitress@3.0.2: docutils; extra == "docs" (source: https://pypi.org/pypi/waitress/json).'
+    source_url: https://pypi.org/pypi/waitress/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:waitress: PyPI requires_dist of waitress@3.0.2: pytest; extra == "testing" (source: https://pypi.org/pypi/waitress/json).'
+    source_url: https://pypi.org/pypi/waitress/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:waitress: PyPI requires_dist of waitress@3.0.2: pytest-cov; extra == "testing" (source: https://pypi.org/pypi/waitress/json).'
+    source_url: https://pypi.org/pypi/waitress/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:waitress: PyPI requires_dist of waitress@3.0.2: coverage>=7.6.0; extra == "testing" (source: https://pypi.org/pypi/waitress/json).'
     source_url: https://pypi.org/pypi/waitress/json
     source_tier: tier2_registry_advisory
     version_scope: null

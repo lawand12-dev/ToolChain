@@ -18,6 +18,7 @@ external_ids:
 links:
   official_site: "https://www.w3.org/TR/webauthn/"
   repository: "https://github.com/w3c/webauthn"
+  documentation: https://w3c.github.io/webauthn/
 license:
   spdx: null
   status: "unknown"
@@ -56,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The w3c/webauthn repository is the W3C Web Authentication specification source for the browser credential ceremonies.", source_url: "https://github.com/w3c/webauthn", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The W3C Technical Report page publishes the Web Authentication specification defining create and get credential operations.", source_url: "https://www.w3.org/TR/webauthn/", source_tier: "tier1_official_primary", version_scope: "current TR", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to resource:webauthn-specification: links.documentation (source: https://github.com/w3c/webauthn).'
+    source_url: https://github.com/w3c/webauthn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow W3C document terms for reproduction."
   - "Level 2 versus Level 3 feature availability varies by browser release; check the TR status page for the revision you target."

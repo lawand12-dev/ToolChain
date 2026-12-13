@@ -66,6 +66,34 @@ fit:
 relationships:
   - {"target_id": "tech:scikit-learn", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Tabular booster alternative exposing sklearn-compatible estimators and Pool datasets.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:pandas", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "CatBoost consumes pandas DataFrames with declared categorical feature columns.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:plotly
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:traitlets
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:ipython
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -78,6 +106,48 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms catboost latest stable version 1.2.10 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/catboost/json","source_tier":"tier2_registry_advisory","version_scope":"1.2.10","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:catboost: versions.tracked_majors (source: https://pypi.org/pypi/catboost/json).'
+    source_url: https://pypi.org/pypi/catboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:catboost: PyPI requires_dist of catboost@1.2.10: matplotlib (source: https://pypi.org/pypi/catboost/json).'
+    source_url: https://pypi.org/pypi/catboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:catboost: PyPI requires_dist of catboost@1.2.10: numpy<3.0,>=1.16.0 (source: https://pypi.org/pypi/catboost/json).'
+    source_url: https://pypi.org/pypi/catboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:catboost: PyPI requires_dist of catboost@1.2.10: pandas<4.0,>=0.24 (source: https://pypi.org/pypi/catboost/json).'
+    source_url: https://pypi.org/pypi/catboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:catboost: PyPI requires_dist of catboost@1.2.10: scipy (source: https://pypi.org/pypi/catboost/json).'
+    source_url: https://pypi.org/pypi/catboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:plotly for tech:catboost: PyPI requires_dist of catboost@1.2.10: plotly (source: https://pypi.org/pypi/catboost/json).'
+    source_url: https://pypi.org/pypi/catboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:traitlets for tech:catboost: PyPI requires_dist of catboost@1.2.10: traitlets; extra == "widget" (source: https://pypi.org/pypi/catboost/json).'
+    source_url: https://pypi.org/pypi/catboost/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:catboost: PyPI requires_dist of catboost@1.2.10: ipython; extra == "widget" (source: https://pypi.org/pypi/catboost/json).'
     source_url: https://pypi.org/pypi/catboost/json
     source_tier: tier2_registry_advisory
     version_scope: null

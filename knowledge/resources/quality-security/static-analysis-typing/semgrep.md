@@ -124,6 +124,66 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:attrs
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:jsonschema
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:mcp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:peewee
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:pyjwt
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:rich
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:ruamel-yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:structlog
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:tomli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:urllib3
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:wcmatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -174,6 +234,96 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: attrs>=21.3 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: click~=8.4.2 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: colorama~=0.4.0 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: jsonschema~=4.25.1 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: mcp==1.29.0 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: packaging>=21.0 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:peewee for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: peewee~=3.14 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: pyjwt[crypto]<3,>=2.15.0 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: requests~=2.22 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:rich for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: rich>=13.5.2 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:ruamel-yaml for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: ruamel.yaml>=0.19.1 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:structlog for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: structlog~=26.1.0 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: tomli~=2.4.0 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: urllib3~=2.0 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:wcmatch for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: wcmatch~=8.3 (source: https://pypi.org/pypi/semgrep/json).'
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact Pro per-contributor pricing and Semgrep Registry rule license terms vary by plan.
 spec:

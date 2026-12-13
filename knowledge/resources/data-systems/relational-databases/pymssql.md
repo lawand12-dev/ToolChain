@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "pymssql", github_repo: "pymssql/pymssql"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://pymssql.readthedocs.io/en/latest/
   repository: "https://github.com/pymssql/pymssql"
   changelog: null
   pricing: null

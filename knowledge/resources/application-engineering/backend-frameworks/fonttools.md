@@ -43,7 +43,31 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:scipy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:lxml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:brotli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:lz4
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:sympy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists fonttools version 4.69.1 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/fonttools/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.69.1", "observed_at": "2026-12-12"}
@@ -53,6 +77,42 @@ evidence:
   - {"id":"ev-005","claim":"PyPI registry confirms fonttools module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fonttools/json","source_tier":"tier2_registry_advisory","version_scope":"4.69.1","observed_at":"2026-12-12"}
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:fonttools: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/fonttools/json).'
+    source_url: https://pypi.org/pypi/fonttools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:fonttools: PyPI requires_dist of fonttools@4.69.1: scipy; platform_python_implementation != "PyPy" and extra == "avar" (source: https://pypi.org/pypi/fonttools/json).'
+    source_url: https://pypi.org/pypi/fonttools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:fonttools: PyPI requires_dist of fonttools@4.69.1: lxml>=4.0; extra == "lxml" (source: https://pypi.org/pypi/fonttools/json).'
+    source_url: https://pypi.org/pypi/fonttools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:fonttools: PyPI requires_dist of fonttools@4.69.1: brotli>=1.2.1; platform_python_implementation == "CPython" and extra == "woff" (source: https://pypi.org/pypi/fonttools/json).'
+    source_url: https://pypi.org/pypi/fonttools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:lz4 for tech:fonttools: PyPI requires_dist of fonttools@4.69.1: lz4>=1.7.4.2; extra == "graphite" (source: https://pypi.org/pypi/fonttools/json).'
+    source_url: https://pypi.org/pypi/fonttools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:fonttools: PyPI requires_dist of fonttools@4.69.1: matplotlib; extra == "plot" (source: https://pypi.org/pypi/fonttools/json).'
+    source_url: https://pypi.org/pypi/fonttools/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:sympy for tech:fonttools: PyPI requires_dist of fonttools@4.69.1: sympy; extra == "symfont" (source: https://pypi.org/pypi/fonttools/json).'
     source_url: https://pypi.org/pypi/fonttools/json
     source_tier: tier2_registry_advisory
     version_scope: null

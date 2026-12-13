@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:sphinx
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:psutil
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists greenlet version 3.5.6 under license MIT AND PSF-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/greenlet/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.5.6", "observed_at": "2026-12-12"}
@@ -52,6 +64,24 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:greenlet: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-greenlet/greenlet).'
     source_url: https://github.com/python-greenlet/greenlet
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:greenlet: PyPI requires_dist of greenlet@3.5.6: Sphinx; extra == "docs" (source: https://pypi.org/pypi/greenlet/json).'
+    source_url: https://pypi.org/pypi/greenlet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:greenlet: PyPI requires_dist of greenlet@3.5.6: psutil; extra == "test" (source: https://pypi.org/pypi/greenlet/json).'
+    source_url: https://pypi.org/pypi/greenlet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:greenlet: PyPI requires_dist of greenlet@3.5.6: setuptools; extra == "test" (source: https://pypi.org/pypi/greenlet/json).'
+    source_url: https://pypi.org/pypi/greenlet/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

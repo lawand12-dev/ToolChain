@@ -83,6 +83,34 @@ fit:
 relationships:
   - {target_id: "tech:mkdocs-material", relation: "alternative_to", conditions: "Both generate documentation sites; Sphinx (Python, RST/MyST, autodoc) targets API-heavy project docs, MkDocs Material targets Markdown-first prose sites.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:python", relation: "works_with", conditions: "Sphinx runs on Python and its autodoc extension imports Python packages directly to generate API reference pages.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pygments
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:docutils
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:colorama
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:defusedxml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -93,6 +121,48 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms Sphinx latest stable version 9.2.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/Sphinx/json","source_tier":"tier2_registry_advisory","version_scope":"9.2.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:sphinx: versions.tracked_majors (source: https://pypi.org/pypi/Sphinx/json).'
+    source_url: https://pypi.org/pypi/Sphinx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: Jinja2>=3.1 (source: https://pypi.org/pypi/Sphinx/json).'
+    source_url: https://pypi.org/pypi/Sphinx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: Pygments>=2.19 (source: https://pypi.org/pypi/Sphinx/json).'
+    source_url: https://pypi.org/pypi/Sphinx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: docutils<0.24,>=0.21 (source: https://pypi.org/pypi/Sphinx/json).'
+    source_url: https://pypi.org/pypi/Sphinx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: requests>=2.32.5 (source: https://pypi.org/pypi/Sphinx/json).'
+    source_url: https://pypi.org/pypi/Sphinx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: packaging>=25.0 (source: https://pypi.org/pypi/Sphinx/json).'
+    source_url: https://pypi.org/pypi/Sphinx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: colorama>=0.4.6; sys_platform == "win32" (source: https://pypi.org/pypi/Sphinx/json).'
+    source_url: https://pypi.org/pypi/Sphinx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:defusedxml for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: defusedxml>=0.7.1; extra == "test" (source: https://pypi.org/pypi/Sphinx/json).'
     source_url: https://pypi.org/pypi/Sphinx/json
     source_tier: tier2_registry_advisory
     version_scope: null

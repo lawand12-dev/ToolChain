@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "dask", github_repo: "dask/dask"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://dask.org
   repository: "https://github.com/dask/dask"
   changelog: null
   pricing: null
@@ -37,7 +37,75 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:cloudpickle
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:fsspec
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pyyaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:toolz
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:importlib-metadata
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pandas
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:arrow
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:lz4
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:pytest
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:pytest-cov
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:pytest-mock
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:pytest-timeout
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:pytest-xdist
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists dask version 2026.11.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/dask/json", "source_tier": "tier2_registry_advisory", "version_scope": "2026.11.0", "observed_at": "2026-12-12"}
@@ -52,6 +120,108 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:dask: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/dask/dask).'
     source_url: https://github.com/dask/dask
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:dask: PyPI requires_dist of dask@2026.11.0: click>=8.1 (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:dask: PyPI requires_dist of dask@2026.11.0: cloudpickle>=3.0.0 (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:dask: PyPI requires_dist of dask@2026.11.0: fsspec>=2021.09.0 (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:dask: PyPI requires_dist of dask@2026.11.0: packaging>=20.0 (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:dask: PyPI requires_dist of dask@2026.11.0: pyyaml>=5.4.1 (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:toolz for tech:dask: PyPI requires_dist of dask@2026.11.0: toolz>=0.12.0 (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:dask: PyPI requires_dist of dask@2026.11.0: importlib_metadata>=4.13.0; python_version < "3.12" (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:dask: PyPI requires_dist of dask@2026.11.0: numpy>=1.24; extra == "array" (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:dask: PyPI requires_dist of dask@2026.11.0: pandas>=2.0; extra == "dataframe" (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:dask: PyPI requires_dist of dask@2026.11.0: pyarrow>=16.0; extra == "dataframe" (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:dask: PyPI requires_dist of dask@2026.11.0: jinja2>=2.10.3; extra == "diagnostics" (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:lz4 for tech:dask: PyPI requires_dist of dask@2026.11.0: lz4>=4.3.2; extra == "complete" (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:dask: PyPI requires_dist of dask@2026.11.0: pytest; extra == "test" (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:dask: PyPI requires_dist of dask@2026.11.0: pytest-cov; extra == "test" (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:dask: PyPI requires_dist of dask@2026.11.0: pytest-mock; extra == "test" (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:dask: PyPI requires_dist of dask@2026.11.0: pytest-timeout; extra == "test" (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:dask: PyPI requires_dist of dask@2026.11.0: pytest-xdist; extra == "test" (source: https://pypi.org/pypi/dask/json).'
+    source_url: https://pypi.org/pypi/dask/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

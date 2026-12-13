@@ -42,7 +42,10 @@ versions:
   scheme: semver
   latest_stable: "3.55.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2017-11-23"
 fit:
   use_when:
     - {statement: "Java services needing concise JDBC with fluent query APIs, argument binding, and row mappers without ORM entity lifecycle.", evidence_ids: ["ev-002"]}
@@ -68,6 +71,12 @@ evidence:
   - {id: ev-001, claim: "jDBI GitHub repository publishes jDBI under the Apache License 2.0.", source_url: https://github.com/jdbi/jdbi, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official jDBI site documents the fluent API, handles, queries, row mappers, and transaction support.", source_url: https://jdbi.org/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms jdbi/jdbi latest stable version 3.55.0 (accessed 2026-12-12).","source_url":"https://github.com/jdbi/jdbi/releases/tag/v3.55.0","source_tier":"tier2_registry_advisory","version_scope":"3.55.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:jdbi: versions.tracked_majors (source: https://search.maven.org/solrsearch/select?q=g:org.jdbi+AND+a:jdbi3-core&core=gav&rows=200&wt=json).'
+    source_url: https://search.maven.org/solrsearch/select?q=g:org.jdbi+AND+a:jdbi3-core&core=gav&rows=200&wt=json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "jDBI Kotlin and Spring integration module compatibility was not verified in this record."

@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "4.5.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: null
+    - major: '2'
+      status: unknown
+      released_at: null
+    - major: '3'
+      status: unknown
+      released_at: null
+    - major: '4'
+      status: current
+      released_at: null
 fit:
   use_when:
     - statement: "A .NET codebase inside the Microsoft/Visual Studio ecosystem wants built-in TestClass/TestMethod tests with dotnet test integration."
@@ -96,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.5.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mstest: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/mstest.testadapter/index.json).'
+    source_url: https://api.nuget.org/v3-flatcontainer/mstest.testadapter/index.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable MSTest version was not pinned in this entry; check NuGet/GitHub releases before pinning."
   - "Whether a project uses VSTest packages or Microsoft.Testing.Platform needs a per-project check."

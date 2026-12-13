@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "selectolax", github_repo: "rushter/selectolax"}
 links:
   official_site: "https://selectolax.readthedocs.io/en/latest/lexbor.html"
-  documentation: null
+  documentation: https://selectolax.readthedocs.io/en/latest/index.html
   repository: "https://github.com/rushter/selectolax"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:selectolax: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/selectolax/json).'
     source_url: https://pypi.org/pypi/selectolax/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:selectolax: links.documentation (source: https://github.com/rushter/selectolax).'
+    source_url: https://github.com/rushter/selectolax
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

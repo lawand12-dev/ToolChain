@@ -15,7 +15,7 @@ maintainer:
   url: "https://relvy.ai"
 links:
   official_site: "https://relvy.ai"
-  documentation: null
+  documentation: https://relvy.ai/docs
   repository: null
   changelog: null
   pricing: "https://relvy.ai/pricing"
@@ -86,6 +86,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:relvy: links.documentation (source: https://relvy.ai/docs).'
+    source_url: https://relvy.ai/docs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Pricing could not be verified from the JS-rendered pricing page on 2026-12-12; no tiers are pinned here."
   - "Exact integrations, authentication methods and docs URL were not pinned here; the YC launch text describes connecting to existing observability tools and Slack/on-call channels."

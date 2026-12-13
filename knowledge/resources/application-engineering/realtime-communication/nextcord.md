@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:brotli
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pynacl
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:aiohttp
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:orjson
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists nextcord version 3.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/nextcord/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.2.0", "observed_at": "2026-12-12"}
@@ -45,6 +61,30 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms nextcord module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nextcord/json","source_tier":"tier2_registry_advisory","version_scope":"3.2.0","observed_at":"2026-12-12"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:nextcord: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/nextcord/json).'
+    source_url: https://pypi.org/pypi/nextcord/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:nextcord: PyPI requires_dist of nextcord@3.2.0: Brotli; platform_python_implementation == "CPython" and extra == "speed" (source: https://pypi.org/pypi/nextcord/json).'
+    source_url: https://pypi.org/pypi/nextcord/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pynacl for tech:nextcord: PyPI requires_dist of nextcord@3.2.0: PyNaCl<1.6,>=1.5.0; extra == "voice" (source: https://pypi.org/pypi/nextcord/json).'
+    source_url: https://pypi.org/pypi/nextcord/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:nextcord: PyPI requires_dist of nextcord@3.2.0: aiohttp<4.0.0,>=3.8.0 (source: https://pypi.org/pypi/nextcord/json).'
+    source_url: https://pypi.org/pypi/nextcord/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:nextcord: PyPI requires_dist of nextcord@3.2.0: orjson>=3.5.4; extra == "speed" (source: https://pypi.org/pypi/nextcord/json).'
     source_url: https://pypi.org/pypi/nextcord/json
     source_tier: tier2_registry_advisory
     version_scope: null

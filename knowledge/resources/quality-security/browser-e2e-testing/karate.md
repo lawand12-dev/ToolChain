@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "2.1.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2024-08-05"
 fit:
   use_when:
     - statement: "A team wants API contract+E2E tests, stub/mock servers, and optional UI tests in one syntax runnable in CI."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.1.4"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:karate: versions.tracked_majors (source: https://search.maven.org/solrsearch/select?q=g:io.karatelabs+AND+a:karate-core&core=gav&rows=200&wt=json).'
+    source_url: https://search.maven.org/solrsearch/select?q=g:io.karatelabs+AND+a:karate-core&core=gav&rows=200&wt=json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Karate version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "Maven coordinates changed from com.intuit.karate to io.karatelabs in newer releases; verify for your version."

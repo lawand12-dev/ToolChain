@@ -59,6 +59,26 @@ fit:
 relationships:
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Hugging Face Optimum exports Transformers models to ONNX for ONNX Runtime.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:llama-cpp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "llama.cpp provides GGUF-native local LLM inference as an alternative runtime path.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:flatbuffers
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:protobuf
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:sympy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -71,6 +91,36 @@ evidence:
   - {"id":"ev-003","claim":"PyPI registry confirms onnxruntime latest stable version 1.32.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/onnxruntime/json","source_tier":"tier2_registry_advisory","version_scope":"1.32.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/onnxruntime/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/onnxruntime/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:flatbuffers for tech:onnx-runtime: PyPI requires_dist of onnxruntime@1.32.0: flatbuffers (source: https://pypi.org/pypi/onnxruntime/json).'
+    source_url: https://pypi.org/pypi/onnxruntime/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:onnx-runtime: PyPI requires_dist of onnxruntime@1.32.0: numpy>=1.21.6 (source: https://pypi.org/pypi/onnxruntime/json).'
+    source_url: https://pypi.org/pypi/onnxruntime/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:onnx-runtime: PyPI requires_dist of onnxruntime@1.32.0: packaging (source: https://pypi.org/pypi/onnxruntime/json).'
+    source_url: https://pypi.org/pypi/onnxruntime/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:onnx-runtime: PyPI requires_dist of onnxruntime@1.32.0: protobuf>=4.25.8 (source: https://pypi.org/pypi/onnxruntime/json).'
+    source_url: https://pypi.org/pypi/onnxruntime/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:sympy for tech:onnx-runtime: PyPI requires_dist of onnxruntime@1.32.0: sympy; extra == "symbolic" (source: https://pypi.org/pypi/onnxruntime/json).'
+    source_url: https://pypi.org/pypi/onnxruntime/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: ["No exact latest-stable version is asserted here; pin the onnxruntime/onnxruntime-gpu build matched to your CUDA stack.", "Per-operator coverage and numeric parity vary by model export path and execution provider."]
 spec:
   package_ecosystem: "PyPI"

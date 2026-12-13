@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@vercel/analytics", github_repo: "vercel/analytics"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://vercel.com/analytics
   repository: "https://github.com/vercel/analytics"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:vercel-analytics: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40vercel%2Fanalytics).'
     source_url: https://registry.npmjs.org/%40vercel%2Fanalytics
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:vercel-analytics: links.documentation (source: https://github.com/vercel/analytics).'
+    source_url: https://github.com/vercel/analytics
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

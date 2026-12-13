@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T19:29:00.000Z",
+  "generated_at": "2026-12-13T16:24:40.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -15374,7 +15374,7 @@
         "cross-platform"
       ],
       "summary": "Systems language combining C/C++ control with modules, templates, ranges, and garbage collection, compiled to native code by DMD and LDC.",
-      "latest_stable": null,
+      "latest_stable": "2.114.0",
       "license_spdx": "BSL-1.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -18703,7 +18703,7 @@
         "embedded"
       ],
       "summary": "Java in-process cache library providing heap and off-heap stores, clustering tiers, and JCache support for JVM applications.",
-      "latest_stable": null,
+      "latest_stable": "3.10.8",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -19045,7 +19045,7 @@
         "memory-safe"
       ],
       "summary": "Functional language compiling to JavaScript for guaranteed-runtime-error-free browser frontends with a famously helpful compiler and package manager.",
-      "latest_stable": null,
+      "latest_stable": "0.19.3",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -23622,7 +23622,7 @@
         "cross-platform"
       ],
       "summary": "Thread-per-core Rust async runtime using io_uring for low-latency networking and storage, built for high-throughput Linux services by DataDog.",
-      "latest_stable": null,
+      "latest_stable": "0.7.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -24285,7 +24285,7 @@
         "cross-platform"
       ],
       "summary": "Flexible JVM build automation managing dependencies from Maven Central and plugin portals, standard for Android and modern Java/Kotlin builds.",
-      "latest_stable": null,
+      "latest_stable": "9.9.4",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -24388,7 +24388,7 @@
         "extensible"
       ],
       "summary": "Ruby library (Rack) for building REST-like APIs with a DSL for routing, parameter validation, versioning, and content negotiation.",
-      "latest_stable": null,
+      "latest_stable": "4.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -26006,7 +26006,7 @@
         "cross-platform"
       ],
       "summary": "Optimised JavaScript engine from Meta designed to run React Native applications with fast startup, small memory footprint, and ahead-of-time bytecode.",
-      "latest_stable": null,
+      "latest_stable": "0.13.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -26113,7 +26113,7 @@
         "cross-platform"
       ],
       "summary": "Package manager and repository for Elixir and Erlang packages, integrated with Mix to fetch, publish, and lock Hex dependencies for the BEAM ecosystem.",
-      "latest_stable": null,
+      "latest_stable": "2.8.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -28016,7 +28016,7 @@
         "gpl"
       ],
       "summary": "Open-source network boot firmware implementing PXE extended with additional network boot protocols, for provisioning machines entirely over the network before any local OS exists.",
-      "latest_stable": null,
+      "latest_stable": "2.0.0",
       "license_spdx": "GPL-2.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -28238,7 +28238,7 @@
         "cross-platform"
       ],
       "summary": "Java JSON library providing streaming parsing, tree model, and data binding from JSON to POJOs and back through ObjectMapper and reusable modules.",
-      "latest_stable": null,
+      "latest_stable": "2.19.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -36234,7 +36234,7 @@
         "open-source"
       ],
       "summary": "SQL mapper framework for Java mapping statements to objects with XML or annotations while keeping SQL explicit in mapper files.",
-      "latest_stable": null,
+      "latest_stable": "3.5.19",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -37277,7 +37277,7 @@
         "performance"
       ],
       "summary": "Small fast build engine executing build graphs from generated build.ninja files with minimal startup overhead and incremental rebuilds.",
-      "latest_stable": null,
+      "latest_stable": "1.13.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -42671,7 +42671,7 @@
         "embedded"
       ],
       "summary": "Elixir library specifying a web-server adapter and connection interface (Plug.Conn) with composable plugs for HTTP handling in Phoenix and custom apps.",
-      "latest_stable": null,
+      "latest_stable": "1.20.6",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -51189,7 +51189,7 @@
         "open-source"
       ],
       "summary": "Background job processor for Ruby using Redis queues with retries, middleware, scheduled jobs, and a monitoring dashboard.",
-      "latest_stable": null,
+      "latest_stable": "8.1.8",
       "license_spdx": "LGPL-3.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",

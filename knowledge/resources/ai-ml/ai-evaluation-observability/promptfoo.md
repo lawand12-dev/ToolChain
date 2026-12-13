@@ -99,6 +99,86 @@ relationships:
     conditions: "Both evaluate LLM applications, with Promptfoo emphasizing scripted evals and Phoenix emphasizing tracing and observability."
     status: "verified"
     evidence_ids: ["ev-004"]
+  - target_id: tech:anthropic-ai-sdk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:apidevtools-json-schema-ref-parser
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:hono-node-server
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:libsql-client
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:opentelemetry-api
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:acorn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:vercel-ai-sdk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:ajv
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
+  - target_id: tech:ajv-formats
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-014"]
+  - target_id: tech:chalk
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-015"]
+  - target_id: tech:chokidar
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-016"]
+  - target_id: tech:commander
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-017"]
+  - target_id: tech:compression
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-018"]
+  - target_id: tech:cors
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-019"]
+  - target_id: tech:cross-spawn
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-020"]
+  - target_id: tech:csv-parse
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-021"]
+  - target_id: tech:dedent
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-022"]
+  - target_id: tech:drizzle-orm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-023"]
+  - target_id: tech:express
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-024"]
+  - target_id: tech:fast-deep-equal
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-025"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -136,6 +216,126 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:anthropic-ai-sdk for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: @anthropic-ai/sdk 1.15.0 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:apidevtools-json-schema-ref-parser for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: @apidevtools/json-schema-ref-parser ^16.1.0 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:hono-node-server for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: @hono/node-server 2.1.11 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:libsql-client for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: @libsql/client ^0.18.0 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: @opentelemetry/api ^1.10.0 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:acorn for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: acorn ^8.19.0 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:vercel-ai-sdk for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: ai ^6.0.286 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: ajv ^8.18.0 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:ajv-formats for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: ajv-formats ^3.0.1 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: chalk ^6.0.0 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: chokidar 6.0.0 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:commander for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: commander ^15.0.0 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:compression for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: compression ^1.8.2 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:cors for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: cors ^2.8.6 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: cross-spawn ^8.0.0 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: relationship requires tech:csv-parse for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: csv-parse ^7.0.3 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: relationship requires tech:dedent for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: dedent ^1.7.2 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: relationship requires tech:drizzle-orm for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: drizzle-orm ^0.45.3 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: relationship requires tech:express for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: express ^5.3.0 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: fast-deep-equal ^3.1.3 (source: https://registry.npmjs.org/promptfoo).'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Assertion types, red-team plugins, and provider config fields evolve quickly in 0.x; verify exact keys against the pinned 0.127.0 docs before wiring CI gates."
 spec:

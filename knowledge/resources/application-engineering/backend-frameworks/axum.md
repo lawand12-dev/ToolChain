@@ -48,7 +48,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.8.9"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2021-07-22"
 fit:
   use_when:
     - {statement: "You are building Rust HTTP APIs on Tokio and want Tower middleware composability with type-safe extractors.", evidence_ids: ["ev-002"]}
@@ -72,6 +75,12 @@ evidence:
   - {id: "ev-002", claim: "Official documentation for Axum describes its purpose, installation, and core APIs at the official site.", source_url: "https://docs.rs/axum/latest/axum/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.8.9 confirmed via crates.io axum crate page: 'pkg:cargo/axum@0.8.9', docs.rs/axum/0.8.9. (accessed 2026-12-12).", "source_url": "https://crates.io/crates/axum", "source_tier": "tier1_official_primary", "version_scope": "0.8.9", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "requires tie to tech:tokio documented: Axum is designed to work with Tokio and its required-dependencies example installs tokio with full features alongside axum and tower.", "source_url": "https://docs.rs/axum/latest/axum/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:axum: versions.tracked_majors (source: https://crates.io/api/v1/crates/axum/versions).'
+    source_url: https://crates.io/api/v1/crates/axum/versions
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable axum crate version at review time."
 spec:

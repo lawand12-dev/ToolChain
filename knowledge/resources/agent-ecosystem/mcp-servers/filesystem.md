@@ -112,6 +112,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: tech:minimatch
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:zod
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -151,6 +159,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:minimatch for mcp:filesystem: npm registry dependencies of @modelcontextprotocol/server-filesystem@2.4.3: minimatch ^11.0.8 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem).'
+    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:zod for mcp:filesystem: npm registry dependencies of @modelcontextprotocol/server-filesystem@2.4.3: zod ^4.2.0 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem).'
+    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "License transition means some older contributions remain MIT; per-file headers may differ from the Apache-2.0 headline."
 spec:

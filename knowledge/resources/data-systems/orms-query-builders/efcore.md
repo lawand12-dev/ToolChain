@@ -43,7 +43,37 @@ versions:
   scheme: semver
   latest_stable: "10.0.16"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: null
+    - major: '2'
+      status: unknown
+      released_at: null
+    - major: '3'
+      status: unknown
+      released_at: null
+    - major: '5'
+      status: unknown
+      released_at: null
+    - major: '6'
+      status: unknown
+      released_at: null
+    - major: '7'
+      status: unknown
+      released_at: null
+    - major: '8'
+      status: unknown
+      released_at: null
+    - major: '9'
+      status: unknown
+      released_at: null
+    - major: '10'
+      status: unknown
+      released_at: null
+    - major: '11'
+      status: current
+      released_at: null
 fit:
   use_when:
     - {statement: ".NET applications need a first-party ORM with LINQ querying and code-first migrations.", evidence_ids: ["ev-002"]}
@@ -68,6 +98,12 @@ evidence:
   - {id: ev-001, claim: "EF Core GitHub repository publishes Entity Framework Core under the MIT License.", source_url: "https://github.com/dotnet/efcore", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official EF Core documentation covers DbContext models, LINQ queries, providers, and migrations.", source_url: "https://learn.microsoft.com/en-us/ef/core/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms dotnet/efcore latest stable version 10.0.16 (accessed 2026-12-12).","source_url":"https://github.com/dotnet/efcore/releases/tag/v10.0.16","source_tier":"tier2_registry_advisory","version_scope":"10.0.16","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:efcore: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore/index.json).'
+    source_url: https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore/index.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "EF Core provider support matrices per .NET release were not verified in this record."

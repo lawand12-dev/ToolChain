@@ -39,6 +39,10 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:beautifulsoup4", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "lxml documentation includes a BeautifulSoup parser section integrating lxml with Beautiful Soup parsing.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: tech:beautifulsoup4
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists lxml version 6.2.1 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/lxml/json", "source_tier": "tier2_registry_advisory", "version_scope": "6.2.1", "observed_at": "2026-12-12"}
@@ -48,6 +52,12 @@ evidence:
   - {"id":"ev-005","claim":"PyPI registry confirms lxml module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lxml/json","source_tier":"tier2_registry_advisory","version_scope":"6.2.1","observed_at":"2026-12-12"}
   - id: ev-006
     claim: 'Staging draft evidence: registry draft applied to tech:lxml: maintainer.name, maintainer.type (source: https://pypi.org/pypi/lxml/json).'
+    source_url: https://pypi.org/pypi/lxml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for tech:lxml: PyPI requires_dist of lxml@6.2.1: BeautifulSoup4; extra == "htmlsoup" (source: https://pypi.org/pypi/lxml/json).'
     source_url: https://pypi.org/pypi/lxml/json
     source_tier: tier2_registry_advisory
     version_scope: null

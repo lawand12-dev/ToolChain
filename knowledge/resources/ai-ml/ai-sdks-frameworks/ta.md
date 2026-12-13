@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "ta", github_repo: "bukosabino/ta"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://technical-analysis-library-in-python.readthedocs.io/en/latest/
   repository: "https://github.com/bukosabino/ta"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:ta: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/ta/json).'
     source_url: https://pypi.org/pypi/ta/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:ta: links.documentation (source: https://github.com/bukosabino/ta).'
+    source_url: https://github.com/bukosabino/ta
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

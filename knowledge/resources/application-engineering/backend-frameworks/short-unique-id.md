@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "short-unique-id", github_repo: "jeanlescure/short-unique-id"}
 links:
   official_site: "https://shortunique.id"
-  documentation: null
+  documentation: https://www.npmjs.com/package/short-unique-id
   repository: "https://github.com/jeanlescure/short-unique-id"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:short-unique-id: maintainer.name, maintainer.type (source: https://registry.npmjs.org/short-unique-id).'
     source_url: https://registry.npmjs.org/short-unique-id
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:short-unique-id: links.documentation (source: https://github.com/simplyhexagonal/short-unique-id).'
+    source_url: https://github.com/simplyhexagonal/short-unique-id
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

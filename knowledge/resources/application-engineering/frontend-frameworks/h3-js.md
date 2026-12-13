@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "h3-js", github_repo: "uber/h3-js"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://uber.github.io/h3
   repository: "https://github.com/uber/h3-js"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:h3-js: maintainer.name, maintainer.type (source: https://registry.npmjs.org/h3-js).'
     source_url: https://registry.npmjs.org/h3-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:h3-js: links.documentation (source: https://github.com/uber/h3-js).'
+    source_url: https://github.com/uber/h3-js
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

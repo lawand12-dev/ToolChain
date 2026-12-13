@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:enhanced-resolve
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-004"]
+  - target_id: tech:ignore
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:js-yaml
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:semver
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists eslint-plugin-n version 18.6.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/eslint-plugin-n", "source_tier": "tier2_registry_advisory", "version_scope": "18.6.0", "observed_at": "2026-12-12"}
@@ -45,6 +61,30 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-n: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/eslint-community/eslint-plugin-n).'
     source_url: https://github.com/eslint-community/eslint-plugin-n
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:enhanced-resolve for tech:eslint-plugin-n: npm registry dependencies of eslint-plugin-n@18.6.0: enhanced-resolve ^5.17.1 (source: https://registry.npmjs.org/eslint-plugin-n).'
+    source_url: https://registry.npmjs.org/eslint-plugin-n
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:eslint-plugin-n: npm registry dependencies of eslint-plugin-n@18.6.0: ignore ^5.3.2 (source: https://registry.npmjs.org/eslint-plugin-n).'
+    source_url: https://registry.npmjs.org/eslint-plugin-n
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:eslint-plugin-n: npm registry dependencies of eslint-plugin-n@18.6.0: js-yaml ^5.4.1 (source: https://registry.npmjs.org/eslint-plugin-n).'
+    source_url: https://registry.npmjs.org/eslint-plugin-n
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:semver for tech:eslint-plugin-n: npm registry dependencies of eslint-plugin-n@18.6.0: semver ^7.6.3 (source: https://registry.npmjs.org/eslint-plugin-n).'
+    source_url: https://registry.npmjs.org/eslint-plugin-n
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

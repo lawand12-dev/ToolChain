@@ -61,6 +61,42 @@ fit:
 relationships:
   - {"target_id": "tech:nltk", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Production pipeline NLP alternative to NLTK's toolkit/research-oriented approach.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "spaCy features/textcat outputs commonly feed scikit-learn classifiers.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:typer
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-005"]
+  - target_id: tech:click
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-006"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-007"]
+  - target_id: tech:numpy
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-008"]
+  - target_id: tech:requests
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-009"]
+  - target_id: tech:pydantic
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-010"]
+  - target_id: tech:jinja2
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-011"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-012"]
+  - target_id: tech:packaging
+    relation: requires
+    status: unknown
+    evidence_ids: ["ev-013"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -72,6 +108,60 @@ evidence:
   - {"id": "ev-002", "claim": "spaCy usage documentation covers loading pipelines and running linguistic annotation.", "source_url": "https://spacy.io/usage", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms spacy latest stable version 3.8.21 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/spacy/json","source_tier":"tier2_registry_advisory","version_scope":"3.8.21","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/spacy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:typer for tech:spacy: PyPI requires_dist of spacy@3.8.21: typer<1.0.0,>=0.3.0 (source: https://pypi.org/pypi/spacy/json).'
+    source_url: https://pypi.org/pypi/spacy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:click for tech:spacy: PyPI requires_dist of spacy@3.8.21: click<9.0.0,>=8.2.1 (source: https://pypi.org/pypi/spacy/json).'
+    source_url: https://pypi.org/pypi/spacy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:spacy: PyPI requires_dist of spacy@3.8.21: tqdm<5.0.0,>=4.38.0 (source: https://pypi.org/pypi/spacy/json).'
+    source_url: https://pypi.org/pypi/spacy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:spacy: PyPI requires_dist of spacy@3.8.21: numpy>=1.15.0; python_version < "3.9" (source: https://pypi.org/pypi/spacy/json).'
+    source_url: https://pypi.org/pypi/spacy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:spacy: PyPI requires_dist of spacy@3.8.21: requests<3.0.0,>=2.13.0 (source: https://pypi.org/pypi/spacy/json).'
+    source_url: https://pypi.org/pypi/spacy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:spacy: PyPI requires_dist of spacy@3.8.21: pydantic<3.0.0,>=2.0.0 (source: https://pypi.org/pypi/spacy/json).'
+    source_url: https://pypi.org/pypi/spacy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:spacy: PyPI requires_dist of spacy@3.8.21: jinja2 (source: https://pypi.org/pypi/spacy/json).'
+    source_url: https://pypi.org/pypi/spacy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:spacy: PyPI requires_dist of spacy@3.8.21: setuptools (source: https://pypi.org/pypi/spacy/json).'
+    source_url: https://pypi.org/pypi/spacy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:spacy: PyPI requires_dist of spacy@3.8.21: packaging>=20.0 (source: https://pypi.org/pypi/spacy/json).'
+    source_url: https://pypi.org/pypi/spacy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Pretrained language-model package names, sizes, and licences are separate from the MIT library; pin each model package."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

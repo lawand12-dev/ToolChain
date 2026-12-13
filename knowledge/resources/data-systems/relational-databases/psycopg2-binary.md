@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "psycopg2-binary", github_repo: "psycopg/psycopg2"}
 links:
   official_site: "https://www.psycopg.org/docs/"
-  documentation: null
+  documentation: https://www.psycopg.org/
   repository: "https://github.com/psycopg/psycopg2"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:psycopg2-binary: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/psycopg2-binary/json).'
     source_url: https://pypi.org/pypi/psycopg2-binary/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:psycopg2-binary: links.documentation (source: https://github.com/psycopg/psycopg2).'
+    source_url: https://github.com/psycopg/psycopg2
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

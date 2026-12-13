@@ -35,7 +35,19 @@ versions:
   scheme: "semver"
   latest_stable: "3.40.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2009-11-19"
+    - major: '1'
+      status: unknown
+      released_at: "2011-06-14"
+    - major: '2'
+      status: unknown
+      released_at: "2012-11-14"
+    - major: '3'
+      status: current
+      released_at: "2018-04-05"
 fit:
   use_when:
     - statement: "Rails and Rack apps wanting user-centric acceptance specs (fill_in, click_button, expect(page).to have_content) over the app's own DOM."
@@ -60,6 +72,12 @@ evidence:
   - {"id": "ev-001", "claim": "Capybara is released on GitHub under the MIT license.", "source_url": "https://github.com/teamcapybara/capybara", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Capybara documentation describes drivers, DSL methods, and RSpec/Cucumber integration.", "source_url": "https://teamcapybara.github.io/capybara/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 3.40.0 confirmed via RubyGems capybara gem: latest version 3.40.0. (accessed 2026-12-12).", "source_url": "https://rubygems.org/gems/capybara", "source_tier": "tier1_official_primary", "version_scope": "3.40.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:capybara: versions.tracked_majors (source: https://rubygems.org/api/v1/versions/capybara.json).'
+    source_url: https://rubygems.org/api/v1/versions/capybara.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Capybara version was not pinned in this entry; check RubyGems/GitHub releases before pinning."
   - "Driver compatibility (Selenium, Cuprite, Rack::Test) varies by version; verify the pinned driver against your Ruby/Rails versions."

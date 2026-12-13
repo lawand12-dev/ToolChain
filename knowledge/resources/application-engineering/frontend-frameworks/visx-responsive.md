@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@visx/responsive", github_repo: "airbnb/visx"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://visx.airbnb.tech
   repository: https://github.com/airbnb/visx
   changelog: null
   pricing: null

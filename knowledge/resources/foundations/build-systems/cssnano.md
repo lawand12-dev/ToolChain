@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "cssnano", github_repo: "cssnano/cssnano"}
 links:
   official_site: null
-  documentation: null
+  documentation: https://cssnano.github.io/cssnano/
   repository: "https://github.com/cssnano/cssnano"
   changelog: null
   pricing: null
