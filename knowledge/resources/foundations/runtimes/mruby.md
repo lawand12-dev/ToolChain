@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "mruby targets embedding and constrained devices rather than full CRuby compatibility."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.1.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.1.1", lts: null, tracked_majors: [{major: "4", status: "current", released_at: "2026-12-04"}]}
 fit:
   use_when:
     - statement: "You embed a small scripting language in a C application or device and want Ruby syntax with a tiny footprint."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The mruby/mruby repository LICENSE states mruby is distributed under the MIT license.", "source_url": "https://github.com/mruby/mruby/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "mruby documentation describes mruby as a lightweight Ruby implementation for embedding in applications.", "source_url": "https://mruby.org/docs/documentation.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms mruby/mruby latest stable version 4.1.1 (accessed 2026-12-12).","source_url":"https://github.com/mruby/mruby/releases/tag/4.1.1","source_tier":"tier2_registry_advisory","version_scope":"4.1.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mruby: versions.tracked_majors (source: https://github.com/mruby/mruby/releases).'
+    source_url: https://github.com/mruby/mruby/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable mruby minor was not recorded; check mruby.org before pinning an embedded build."
   - "Which CRuby features and gems your scripts require beyond the mruby subset was not recorded."

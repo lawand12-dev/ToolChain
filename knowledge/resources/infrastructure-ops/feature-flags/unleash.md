@@ -51,7 +51,22 @@ versions:
   scheme: "semver"
   latest_stable: "8.4.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: unknown
+      released_at: "2023-04-25"
+    - major: '5'
+      status: unknown
+      released_at: "2023-04-26"
+    - major: '6'
+      status: unknown
+      released_at: "2024-06-06"
+    - major: '7'
+      status: unknown
+      released_at: "2025-06-11"
+    - major: '8'
+      status: current
+      released_at: "2026-06-09"
 fit:
   use_when:
     - statement: "You want open-source feature flags with SDK sync, either self-hosted under AGPL-3.0 or on hosted Enterprise cloud."
@@ -108,6 +123,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "8.4.0"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:unleash: versions.tracked_majors (source: https://github.com/Unleash/Unleash/releases).'
+    source_url: https://github.com/Unleash/Unleash/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Annual Enterprise contract pricing beyond Pay-As-You-Go was not pinned here; check official Unleash pricing."
 spec:

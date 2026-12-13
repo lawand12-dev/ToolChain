@@ -39,7 +39,19 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "12.23"
-  tracked_majors: []
+  tracked_majors:
+    - major: '9'
+      status: unknown
+      released_at: "2017-11-02"
+    - major: '10'
+      status: unknown
+      released_at: "2019-01-23"
+    - major: '11'
+      status: unknown
+      released_at: "2020-03-17"
+    - major: '12'
+      status: current
+      released_at: "2022-04-12"
 fit:
   use_when:
     - {statement: "You administer MySQL/MariaDB day-to-day — users, tables, data import/export — and want a fast free GUI.", evidence_ids: ["ev-002"]}
@@ -60,6 +72,12 @@ evidence:
   - {id: "ev-001", claim: "The official HeidiSQL/HeidiSQL repository publishes HeidiSQL under the GNU General Public License v2 terms.", source_url: "https://github.com/HeidiSQL/HeidiSQL", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official HeidiSQL site documents HeidiSQL's official product/documentation surface.", source_url: "https://www.heidisql.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms HeidiSQL/HeidiSQL latest stable version 12.23 (accessed 2026-12-12).","source_url":"https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.23","source_tier":"tier2_registry_advisory","version_scope":"12.23","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:heidisql: versions.tracked_majors (source: https://github.com/HeidiSQL/HeidiSQL/releases).'
+    source_url: https://github.com/HeidiSQL/HeidiSQL/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check heidisql.com before citing one."
   - "Native support is Windows-first; verify your Linux route (community build/Wine) before standardising on it."

@@ -39,7 +39,19 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "3.1.8"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-01-09"
+    - major: '1'
+      status: unknown
+      released_at: "2022-01-10"
+    - major: '2'
+      status: unknown
+      released_at: "2023-02-08"
+    - major: '3'
+      status: current
+      released_at: "2024-10-01"
 fit:
   use_when:
     - {statement: "You want a static site or docs project built from templates and data files without adopting a full framework runtime.", evidence_ids: ["ev-002"]}
@@ -60,6 +72,12 @@ evidence:
   - {id: "ev-001", claim: "The official 11ty/eleventy repository publishes Eleventy under the MIT licence as a simpler static site generator.", source_url: "https://github.com/11ty/eleventy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Eleventy's official documentation covers the data cascade, template languages, collections, and building static output.", source_url: "https://www.11ty.dev/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms 11ty/eleventy latest stable version 3.1.8 (accessed 2026-12-12).","source_url":"https://github.com/11ty/eleventy/releases/tag/v3.1.8","source_tier":"tier2_registry_advisory","version_scope":"3.1.8","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:eleventy: versions.tracked_majors (source: https://github.com/11ty/eleventy/releases).'
+    source_url: https://github.com/11ty/eleventy/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check 11ty.dev or GitHub releases before citing one."
   - "Asset pipelines (images, CSS) are plugin territory; confirm current official plugins rather than assuming Hugo/Astro equivalents."

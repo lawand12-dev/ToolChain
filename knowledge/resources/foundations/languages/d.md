@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "DMD is the reference compiler; LDC (LLVM) and GDC (GCC) are alternatives; Dub is the package manager."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.114.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.114.0", "lts": null, "tracked_majors": [{major: "2", status: "current", released_at: "2026-08-17"}]}
 fit:
   use_when:
     - statement: "You need native systems performance with higher-level features (ranges, templates, contracts) and safer defaults than C++."
@@ -48,6 +48,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:d: versions.latest_stable (source: https://github.com/dlang/dmd/releases/tag/v2.114.0).'
     source_url: https://github.com/dlang/dmd/releases/tag/v2.114.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:d: versions.tracked_majors (source: https://github.com/dlang/dmd/releases).'
+    source_url: https://github.com/dlang/dmd/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

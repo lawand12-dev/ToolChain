@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "7.15.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2019-01-14"
+    - major: '4'
+      status: unknown
+      released_at: "2019-08-16"
+    - major: '5'
+      status: unknown
+      released_at: "2020-01-29"
+    - major: '6'
+      status: unknown
+      released_at: "2020-06-27"
+    - major: '7'
+      status: current
+      released_at: "2021-02-01"
 fit:
   use_when:
     - {statement: "Your app has no auth and needs OIDC login enforced by a fronting reverse proxy.", evidence_ids: ["ev-002"]}
@@ -58,6 +73,12 @@ evidence:
   - {id: "ev-001", claim: "The oauth2-proxy/oauth2-proxy repository distributes OAuth2 Proxy under the MIT License.", source_url: "https://github.com/oauth2-proxy/oauth2-proxy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official OAuth2 Proxy documentation describes protecting web applications with OAuth2/OIDC as a reverse proxy.", source_url: "https://oauth2-proxy.github.io/oauth2-proxy/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms oauth2-proxy/oauth2-proxy latest stable version 7.15.6 (accessed 2026-12-12).","source_url":"https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.15.6","source_tier":"tier2_registry_advisory","version_scope":"7.15.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:oauth2-proxy: versions.tracked_majors (source: https://github.com/oauth2-proxy/oauth2-proxy/releases).'
+    source_url: https://github.com/oauth2-proxy/oauth2-proxy/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable OAuth2 Proxy version was not verified in this revision; check official OAuth2 Proxy releases."
   - "Exact latest stable oauth2-proxy version was not verified in this revision; check the GitHub releases."

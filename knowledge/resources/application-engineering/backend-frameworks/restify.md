@@ -35,7 +35,28 @@ versions:
   scheme: "semver"
   latest_stable: "12.1.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2015-03-11"
+    - major: '4'
+      status: unknown
+      released_at: "2015-08-18"
+    - major: '8'
+      status: unknown
+      released_at: "2020-07-10"
+    - major: '9'
+      status: unknown
+      released_at: "2022-11-15"
+    - major: '10'
+      status: unknown
+      released_at: "2022-11-29"
+    - major: '11'
+      status: unknown
+      released_at: "2023-01-17"
+    - major: '12'
+      status: current
+      released_at: "2026-08-25"
 fit:
   use_when:
     - {statement: "You maintain an existing Restify API and need its routing, serializers, and error handling semantics preserved.", evidence_ids: ["ev-002"]}
@@ -116,6 +137,12 @@ evidence:
   - id: ev-009
     claim: 'Staging draft evidence: relationship requires tech:semver for tech:restify: npm registry dependencies of restify@12.1.0: semver ^7.3.8 (source: https://registry.npmjs.org/restify).'
     source_url: https://registry.npmjs.org/restify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: registry draft applied to tech:restify: versions.tracked_majors (source: https://github.com/restify/node-restify/releases).'
+    source_url: https://github.com/restify/node-restify/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

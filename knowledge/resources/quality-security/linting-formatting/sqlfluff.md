@@ -45,7 +45,22 @@ versions:
   scheme: "semver"
   latest_stable: "4.6.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-11-09"
+    - major: '1'
+      status: unknown
+      released_at: "2022-06-17"
+    - major: '2'
+      status: unknown
+      released_at: "2023-03-14"
+    - major: '3'
+      status: unknown
+      released_at: "2024-03-12"
+    - major: '4'
+      status: current
+      released_at: "2026-01-15"
 fit:
   use_when:
     - statement: "CI lint gates for analytics/migration SQL where dialect, capitalisation, and layout rules must be reviewable."
@@ -96,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.6.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sqlfluff: versions.tracked_majors (source: https://github.com/sqlfluff/sqlfluff/releases).'
+    source_url: https://github.com/sqlfluff/sqlfluff/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable SQLFluff version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Dialect grammar coverage and rule defaults change between releases; pin dialect and rule set per project."

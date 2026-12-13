@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.25.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-03-08"
+    - major: '1'
+      status: current
+      released_at: "2020-05-18"
 fit:
   use_when:
     - statement: "You need to copy/mirror/inspect/sign images between registries, air-gapped stores, or OCI archives by script/CI without a container daemon."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.25.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:skopeo: versions.tracked_majors (source: https://github.com/containers/skopeo/releases).'
+    source_url: https://github.com/containers/skopeo/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Skopeo release number is not pinned here; check containers/skopeo releases before pinning in CI/release pipelines."
 spec:

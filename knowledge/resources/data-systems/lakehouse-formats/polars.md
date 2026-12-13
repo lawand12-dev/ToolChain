@@ -137,81 +137,81 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:polars: PyPI requires_dist of polars@2.2.0: numpy>=1.16.0; extra == "numpy" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares numpy>=1.16.0 under extra \"numpy\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:polars: PyPI requires_dist of polars@2.2.0: pandas; extra == "pandas" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares pandas under extra \"pandas\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:polars: PyPI requires_dist of polars@2.2.0: pyarrow>=7.0.0; extra == "pyarrow" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares pyarrow>=7.0.0 under extra \"pyarrow\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:polars: PyPI requires_dist of polars@2.2.0: pydantic; extra == "pydantic" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares pydantic under extra \"pydantic\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:openpyxl for tech:polars: PyPI requires_dist of polars@2.2.0: openpyxl>=3.0.0; extra == "openpyxl" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares openpyxl>=3.0.0 under extra \"openpyxl\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:xlsxwriter for tech:polars: PyPI requires_dist of polars@2.2.0: xlsxwriter; extra == "xlsxwriter" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares xlsxwriter under extra \"xlsxwriter\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:polars: PyPI requires_dist of polars@2.2.0: sqlalchemy; extra == "sqlalchemy" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares sqlalchemy under extra \"sqlalchemy\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:polars: PyPI requires_dist of polars@2.2.0: fsspec; extra == "fsspec" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares fsspec under extra \"fsspec\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:deltalake for tech:polars: PyPI requires_dist of polars@2.2.0: deltalake!=1.5.*,>=1.2.0; extra == "deltalake" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares deltalake>=1.2.0, !=1.5.* under extra \"deltalake\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pyiceberg for tech:polars: PyPI requires_dist of polars@2.2.0: pyiceberg>=0.12.0; extra == "iceberg" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares pyiceberg>=0.12.0 under extra \"iceberg\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:gevent for tech:polars: PyPI requires_dist of polars@2.2.0: gevent; extra == "async" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares gevent under extra \"async\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:polars: PyPI requires_dist of polars@2.2.0: cloudpickle; extra == "cloudpickle" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares cloudpickle under extra \"cloudpickle\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:polars: PyPI requires_dist of polars@2.2.0: matplotlib; extra == "graph" (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
+    claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares matplotlib under extra \"graph\"."
+    source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

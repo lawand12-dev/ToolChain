@@ -42,7 +42,19 @@ versions:
   scheme: semver
   latest_stable: "3.8.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-05-14"
+    - major: '1'
+      status: unknown
+      released_at: "2020-06-10"
+    - major: '2'
+      status: unknown
+      released_at: "2021-10-25"
+    - major: '3'
+      status: current
+      released_at: "2022-02-16"
 fit:
   use_when:
     - {statement: "Graph workloads need distributed storage and traversal across many nodes with a defined schema of tags and edge types.", evidence_ids: ["ev-002"]}
@@ -67,6 +79,12 @@ evidence:
   - {id: ev-001, claim: "NebulaGraph GitHub repository publishes NebulaGraph under the Apache License 2.0.", source_url: "https://github.com/vesoft-inc/nebula", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official NebulaGraph documentation covers spaces, tags and edge types, nGQL, and cluster deployment.", source_url: "https://docs.nebulagraph.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms vesoft-inc/nebula latest stable version 3.8.0 (accessed 2026-12-12).","source_url":"https://github.com/vesoft-inc/nebula/releases/tag/v3.8.0","source_tier":"tier2_registry_advisory","version_scope":"3.8.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:nebulagraph: versions.tracked_majors (source: https://github.com/vesoft-inc/nebula/releases).'
+    source_url: https://github.com/vesoft-inc/nebula/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "NebulaGraph enterprise and managed service feature boundaries were not verified in this record."

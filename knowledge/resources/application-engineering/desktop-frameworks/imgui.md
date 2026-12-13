@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.93.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2014-08-11"
 fit:
   use_when:
     - {statement: "You build developer tools, debug panels, or internal editors in C++ and want immediate-mode UI widgets.", evidence_ids: ["ev-002"]}
@@ -57,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "The ocornut/imgui repository distributes Dear ImGui under the MIT License.", source_url: "https://github.com/ocornut/imgui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Dear ImGui repository describes Dear ImGui as a bloat-free immediate-mode GUI library for C++ tooling and applications.", source_url: "https://github.com/ocornut/imgui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms ocornut/imgui latest stable version 1.93.1 (accessed 2026-12-12).","source_url":"https://github.com/ocornut/imgui/releases/tag/v1.93.1","source_tier":"tier2_registry_advisory","version_scope":"1.93.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:imgui: versions.tracked_majors (source: https://github.com/ocornut/imgui/releases).'
+    source_url: https://github.com/ocornut/imgui/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Dear ImGui version was not pinned in this revision; check official releases."
   - "Exact backend pairing for your renderer was not pinned; check the example backend you use."

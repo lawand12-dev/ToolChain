@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.10.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-01-03"
+    - major: '1'
+      status: current
+      released_at: "2019-12-18"
+    - major: '2'
+      status: unknown
+      released_at: "2022-12-02"
 fit:
   use_when:
     - {"statement": "You deploy models on Kubernetes and need declarative serving with scaling, canaries, and monitoring hooks.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +77,12 @@ evidence:
   - {"id": "ev-001", "claim": "The SeldonIO/seldon-core repository is Apache-2.0 licensed and presents Seldon Core for Kubernetes ML deployment.", "source_url": "https://github.com/SeldonIO/seldon-core", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Seldon documentation covers installing the operator and deploying models on Kubernetes.", "source_url": "https://docs.seldon.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms SeldonIO/seldon-core latest stable version 2.10.2 (accessed 2026-12-12).","source_url":"https://github.com/SeldonIO/seldon-core/releases/tag/v2.10.2","source_tier":"tier2_registry_advisory","version_scope":"2.10.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:seldon: versions.tracked_majors (source: https://github.com/SeldonIO/seldon-core/releases).'
+    source_url: https://github.com/SeldonIO/seldon-core/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Major-version APIs (v1 vs v2 custom resources) differ substantially; pin one major line and follow its upgrade path."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

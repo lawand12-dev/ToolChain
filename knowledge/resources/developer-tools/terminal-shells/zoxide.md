@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.11.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-03-05"
 fit:
   use_when:
     - {statement: "You repeatedly cd into the same project directories and want short fuzzy jumps instead of full relative paths.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "The official ajeetdsouza/zoxide repository publishes zoxide under the MIT licence as a smarter cd command.", source_url: "https://github.com/ajeetdsouza/zoxide", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The zoxide README documents shell integration for bash, zsh, and fish, the _ZO_DATA_DIR database, and frecency ranking.", source_url: "https://github.com/ajeetdsouza/zoxide#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms ajeetdsouza/zoxide latest stable version 0.11.0 (accessed 2026-12-12).","source_url":"https://github.com/ajeetdsouza/zoxide/releases/tag/v0.11.0","source_tier":"tier2_registry_advisory","version_scope":"0.11.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:zoxide: versions.tracked_majors (source: https://github.com/ajeetdsouza/zoxide/releases).'
+    source_url: https://github.com/ajeetdsouza/zoxide/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Hook behaviour differs per shell (bash, zsh, fish, PowerShell); verify init lines for your shell's exact syntax."

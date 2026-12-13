@@ -1,0 +1,64 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "GitHub API (api.github.com)",
+  "generated_by": "scripts/draft-github-repo-search.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 150,
+    "offset": 92,
+    "selected": 150,
+    "succeeded": 1,
+    "failed": 1,
+    "stopped_early_rate_limit": true,
+    "drafted": {
+      "links_repository": 1
+    },
+    "skipped_dupes": 0,
+    "skipped_by_reason": {
+      "ambiguous_multiple_exact_matches": 24,
+      "no_exact_match": 4,
+      "insufficient_evidence": 1
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 150,
+      "offset": 92,
+      "selected": 150,
+      "succeeded": 1,
+      "failed": 1,
+      "stopped_early_rate_limit": true,
+      "drafted": {
+        "links_repository": 1
+      },
+      "skipped_dupes": 0,
+      "skipped_by_reason": {
+        "ambiguous_multiple_exact_matches": 24,
+        "no_exact_match": 4,
+        "insufficient_evidence": 1
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:limrun",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/api-evangelist/limrun",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/api-evangelist/limrun",
+          "evidence_note": "GitHub search exact-name match for tech:limrun: api-evangelist/limrun — \"Limrun — independent third-party profile of a public API surface, by API Evangelist. Limrun (Limrun, Inc.) is a Y Combinator-backed cloud infrastructure company for mobile development, built so cloud coding agents and Linux CI runners can build, run, and test iOS and Android apps without a Mac.\" (search rank 2, acceptance rules v1)"
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "record_id": "tech:stardog",
+      "source_url": "https://api.github.com/search/repositories?q=stardog%20in%3Aname",
+      "reason": "GitHub API rate limit exhausted"
+    }
+  ]
+}

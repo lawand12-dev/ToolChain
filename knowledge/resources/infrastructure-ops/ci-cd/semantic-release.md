@@ -45,7 +45,43 @@ versions:
   scheme: "semver"
   latest_stable: "26.0.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '15'
+      status: unknown
+      released_at: "2018-09-07"
+    - major: '16'
+      status: unknown
+      released_at: "2020-01-09"
+    - major: '17'
+      status: unknown
+      released_at: "2020-01-27"
+    - major: '18'
+      status: unknown
+      released_at: "2021-09-17"
+    - major: '19'
+      status: unknown
+      released_at: "2022-01-18"
+    - major: '20'
+      status: unknown
+      released_at: "2023-01-06"
+    - major: '21'
+      status: unknown
+      released_at: "2023-03-24"
+    - major: '22'
+      status: unknown
+      released_at: "2023-09-16"
+    - major: '23'
+      status: unknown
+      released_at: "2024-01-12"
+    - major: '24'
+      status: unknown
+      released_at: "2024-05-31"
+    - major: '25'
+      status: unknown
+      released_at: "2025-10-15"
+    - major: '26'
+      status: current
+      released_at: "2026-11-16"
 fit:
   use_when:
     - statement: "You publish packages/apps from Git and want commit-driven semver bumps, changelogs, tags, and GitHub/npm releases without manual version editing."
@@ -96,6 +132,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "26.0.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:semantic-release: versions.tracked_majors (source: https://github.com/semantic-release/semantic-release/releases).'
+    source_url: https://github.com/semantic-release/semantic-release/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable semantic-release/plugin versions are not pinned here; check semantic-release/semantic-release releases and pin tool/plugin versions per repo."
 spec:

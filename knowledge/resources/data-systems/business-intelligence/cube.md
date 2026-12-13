@@ -48,7 +48,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.8.39"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2025-03-11"
 fit:
   use_when:
     - statement: "You want metrics, joins, and access rules defined once in code and consumed consistently by BI tools, apps, or agents via APIs."
@@ -104,6 +107,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "master"
     observed_at: "2026-12-12"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:cube: versions.tracked_majors (source: https://github.com/cube-js/cube/releases).'
+    source_url: https://github.com/cube-js/cube/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Paid Cube Cloud seat/infrastructure combinations were not pinned to one monthly price because pricing mixes hourly infrastructure and per-seat charges."
 spec:

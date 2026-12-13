@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "4.0.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2023-08-23"
+    - major: '4'
+      status: current
+      released_at: "2026-11-25"
 fit:
   use_when:
     - {statement: "You build Java microservices for Kubernetes/serverless and need fast startup and small memory footprints.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "Quarkus is distributed under the Apache-2.0 License in the quarkusio/quarkus repository on GitHub.", source_url: "https://github.com/quarkusio/quarkus/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Quarkus getting-started/tooling guides cover creating apps, extensions, dev mode, and native builds.", source_url: "https://quarkus.io/guides/getting-started-tooling", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms quarkusio/quarkus latest stable version 4.0.2 (accessed 2026-12-12).","source_url":"https://github.com/quarkusio/quarkus/releases/tag/4.0.2","source_tier":"tier2_registry_advisory","version_scope":"4.0.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:quarkus: versions.tracked_majors (source: https://github.com/quarkusio/quarkus/releases).'
+    source_url: https://github.com/quarkusio/quarkus/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable platform version was not verified in this revision; check the official Quarkus releases."
   - "Exact LTS/support policy for the adopted platform release was not pinned in this revision."

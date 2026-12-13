@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@fullcalendar/core", github_repo: "fullcalendar/fullcalendar"}
 links:
   official_site: "https://fullcalendar.io"
-  documentation: null
+  documentation: https://fullcalendar.io/docs
   repository: "https://github.com/fullcalendar/fullcalendar"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:fullcalendar-core: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40fullcalendar%2Fcore).'
     source_url: https://registry.npmjs.org/%40fullcalendar%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:fullcalendar-core: links.documentation (source: https://fullcalendar.io/docs).'
+    source_url: https://fullcalendar.io/docs
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

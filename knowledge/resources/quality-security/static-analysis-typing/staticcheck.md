@@ -35,7 +35,37 @@ versions:
   scheme: "semver"
   latest_stable: "2026.2.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-07-29"
+    - major: '2017'
+      status: unknown
+      released_at: "2017-11-20"
+    - major: '2019'
+      status: unknown
+      released_at: "2019-01-02"
+    - major: '2020'
+      status: unknown
+      released_at: "2020-02-21"
+    - major: '2021'
+      status: unknown
+      released_at: "2021-05-25"
+    - major: '2022'
+      status: unknown
+      released_at: "2022-03-30"
+    - major: '2023'
+      status: unknown
+      released_at: "2023-02-03"
+    - major: '2024'
+      status: unknown
+      released_at: "2024-08-13"
+    - major: '2025'
+      status: unknown
+      released_at: "2025-02-11"
+    - major: '2026'
+      status: current
+      released_at: "2026-02-13"
 fit:
   use_when:
     - statement: "Go projects wanting deeper-than-vet analysis (unused code, ineffectual assignments, outdated idioms) in editors and CI."
@@ -59,6 +89,12 @@ evidence:
   - {"id": "ev-001", "claim": "staticcheck (go-tools) is released on GitHub under the MIT license.", "source_url": "https://github.com/dominikh/go-tools", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official staticcheck documentation describes its checks, configuration (staticcheck.conf), and quickfixes.", "source_url": "https://staticcheck.io/docs/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms dominikh/go-tools latest stable version 2026.2.2 (accessed 2026-12-12).","source_url":"https://github.com/dominikh/go-tools/releases/tag/2026.2.2","source_tier":"tier2_registry_advisory","version_scope":"2026.2.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:staticcheck: versions.tracked_majors (source: https://github.com/dominikh/go-tools/releases).'
+    source_url: https://github.com/dominikh/go-tools/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable staticcheck version was not pinned in this entry; check staticcheck.io/GitHub releases before pinning."
   - "Check categories and defaults change per release; verify the pinned version's checks against your Go version."

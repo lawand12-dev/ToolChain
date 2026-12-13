@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.17.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2017-10-13"
 fit:
   use_when:
     - statement: "Your Go project wants build/test/release automation written in real Go (functions, imports, debugging, types) instead of Makefiles, bash, or YAML task syntax."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.17.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mage-build: versions.tracked_majors (source: https://github.com/magefile/mage/releases).'
+    source_url: https://github.com/magefile/mage/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Mage release and supported Go-version matrix are not pinned here; check magefile/mage releases/docs. Mage (Go) is unrelated to Magento (PHP)."
 spec:

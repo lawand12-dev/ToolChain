@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "3.0.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-04-24"
+    - major: '2'
+      status: unknown
+      released_at: "2024-01-04"
+    - major: '3'
+      status: current
+      released_at: "2025-02-21"
 fit:
   use_when:
     - {statement: "You maintain an existing Blitz.js application using its auth, sessions, and Prisma-oriented data-layer conventions.", evidence_ids: ["ev-002"]}
@@ -256,6 +265,12 @@ evidence:
   - id: ev-023
     claim: 'Staging draft evidence: relationship requires tech:ts-node for tech:blitzjs: npm registry dependencies of blitz@3.0.2: ts-node 10.9.1 (source: https://registry.npmjs.org/blitz).'
     source_url: https://registry.npmjs.org/blitz
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-024
+    claim: 'Staging draft evidence: registry draft applied to tech:blitzjs: versions.tracked_majors (source: https://github.com/blitz-js/blitz/releases).'
+    source_url: https://github.com/blitz-js/blitz/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

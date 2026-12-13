@@ -39,7 +39,19 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "4.7.2"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2013-08-25"
+    - major: '2'
+      status: unknown
+      released_at: "2015-07-01"
+    - major: '3'
+      status: unknown
+      released_at: "2021-05-25"
+    - major: '4'
+      status: current
+      released_at: "2024-08-09"
 fit:
   use_when:
     - {statement: "You already live in Emacs and want Git operations as first-class buffers with transient menus and diffs.", evidence_ids: ["ev-002"]}
@@ -60,6 +72,12 @@ evidence:
   - {id: "ev-001", claim: "The official magit/magit repository publishes Magit under the GNU General Public License version 3 or later terms.", source_url: "https://github.com/magit/magit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Magit manual at magit.vc documents status buffers, staging, branching, log browsing, and transient command menus.", source_url: "https://magit.vc/manual/magit.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms magit/magit latest stable version 4.7.2 (accessed 2026-12-12).","source_url":"https://github.com/magit/magit/releases/tag/v4.7.2","source_tier":"tier2_registry_advisory","version_scope":"4.7.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:magit: versions.tracked_majors (source: https://github.com/magit/magit/releases).'
+    source_url: https://github.com/magit/magit/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check magit.vc or GitHub releases before citing one."
   - "Magit depends on the user's Emacs version and package set (transient, dash, with-editor); pin the full package set for reproducible setups."

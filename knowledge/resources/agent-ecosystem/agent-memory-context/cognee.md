@@ -175,7 +175,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Cognee repository is Apache-2.0 licensed and describes an open-source AI memory layer building knowledge graphs from data.", "source_url": "https://github.com/topoteretes/cognee", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cognee documentation describes adding data, cognifying into a knowledge graph, and searching the resulting memory.", "source_url": "https://docs.cognee.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms cognee latest stable version 1.6.12 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cognee/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.12","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim": "Official topoteretes/cognee GitHub releases page lists v1.6.12 first with Release Date 2026-12-04 (v1.6.11 to v1.6.12), confirming version 1.6.12.","source_url": "https://github.com/topoteretes/cognee/releases","source_tier":"tier1_official_primary","version_scope":"1.6.12","observed_at": "2026-12-13"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:cognee: versions.tracked_majors (source: https://pypi.org/pypi/cognee/json).'
     source_url: https://pypi.org/pypi/cognee/json
@@ -183,153 +183,153 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:aiofiles for tech:cognee: PyPI requires_dist of cognee@1.6.12: aiofiles>=23.2.1 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares aiofiles>=23.2.1 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:cognee: PyPI requires_dist of cognee@1.6.12: aiohttp<4.0.0,>=3.13.5 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares aiohttp>=3.13.5,<4.0.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:cognee: PyPI requires_dist of cognee@1.6.12: aiosqlite<1.0.0,>=0.20.0 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares aiosqlite>=0.20.0,<1.0.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:alembic for tech:cognee: PyPI requires_dist of cognee@1.6.12: alembic<2,>=1.13.3 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares alembic>=1.13.3,<2 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:cbor2 for tech:cognee: PyPI requires_dist of cognee@1.6.12: cbor2>=5.8.0 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares cbor2>=5.8.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:cognee: PyPI requires_dist of cognee@1.6.12: cryptography<51,>=43.0.0 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares cryptography>=43.0.0,<51 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:dlt for tech:cognee: PyPI requires_dist of cognee@1.6.12: dlt[sqlalchemy]<1.31,>=1.9.0 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares dlt[sqlalchemy]>=1.9.0,<1.31 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:cognee: PyPI requires_dist of cognee@1.6.12: fastapi<1.0.0,>=0.116.2 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares fastapi>=0.116.2,<1.0.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:cognee: PyPI requires_dist of cognee@1.6.12: filelock>=3.12.0 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares filelock>=3.12.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:gunicorn for tech:cognee: PyPI requires_dist of cognee@1.6.12: gunicorn<24,>=20.1.0 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares gunicorn>=20.1.0,<24 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:cognee: PyPI requires_dist of cognee@1.6.12: huggingface-hub<1,>=0.34 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares huggingface-hub>=0.34,<1 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:cognee: PyPI requires_dist of cognee@1.6.12: jinja2<4,>=3.1.3 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares jinja2>=3.1.3,<4 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:litellm for tech:cognee: PyPI requires_dist of cognee@1.6.12: litellm<2.0.0,>=1.102.2 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares litellm>=1.102.2,<2.0.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:networkx for tech:cognee: PyPI requires_dist of cognee@1.6.12: networkx<4,>=3.4.2 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares networkx>=3.4.2,<4 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:cognee: PyPI requires_dist of cognee@1.6.12: numpy<=4.0.0,>=1.26.4 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares numpy>=1.26.4, <=4.0.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:cognee: PyPI requires_dist of cognee: onnxruntime<=1.23.2 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares onnxruntime<=1.23.2 only under a python_version/darwin marker clause, plus onnxruntime>=1.23 unconditionally."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:cognee: PyPI requires_dist of cognee@1.6.12: openai>=1.80.1 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares openai>=1.80.1 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:cognee: PyPI requires_dist of cognee@1.6.12: packaging>=24.0 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares packaging>=24.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:cognee: PyPI requires_dist of cognee@1.6.12: pandas<4.0.0,>=2.2.2 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares pandas>=2.2.2,<4.0.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:cognee: PyPI requires_dist of cognee@1.6.12: pydantic-settings!=2.12.*,!=2.13.*,!=2.14.0,!=2.14.1,<3,>=2.7.0 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares pydantic-settings>=2.7.0,!=2.12.*,!=2.13.*,!=2.14.0,!=2.14.1,<3 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:cognee: PyPI requires_dist of cognee@1.6.12: pydantic>=2.13 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares pydantic>=2.13 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:pypdf for tech:cognee: PyPI requires_dist of cognee@1.6.12: pypdf<7.0.0,>=6.6.2 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares pypdf>=6.6.2,<7.0.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:cognee: PyPI requires_dist of cognee@1.6.12: python-dotenv<2.0.0,>=1.0.1 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares python-dotenv>=1.0.1,<2.0.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:python-multipart for tech:cognee: PyPI requires_dist of cognee@1.6.12: python-multipart<1.0.0,>=0.0.22 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares python-multipart>=0.0.22,<1.0.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:cognee: PyPI requires_dist of cognee@1.6.12: sqlalchemy<3.0.0,>=2.0.39 (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
+    claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares sqlalchemy>=2.0.39,<3.0.0 as a core dependency."
+    source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

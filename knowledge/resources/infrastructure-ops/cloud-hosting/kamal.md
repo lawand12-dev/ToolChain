@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.12.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-02-11"
+    - major: '1'
+      status: unknown
+      released_at: "2023-09-19"
+    - major: '2'
+      status: current
+      released_at: "2024-09-26"
 fit:
   use_when:
     - statement: "You run containerised web apps on your own VMs and want zero-downtime, rolling deploys over SSH without Kubernetes or a PaaS bill."
@@ -96,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.12.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:kamal: versions.tracked_majors (source: https://github.com/basecamp/kamal/releases).'
+    source_url: https://github.com/basecamp/kamal/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Kamal release number is not pinned in this entry; check basecamp/kamal releases before pinning a version."
 spec:

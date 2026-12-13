@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.9.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2022-06-29"
+    - major: '1'
+      status: current
+      released_at: "2025-04-30"
 fit:
   use_when:
     - statement: "You deploy many Helm releases per environment and want one declarative file (with environments, values layering, and ordering) instead of dozens of ad-hoc `helm upgrade --install` shell scripts."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.9.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:helmfile: versions.tracked_majors (source: https://github.com/helmfile/helmfile/releases).'
+    source_url: https://github.com/helmfile/helmfile/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Helmfile release and supported Helm versions are not pinned here; check helmfile/helmfile releases and pin Helmfile plus Helm/chart versions per repo."
 spec:

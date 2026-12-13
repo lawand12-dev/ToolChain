@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "4.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2021-04-26"
+    - major: '3'
+      status: unknown
+      released_at: "2023-10-02"
+    - major: '4'
+      status: current
+      released_at: "2025-10-12"
 fit:
   use_when:
     - statement: "A Python codebase wants deep static checks (undefined names, design smells, docstring conventions) enforced in CI."
@@ -96,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.2.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pylint: versions.tracked_majors (source: https://github.com/pylint-dev/pylint/releases).'
+    source_url: https://github.com/pylint-dev/pylint/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Pylint version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "New or reclassified checks between releases can break --fail-under gates; pin versions and review new warnings on upgrade."

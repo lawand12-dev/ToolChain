@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.35.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2015-01-16"
 fit:
   use_when:
     - {statement: "You run a Drupal 7-era site and want Backdrop's maintained upgrade path with layouts and views in core.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,12 @@ evidence:
   - {id: "ev-001", claim: "The backdrop/backdrop repository distributes Backdrop CMS under GPL version 2 or later.", source_url: "https://github.com/backdrop/backdrop", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Backdrop documentation covers installation, content types, views, layouts, and configuration management.", source_url: "https://docs.backdropcms.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms backdrop/backdrop latest stable version 1.35.2 (accessed 2026-12-12).","source_url":"https://github.com/backdrop/backdrop/releases/tag/1.35.2","source_tier":"tier2_registry_advisory","version_scope":"1.35.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:backdrop: versions.tracked_majors (source: https://github.com/backdrop/backdrop/releases).'
+    source_url: https://github.com/backdrop/backdrop/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Backdrop CMS version was not verified in this revision; check official Backdrop CMS releases."
   - "Exact latest stable Backdrop version was not verified in this revision; check the Backdrop releases."

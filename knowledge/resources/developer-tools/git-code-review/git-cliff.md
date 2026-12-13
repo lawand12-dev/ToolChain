@@ -39,7 +39,16 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "2.14.2"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-08-12"
+    - major: '1'
+      status: unknown
+      released_at: "2022-12-25"
+    - major: '2'
+      status: current
+      released_at: "2024-02-19"
 fit:
   use_when:
     - {statement: "Your commits follow Conventional Commits and you want release notes generated from history instead of hand-written.", evidence_ids: ["ev-002"]}
@@ -60,6 +69,12 @@ evidence:
   - {id: "ev-001", claim: "The official orhun/git-cliff repository publishes git-cliff under the MIT licence as a changelog generator for Git repositories.", source_url: "https://github.com/orhun/git-cliff", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official git-cliff documentation documents git-cliff's official product/documentation surface.", source_url: "https://git-cliff.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms orhun/git-cliff latest stable version 2.14.2 (accessed 2026-12-12).","source_url":"https://github.com/orhun/git-cliff/releases/tag/v2.14.2","source_tier":"tier2_registry_advisory","version_scope":"2.14.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:git-cliff: versions.tracked_majors (source: https://github.com/orhun/git-cliff/releases).'
+    source_url: https://github.com/orhun/git-cliff/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check git-cliff.org or GitHub releases before citing one."
   - "Output fidelity depends on Conventional Commits adoption; nonconforming commits land in fallback/uncategorised sections."

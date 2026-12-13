@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Elm package manager resolves and compiles packages; output is plain JavaScript."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "0.19.3", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.19.3", "lts": null, "tracked_majors": [{major: "0", status: "current", released_at: "2018-08-21"}]}
 fit:
   use_when:
     - statement: "You build browser frontends where eliminating runtime exceptions and keeping UI state models explicit matters most."
@@ -47,6 +47,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:elm: versions.latest_stable (source: https://github.com/elm/compiler/releases/tag/0.19.3).'
     source_url: https://github.com/elm/compiler/releases/tag/0.19.3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:elm: versions.tracked_majors (source: https://github.com/elm/compiler/releases).'
+    source_url: https://github.com/elm/compiler/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -39,7 +39,34 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "18.28.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-04-26"
+    - major: '11'
+      status: unknown
+      released_at: "2022-09-13"
+    - major: '12'
+      status: unknown
+      released_at: "2022-11-06"
+    - major: '13'
+      status: unknown
+      released_at: "2023-02-26"
+    - major: '14'
+      status: unknown
+      released_at: "2023-04-01"
+    - major: '15'
+      status: unknown
+      released_at: "2023-05-28"
+    - major: '16'
+      status: unknown
+      released_at: "2023-08-07"
+    - major: '17'
+      status: unknown
+      released_at: "2023-10-26"
+    - major: '18'
+      status: current
+      released_at: "2024-02-09"
 fit:
   use_when:
     - {statement: "You want searchable, structured shell history across shells and machines instead of per-shell history files.", evidence_ids: ["ev-002"]}
@@ -60,6 +87,12 @@ evidence:
   - {id: "ev-001", claim: "The official atuinsh/atuin repository publishes Atuin under the MIT licence as a shell-history database written in Rust.", source_url: "https://github.com/atuinsh/atuin", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Atuin's official documentation covers installation, shell integration, the local history database, and optional encrypted sync.", source_url: "https://docs.atuin.sh/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms atuinsh/atuin latest stable version 18.28.0 (accessed 2026-12-12).","source_url":"https://github.com/atuinsh/atuin/releases/tag/v18.28.0","source_tier":"tier2_registry_advisory","version_scope":"18.28.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:atuin: versions.tracked_majors (source: https://github.com/atuinsh/atuin/releases).'
+    source_url: https://github.com/atuinsh/atuin/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check atuin.sh or GitHub releases before citing one."
   - "Sync server terms (hosted Atuin Sync vs self-hosted) vary; confirm encryption and retention before enabling sync."

@@ -59,7 +59,16 @@ versions:
   scheme: semver
   latest_stable: "2026.12.20261209191324"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2025-03-31"
+    - major: '2025'
+      status: unknown
+      released_at: "2025-03-31"
+    - major: '2026'
+      status: current
+      released_at: "2026-01-05"
 fit:
   use_when:
   - statement: Your agent needs AWS documentation search or governed AWS API/infrastructure tools via an official AWS Labs server.

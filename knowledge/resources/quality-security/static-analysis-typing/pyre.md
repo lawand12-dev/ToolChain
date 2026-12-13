@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.9.23"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-08-07"
 fit:
   use_when:
     - statement: "A legacy estate still pinned to Pyre/Pysa needs its existing .pyre_configuration gates maintained during migration."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.9.23"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pyre: versions.tracked_majors (source: https://github.com/facebook/pyre-check/releases).'
+    source_url: https://github.com/facebook/pyre-check/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact final Pyre release was not pinned in this entry; check the archived repository before pinning legacy versions."
   - "Pyrefly/Pysa successor packaging and migration paths were not pinned here; confirm on Meta's successor pages."

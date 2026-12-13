@@ -39,7 +39,16 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "3.9.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2017-07-22"
+    - major: '2'
+      status: unknown
+      released_at: "2019-11-18"
+    - major: '3'
+      status: current
+      released_at: "2026-11-01"
 fit:
   use_when:
     - {statement: "You want a polished self-hosted wiki with Markdown editing, search, groups, and themes on your own infrastructure.", evidence_ids: ["ev-002"]}
@@ -59,6 +68,12 @@ evidence:
   - {id: "ev-001", claim: "The official requarks/wiki repository presents Wiki.js under the AGPL-3.0 licence as a modern open-source wiki application.", source_url: "https://github.com/requarks/wiki", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Wiki.js site documents its features, storage backends, and self-hosted deployment model.", source_url: "https://js.wiki/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms requarks/wiki latest stable version 3.9.0 (accessed 2026-12-12).","source_url":"https://github.com/requarks/wiki/releases/tag/3.9.0","source_tier":"tier2_registry_advisory","version_scope":"3.9.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:wikijs: versions.tracked_majors (source: https://github.com/requarks/wiki/releases).'
+    source_url: https://github.com/requarks/wiki/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check js.wiki before citing one."
   - "Major-version storage and module differences affect upgrades; follow the Wiki.js upgrade notes for your storage backend."

@@ -1,0 +1,75 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/held-fusionauth-final.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:fusionauth",
+      "path": "application-engineering/auth-identity/fusionauth.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Community",
+              "price_usd_month": 0,
+              "summary": "$0 self-hosted: Free/unlimited core authentication edition on own infrastructure, Community support (forums/GitHub); separate from paid Cloud tiers"
+            },
+            {
+              "name": "Starter",
+              "price_usd_month": 162,
+              "summary": "$162/mo starting price at default 1,000 MAUs (slider default), billed annually: Premium features incl. advanced MFA, breached password detection, app theming, basic hosting"
+            },
+            {
+              "name": "Essentials",
+              "price_usd_month": 240,
+              "summary": "$240/mo starting price at default 1,000 MAUs (slider default), billed annually: advanced connectivity/MFA, custom OAuth scopes, business hosting, email support (24-48h)"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom: card displays 'Starting at $ Contact us/mo, billed annually' at default 1,000 MAUs — contact sales, no displayed fixed monthly price"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://fusionauth.io/pricing",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://fusionauth.io/pricing",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 1,
+    "applied_records": 1,
+    "applied_fields": 1,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 1
+  }
+}

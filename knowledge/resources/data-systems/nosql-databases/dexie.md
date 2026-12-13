@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "dexie", github_repo: "dexie/Dexie"}
 links:
   official_site: "https://dexie.org"
-  documentation: null
+  documentation: https://dexie.org/docs
   repository: "https://github.com/dexie/Dexie"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:dexie: maintainer.name, maintainer.type (source: https://registry.npmjs.org/dexie).'
     source_url: https://registry.npmjs.org/dexie
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:dexie: links.documentation (source: https://dexie.org/docs).'
+    source_url: https://dexie.org/docs
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-07-27"
+    - major: '1'
+      status: unknown
+      released_at: "2023-09-05"
+    - major: '2'
+      status: current
+      released_at: "2026-12-07"
 fit:
   use_when:
     - statement: "A Kotlin codebase wants one tool for linting and formatting enforced identically in editor, CLI, and CI."
@@ -89,6 +98,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.0.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ktlint: versions.tracked_majors (source: https://github.com/pinterest/ktlint/releases).'
+    source_url: https://github.com/pinterest/ktlint/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable ktlint version was not pinned in this entry; check GitHub releases before pinning."
   - "Standard/experimental rule promotion between ktlint releases can break -D-style strict CI gates on upgrade."

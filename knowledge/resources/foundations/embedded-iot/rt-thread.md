@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "RT-Thread continues releases with broad MCU and SoC board support."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "5.3.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "5.3.0", "lts": null, "tracked_majors": [{major: "1", status: "unknown", released_at: "2014-11-03"}, {major: "2", status: "unknown", released_at: "2015-02-02"}, {major: "3", status: "unknown", released_at: "2017-11-06"}, {major: "4", status: "unknown", released_at: "2019-01-27"}, {major: "5", status: "current", released_at: "2023-03-31"}]}
 fit:
   use_when:
     - statement: "You build MCU firmware in C and want a full-featured open RTOS with drivers, packages, and a component framework."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "The RT-Thread/rt-thread repository LICENSE states RT-Thread is distributed under the Apache License 2.0.", "source_url": "https://github.com/RT-Thread/rt-thread", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "RT-Thread presents itself as an open-source real-time operating system for microcontrollers and embedded devices.", "source_url": "https://www.rt-thread.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.3.0 confirmed via GitHub releases/latest redirects to tag v5.3.0 in official RT-Thread/rt-thread repo. (accessed 2026-12-12).", "source_url": "https://github.com/RT-Thread/rt-thread/releases/tag/v5.3.0", "source_tier": "tier1_official_primary", "version_scope": "5.3.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:rt-thread: versions.tracked_majors (source: https://github.com/RT-Thread/rt-thread/releases).'
+    source_url: https://github.com/RT-Thread/rt-thread/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable RT-Thread release was not recorded; check rt-thread.org before pinning a BSP."
   - "Which board support package your target MCU needs was not recorded."

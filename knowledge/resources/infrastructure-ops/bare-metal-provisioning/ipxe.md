@@ -100,15 +100,15 @@ evidence:
     version_scope: "master"
     observed_at: "2026-12-11"
   - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:ipxe: versions.latest_stable (source: https://github.com/ipxe/ipxe/releases/tag/v2.0.0).'
+    claim: "Official ipxe/ipxe GitHub release v2.0.0 published 2026-03-06; tag existence asserted, Latest status not asserted."
     source_url: https://github.com/ipxe/ipxe/releases/tag/v2.0.0
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ipxe: versions.tracked_majors (source: https://github.com/ipxe/ipxe/releases).'
-    source_url: https://github.com/ipxe/ipxe/releases
-    source_tier: tier2_registry_advisory
+    claim: "Official ipxe/ipxe GitHub release v2.0.0 published 2026-03-06 confirms tracked major 2 released_at 2026-03-06."
+    source_url: https://github.com/ipxe/ipxe/releases/tag/v2.0.0
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

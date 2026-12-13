@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.39.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-04-25"
 fit:
   use_when:
     - statement: "You already build with Docker and need multi-arch images, remote/cache builders, or bake-defined multi-target builds."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.39.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:buildx: versions.tracked_majors (source: https://github.com/docker/buildx/releases).'
+    source_url: https://github.com/docker/buildx/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Buildx and bundled BuildKit release numbers are not pinned here; check docker/buildx and Docker Desktop release notes before pinning."
 spec:

@@ -45,7 +45,22 @@ versions:
   scheme: semver
   latest_stable: "4.0.21"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-08-12"
+    - major: '1'
+      status: unknown
+      released_at: "2021-08-31"
+    - major: '2'
+      status: unknown
+      released_at: "2022-01-19"
+    - major: '3'
+      status: unknown
+      released_at: "2023-10-22"
+    - major: '4'
+      status: current
+      released_at: "2026-02-04"
 fit:
   use_when:
   - statement: A platform team needs to scan Kubernetes clusters, YAML manifests, or Helm charts against frameworks such as NSA-CISA, MITRE ATT&CK, or CIS in CI.

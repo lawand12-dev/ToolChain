@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.25.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2018-12-27"
 fit:
   use_when:
     - {statement: "Polyglot services need a shared Thrift IDL generating efficient RPC clients and servers with compact binary protocols.", evidence_ids: ["ev-002"]}
@@ -57,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "Apache Thrift is distributed under the Apache License 2.0 in the apache/thrift repository on GitHub.", source_url: "https://github.com/apache/thrift", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Apache Thrift documentation covers the IDL, transports and protocols, code generation, and supported languages.", source_url: "https://thrift.apache.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms apache/thrift latest stable version 0.25.0 (accessed 2026-12-12).","source_url":"https://github.com/apache/thrift/releases/tag/v0.25.0","source_tier":"tier2_registry_advisory","version_scope":"0.25.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:thrift: versions.tracked_majors (source: https://github.com/apache/thrift/releases).'
+    source_url: https://github.com/apache/thrift/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Thrift version per language implementation was not verified in this revision; check the official Thrift releases."
   - "Transport and protocol support maturity per language was not pinned in this revision."

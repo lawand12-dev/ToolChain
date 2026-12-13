@@ -41,7 +41,13 @@ versions:
   scheme: semver
   latest_stable: "2.2.15"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2024-03-18"
+    - major: '2'
+      status: current
+      released_at: "2026-07-24"
 fit:
   use_when:
     - {statement: "Services need a Redis-compatible cluster with C# extension procedures.", evidence_ids: ["ev-002"]}
@@ -66,6 +72,12 @@ evidence:
   - {id: ev-001, claim: "Garnet GitHub repository publishes Microsoft's cache-store under the MIT License.", source_url: "https://github.com/microsoft/garnet", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Garnet documentation describes RESP compatibility, clustering, persistence, and C# procedures.", source_url: "https://microsoft.github.io/garnet/docs", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms microsoft/garnet latest stable version 2.2.15 (accessed 2026-12-12).","source_url":"https://github.com/microsoft/garnet/releases/tag/v2.2.15","source_tier":"tier2_registry_advisory","version_scope":"2.2.15","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:garnet: versions.tracked_majors (source: https://github.com/microsoft/garnet/releases).'
+    source_url: https://github.com/microsoft/garnet/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed Garnet service offerings and pricing were not verified in this record."

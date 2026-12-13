@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Python-driven successor in spirit to Make; popular in embedded and game tooling circles.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "4.11.1", lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "4.11.1", lts: null, tracked_majors: [{major: "4", status: "current", released_at: "2021-01-19"}]}
 fit:
   use_when:
     - statement: You want a programmable Python build describing C/C++ targets without writing a generator first.
@@ -46,6 +46,12 @@ evidence:
   - {id: ev-001, claim: The scons/scons repository LICENSE.txt states SCons is distributed under the MIT License., source_url: 'https://github.com/scons/scons/blob/master/LICENSE.txt', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Official SCons documentation describes SCons as a software construction tool based on Python, reading SConstruct files to build targets.', source_url: 'https://scons.org/documentation.html', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
   - {"id":"ev-003","claim":"GitHub latest release confirms scons/scons latest stable version 4.11.1 (accessed 2026-12-12).","source_url":"https://github.com/scons/scons/releases/tag/4.11.1","source_tier":"tier2_registry_advisory","version_scope":"4.11.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:scons: versions.tracked_majors (source: https://github.com/scons/scons/releases).'
+    source_url: https://github.com/scons/scons/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - The exact latest stable SCons minor was not recorded; check scons.org/download before pinning.
 spec:

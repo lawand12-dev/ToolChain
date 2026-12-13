@@ -42,7 +42,19 @@ versions:
   scheme: semver
   latest_stable: "3.16.0-rc1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-09-15"
+    - major: '1'
+      status: unknown
+      released_at: "2017-12-14"
+    - major: '2'
+      status: unknown
+      released_at: "2021-04-01"
+    - major: '3'
+      status: current
+      released_at: "2024-12-20"
 fit:
   use_when:
     - {statement: "Knowledge graphs with strict typed schemas, polymorphic relations, and rules where invalid states should be unrepresentable.", evidence_ids: ["ev-002"]}
@@ -68,6 +80,12 @@ evidence:
   - {id: ev-001, claim: "TypeDB GitHub repository publishes TypeDB under the Apache License 2.0.", source_url: https://github.com/typedb/typedb, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official TypeDB documentation covers TypeQL schemas, entities and relations, inference, and clustering.", source_url: https://typedb.com/docs, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms typedb/typedb latest stable version 3.16.0-rc1 (accessed 2026-12-12).","source_url":"https://github.com/typedb/typedb/releases/tag/3.16.0-rc1","source_tier":"tier2_registry_advisory","version_scope":"3.16.0-rc1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:typedb: versions.tracked_majors (source: https://github.com/typedb/typedb/releases).'
+    source_url: https://github.com/typedb/typedb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TypeDB Cloud pricing, cluster limits, and TypeQL compatibility across major versions were not verified in this record."

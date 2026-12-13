@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.34.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2016-07-11"
+    - major: '2'
+      status: current
+      released_at: "2020-10-14"
 fit:
   use_when:
     - {statement: "You serve gRPC and want generated HTTP/JSON endpoints from Protobuf annotations.", evidence_ids: ["ev-002"]}
@@ -58,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "The grpc-ecosystem/grpc-gateway repository distributes grpc-gateway under the BSD-3-Clause License.", source_url: "https://github.com/grpc-ecosystem/grpc-gateway", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official grpc-gateway documentation covers protoc generation, HTTP annotations, and the Go gateway runtime.", source_url: "https://grpc-ecosystem.github.io/grpc-gateway/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms grpc-ecosystem/grpc-gateway latest stable version 2.34.0 (accessed 2026-12-12).","source_url":"https://github.com/grpc-ecosystem/grpc-gateway/releases/tag/v2.34.0","source_tier":"tier2_registry_advisory","version_scope":"2.34.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:grpc-gateway: versions.tracked_majors (source: https://github.com/grpc-ecosystem/grpc-gateway/releases).'
+    source_url: https://github.com/grpc-ecosystem/grpc-gateway/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable grpc-gateway version was not verified in this revision; check official grpc-gateway releases."
   - "Exact latest stable grpc-gateway version was not verified in this revision; check the GitHub releases."

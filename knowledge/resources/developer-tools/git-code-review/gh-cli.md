@@ -145,9 +145,9 @@ evidence:
     version_scope: 2.x
     observed_at: 2026-12-11
   - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:gh-cli: versions.tracked_majors (source: https://github.com/cli/cli/releases).'
-    source_url: https://github.com/cli/cli/releases
-    source_tier: tier2_registry_advisory
+    claim: "Official cli/cli GitHub release v2.0.0 published 2021-08-24 confirms tracked major 2 released_at 2021-08-24 (majors 0 and 1 not asserted)."
+    source_url: https://github.com/cli/cli/releases/tag/v2.0.0
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

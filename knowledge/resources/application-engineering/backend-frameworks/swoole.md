@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "6.3.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2017-01-09"
+    - major: '2'
+      status: unknown
+      released_at: "2016-12-02"
+    - major: '4'
+      status: unknown
+      released_at: "2018-06-14"
+    - major: '5'
+      status: unknown
+      released_at: "2022-08-01"
+    - major: '6'
+      status: current
+      released_at: "2024-12-16"
 fit:
   use_when:
     - {statement: "You build high-concurrency PHP HTTP or WebSocket services and want resident coroutine workers.", evidence_ids: ["ev-002"]}
@@ -58,6 +73,12 @@ evidence:
   - {id: "ev-001", claim: "The swoole/swoole-src repository distributes Swoole under the Apache-2.0 License.", source_url: "https://github.com/swoole/swoole-src", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Swoole documentation covers coroutine HTTP and WebSocket servers, task workers, and async clients for PHP.", source_url: "https://wiki.swoole.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms swoole/swoole-src latest stable version 6.3.1 (accessed 2026-12-12).","source_url":"https://github.com/swoole/swoole-src/releases/tag/v6.3.1","source_tier":"tier2_registry_advisory","version_scope":"6.3.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:swoole: versions.tracked_majors (source: https://github.com/swoole/swoole-src/releases).'
+    source_url: https://github.com/swoole/swoole-src/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Swoole version was not pinned in this revision; check official Swoole releases."
   - "Exact supported PHP version range per Swoole release was not pinned; check the release you build."

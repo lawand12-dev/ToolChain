@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.75.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-11-27"
+    - major: '1'
+      status: unknown
+      released_at: "2019-03-18"
+    - major: '2'
+      status: current
+      released_at: "2020-06-30"
 fit:
   use_when:
     - {"statement": "You serve heterogeneous models (TensorRT/ONNX/PyTorch/TF) behind one performant GPU inference server.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +79,12 @@ evidence:
   - {"id": "ev-001", "claim": "The triton-inference-server/server repository is BSD-3-Clause licensed and describes the Triton Inference Server for multi-framework model serving.", "source_url": "https://github.com/triton-inference-server/server", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NVIDIA Triton documentation covers model repositories, backends, dynamic batching, and HTTP/gRPC protocols.", "source_url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms triton-inference-server/server latest stable version 2.75.0 (accessed 2026-12-12).","source_url":"https://github.com/triton-inference-server/server/releases/tag/v2.75.0","source_tier":"tier2_registry_advisory","version_scope":"2.75.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:triton: versions.tracked_majors (source: https://github.com/triton-inference-server/server/releases).'
+    source_url: https://github.com/triton-inference-server/server/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Container tags must match your CUDA/driver and backend set; pin the exact tritonserver image per GPU host."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -56,7 +56,13 @@ versions:
   scheme: semver
   latest_stable: "2.5.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2025-12-23"
+    - major: '2'
+      status: current
+      released_at: "2026-10-27"
 fit:
   use_when:
   - statement: You want an open-source terminal coding agent that edits files, runs commands, and uses MCP servers or plugins.

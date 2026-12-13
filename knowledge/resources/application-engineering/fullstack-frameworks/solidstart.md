@@ -37,6 +37,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "2.2.5"
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2023-08-08"
+    - major: '1'
+      status: current
+      released_at: "2024-05-21"
 fit:
   use_when:
     - {statement: "You are building a SolidJS application that needs file-system routing, server functions/actions, SSR or prerendering, and a deploy target.", evidence_ids: ["ev-002"]}
@@ -72,6 +79,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "2.2.5"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:solidstart: versions.tracked_majors (source: https://github.com/solidjs/solid-start/releases).'
+    source_url: https://github.com/solidjs/solid-start/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: []
 spec:
   domain: "fullstack_web"

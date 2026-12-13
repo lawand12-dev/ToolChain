@@ -43,7 +43,25 @@ versions:
   scheme: "semver"
   latest_stable: "7.993"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "1999-02-08"
+    - major: '3'
+      status: unknown
+      released_at: "2002-07-31"
+    - major: '4'
+      status: unknown
+      released_at: "2006-01-31"
+    - major: '5'
+      status: unknown
+      released_at: "2009-07-16"
+    - major: '6'
+      status: unknown
+      released_at: "2012-05-21"
+    - major: '7'
+      status: current
+      released_at: "2015-11-19"
 fit:
   use_when:
     - statement: "A security or platform team needs authorised discovery of hosts, open ports, and services before deeper assessment."
@@ -87,6 +105,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "7.993"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:nmap: versions.tracked_majors (source: https://nmap.org/changelog).'
+    source_url: https://nmap.org/changelog
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Nmap version was not pinned in this entry; check nmap.org before pinning in images."
   - "No SPDX identifier is recorded because the Nmap Public License is custom; confirm its redistribution terms for your use."

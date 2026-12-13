@@ -42,7 +42,13 @@ versions:
   scheme: semver
   latest_stable: "1.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2013-07-02"
+    - major: '1'
+      status: current
+      released_at: "2018-08-19"
 fit:
   use_when:
     - {statement: "Services need simple realtime fan-out where each consumer group gets its own channel queue.", evidence_ids: ["ev-002"]}
@@ -67,6 +73,12 @@ evidence:
   - {id: ev-001, claim: "NSQ GitHub repository publishes NSQ under the Mozilla Public License 2.0.", source_url: "https://github.com/nsqio/nsq", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official NSQ documentation covers nsqd, lookupd, topics, channels, and the binary protocol.", source_url: "https://nsq.io/overview/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms nsqio/nsq latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://github.com/nsqio/nsq/releases/tag/v1.3.0","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:nsq: versions.tracked_majors (source: https://github.com/nsqio/nsq/releases).'
+    source_url: https://github.com/nsqio/nsq/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "NSQ managed hosting offerings and current client library support were not verified in this record."

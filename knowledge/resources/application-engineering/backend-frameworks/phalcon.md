@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "5.24.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2016-07-29"
+    - major: '4'
+      status: unknown
+      released_at: "2019-12-21"
+    - major: '5'
+      status: current
+      released_at: "2022-09-22"
 fit:
   use_when:
     - {statement: "You need a PHP MVC framework whose core runs as a compiled C extension for performance on suitable PHP hosts.", evidence_ids: ["ev-002"]}
@@ -59,6 +68,12 @@ evidence:
   - {id: "ev-001", claim: "Phalcon is distributed under the BSD 3-Clause License in the phalcon/cphalcon repository on GitHub.", source_url: "https://github.com/phalcon/cphalcon", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Phalcon documentation covers installation as a PHP extension, MVC, routing, ORM, Volt templates, and caching.", source_url: "https://docs.phalcon.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms phalcon/cphalcon latest stable version 5.24.2 (accessed 2026-12-12).","source_url":"https://github.com/phalcon/cphalcon/releases/tag/v5.24.2","source_tier":"tier2_registry_advisory","version_scope":"5.24.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:phalcon: versions.tracked_majors (source: https://github.com/phalcon/cphalcon/releases).'
+    source_url: https://github.com/phalcon/cphalcon/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Phalcon version and supported PHP versions were not verified in this revision; check the official Phalcon installation docs."
   - "Exact Phalcon 5 versus newer release-line adoption guidance was not pinned in this revision."

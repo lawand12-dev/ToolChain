@@ -40,7 +40,22 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.25.3131.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-07-09"
+    - major: '1'
+      status: current
+      released_at: "2020-05-19"
+    - major: '1708'
+      status: unknown
+      released_at: "2017-08-14"
+    - major: '1810'
+      status: unknown
+      released_at: "2018-10-02"
+    - major: '1904'
+      status: unknown
+      released_at: "2019-04-29"
 fit:
   use_when:
     - {statement: "You work in PowerShell, Command Prompt, or WSL on Windows and want tabs, panes, profiles, and GPU text rendering in one host.", evidence_ids: ["ev-002"]}
@@ -61,6 +76,12 @@ evidence:
   - {id: "ev-001", claim: "The official microsoft/terminal repository publishes Windows Terminal under the MIT licence as the modern terminal application for Windows.", source_url: "https://github.com/microsoft/terminal", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Microsoft Learn documentation covers Windows Terminal profiles, tabs, panes, settings.json, and shell hosts including PowerShell and WSL.", source_url: "https://learn.microsoft.com/en-us/windows/terminal/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms microsoft/terminal latest stable version 1.25.3131.0 (accessed 2026-12-12).","source_url":"https://github.com/microsoft/terminal/releases/tag/v1.25.3131.0","source_tier":"tier2_registry_advisory","version_scope":"1.25.3131.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:windows-terminal: versions.tracked_majors (source: https://github.com/microsoft/terminal/releases).'
+    source_url: https://github.com/microsoft/terminal/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Profile schema and shell integration differ by Windows build; confirm PowerShell and WSL profile behaviour on your target machines."

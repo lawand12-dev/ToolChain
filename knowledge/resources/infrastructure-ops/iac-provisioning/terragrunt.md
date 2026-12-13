@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.2.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-11-15"
+    - major: '1'
+      status: current
+      released_at: "2026-03-30"
 fit:
   use_when:
     - statement: "You manage many Terraform/OpenTofu modules across accounts/environments and need DRY backend/provider config plus ordered dependency applies."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.2.4"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:terragrunt: versions.tracked_majors (source: https://github.com/gruntwork-io/terragrunt/releases).'
+    source_url: https://github.com/gruntwork-io/terragrunt/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Terragrunt release number is not pinned in this entry; check gruntwork-io/terragrunt releases before pinning."
 spec:

@@ -39,7 +39,79 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "32"
-  tracked_majors: []
+  tracked_majors:
+    - major: '9'
+      status: unknown
+      released_at: "2022-06-16"
+    - major: '10'
+      status: unknown
+      released_at: "2022-06-16"
+    - major: '11'
+      status: unknown
+      released_at: "2022-06-16"
+    - major: '12'
+      status: unknown
+      released_at: "2022-06-16"
+    - major: '13'
+      status: unknown
+      released_at: "2022-06-16"
+    - major: '14'
+      status: unknown
+      released_at: "2022-06-16"
+    - major: '15'
+      status: unknown
+      released_at: "2022-09-06"
+    - major: '16'
+      status: unknown
+      released_at: "2022-11-30"
+    - major: '17'
+      status: unknown
+      released_at: "2023-02-21"
+    - major: '18'
+      status: unknown
+      released_at: "2023-05-30"
+    - major: '19'
+      status: unknown
+      released_at: "2023-09-01"
+    - major: '20'
+      status: unknown
+      released_at: "2023-12-01"
+    - major: '21'
+      status: unknown
+      released_at: "2024-02-20"
+    - major: '22'
+      status: unknown
+      released_at: "2024-05-29"
+    - major: '23'
+      status: unknown
+      released_at: "2024-09-19"
+    - major: '24'
+      status: unknown
+      released_at: "2024-12-10"
+    - major: '25'
+      status: unknown
+      released_at: "2025-02-20"
+    - major: '26'
+      status: unknown
+      released_at: "2025-05-20"
+    - major: '27'
+      status: unknown
+      released_at: "2025-08-22"
+    - major: '28'
+      status: unknown
+      released_at: "2025-11-10"
+    - major: '29'
+      status: unknown
+      released_at: "2026-02-19"
+    - major: '30'
+      status: unknown
+      released_at: "2026-05-11"
+    - major: '31'
+      status: unknown
+      released_at: "2026-08-05"
+    - major: '32'
+      status: current
+      released_at: "2026-11-12"
 fit:
   use_when:
     - {statement: "You want a free Apache-2.0 GUI IDE for Java or Maven/Gradle work without proprietary edition limits.", evidence_ids: ["ev-002"]}
@@ -60,6 +132,12 @@ evidence:
   - {id: "ev-001", claim: "The official apache/netbeans repository publishes Apache NetBeans under the Apache License 2.0 terms.", source_url: "https://github.com/apache/netbeans", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Apache NetBeans documentation covers getting started, projects, debugging, and IDE configuration.", source_url: "https://netbeans.apache.org/front/main/help/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 32 confirmed via Official Apache NetBeans downloads page: 'Latest release Apache NetBeans 32 ... released on November 16, 2026'. (accessed 2026-12-12).", "source_url": "https://netbeans.apache.org/download/index.html", "source_tier": "tier1_official_primary", "version_scope": "32", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:netbeans: versions.tracked_majors (source: https://github.com/apache/netbeans/releases).'
+    source_url: https://github.com/apache/netbeans/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check netbeans.apache.org downloads before citing one."
   - "Bundled third-party components keep their own licences; confirm component terms before redistributing a custom bundle."

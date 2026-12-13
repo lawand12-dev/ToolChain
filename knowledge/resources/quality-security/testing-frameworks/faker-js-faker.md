@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "@faker-js/faker", github_repo: "faker-js/faker"}
 links:
   official_site: "https://fakerjs.dev"
-  documentation: null
+  documentation: https://fakerjs.dev/guide/
   repository: "https://github.com/faker-js/faker"
   changelog: null
   pricing: null
@@ -46,6 +46,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:faker-js-faker: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40faker-js%2Ffaker).'
     source_url: https://registry.npmjs.org/%40faker-js%2Ffaker
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:faker-js-faker: links.documentation (source: https://fakerjs.dev/guide/).'
+    source_url: https://fakerjs.dev/guide/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

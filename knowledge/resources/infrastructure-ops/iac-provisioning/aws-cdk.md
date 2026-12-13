@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.279.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2023-02-09"
+    - major: '2'
+      status: current
+      released_at: "2023-01-31"
 fit:
   use_when:
     - statement: "Your infrastructure is AWS-only and your team wants typed, testable application code (constructs) instead of hand-written CloudFormation/YAML."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.279.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:aws-cdk: versions.tracked_majors (source: https://github.com/aws/aws-cdk/releases).'
+    source_url: https://github.com/aws/aws-cdk/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable AWS CDK release number is not pinned here; check aws/aws-cdk releases and pin exact versions in app lockfiles."
 spec:

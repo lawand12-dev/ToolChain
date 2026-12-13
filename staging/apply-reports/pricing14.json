@@ -1,0 +1,125 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "/tmp/opencode/pricing14-final.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:launchdarkly",
+      "path": "infrastructure-ops/feature-flags/launchdarkly.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Developer",
+              "price_usd_month": 0,
+              "summary": "$0/mo forever, no credit card: unlimited seats/flags; free each month incl. 5 service connections, 1K client-side MAU, 5K AI runs, 5K session replays/errors, 10M trace spans/log lines"
+            },
+            {
+              "name": "Foundation",
+              "price_usd_month": null,
+              "summary": "Pay-as-you-go, $0 base: all Developer plus approval requests, unlimited projects/envs; past free amounts $10/service connection/mo billed yearly ($12 monthly), $8.33/1K MAU yearly ($10 monthly)"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Custom pricing / contact sales: all Foundation plus SCIM/IdP sync, custom roles + unlimited audit history, required approvals/workflows, bulk targeting, CSM + premium support; volume discounts in contract"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://launchdarkly.com/pricing/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://launchdarkly.com/pricing/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:okta",
+      "path": "application-engineering/auth-identity/okta.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "pricing.tiers",
+          "before": null,
+          "draft_after": [
+            {
+              "name": "Starter",
+              "price_usd_month": 6,
+              "summary": "$6/user/month billed annually*: SSO, MFA, Universal Directory, 5 Workflows; Start free trial. *$1,500 annual contract minimum for Workforce Identity"
+            },
+            {
+              "name": "Core Essentials",
+              "price_usd_month": 14,
+              "summary": "$14/user/month* billed annually: comparison-table suite between Starter and Essentials; page offers 'Core Essentials below for only $14 per user/month' under Essentials card"
+            },
+            {
+              "name": "Essentials",
+              "price_usd_month": 17,
+              "summary": "$17/user/month billed annually: everything in Starter plus Adaptive MFA, Privileged Access, Lifecycle Management, Access Governance, 50 Workflows; Most Popular"
+            },
+            {
+              "name": "Professional",
+              "price_usd_month": null,
+              "summary": "Inquire for pricing (custom quote): everything in Essentials plus Device Access, Privileged Access, Identity Security Posture Management, Identity Threat Protection, Sandbox, maximum Workflows"
+            },
+            {
+              "name": "Enterprise",
+              "price_usd_month": null,
+              "summary": "Inquire for pricing (custom quote): everything in Professional plus API Access Management, Access Gateway, Identity Security Posture Management, Machine-to-Machine Tokens"
+            }
+          ]
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-004",
+        "source_url": "https://www.okta.com/pricing/",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://www.okta.com/pricing/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 2,
+    "applied_records": 2,
+    "applied_fields": 2,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 2
+  }
+}

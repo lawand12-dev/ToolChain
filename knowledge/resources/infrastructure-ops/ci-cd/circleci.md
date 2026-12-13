@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary hosted CI billed by credits/minutes and runner class; current prices belong on official CircleCI pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: '$0/month, no credit card: up to 6,000 build minutes (small Docker), up to 5 active users/month, 30x concurrency; 30,000 free credits/month in plan comparison'
+    - name: Performance
+      price_usd_month: 15
+      summary: 'Starting at $15/month, pay only for what you use (credits): 30,000 credits included free, 5 active users, add users $15/mo, 80x concurrency; larger resources'
+    - name: Scale
+      price_usd_month: null
+      summary: 'Custom/billed annually, book a demo: customizable plans, enterprise controls, largest resource classes incl. GPU, optional 24/7 support; no monthly figure extracted'
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["YAML"]
 software_status:
@@ -81,6 +91,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:circleci: pricing.tiers (source: https://circleci.com/pricing/).'
+    source_url: https://circleci.com/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current credit rates, included allowances, and runner-class prices change over time; check official CircleCI pricing before budgeting."
 spec:

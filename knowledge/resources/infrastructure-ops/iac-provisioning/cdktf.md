@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.21.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-05-08"
 fit:
   use_when:
     - statement: "Your team writes application code fluently and wants to express Terraform stacks/providers as typed, testable code instead of HCL."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.21.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cdktf: versions.tracked_majors (source: https://github.com/hashicorp/terraform-cdk/releases).'
+    source_url: https://github.com/hashicorp/terraform-cdk/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable CDKTF/Terraform version pairing is not pinned here; check hashicorp/terraform-cdk releases and pin exact versions in projects."
 spec:

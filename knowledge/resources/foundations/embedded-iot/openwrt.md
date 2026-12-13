@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Community firmware OS for routers and network appliances, built from source or flashed from prebuilt images."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "25.12.6", lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "25.12.6", lts: null, tracked_majors: [{major: "21", status: "unknown", released_at: "2022-02-28"}, {major: "22", status: "unknown", released_at: "2022-09-06"}, {major: "23", status: "unknown", released_at: "2023-10-19"}, {major: "24", status: "unknown", released_at: "2025-02-06"}, {major: "25", status: "current", released_at: "2026-03-05"}]}
 fit:
   use_when:
     - statement: "You run or build firmware for routers/network devices needing a hackable Linux with opkg packages and UCI config."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-001", "claim": "The openwrt/openwrt repository LICENSE states OpenWrt is distributed under the GNU General Public License version 2.", "source_url": "https://github.com/openwrt/openwrt/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "OpenWrt documentation describes OpenWrt as a Linux operating system targeting embedded devices, replacing stock router firmware.", "source_url": "https://openwrt.org/docs/start", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms openwrt/openwrt latest stable version 25.12.6 (accessed 2026-12-12).","source_url":"https://github.com/openwrt/openwrt/releases/tag/v25.12.6","source_tier":"tier2_registry_advisory","version_scope":"25.12.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openwrt: versions.tracked_majors (source: https://github.com/openwrt/openwrt/releases).'
+    source_url: https://github.com/openwrt/openwrt/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable OpenWrt release was not recorded; check openwrt.org releases before flashing devices."
   - "Hardware support status for a specific router model was not recorded."

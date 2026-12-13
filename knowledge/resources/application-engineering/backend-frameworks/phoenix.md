@@ -38,6 +38,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.8.18"
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-06-29"
+    - major: '1'
+      status: current
+      released_at: "2015-08-28"
 fit:
   use_when:
     - {statement: "You are building Elixir web applications that need concurrent connections, PubSub, Channels, or LiveView interactivity on the BEAM.", evidence_ids: ["ev-002"]}
@@ -73,6 +80,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.8.18"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:phoenix: versions.tracked_majors (source: https://github.com/phoenixframework/phoenix/releases).'
+    source_url: https://github.com/phoenixframework/phoenix/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: []
 spec:
   domain: "http_web_backend"

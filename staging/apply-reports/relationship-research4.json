@@ -1,0 +1,73 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/relationship-research/2026-12-13-batch4.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "tech:fast-csv",
+      "path": "data-systems/data-integration/fast-csv.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:nodejs",
+          "relation": "works_with",
+          "status": "unknown",
+          "evidence_id": "ev-005"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-005",
+          "source_url": "https://c2fo.github.io/fast-csv/",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    },
+    {
+      "record_id": "tech:fastmcp",
+      "path": "agent-ecosystem/agent-frameworks/fastmcp.md",
+      "kind": "registry",
+      "fields": [],
+      "edges": [
+        {
+          "target_id": "tech:fastapi",
+          "relation": "integrates_with",
+          "status": "unknown",
+          "evidence_id": "ev-004"
+        }
+      ],
+      "evidence": null,
+      "evidences": [
+        {
+          "id": "ev-004",
+          "source_url": "https://gofastmcp.com/docs/integrations/fastapi",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 2,
+    "applied_records": 2,
+    "applied_fields": 0,
+    "applied_edges": 2,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 0
+  }
+}

@@ -44,7 +44,10 @@ versions:
   scheme: semver
   latest_stable: "0.8.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2026-03-20"
 fit:
   use_when:
   - statement: Your agents execute untrusted code locally and need hardware-isolated microVMs rather than shared-kernel containers.

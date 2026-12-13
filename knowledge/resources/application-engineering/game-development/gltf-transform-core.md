@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:nodejs
+    relation: works_with
+    status: unknown
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @gltf-transform/core version 4.5.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@gltf-transform%2fcore", "source_tier": "tier2_registry_advisory", "version_scope": "4.5.1", "observed_at": "2026-12-12"}
@@ -46,6 +50,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:gltf-transform-core: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40gltf-transform%2Fcore).'
     source_url: https://registry.npmjs.org/%40gltf-transform%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:gltf-transform-core: Official glTF Transform homepage (clean Craft capture): ''Because the core SDK is compatible with both Node.js and Web, glTF Transform may be used to develop offline…'
+    source_url: https://gltf-transform.dev/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

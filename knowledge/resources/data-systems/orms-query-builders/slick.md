@@ -42,7 +42,10 @@ versions:
   scheme: semver
   latest_stable: "3.6.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: "2017-07-20"
 fit:
   use_when:
     - {statement: "Scala services wanting type-safe, composable database queries checked against table definitions at compile time.", evidence_ids: ["ev-002"]}
@@ -68,6 +71,12 @@ evidence:
   - {id: ev-002, claim: "Official Slick documentation covers table definitions, lifted embedding queries, profiles, and transactions.", source_url: https://scala-slick.org/doc/3.5.0/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms slick/slick latest stable version 3.6.1 and license BSD-2-Clause (accessed 2026-12-12).","source_url":"https://github.com/slick/slick/releases/tag/v3.6.1","source_tier":"tier2_registry_advisory","version_scope":"3.6.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states BSD-2-Clause license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/slick/slick", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:slick: versions.tracked_majors (source: https://github.com/slick/slick/releases).'
+    source_url: https://github.com/slick/slick/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Slick licence was not verified in this record; secondary reports conflict, so licences.spdx is intentionally null."

@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.29.11"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2026-02-08"
 fit:
   use_when:
     - statement: "You need a programmable HTTP router/reverse proxy (e.g. Kubernetes Ingress with rich predicates/filters, API-edge routing, canary/header-based rules) you operate yourself."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.29.11"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:skipper: versions.tracked_majors (source: https://github.com/zalando/skipper/releases).'
+    source_url: https://github.com/zalando/skipper/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Skipper release and supported Kubernetes/Gateway-API versions are not pinned here; check zalando/skipper releases/docs before upgrading production routers."
 spec:

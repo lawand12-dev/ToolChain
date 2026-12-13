@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Manages pyproject.toml dependencies plus poetry.lock and per-project venvs."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.5.3", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.5.3", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2018-03-01"}, {major: "1", status: "unknown", released_at: "2019-12-12"}, {major: "2", status: "current", released_at: "2025-01-05"}]}
 fit:
   use_when:
     - statement: "You want one tool for Python dependency resolution with a committed lockfile, isolated venvs, and package publishing to PyPI."
@@ -47,6 +47,12 @@ evidence:
   - {"id": "ev-001", "claim": "The python-poetry/poetry repository LICENSE states Poetry is distributed under the MIT License.", "source_url": "https://github.com/python-poetry/poetry/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Poetry documentation describes dependency management, packaging, and publishing for Python projects via pyproject.toml.", "source_url": "https://python-poetry.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.5.3 confirmed via Official Poetry GitHub releases: newest entry 2.5.3 with poetry-2.5.3 wheels/sdist (above 2.5.0, 2.4.0). (accessed 2026-12-12).", "source_url": "https://github.com/python-poetry/poetry/releases", "source_tier": "tier1_official_primary", "version_scope": "2.5.3", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:poetry: versions.tracked_majors (source: https://github.com/python-poetry/poetry/releases).'
+    source_url: https://github.com/python-poetry/poetry/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable Poetry minor release was not recorded; check python-poetry.org changelog before pinning."
 spec:

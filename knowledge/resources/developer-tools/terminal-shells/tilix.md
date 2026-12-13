@@ -39,7 +39,13 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.9.6"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2015-12-31"
+    - major: '1'
+      status: current
+      released_at: "2016-05-21"
 fit:
   use_when:
     - {statement: "You work on Linux and want a tiling terminal where splits can be rearranged hierarchically by drag and drop.", evidence_ids: ["ev-002"]}
@@ -60,6 +66,12 @@ evidence:
   - {id: "ev-001", claim: "The official gnunn1/tilix repository publishes Tilix under the Mozilla Public License 2.0 as a GTK 3 tiling terminal emulator.", source_url: "https://github.com/gnunn1/tilix", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tilix site and repository describe hierarchical tiling splits, drag-and-drop rearrangement, sessions, and the minimal-maintenance status.", source_url: "https://gnunn1.github.io/tilix-web/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms gnunn1/tilix latest stable version 1.9.6 (accessed 2026-12-12).","source_url":"https://github.com/gnunn1/tilix/releases/tag/1.9.6","source_tier":"tier2_registry_advisory","version_scope":"1.9.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:tilix: versions.tracked_majors (source: https://github.com/gnunn1/tilix/releases).'
+    source_url: https://github.com/gnunn1/tilix/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the Tilix site before citing one."
   - "Maintenance is minimal and maintainers are sought; verify distro package freshness before standardising on Tilix."

@@ -42,7 +42,10 @@ versions:
   scheme: semver
   latest_stable: "0.5.14"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-08-09"
 fit:
   use_when:
     - {statement: "Applications need an embeddable or self-hosted RDF triple store queryable with standard SPARQL.", evidence_ids: ["ev-002"]}
@@ -67,6 +70,12 @@ evidence:
   - {id: ev-001, claim: "Oxigraph GitHub repository publishes Oxigraph under Apache-2.0 and MIT license files.", source_url: "https://github.com/oxigraph/oxigraph", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Oxigraph documentation covers the SPARQL engine, triple stores, and Rust and Python bindings.", source_url: "https://oxigraph.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms oxigraph/oxigraph latest stable version 0.5.14 (accessed 2026-12-12).","source_url":"https://github.com/oxigraph/oxigraph/releases/tag/v0.5.14","source_tier":"tier2_registry_advisory","version_scope":"0.5.14","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:oxigraph: versions.tracked_majors (source: https://github.com/oxigraph/oxigraph/releases).'
+    source_url: https://github.com/oxigraph/oxigraph/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Oxigraph distributed clustering support was not verified in this record; deployments here are embedded and single-server."

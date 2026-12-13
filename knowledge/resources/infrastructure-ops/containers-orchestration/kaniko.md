@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.24.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-05-17"
+    - major: '1'
+      status: current
+      released_at: "2020-08-18"
 fit:
   use_when:
     - statement: "CI must build images in unprivileged containers or Kubernetes jobs where a Docker daemon/socket is unavailable or forbidden."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.24.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:kaniko: versions.tracked_majors (source: https://github.com/GoogleContainerTools/kaniko/releases).'
+    source_url: https://github.com/GoogleContainerTools/kaniko/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Kaniko executor release/digest is not pinned in this entry; pin gcr.io/kaniko-project/executor by digest in production."
 spec:

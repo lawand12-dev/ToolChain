@@ -44,7 +44,10 @@ versions:
   scheme: semver
   latest_stable: "0.3.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2025-04-10"
 fit:
   use_when:
   - statement: You want an open-source autonomous agent that plans and executes multi-step browser, code, and tool tasks.

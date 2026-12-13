@@ -44,7 +44,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.27.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2017-12-04"
+    - major: '1'
+      status: current
+      released_at: "2018-07-24"
 fit:
   use_when:
     - statement: "Your applications/Kubernetes workloads need machine-secret delivery with strong workload authentication and policy-as-code (CyberArk Conjur OSS/enterprise), including secretless injection patterns."
@@ -101,6 +107,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:conjur: versions.tracked_majors (source: https://github.com/cyberark/conjur/releases).'
+    source_url: https://github.com/cyberark/conjur/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact SPDX licence expressions per component, latest stable Conjur release, and OSS-vs-enterprise feature boundaries are not pinned here; check official CyberArk Conjur docs/repo before standardising."
 spec:

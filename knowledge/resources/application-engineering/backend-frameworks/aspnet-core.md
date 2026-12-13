@@ -38,6 +38,34 @@ verification:
 versions:
   scheme: "major_minor"
   latest_stable: "10.0.16"
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2016-06-27"
+    - major: '2'
+      status: unknown
+      released_at: "2017-08-14"
+    - major: '3'
+      status: unknown
+      released_at: "2019-09-23"
+    - major: '5'
+      status: unknown
+      released_at: "2020-11-10"
+    - major: '6'
+      status: unknown
+      released_at: "2021-11-08"
+    - major: '7'
+      status: unknown
+      released_at: "2022-11-08"
+    - major: '8'
+      status: unknown
+      released_at: "2023-11-14"
+    - major: '9'
+      status: unknown
+      released_at: "2024-11-12"
+    - major: '10'
+      status: current
+      released_at: "2025-11-11"
 fit:
   use_when:
     - {statement: "You are building ASP.NET Core Web APIs, Minimal APIs, or Blazor/server-rendered .NET applications inside the Microsoft ecosystem.", evidence_ids: ["ev-002"]}
@@ -72,6 +100,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "10.0.16"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:aspnet-core: versions.tracked_majors (source: https://github.com/dotnet/aspnetcore/releases).'
+    source_url: https://github.com/dotnet/aspnetcore/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: []
 spec:
   domain: "http_web_backend"

@@ -39,7 +39,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.41.4"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2014-04-07"
 fit:
   use_when:
     - {statement: "You debug a container or host whose behaviour you cannot explain from logs, and need filtered syscall/event capture.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "The official draios/sysdig repository publishes Sysdig under the Apache-2.0 licence as a system-level visibility tool.", source_url: "https://github.com/draios/sysdig", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sysdig documentation documents Sysdig's official product/documentation surface.", source_url: "https://docs.sysdig.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms draios/sysdig latest stable version 0.41.4 (accessed 2026-12-12).","source_url":"https://github.com/draios/sysdig/releases/tag/0.41.4","source_tier":"tier2_registry_advisory","version_scope":"0.41.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sysdig: versions.tracked_majors (source: https://github.com/draios/sysdig/releases).'
+    source_url: https://github.com/draios/sysdig/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Kernel driver/probe compatibility varies by kernel version; verify support before rolling out widely."

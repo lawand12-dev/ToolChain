@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Generates an Xcode workspace (`.xcworkspace`) with Pods projects from a Podfile/Podfile.lock."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "1.17.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.17.0", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2013-07-03"}, {major: "1", status: "current", released_at: "2016-05-10"}]}
 fit:
   use_when:
     - statement: "You maintain an iOS/macOS app whose Swift/Objective-C dependencies are distributed as Pods and need deterministic integration into Xcode."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-001", "claim": "The CocoaPods/CocoaPods repository LICENSE states CocoaPods is distributed under the MIT License.", "source_url": "https://github.com/CocoaPods/CocoaPods/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official CocoaPods guides describe CocoaPods as a dependency manager for Swift and Objective-C Cocoa projects using a Podfile.", "source_url": "https://guides.cocoapods.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.17.0 confirmed via Official CocoaPods/CocoaPods GitHub latest release tag 1.17.0; RubyGems cocoapods latest 1.17.0 agrees. (accessed 2026-12-12).", "source_url": "https://github.com/CocoaPods/CocoaPods/releases/tag/1.17.0", "source_tier": "tier1_official_primary", "version_scope": "1.17.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cocoapods: versions.tracked_majors (source: https://github.com/CocoaPods/CocoaPods/releases).'
+    source_url: https://github.com/CocoaPods/CocoaPods/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "The exact latest stable CocoaPods release minor was not recorded; check cocoapods.org releases before pinning a version in CI."
 spec:

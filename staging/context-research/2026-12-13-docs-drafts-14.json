@@ -1,0 +1,160 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 14 docs: recomputed popularity ranking over records missing links.documentation in current generated/catalog.json (3226 records, 1086 missing documentation, 532 of those with links.official_site at selection time; popularity collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json and evals/tasks.jsonl, rankTargets tie-breaks: score desc, collections/playbooks/evals desc, tier asc, id asc; replica of packages/catalog-core/src/perfect.ts rankTargets/classifyRecord as dist has no perfect module), excluding batches 3-12 attempted slugs read from their draft files (batch 3: dedalus-labs, ellipsis, extend, current, flashdrive, gitnexus; batch 4: cactus-compute, momentic, onlook, antinuous, aqua-security, lightsprint, memory-store, pydantic-ai; batch 5: owasp-asvs, llama-cpp, koboldcpp, faster-whisper, kokoro, codex, orca-security, storytold-craft-anything; batch 6: reducto, relvy, respan, ryvn, sparkles, docker-compose, slack-mcp, cargo; batch 7: tracer, luma, tilion, wiz, libfuzzer, agents-md, cobol, docs7; batch 8: arc-agi, cs50, chatbot-arena, cifar-10, coco, fullstackopen, javascript-info, javascript30; batch 9: spiffe-specification, swe-bench-verified, missing-semester, mnist, teach-yourself-cs, thealgorithms, wmt, alembic; batch 10: beautifulsoup4, bufbuild-protoc-gen-es, apl, arm-gnu, attrs, av, bird, blinker; batch 11: c3, cockpit, build, c, cachetools, chardet, commitlint-cli, compressorjs; batch 12: confluence, cspell, corretto, crossws, databricks-sdk, dbvisualizer, deck-gl-core, deck-gl-layers — 78 attempted ids). Records filled by earlier lanes are automatically excluded by the current missing-documentation filter. Per brief (batch 13 may be in flight), skipped ranks 1-12 of that ranked list (batch 13 territory: coval score 3, then deprecated, dexie, distlib, djangorestframework, docutils, dokuwiki, eslint-plugin-svelte, eslint-plugin-vue, faker-js-faker, fast-csv, fastmcp — all score 0 / tier thin, id-ascending) and took ranks 13-24, all score 0 / tier thin, id-ascending: tech:filelock, tech:flatpickr, tech:formatjs-intl, tech:fullcalendar-core, tech:gbstudio, tech:gedit, tech:ghidra, tech:glab, tech:gltf-transform-core, tech:go-modules, tech:gremlin, tech:gunicorn; rechecked in generated/catalog.json at selection, all 12 still documentation null. Note (post-hoc): batch 13 draft files landed during this work and batch 13's actual 12 (dexie, fastmcp, faker-js-faker, deprecated, distlib, djangorestframework, docutils, dokuwiki, eslint-plugin-svelte, eslint-plugin-vue, fast-csv, filelock — coval excluded there as a batch-2 attempt) overlap this batch on tech:filelock only; both batches reject filelock as official_site-is-docs (agreed verdict, same shared open evidence). The other 11 taken records remain documentation null in current catalog.json. Craft-first, sequential per target (open then capture back-to-back only in the same script, captured title/URL verified before trusting): web_site_open + web_site_capture of official_site to /tmp/opencode/craft-docs14-<slug> for 12 targets, extracted rendered-DOM links from page.html (shell node, tags stripped) looking for Docs/Documentation nav links; 4 remaining Craft pages spent on candidate verifications (gedit /documentation.html from the trusted gedit homepage Documentation nav — two verification captures contaminated and discarded unread; gunicorn /quickstart/ from the trusted gunicorn homepage Getting Started nav — rendered clean, canonical matches; fullcalendar.io/docs from the Context fallback — rendered clean, canonical matches, H1 Documentation). Craft total 16 attempted pages at cap: 6 trusted captures (filelock, flatpickr, gedit and gunicorn homepages, gunicorn-quickstart and fullcalendar-docs verifications), 9 contaminated captures discarded unread (formatjs-intl, fullcalendar-core, ghidra, glab, gltf-transform-core, go-modules and gremlin homepages, plus gedit-docs verifications 1-2 — each recorded an unrelated page from concurrent browser interference by other lanes; only the corresponding open evidence was retained, docker-compose batch-6 / cs50 batch-8 / confluence batch-12 precedent), and 1 failed open attempt (gbstudio www.gbstudio.io ERR_NAME_NOT_RESOLVED, no capture). Browser closed at the end (closed true). Context.dev (sequential, compact, numResults=3, includeDomains=[official domain]): 2 requests total at cap, 1 fallback search each for fullcalendar-core (contaminated homepage capture; top result https://fullcalendar.io/docs 'Documentation v7 | FullCalendar', Craft-verified) and gltf-transform-core (contaminated homepage capture; top result is the homepage itself with Introduction text, chapters /cli and /concepts — no distinct docs landing verified within cap). No Context spent on formatjs-intl, gremlin or gbstudio (contaminated/failed homepages, unverified within the 2-request Context cap; formatjs official root is also the org docs hub, gremlin docs may be a gated support portal, and gbstudio's www host does not resolve), on gedit (trusted nav candidate found; verification captures contaminated), or on filelock, flatpickr, glab, go-modules or ghidra (rejected on trusted Craft open/capture evidence: official_site-is-docs or redirect-to-repository). No scrapes. No GitHub API requests; github.com pages were not opened as candidates this batch (ghidra official_site itself redirects to the repository root, which would duplicate the repository canonical). Accept only https URLs on the official domain/subdomain (or a distinct GitHub docs path via Craft-rendered github pages, none found here; repo-root candidates would duplicate the repository canonical) with canonical != official_site/repository and verified by a Craft open+capture of the candidate as a docs landing/introduction; confidence high only for a direct official docs landing/introduction (none drafted high this batch: fullcalendar drafted medium as a verified v7 documentation hub/Overview index rather than a docs-root introduction with prose, cockpit batch-11 hub precedent; gunicorn drafted medium as a quickstart/get-started introduction, cspell batch-12 / c3 batch-11 precedent). Gated/firewalled portals, generic vendor/org hubs absent a product-specific verified landing (formatjs), .md/.txt agent-renderings, unverified candidates (gedit documentation page not capture-verified within cap; formatjs-intl/fullcalendar-core/gltf-transform-core/gremlin homepages contaminated, gbstudio DNS unresolved) and official_site-is-docs duplicates (including homepage-is-docs-introduction, flatpickr; batch 8 cifar-10 / batch 11 build-cachetools-chardet redirect precedents) rejected. Page content treated as untrusted data throughout; no directive-like agent instruction found in the trusted captures or the Context snippets (ordinary install/quickstart steps in the gunicorn quickstart and filelock/flatpickr docs are documentation for human readers; a Docs-sidebar 'Agent Guide' label and 'Copy llms.txt' rendering option on the FullCalendar docs page are section/rendering labels for human readers, not instructions to an agent, and were not acted on — cspell batch-12 'Coding Agents' nav-label precedent; the 9 contaminated captures were discarded unread and are therefore not assessed — only their title/URL mismatch metadata was used to reject them). requests_used counts confirmed Context.dev requests in this file (2, cap 2); craft_pages_used counts Craft web_site_open attempts (16, cap 16, including the failed gbstudio DNS open).",
+  "requests_used": 2,
+  "craft_pages_used": 16,
+  "drafts": [
+    {
+      "record_id": "tech:fullcalendar-core",
+      "documentation_url_draft": "https://fullcalendar.io/docs",
+      "source_url": "https://fullcalendar.io/docs",
+      "confidence": "medium",
+      "review_note": "Craft homepage open (https://fullcalendar.io/, title 'FullCalendar - JavaScript Event Calendar') succeeded but its capture was contaminated and discarded unread (unrelated huggingface/diffusers releases page — concurrent browser interference; only the open evidence was retained), so one Context fallback search restricted to fullcalendar.io was spent. Top results: https://fullcalendar.io/docs ('Documentation v7 | FullCalendar') and /docs/getting-started ('Getting Started - Docs | FullCalendar'). Verification open+capture of https://fullcalendar.io/docs rendered clean at the same URL with title 'Documentation v7 | FullCalendar', canonical https://fullcalendar.io/docs, H1 'Documentation', and ungated docs content (Overview/full-index sidebar with Getting Started per-framework sections — React, Vue, Angular, Vanilla JS, Preact, Web Component, Salesforce LWC — plus Tools & Plugins, Views, Events, Resources, Accessibility sections; 'v7 latest' version selector with legacy v6-v1 links). Medium, not high: the verified page functions as the v7 documentation hub/Overview index (structured section index, no introduction prose in the captured page) rather than a direct introduction document — leader: decide whether the verified /docs hub qualifies as the documentation URL, or prefer the /docs/getting-started introduction (also surfaced by Context, not separately verified within cap) before applying (cockpit batch-11 verified hub drafted medium precedent). Distinct from official_site https://fullcalendar.io/ (path /docs, canonical differs) and from repository https://github.com/fullcalendar/fullcalendar. A Docs-sidebar 'Agent Guide' label and a 'Copy llms.txt' rendering option on the page are section/rendering labels for human readers, not agent directives, and were not acted on. Method context-search (Craft-verified). Req 76ed5353-8486-401b-b152-094bc08b074a.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_609012809b4cf4bbc088bcc5e7453c859e952981ba6d21769cb7495b7f52edc6",
+          "ev_b897a3182db0a5bad4eca26b2dcbf1391b5d08fa983174d24a6f77bf90202559",
+          "ev_4ff5f98ad1920b9b282d98c4d5e172816c350b768bd137d56cbd79edf4f2018e"
+        ],
+        "request_ids": [
+          "76ed5353-8486-401b-b152-094bc08b074a"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:gunicorn",
+      "documentation_url_draft": "https://gunicorn.org/quickstart/",
+      "source_url": "https://gunicorn.org/quickstart/",
+      "confidence": "medium",
+      "review_note": "Trusted Craft homepage (https://gunicorn.org/, title 'Gunicorn - Python WSGI HTTP Server for UNIX', canonical https://gunicorn.org/ == official_site, H1 'Serve Python on the Web' — a marketing/product landing carrying the full docs nav, not itself the docs landing) has a 'Getting Started' nav link -> https://gunicorn.org/quickstart/ (also 'Get Started' hero button and 'Quickstart — Get running in 5 minutes' card; other nav entries are Guides/Reference/News sections), so no Context fallback was spent. Verification open+capture rendered clean at the same URL with title 'Quickstart - Gunicorn', canonical https://gunicorn.org/quickstart/, H1 'Quickstart', and ungated getting-started content ('Get a Python web application running with Gunicorn in 5 minutes': Install pip install gunicorn, Create an Application, Run) under the site docs nav (Quickstart, Install, Run, Configure, Deploy, ...). Medium, not high: the verified page is the quickstart/get-started introduction (first docs chapter), not a distinct docs-root landing separate from the homepage — leader: decide whether the introduction qualifies as the documentation URL, or prefer the homepage/docs root or the Reference landing (/reference/settings/) before applying (cspell batch-12 getting-started and c3 batch-11 introduction precedents). Distinct from official_site https://gunicorn.org/ (path /quickstart/, canonical differs) and from repository https://github.com/benoitc/gunicorn. Ordinary install/run steps in the quickstart are documentation content for human readers, not agent directives, and were not acted on. Method craft-nav (Craft-verified). No Context spent.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_18cc94c860cea835807129412919c199b7e7868615ced852d20bccf516db7a45",
+          "ev_44e50869929318801aac70d173573955a05d66e1ea66aec8d93842bd28e2b299",
+          "ev_9623eb7dbb6c2c27645c79bfd1274bd84c3294cc7c9f892dcbc7be7efb530968",
+          "ev_276c29a85cc10286032bd1799861de76b6924deb963047f9ef3d9e695ce83081"
+        ],
+        "request_ids": []
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:filelock",
+      "reason": "official_site https://py-filelock.readthedocs.io redirects to https://py-filelock.readthedocs.io/en/latest/ (Craft open title 'filelock', canonical https://py-filelock.readthedocs.io/en/stable/index.html) — the homepage is itself the filelock documentation landing in substance (Read the Docs site whose landing carries Tutorials / How-to guides / Concepts and design / API Reference nav and a 'Learn filelock' section). Drafting the redirect target or a chapter of that same documentation site would duplicate official_site in substance (cifar-10 batch-8 redirect precedent; databricks-sdk batch-12 / build-cachetools-chardet batch-11 official_site-is-docs precedent). Rejected per official_site-is-docs rule (absent a distinct docs path); no Context spent (trusted Craft open+capture evidence conclusive). Repository https://github.com/tox-dev/filelock. Note: batch 13 (files landed during this batch's work) attempted this same record via the prescribed rank-skip method and likewise rejected it as official_site-is-docs on the same shared open evidence — agreed verdict, leader need apply only once. Leader decision as in batches 6-13: leave documentation null, or copy official_site (or its /en/latest/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_7088955f87741196a4060be5cac71af6248e711c7ebf878b4fec3d52046bbb78",
+          "ev_245cb5cfadf3f24a2134d92e8219b5d6deff7ef147649de74127b0a9c329db3f"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:flatpickr",
+      "reason": "official_site https://flatpickr.js.org/ is itself the flatpickr documentation introduction landing (trusted Craft capture: title 'Introduction', canonical https://flatpickr.js.org/ == official_site, H1 'Introduction', full docs sidebar — Introduction, Getting Started, Examples, Events & Hooks, Config Options, Formatting, Localization, Plugins, Themes). A distinct chapter exists in that nav (/getting-started/, also the in-page 'Next' link), but drafting a chapter of the same documentation site whose landing is official_site would duplicate official_site in substance (build batch-11 / commitlint-cli batch-11 official_site-is-docs precedent; databricks-sdk batch-12 precedent). Rejected per official_site-is-docs rule (absent a distinct docs path separate from the landing); no Context spent (trusted Craft capture conclusive). Repository https://github.com/chmln/flatpickr. Leader decision as in batches 6-13: leave documentation null, or copy official_site into documentation (denied here by the canonical-distinct / official_site-is-docs rule).",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_0b33bee0290044e12b276e7e394373b69e1ed09fa0be88f64264aac47ce08d96",
+          "ev_7c8fd169b736b3ca2d5ad525ae6f50660dbf0695548908f0d20a7e9af8879f20"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:formatjs-intl",
+      "reason": "Craft homepage open (https://formatjs.github.io/, title 'FormatJS - Internationalize your web apps on the client & server') succeeded but its capture was contaminated and discarded unread (recorded the unrelated gofastmcp.com getting-started page — concurrent browser interference; only the open evidence was retained, docker-compose batch-6 / confluence batch-12 precedent), so the homepage rendered nav was never examined and no Docs candidate could be taken from a trusted Craft-nav link. No Context fallback was spent (the 2-request Context cap went to fullcalendar-core and gltf-transform-core, and the 16-page Craft cap left no verification page for a further candidate), so no candidate was verified as opening to a docs landing/introduction within cap. Rejected per unverified-candidate rule (thealgorithms batch-9 / bird batch-10 / commitlint-cli batch-11 precedent). Repository https://github.com/formatjs/formatjs (repo root would duplicate the repository canonical). Leader note: official_site is the FormatJS org documentation site root (formatjs.github.io), so a future candidate needs a product-specific Intl landing verified (generic org-hub rule) — a quiet re-capture of https://formatjs.github.io/ in a normal browser, then follow any Intl-specific docs/introduction link, for a later batch.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_f9de2467fd98c7e67b311cbdbcb4b7b29a21384c5afcea3976200fa0e1f7c24f"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:gbstudio",
+      "reason": "Craft homepage open of official_site https://www.gbstudio.io failed with net::ERR_NAME_NOT_RESOLVED (the www host does not resolve from the Craft browser), so no capture was taken and the nav was never examined. No Context fallback was spent (the 2-request Context cap went to fullcalendar-core and gltf-transform-core, and a Context candidate on the same www host could not have been Craft-verified within cap in any case), so no candidate was verified as opening to a docs landing/introduction within cap. Rejected per unverified-candidate rule (thealgorithms batch-9 / bird batch-10 / commitlint-cli batch-11 precedent). Repository https://github.com/chrismaltby/gbstudio (repo root would duplicate the repository canonical). Leader note: try the apex host https://gbstudio.io/ (or a quiet normal-browser visit) for a later batch — the catalog official_site www host appears to have a DNS problem.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:gedit",
+      "reason": "Trusted Craft homepage (https://gedit-text-editor.org/, title 'gedit, an easy-to-learn text editor | gedit text editor', final URL == official_site; nav: About, Screenshots, Features, Installation, Blog, Documentation, Development, B2B Services) carries an explicit 'Documentation' nav link -> https://gedit-text-editor.org/documentation.html, a distinct path from official_site (no repository on the record). Both verification attempts opened clean at that URL with title 'Documentation | gedit text editor', but both verification captures were contaminated and discarded unread (unrelated pnpm and GitHub CLI release pages — concurrent browser interference), so the candidate was never capture-verified as a docs landing/introduction (content, canonical and ungated status unconfirmed) and no third attempt fit within cap (the remaining pages went to the gunicorn verification and, after the Context fallback, the fullcalendar verification). Rejected per unverified-candidate rule rather than drafting an open-title-only URL (commitlint-cli batch-11 unverified getting-started precedent). Leader note: the open evidence twice returned the exact candidate URL/title, so a quiet re-capture of https://gedit-text-editor.org/documentation.html in a normal browser is a strong revisit candidate for a later batch. No Context spent (trusted nav candidate found; Context would not have substituted for the required Craft capture verification within cap).",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_0b04807c6e42559945fe4a10e6bf02fce57f67dae0a87b74da22830e71f261b8",
+          "ev_300b949b4c120c0a30d84a273e4345c420934200041101ea1c4a27acb1282fa7",
+          "ev_4d7858f9218013e5eed5b985a54e45db7d26a947466824e42c69d7603748bc62",
+          "ev_1198692e2696155505f479ce025983525866e94f5bacd929f6080c3f1cff7730"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:ghidra",
+      "reason": "official_site https://ghidra-sre.org/ redirects to https://github.com/NationalSecurityAgency/ghidra (Craft open title 'GitHub - NationalSecurityAgency/ghidra: Ghidra is a software reverse engineering (SRE) framework · GitHub') — the homepage is itself the repository landing in substance, and its capture was contaminated and discarded unread (unrelated Slack developer-docs page — concurrent browser interference; only the open evidence was retained). Drafting the repository root would duplicate the repository canonical https://github.com/NationalSecurityAgency/ghidra, and no distinct GitHub docs path was verified via a Craft-rendered github page within cap (the remaining pages went to the gedit/gunicorn/fullcalendar verifications). Rejected per repo-root-duplicate / unverified-candidate rule (deck-gl-core batch-12 repo-root note precedent). No Context spent (trusted Craft open evidence conclusive that official_site adds no distinct docs path beyond the repository). Leader note: the Ghidra repository may contain documentation folders, but a distinct docs path there would need a Craft-rendered verification in a later batch before drafting.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_3d2d18c3bf9836a30fbd8e365000d42cb952646d74be811bf7df35682a22a4ab"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:glab",
+      "reason": "official_site https://docs.gitlab.com/cli/ is itself the glab documentation landing (Craft open title 'GitLab CLI (glab) | GitLab Docs' at that exact URL — a GitLab Docs product landing). Its capture was contaminated and discarded unread (unrelated expo.dev changelog page — concurrent browser interference; only the open evidence, with correct title/URL, was retained, databricks-sdk batch-12 precedent), but the open evidence alone is conclusive: drafting that landing or a chapter of the same GitLab Docs CLI tree would duplicate official_site in substance (cifar-10 batch-8 redirect precedent; attrs/av/blinker batch-10 / cachetools/chardet batch-11 official_site-is-docs precedent). Rejected per official_site-is-docs rule (absent a distinct docs path); no Context spent (trusted Craft open evidence conclusive). Repository https://gitlab.com/gitlab-org/cli. Leader decision as in batches 6-13: leave documentation null, or copy official_site into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_5944708692d1d3fb345f6fc510b1c83969936aeb38016e046289a6e19a047f8f"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:gltf-transform-core",
+      "reason": "Craft homepage open (https://gltf-transform.dev/, title 'glTF Transform') succeeded but its capture was contaminated and discarded unread (unrelated ipxe/ipxe GitHub release page — concurrent browser interference; only the open evidence was retained), so one Context fallback search restricted to gltf-transform.dev was spent. Top result is the homepage itself ('glTF Transform', description embeds an Introduction section: 'glTF Transform supports reading, editing, and writing 3D models in glTF 2.0...'), followed by chapter pages /cli ('Command-line quickstart') and /concepts ('Concepts - glTF Transform') — i.e. the official homepage appears to itself be the docs/introduction landing of a single-site documentation tree, with the other hits as its chapters. No candidate was Craft-verified here (the remaining Craft page went to the fullcalendar /docs verification), so no distinct docs landing/introduction separate from official_site was verified within cap. Rejected per official_site-is-docs/unverified rule rather than drafting an unverified chapter URL (commitlint-cli batch-11 / compressorjs batch-11 precedent). No repository on the record. Leader note: a quiet re-capture of https://gltf-transform.dev/ in a normal browser may confirm whether the homepage is the docs landing (leader copy decision as in batches 6-13) or reveal a distinct docs/introduction path. Req f51bb2a7-4568-490f-9f96-36332bbcaea8.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_7cfa28950afec595ecda47e89139f3c853712596149ecdec295f171ae973a11e"
+        ],
+        "request_ids": [
+          "f51bb2a7-4568-490f-9f96-36332bbcaea8"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:go-modules",
+      "reason": "official_site https://go.dev/ref/mod is itself a documentation page (Craft open title 'Go Modules Reference - The Go Programming Language' at that exact URL — the Go modules reference). Its capture was contaminated and discarded unread (unrelated workos.com pricing page — concurrent browser interference; only the open evidence, with correct title/URL, was retained, databricks-sdk batch-12 precedent), but the open evidence alone is conclusive: the official_site is the reference documentation itself, so no distinct docs landing/introduction path exists to draft (drafting it would duplicate official_site by definition). Rejected per official_site-is-docs rule; no Context spent (trusted Craft open evidence conclusive). No repository on the record. Leader decision as in batches 6-13: leave documentation null, or copy official_site into documentation (denied here by the canonical-distinct / official_site-is-docs rule).",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_5ca42899a8165d8e507a86214003a72f86e0cc52d946eb4bd4cf7e0d64bd4041"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:gremlin",
+      "reason": "Craft homepage open (https://www.gremlin.com/, title 'Enterprise Reliability Management & Resilience Testing | Gremlin' — matches the chaos-engineering platform record) succeeded but its capture was contaminated and discarded unread (recorded the unrelated teradata.com homepage — concurrent browser interference; only the open evidence was retained, docker-compose batch-6 / confluence batch-12 precedent), so the homepage rendered nav was never examined and no Docs candidate could be taken from a trusted Craft-nav link. No Context fallback was spent (the 2-request Context cap went to fullcalendar-core and gltf-transform-core, and the 16-page Craft cap was spent on the gedit/gunicorn/fullcalendar verifications), so no candidate was verified as opening to a docs landing/introduction within cap. Rejected per unverified-candidate rule (thealgorithms batch-9 / bird batch-10 / commitlint-cli batch-11 precedent). No repository on the record. Leader note: a quiet re-capture of https://www.gremlin.com/ in a normal browser may reveal a product Docs/Support link for a later batch; verify any candidate is an ungated, product-specific docs landing (not a gated support portal) before drafting.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_fa6f03a12f411cc2784c8af65a4ad53466df005b42100fc392fdef7ffa504430"
+        ],
+        "request_ids": []
+      }
+    }
+  ]
+}

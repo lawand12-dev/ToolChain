@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.0.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-07-07"
+    - major: '1'
+      status: current
+      released_at: "2026-08-31"
 fit:
   use_when:
     - statement: "You distribute/reuse Kubernetes resource packages from Git and need fetch/update/render/diff/apply workflows with KRM functions and setters/substitutions."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.0.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:kpt: versions.tracked_majors (source: https://github.com/GoogleContainerTools/kpt/releases).'
+    source_url: https://github.com/GoogleContainerTools/kpt/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable kpt release and KRM function versions are not pinned here; check GoogleContainerTools/kpt releases and pin function images in packages."
 spec:

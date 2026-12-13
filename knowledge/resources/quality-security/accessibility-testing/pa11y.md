@@ -45,7 +45,19 @@ versions:
   scheme: "semver"
   latest_stable: "10.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '7'
+      status: unknown
+      released_at: "2024-01-16"
+    - major: '8'
+      status: unknown
+      released_at: "2024-03-27"
+    - major: '9'
+      status: unknown
+      released_at: "2025-05-09"
+    - major: '10'
+      status: current
+      released_at: "2026-08-28"
 fit:
   use_when:
     - statement: "A team wants simple CLI/CI page audits (single URL or sitemap lists) reporting WCAG issues without embedding a library in tests."
@@ -103,6 +115,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "10.0.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pa11y: versions.tracked_majors (source: https://github.com/pa11y/pa11y/releases).'
+    source_url: https://github.com/pa11y/pa11y/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Pa11y version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Exact licence terms were not pinned here; confirm in the repository if redistribution matters."

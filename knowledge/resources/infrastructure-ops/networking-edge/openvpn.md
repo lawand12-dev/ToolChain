@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "2.7.10"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2023-08-23"
 fit:
   use_when:
     - statement: "You need a self-hosted TLS VPN for road-warrior remote access or site-to-site tunnels with certificate-based authentication."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.7.10"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openvpn: versions.tracked_majors (source: https://github.com/OpenVPN/openvpn/releases).'
+    source_url: https://github.com/OpenVPN/openvpn/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable OpenVPN 2.x release number is not pinned here; check OpenVPN/openvpn releases before pinning server/client versions."
 spec:

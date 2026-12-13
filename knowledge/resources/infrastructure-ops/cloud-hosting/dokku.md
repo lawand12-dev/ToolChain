@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.38.34"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2016-04-29"
 fit:
   use_when:
     - statement: "You want the smallest possible self-hosted PaaS: git push to deploy on one VPS, with plugins for Postgres, Redis, and Let's Encrypt."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.38.34"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dokku: versions.tracked_majors (source: https://github.com/dokku/dokku/releases).'
+    source_url: https://github.com/dokku/dokku/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Dokku release number is not pinned in this entry; check dokku/dokku releases before pinning an install."
 spec:

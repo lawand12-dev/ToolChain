@@ -75,7 +75,10 @@ versions:
   scheme: semver
   latest_stable: 0.167.18
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2025-08-08"
 fit:
   use_when:
     - statement: A team wants to eliminate shared `.env` files by syncing encrypted secrets into local terminals, GitHub Actions, Vercel, AWS, and Kubernetes.
@@ -156,6 +159,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:infisical: versions.tracked_majors (source: https://github.com/Infisical/infisical/releases).'
+    source_url: https://github.com/Infisical/infisical/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - Exact boundary between MIT core and enterprise-licensed features in self-hosted builds should be verified in the repository LICENSE files per release.
 spec:

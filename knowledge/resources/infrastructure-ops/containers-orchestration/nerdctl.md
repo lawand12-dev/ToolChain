@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.4.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-12-09"
+    - major: '1'
+      status: unknown
+      released_at: "2022-10-21"
+    - major: '2'
+      status: current
+      released_at: "2024-11-06"
 fit:
   use_when:
     - statement: "You run containers on containerd directly (rootless or Kubernetes hosts) and want Docker-like commands without a Docker daemon."
@@ -96,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.4.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:nerdctl: versions.tracked_majors (source: https://github.com/containerd/nerdctl/releases).'
+    source_url: https://github.com/containerd/nerdctl/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable nerdctl and compatible containerd release numbers are not pinned here; check containerd/nerdctl releases before pinning."
 spec:

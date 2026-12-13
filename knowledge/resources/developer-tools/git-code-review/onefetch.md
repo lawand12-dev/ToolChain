@@ -39,7 +39,16 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "3.3.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2018-11-02"
+    - major: '2'
+      status: unknown
+      released_at: "2019-11-05"
+    - major: '3'
+      status: current
+      released_at: "2026-10-06"
 fit:
   use_when:
     - {statement: "You open a clone and want an instant at-a-glance summary: dominant language, contributors, licence, pending changes, size.", evidence_ids: ["ev-002"]}
@@ -59,6 +68,12 @@ evidence:
   - {id: "ev-001", claim: "The official o2sh/onefetch repository publishes onefetch under the MIT licence as a command-line Git information tool.", source_url: "https://github.com/o2sh/onefetch", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The onefetch README documents installation, flags, and the Git repository statistics it reports.", source_url: "https://github.com/o2sh/onefetch#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms o2sh/onefetch latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://github.com/o2sh/onefetch/releases/tag/3.3.0","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:onefetch: versions.tracked_majors (source: https://github.com/o2sh/onefetch/releases).'
+    source_url: https://github.com/o2sh/onefetch/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Language detection covers 100+ languages; confirm classification for unusual or generated-code-heavy trees."

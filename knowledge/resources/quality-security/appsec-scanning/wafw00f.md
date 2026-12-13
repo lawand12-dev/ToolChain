@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.4.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2014-05-15"
+    - major: '1'
+      status: unknown
+      released_at: "2019-05-01"
+    - major: '2'
+      status: current
+      released_at: "2019-12-13"
 fit:
   use_when:
     - statement: "Authorised security assessments and architecture reviews needing to identify which WAF product/fronting service protects an in-scope hostname."
@@ -59,6 +68,12 @@ evidence:
   - {id: "ev-001", claim: "WAFW00F is released on GitHub under the BSD 3-clause license (LICENSE file in the official repository).", source_url: "https://github.com/EnableSecurity/wafw00f", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WAFW00F repository documentation describes WAF fingerprinting probes, supported detections, and CLI usage.", source_url: "https://github.com/EnableSecurity/wafw00f", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms EnableSecurity/wafw00f latest stable version 2.4.2 (accessed 2026-12-12).","source_url":"https://github.com/EnableSecurity/wafw00f/releases/tag/v2.4.2","source_tier":"tier2_registry_advisory","version_scope":"2.4.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:wafw00f: versions.tracked_majors (source: https://github.com/EnableSecurity/wafw00f/releases).'
+    source_url: https://github.com/EnableSecurity/wafw00f/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable WAFW00F version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Signature coverage varies by WAF/version and changes over time; treat 'not detected' as unknown, never as 'no WAF'."

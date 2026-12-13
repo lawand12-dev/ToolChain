@@ -20,6 +20,22 @@ pricing:
   summary: "Hosted identity pricing is plan- and usage-based; confirm current Okta pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Starter
+      price_usd_month: 6
+      summary: '$6/user/month billed annually*: SSO, MFA, Universal Directory, 5 Workflows; Start free trial. *$1,500 annual contract minimum for Workforce Identity'
+    - name: Core Essentials
+      price_usd_month: 14
+      summary: '$14/user/month* billed annually: comparison-table suite between Starter and Essentials; page offers ''Core Essentials below for only $14 per user/month'' under Essentials card'
+    - name: Essentials
+      price_usd_month: 17
+      summary: '$17/user/month billed annually: everything in Starter plus Adaptive MFA, Privileged Access, Lifecycle Management, Access Governance, 50 Workflows; Most Popular'
+    - name: Professional
+      price_usd_month: null
+      summary: 'Inquire for pricing (custom quote): everything in Essentials plus Device Access, Privileged Access, Identity Security Posture Management, Identity Threat Protection, Sandbox, maximum Workflows'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Inquire for pricing (custom quote): everything in Professional plus API Access Management, Access Gateway, Identity Security Posture Management, Machine-to-Machine Tokens'
 platforms: ["cloud", "browser"]
 software_status:
   state: "active"
@@ -55,6 +71,12 @@ evidence:
   - {id: "ev-001", claim: "Okta presents Okta Identity Cloud on okta.com as its enterprise identity and access-management platform.", source_url: "https://www.okta.com/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Okta developer documentation covers OAuth 2.0/OIDC flows, tokens, users, groups, and application integration.", source_url: "https://developer.okta.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Starter $6/user/month, Core Essentials $14/user/month and Essentials $17/user/month; Professional/Enterprise inquire for pricing, per official Okta pricing page. (accessed 2026-12-12).", "source_url": "https://www.okta.com/pricing/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:okta: pricing.tiers (source: https://www.okta.com/pricing/).'
+    source_url: https://www.okta.com/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Okta pricing, MAU/action limits, and plan-gated features were not verified in this revision; check okta.com/pricing."

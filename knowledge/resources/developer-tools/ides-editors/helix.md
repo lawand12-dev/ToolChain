@@ -40,7 +40,22 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "25.07.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2021-05-12"
+    - major: '22'
+      status: unknown
+      released_at: "2022-03-29"
+    - major: '23'
+      status: unknown
+      released_at: "2023-03-31"
+    - major: '24'
+      status: unknown
+      released_at: "2024-03-30"
+    - major: '25'
+      status: current
+      released_at: "2025-01-03"
 fit:
   use_when:
     - {statement: "You edit code in a terminal over SSH and want built-in LSP, tree-sitter highlighting, and multi-selection editing without plugins.", evidence_ids: ["ev-002"]}
@@ -61,6 +76,12 @@ evidence:
   - {id: "ev-001", claim: "The official helix-editor/helix repository publishes Helix under the MPL-2.0 licence, with binaries named `hx`.", source_url: "https://github.com/helix-editor/helix", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Helix documentation covers keybindings, languages.toml, themes, and built-in language server configuration.", source_url: "https://docs.helix-editor.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms helix-editor/helix latest stable version 25.07.1 (accessed 2026-12-12).","source_url":"https://github.com/helix-editor/helix/releases/tag/25.07.1","source_tier":"tier2_registry_advisory","version_scope":"25.07.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:helix: versions.tracked_majors (source: https://github.com/helix-editor/helix/releases).'
+    source_url: https://github.com/helix-editor/helix/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

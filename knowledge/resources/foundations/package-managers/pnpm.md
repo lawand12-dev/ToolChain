@@ -144,17 +144,17 @@ evidence:
     version_scope: "12.x"
     observed_at: "2026-12-11"
   - id: ev-005
-    claim: "Tracked majors (12) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/pnpm
-    source_tier: tier2_registry_advisory
+    claim: "Official pnpm/pnpm GitHub release v12.0.0 published 2026-08-26 confirms tracked major 12 released_at 2026-08-26."
+    source_url: https://github.com/pnpm/pnpm/releases/tag/v12.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-006
-    claim: "Tracked majors (12) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/pnpm
-    source_tier: tier2_registry_advisory
+    claim: "Official pnpm/pnpm GitHub release v12.0.0 published 2026-08-26 confirms tracked major 12 released_at 2026-08-26."
+    source_url: https://github.com/pnpm/pnpm/releases/tag/v12.0.0
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
 unknowns:
   - "Lockfile schema minor revisions across pnpm major releases require pinning packageManager in package.json for deterministic CI."
 spec:

@@ -42,7 +42,16 @@ versions:
   scheme: semver
   latest_stable: "3.2.58"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2013-07-02"
+    - major: '2'
+      status: unknown
+      released_at: "2015-01-20"
+    - major: '3'
+      status: current
+      released_at: "2018-04-13"
 fit:
   use_when:
     - {statement: "One database must hold linked records as both documents and traversable graph edges.", evidence_ids: ["ev-002"]}
@@ -67,6 +76,12 @@ evidence:
   - {id: ev-001, claim: "OrientDB GitHub repository publishes OrientDB under the Apache License 2.0 and continues patch releases on the 3.2.x line.", source_url: "https://github.com/orientechnologies/orientdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official OrientDB documentation covers the multi-model engine, SQL dialect, and Gremlin support.", source_url: "https://orientdb.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms orientechnologies/orientdb latest stable version 3.2.58 (accessed 2026-12-12).","source_url":"https://github.com/orientechnologies/orientdb/releases/tag/3.2.58","source_tier":"tier2_registry_advisory","version_scope":"3.2.58","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:orientdb: versions.tracked_majors (source: https://github.com/orientechnologies/orientdb/releases).'
+    source_url: https://github.com/orientechnologies/orientdb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "OrientDB maintenance cadence, enterprise edition terms, and long-term roadmap were not verified in this record."

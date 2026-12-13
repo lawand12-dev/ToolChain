@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "9.5.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '9'
+      status: current
+      released_at: "2022-08-30"
 fit:
   use_when:
     - {statement: "You write Haxe 2D games or apps and want Flash/AIR-style display APIs across native and HTML5 targets.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,12 @@ evidence:
   - {id: "ev-001", claim: "OpenFL is free, open-source software under the MIT License in the openfl/openfl repository on GitHub.", source_url: "https://github.com/openfl/openfl/blob/develop/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official OpenFL repository describes an open-source library inspired by Flash and AIR APIs for web, desktop, mobile, and consoles, built with Haxe and Lime.", source_url: "https://github.com/openfl/openfl", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms openfl/openfl latest stable version 9.5.2 (accessed 2026-12-12).","source_url":"https://github.com/openfl/openfl/releases/tag/9.5.2","source_tier":"tier2_registry_advisory","version_scope":"9.5.2","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openfl: versions.tracked_majors (source: https://github.com/openfl/openfl/releases).'
+    source_url: https://github.com/openfl/openfl/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official OpenFL releases."
   - "Console target support specifics were not pinned in this revision beyond the repository platform list."

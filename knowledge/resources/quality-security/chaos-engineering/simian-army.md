@@ -38,7 +38,10 @@ versions:
   scheme: "semver"
   latest_stable: "2.5.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2016-02-24"
 fit:
   use_when:
     - statement: "Platform teams studying or operating the classic Netflix AWS chaos pattern, where instance termination, latency, conformity, and cleanup monkeys run under explicit guardrails."
@@ -63,6 +66,12 @@ evidence:
   - {id: "ev-001", claim: "Simian Army is released on GitHub under the Apache-2.0 license.", source_url: "https://github.com/Netflix/SimianArmy", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Simian Army repository describes a suite of AWS resilience/chaos tools including Chaos Monkey, Latency Monkey, Conformity Monkey, and Janitor Monkey.", source_url: "https://github.com/Netflix/SimianArmy", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms Netflix/SimianArmy latest stable version 2.5.3 (accessed 2026-12-12).","source_url":"https://github.com/Netflix/SimianArmy/releases/tag/v2.5.3","source_tier":"tier2_registry_advisory","version_scope":"2.5.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:simian-army: versions.tracked_majors (source: https://github.com/Netflix/SimianArmy/releases).'
+    source_url: https://github.com/Netflix/SimianArmy/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact maintenance status/versioning was not pinned here; check the Netflix repository before adopting for new work."
   - "Per-monkey configuration keys and AWS API assumptions vary by tool and version; verify for the pinned release and account shape."

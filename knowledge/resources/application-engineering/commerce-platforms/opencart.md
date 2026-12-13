@@ -35,7 +35,16 @@ versions:
   scheme: "semver"
   latest_stable: "4.1.0.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2015-05-27"
+    - major: '3'
+      status: unknown
+      released_at: "2017-06-19"
+    - major: '4'
+      status: current
+      released_at: "2022-05-23"
 fit:
   use_when:
     - {statement: "You want a free self-hosted PHP store with an admin panel and extension marketplace for payments and shipping.", evidence_ids: ["ev-002"]}
@@ -58,6 +67,12 @@ evidence:
   - {id: "ev-001", claim: "OpenCart is licensed under the GNU General Public License version 3 in the opencart/opencart repository license file.", source_url: "https://github.com/opencart/opencart/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official OpenCart repository describes a free open-source PHP ecommerce platform with installation, upgrade, and Docker local-development instructions.", source_url: "https://github.com/opencart/opencart", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms opencart/opencart latest stable version 4.1.0.4 (accessed 2026-12-12).","source_url":"https://github.com/opencart/opencart/releases/tag/4.1.0.4","source_tier":"tier2_registry_advisory","version_scope":"4.1.0.4","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:opencart: versions.tracked_majors (source: https://github.com/opencart/opencart/releases).'
+    source_url: https://github.com/opencart/opencart/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official OpenCart releases."
   - "Supported PHP version range per OpenCart release was not pinned beyond the repository Docker default in this revision."

@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.5.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2025-06-10"
+    - major: '1'
+      status: current
+      released_at: "2026-05-12"
 fit:
   use_when:
     - statement: "Large Python codebases needing incremental type checking in editors and CI without mypy daemon juggling."
@@ -103,6 +109,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.5.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:pyrefly: versions.tracked_majors (source: https://github.com/facebook/pyrefly/releases).'
+    source_url: https://github.com/facebook/pyrefly/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Pyrefly version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

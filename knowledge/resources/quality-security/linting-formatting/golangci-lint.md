@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.16.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2018-05-29"
+    - major: '2'
+      status: current
+      released_at: "2025-03-24"
 fit:
   use_when:
     - statement: "A Go codebase wants one CI lint gate running staticcheck, govet, stylecheck, errcheck, and more from one config."
@@ -89,6 +95,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.16.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:golangci-lint: versions.tracked_majors (source: https://github.com/golangci/golangci-lint/releases).'
+    source_url: https://github.com/golangci/golangci-lint/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable golangci-lint version was not pinned in this entry; check releases and linter compatibility per Go version."
   - "New linters enabled by default in a major upgrade can surface large warning backlogs."

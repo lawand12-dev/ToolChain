@@ -42,7 +42,13 @@ versions:
   scheme: semver
   latest_stable: "1.8.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-01-30"
+    - major: '1'
+      status: current
+      released_at: "2021-02-02"
 fit:
   use_when:
     - {statement: "Large-scale similarity search needs a distributed ANN engine with horizontal scaling on Kubernetes.", evidence_ids: ["ev-002"]}
@@ -67,6 +73,12 @@ evidence:
   - {id: ev-001, claim: "Vald GitHub repository publishes the vector search engine under the Apache License 2.0.", source_url: "https://github.com/vdaas/vald", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Vald documentation covers agents, indexers, caches, and distributed vector search deployment.", source_url: "https://vald.vdaas.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms vdaas/vald latest stable version 1.8.1 (accessed 2026-12-12).","source_url":"https://github.com/vdaas/vald/releases/tag/v1.8.1","source_tier":"tier2_registry_advisory","version_scope":"1.8.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:vald: versions.tracked_majors (source: https://github.com/vdaas/vald/releases).'
+    source_url: https://github.com/vdaas/vald/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Vald managed cloud offerings, pricing, and supported Kubernetes versions were not verified in this record."

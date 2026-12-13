@@ -45,7 +45,46 @@ versions:
   scheme: "semver"
   latest_stable: "13.8.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2016-08-06"
+    - major: '2'
+      status: unknown
+      released_at: "2017-06-30"
+    - major: '3'
+      status: unknown
+      released_at: "2018-07-11"
+    - major: '4'
+      status: unknown
+      released_at: "2019-01-16"
+    - major: '5'
+      status: unknown
+      released_at: "2019-05-08"
+    - major: '6'
+      status: unknown
+      released_at: "2020-05-19"
+    - major: '7'
+      status: unknown
+      released_at: "2020-12-18"
+    - major: '8'
+      status: unknown
+      released_at: "2021-06-02"
+    - major: '9'
+      status: unknown
+      released_at: "2021-11-16"
+    - major: '10'
+      status: unknown
+      released_at: "2023-02-09"
+    - major: '11'
+      status: unknown
+      released_at: "2023-08-03"
+    - major: '12'
+      status: unknown
+      released_at: "2024-04-22"
+    - major: '13'
+      status: current
+      released_at: "2025-10-10"
 fit:
   use_when:
     - statement: "A web team wants repeatable lab audits for performance budgets, accessibility checks, and SEO/best-practice regressions in CI."
@@ -89,6 +128,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "13.8.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lighthouse: versions.tracked_majors (source: https://github.com/GoogleChrome/lighthouse/releases).'
+    source_url: https://github.com/GoogleChrome/lighthouse/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable Lighthouse version was not pinned in this entry; check GitHub releases before pinning."
   - "Scoring weights and audit thresholds change between Lighthouse majors and need re-baselining."

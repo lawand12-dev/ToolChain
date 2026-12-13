@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "4.17.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: unknown
+      released_at: "2025-02-10"
+    - major: '4'
+      status: current
+      released_at: "2026-02-24"
 fit:
   use_when:
     - statement: "You build TypeScript serverless apps on AWS and want high-level components (API, Function, Queue, Bucket) plus a live Lambda dev loop."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.17.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sst: versions.tracked_majors (source: https://github.com/sst/sst/releases).'
+    source_url: https://github.com/sst/sst/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable SST release number is not pinned here; check sst/sst releases and pin the package version in project lockfiles."
 spec:

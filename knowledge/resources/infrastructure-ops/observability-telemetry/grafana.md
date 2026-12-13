@@ -45,7 +45,22 @@ versions:
   scheme: "semver"
   latest_stable: "13.4.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '9'
+      status: unknown
+      released_at: "2023-09-05"
+    - major: '10'
+      status: unknown
+      released_at: "2023-08-31"
+    - major: '11'
+      status: unknown
+      released_at: "2024-05-14"
+    - major: '12'
+      status: unknown
+      released_at: "2025-05-05"
+    - major: '13'
+      status: current
+      released_at: "2026-04-17"
 fit:
   use_when:
     - statement: "You need dashboards and alerting over Prometheus metrics, Loki logs, and traces from many sources in one queryable UI."
@@ -89,6 +104,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "13.4.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:grafana: versions.tracked_majors (source: https://github.com/grafana/grafana/releases).'
+    source_url: https://github.com/grafana/grafana/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Grafana release number is not pinned in this entry; check grafana/grafana releases before pinning."
 spec:

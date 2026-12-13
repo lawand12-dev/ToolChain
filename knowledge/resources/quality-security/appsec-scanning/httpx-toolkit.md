@@ -35,7 +35,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.13.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2020-05-29"
+    - major: '1'
+      status: current
+      released_at: "2020-08-30"
 fit:
   use_when:
     - statement: "Authorised live-host verification and fingerprinting of inventories (from subfinder or scopes) before web scanning stages."
@@ -60,6 +66,12 @@ evidence:
   - {"id": "ev-002", "claim": "Official ProjectDiscovery documentation describes httpx probing flags, outputs, and usage.", "source_url": "https://docs.projectdiscovery.io/tools/httpx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms projectdiscovery/httpx latest stable version 1.13.1 and license MIT (accessed 2026-12-12).","source_url":"https://github.com/projectdiscovery/httpx/releases/tag/v1.13.1","source_tier":"tier2_registry_advisory","version_scope":"1.13.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "GitHub repository license metadata lists MIT for this project (accessed 2026-12-12).", "source_url": "https://github.com/projectdiscovery/httpx", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:httpx-toolkit: versions.tracked_majors (source: https://github.com/projectdiscovery/httpx/releases).'
+    source_url: https://github.com/projectdiscovery/httpx/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable httpx version was not pinned in this entry; check GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

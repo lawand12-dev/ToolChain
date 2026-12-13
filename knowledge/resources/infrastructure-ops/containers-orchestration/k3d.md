@@ -44,7 +44,22 @@ versions:
   scheme: "semver"
   latest_stable: "5.9.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-04-03"
+    - major: '1'
+      status: unknown
+      released_at: "2019-04-27"
+    - major: '3'
+      status: unknown
+      released_at: "2020-07-17"
+    - major: '4'
+      status: unknown
+      released_at: "2021-01-20"
+    - major: '5'
+      status: current
+      released_at: "2021-10-05"
 fit:
   use_when:
     - statement: "You want fast, disposable local/CI Kubernetes clusters with Docker-native registries, port mappings, and volume mounts for development and testing."
@@ -102,6 +117,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "5.9.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:k3d: versions.tracked_majors (source: https://github.com/k3d-io/k3d/releases).'
+    source_url: https://github.com/k3d-io/k3d/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable k3d release number is not pinned here; check k3d-io/k3d releases before pinning in dev/CI images."
 spec:

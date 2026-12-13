@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "7.12.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '7'
+      status: current
+      released_at: "2022-05-18"
 fit:
   use_when:
     - statement: "Legacy/enterprise Java suites already structured around TestNG data providers, groups, and suite XML."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "7.12.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:testng: versions.tracked_majors (source: https://github.com/cbeust/testng/releases).'
+    source_url: https://github.com/cbeust/testng/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable TestNG version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "TestNG XML suite defaults (thread counts, listeners) vary by configuration; verify for the pinned version."

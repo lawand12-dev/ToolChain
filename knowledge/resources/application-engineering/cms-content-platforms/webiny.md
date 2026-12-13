@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.1.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2017-09-29"
 fit:
   use_when:
     - {statement: "You need a self-hosted, programmable headless CMS with an admin app, APIs, and multi-tenancy on your own cloud account.", evidence_ids: ["ev-002"]}
@@ -59,6 +62,12 @@ evidence:
   - {id: "ev-002", claim: "Official Webiny documentation covers project creation, headless CMS APIs, admin app extension, deployment, and multi-tenancy.", source_url: "https://www.webiny.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms webiny/webiny latest stable version 1.1.0 and license MIT (accessed 2026-12-12).","source_url":"https://github.com/webiny/webiny/releases/tag/v1.1.0","source_tier":"tier2_registry_advisory","version_scope":"1.1.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official site presents Webiny as open source self-hosted or managed with full codebase visibility and no vendor lock-in; no license name or price in highlights. (accessed 2026-12-12).", "source_url": "https://www.webiny.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:webiny: versions.tracked_majors (source: https://github.com/webiny/webiny/releases).'
+    source_url: https://github.com/webiny/webiny/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact current Webiny edition licence terms were not pinned in this revision; check the webiny/webiny repository licence for your version."
   - "Exact latest stable Webiny version and deployment topology costs were not verified in this revision."

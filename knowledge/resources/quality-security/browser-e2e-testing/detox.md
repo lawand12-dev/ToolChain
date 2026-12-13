@@ -202,11 +202,11 @@ evidence:
     version_scope: null
     observed_at: "2026-12-11"
   - id: ev-003
-    claim: "GitHub latest release confirms wix/Detox latest stable version 20.51.3 (accessed 2026-12-12)."
+    claim: "Official wix/Detox GitHub tag 20.51.3 exists (detox/package.json at 20.51.3); latest-stable status not asserted here."
     source_url: https://github.com/wix/Detox/releases/tag/20.51.3
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: "20.51.3"
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-13'
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:detox: versions.tracked_majors (source: https://registry.npmjs.org/detox).'
     source_url: https://registry.npmjs.org/detox
@@ -214,81 +214,81 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:detox: npm registry dependencies of detox@20.51.4: ^8.6.3 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"ajv\": \"^8.6.3\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:bunyan for tech:detox: npm registry dependencies of detox@20.51.4: ^1.8.12 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"bunyan\": \"^1.8.12\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:detox: npm registry dependencies of detox@20.51.4: ^4.0.0 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"chalk\": \"^4.0.0\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:execa for tech:detox: npm registry dependencies of detox@20.51.4: ^5.1.1 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"execa\": \"^5.1.1\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:detox: npm registry dependencies of detox@20.51.4: ^11.0.0 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"fs-extra\": \"^11.0.0\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:glob for tech:detox: npm registry dependencies of detox@20.51.4: ^8.0.3 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"glob\": \"^8.0.3\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:ini for tech:detox: npm registry dependencies of detox@20.51.4: ^1.3.4 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"ini\": \"^1.3.4\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:detox: npm registry dependencies of detox@20.51.4: ^4.17.11 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"lodash\": \"^4.17.11\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:detox: npm registry dependencies of detox@20.51.4: ^7.0.0 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"semver\": \"^7.0.0\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:strip-ansi for tech:detox: npm registry dependencies of detox@20.51.4: ^6.0.1 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"strip-ansi\": \"^6.0.1\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:which for tech:detox: npm registry dependencies of detox@20.51.4: ^1.3.1 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"which\": \"^1.3.1\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:ws for tech:detox: npm registry dependencies of detox@20.51.4: ^7.0.0 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"ws\": \"^7.0.0\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:detox: npm registry dependencies of detox@20.51.4: ^17.0.0 (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+    claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"yargs\": \"^17.0.0\" in dependencies."
+    source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

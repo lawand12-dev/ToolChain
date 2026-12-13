@@ -38,6 +38,19 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "13.46.0"
+  tracked_majors:
+    - major: '10'
+      status: unknown
+      released_at: "2024-03-15"
+    - major: '11'
+      status: unknown
+      released_at: "2024-03-13"
+    - major: '12'
+      status: current
+      released_at: "2025-02-24"
+    - major: '13'
+      status: unknown
+      released_at: "2026-03-17"
 fit:
   use_when:
     - {statement: "You are building a PHP web application that needs routing, Eloquent ORM, Blade views, auth scaffolding, queues, and scheduled tasks together.", evidence_ids: ["ev-002"]}
@@ -75,6 +88,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "13.46.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:laravel: versions.tracked_majors (source: https://github.com/laravel/framework/releases).'
+    source_url: https://github.com/laravel/framework/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns: []
 spec:
   domain: "fullstack_web"

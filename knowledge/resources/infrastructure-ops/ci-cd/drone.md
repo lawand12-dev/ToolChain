@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.28.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: "2021-07-02"
+    - major: '3'
+      status: unknown
+      released_at: "2024-09-25"
 fit:
   use_when:
     - statement: "You want a lightweight self-hosted CI where every pipeline step runs in a container and pipelines are plain YAML in the repo."
@@ -96,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.28.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:drone: versions.tracked_majors (source: https://github.com/drone/drone/releases).'
+    source_url: https://github.com/drone/drone/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Drone release number is not pinned here; check drone/drone releases and confirm Apache-2.0 versus Harness commercial feature boundaries."
 spec:

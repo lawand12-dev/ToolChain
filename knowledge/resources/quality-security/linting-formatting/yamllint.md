@@ -44,7 +44,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.38.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2025-03-15"
 fit:
   use_when:
     - statement: "A repo with CI/Kubernetes/GitHub Actions YAML wants syntax and style checks before deployment pipelines consume it."
@@ -88,6 +91,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.38.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:yamllint: versions.tracked_majors (source: https://github.com/adrienverge/yamllint/releases).'
+    source_url: https://github.com/adrienverge/yamllint/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable yamllint version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Exact only/or-later GPL suffix for your yamllint version should be confirmed in its LICENSE file if licence precision matters."

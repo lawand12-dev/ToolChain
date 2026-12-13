@@ -39,7 +39,19 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "7.3"
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: unknown
+      released_at: "2017-01-17"
+    - major: '5'
+      status: unknown
+      released_at: "2019-03-19"
+    - major: '6'
+      status: unknown
+      released_at: "2022-10-29"
+    - major: '7'
+      status: current
+      released_at: "2026-04-26"
 fit:
   use_when:
     - {statement: "A program fails mysteriously and you need to see which open, connect, exec, or permission syscall fails.", evidence_ids: ["ev-002"]}
@@ -59,6 +71,12 @@ evidence:
   - {id: "ev-001", claim: "The official strace/strace repository publishes strace under the BSD 3-clause licence terms in its COPYING file.", source_url: "https://github.com/strace/strace", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official strace project site describes strace as a diagnostic and debugging syscall tracer for Linux processes.", source_url: "https://strace.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms strace/strace latest stable version 7.3 (accessed 2026-12-12).","source_url":"https://github.com/strace/strace/releases/tag/v7.3","source_tier":"tier2_registry_advisory","version_scope":"7.3","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:strace: versions.tracked_majors (source: https://github.com/strace/strace/releases).'
+    source_url: https://github.com/strace/strace/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro packages move independently."
 spec:

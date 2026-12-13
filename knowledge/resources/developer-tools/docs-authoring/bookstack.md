@@ -39,7 +39,28 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "26.12"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-01-31"
+    - major: '21'
+      status: unknown
+      released_at: "2021-04-09"
+    - major: '22'
+      status: unknown
+      released_at: "2022-02-26"
+    - major: '23'
+      status: unknown
+      released_at: "2023-01-31"
+    - major: '24'
+      status: unknown
+      released_at: "2024-02-28"
+    - major: '25'
+      status: unknown
+      released_at: "2025-02-26"
+    - major: '26'
+      status: current
+      released_at: "2026-03-15"
 fit:
   use_when:
     - {statement: "You want a browsable internal wiki with books, chapters, page hierarchy, and role-based permissions on your own server.", evidence_ids: ["ev-002"]}
@@ -62,6 +83,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:bookstack: links.documentation (source: https://github.com/BookStackApp/BookStack).'
     source_url: https://github.com/BookStackApp/BookStack
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:bookstack: versions.tracked_majors (source: https://github.com/BookStackApp/BookStack/releases).'
+    source_url: https://github.com/BookStackApp/BookStack/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

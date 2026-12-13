@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "4.23.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '4'
+      status: current
+      released_at: "2018-02-05"
 fit:
   use_when:
     - statement: "You want to operate your own IaaS cloud (private cloud, service-provider cloud, or hybrid extension) with multi-tenancy, networking, and API-driven VM lifecycle on infrastructure you control."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "4.23.0.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cloudstack: versions.tracked_majors (source: https://github.com/apache/cloudstack/releases).'
+    source_url: https://github.com/apache/cloudstack/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable CloudStack release and supported hypervisor/version matrix are not pinned here; check apache/cloudstack releases and official docs before building a cloud on it."
 spec:

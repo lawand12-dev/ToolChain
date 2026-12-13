@@ -35,7 +35,22 @@ versions:
   scheme: "semver"
   latest_stable: "9.11.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '5'
+      status: unknown
+      released_at: "2024-04-15"
+    - major: '6'
+      status: unknown
+      released_at: "2024-09-30"
+    - major: '7'
+      status: unknown
+      released_at: "2025-02-05"
+    - major: '8'
+      status: unknown
+      released_at: "2025-07-29"
+    - major: '9'
+      status: current
+      released_at: "2026-04-13"
 fit:
   use_when:
     - statement: "Defenders and authorised assessors hardening Active Directory/Entra ID who need to find abuse paths to domain/Kerberos targets before attackers chain them."
@@ -62,6 +77,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:bloodhound: links.documentation (source: https://github.com/SpecterOps/BloodHound).'
     source_url: https://github.com/SpecterOps/BloodHound
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:bloodhound: versions.tracked_majors (source: https://github.com/SpecterOps/BloodHound/releases).'
+    source_url: https://github.com/SpecterOps/BloodHound/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

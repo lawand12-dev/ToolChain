@@ -42,7 +42,73 @@ versions:
   scheme: semver
   latest_stable: "24.0.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: unknown
+      released_at: "2016-07-12"
+    - major: '3'
+      status: unknown
+      released_at: "2018-12-10"
+    - major: '4'
+      status: unknown
+      released_at: "2019-11-05"
+    - major: '5'
+      status: unknown
+      released_at: "2020-01-13"
+    - major: '7'
+      status: unknown
+      released_at: "2020-07-28"
+    - major: '8'
+      status: unknown
+      released_at: "2020-10-27"
+    - major: '9'
+      status: unknown
+      released_at: "2021-01-26"
+    - major: '10'
+      status: unknown
+      released_at: "2021-04-27"
+    - major: '11'
+      status: unknown
+      released_at: "2021-07-27"
+    - major: '12'
+      status: unknown
+      released_at: "2021-10-26"
+    - major: '13'
+      status: unknown
+      released_at: "2022-02-22"
+    - major: '14'
+      status: unknown
+      released_at: "2022-06-28"
+    - major: '15'
+      status: unknown
+      released_at: "2022-10-25"
+    - major: '16'
+      status: unknown
+      released_at: "2023-02-28"
+    - major: '17'
+      status: unknown
+      released_at: "2023-06-27"
+    - major: '18'
+      status: unknown
+      released_at: "2023-11-06"
+    - major: '19'
+      status: unknown
+      released_at: "2024-03-06"
+    - major: '20'
+      status: unknown
+      released_at: "2024-06-27"
+    - major: '21'
+      status: unknown
+      released_at: "2024-10-29"
+    - major: '22'
+      status: unknown
+      released_at: "2025-04-29"
+    - major: '23'
+      status: unknown
+      released_at: "2025-11-04"
+    - major: '24'
+      status: current
+      released_at: "2026-04-30"
 fit:
   use_when:
     - {statement: "MySQL traffic has outgrown a single primary and needs transparent horizontal sharding for growing tables.", evidence_ids: ["ev-002"]}
@@ -67,6 +133,12 @@ evidence:
   - {id: ev-001, claim: "Vitess GitHub repository publishes the sharding middleware under the Apache License 2.0.", source_url: "https://github.com/vitessio/vitess", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Vitess documentation covers keyspaces, shards, vtgate routing, and MySQL-compatible access.", source_url: "https://vitess.io/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms vitessio/vitess latest stable version 24.0.6 (accessed 2026-12-12).","source_url":"https://github.com/vitessio/vitess/releases/tag/v24.0.6","source_tier":"tier2_registry_advisory","version_scope":"24.0.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:vitess: versions.tracked_majors (source: https://github.com/vitessio/vitess/releases).'
+    source_url: https://github.com/vitessio/vitess/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Vitess operator and managed-service offerings were not verified in this record."

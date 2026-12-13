@@ -55,7 +55,22 @@ versions:
   scheme: "semver"
   latest_stable: "5.19.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2016-07-01"
+    - major: '2'
+      status: unknown
+      released_at: "2018-04-11"
+    - major: '3'
+      status: unknown
+      released_at: "2021-02-24"
+    - major: '4'
+      status: unknown
+      released_at: "2023-05-23"
+    - major: '5'
+      status: current
+      released_at: "2025-04-10"
 fit:
   use_when:
     - statement: "A team needs shared passwords/secrets with per-user OpenPGP encryption, group-based sharing, and self-hosting or managed-cloud in a browser vault."
@@ -109,6 +124,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:passbolt: pricing.tiers (source: https://www.passbolt.com/pricing/pro).'
     source_url: https://www.passbolt.com/pricing/pro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:passbolt: versions.tracked_majors (source: https://github.com/passbolt/passbolt_api/releases).'
+    source_url: https://github.com/passbolt/passbolt_api/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

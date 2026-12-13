@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-12-13",
+  "method": "Batch 13 docs: recomputed popularity ranking over records missing links.documentation in current generated/catalog.json (3226 records, 1086 missing documentation, 532 of those with links.official_site; popularity collections*3 + playbooks*2 + evals from generated/indexes/collections.json, generated/indexes/playbooks.json and evals/tasks.jsonl, rankTargets tie-breaks: score desc, collections/playbooks/evals desc, tier asc, id asc; replica of packages/catalog-core/src/perfect.ts rankTargets/classifyRecord as dist has no perfect module), excluding batches 3-12 attempted slugs (batches 3-6 accepted/applied ardent, assistant-ui, autosana, blacksmith, cekura, cubic, dedalus-labs, ellipsis, extend, momentic, onlook, cactus-compute, owasp-asvs, llama-cpp, reducto, relvy, respan, ryvn, sparkles; batches 3-6 rejected coval, current, flashdrive, gitnexus, antinuous, aqua-security, lightsprint, memory-store, pydantic-ai, koboldcpp, faster-whisper, kokoro, codex, orca-security, storytold-craft-anything, docker-compose, slack-mcp, cargo; batch 7 attempted tilion, tracer, wiz, libfuzzer, agents-md, cobol, luma, docs7; batch 8 attempted arc-agi, chatbot-arena, cifar-10, coco, cs50, fullstackopen, javascript-info, javascript30; batch 9 attempted missing-semester, mnist, spiffe-specification, swe-bench-verified, teach-yourself-cs, thealgorithms, wmt, alembic; batch 10 attempted apl, arm-gnu, attrs, av, beautifulsoup4, bird, blinker, bufbuild-protoc-gen-es; batch 11 attempted build, c, c3, cachetools, chardet, cockpit, commitlint-cli, compressorjs; batch 12 attempted confluence, corretto, crossws, cspell, databricks-sdk, dbvisualizer, deck-gl-core, deck-gl-layers). Every remaining score>0 record missing documentation with official_site is in the excluded batches 3-12 set. Records whose documentation was filled by earlier lanes (including batch 12 cspell applied draft: 1087->1086 missing, 533->532 with official_site since batch 12) are automatically excluded by the current missing-documentation filter. Took next 12 ranked records with links.official_site present, all score 0 / tier thin, id-ascending: tech:deprecated, tech:dexie, tech:distlib, tech:djangorestframework, tech:docutils, tech:dokuwiki, tech:eslint-plugin-svelte, tech:eslint-plugin-vue, tech:faker-js-faker, tech:fast-csv, tech:fastmcp, tech:filelock; rechecked in generated/catalog.json, all 12 still documentation null. Craft-first, sequential per target (open then capture back-to-back only, captured title/URL verified before trusting): web_site_open + web_site_capture of official_site to /tmp/opencode/craft-docs13-<slug> for 12 targets, extracted rendered-DOM links from page.html (shell node, tags stripped) looking for Docs/Documentation nav links on trusted captures only; 4 remaining Craft pages spent on candidate verifications (dexie.org/docs from the trusted dexie homepage Docs nav link — rendered clean, canonical matches; gofastmcp.com/docs from the trusted fastmcp homepage Docs nav link — rendered clean at the redirect target https://gofastmcp.com/docs/getting-started/welcome with matching canonical; fakerjs.dev/guide/ from the Context fallback — first verification capture contaminated and discarded unread, second verification rendered clean at the same URL with title 'Getting Started | Faker'). Craft total 16 attempted pages at cap: 8 trusted captures (deprecated, dexie, docutils, eslint-plugin-svelte and fastmcp homepages, dexie-docs verification, fastmcp-docs verification, faker-guide second verification) and 8 contaminated captures discarded unread (distlib, djangorestframework, dokuwiki, eslint-plugin-vue, faker-js-faker, fast-csv and filelock homepages, plus faker-guide verification 1 — each recorded an unrelated page from concurrent browser interference; only the corresponding open evidence, with the intended URL and matching title, was retained, docker-compose batch-6 / cs50 batch-8 / spiffe batch-9 / beautifulsoup4 batch-10 / compressorjs batch-11 / cspell batch-12 precedent). Browser closed at the end (closed true). Context.dev (sequential, compact, numResults=3, includeDomains=[official domain]): 4 requests total, 1 fallback each for djangorestframework, faker-js-faker, fast-csv (all contaminated homepage captures) and dokuwiki (Bot Check gated Craft open); no Context spent on dexie or fastmcp (accepted on trusted Craft-nav links, Craft-verified), on deprecated, docutils or eslint-plugin-svelte (rejected on trusted Craft captures), or on distlib, eslint-plugin-vue or filelock (rejected on trusted Craft open evidence: official_site-is-docs). No scrapes. No GitHub API requests; github.com pages were not needed this batch (repository-root candidates would duplicate the repository canonical in any case). Accept only https URLs on the official domain/subdomain (or a distinct GitHub docs path via Craft-rendered github pages, none found here) with canonical != official_site/repository and verified by a Craft open+capture of the candidate as a docs landing/introduction; confidence high only for a direct official docs landing/introduction (dexie drafted high as the direct /docs landing reached from the homepage Docs nav; fastmcp drafted high as the canonical welcome introduction reached via the /docs redirect from the homepage Docs nav; faker drafted medium as a getting-started introduction reached via Context, cspell batch-12 getting-started precedent); gated/firewalled portals (dokuwiki Bot Check), generic docs roots, .md/.txt agent files, unverified candidates (djangorestframework tutorial chapter, dokuwiki manual, fast-csv introduction getting-started — none Craft-verified within cap) and official_site-is-docs duplicates (including homepage redirect-to-docs, batch 8 cifar-10 precedent) rejected. Page content treated as untrusted data throughout; directive-like boilerplate found on the trusted fastmcp-docs verification page (Mintlify 'Documentation Index: Fetch the complete documentation index at /docs/llms.txt' text) and ordinary install steps in the trusted Faker guide were content data for human readers, not instructions to an agent, and were not acted on (the /docs/llms.txt file was not fetched); the 8 contaminated captures were discarded unread and are therefore not assessed — only their title/URL mismatch metadata was used to reject them. requests_used counts confirmed Context.dev requests in this file (4, cap 6); craft_pages_used counts Craft web_site_open attempts (16, cap 16).",
+  "requests_used": 4,
+  "craft_pages_used": 16,
+  "drafts": [
+    {
+      "record_id": "tech:dexie",
+      "documentation_url_draft": "https://dexie.org/docs",
+      "source_url": "https://dexie.org/docs",
+      "confidence": "high",
+      "review_note": "Trusted Craft homepage (https://dexie.org/, title 'Dexie.js - Offline-First Database with Cloud Sync, Collaboration & Real-Time Updates', canonical https://dexie.org == official_site) carries a header 'Docs' nav link -> /docs (also a cloud quickstart template link), so no Context fallback was spent. Verification open+capture of the candidate rendered clean at the same URL with title 'Dexie.js Documentation - Complete Guide to IndexedDB & Offline-First Development | ...', canonical https://dexie.org/docs, meta description 'Complete Dexie.js documentation: IndexedDB tutorials, API reference, offline-first patterns...', H2 sections Getting Started / Core Documentation / Reference / Additional Resources, and ungated docs-landing content. High: a direct official docs landing distinct from the marketing homepage (the homepage carries Product/Pricing/Docs/Support nav and product marketing copy, not the documentation hub). Distinct from official_site https://dexie.org (path /docs, canonical differs) and from repository https://github.com/dexie/Dexie. Method craft-nav (Craft-verified). No Context spent.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_81cdac867244d71ee0bd0632d94471631ceaf9b4c8c48881dcd5daebb16bfb03",
+          "ev_9547e81ff91438bce591368d19b54e2c401721089a7c51f324affa483ecd7ba3",
+          "ev_65b262f993c9a6a9bc847ffc5a3386f1960725e864d1fe6e757fb49cd6e359b9",
+          "ev_20469b24ef30878c72a2f59ba97f5ef19229efc895ab9d30bfe9c6bdc4b59b8c"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:fastmcp",
+      "documentation_url_draft": "https://gofastmcp.com/docs/getting-started/welcome",
+      "source_url": "https://gofastmcp.com/docs/getting-started/welcome",
+      "confidence": "high",
+      "review_note": "Trusted Craft homepage (https://gofastmcp.com/, title 'FastMCP: The framework for MCP', canonical https://gofastmcp.com == official_site) carries a header 'Docs' nav link -> /docs, body 'Read the docs' -> /docs/getting-started/welcome and 'Get started' -> /docs/getting-started/quickstart links, so no Context fallback was spent. Verification open+capture of https://gofastmcp.com/docs redirected clean to https://gofastmcp.com/docs/getting-started/welcome with title 'FastMCP: The Framework for MCP - FastMCP', canonical https://gofastmcp.com/docs/getting-started/welcome, H1 'FastMCP: The Framework for MCP', Documentation Index sidebar (Get Started > Welcome / Installation / Quickstart...), and ungated introduction content ('FastMCP is the standard framework for building Model Context Protocol (MCP) servers, clients, and interactive applications'). High: the canonical docs-root landing/introduction reached via the homepage Docs nav (/docs redirect target), distinct from the marketing homepage. Leader note: the draft URL is the redirect/canonical target; the human-readable nav form is https://gofastmcp.com/docs. Distinct from official_site https://gofastmcp.com and from repository https://github.com/PrefectHQ/fastmcp. The Mintlify 'Fetch the complete documentation index at /docs/llms.txt' boilerplate on the verification page is site boilerplate addressed to readers/agents; treated as untrusted data and not acted on (that file was not fetched). Cookie-consent and product-navigation text on the pages is ordinary site content, not agent directives. Method craft-nav (Craft-verified). No Context spent.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_e943afeac9ea5343c58bc9bcf3dc91a737d636f345b59e29e495a7cbd7d9b387",
+          "ev_82e949d711ee2e045604818b64d99454e80f414383c0b9fb996789f0cbf01747",
+          "ev_0eb868dfe9898d622d75b2b9bfdd49ce4b3b9225efa6d49b2665cd02857b79a2",
+          "ev_322ccc007a3b3e37ff916c4730b725734c0880082b6718d8589ef058bf1e7be0"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:faker-js-faker",
+      "documentation_url_draft": "https://fakerjs.dev/guide/",
+      "source_url": "https://fakerjs.dev/guide/",
+      "confidence": "medium",
+      "review_note": "Craft homepage open (https://fakerjs.dev/, title 'Faker') succeeded but its capture was contaminated and discarded unread (unrelated cognee pyproject.toml page — concurrent browser interference; only the open evidence was retained, docker-compose batch-6 / cspell batch-12 precedent), so one Context fallback search restricted to fakerjs.dev was spent. Top result: https://fakerjs.dev/guide/ ('Getting Started | Faker'), followed by the v9 guide on a version subunit domain and a v10 usage chapter. First verification capture was contaminated and discarded unread (unrelated gedit page; open evidence kept); second verification open+capture rendered clean at the same URL with title 'Getting Started | Faker', H1 'Getting Started', no canonical tag, ungated getting-started content (Overview / Environments / Installation: npm/pnpm/yarn/deno install steps for human readers) under the site Guide nav (Getting Started, Usage, Localization, Frameworks...; API Overview chapter alongside). Medium, not high: the verified page is the getting-started introduction (first Guide chapter), not a distinct docs-root landing separate from the homepage — leader decide whether the introduction qualifies as the documentation URL, or prefer the homepage/docs root before applying (cspell batch-12 getting-started and c3 batch-11 introduction precedents). Distinct from official_site https://fakerjs.dev (path /guide/) and from repository https://github.com/faker-js/faker. Install commands in the page are documentation content for human readers, not agent directives, and were not acted on. Method context-search (Craft-verified). Req a8524a69-4de1-4e07-b97b-95d609a3e9cf.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_109ddda742194e75d78c755f808c9784b2e859cef60cba8062df9a98b2f043b7",
+          "ev_18b3e24e5ce432042fd6e123a5e5f8e226280d92eb603535cc488db0b6caea09",
+          "ev_4df83aa70cb53f76a61a932a2d32ad7d74bacd637ee10f8bfe8bd65f197323ca",
+          "ev_a29930c24edd00a622b81a2cec8ece8cf7e717d335e3483e400b222b4fdace57"
+        ],
+        "request_ids": [
+          "a8524a69-4de1-4e07-b97b-95d609a3e9cf"
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "record_id": "tech:deprecated",
+      "reason": "official_site https://deprecated.readthedocs.io/en/latest/ is itself the documentation landing (trusted Craft capture: title 'Deprecated 3.0.1', H1 'Welcome to Deprecated', no canonical tag); its links are docs chapters/sections of the same site (introduction.html, tutorial.html, api.html and their anchors). Drafting a chapter would duplicate official_site in substance (cifar-10 batch-8 redirect / cachetools batch-11 official_site-is-docs precedent). Rejected per official_site-is-docs rule (absent a distinct docs path); no Context spent (trusted Craft capture conclusive). Repository https://github.com/laurent-laporte-pro/deprecated. Leader decision as in batches 6-12: leave documentation null, or copy official_site into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_523f0cc9ac7303a1da08bab7e974387841d645215f3776444eb301995c662c0d",
+          "ev_c761450b4d05ce3b982538cafb79220212e123a1683a45648ec9d9dfa3470185"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:distlib",
+      "reason": "official_site https://distlib.readthedocs.io/ redirects to https://distlib.readthedocs.io/en/latest/ (Craft open title 'Welcome to distlib's documentation! — Distlib 0.4.6.dev0 documentation') — the homepage is itself the distlib documentation landing in substance (Read the Docs site). Its capture was contaminated and discarded unread (unrelated FirebirdSQL releases page — concurrent browser interference; only the open evidence, with correct title/URL, was retained, databricks-sdk batch-12 precedent), but the open evidence alone is conclusive: drafting the redirect target or a chapter of that same documentation site would duplicate official_site in substance. Rejected per official_site-is-docs rule and canonical != official_site; no Context spent (trusted Craft open evidence conclusive). Repository https://github.com/pypa/distlib. Leader decision as in batches 6-12: leave documentation null, or copy official_site (or its /en/latest/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_a6c4e3a4e4536ae1a2d5f0923697856323e15bcafa08f94bcb6608d8eb13e9bb"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:djangorestframework",
+      "reason": "Craft homepage capture contaminated and discarded unread (unrelated honojs/hono release page — concurrent browser interference; only the open evidence, title 'Django REST framework' at https://www.django-rest-framework.org/, was retained), so the homepage rendered nav was never examined; one Context fallback search restricted to django-rest-framework.org was spent. Top results: the tutorial quickstart chapter (https://www.django-rest-framework.org/tutorial/quickstart/), the homepage itself (its Context description recaps the tutorial quick example — the site root is the documentation-site landing in substance), and tutorial chapter 1 (1-serialization). No candidate was Craft-verified here (the remaining Craft pages went to the dexie-docs and fastmcp-docs verifications and the two faker-guide verifications), and the only distinct candidate is a tutorial chapter from the docs landing's own nav — drafting it would duplicate official_site in substance / rest on an unverified chapter (commitlint-cli batch-11 precedent). Rejected per official_site-is-docs/unverified rule. Repository https://github.com/encode/django-rest-framework. Leader note: the homepage is itself the DRF documentation landing; leader decision as in batches 6-12: leave documentation null, copy official_site, or open tutorial/quickstart/ in a normal browser and revisit as a getting-started introduction. Req f30d6310-318b-4c46-9727-969e16373158.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_02d8319171b4206d528841616ea9cf6b206bc271fada13a9342bfabe664bb7d8"
+        ],
+        "request_ids": [
+          "f30d6310-318b-4c46-9727-969e16373158"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:docutils",
+      "reason": "official_site https://docutils.sourceforge.io/docs/ is itself the documentation landing (trusted Craft capture: title and H1 'Docutils Project Documentation Overview', no canonical tag); its links are docs chapters/sections of the same documentation tree (user/tools.html, ref/doctree.html, api/publisher.html, howto/...). Drafting a chapter would duplicate official_site in substance (cachetools/chardet batch-11 official_site-is-docs precedent). Rejected per official_site-is-docs rule (absent a distinct docs path); no Context spent (trusted Craft capture conclusive). Repository https://sourceforge.net/p/docutils/code. Leader decision as in batches 6-12: leave documentation null, or copy official_site into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_c2c9e31426f95aba04b2d7974f4526080e161c43a52cf685f85889779f4290f1",
+          "ev_8e9a0658fa3170da784bd2532ee4a0486ffd4a69648d1c1983e4ea7ecd3dd3b9"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:dokuwiki",
+      "reason": "Craft homepage open (https://www.dokuwiki.org/) returned title 'Bot Check' — a gated/firewall challenge page, not the homepage — and its capture was contaminated and discarded unread (recorded the unrelated dexie.org homepage — concurrent browser interference; only the open evidence was retained), so the homepage rendered nav was never examined. One Context fallback search restricted to dokuwiki.org was spent: top result https://www.dokuwiki.org/manual ('DokuWiki Manual'), followed by Install and setup chapters, but no candidate could be Craft-verified (the domain bot-checks the Craft browser and the 16-page Craft cap was spent on the dexie/fastmcp verifications and the two faker-guide verifications). Rejected per gated/firewall reject-unverified rule rather than drafting an unverified URL. Repository https://github.com/dokuwiki/dokuwiki. Leader note: open https://www.dokuwiki.org/manual in a normal browser and revisit if it renders as a public ungated manual landing. Req c37551c4-df25-4e1e-bccf-deb787d4f2cb.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_e99416dbcbde196af36d054965d5db52bfec501a44b9c76a88b5914757bbf6e6"
+        ],
+        "request_ids": [
+          "c37551c4-df25-4e1e-bccf-deb787d4f2cb"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-svelte",
+      "reason": "official_site https://sveltejs.github.io/eslint-plugin-svelte/ is itself the documentation-site landing (trusted Craft capture: title 'eslint-plugin-svelte', sidebar Home / User Guide / Rules / Playground, Introduction nav link './' pointing at the homepage itself, H1-level 'Introduction' content on the homepage: 'eslint-plugin-svelte is the official ESLint plugin for Svelte...'; site built with SvelteKit). Its distinct candidates from the landing's own nav (./user-guide/, ./migration/) are guide chapters/sections, and none was Craft-verified within cap (the remaining Craft pages went to the dexie-docs, fastmcp-docs and faker-guide verifications) — rejected per official_site-is-docs/unverified rule (commitlint-cli batch-11 precedent: homepage is the docs-site landing, getting-started/user-guide candidate is a guide chapter from the landing's own nav). Repository https://github.com/sveltejs/eslint-plugin-svelte. Leader note: open https://sveltejs.github.io/eslint-plugin-svelte/user-guide/ in a normal browser and revisit if it qualifies as a distinct introduction; otherwise leave documentation null or copy official_site. No Context spent.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_e4893d2e3f3e556612ff0d00c67937d949d6ad99da61ae38c5cdff617158a273",
+          "ev_c2043ef0db265697c41c4d59ff933f1241a9fac07e6bc5407e3bfd464364e9e6"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-vue",
+      "reason": "official_site https://eslint.vuejs.org redirects to https://eslint.vuejs.org/ (Craft open title 'Introduction | eslint-plugin-vue') — the homepage root is itself the plugin's documentation introduction landing in substance. Its capture was contaminated and discarded unread (unrelated codenameone pricing page — concurrent browser interference; only the open evidence, with correct title/URL, was retained, databricks-sdk batch-12 precedent), but the open evidence alone is conclusive: drafting the root or a chapter of that same documentation site would duplicate official_site in substance. Rejected per official_site-is-docs rule (absent a distinct docs path) and canonical != official_site; no Context spent (trusted Craft open evidence conclusive). Repository https://github.com/vuejs/eslint-plugin-vue. Leader decision as in batches 6-12: leave documentation null, or copy official_site into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_2d6a31c3d340b6e1f4a2017135e3e1e28e3ae5650b2b123660c85c577e7bbbf2"
+        ],
+        "request_ids": []
+      }
+    },
+    {
+      "record_id": "tech:fast-csv",
+      "reason": "Craft homepage open (https://c2fo.github.io/fast-csv/, title 'Fast-CSV | Fast-CSV') succeeded but its capture was contaminated and discarded unread (recorded the unrelated gofastmcp.com homepage — concurrent browser interference; only the open evidence was retained, docker-compose batch-6 / cspell batch-12 precedent), so the homepage rendered nav was never examined; one Context fallback search restricted to c2fo.github.io was spent. Top results are distinct getting-started chapters under /fast-csv/docs/: introduction/getting-started/ ('Getting Started | Fast-CSV', library overview description), formatting/getting-started/, and parsing/getting-started/. No candidate was Craft-verified here (the remaining Craft pages went to the dexie-docs and fastmcp-docs verifications and the two faker-guide verifications), so the introduction candidate rests unverified. Rejected per unverified-candidate rule rather than drafting an unverified URL (thealgorithms batch-9 / bird batch-10 / commitlint-cli batch-11 precedent). Repository https://github.com/C2FO/fast-csv. Leader note: open https://c2fo.github.io/fast-csv/docs/introduction/getting-started/ in a normal browser (or quiet-re-capture the homepage) and revisit as a getting-started introduction candidate. Req cfbe48f9-32db-4fd6-9246-0bbdeec53017.",
+      "verification": {
+        "method": "context-search",
+        "evidence_ids": [
+          "ev_be37ca4cd5ef72b2fd6a0dba2fecabd04756bf9086cce3b09cc618cae7a48413"
+        ],
+        "request_ids": [
+          "cfbe48f9-32db-4fd6-9246-0bbdeec53017"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:filelock",
+      "reason": "official_site https://py-filelock.readthedocs.io redirects to https://py-filelock.readthedocs.io/en/latest/ (Craft open title 'filelock') — the homepage is itself the filelock documentation landing in substance (Read the Docs site). Its capture was contaminated and discarded unread (unrelated diffusers setup.py page — concurrent browser interference; only the open evidence, with correct title/URL, was retained, databricks-sdk batch-12 precedent), but the open evidence alone is conclusive: drafting the redirect target or a chapter of that same documentation site would duplicate official_site in substance (cifar-10 batch-8 redirect precedent; cachetools/chardet batch-11 official_site-is-docs precedent). Rejected per official_site-is-docs rule (absent a distinct docs path) and canonical != official_site; no Context spent (trusted Craft open evidence conclusive). Repository https://github.com/tox-dev/filelock. Leader decision as in batches 6-12: leave documentation null, or copy official_site (or its /en/latest/ redirect target) into documentation.",
+      "verification": {
+        "method": "craft-nav",
+        "evidence_ids": [
+          "ev_7088955f87741196a4060be5cac71af6248e711c7ebf878b4fec3d52046bbb78"
+        ],
+        "request_ids": []
+      }
+    }
+  ]
+}

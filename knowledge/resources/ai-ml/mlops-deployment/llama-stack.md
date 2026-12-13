@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2024-11-20"
+    - major: '1'
+      status: unknown
+      released_at: "2026-05-12"
+    - major: '2'
+      status: current
+      released_at: "2026-11-26"
 fit:
   use_when:
     - {"statement": "You build generative AI apps and want one standard API over swappable inference, RAG, agent, and safety providers.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +79,12 @@ evidence:
   - {"id": "ev-002", "claim": "Llama Stack documentation covers distributions, providers, and APIs for inference, RAG, agents, and safety.", "source_url": "https://llama-stack.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms meta-llama/llama-stack latest stable version 2.0.0 and license MIT (accessed 2026-12-12).","source_url":"https://github.com/meta-llama/llama-stack/releases/tag/v2.0.0","source_tier":"tier2_registry_advisory","version_scope":"2.0.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: MIT-licensed open GenAI stack repository; page notes Llama Stack is now OGX (renamed, model-agnostic), per official repository. (accessed 2026-12-12).", "source_url": "https://github.com/meta-llama/llama-stack", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:llama-stack: versions.tracked_majors (source: https://github.com/meta-llama/llama-stack/releases).'
+    source_url: https://github.com/meta-llama/llama-stack/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "License SPDX was not pinned in this record; verify the current LICENSE in meta-llama/llama-stack at adoption before claiming a licence."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

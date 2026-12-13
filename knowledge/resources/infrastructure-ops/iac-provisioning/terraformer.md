@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.8.30"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-05-01"
 fit:
   use_when:
     - statement: "You must bootstrap Terraform over a bounded existing footprint on a supported provider and can review, rename, and repair the generated HCL/state before the first plan."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.8.30"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:terraformer: versions.tracked_majors (source: https://github.com/GoogleCloudPlatform/terraformer/releases).'
+    source_url: https://github.com/GoogleCloudPlatform/terraformer/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported provider/resource coverage per Terraform/provider version is not pinned; upstream is archived — validate any generated code with your pinned Terraform/provider versions."
 spec:

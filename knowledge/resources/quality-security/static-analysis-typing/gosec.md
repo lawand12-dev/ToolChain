@@ -44,7 +44,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.30.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2018-07-27"
+    - major: '2'
+      status: current
+      released_at: "2019-05-02"
 fit:
   use_when:
     - statement: "A Go codebase wants SAST checks for hardcoded credentials, weak crypto, SQL construction, and unsafe file permissions in CI."
@@ -102,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.30.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:gosec: versions.tracked_majors (source: https://github.com/securego/gosec/releases).'
+    source_url: https://github.com/securego/gosec/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable gosec version was not pinned in this entry; check GitHub releases before pinning."
   - "New Gosec rules between releases can fail existing CI gates; pin versions and review rule additions on upgrade."

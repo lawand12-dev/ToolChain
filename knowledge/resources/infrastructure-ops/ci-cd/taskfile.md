@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "3.55.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2017-02-28"
+    - major: '2'
+      status: unknown
+      released_at: "2018-03-08"
+    - major: '3'
+      status: current
+      released_at: "2020-08-17"
 fit:
   use_when:
     - statement: "You want one cross-platform Taskfile.yml for build/test/lint/deploy chores (deps, env, vars, parallel tasks) runnable identically on laptops and CI without Make/shell portability pain."
@@ -96,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "3.55.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:taskfile: versions.tracked_majors (source: https://github.com/go-task/task/releases).'
+    source_url: https://github.com/go-task/task/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Task release and schema-version details are not pinned here; check go-task/task releases/docs and pin the Task version/sha in CI images."
 spec:

@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://limrun.com"
   documentation: "https://docs.limrun.com"
-  repository: null
+  repository: https://github.com/api-evangelist/limrun
   changelog: null
   pricing: "https://limrun.com/pricing"
   security_advisories: null
@@ -104,6 +104,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:limrun: links.repository (source: https://github.com/api-evangelist/limrun).'
+    source_url: https://github.com/api-evangelist/limrun
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."
   - "Exact CLI/API auth token scopes were not pinned here beyond the official auth guide; check docs.limrun.com before automating."

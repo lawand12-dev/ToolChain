@@ -42,7 +42,16 @@ versions:
   scheme: semver
   latest_stable: "7.4.8"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '6'
+      status: unknown
+      released_at: "2018-08-02"
+    - major: '7'
+      status: current
+      released_at: "2021-12-07"
+    - major: '8'
+      status: unknown
+      released_at: "2026-10-02"
 fit:
   use_when:
     - {statement: "Your system needs a distributed ACID key-value foundation to build a custom data model on top of.", evidence_ids: ["ev-002"]}
@@ -67,6 +76,12 @@ evidence:
   - {id: ev-001, claim: "FoundationDB GitHub repository publishes the distributed database under the Apache License 2.0.", source_url: "https://github.com/apple/foundationdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official FoundationDB documentation describes the ordered key-value API, ACID transactions, and layer design.", source_url: "https://apple.github.io/foundationdb/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms apple/foundationdb latest stable version 7.4.8 (accessed 2026-12-12).","source_url":"https://github.com/apple/foundationdb/releases/tag/7.4.8","source_tier":"tier2_registry_advisory","version_scope":"7.4.8","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:foundationdb: versions.tracked_majors (source: https://github.com/apple/foundationdb/releases).'
+    source_url: https://github.com/apple/foundationdb/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed FoundationDB cloud offerings and support terms were not verified in this record."

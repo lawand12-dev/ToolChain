@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.12.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2023-11-15"
 fit:
   use_when:
     - {"statement": "You need scalable RLHF/post-training (PPO/DPO) for LLMs across multiple GPUs/nodes with vLLM generation.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +71,12 @@ evidence:
   - {"id": "ev-001", "claim": "The OpenRLHF/OpenRLHF repository is Apache-2.0 licensed and presents an RLHF framework for LLMs.", "source_url": "https://github.com/OpenRLHF/OpenRLHF", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The OpenRLHF README documents installation and PPO/DPO training launch commands.", "source_url": "https://github.com/OpenRLHF/OpenRLHF#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms OpenRLHF/OpenRLHF latest stable version 0.12.0 (accessed 2026-12-12).","source_url":"https://github.com/OpenRLHF/OpenRLHF/releases/tag/v0.12.0","source_tier":"tier2_registry_advisory","version_scope":"0.12.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openrlhf: versions.tracked_majors (source: https://github.com/OpenRLHF/OpenRLHF/releases).'
+    source_url: https://github.com/OpenRLHF/OpenRLHF/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Supported algorithms, model architectures, and library pins (vLLM/Ray/DeepSpeed/CUDA) vary by release; pin as one stack."
   - "Latest stable version is not asserted here; pin the version from the official releases page at adoption time."

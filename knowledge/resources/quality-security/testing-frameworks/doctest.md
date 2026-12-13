@@ -46,7 +46,13 @@ versions:
   scheme: "semver"
   latest_stable: "2.5.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: unknown
+      released_at: "2016-05-22"
+    - major: '2'
+      status: current
+      released_at: "2018-08-23"
 fit:
   use_when:
     - statement: "A C++ project wants Catch2-style tests from a single header with fast compile times and no build-system dependency."
@@ -97,6 +103,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.5.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:doctest: versions.tracked_majors (source: https://github.com/doctest/doctest/releases).'
+    source_url: https://github.com/doctest/doctest/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable doctest release was not pinned in this entry; check GitHub releases before pinning."
   - "Feature gaps versus Catch2 (generators, some reporters) vary by release; verify against the pinned header."

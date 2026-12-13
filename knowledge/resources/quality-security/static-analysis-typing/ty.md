@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.4.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2025-12-16"
+    - major: '1'
+      status: current
+      released_at: "2026-12-01"
 fit:
   use_when:
     - statement: "Python teams wanting fast incremental type checking in editors and CI from the Astral toolchain alongside Ruff."
@@ -103,6 +109,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.4.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ty: versions.tracked_majors (source: https://github.com/astral-sh/ty/releases).'
+    source_url: https://github.com/astral-sh/ty/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable ty version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

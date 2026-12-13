@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.23.8"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2019-08-13"
 fit:
   use_when:
     - statement: "A Kotlin (Android/JVM) codebase wants smell/complexity/style analysis integrated into Gradle/CI with baseline-based adoption."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.23.8"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:detekt: versions.tracked_majors (source: https://github.com/detekt/detekt/releases).'
+    source_url: https://github.com/detekt/detekt/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable detekt version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "GroupId/plugin coordinates changed across detekt majors; verify for your Gradle version."

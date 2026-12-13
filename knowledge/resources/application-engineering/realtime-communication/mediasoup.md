@@ -80,7 +80,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "mediasoup is distributed under the ISC License in the versatica/mediasoup repository on GitHub.", source_url: "https://github.com/versatica/mediasoup/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official mediasoup v3 documentation describes Workers, Routers, Transports, Producers, and Consumers for Node.js WebRTC applications.", source_url: "https://mediasoup.org/documentation/v3/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms mediasoup latest stable version 3.34.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mediasoup","source_tier":"tier2_registry_advisory","version_scope":"3.34.1","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim": "Official versatica/mediasoup GitHub releases page lists 3.34.1 as its first 3.x block (overall Latest badge is on rust-0.36.0, not asserted).","source_url": "https://github.com/versatica/mediasoup/releases","source_tier":"tier1_official_primary","version_scope":"3.34.1","observed_at": "2026-12-13"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:mediasoup: versions.tracked_majors (source: https://registry.npmjs.org/mediasoup).'
     source_url: https://registry.npmjs.org/mediasoup
@@ -88,21 +88,21 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:mediasoup: npm registry dependencies of mediasoup@3.34.1: ^4.4.3 (source: https://registry.npmjs.org/mediasoup).'
-    source_url: https://registry.npmjs.org/mediasoup
-    source_tier: tier2_registry_advisory
+    claim: "Official versatica/mediasoup package.json at tag 3.34.1 declares \"debug\": \"^4.4.3\" in dependencies."
+    source_url: https://github.com/versatica/mediasoup/blob/3.34.1/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:node-fetch for tech:mediasoup: npm registry dependencies of mediasoup@3.34.1: ^3.3.2 (source: https://registry.npmjs.org/mediasoup).'
-    source_url: https://registry.npmjs.org/mediasoup
-    source_tier: tier2_registry_advisory
+    claim: "Official versatica/mediasoup package.json at tag 3.34.1 declares \"node-fetch\": \"^3.3.2\" in dependencies."
+    source_url: https://github.com/versatica/mediasoup/blob/3.34.1/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:mediasoup: npm registry dependencies of mediasoup@3.34.1: ^11.0.0 (source: https://registry.npmjs.org/mediasoup).'
-    source_url: https://registry.npmjs.org/mediasoup
-    source_tier: tier2_registry_advisory
+    claim: "Official versatica/mediasoup package.json at tag 3.34.1 declares \"supports-color\": \"^11.0.0\" in dependencies."
+    source_url: https://github.com/versatica/mediasoup/blob/3.34.1/package.json
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

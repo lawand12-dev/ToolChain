@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.14.20"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-07-17"
 fit:
   use_when:
     - statement: "You want production-like environments on demand with the same garden.yml workflows for local development, CI, and per-PR previews on Kubernetes."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.14.20"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:garden: versions.tracked_majors (source: https://github.com/garden-io/garden/releases).'
+    source_url: https://github.com/garden-io/garden/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Garden release, plugin version compatibility, and Garden Cloud pricing/limits are not pinned here; check official Garden docs/releases."
 spec:

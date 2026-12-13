@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.235.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2026-03-23"
 fit:
   use_when:
     - statement: "You manage many Terraform components across stacks/accounts/regions and want declarative YAML inheritance, variable cascading, and scriptable workflows instead of per-directory backend boilerplate."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.235.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:atmos: versions.tracked_majors (source: https://github.com/cloudposse/atmos/releases).'
+    source_url: https://github.com/cloudposse/atmos/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Atmos release and supported Terraform/OpenTofu versions are not pinned here; check cloudposse/atmos releases and pin CLI/engine versions per repo."
 spec:

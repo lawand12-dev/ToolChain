@@ -40,7 +40,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.60.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2016-02-02"
 fit:
   use_when:
     - {statement: "You maintain a legacy Atom installation or package whose behaviour you must reproduce exactly.", evidence_ids: ["ev-002"]}
@@ -61,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "The official atom/atom repository publishes Atom under the MIT licence and records GitHub's December 2022 sunset of the editor.", source_url: "https://github.com/atom/atom", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Atom's official documentation archive describes packages, themes, and the editor's hackable Electron-based architecture.", source_url: "https://docs.atom.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms atom/atom latest stable version 1.60.0 (accessed 2026-12-12).","source_url":"https://github.com/atom/atom/releases/tag/v1.60.0","source_tier":"tier2_registry_advisory","version_scope":"1.60.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:atom: versions.tracked_majors (source: https://github.com/atom/atom/releases).'
+    source_url: https://github.com/atom/atom/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Final Atom release details were not pinned as a current version for this record on 2026-12-11; the repository is archived."
   - "GitHub sunset Atom in December 2022 and archived atom/atom; community forks are separate projects, not an official successor."

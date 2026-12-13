@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.39.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2016-05-30"
+    - major: '1'
+      status: current
+      released_at: "2019-03-27"
 fit:
   use_when:
     - statement: "You want a supported single-node local Kubernetes on your machine (VM or container driver) with addons such as ingress, metrics, and a dashboard."
@@ -103,6 +109,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.39.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:minikube: versions.tracked_majors (source: https://github.com/kubernetes/minikube/releases).'
+    source_url: https://github.com/kubernetes/minikube/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Minikube (and bundled Kubernetes) release number is not pinned here; check kubernetes/minikube releases before pinning in CI."
 spec:

@@ -173,7 +173,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The huggingface/diffusers repository is Apache-2.0 licensed and presents Diffusers for diffusion models.", "source_url": "https://github.com/huggingface/diffusers", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Diffusers documentation covers pipelines, schedulers, and inference/training workflows.", "source_url": "https://huggingface.co/docs/diffusers/index", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms diffusers latest stable version 0.43.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/diffusers/json","source_tier":"tier2_registry_advisory","version_scope":"0.43.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim": "Official huggingface/diffusers GitHub releases page lists \"v0.43.0 Latest\", confirming latest stable version 0.43.0.","source_url": "https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py","source_tier":"tier1_official_primary","version_scope":"0.43.0","observed_at": "2026-12-13"}
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:diffusers: versions.tracked_majors (source: https://pypi.org/pypi/diffusers/json).'
     source_url: https://pypi.org/pypi/diffusers/json
@@ -181,153 +181,153 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: importlib_metadata (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares importlib_metadata as a core dependency."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: filelock (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares filelock as a core dependency."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: huggingface-hub<3.0,>=1.32.0 (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares huggingface-hub>=1.32.0,<3.0 as a core dependency."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: numpy (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares numpy as a core dependency."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:regex for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: regex!=2019.12.17 (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares regex!=2019.12.17 as a core dependency."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: requests (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares requests as a core dependency."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: safetensors>=0.8.0 (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares safetensors>=0.8.0 as a core dependency."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: Pillow (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares Pillow as a core dependency."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: urllib3<=2.0.0; extra == "quality" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares urllib3<=2.0.0 under extra \"quality\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: ruff==0.9.10; extra == "quality" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares ruff==0.9.10 under extra \"quality\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: accelerate>=0.31.0; extra == "training" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares accelerate>=0.31.0 under extra \"training\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: datasets; extra == "training" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares datasets under extra \"training\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: protobuf>=3.20.3; extra == "training" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares protobuf>=3.20.3 under extra \"training\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: Jinja2; extra == "training" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares Jinja2 under extra \"training\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: peft>=0.17.0; extra == "training" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares peft>=0.17.0 under extra \"training\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:gitpython for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: GitPython<3.1.19; extra == "test" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares GitPython<3.1.19 under extra \"test\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:librosa for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: librosa; extra == "test" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares librosa under extra \"test\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:llvmlite for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: llvmlite>=0.40.0; extra == "test" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares llvmlite>=0.40.0 under extra \"test\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:numba for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: numba>=0.57.0; extra == "test" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares numba>=0.57.0 under extra \"test\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: pytest; extra == "test" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares pytest under extra \"test\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: pytest-timeout; extra == "test" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares pytest-timeout under extra \"test\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: pytest-xdist; extra == "test" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares pytest-xdist under extra \"test\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: scipy; extra == "test" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares scipy under extra \"test\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: tiktoken>=0.7.0; extra == "test" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares tiktoken>=0.7.0 under extra \"test\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
   - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:diffusers: PyPI requires_dist of diffusers@0.43.0: transformers>=4.41.2; extra == "test" (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
+    claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares transformers>=4.41.2 under extra \"test\"."
+    source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

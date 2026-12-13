@@ -45,7 +45,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.8.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2019-03-27"
+    - major: '1'
+      status: current
+      released_at: "2021-03-19"
 fit:
   use_when:
     - statement: "Staging/game-day fault injection on hosts, containers, and Kubernetes where YAML/CLI-driven experiments fit existing runbooks."
@@ -103,6 +109,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "1.8.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:chaosblade: versions.tracked_majors (source: https://github.com/chaosblade-io/chaosblade/releases).'
+    source_url: https://github.com/chaosblade-io/chaosblade/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable ChaosBlade version was not pinned in this entry; check GitHub releases before pinning."
   - "Supported Kubernetes versions and fault/operator capabilities vary by release; verify for the pinned version."

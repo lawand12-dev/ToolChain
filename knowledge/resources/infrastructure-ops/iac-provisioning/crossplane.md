@@ -45,7 +45,16 @@ versions:
   scheme: "semver"
   latest_stable: "2.5.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: unknown
+      released_at: "2018-12-04"
+    - major: '1'
+      status: unknown
+      released_at: "2020-12-15"
+    - major: '2'
+      status: current
+      released_at: "2025-08-14"
 fit:
   use_when:
     - statement: "You want platform-team APIs: developers claim databases/queues as Kubernetes resources while providers reconcile real cloud infrastructure."
@@ -96,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "2.5.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:crossplane: versions.tracked_majors (source: https://github.com/crossplane/crossplane/releases).'
+    source_url: https://github.com/crossplane/crossplane/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Crossplane release number is not pinned in this entry; check crossplane/crossplane releases before pinning."
 spec:

@@ -40,7 +40,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.17.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2018-10-03"
 fit:
   use_when:
     - {statement: "You want the fastest simple GPU terminal on Linux/macOS/Windows and manage sessions with tmux instead of terminal tabs.", evidence_ids: ["ev-002"]}
@@ -61,6 +64,12 @@ evidence:
   - {id: "ev-001", claim: "The official alacritty/alacritty repository publishes Alacritty under the Apache-2.0 licence.", source_url: "https://github.com/alacritty/alacritty", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Alacritty pages document the TOML configuration file, fonts, window, cursor, and keybinding options.", source_url: "https://alacritty.org/config-alacritty.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms alacritty/alacritty latest stable version 0.17.0 (accessed 2026-12-12).","source_url":"https://github.com/alacritty/alacritty/releases/tag/v0.17.0","source_tier":"tier2_registry_advisory","version_scope":"0.17.0","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:alacritty: versions.tracked_majors (source: https://github.com/alacritty/alacritty/releases).'
+    source_url: https://github.com/alacritty/alacritty/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

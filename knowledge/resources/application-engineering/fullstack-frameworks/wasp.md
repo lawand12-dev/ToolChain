@@ -35,7 +35,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.26.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-10-29"
 fit:
   use_when:
     - {statement: "You are building a CRUD web app and want React, backend operations, auth, and Prisma generated from one DSL.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,12 @@ evidence:
   - {id: "ev-001", claim: "Wasp is distributed under the MIT License in the wasp-lang/wasp repository on GitHub.", source_url: "https://github.com/wasp-lang/wasp/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Wasp documentation covers the DSL, entities, operations, auth, frontend pages, and deployment targets.", source_url: "https://wasp.sh/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms wasp-lang/wasp latest stable version 0.26.1 (accessed 2026-12-12).","source_url":"https://github.com/wasp-lang/wasp/releases/tag/v0.26.1","source_tier":"tier2_registry_advisory","version_scope":"0.26.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:wasp: versions.tracked_majors (source: https://github.com/wasp-lang/wasp/releases).'
+    source_url: https://github.com/wasp-lang/wasp/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Wasp releases."
   - "Wasp-managed hosting pricing and limits were not verified in this revision."

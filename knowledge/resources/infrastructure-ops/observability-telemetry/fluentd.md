@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "1.20.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: "2022-02-09"
 fit:
   use_when:
     - statement: "You need a flexible log/event aggregator tier: tail/collect from many sources, parse/filter/enrich, buffer, and fan out to Elasticsearch/OpenSearch/S3/Kafka and other outputs via plugins."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "1.20.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:fluentd: versions.tracked_majors (source: https://github.com/fluent/fluentd/releases).'
+    source_url: https://github.com/fluent/fluentd/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Fluentd release, Ruby support window, and individual plugin maintenance status are not pinned here; check fluent/fluentd releases and pin plugin versions per deployment."
 spec:

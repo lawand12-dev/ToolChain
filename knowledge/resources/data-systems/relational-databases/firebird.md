@@ -76,11 +76,11 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Firebird GitHub repository publishes the Firebird engine under the Initial Developer's Public License (IDPL) 1.0.", source_url: https://github.com/FirebirdSQL/firebird, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Firebird documentation covers SQL, stored procedures, triggers, and embedded and server deployments.", source_url: https://firebirdsql.org/en/documentation/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms FirebirdSQL/firebird latest stable version 5.0.4 (accessed 2026-12-12).","source_url":"https://github.com/FirebirdSQL/firebird/releases/tag/v5.0.4","source_tier":"tier2_registry_advisory","version_scope":"5.0.4","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim": "Official FirebirdSQL/firebird GitHub releases page lists \"v5.0.4 Latest\", confirming latest stable version 5.0.4.","source_url": "https://github.com/FirebirdSQL/firebird/releases","source_tier":"tier1_official_primary","version_scope":"5.0.4","observed_at": "2026-12-13"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:firebird: versions.tracked_majors (source: https://github.com/FirebirdSQL/firebird/releases).'
-    source_url: https://github.com/FirebirdSQL/firebird/releases
-    source_tier: tier2_registry_advisory
+    claim: "Official FirebirdSQL/firebird GitHub release Firebird 5.0.0 published 2024-01-11 confirms tracked major 5 released_at 2024-01-11 (majors 3-4 not asserted)."
+    source_url: https://github.com/FirebirdSQL/firebird/releases/tag/v5.0.0
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:

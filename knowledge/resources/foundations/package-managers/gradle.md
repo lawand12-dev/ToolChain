@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "The Gradle Wrapper (gradlew) pins the build-tool version per project."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "9.9.4", "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "9.9.4", "lts": null, "tracked_majors": [{major: "4", status: "unknown", released_at: "2017-12-06"}, {major: "5", status: "unknown", released_at: "2018-11-26"}, {major: "6", status: "unknown", released_at: "2019-11-08"}, {major: "7", status: "unknown", released_at: "2021-04-09"}, {major: "8", status: "current", released_at: "2023-02-13"}, {major: "9", status: "unknown", released_at: "2025-07-31"}]}
 fit:
   use_when:
     - statement: "You build JVM, Android, or Kotlin-multiplatform projects and need programmable builds, incremental compilation, and fast dependency resolution."
@@ -48,6 +48,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:gradle: versions.latest_stable (source: https://github.com/gradle/gradle/releases/tag/v9.9.4).'
     source_url: https://github.com/gradle/gradle/releases/tag/v9.9.4
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:gradle: versions.tracked_majors (source: https://github.com/gradle/gradle/releases).'
+    source_url: https://github.com/gradle/gradle/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"

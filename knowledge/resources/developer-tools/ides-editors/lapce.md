@@ -40,7 +40,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.4.6"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2021-10-06"
 fit:
   use_when:
     - {statement: "You want a fast native Rust editor with LSP language features rather than an Electron editor.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "The official lapce/lapce repository publishes Lapce under the Apache-2.0 licence.", source_url: "https://github.com/lapce/lapce", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Lapce README documents the editor, installation, and features including LSP support and configuration.", source_url: "https://github.com/lapce/lapce/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms lapce/lapce latest stable version 0.4.6 (accessed 2026-12-12).","source_url":"https://github.com/lapce/lapce/releases/tag/v0.4.6","source_tier":"tier2_registry_advisory","version_scope":"0.4.6","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:lapce: versions.tracked_majors (source: https://github.com/lapce/lapce/releases).'
+    source_url: https://github.com/lapce/lapce/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Plugin marketplace maturity differs from VS Code; verify required extensions exist before standardising."

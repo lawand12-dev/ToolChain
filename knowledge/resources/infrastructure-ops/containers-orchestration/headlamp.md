@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.46.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2020-11-16"
 fit:
   use_when:
     - statement: "You operate Kubernetes clusters and want an open-source graphical UI to inspect/edit resources, stream logs, open pod terminals/shells, and troubleshoot across kubeconfigs without a proprietary IDE."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.46.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:headlamp: versions.tracked_majors (source: https://github.com/kubernetes-sigs/headlamp/releases).'
+    source_url: https://github.com/kubernetes-sigs/headlamp/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Headlamp release, supported Kubernetes versions, and in-cluster auth/OIDC setup details are not pinned here; check kubernetes-sigs/headlamp releases/docs for your cluster."
 spec:

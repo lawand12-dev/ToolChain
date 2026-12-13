@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.21.12"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2025-08-19"
 fit:
   use_when:
     - statement: "You want pipelines defined as typed code and runnable identically on laptops and in CI, instead of YAML-only CI definitions."
@@ -89,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.21.12"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:dagger: versions.tracked_majors (source: https://github.com/dagger/dagger/releases).'
+    source_url: https://github.com/dagger/dagger/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Dagger release number is not pinned in this entry; check dagger/dagger releases before pinning."
 spec:

@@ -45,7 +45,10 @@ versions:
   scheme: "semver"
   latest_stable: "0.35.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2015-05-05"
 fit:
   use_when:
     - statement: "Your Prometheus alerts need grouping/dedup/inhibition/silences and routing to multiple notification channels with HA clustering you operate."
@@ -96,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: "0.35.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:alertmanager: versions.tracked_majors (source: https://github.com/prometheus/alertmanager/releases).'
+    source_url: https://github.com/prometheus/alertmanager/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Latest stable Alertmanager release and Prometheus compatibility are not pinned here; check prometheus/alertmanager releases and pin Alertmanager/Prometheus versions together."
 spec:

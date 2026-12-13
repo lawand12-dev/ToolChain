@@ -40,7 +40,10 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.27.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: "2019-01-06"
 fit:
   use_when:
     - {statement: "You need production-safe, low-overhead tracing of syscalls, latency, or kernel events with eBPF one-liners.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "The official bpftrace/bpftrace repository publishes bpftrace under the Apache-2.0 licence in its LICENSE file.", source_url: "https://github.com/bpftrace/bpftrace", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official bpftrace README documents the tracing language, probes, one-liners, and installation requirements.", source_url: "https://github.com/bpftrace/bpftrace/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms bpftrace/bpftrace latest stable version 0.27.1 (accessed 2026-12-12).","source_url":"https://github.com/bpftrace/bpftrace/releases/tag/v0.27.1","source_tier":"tier2_registry_advisory","version_scope":"0.27.1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:bpftrace: versions.tracked_majors (source: https://github.com/bpftrace/bpftrace/releases).'
+    source_url: https://github.com/bpftrace/bpftrace/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro packages lag upstream."
   - "Kernel BTF and eBPF feature availability varies by distro kernel; verify probe support on the target host."
