@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:git
+    relation: integrates_with
+    status: conditional
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists husky version 9.1.7 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/husky", "source_tier": "tier2_registry_advisory", "version_scope": "9.1.7", "observed_at": "2026-12-12"}
@@ -66,6 +70,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:git for tech:husky: Official docs Features: ''Uses new Git feature (`core.hooksPath`)'' and ''All 13 client-side Git hooks'' under Husky page [verify intro sentence by scrape] (source:…'
+    source_url: https://typicode.github.io/husky/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

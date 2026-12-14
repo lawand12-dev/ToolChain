@@ -4716,7 +4716,16 @@
     ]
   },
   "resource:humaneval": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "resource:apps-benchmark",
@@ -6376,7 +6385,16 @@
     "incoming": []
   },
   "resource:purl-specification": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "resource:spdx-specification",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": []
   },
   "resource:realworld": {
@@ -6528,10 +6546,29 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "resource:purl-specification",
+        "target_id": "resource:spdx-specification",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "resource:spiffe-specification": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:istio",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": []
   },
   "resource:spring-petclinic": {
@@ -10654,7 +10691,16 @@
     ]
   },
   "tech:aiofiles": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:aiogram",
@@ -13903,7 +13949,16 @@
     ]
   },
   "tech:antlr4-python3-runtime": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:axolotl",
@@ -18005,7 +18060,16 @@
     "incoming": []
   },
   "tech:async-timeout": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:aiohttp",
@@ -19772,7 +19836,16 @@
     "incoming": []
   },
   "tech:await-to-js": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:awk": {
@@ -20177,6 +20250,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:constructs",
+        "target_id": "tech:aws-cdk",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -22591,7 +22673,16 @@
     ]
   },
   "tech:basic-auth": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:adonisjs-auth",
@@ -24344,7 +24435,16 @@
     ]
   },
   "tech:billiard": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:celery",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:celery",
@@ -25526,7 +25626,16 @@
     ]
   },
   "tech:botbuilder-core": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:boto3": {
@@ -26025,7 +26134,16 @@
     ]
   },
   "tech:bracex": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:wcmatch",
@@ -27805,6 +27923,15 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "source_id": "tech:syncpack",
+        "target_id": "tech:bun",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ]
   },
@@ -28352,7 +28479,16 @@
     "incoming": []
   },
   "tech:cachetools": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:arize-phoenix",
@@ -30447,6 +30583,15 @@
         ]
       },
       {
+        "source_id": "tech:billiard",
+        "target_id": "tech:celery",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:dramatiq",
         "target_id": "tech:celery",
         "relation": "alternative_to",
@@ -31447,7 +31592,16 @@
     "incoming": []
   },
   "tech:chardet": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "resource:swe-bench",
@@ -32423,7 +32577,16 @@
     "incoming": []
   },
   "tech:cjs-module-lexer": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:pkgroll",
@@ -35345,7 +35508,16 @@
     ]
   },
   "tech:cloudpickle": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:bentoml",
@@ -37253,7 +37425,16 @@
     ]
   },
   "tech:colorama": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:apache-superset",
@@ -39199,7 +39380,16 @@
     "incoming": []
   },
   "tech:constructs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:aws-cdk",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:consul": {
@@ -44334,7 +44524,16 @@
     ]
   },
   "tech:cytoscape": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:mermaid",
@@ -48906,7 +49105,16 @@
     ]
   },
   "tech:degit": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:hygen",
@@ -50581,7 +50789,16 @@
     ]
   },
   "tech:dill": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:datasets",
@@ -50791,7 +51008,16 @@
     "incoming": []
   },
   "tech:distlib": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:virtualenv",
@@ -50805,7 +51031,16 @@
     ]
   },
   "tech:distro": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:dvc",
@@ -53037,7 +53272,16 @@
     ]
   },
   "tech:docopt": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:jedi",
@@ -55688,7 +55932,16 @@
     "incoming": []
   },
   "tech:durationpy": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:dvc": {
@@ -58115,7 +58368,16 @@
     ]
   },
   "tech:empathic": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:emscripten": {
@@ -68824,7 +69086,16 @@
     "incoming": []
   },
   "tech:fuse-js": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:codeceptjs",
@@ -70778,7 +71049,16 @@
     ]
   },
   "tech:giget": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:gin": {
@@ -71012,6 +71292,15 @@
         ]
       },
       {
+        "source_id": "tech:degit",
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:delta",
         "target_id": "tech:git",
         "relation": "works_with",
@@ -71052,6 +71341,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:giget",
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -71122,6 +71420,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:husky",
+        "target_id": "tech:git",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -73302,6 +73609,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:durationpy",
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -78704,7 +79020,16 @@
     "incoming": []
   },
   "tech:h3-js": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:h5py": {
@@ -79752,7 +80077,16 @@
     ]
   },
   "tech:he": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:adonisjs",
@@ -81481,7 +81815,16 @@
     "incoming": []
   },
   "tech:hpack": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:h2",
@@ -81526,7 +81869,16 @@
     ]
   },
   "tech:html2canvas": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "incompatible_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:jspdf",
@@ -83280,7 +83632,16 @@
     "incoming": []
   },
   "tech:husky": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:git",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:hydra": {
@@ -86449,6 +86810,15 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "resource:spiffe-specification",
+        "target_id": "tech:istio",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
       {
         "source_id": "tech:linkerd",
         "target_id": "tech:istio",
@@ -116907,7 +117277,16 @@
     ]
   },
   "tech:nock": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:node-cache": {
@@ -117277,6 +117656,15 @@
         ]
       },
       {
+        "source_id": "tech:await-to-js",
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:axios",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -117284,6 +117672,15 @@
         "conditions": "Axios uses its Node.js HTTP adapter in Node.js and browser adapters in browsers.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:basic-auth",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -117354,6 +117751,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:cjs-module-lexer",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -117447,6 +117853,15 @@
         ]
       },
       {
+        "source_id": "tech:cytoscape",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:debug",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -117511,6 +117926,15 @@
         "target_id": "tech:nodejs",
         "relation": "works_with",
         "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:empathic",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
         "evidence_ids": [
           "ev-005"
         ]
@@ -117734,6 +118158,15 @@
         ]
       },
       {
+        "source_id": "tech:h3-js",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:hapi",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -117741,6 +118174,15 @@
         "conditions": "@hapi/hapi is a Node.js web framework.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:he",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -117753,6 +118195,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:html2canvas",
+        "target_id": "tech:nodejs",
+        "relation": "incompatible_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -117998,6 +118449,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:nock",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -118504,6 +118964,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:why-is-node-running",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -137525,6 +137994,15 @@
         ]
       },
       {
+        "source_id": "tech:syncpack",
+        "target_id": "tech:pnpm",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:turborepo",
         "target_id": "tech:pnpm",
         "relation": "works_with",
@@ -144525,7 +145003,16 @@
     "incoming": []
   },
   "tech:pycodestyle": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:boolean-py",
@@ -150398,6 +150885,15 @@
         ]
       },
       {
+        "source_id": "resource:humaneval",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "resource:in-toto",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -150575,6 +151071,15 @@
         ]
       },
       {
+        "source_id": "tech:aiofiles",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:aiohttp",
         "target_id": "tech:python",
         "relation": "requires",
@@ -150597,6 +151102,15 @@
         ]
       },
       {
+        "source_id": "tech:antlr4-python3-runtime",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:apl",
         "target_id": "tech:python",
         "relation": "alternative_to",
@@ -150606,6 +151120,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:async-timeout",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -150724,6 +151247,15 @@
         ]
       },
       {
+        "source_id": "tech:botbuilder-core",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:bottle",
         "target_id": "tech:python",
         "relation": "requires",
@@ -150731,6 +151263,33 @@
         "conditions": "Bottle applications run on Python and expose WSGI-compatible routes and views.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:bracex",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:cachetools",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:chardet",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -150765,6 +151324,24 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:cloudpickle",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:colorama",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -150808,6 +151385,33 @@
         ]
       },
       {
+        "source_id": "tech:dill",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:distlib",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:distro",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:django",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -150815,6 +151419,15 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:docopt",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -150956,6 +151569,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:hpack",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -151354,6 +151976,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pycodestyle",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -162367,6 +162998,15 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:solidity",
+        "target_id": "tech:remix",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -176193,7 +176833,16 @@
     "incoming": []
   },
   "tech:solidity": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:remix",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:solidjs": {
@@ -184345,7 +184994,24 @@
     ]
   },
   "tech:syncpack": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bun",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:pnpm",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:synthesia": {
@@ -185577,7 +186243,16 @@
     "incoming": []
   },
   "tech:tapable": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:webpack",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:enhanced-resolve",
@@ -196844,6 +197519,15 @@
         ]
       },
       {
+        "source_id": "tech:fuse-js",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:i18next",
         "target_id": "tech:typescript",
         "relation": "integrates_with",
@@ -207011,6 +207695,15 @@
         ]
       },
       {
+        "source_id": "tech:tapable",
+        "target_id": "tech:webpack",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:temporalio-worker",
         "target_id": "tech:webpack",
         "relation": "requires",
@@ -208307,7 +209000,16 @@
     ]
   },
   "tech:why-is-node-running": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:vitest",

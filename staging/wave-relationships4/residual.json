@@ -1,0 +1,170 @@
+[
+  {
+    "record_id": "resource:arc-agi",
+    "reason": "no sentence naming ARC-AGI + catalog target; vLLM docs name 'ARC Challenge' not ARC-AGI"
+  },
+  {
+    "record_id": "resource:javascript-info",
+    "reason": "no plain JavaScript language record in catalog"
+  },
+  {
+    "record_id": "resource:mmlu",
+    "reason": "only third-party HF datasets snippets; no official integration sentence yet"
+  },
+  {
+    "record_id": "resource:webauthn-specification",
+    "reason": "targets FIDO2/browser have no catalog record"
+  },
+  {
+    "record_id": "tech:kill-port",
+    "reason": "README has no sentence naming both kill-port and a catalog target (lsof sentence lacks source name)"
+  },
+  {
+    "record_id": "tech:php",
+    "reason": "manual sentences name C/Java/Perl syntax influence and HTML embedding, not integration"
+  },
+  {
+    "record_id": "tech:runware",
+    "reason": "searched Runware ComfyUI integration; ComfyUI has no catalog record, so no target exists for the explicit ComfyUI-Runware integration snippets"
+  },
+  {
+    "record_id": "tech:valgrind",
+    "reason": "official manual fetched via search: 'Valgrind is an instrumentation framework for building dynamic analysis tools' names no catalog target"
+  },
+  {
+    "record_id": "tech:backoff",
+    "reason": "README explicitly: requests 'is in no way required by the backoff module' - rejected negation"
+  },
+  {
+    "record_id": "tech:big-js",
+    "reason": "no sentence naming Big.js + catalog target; Node/Deno sections are headings+install snippets only, JavaScript has no language record"
+  },
+  {
+    "record_id": "tech:brotli",
+    "reason": "only vcpkg/CMake/Python-module install sections with implicit subject; no explicit integration sentence"
+  },
+  {
+    "record_id": "tech:citty",
+    "reason": "intro sentence lacks citty token with target; util.parseArgs link only"
+  },
+  {
+    "record_id": "tech:clone-deep",
+    "reason": "quoted tagline names JavaScript only; no JS language record"
+  },
+  {
+    "record_id": "tech:cobe",
+    "reason": "no catalog-target sentence in README"
+  },
+  {
+    "record_id": "tech:compressorjs",
+    "reason": "tagline 'JavaScript image compressor'; no JS language record"
+  },
+  {
+    "record_id": "tech:consola",
+    "reason": "no explicit sentence naming consola + catalog target in fetched README portion"
+  },
+  {
+    "record_id": "tech:crypto-js",
+    "reason": "Node.js install section is heading+list only; discontinued note points to native crypto with no fitting enum direction"
+  },
+  {
+    "record_id": "tech:culori",
+    "reason": "sentence names JavaScript only; no JS language record"
+  },
+  {
+    "record_id": "tech:currency-js",
+    "reason": "README fetch failed: 'The path does not point to a file or directory' for README.md in scurker/currency.js; catalog link scurker/currency 404"
+  },
+  {
+    "record_id": "tech:debounce",
+    "reason": "no catalog-target sentence; Related list only"
+  },
+  {
+    "record_id": "tech:decimal-js",
+    "reason": "bullet 'Used under the hood by math.js' lacks decimal.js token in same excerpt"
+  },
+  {
+    "record_id": "tech:decorator",
+    "reason": "no sentence naming decorator + Python"
+  },
+  {
+    "record_id": "tech:dedent",
+    "reason": "only TypeScript badge; no integration sentence"
+  },
+  {
+    "record_id": "tech:deep-equal",
+    "reason": "README fetch failed: 'The path does not point to a file or directory, or the file does not exist in the repository' for inspect-js/node-deep-equal README.md"
+  },
+  {
+    "record_id": "tech:deepmerge",
+    "reason": "browser sentence has no catalog target; Webpack mention is a bug note, not integration"
+  },
+  {
+    "record_id": "tech:defusedxml",
+    "reason": "first 4000 chars have no sentence naming defusedxml + Python"
+  },
+  {
+    "record_id": "tech:devalue",
+    "reason": "only Svelte REPL link, no explicit devalue+Svelte sentence"
+  },
+  {
+    "record_id": "tech:devtools-protocol",
+    "reason": "Chrome DevTools Protocol/Chromium/TypeScript mentions lack explicit product-integration sentence with repo name"
+  },
+  {
+    "record_id": "tech:env-paths",
+    "reason": "only default 'nodejs' suffix examples; no explicit env-paths+Node.js sentence"
+  },
+  {
+    "record_id": "tech:ete3",
+    "reason": "README now 'ETE/ete4' naming drift vs ete3 record; Python sentence names ETE not ete3"
+  },
+  {
+    "record_id": "tech:faker-js-faker",
+    "reason": "no catalog-target sentence in fetched README portion"
+  },
+  {
+    "record_id": "tech:fast-xml-parser",
+    "reason": "'Common JS, ESM, and browser compatible' bullet has no catalog target record"
+  },
+  {
+    "record_id": "tech:figures",
+    "reason": "Windows Console Host sentence lacks figures token in same excerpt"
+  },
+  {
+    "record_id": "tech:file-saver",
+    "reason": "browser table names Firefox/Chrome/etc with no matching catalog records"
+  },
+  {
+    "record_id": "tech:filelock",
+    "reason": "README.md is stub pointing to docs; no integration sentence fetched"
+  },
+  {
+    "record_id": "tech:final-form",
+    "reason": "README says 'Framework agnostic' only; React docs not yet fetched"
+  },
+  {
+    "record_id": "tech:flatbuffers",
+    "reason": "supported-languages list is not a sentence naming FlatBuffers + a single target"
+  },
+  {
+    "record_id": "tech:formatjs-intl",
+    "reason": "monorepo README tables do not name Intl record unambiguously"
+  },
+  {
+    "record_id": "tech:get-port",
+    "reason": "nodejs.org link in OS-interfaces sentence lacks get-port token"
+  },
+  {
+    "record_id": "tech:googlemaps-js-api-loader",
+    "reason": "Google Maps JavaScript API has no catalog record (only loader itself and react-google-maps-api)"
+  },
+  {
+    "record_id": "tech:hast-util-to-html",
+    "reason": "Node.js/Deno install lines lack hast-util-to-html token in same sentence"
+  },
+  {
+    "record_id": "tech:howler",
+    "reason": "fetched goldfire/howler.js README (catalog link goldfire/howler 404): 'howler.js is an audio library for the modern web. It defaults to Web Audio API and falls back to HTML5 Audio' - neither target has a catalog record"
+  }
+]

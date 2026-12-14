@@ -58,7 +58,11 @@ fit:
     - {statement: "Your internal system already keys packages by internal IDs and no external interchange is needed.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "One canonical package identity across registries, traded against type-specific normalisation rules implementers must follow carefully.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: resource:spdx-specification
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -80,6 +84,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with resource:spdx-specification for resource:purl-specification: SPDX spec: ''Provides a place for the SPDX data creator to record the package URL string (in accordance with the Package URL specification) for a…'
+    source_url: https://spdx.github.io/spdx-spec/v3.0.1/model/Software/Properties/packageUrl/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence expression of the specification repository was not verified for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable spec version number was not pinned for this record; cite the repository commit or release you implemented against."

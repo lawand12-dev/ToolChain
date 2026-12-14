@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:nodejs
+    relation: requires
+    status: conditional
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists await-to-js version 3.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/await-to-js", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.0", "observed_at": "2026-12-12"}
@@ -50,6 +54,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:nodejs for tech:await-to-js: README heading ''# await-to-js'' + Pre-requisites: ''You need to use Node 7.6 (or later) or an ES7 transpiler in order to use async/await functionality.'' (source:…'
+    source_url: https://raw.githubusercontent.com/scopsy/await-to-js/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:webpack
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists tapable version 2.3.6 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/tapable", "source_tier": "tier2_registry_advisory", "version_scope": "2.3.6", "observed_at": "2026-12-12"}
@@ -60,6 +64,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:webpack for tech:tapable: Official webpack Plugin API docs section ''[Plugin API > Tapable]'': ''This small library is a core utility in webpack but can also be used elsewhere to provide a similar plugin…'
+    source_url: https://webpack.js.org/api/plugins/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

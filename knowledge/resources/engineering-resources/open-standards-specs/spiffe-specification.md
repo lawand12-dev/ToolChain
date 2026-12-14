@@ -54,7 +54,11 @@ fit:
     - {statement: "You cannot run/operate an identity control plane; a static credential or cloud IAM role may be the pragmatic fit.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Standard, portable workload identity across platforms, traded against operating attestation/issuance infrastructure correctly.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: tech:istio
+    relation: integrates_with
+    status: conditional
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -75,6 +79,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:istio for resource:spiffe-specification: Official Istio SPIRE integration docs: ''To enable Istio to federate SPIFFE identities through SPIRE integration, consult SPIRE Agent SDS configuration''…'
+    source_url: https://istio.io/latest/docs/ops/integrations/spire/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence expression of the specification repository was not pinned for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable specification version was not pinned for this record; declare the SPIFFE/SVID versions your issuers and verifiers implement."

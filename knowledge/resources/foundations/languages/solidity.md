@@ -38,7 +38,11 @@ fit:
   tradeoffs:
     - statement: "Canonical EVM ecosystem and tooling versus gas-cost pitfalls, upgrade hazards, and the need for formal audit discipline."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:remix
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Smart-contract bugs are immutable money bugs: audit contracts, pin compiler versions, and verify deployed bytecode against sources."}
 evidence:
   - {"id": "ev-001", "claim": "The ethereum/solidity repository LICENSE states the Solidity compiler is distributed under the GNU GPL version 3.", "source_url": "https://github.com/ethereum/solidity/blob/develop/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
@@ -50,6 +54,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:remix for tech:solidity: README: ''To get started with Solidity, you can use [Remix](https://remix.ethereum.org/), which is a browser-based IDE.'' (source:…'
+    source_url: https://raw.githubusercontent.com/ethereum/solidity/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable Solidity compiler release was not recorded; check soliditylang.org/releases before pinning a solc version."
 spec:
