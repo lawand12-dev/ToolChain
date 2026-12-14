@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
+license: {spdx: "Artistic-2.0", status: "unknown", evidence_ids: ["ev-001"]}
 pricing: {"model":"open_source_free","summary":"Raku describes itself as an open source language on its official homepage, with free installs for major platforms.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"Open source language with free platform installs per raku.org."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Raku"]
@@ -45,6 +45,12 @@ evidence:
   - {id: "ev-001", claim: "Raku.org presents Raku as a programming language (formerly Perl 6) with its own community and implementations such as Rakudo.", source_url: "https://raku.org/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Raku documentation describes language concepts including grammars, routines, and built-in data structures for text processing.", source_url: "https://docs.raku.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://raku.org/). The official Raku homepage headline describes Raku as an expressive, multi-paradigm, Open Source language with installs for Linux, macOS, W…","source_url":"https://raku.org/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:raku: license.spdx (source: https://raw.githubusercontent.com/rakudo/rakudo/main/LICENSE).'
+    source_url: https://raw.githubusercontent.com/rakudo/rakudo/main/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No SPDX identifier was recorded for this language record: the Raku specification and Rakudo implementation carry Artistic-2.0-style terms that were not evidenced here."
   - "The exact latest stable Rakudo release was not recorded; check raku.org downloads before pinning."

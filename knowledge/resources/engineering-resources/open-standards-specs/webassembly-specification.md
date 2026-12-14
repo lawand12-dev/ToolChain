@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/WebAssembly/spec"
   changelog: null
 license:
-  spdx: null
+  spdx: LicenseRef-W3C-Software-and-Document-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ evidence:
   - {id: "ev-002", claim: "The formatted core specification defines structure, types, instructions, validation, execution, and binary/text formats for WebAssembly.", source_url: "https://webassembly.github.io/spec/core/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 3.0 confirmed via Official WebAssembly core specification page header: 'WebAssembly 3.0 (2026-12-11)' / 'Release 3.0'; repo tag wg-3.0. (accessed 2026-12-12).", "source_url": "https://webassembly.github.io/spec/core/", "source_tier": "tier1_official_primary", "version_scope": "3.0", "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/WebAssembly/spec). WebAssembly/spec LICENSE fetched via GitHub MCP is the Apache License, and the official spec site offers browser and PDF…","source_url":"https://github.com/WebAssembly/spec","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:webassembly-specification: license.spdx (source: https://raw.githubusercontent.com/WebAssembly/spec/main/LICENSE).'
+    source_url: https://raw.githubusercontent.com/WebAssembly/spec/main/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence expression for specification text, reference interpreter, and tests was not pinned for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable specification version was not pinned for this record; declare the WebAssembly version your producers and runtimes target."

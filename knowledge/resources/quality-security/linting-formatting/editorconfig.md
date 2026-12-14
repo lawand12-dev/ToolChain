@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: BSD-2-Clause
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -91,6 +91,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:editorconfig: versions.latest_stable (source: https://spec.editorconfig.org/).'
     source_url: https://spec.editorconfig.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:editorconfig: license.spdx (source: https://raw.githubusercontent.com/editorconfig/specification/master/LICENSE).'
+    source_url: https://raw.githubusercontent.com/editorconfig/specification/master/LICENSE
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

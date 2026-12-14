@@ -17,7 +17,7 @@ links:
   repository: "https://github.com/qt/qtbase"
   pricing: "https://www.qt.io/pricing"
 license:
-  spdx: null
+  spdx: (LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only)
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -78,6 +78,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:qt: license.spdx (source: https://raw.githubusercontent.com/qt/qtbase/dev/src/corelib/kernel/qobject.cpp).'
+    source_url: https://raw.githubusercontent.com/qt/qtbase/dev/src/corelib/kernel/qobject.cpp
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns: []
 spec:
   domain: "cross_platform_desktop_and_embedded"

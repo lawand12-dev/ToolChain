@@ -18,7 +18,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
+license: {spdx: "BSD-3-Clause", status: "unknown", evidence_ids: ["ev-001"]}
 pricing: {"model":"open_source_free","summary":"The One True Awk implementation is licensed by Lucent for use and distribution without fee, with copyright notice retained.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"Lucent license permits use for any purpose and without fee."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Awk"]
@@ -46,6 +46,12 @@ evidence:
   - {id: "ev-001", claim: "The onetrueawk/awk repository presents the BWK (One True Awk) implementation of the awk pattern-action language, whose licence terms differ from GNU awk.", source_url: "https://github.com/onetrueawk/awk", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The GNU Awk manual describes awk as a pattern-scanning and processing language applied to lines of input text files.", source_url: "https://www.gnu.org/software/gawk/manual/gawk.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/onetrueawk/awk). onetrueawk/awk LICENSE grants permission to use, copy, modify and distribute the software for any purpose and without fee.","source_url":"https://github.com/onetrueawk/awk","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:awk: license.spdx (source: https://raw.githubusercontent.com/onetrueawk/awk/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/onetrueawk/awk/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No SPDX identifier was recorded: Awk implementations vary (BWK awk uses BSD-style terms; gawk is GPL-licensed), so no single licence covers the language."
   - "Which awk implementation (BWK awk, gawk, mawk) your target system ships was not recorded; check feature support before using extensions."

@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
+license: {spdx: "BSD-2-Clause-FreeBSD", status: "unknown", evidence_ids: ["ev-001"]}
 pricing: {model: "open_source_free", summary: "SBCL is largely public-domain based with mixed component terms; no single licence/pricing model was recorded.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Common Lisp"]
@@ -46,6 +46,12 @@ evidence:
   - {id: "ev-002", claim: "The SBCL manual documents SBCL as a Common Lisp implementation compiling programs to native code with declarations controlling optimisation.", source_url: "https://sbcl.sourceforge.io/manual/index.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official site: SBCL is open source / free software, with a permissive license; no price stated. (accessed 2026-12-12).", "source_url": "https://www.sbcl.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 2.6.11 confirmed via Official SBCL homepage: 'The most recent version is SBCL 2.6.11, released November 29, 2026'. (accessed 2026-12-12).", "source_url": "https://www.sbcl.org/", "source_tier": "tier1_official_primary", "version_scope": "2.6.11", "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:sbcl: license.spdx (source: https://raw.githubusercontent.com/sbcl/sbcl/master/COPYING).'
+    source_url: https://raw.githubusercontent.com/sbcl/sbcl/master/COPYING
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No SPDX identifier was recorded: SBCL is public-domain based with additional component licences, so no single SPDX covers the whole system."
   - "Repository link omitted: github.com/sbcl/sbcl is already used by the Common Lisp record, so it is set to null here per the unique-repository rule."

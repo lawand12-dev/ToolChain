@@ -1,0 +1,174 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "license.spdx pass on the 65 records with none in generated/catalog.json (wave-license4 residuals): official licensing/copyright/terms pages via Context.dev web-scrape, Hugging Face model API, and raw LICENSE/COPYING/README fetches, all fetched 2026-12-14. Drafted only where an official source fetched this session states the license verbatim.",
+  "drafts": [
+    {
+      "record_id": "tech:qt",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/qt/qtbase/dev/src/corelib/kernel/qobject.cpp",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "(LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only)",
+          "evidence_note": "Official Qt licensing page fetched via Context.dev this session (https://www.qt.io/development/qt-framework/qt-licensing): 'Qt licensing comes with both commercial and open source options. Commercial Qt enables you to build scalable, proprietary products. In addition, as believers in the Free Software movement, we also provide the Qt Community Edition for open source use with certain rights and obligations.' and 'Use Qt under the LGPL or GPL license and help improve the Qt project, allowing others to modify, distribute, and use your code, as per open source obligations.' The recorded repository qt/qtbase (dev branch) src/corelib/kernel/qobject.cpp header fetched this session states verbatim: 'SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only'. Drafted the open-source branches of that verbatim expression only; the commercial alternative (LicenseRef-Qt-Commercial) is noted here per wave instruction. No root LICENSE.LGPLv3 exists on qtbase dev/master/HEAD (404 this session)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:apl",
+      "observed_at": "2026-12-14",
+      "source_url": "https://ftp.gnu.org/gnu/apl/apl-2.0.tar.gz",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "GPL-3.0-or-later",
+          "evidence_note": "Record site is gnu.org/software/apl, fetched via Context.dev this session: 'GNU APL is a free interpreter for the programming language APL.' The official GNU tarball apl-2.0/src/Logging.cc license header fetched this session (ftp.gnu.org/gnu/apl/apl-2.0.tar.gz) states verbatim: 'This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.' The tarball COPYING is the GNU General Public License Version 3 text."
+        }
+      }
+    },
+    {
+      "record_id": "tech:forth",
+      "observed_at": "2026-12-14",
+      "source_url": "https://ftp.gnu.org/gnu/gforth/gforth-0.7.3.tar.gz",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "GPL-3.0-or-later",
+          "evidence_note": "Record site is gnu.org/software/gforth, fetched via Context.dev this session: 'Gforth is the Forth implementation of the GNU project' and news section 'License: Changed to GPLv3'. The official GNU tarball gforth-0.7.3/engine/engine.c header fetched this session states verbatim: 'Gforth is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.' Savannah cgit plain fetches returned '502 Bad Gateway' this session, so the ftp.gnu.org tarball is the fetched source."
+        }
+      }
+    },
+    {
+      "record_id": "tech:rexx",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.oorexx.org/license.rsp",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "CPL-1.0",
+          "evidence_note": "Official ooRexx project license page linked as 'Project License' from oorexx.org, fetched via Context.dev this session, states verbatim: '**ooRexx License - Common Public License**' and 'Common Public License Version 1.0' with 'THE ACCOMPANYING PROGRAM IS PROVIDED UNDER THE TERMS OF THIS COMMON PUBLIC LICENSE (\"AGREEMENT\"). ANY USE, REPRODUCTION OR DISTRIBUTION OF THE PROGRAM CONSTITUTES RECIPIENT'S ACCEPTANCE OF THIS AGREEMENT.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:raku",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/rakudo/rakudo/main/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Artistic-2.0",
+          "evidence_note": "rakudo.org, the official Rakudo compiler site fetched this session, describes 'Rakudo Compiler for Raku Programming Language' and 'The most mature, production-ready implementation of the Raku language', linking github.com/rakudo/rakudo. That repository's LICENSE fetched this session is headed verbatim 'The Artistic License 2.0' ('Copyright (c) 2000-2006, The Perl Foundation'). Supporting: docs.raku.org/license.html fetched via Context.dev search states 'This website is licensed under the Artistic-2.0 license.' raku.org/license itself returns HTTP 404 this session."
+        }
+      }
+    },
+    {
+      "record_id": "tech:sbcl",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/sbcl/sbcl/master/COPYING",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "BSD-2-Clause-FreeBSD",
+          "evidence_note": "sbcl.org fetched via Context.dev states SBCL 'is open source / free software, with a permissive license' linking the COPYING file. COPYING fetched this session states verbatim: 'After CMUCL was released into the public domain, it was maintained by volunteers, who continued the tradition of releasing their work into the public domain.' and 'All changes to SBCL since the fork from CMUCL have been released into the public domain in jurisdictions where this is possible, or under the FreeBSD licence where not.' Drafted BSD-2-Clause-FreeBSD as the only named license in COPYING ('FreeBSD licence'); note most code is stated public domain, and a separate snippet states 'The CityHash mix function as adapted in hopscotch.c has an MIT license.' SBCL manual fetched via Context.dev likewise: 'It is mostly in the public domain; some portions are provided under BSD-style licenses.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:awk",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/onetrueawk/awk/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "BSD-3-Clause",
+          "evidence_note": "Recorded repository onetrueawk/awk LICENSE fetched this session states verbatim: 'Copyright (C) Lucent Technologies 1997 All Rights Reserved. Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appear in all copies and that both that the copyright notice and this permission notice and warranty disclaimer appear in supporting documentation, and that the name Lucent Technologies or any of its entities not be used in advertising or publicity pertaining to distribution of the software without specific, written prior permission.' Those are the three BSD-3-Clause conditions (notice in copies, notice in supporting documentation, no use of name in advertising). GitHub license API classification from wave-license4 probe was NOASSERTION/Other; classified here from the fetched text, following the wave-license3 spice precedent."
+        }
+      }
+    },
+    {
+      "record_id": "resource:webassembly-specification",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/WebAssembly/spec/main/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-W3C-Software-and-Document-License",
+          "evidence_note": "Recorded repository WebAssembly/spec root LICENSE fetched this session states verbatim: 'Please see the LICENSE file in each top-level directory for the terms applicable to that directory and its relative sub-directories. The relevant directories and licenses are: document/ - W3C Software and Document Notice and License; specification/ - W3C Software and Document Notice and License; spectec/ - Apache License 2.0; interpreter/ - Apache License 2.0; test/ - Apache License 2.0; proposals/ - Creative Commons Universal 1.0 International License (CC0); papers/ - Creative Commons Attribution 4.0 International License (CC BY 4.0)'. This record is the specification (specification/ directory), so the W3C Software and Document Notice and License applies; matches catalog precedent for W3C specification records (e.g. resource:did-specification)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:j",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/jsoftware/jsource/master/license.txt",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "GPL-3.0-only",
+          "evidence_note": "Recorded repository jsoftware/jsource license.txt fetched this session states verbatim: 'J SOURCE can be used under a commercial license from Jsoftware, in which case the terms and conditions of that license apply. OR J Source can be used under GNU General Public License version 3, in which case the terms and conditions of that license apply.' Repo README fetched this session likewise: 'The source is provided under both commercial and GPL 3 licenses.' Drafted the open-source branch (GPL version 3, no or-later language in license.txt, so GPL-3.0-only); commercial alternative noted here. No root LICENSE/COPYING exists (404 this session); GitHub license API was NOASSERTION in wave-license4 probe."
+        }
+      }
+    },
+    {
+      "record_id": "tech:kate",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/KDE/kate/master/README.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "(LGPL-2.0-or-later OR MIT)",
+          "evidence_note": "Recorded repository KDE/kate (master) README 'Licensing' section fetched this session states verbatim: 'Contributions to kate.git shall be licensed under [LGPLv2+](LICENSES/LGPL-2.0-or-later.txt) or [MIT](LICENSES/MIT.txt). All files shall contain a proper \"SPDX-License-Identifier: LGPL-2.0-or-later\" or \"SPDX-License-Identifier: MIT\" identifier inside a header'. The LICENSES/ directory on master contains GPL-2.0-or-later.txt, LGPL-2.0-only.txt, LGPL-2.0-or-later.txt, MIT.txt and CC0-1.0.txt; no root COPYING exists on master (404 this session), contrary to the wave brief guess. Drafted the README's stated per-file choice expression verbatim in SPDX identifiers."
+        }
+      }
+    },
+    {
+      "record_id": "tech:editorconfig",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/editorconfig/specification/master/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "BSD-2-Clause",
+          "evidence_note": "editorconfig.org fetched via Context.dev states '(A formal specification of EditorConfig is also available.)' linking spec.editorconfig.org. The specification repository (github.com/editorconfig/specification) LICENSE fetched this session ('Copyright (c) 2019 EditorConfig Team') contains exactly two redistribution conditions verbatim: '1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer. 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.' followed by the AS-IS disclaimer = BSD-2-Clause text. The spec page itself (spec.editorconfig.org) fetched via Context.dev states no license."
+        }
+      }
+    },
+    {
+      "record_id": "tech:prolog",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.swi-prolog.org/license.html",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "BSD-2-Clause",
+          "evidence_note": "Record site swi-prolog.org main menu links 'License' to license.html, fetched via Context.dev this session, states verbatim: 'As of version 7.3.33, SWI-Prolog is covered by the Simplified BSD license: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:' followed by exactly two conditions (source must retain copyright notice/list/disclaimer; binary must reproduce copyright notice/list/disclaimer in documentation/materials). Simplified BSD is the BSD-2-Clause license. Page also notes the only non-BSD core component is LGPL GMP, which 'do not affect the license of SWI-Prolog' core."
+        }
+      }
+    },
+    {
+      "record_id": "tech:javascriptcore",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/WebKit/WebKit/main/Source/JavaScriptCore/runtime/JSObject.cpp",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LGPL-2.0-or-later",
+          "evidence_note": "Record site webkit.org licensing page (webkit.org/licensing/ fetched via Context.dev this session) states: 'WebKit is open source software with portions licensed under the LGPL and BSD licenses available here.' JavaScriptCore core library file Source/JavaScriptCore/runtime/JSObject.cpp in the official WebKit repository fetched this session carries the header verbatim: 'This library is free software; you can redistribute it and/or modify it under the terms of the GNU Library General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.' Drafted LGPL-2.0-or-later for the JavaScriptCore library; BSD-licensed portions of WebKit noted."
+        }
+      }
+    },
+    {
+      "record_id": "skill:composio-awesome-claude-skills",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/ComposioHQ/awesome-claude-skills/master/README.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Apache-2.0",
+          "evidence_note": "Recorded repository ComposioHQ/awesome-claude-skills README (master branch; main README returns 404) fetched this session displays in its header badges verbatim: '<a href=\"https://www.apache.org/licenses/LICENSE-2.0\"><img src=\"https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square\" alt=\"License: Apache-2.0\" /></a>'. No LICENSE file exists at the repo root on main or master (404 this session; GitHub license API null in wave-license4 probe), so the license is stated only by this README badge referencing the Apache-2.0 text."
+        }
+      }
+    }
+  ]
+}

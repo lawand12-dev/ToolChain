@@ -20,7 +20,7 @@ links:
   documentation: "https://apps.kde.org/kate/"
   repository: "https://github.com/KDE/kate"
 license:
-  spdx: null
+  spdx: (LGPL-2.0-or-later OR MIT)
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -63,6 +63,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:kate: versions.latest_stable (source: https://apps.kde.org/kate/).'
     source_url: https://apps.kde.org/kate/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:kate: license.spdx (source: https://raw.githubusercontent.com/KDE/kate/master/README.md).'
+    source_url: https://raw.githubusercontent.com/KDE/kate/master/README.md
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

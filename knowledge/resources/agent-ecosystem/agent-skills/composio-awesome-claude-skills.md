@@ -27,7 +27,7 @@ links:
   changelog: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Apache-2.0
   status: unknown
   evidence_ids:
   - ev-001

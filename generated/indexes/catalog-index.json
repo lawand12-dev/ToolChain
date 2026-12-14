@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:05:40.000Z",
+  "generated_at": "2026-12-14T17:13:32.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -3600,7 +3600,7 @@
       ],
       "summary": "Formal specification of the WebAssembly core instruction set, binary and text formats, validation, and execution semantics, with a reference interpreter and test suite.",
       "latest_stable": "3.0",
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-W3C-Software-and-Document-License",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -3904,7 +3904,7 @@
       ],
       "summary": "Composio's curated awesome-list of Claude Skills, resources, and tools for customizing Claude workflows.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-12"
@@ -6176,7 +6176,7 @@
       ],
       "summary": "Array-oriented language applying verbs to whole arrays with concise notation, built for numeric computation and exploratory data analysis.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "GPL-3.0-or-later",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -7701,7 +7701,7 @@
       ],
       "summary": "Pattern-action text-processing language for scanning, transforming, and reporting on line-oriented data in shell pipelines and log processing.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -18642,7 +18642,7 @@
       ],
       "summary": "EditorConfig is an open file format (.editorconfig) that IDE/editor plugins read to apply consistent charset, line endings, indentation, and trailing-whitespace settings across editors.",
       "latest_stable": "0.17.2",
-      "license_spdx": null,
+      "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -22076,7 +22076,7 @@
       ],
       "summary": "Extensible stack-based concatenative language compiled interactively word by word for small systems, embedded control, and DSLs.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "GPL-3.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -28220,7 +28220,7 @@
       ],
       "summary": "Array-oriented functional language descending from APL, where whole arrays are the natural unit of computation expressed with terse high-level verbs.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "GPL-3.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -28426,7 +28426,7 @@
       ],
       "summary": "WebKit JavaScript engine behind Safari, running ECMAScript through an interpreter and tiered JIT pipeline from LLInt to FTL.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LGPL-2.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -29645,7 +29645,7 @@
       ],
       "summary": "KDE text editor for programmers with multi-document views, integrated terminal, highlighting, and LSP support on Linux and other KDE-supported platforms.",
       "latest_stable": "26.12.0",
-      "license_spdx": null,
+      "license_spdx": "(LGPL-2.0-or-later OR MIT)",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -43821,7 +43821,7 @@
       ],
       "summary": "Logic programming language expressing problems as facts and rules, searched by unification and backtracking for constraint, NLP, and expert-system tasks.",
       "latest_stable": "11.0.2",
-      "license_spdx": null,
+      "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -45787,7 +45787,7 @@
       ],
       "summary": "Cross-platform C++ application framework providing GUI widgets/QML, networking, threading, and tooling for desktop and embedded/mobile apps.",
       "latest_stable": "6.12.1",
-      "license_spdx": null,
+      "license_spdx": "(LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only)",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -46265,7 +46265,7 @@
       ],
       "summary": "Multi-paradigm language formerly Perl 6 with built-in Unicode handling, grammars, lazy sequences, and gradual concurrency for text and data processing.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "Artistic-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -48408,7 +48408,7 @@
       ],
       "summary": "Procedural scripting language with readable, English-like syntax designed for command execution, string handling, data manipulation, and system automation.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "CPL-1.0",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -49803,7 +49803,7 @@
       ],
       "summary": "High-performance ANSI Common Lisp compiler and runtime compiling Lisp programs to native code with a live image and extensive optimisation controls.",
       "latest_stable": "2.6.11",
-      "license_spdx": null,
+      "license_spdx": "BSD-2-Clause-FreeBSD",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
