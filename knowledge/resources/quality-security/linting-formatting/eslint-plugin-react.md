@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.37.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"7.37.5","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-01-29"},{"major":"2","status":"eol","released_at":"2015-03-29"},{"major":"3","status":"eol","released_at":"2015-07-21"},{"major":"4","status":"eol","released_at":"2016-02-19"},{"major":"5","status":"unknown","released_at":"2016-04-17"},{"major":"6","status":"unknown","released_at":"2016-08-01"},{"major":"7","status":"current","released_at":"2017-05-06"}]}
+versions: {"scheme":"semver","latest_stable":"7.37.5","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-01-29"},{"major":"2","status":"eol","released_at":"2015-03-29","snapshot_path":"knowledge/versions/tech-eslint-plugin-react/2.md","migration_url":"https://registry.npmjs.org/eslint-plugin-react"},{"major":"3","status":"eol","released_at":"2015-07-21","snapshot_path":"knowledge/versions/tech-eslint-plugin-react/3.md","migration_url":"https://registry.npmjs.org/eslint-plugin-react"},{"major":"4","status":"eol","released_at":"2016-02-19","snapshot_path":"knowledge/versions/tech-eslint-plugin-react/4.md","migration_url":"https://registry.npmjs.org/eslint-plugin-react"},{"major":"5","status":"unknown","released_at":"2016-04-17"},{"major":"6","status":"unknown","released_at":"2016-08-01"},{"major":"7","status":"current","released_at":"2017-05-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React specific linting rules for ESLint."

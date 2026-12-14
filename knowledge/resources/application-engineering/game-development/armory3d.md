@@ -42,15 +42,23 @@ versions:
     - major: '19'
       status: eol
       released_at: '2019-08-07'
+      snapshot_path: "knowledge/versions/tech-armory3d/19.md"
+      migration_url: "https://api.github.com/repos/armory3d/armory/releases?per_page=100&page=1"
     - major: '20'
       status: eol
       released_at: '2020-01-03'
+      snapshot_path: "knowledge/versions/tech-armory3d/20.md"
+      migration_url: "https://api.github.com/repos/armory3d/armory/releases?per_page=100&page=1"
     - major: '21'
       status: eol
       released_at: '2021-10-04'
+      snapshot_path: "knowledge/versions/tech-armory3d/21.md"
+      migration_url: "https://api.github.com/repos/armory3d/armory/releases?per_page=100&page=1"
     - major: '23'
       status: eol
       released_at: '2023-08-14'
+      snapshot_path: "knowledge/versions/tech-armory3d/23.md"
+      migration_url: "https://api.github.com/repos/armory3d/armory/releases?per_page=100&page=1"
     - major: '26'
       status: current
       released_at: '2026-09-03'

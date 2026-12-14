@@ -46,6 +46,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2020-01-18'
+      snapshot_path: "knowledge/versions/tech-code-server/2.md"
+      migration_url: "https://api.github.com/repos/coder/code-server/releases?per_page=100&page=1"
     - major: '3'
       status: unknown
       released_at: '2020-03-25'

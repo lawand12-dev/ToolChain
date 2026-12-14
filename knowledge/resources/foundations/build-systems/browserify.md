@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Browserify is a mature, widely cached tool; development is slow as webpack/esbuild dominate new builds."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"17.0.1","lts":null,"tracked_majors":[{"major":"13","status":"eol","released_at":"2016-05-06"},{"major":"15","status":"eol","released_at":"2018-01-11"},{"major":"16","status":"unknown","released_at":"2018-04-11"},{"major":"17","status":"current","released_at":"2020-10-10"}]}
+versions: {"scheme":"semver","latest_stable":"17.0.1","lts":null,"tracked_majors":[{"major":"13","status":"eol","released_at":"2016-05-06"},{"major":"15","status":"eol","released_at":"2018-01-11","snapshot_path":"knowledge/versions/tech-browserify/15.md","migration_url":"https://api.github.com/repos/browserify/browserify/releases?per_page=100&page=1"},{"major":"16","status":"unknown","released_at":"2018-04-11"},{"major":"17","status":"current","released_at":"2020-10-10"}]}
 fit:
   use_when:
     - statement: "You maintain a legacy browser bundle built on Browserify transforms and the CommonJS require graph."

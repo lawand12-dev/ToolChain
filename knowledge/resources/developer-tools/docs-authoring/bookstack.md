@@ -46,9 +46,13 @@ versions:
     - major: '21'
       status: eol
       released_at: '2021-04-09'
+      snapshot_path: "knowledge/versions/tech-bookstack/21.md"
+      migration_url: "https://api.github.com/repos/BookStackApp/BookStack/releases?per_page=100&page=1"
     - major: '22'
       status: eol
       released_at: '2022-02-26'
+      snapshot_path: "knowledge/versions/tech-bookstack/22.md"
+      migration_url: "https://api.github.com/repos/BookStackApp/BookStack/releases?per_page=100&page=1"
     - major: '23'
       status: unknown
       released_at: '2023-01-31'

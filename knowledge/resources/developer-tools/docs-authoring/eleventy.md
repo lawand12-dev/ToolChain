@@ -46,9 +46,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2022-01-10'
+      snapshot_path: "knowledge/versions/tech-eleventy/1.md"
+      migration_url: "https://api.github.com/repos/11ty/eleventy/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2023-02-08'
+      snapshot_path: "knowledge/versions/tech-eleventy/2.md"
+      migration_url: "https://api.github.com/repos/11ty/eleventy/releases?per_page=100&page=1"
     - major: '3'
       status: current
       released_at: '2024-10-01'

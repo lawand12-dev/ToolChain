@@ -52,21 +52,33 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-03-29'
+      snapshot_path: "knowledge/versions/tech-concourse/1.md"
+      migration_url: "https://api.github.com/repos/concourse/concourse/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2016-08-27'
+      snapshot_path: "knowledge/versions/tech-concourse/2.md"
+      migration_url: "https://api.github.com/repos/concourse/concourse/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2017-05-15'
+      snapshot_path: "knowledge/versions/tech-concourse/3.md"
+      migration_url: "https://api.github.com/repos/concourse/concourse/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2018-07-26'
+      snapshot_path: "knowledge/versions/tech-concourse/4.md"
+      migration_url: "https://api.github.com/repos/concourse/concourse/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2019-03-06'
+      snapshot_path: "knowledge/versions/tech-concourse/5.md"
+      migration_url: "https://api.github.com/repos/concourse/concourse/releases?per_page=100&page=1"
     - major: '6'
       status: eol
       released_at: '2020-03-25'
+      snapshot_path: "knowledge/versions/tech-concourse/6.md"
+      migration_url: "https://api.github.com/repos/concourse/concourse/releases?per_page=100&page=1"
     - major: '7'
       status: unknown
       released_at: '2021-02-16'

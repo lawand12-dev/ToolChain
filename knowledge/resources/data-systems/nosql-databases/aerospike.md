@@ -49,6 +49,8 @@ versions:
     - major: '5'
       status: eol
       released_at: '2022-03-31'
+      snapshot_path: "knowledge/versions/tech-aerospike/5.md"
+      migration_url: "https://api.github.com/repos/aerospike/aerospike-server/releases?per_page=100&page=1"
     - major: '6'
       status: unknown
       released_at: '2022-04-27'

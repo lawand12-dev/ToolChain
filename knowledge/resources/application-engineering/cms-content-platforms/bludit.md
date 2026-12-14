@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-01-24'
+      snapshot_path: "knowledge/versions/tech-bludit/1.md"
+      migration_url: "https://api.github.com/repos/bludit/bludit/releases?per_page=100&page=1"
     - major: '2'
       status: unknown
       released_at: '2017-10-16'

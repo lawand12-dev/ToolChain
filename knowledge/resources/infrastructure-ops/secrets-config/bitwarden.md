@@ -68,6 +68,8 @@ versions:
     - major: '2022'
       status: eol
       released_at: '2022-06-01'
+      snapshot_path: "knowledge/versions/tech-bitwarden/2022.md"
+      migration_url: "https://api.github.com/repos/bitwarden/server/releases?per_page=100&page=1"
     - major: '2023'
       status: unknown
       released_at: '2023-01-10'

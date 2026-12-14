@@ -45,12 +45,18 @@ versions:
     - major: '2'
       status: eol
       released_at: '2017-08-14'
+      snapshot_path: "knowledge/versions/tech-aspnet-core/2.md"
+      migration_url: "https://api.github.com/repos/dotnet/aspnetcore/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2019-09-23'
+      snapshot_path: "knowledge/versions/tech-aspnet-core/3.md"
+      migration_url: "https://api.github.com/repos/dotnet/aspnetcore/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2020-11-10'
+      snapshot_path: "knowledge/versions/tech-aspnet-core/5.md"
+      migration_url: "https://api.github.com/repos/dotnet/aspnetcore/releases?per_page=100&page=1"
     - major: '6'
       status: unknown
       released_at: '2021-11-08'

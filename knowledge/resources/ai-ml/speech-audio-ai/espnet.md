@@ -54,30 +54,48 @@ versions:
     - major: '202204'
       status: eol
       released_at: '2022-04-12'
+      snapshot_path: "knowledge/versions/tech-espnet/202204.md"
+      migration_url: "https://pypi.org/pypi/espnet/json"
     - major: '202205'
       status: eol
       released_at: '2022-05-28'
+      snapshot_path: "knowledge/versions/tech-espnet/202205.md"
+      migration_url: "https://pypi.org/pypi/espnet/json"
     - major: '202207'
       status: eol
       released_at: '2022-08-02'
+      snapshot_path: "knowledge/versions/tech-espnet/202207.md"
+      migration_url: "https://pypi.org/pypi/espnet/json"
     - major: '202209'
       status: eol
       released_at: '2022-10-04'
+      snapshot_path: "knowledge/versions/tech-espnet/202209.md"
+      migration_url: "https://pypi.org/pypi/espnet/json"
     - major: '202211'
       status: eol
       released_at: '2022-12-11'
+      snapshot_path: "knowledge/versions/tech-espnet/202211.md"
+      migration_url: "https://pypi.org/pypi/espnet/json"
     - major: '202301'
       status: eol
       released_at: '2023-02-01'
+      snapshot_path: "knowledge/versions/tech-espnet/202301.md"
+      migration_url: "https://pypi.org/pypi/espnet/json"
     - major: '202304'
       status: eol
       released_at: '2023-05-01'
+      snapshot_path: "knowledge/versions/tech-espnet/202304.md"
+      migration_url: "https://pypi.org/pypi/espnet/json"
     - major: '202308'
       status: eol
       released_at: '2023-08-03'
+      snapshot_path: "knowledge/versions/tech-espnet/202308.md"
+      migration_url: "https://pypi.org/pypi/espnet/json"
     - major: '202310'
       status: eol
       released_at: '2023-10-25'
+      snapshot_path: "knowledge/versions/tech-espnet/202310.md"
+      migration_url: "https://pypi.org/pypi/espnet/json"
     - major: '202402'
       status: unknown
       released_at: '2024-02-06'

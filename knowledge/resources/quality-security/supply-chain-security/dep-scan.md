@@ -52,12 +52,18 @@ versions:
     - major: '2'
       status: eol
       released_at: '2021-05-24'
+      snapshot_path: "knowledge/versions/tech-dep-scan/2.md"
+      migration_url: "https://api.github.com/repos/owasp-dep-scan/dep-scan/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2022-11-17'
+      snapshot_path: "knowledge/versions/tech-dep-scan/3.md"
+      migration_url: "https://api.github.com/repos/owasp-dep-scan/dep-scan/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2023-03-01'
+      snapshot_path: "knowledge/versions/tech-dep-scan/4.md"
+      migration_url: "https://api.github.com/repos/owasp-dep-scan/dep-scan/releases?per_page=100&page=1"
     - major: '5'
       status: unknown
       released_at: '2023-12-04'

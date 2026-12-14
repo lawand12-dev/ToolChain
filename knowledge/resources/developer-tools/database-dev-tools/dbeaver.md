@@ -57,21 +57,33 @@ versions:
     - major: '4'
       status: eol
       released_at: '2017-02-20'
+      snapshot_path: "knowledge/versions/tech-dbeaver/4.md"
+      migration_url: "https://api.github.com/repos/dbeaver/dbeaver/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2018-03-05'
+      snapshot_path: "knowledge/versions/tech-dbeaver/5.md"
+      migration_url: "https://api.github.com/repos/dbeaver/dbeaver/releases?per_page=100&page=1"
     - major: '6'
       status: eol
       released_at: '2019-03-10'
+      snapshot_path: "knowledge/versions/tech-dbeaver/6.md"
+      migration_url: "https://api.github.com/repos/dbeaver/dbeaver/releases?per_page=100&page=1"
     - major: '7'
       status: eol
       released_at: '2020-03-02'
+      snapshot_path: "knowledge/versions/tech-dbeaver/7.md"
+      migration_url: "https://api.github.com/repos/dbeaver/dbeaver/releases?per_page=100&page=1"
     - major: '21'
       status: eol
       released_at: '2021-02-28'
+      snapshot_path: "knowledge/versions/tech-dbeaver/21.md"
+      migration_url: "https://api.github.com/repos/dbeaver/dbeaver/releases?per_page=100&page=1"
     - major: '22'
       status: eol
       released_at: '2022-03-06'
+      snapshot_path: "knowledge/versions/tech-dbeaver/22.md"
+      migration_url: "https://api.github.com/repos/dbeaver/dbeaver/releases?per_page=100&page=1"
     - major: '23'
       status: unknown
       released_at: '2023-03-05'

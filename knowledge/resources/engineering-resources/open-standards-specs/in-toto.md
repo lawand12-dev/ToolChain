@@ -47,6 +47,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2020-11-23'
+      snapshot_path: "knowledge/versions/resource-in-toto/1.md"
+      migration_url: "https://api.github.com/repos/in-toto/in-toto/releases?per_page=100&page=1"
     - major: '2'
       status: unknown
       released_at: '2023-05-10'

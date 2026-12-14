@@ -42,9 +42,13 @@ versions:
     - major: '6'
       status: eol
       released_at: '2022-12-23'
+      snapshot_path: "knowledge/versions/tech-cdxgen/6.md"
+      migration_url: "https://api.github.com/repos/CycloneDX/cdxgen/releases?per_page=100&page=1"
     - major: '7'
       status: eol
       released_at: '2023-01-26'
+      snapshot_path: "knowledge/versions/tech-cdxgen/7.md"
+      migration_url: "https://api.github.com/repos/CycloneDX/cdxgen/releases?per_page=100&page=1"
     - major: '8'
       status: unknown
       released_at: '2023-02-07'

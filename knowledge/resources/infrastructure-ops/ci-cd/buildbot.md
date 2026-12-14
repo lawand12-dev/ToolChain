@@ -52,9 +52,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2018-02-11'
+      snapshot_path: "knowledge/versions/tech-buildbot/1.md"
+      migration_url: "https://api.github.com/repos/buildbot/buildbot/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2019-02-02'
+      snapshot_path: "knowledge/versions/tech-buildbot/2.md"
+      migration_url: "https://api.github.com/repos/buildbot/buildbot/releases?per_page=100&page=1"
     - major: '3'
       status: unknown
       released_at: '2021-03-08'

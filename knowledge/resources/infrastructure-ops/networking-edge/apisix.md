@@ -52,6 +52,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2020-01-15'
+      snapshot_path: "knowledge/versions/tech-apisix/1.md"
+      migration_url: "https://api.github.com/repos/apache/apisix/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2020-10-28'

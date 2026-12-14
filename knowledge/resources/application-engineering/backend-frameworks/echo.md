@@ -42,12 +42,18 @@ versions:
     - major: '1'
       status: eol
       released_at: '2015-06-22'
+      snapshot_path: "knowledge/versions/tech-echo/1.md"
+      migration_url: "https://api.github.com/repos/labstack/echo/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2016-06-08'
+      snapshot_path: "knowledge/versions/tech-echo/2.md"
+      migration_url: "https://api.github.com/repos/labstack/echo/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2016-11-15'
+      snapshot_path: "knowledge/versions/tech-echo/3.md"
+      migration_url: "https://api.github.com/repos/labstack/echo/releases?per_page=100&page=1"
     - major: '4'
       status: unknown
       released_at: '2019-01-30'

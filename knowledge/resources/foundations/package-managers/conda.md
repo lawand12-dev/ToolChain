@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Miniconda/Miniforge installers; environment.yml captures channels and dependencies incl. compiled libraries."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme":"semver","latest_stable":"26.11.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2016-06-03"},{"major":"22","status":"eol","released_at":"2022-09-20"},{"major":"23","status":"eol","released_at":"2023-01-18"},{"major":"24","status":"unknown","released_at":"2024-01-31"},{"major":"25","status":"unknown","released_at":"2025-01-17"},{"major":"26","status":"current","released_at":"2026-01-30"}]}
+versions: {"scheme":"semver","latest_stable":"26.11.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2016-06-03"},{"major":"22","status":"eol","released_at":"2022-09-20","snapshot_path":"knowledge/versions/tech-conda/22.md","migration_url":"https://api.github.com/repos/conda/conda/releases?per_page=100&page=1"},{"major":"23","status":"eol","released_at":"2023-01-18","snapshot_path":"knowledge/versions/tech-conda/23.md","migration_url":"https://api.github.com/repos/conda/conda/releases?per_page=100&page=1"},{"major":"24","status":"unknown","released_at":"2024-01-31"},{"major":"25","status":"unknown","released_at":"2025-01-17"},{"major":"26","status":"current","released_at":"2026-01-30"}]}
 fit:
   use_when:
     - statement: "You need reproducible scientific/Python environments with compiled binary dependencies (BLAS, GDAL, CUDA-adjacent libs) across OSes."

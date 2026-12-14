@@ -52,9 +52,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2020-01-15'
+      snapshot_path: "knowledge/versions/tech-emissary/1.md"
+      migration_url: "https://api.github.com/repos/emissary-ingress/emissary/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2021-10-19'
+      snapshot_path: "knowledge/versions/tech-emissary/2.md"
+      migration_url: "https://api.github.com/repos/emissary-ingress/emissary/releases?per_page=100&page=1"
     - major: '3'
       status: unknown
       released_at: '2022-06-28'

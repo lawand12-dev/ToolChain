@@ -68,12 +68,18 @@ versions:
     - major: '2021'
       status: eol
       released_at: '2021-01-13'
+      snapshot_path: "knowledge/versions/tech-cloudflared/2021.md"
+      migration_url: "https://api.github.com/repos/cloudflare/cloudflared/releases?per_page=100&page=1"
     - major: '2022'
       status: eol
       released_at: '2022-01-06'
+      snapshot_path: "knowledge/versions/tech-cloudflared/2022.md"
+      migration_url: "https://api.github.com/repos/cloudflare/cloudflared/releases?per_page=100&page=1"
     - major: '2023'
       status: eol
       released_at: '2023-01-16'
+      snapshot_path: "knowledge/versions/tech-cloudflared/2023.md"
+      migration_url: "https://api.github.com/repos/cloudflare/cloudflared/releases?per_page=100&page=1"
     - major: '2024'
       status: unknown
       released_at: '2024-01-10'

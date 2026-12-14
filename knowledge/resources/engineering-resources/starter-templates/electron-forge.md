@@ -48,6 +48,8 @@ versions:
     - major: '6'
       status: eol
       released_at: '2022-11-02'
+      snapshot_path: "knowledge/versions/resource-electron-forge/6.md"
+      migration_url: "https://api.github.com/repos/electron/forge/releases?per_page=100&page=1"
     - major: '7'
       status: unknown
       released_at: '2023-11-15'

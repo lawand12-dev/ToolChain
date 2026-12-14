@@ -42,15 +42,23 @@ versions:
     - major: '1'
       status: eol
       released_at: '2015-10-27'
+      snapshot_path: "knowledge/versions/tech-centrifugo/1.md"
+      migration_url: "https://api.github.com/repos/centrifugal/centrifugo/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2018-09-18'
+      snapshot_path: "knowledge/versions/tech-centrifugo/2.md"
+      migration_url: "https://api.github.com/repos/centrifugal/centrifugo/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2021-09-01'
+      snapshot_path: "knowledge/versions/tech-centrifugo/3.md"
+      migration_url: "https://api.github.com/repos/centrifugal/centrifugo/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2022-07-20'
+      snapshot_path: "knowledge/versions/tech-centrifugo/4.md"
+      migration_url: "https://api.github.com/repos/centrifugal/centrifugo/releases?per_page=100&page=1"
     - major: '5'
       status: unknown
       released_at: '2023-06-29'

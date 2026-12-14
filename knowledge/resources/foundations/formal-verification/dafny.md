@@ -37,7 +37,7 @@ verification:
   status: "partially_verified"
   last_verified_at: '2026-12-12'
   review_interval_days: 180
-versions: {"scheme":"semver","latest_stable":"4.11.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-06-18"},{"major":"2","status":"eol","released_at":"2017-09-22"},{"major":"3","status":"unknown","released_at":"2021-02-03"},{"major":"4","status":"current","released_at":"2023-03-03"}]}
+versions: {"scheme":"semver","latest_stable":"4.11.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-06-18"},{"major":"2","status":"eol","released_at":"2017-09-22","snapshot_path":"knowledge/versions/tech-dafny/2.md","migration_url":"https://api.github.com/repos/dafny-lang/dafny/releases?per_page=100&page=1"},{"major":"3","status":"unknown","released_at":"2021-02-03"},{"major":"4","status":"current","released_at":"2023-03-03"}]}
 fit:
   use_when:
     - {statement: "You need code whose correctness against explicit pre/postconditions and loop invariants is machine-checked before compilation, not only tested.", evidence_ids: ["ev-002"]}

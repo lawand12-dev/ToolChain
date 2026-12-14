@@ -42,15 +42,23 @@ versions:
     - major: '2'
       status: eol
       released_at: '2018-02-20'
+      snapshot_path: "knowledge/versions/tech-evergreen/2.md"
+      migration_url: "https://registry.npmjs.org/evergreen-ui"
     - major: '3'
       status: eol
       released_at: '2018-03-28'
+      snapshot_path: "knowledge/versions/tech-evergreen/3.md"
+      migration_url: "https://registry.npmjs.org/evergreen-ui"
     - major: '4'
       status: eol
       released_at: '2018-10-16'
+      snapshot_path: "knowledge/versions/tech-evergreen/4.md"
+      migration_url: "https://registry.npmjs.org/evergreen-ui"
     - major: '5'
       status: eol
       released_at: '2020-08-03'
+      snapshot_path: "knowledge/versions/tech-evergreen/5.md"
+      migration_url: "https://registry.npmjs.org/evergreen-ui"
     - major: '6'
       status: unknown
       released_at: '2021-05-12'

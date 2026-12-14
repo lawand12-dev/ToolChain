@@ -45,6 +45,8 @@ versions:
     - major: '19'
       status: eol
       released_at: '2023-07-07'
+      snapshot_path: "knowledge/versions/tech-asterisk/19.md"
+      migration_url: "https://api.github.com/repos/asterisk/asterisk/releases?per_page=100&page=1"
     - major: '20'
       status: unknown
       released_at: '2023-05-23'

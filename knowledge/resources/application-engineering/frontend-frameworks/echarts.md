@@ -27,7 +27,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Apache ECharts 6.x is the current line per the official site; rendering can switch between Canvas and SVG."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.1.0","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2015-11-07"},{"major":"3","status":"eol","released_at":"2016-01-12"},{"major":"4","status":"eol","released_at":"2018-01-16"},{"major":"5","status":"unknown","released_at":"2020-12-02"},{"major":"6","status":"current","released_at":"2025-07-30"}]}
+versions: {"scheme":"semver","latest_stable":"6.1.0","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2015-11-07"},{"major":"3","status":"eol","released_at":"2016-01-12","snapshot_path":"knowledge/versions/tech-echarts/3.md","migration_url":"https://registry.npmjs.org/echarts"},{"major":"4","status":"eol","released_at":"2018-01-16","snapshot_path":"knowledge/versions/tech-echarts/4.md","migration_url":"https://registry.npmjs.org/echarts"},{"major":"5","status":"unknown","released_at":"2020-12-02"},{"major":"6","status":"current","released_at":"2025-07-30"}]}
 fit:
   use_when:
     - {statement: "Dashboards/analytics needing many chart types (line/bar/scatter/heatmap/funnel/geo) with tooltips, legends, brushes, and streaming updates.", evidence_ids: ["ev-002"]}

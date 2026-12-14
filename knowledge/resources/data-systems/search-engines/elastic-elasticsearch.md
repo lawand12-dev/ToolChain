@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.6.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"9.6.1","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2019-05-09"},{"major":"6","status":"eol","released_at":"2019-05-09","eol_at":"2022-02-10"},{"major":"7","status":"eol","released_at":"2019-05-09","eol_at":"2026-01-15"},{"major":"8","status":"supported","released_at":"2022-02-11"},{"major":"9","status":"current","released_at":"2025-04-15"}]}
+versions: {"scheme":"semver","latest_stable":"9.6.1","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2019-05-09"},{"major":"6","status":"eol","released_at":"2019-05-09","eol_at":"2022-02-10","snapshot_path":"knowledge/versions/tech-elastic-elasticsearch/6.md","migration_url":"https://endoflife.date/api/v1/products/elasticsearch/releases/6"},{"major":"7","status":"eol","released_at":"2019-05-09","eol_at":"2026-01-15","snapshot_path":"knowledge/versions/tech-elastic-elasticsearch/7.md","migration_url":"https://endoflife.date/api/v1/products/elasticsearch/releases/6"},{"major":"8","status":"supported","released_at":"2022-02-11"},{"major":"9","status":"current","released_at":"2025-04-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The official Elasticsearch client for Node.js."

@@ -52,6 +52,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2014-10-16'
+      snapshot_path: "knowledge/versions/tech-docker-compose/1.md"
+      migration_url: "https://api.github.com/repos/docker/compose/releases?per_page=100&page=1"
     - major: '2'
       status: unknown
       released_at: '2021-09-28'

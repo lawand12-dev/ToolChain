@@ -49,12 +49,18 @@ versions:
     - major: '1'
       status: eol
       released_at: '2017-05-19'
+      snapshot_path: "knowledge/versions/resource-create-react-app/1.md"
+      migration_url: "https://api.github.com/repos/react/create-react-app/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2018-10-02'
+      snapshot_path: "knowledge/versions/resource-create-react-app/2.md"
+      migration_url: "https://api.github.com/repos/react/create-react-app/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2019-04-22'
+      snapshot_path: "knowledge/versions/resource-create-react-app/3.md"
+      migration_url: "https://api.github.com/repos/react/create-react-app/releases?per_page=100&page=1"
     - major: '4'
       status: unknown
       released_at: '2020-10-23'

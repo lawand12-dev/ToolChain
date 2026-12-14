@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"7.0.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-02-14"},{"major":"1","status":"eol","released_at":"2014-03-24"},{"major":"2","status":"eol","released_at":"2015-01-04"},{"major":"3","status":"unknown","released_at":"2019-11-24"},{"major":"4","status":"unknown","released_at":"2026-01-14"},{"major":"5","status":"unknown","released_at":"2026-03-05"},{"major":"6","status":"unknown","released_at":"2026-05-26"},{"major":"7","status":"current","released_at":"2026-10-04"}]}
+versions: {"scheme":"semver","latest_stable":"7.0.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-02-14"},{"major":"1","status":"eol","released_at":"2014-03-24","snapshot_path":"knowledge/versions/tech-ejs/1.md","migration_url":"https://registry.npmjs.org/ejs"},{"major":"2","status":"eol","released_at":"2015-01-04","snapshot_path":"knowledge/versions/tech-ejs/2.md","migration_url":"https://registry.npmjs.org/ejs"},{"major":"3","status":"unknown","released_at":"2019-11-24"},{"major":"4","status":"unknown","released_at":"2026-01-14"},{"major":"5","status":"unknown","released_at":"2026-03-05"},{"major":"6","status":"unknown","released_at":"2026-05-26"},{"major":"7","status":"current","released_at":"2026-10-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Embedded JavaScript templates."

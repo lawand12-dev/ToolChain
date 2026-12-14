@@ -49,6 +49,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2015-08-25'
+      snapshot_path: "knowledge/versions/tech-ecto/1.md"
+      migration_url: "https://hex.pm/api/packages/ecto"
     - major: '2'
       status: unknown
       released_at: '2016-06-21'

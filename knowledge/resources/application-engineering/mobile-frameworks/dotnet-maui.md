@@ -42,6 +42,8 @@ versions:
     - major: '7'
       status: eol
       released_at: '2022-11-07'
+      snapshot_path: "knowledge/versions/tech-dotnet-maui/7.md"
+      migration_url: "https://api.github.com/repos/dotnet/maui/releases?per_page=100&page=1"
     - major: '8'
       status: unknown
       released_at: '2023-11-14'

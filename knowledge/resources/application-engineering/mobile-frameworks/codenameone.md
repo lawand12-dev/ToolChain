@@ -58,12 +58,18 @@ versions:
     - major: '4'
       status: eol
       released_at: '2018-03-20'
+      snapshot_path: "knowledge/versions/tech-codenameone/4.md"
+      migration_url: "https://api.github.com/repos/codenameone/CodenameOne/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2018-09-19'
+      snapshot_path: "knowledge/versions/tech-codenameone/5.md"
+      migration_url: "https://api.github.com/repos/codenameone/CodenameOne/releases?per_page=100&page=1"
     - major: '6'
       status: eol
       released_at: '2019-02-27'
+      snapshot_path: "knowledge/versions/tech-codenameone/6.md"
+      migration_url: "https://api.github.com/repos/codenameone/CodenameOne/releases?per_page=100&page=1"
     - major: '7'
       status: current
       released_at: '2022-04-19'

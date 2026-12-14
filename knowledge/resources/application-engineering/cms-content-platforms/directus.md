@@ -55,6 +55,8 @@ versions:
     - major: '9'
       status: eol
       released_at: '2021-11-05'
+      snapshot_path: "knowledge/versions/tech-directus/9.md"
+      migration_url: "https://api.github.com/repos/directus/directus/releases?per_page=100&page=1"
     - major: '10'
       status: unknown
       released_at: '2023-04-26'

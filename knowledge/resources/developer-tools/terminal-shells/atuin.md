@@ -46,9 +46,13 @@ versions:
     - major: '11'
       status: eol
       released_at: '2022-09-13'
+      snapshot_path: "knowledge/versions/tech-atuin/11.md"
+      migration_url: "https://api.github.com/repos/atuinsh/atuin/releases?per_page=100&page=1"
     - major: '12'
       status: eol
       released_at: '2022-11-06'
+      snapshot_path: "knowledge/versions/tech-atuin/12.md"
+      migration_url: "https://api.github.com/repos/atuinsh/atuin/releases?per_page=100&page=1"
     - major: '13'
       status: unknown
       released_at: '2023-02-26'
