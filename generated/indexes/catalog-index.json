@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:24:49.000Z",
+  "generated_at": "2026-12-14T17:26:46.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -37698,7 +37698,7 @@
         "documentation"
       ],
       "summary": "Hosted all-in-one workspace for docs, notes, wikis and project pages, with block-based pages, databases and a developer API for programmatic access.",
-      "latest_stable": null,
+      "latest_stable": "3.8",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",

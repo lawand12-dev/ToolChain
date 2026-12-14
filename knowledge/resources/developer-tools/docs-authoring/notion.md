@@ -46,7 +46,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "rolling"
-  latest_stable: null
+  latest_stable: '3.8'
   lts: null
   tracked_majors: []
 fit:
@@ -76,6 +76,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:notion: versions.latest_stable (source: https://www.notion.com/releases/2026-10-13).'
+    source_url: https://www.notion.com/releases/2026-10-13
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Distinct from mcp:notion: that record is the agent/MCP server for Notion; this record (tech:notion) is the hosted Notion workspace product."
   - "Latest stable release is not pinned for this rolling hosted service (null), and exact plan pricing was not pinned in this revision."

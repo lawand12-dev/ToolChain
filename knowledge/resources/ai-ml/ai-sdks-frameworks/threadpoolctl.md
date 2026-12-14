@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:python
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-007"]
+  - target_id: tech:numpy
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-008"]
+  - target_id: tech:scipy
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists threadpoolctl version 3.8.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/threadpoolctl/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.8.0", "observed_at": "2026-12-12"}
@@ -61,6 +73,24 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:python for tech:threadpoolctl: README heading ''# Thread-pool Controls'' + ''Python helpers to limit the number of threads used in the threadpool-backed of common native libraries used for scientific…'
+    source_url: https://raw.githubusercontent.com/joblib/threadpoolctl/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:numpy for tech:threadpoolctl: README: ''Get a JSON description of thread-pools initialized when importing python packages such as numpy or scipy for instance:'' + ''python -m threadpoolctl -i numpy…'
+    source_url: https://raw.githubusercontent.com/joblib/threadpoolctl/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship works_with tech:scipy for tech:threadpoolctl: README: ''Get a JSON description of thread-pools initialized when importing python packages such as numpy or scipy for instance:'' + ''python -m threadpoolctl -i numpy…'
+    source_url: https://raw.githubusercontent.com/joblib/threadpoolctl/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

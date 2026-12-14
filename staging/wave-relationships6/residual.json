@@ -1,0 +1,62 @@
+[
+  {
+    "record_id": "tech:serialize-javascript",
+    "reason": "README heading 'Serialize JavaScript' + 'Serialize JavaScript to a superset of JSON that includes regular expressions, dates and functions.' - JavaScript language has no catalog record; rejected near-miss: 'not available in IE or Node < 0.12' names Node only re Array.from support, not serialize-javascript"
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "reason": "packages/parser-readline/README.md is a stub ('# @serialport/parser-readline' + api docs link); serialport.io parser-readline page example pairs ReadlineParser with SerialPort ('const { SerialPort } = require('serialport')'), but no serialport record in generated/catalog.json"
+  },
+  {
+    "record_id": "tech:short-unique-id",
+    "reason": "README: 'Tiny (6.7kB minified) no-dependency library for generating random or sequential UUID of any length' - UUID is a format, no sentence names a uuid-library catalog target"
+  },
+  {
+    "record_id": "tech:sigma",
+    "reason": "README/official site: '[Sigma.js](https://www.sigmajs.org) is an open-source JavaScript library aimed at visualizing graphs of hundreds of thousands of nodes and edges using WebGL, and built on top of [graphology](https://graphology.github.io/).' - graphology and JavaScript both have no catalog records"
+  },
+  {
+    "record_id": "tech:slugify",
+    "reason": "README: 'Works in the browser (window.slugify) and AMD/CommonJS-flavored module loaders' - browser/CommonJS named, Node.js not named in a relationship sentence; JavaScript has no record"
+  },
+  {
+    "record_id": "tech:smol-toml",
+    "reason": "README: '# smol-toml' + 'A small, fast, and correct TOML parser and serializer. smol-toml is fully spec-compliant with TOML v1.1.0' - TOML is a format/spec with no catalog record (tech:toml is a Python library, not the spec); Node.js not named in README"
+  },
+  {
+    "record_id": "tech:speakeasy",
+    "reason": "README: 'Speakeasy is a one-time passcode generator, ideal for use in two-factor authentication, that supports Google Authenticator and other two-factor devices.' - Google Authenticator has no catalog record; Node.js not named in README"
+  },
+  {
+    "record_id": "tech:stringify-object",
+    "reason": "README heading '# stringify-object' + '> Stringify an object/array like JSON.stringify just without all the double-quotes' - JSON.stringify/JSON has no catalog record"
+  },
+  {
+    "record_id": "tech:terminal-link",
+    "reason": "README: '# terminal-link' + '> Create clickable links in the terminal' + '[Supported terminals.](https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda)' - terminal emulators named only via external gist, no catalog target named in a sentence"
+  },
+  {
+    "record_id": "tech:text-table",
+    "reason": "GitHub MCP repo substack/text-table failed: 'failed to get repository info: GET https://api.github.com/repos/substack/text-table: 404 Not Found'; npm README: '# text-table' + 'generate borderless text table strings suitable for printing to stdout' - Node.js/stdout only, no catalog target named"
+  },
+  {
+    "record_id": "tech:tinycolor2",
+    "reason": "README heading '# TinyColor' + 'TinyColor is a small, fast library for color manipulation and conversion in JavaScript.' - JavaScript has no record; rejected near-miss: '## Including in node' heading + 'var tinycolor = require(\"tinycolor2\")' code only"
+  },
+  {
+    "record_id": "tech:tree-kill",
+    "reason": "README heading 'Tree Kill' + 'Kill all processes in the process tree, including the root process.' + \"var kill = require('tree-kill')\" - Node.js not named in a sentence"
+  },
+  {
+    "record_id": "tech:validator",
+    "reason": "README heading '# validator.js' + 'A library of string validators and sanitizers.' - Node.js not named anywhere in README; only npm install lines name the npm package 'validator'"
+  },
+  {
+    "record_id": "tech:web-vitals",
+    "reason": "README: 'The `web-vitals` library is a tiny (~3K, brotli'd), modular library for measuring all the [Web Vitals](https://web.dev/articles/vitals) metrics on real users, in a way that accurately matches how they're measured by Chrome and reported to other Google tools' - Chrome browser has no catalog record (tech:chrome-devtools is DevTools, not the browser)"
+  },
+  {
+    "record_id": "tech:xlrd",
+    "reason": "README heading 'xlrd' + 'xlrd is a library for reading data and formatting information from Excel files in the historical `.xls` format.' - Excel format has no catalog record; openpyxl named only in GitHub repo description 'Please use openpyxl where you can...', not in a README sentence naming xlrd"
+  }
+]

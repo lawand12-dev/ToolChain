@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:notion",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.notion.com/releases/2026-10-13",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.8",
+          "evidence_note": "Official Notion releases index (notion.com/releases) scraped 2026-12-14: newest entry Dec 1 2026 carries no version number; newest numbered release is Oct 13 2026 'Notion 3.8: Context for your agents'. 3.8 is the latest numbered stable release."
+        }
+      }
+    }
+  ]
+}

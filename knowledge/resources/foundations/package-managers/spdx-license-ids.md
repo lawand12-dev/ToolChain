@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: resource:spdx-specification
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists spdx-license-ids version 3.0.24 under license CC0-1.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/spdx-license-ids", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.24", "observed_at": "2026-12-12"}
@@ -54,6 +58,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with resource:spdx-specification for tech:spdx-license-ids: README heading ''# spdx-license-ids'' + ''A list of [SPDX license](https://spdx.org/licenses/) identifiers'' (source:…'
+    source_url: https://raw.githubusercontent.com/jslicense/spdx-license-ids/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
