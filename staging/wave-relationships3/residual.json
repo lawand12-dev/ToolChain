@@ -1,0 +1,74 @@
+[
+  {
+    "record_id": "resource:arc-agi",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "resource:humaneval",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "resource:javascript-info",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "resource:mmlu",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "resource:purl-specification",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "resource:spiffe-specification",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "resource:webauthn-specification",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "tech:botbuilder-core",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "tech:degit",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "tech:husky",
+    "reason": "README fetch empty/short for typicode/husky"
+  },
+  {
+    "record_id": "tech:nock",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "tech:php",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "tech:pycodestyle",
+    "reason": "no github repo to fetch README"
+  },
+  {
+    "record_id": "tech:runware",
+    "reason": "no github repo to fetch README"
+  },
+  {
+    "record_id": "tech:solidity",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "tech:valgrind",
+    "reason": "no github repo to fetch README"
+  },
+  {
+    "record_id": "tech:why-is-node-running",
+    "reason": "no integration phrase naming a catalog record in README"
+  },
+  {
+    "record_id": "ALL-12-REJECTED",
+    "reason": "Local README regex pass produced 12 candidate edges; snippet review rejected all: requires matched generic install/prose text, targets matched substrings (java in JavaScript, conf in configure, bash in code fence). No genuine integration evidence found by this channel."
+  }
+]
