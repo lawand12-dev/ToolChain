@@ -1,0 +1,102 @@
+[
+  {
+    "record_id": "tech:idb",
+    "reason": "README: 'This library targets modern browsers, as in Chrome, Firefox, Safari, and other browsers that use those engines' - browser targets have no catalog records; IndexedDB API itself has no catalog record"
+  },
+  {
+    "record_id": "tech:interactjs",
+    "reason": "GitHub MCP get_file_contents failed for all README paths in taye/interact; official interactjs.io (via Context web-search) says 'JavaScript drag and drop, resizing, and multi-touch gestures for modern browsers' - JavaScript/browsers have no catalog records"
+  },
+  {
+    "record_id": "tech:io-ts",
+    "reason": "rejected near-miss: README '**Note**. [`fp-ts`](https://github.com/gcanti/fp-ts) is a peer dependency for `io-ts`' names both products explicitly, but fp-ts has no record in generated/catalog.json, so no target exists"
+  },
+  {
+    "record_id": "tech:is-installed-globally",
+    "reason": "no prose sentence naming is-installed-globally + Node.js/npm; only '# is-installed-globally' heading, npm install code block, and JS usage code"
+  },
+  {
+    "record_id": "tech:itsdangerous",
+    "reason": "README and official docs homepage (Context web-scrape) have no sentence naming ItsDangerous + Python/Flask; only 'Install and update using pip: pip install -U itsdangerous' code snippet - rejected install-only near-miss"
+  },
+  {
+    "record_id": "tech:js-cookie",
+    "reason": "README tagline 'A simple, lightweight JavaScript API for handling cookies, client-side.' names JavaScript only; no plain JavaScript language record in catalog; npm install snippets only"
+  },
+  {
+    "record_id": "tech:js-joda-core",
+    "reason": "rejected near-misses: 'js-joda is a port of the threeten backport... Java SE 8 java.time package' is port origin, not a runtime integration with Java; 'Immutability aligns well with... React and Flux' lacks the js-joda token in that sentence; JavaScript tagline has no JS language record"
+  },
+  {
+    "record_id": "tech:json-schema",
+    "reason": "README is the historical json-schema spec repository pointing to json-schema.org; no second JSON Schema catalog record exists to target (this record is itself tech:json-schema)"
+  },
+  {
+    "record_id": "tech:json-stringify-safe",
+    "reason": "README 'Like JSON.stringify, but doesn't throw on circular references.' - JSON.stringify has no catalog record; no Node.js prose sentence naming the package"
+  },
+  {
+    "record_id": "tech:libsodium-wrappers",
+    "reason": "rejected near-miss: libsodium.js README '``libsodium-wrappers`` is the module your application should load, which will in turn automatically load `libsodium` as a dependency.' names both, but libsodium has no catalog record (only libsodium-wrappers itself); NodeJS compatibility bullet lacks the libsodium-wrappers token"
+  },
+  {
+    "record_id": "tech:lightweight-charts",
+    "reason": "README brand phrase 'TradingView Lightweight Charts are one of the smallest and fastest financial HTML5 charts.' is a product/brand name, not an integration sentence; TradingView has no catalog record"
+  },
+  {
+    "record_id": "tech:lottie-web",
+    "reason": "rejected near-miss: README 'Lottie is a mobile library for Web, and iOS that parses [Adobe After Effects] animations exported as json with [Bodymovin]' names both, but neither Adobe After Effects nor Bodymovin has a catalog record"
+  },
+  {
+    "record_id": "tech:markupsafe",
+    "reason": "README and official docs homepage (Context web-scrape) have no sentence naming MarkupSafe + Python/Jinja2; only pip install snippet - rejected install-only near-miss; Jinja2 sentence not found in fetched official pages"
+  },
+  {
+    "record_id": "tech:meow",
+    "reason": "no prose sentence naming meow + Node.js; only '#!/usr/bin/env node' shebang and JS usage code with import meow"
+  },
+  {
+    "record_id": "tech:multiformats",
+    "reason": "README badges name IPFS project only; TypeScript code fences contain no sentence naming multiformats + TypeScript/Node.js"
+  },
+  {
+    "record_id": "tech:npm-normalize-package-bin",
+    "reason": "README has no prose sentence naming npm-normalize-package-bin + npm/Node.js; only heading, 'Turn any flavor of allowable package.json bin into a normalized object.' and JS code"
+  },
+  {
+    "record_id": "tech:numeral",
+    "reason": "README 'A javascript library for formatting and manipulating numbers.' names JavaScript only; no JS language record; npm/CDN snippets only"
+  },
+  {
+    "record_id": "tech:p-map",
+    "reason": "README prose names Promise/JavaScript engine only ('may not be in your JavaScript engine yet'); no sentence naming p-map + Node.js"
+  },
+  {
+    "record_id": "tech:p-retry",
+    "reason": "GitHub MCP get_file_contents failed for all README paths in sindresorhus/p-retry; official README via Context web-search highlights only 'Retry a promise-returning or async function' with no Node.js sentence naming p-retry (Node.js mention came only from third-party DeepWiki)"
+  },
+  {
+    "record_id": "tech:p-timeout",
+    "reason": "no prose sentence naming p-timeout + Node.js; only JS usage code importing 'node:timers/promises'; AbortSignal alternative section rejected - AbortSignal has no catalog record"
+  },
+  {
+    "record_id": "tech:prosemirror-model",
+    "reason": "rejected near-miss: README 'This is a [core module] of [ProseMirror].' under '# prosemirror-model' names both, but ProseMirror itself has no catalog record (only prosemirror-model/state/view)"
+  },
+  {
+    "record_id": "tech:ptyprocess",
+    "reason": "README has no prose sentence naming ptyprocess + Python/pexpect; only code example 'from ptyprocess import PtyProcessUnicode' and spawn(['python'])"
+  },
+  {
+    "record_id": "tech:rfdc",
+    "reason": "no sentence naming rfdc + Node.js/JavaScript catalog target; benchmark comparison against benchLodashCloneDeep is code/results only - rejected benchmark near-miss"
+  },
+  {
+    "record_id": "tech:run-applescript",
+    "reason": "rejected near-miss: README heading '# run-applescript' + 'Run AppleScript and get the result' names both fragments, but AppleScript has no catalog record (only tech:run-applescript itself)"
+  },
+  {
+    "record_id": "tech:safe-stable-stringify",
+    "reason": "README 'Safe, deterministic and fast serialization alternative to [JSON.stringify].' - JSON.stringify has no catalog record; Node v26 mention appears only in Performance/Benchmarks parenthetical without the package token"
+  }
+]

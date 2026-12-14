@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:python
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists more-itertools version 11.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/more-itertools/json", "source_tier": "tier2_registry_advisory", "version_scope": "11.2.1", "observed_at": "2026-12-12"}
@@ -61,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:python for tech:more-itertools: README: ''In ``more-itertools`` we collect additional building blocks, recipes, and routines for working with Python iterables.'' (source:…'
+    source_url: https://raw.githubusercontent.com/more-itertools/more-itertools/HEAD/README.rst
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:cpp
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists meshoptimizer version 1.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/meshoptimizer", "source_tier": "tier2_registry_advisory", "version_scope": "1.3.0", "observed_at": "2026-12-12"}
@@ -55,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:cpp for tech:meshoptimizer: README heading ''# meshoptimizer'' + ''The library provides a C and C++ interface for all algorithms; you can use it from C/C++ or from other languages via FFI'' (source:…'
+    source_url: https://raw.githubusercontent.com/zeux/meshoptimizer/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

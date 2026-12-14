@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:mediapipe
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @mediapipe/tasks-vision version 1.4.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@mediapipe%2ftasks-vision", "source_tier": "tier2_registry_advisory", "version_scope": "1.4.0", "observed_at": "2026-12-12"}
@@ -49,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:mediapipe for tech:mediapipe-tasks-vision: Official Google AI Edge page: ''MediaPipe Tasks provides cross-platform APIs and prebuilt pipelines for running vision, text, audio, retrieval, and decision models…'
+    source_url: https://developers.google.com/edge/mediapipe/solutions/tasks
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
