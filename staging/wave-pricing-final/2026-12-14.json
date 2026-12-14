@@ -1,0 +1,89 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "resource:wikitext",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://huggingface.co/datasets/Salesforce/wikitext",
+      "evidence_note": "Record's official_site blog.einstein.ai returns WEBSITE_NOT_FOUND this session, so pricing is based on the record-linked Salesforce/wikitext Hugging Face dataset page fetched this session: the dataset card states the dataset is available under CC BY-SA 4.0, while the page header license tags show cc-by-sa-3.0/gfdl (conflict noted, exact CC version not pinned here); the dataset is publicly downloadable from that page.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "WikiText dataset is publicly downloadable from the Salesforce/wikitext Hugging Face page under Creative Commons Attribution-ShareAlike terms (card states CC BY-SA 4.0; header tags conflict as cc-by-sa-3.0/gfdl).",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Public dataset download under CC BY-SA terms per the Salesforce/wikitext dataset card; header tag conflict (cc-by-sa-3.0/gfdl vs card CC BY-SA 4.0) noted." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:assembly",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://www.gnu.org/software/binutils/",
+      "evidence_note": "Official GNU Binutils page fetched this session lists as (the GNU assembler, the assembler documented at the record's sourceware.org/binutils/docs/as link) and states the current release can be downloaded from ftp.gnu.org/gnu/binutils or sourceware.org/pub/binutils/releases. Sibling language records are not uniform (71 open_source_free, 3 paid, 2 unknown in generated), so this is decided on this page's own evidence, not by mirroring.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Assembly via GNU Binutils/GNU as (the assembler in the record's documentation and maintainer fields), downloadable free from GNU mirrors per gnu.org; commercial assemblers per architecture are separate products.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "GNU Binutils releases downloadable from GNU mirrors per the official GNU page; per-architecture commercial toolchains priced separately." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:sql",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://www.iso.org/standard/76583.html",
+      "evidence_note": "Official ISO page for ISO/IEC 9075-1:2023 (current edition of Part 1; the record-linked 63555.html is the withdrawn 2016 edition) fetched this session offers the standard in PDF/Paper formats with Add to cart purchase; the fetched text rendered the price as 'CHF 0', which is not a usable list price, so the tier price is null rather than invented. Sibling language records are not uniform (71 open_source_free, 3 paid, 2 unknown), so this follows the standards-body-sold subgroup (cf. Verilog/VHDL paid), not a blanket mirror.",
+      "pricing": {
+        "model": "paid",
+        "summary": "SQL standard (ISO/IEC 9075 series) is sold by ISO via iso.org in PDF/paper formats; database engines implementing SQL are separate records with their own pricing.",
+        "tiers": [
+          { "name": "ISO/IEC 9075 series", "price_usd_month": null, "summary": "Purchase via Add to cart on the official ISO standard page (PDF/Paper); usable CHF amount not captured in fetched content, so null rather than invented." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:spur",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://www.spurtest.com/",
+      "evidence_note": "Spur homepage FAQ fetched this session states under 'How does pricing work?': 'Annual plans based on test-run volume - not per seat... Book a demo for a quote tailored to your release cadence' and 'You're never auto-billed for overages'; https://www.spurtest.com/pricing returns HTTP 404 with no public amounts. Supersedes the prior low-incomplete draft based on the book-a-demo page alone.",
+      "pricing": {
+        "model": "enterprise",
+        "summary": "Agentic QA platform sold as annual test-run-volume plans quoted via Book a Demo per the official homepage FAQ; no public plan amounts are listed (official /pricing returns 404).",
+        "tiers": [
+          { "name": "Enterprise", "price_usd_month": null, "summary": "Annual volume-based plans quoted via demo; amount genuinely not listed on official pages checked, so null." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:silmaril",
+      "observed_at": "2026-12-14",
+      "confidence": "low-incomplete",
+      "source_url": "https://silmaril.security/",
+      "evidence_note": "Re-verified this session: Silmaril homepage (fetched via Context) offers Book a call as its primary CTA and its FAQ states 'With a free three-week proof of concept in shadow mode'; https://silmaril.security/pricing returns HTTP 404 and no public plan prices or pricing-contact terms appear on the homepage. Evidence holds from the prior draft; kept at low-incomplete because the page never mentions pricing.",
+      "pricing": {
+        "model": "enterprise",
+        "summary": "AI security platform evaluated via free three-week proof of concept and sales call per the official homepage; no public plan prices are listed (official /pricing returns 404). Confirm current Silmaril pricing before budgeting.",
+        "tiers": [
+          { "name": "Enterprise", "price_usd_month": null, "summary": "Free proof of concept then sales call; price genuinely not listed on official pages checked, so null." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:tolmo",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://docs.tolmo.com/request-access",
+      "evidence_note": "Official Tolmo docs request-access page fetched this session states 'Tolmo is invite-only. You must have an invitation to sign up' and under Trials and plans: 'For pricing, contact us'; https://tolmo.com/pricing returns HTTP 404 with no public amounts on tolmo.com homepage. New decisive evidence beyond the prior residual (which checked only the homepage CTAs).",
+      "pricing": {
+        "model": "enterprise",
+        "summary": "Invite-only continuous pentesting platform; official docs direct pricing inquiries to contact the team, with no public plan amounts published (/pricing returns 404).",
+        "tiers": [
+          { "name": "Enterprise", "price_usd_month": null, "summary": "Invite-only access with pricing by contact per official docs; amount genuinely not listed on official pages checked, so null." }
+        ]
+      }
+    }
+  ]
+}

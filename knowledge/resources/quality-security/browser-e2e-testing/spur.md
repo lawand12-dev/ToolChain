@@ -25,10 +25,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Pricing unverified: the homepage states annual plans based on test-run volume via Book a Demo quote, with no public tiers pinned here."
+  model: "enterprise"
+  summary: "Agentic QA platform sold as annual test-run-volume plans quoted via Book a Demo per the official homepage FAQ; no public plan amounts are listed (official /pricing returns 404)."
   status: "unknown"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001","ev-005"]
+  tiers:
+    - name: Enterprise
+      price_usd_month: null
+      summary: Annual volume-based plans quoted via demo; amount genuinely not listed on official pages checked, so null.
 platforms: ["browser", "ios", "android", "cloud"]
 software_status:
   state: "active"
@@ -94,6 +98,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: pricing model set to enterprise from official pricing page (source: https://www.spurtest.com/). Spur homepage FAQ fetched this session states under ''How does pricing work?'': ''Annual plans based on test-run volume - not per seat... Bo…'
+    source_url: https://www.spurtest.com/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "No public pricing tiers were pinned (homepage: annual plans by test-run volume, Book a Demo for a quote), so pricing model is recorded as unknown."
   - "Exact API/MCP auth surface beyond docs/homepage mentions of API-triggered runs and an MCP interface was not pinned here."

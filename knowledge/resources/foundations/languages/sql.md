@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": null, "status": "unknown", "evidence_ids": ["ev-002"]}
+pricing: {"model":"paid","summary":"SQL standard (ISO/IEC 9075 series) is sold by ISO via iso.org in PDF/paper formats; database engines implementing SQL are separate records with their own pricing.","status":"unknown","evidence_ids":["ev-002","ev-003"],"tiers":[{"name":"ISO/IEC 9075 series","price_usd_month":null,"summary":"Purchase via Add to cart on the official ISO standard page (PDF/Paper); usable CHF amount not captured in fetched content, so null rather than invented."}]}
 platforms: ["linux", "macos", "windows", "cloud", "cross-platform"]
 languages: ["SQL"]
 software_status:
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "SQL is published as the ISO/IEC 9075 standard series; the standard text itself is not distributed under an SPDX open-source license.", "source_url": "https://www.iso.org/standard/63555.html", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The ISO catalogue describes the SQL standard (ISO/IEC 9075) that defines database language facilities for relational data management.", "source_url": "https://www.iso.org/standard/63555.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to paid from official pricing page (source: https://www.iso.org/standard/76583.html). Official ISO page for ISO/IEC 9075-1:2023 (current edition of Part 1; the record-linked 63555.html is the withdrawn 2016 edition)…","source_url":"https://www.iso.org/standard/76583.html","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "SQL has no single SPDX license because it is an ISO/IEC standard; the exact current edition/part in use must be checked per engine."
   - "Dialect conformance varies by engine (PostgreSQL, MySQL, SQLite, commercial engines); verify extensions against your target engine."

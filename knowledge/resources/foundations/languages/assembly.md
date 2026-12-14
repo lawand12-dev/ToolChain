@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "Assembler toolchains are supplied under varied commercial and open-source terms per architecture; no single pricing model was recorded.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"Assembly via GNU Binutils/GNU as (the assembler in the record's documentation and maintainer fields), downloadable free from GNU mirrors per gnu.org; commercial assemblers per architecture are separate products.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"GNU Binutils releases downloadable from GNU mirrors per the official GNU page; per-architecture commercial toolchains priced separately."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Assembly"]
 software_status:
@@ -44,6 +44,7 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "The GNU Binutils assembler manual documents GAS as an assembler for assembly language source across many target architectures, with per-architecture instruction sets.", source_url: "https://sourceware.org/binutils/docs/as/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The GNU assembler manual describes architecture-specific instructions, directives, and registers that assembly programs use to control the processor directly.", source_url: "https://sourceware.org/binutils/docs/as/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://www.gnu.org/software/binutils/). Official GNU Binutils page fetched this session lists as (the GNU assembler, the assembler documented at the record's…","source_url":"https://www.gnu.org/software/binutils/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No SPDX identifier was recorded: assembly has no single licence or standard; each assembler toolchain carries its own terms."
   - "The exact architecture(s) and assembler dialect you need were not recorded; syntax varies between GAS, NASM, and vendor assemblers."

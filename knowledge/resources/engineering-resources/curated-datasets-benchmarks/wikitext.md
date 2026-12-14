@@ -16,10 +16,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Freely downloadable dataset, but its Hugging Face page shows conflicting license tags (header cc-by-sa-3.0/GFDL versus dataset card CC BY-SA 4.0); SPDX left null until the canonical terms are confirmed."
+  model: "open_source_free"
+  summary: "WikiText dataset is publicly downloadable from the Salesforce/wikitext Hugging Face page under Creative Commons Attribution-ShareAlike terms (card states CC BY-SA 4.0; header tags conflict as cc-by-sa-3.0/gfdl)."
   status: "unknown"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001","ev-003"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Public dataset download under CC BY-SA terms per the Salesforce/wikitext dataset card; header tag conflict (cc-by-sa-3.0/gfdl vs card CC BY-SA 4.0) noted.
 platforms: ["cross-platform"]
 languages: ["English"]
 software_status:
@@ -56,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Hugging Face Salesforce/wikitext dataset card summarises over 100M tokens from verified Good/Featured Wikipedia articles, WikiText-2/103 raw and non-raw variants, and lists CC BY-SA in licensing info.", source_url: "https://huggingface.co/datasets/Salesforce/wikitext", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The dataset card cites Merity et al. Pointer Sentinel Mixture Models (arXiv:1609.07843) and notes WikiText retains original case, punctuation, and numbers unlike PTB.", source_url: "https://arxiv.org/abs/1609.07843", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://huggingface.co/datasets/Salesforce/wikitext). Record's official_site blog.einstein.ai returns WEBSITE_NOT_FOUND this session, so pricing is based on th…","source_url":"https://huggingface.co/datasets/Salesforce/wikitext","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "SPDX is null: the Hugging Face header metadata lists cc-by-sa-3.0 and gfdl, while the dataset card states CC BY-SA 4.0; confirm canonical terms before redistribution."
   - "Recommended subset/variant for a new eval is not pinned here; cite wikitext-2 vs 103, raw vs processed, dataset version, tokenizer, and harness with every score."

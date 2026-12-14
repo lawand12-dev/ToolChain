@@ -25,10 +25,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "No public pricing was found on the checked site/docs; Tolmo is invite-only and onboarding is via access requests/demos."
+  model: "enterprise"
+  summary: "Invite-only continuous pentesting platform; official docs direct pricing inquiries to contact the team, with no public plan amounts published (/pricing returns 404)."
   status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  evidence_ids: ["ev-001","ev-002","ev-011"]
+  tiers:
+    - name: Enterprise
+      price_usd_month: null
+      summary: Invite-only access with pricing by contact per official docs; amount genuinely not listed on official pages checked, so null.
 platforms: ["cloud", "linux", "macos"]
 languages: ["TypeScript", "Python"]
 software_status:
@@ -146,6 +150,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-011
+    claim: 'Staging draft evidence: pricing model set to enterprise from official pricing page (source: https://docs.tolmo.com/request-access). Official Tolmo docs request-access page fetched this session states ''Tolmo is invite-only. You must have an invitation to sig…'
+    source_url: https://docs.tolmo.com/request-access
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Public pricing and invite criteria were not pinned here; the GitHub CLI repo (tolmohq/tolmo) showed no licence file when checked."
 spec:

@@ -1,0 +1,14 @@
+[
+  {
+    "record_id": "mcp:docs7",
+    "reason": "Official docs7.dev homepage fetched this session shows 'MCP server • Coming soon', 'Get early access' and 'Join waitlist' with no plans, prices or license terms; https://docs7.dev/pricing returns HTTP 404 and the record-listed GitHub repo upstash/docs7 returns 404 via GitHub MCP after get_me, so no pricing model can be pinned from public official pages (early-access product)."
+  },
+  {
+    "record_id": "tech:atlaskit",
+    "reason": "Official atlaskit.atlassian.com homepage and packages page fetched this session contain no license, price or free-tier terms (keyword checks for license/Apache/free/price all NOT_FOUND); the record-listed atlassian/atlaskit GitHub repo returns 404 via GitHub MCP after get_me (npm package pages point to a Bitbucket mirror instead), and the @atlaskit/button npm page alone shows Apache-2.0 for that one package while the record states licensing is mixed across packages, so no single collection-wide model can be evidenced."
+  },
+  {
+    "record_id": "tech:hue",
+    "reason": "https://hue.run/pricing returns HTTP 404; hue.run homepage fetched this session contains no pricing/plan/free mentions (its Get started CTA links to a cal.com booking page) and docs.hue.run search shows account/API-key setup with no billing, plans or pricing-contact terms, leaving insufficient public pricing evidence to pin a model."
+  }
+]
