@@ -47,17 +47,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2020-10-23"
+      status: eol
+      released_at: '2020-10-23'
     - major: '1'
-      status: unknown
-      released_at: "2021-06-08"
+      status: eol
+      released_at: '2021-06-08'
     - major: '2'
       status: unknown
-      released_at: "2023-01-31"
+      released_at: '2023-01-31'
     - major: '3'
       status: current
-      released_at: "2026-05-28"
+      released_at: '2026-05-28'
 fit:
   use_when:
     - statement: "You already run Grafana/Prometheus/Loki and need cheap, long-retention trace storage queryable by exemplars, trace ID, and TraceQL."
@@ -121,6 +121,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/grafana/tempo/releases?per_page=100&page=1). github releases grafana/tempo: major 0 last tag v0.7.0 published 2021-04-22; major 2 first tag v2.…'
+    source_url: https://api.github.com/repos/grafana/tempo/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Tempo release number is not pinned in this entry; check grafana/tempo releases before pinning."
 spec:

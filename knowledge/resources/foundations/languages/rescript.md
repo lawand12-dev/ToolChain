@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "ReScript compiles to readable JavaScript and is used mainly for web frontends."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "12.3.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2016-08-31"}, {major: "2", status: "unknown", released_at: "2018-03-19"}, {major: "3", status: "unknown", released_at: "2018-04-15"}, {major: "5", status: "unknown", released_at: "2019-09-23"}, {major: "6", status: "unknown", released_at: "2019-09-25"}, {major: "7", status: "unknown", released_at: "2019-12-08"}, {major: "8", status: "unknown", released_at: "2020-06-24"}, {major: "9", status: "unknown", released_at: "2021-02-10"}, {major: "10", status: "unknown", released_at: "2022-08-24"}, {major: "11", status: "unknown", released_at: "2024-01-11"}, {major: "12", status: "current", released_at: "2025-11-25"}]}
+versions: {"scheme":"semver","latest_stable":"12.3.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-08-31"},{"major":"2","status":"eol","released_at":"2018-03-19"},{"major":"3","status":"eol","released_at":"2018-04-15"},{"major":"5","status":"eol","released_at":"2019-09-23"},{"major":"6","status":"eol","released_at":"2019-09-25"},{"major":"7","status":"eol","released_at":"2019-12-08"},{"major":"8","status":"eol","released_at":"2020-06-24"},{"major":"9","status":"eol","released_at":"2021-02-10"},{"major":"10","status":"eol","released_at":"2022-08-24"},{"major":"11","status":"unknown","released_at":"2024-01-11"},{"major":"12","status":"current","released_at":"2025-11-25"}]}
 fit:
   use_when:
     - statement: "You build JavaScript web applications and want ML-style static typing with readable compiled output."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1). github releases rescript-lang/rescript: major 1 last tag 1.9.0 published 2017-08-25; majo…'
+    source_url: https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable ReScript minor was not recorded; check rescript-lang.org before pinning a compiler."
   - "Which ReScript-to-JavaScript interop bindings your project needs was not recorded."

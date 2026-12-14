@@ -47,17 +47,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2021-11-02"
+      status: eol
+      released_at: '2021-11-02'
     - major: '2'
       status: unknown
-      released_at: "2022-01-22"
+      released_at: '2022-01-22'
     - major: '3'
       status: unknown
-      released_at: "2023-05-17"
+      released_at: '2023-05-17'
     - major: '4'
       status: current
-      released_at: "2025-10-17"
+      released_at: '2025-10-17'
 fit:
   use_when:
     - {statement: "Interactive analytics needs fast OLAP queries over billions of rows through SQL.", evidence_ids: ["ev-002"]}
@@ -94,6 +94,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/StarRocks/starrocks/releases?per_page=100&page=1). github releases StarRocks/starrocks: major 1 last tag 1.19.5 published 2021-12-20; major 3 f…'
+    source_url: https://api.github.com/repos/StarRocks/starrocks/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "StarRocks managed cloud pricing and feature limits were not verified in this record."

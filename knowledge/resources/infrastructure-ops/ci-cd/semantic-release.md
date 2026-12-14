@@ -47,41 +47,41 @@ versions:
   lts: null
   tracked_majors:
     - major: '15'
-      status: unknown
-      released_at: "2018-09-07"
+      status: eol
+      released_at: '2018-09-07'
     - major: '16'
-      status: unknown
-      released_at: "2020-01-09"
+      status: eol
+      released_at: '2020-01-09'
     - major: '17'
-      status: unknown
-      released_at: "2020-01-27"
+      status: eol
+      released_at: '2020-01-27'
     - major: '18'
-      status: unknown
-      released_at: "2021-09-17"
+      status: eol
+      released_at: '2021-09-17'
     - major: '19'
-      status: unknown
-      released_at: "2022-01-18"
+      status: eol
+      released_at: '2022-01-18'
     - major: '20'
-      status: unknown
-      released_at: "2023-01-06"
+      status: eol
+      released_at: '2023-01-06'
     - major: '21'
-      status: unknown
-      released_at: "2023-03-24"
+      status: eol
+      released_at: '2023-03-24'
     - major: '22'
-      status: unknown
-      released_at: "2023-09-16"
+      status: eol
+      released_at: '2023-09-16'
     - major: '23'
       status: unknown
-      released_at: "2024-01-12"
+      released_at: '2024-01-12'
     - major: '24'
       status: unknown
-      released_at: "2024-05-31"
+      released_at: '2024-05-31'
     - major: '25'
       status: unknown
-      released_at: "2025-10-15"
+      released_at: '2025-10-15'
     - major: '26'
       status: current
-      released_at: "2026-11-16"
+      released_at: '2026-11-16'
 fit:
   use_when:
     - statement: "You publish packages/apps from Git and want commit-driven semver bumps, changelogs, tags, and GitHub/npm releases without manual version editing."
@@ -138,6 +138,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/semantic-release/semantic-release/releases?per_page=100&page=1). github releases semantic-release/semantic-release: major 15 last tag v15.14.0…'
+    source_url: https://api.github.com/repos/semantic-release/semantic-release/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable semantic-release/plugin versions are not pinned here; check semantic-release/semantic-release releases and pin tool/plugin versions per repo."
 spec:

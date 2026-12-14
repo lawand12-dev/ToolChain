@@ -47,17 +47,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2021-03-23"
+      status: eol
+      released_at: '2021-03-23'
     - major: '2'
       status: unknown
-      released_at: "2020-11-26"
+      released_at: '2020-11-26'
     - major: '3'
       status: unknown
-      released_at: "2022-01-27"
+      released_at: '2022-01-27'
     - major: '4'
       status: current
-      released_at: "2024-05-23"
+      released_at: '2024-05-23'
 fit:
   use_when:
     - statement: "You deploy serverless functions/APIs across AWS (or other providers) and want a declarative serverless.yml plus plugins for packaging, local invoke, and multi-stage deployment."
@@ -120,6 +120,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/serverless/serverless/releases?per_page=100&page=1). github releases serverless/serverless: major 1 last tag v1.83.3 published 2021-03-23; majo…'
+    source_url: https://api.github.com/repos/serverless/serverless/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact current licence/SPDX for the framework versus enterprise components, latest stable release, and provider-plugin support matrix are not pinned here; check official Serverless docs/repo before standardising."
 spec:

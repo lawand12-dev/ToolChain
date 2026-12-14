@@ -40,14 +40,14 @@ versions:
   latest_stable: "5.10.0"
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2015-10-22"
+      status: eol
+      released_at: '2015-10-22'
     - major: '4'
       status: unknown
-      released_at: "2015-10-22"
+      released_at: '2015-10-22'
     - major: '5'
       status: current
-      released_at: "2017-09-07"
+      released_at: '2017-09-07'
 fit:
   use_when:
     - {statement: "You chase nondeterministic, once-in-a-hundred-runs failures in C/C++ on Linux and need to replay them deterministically.", evidence_ids: ["ev-002"]}
@@ -81,6 +81,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/rr-debugger/rr/releases?per_page=100&page=1). github releases rr-debugger/rr: major 3 last tag 3.2.0 published 2015-10-22; major 5 first tag 5.…'
+    source_url: https://api.github.com/repos/rr-debugger/rr/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check rr-project.org before citing one."
   - "No single SPDX identifier is recorded here; check the rr repository licence file before redistributing rr."

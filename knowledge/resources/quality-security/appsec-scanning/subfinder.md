@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-04-30"
+      status: eol
+      released_at: '2018-04-30'
     - major: '1'
-      status: unknown
-      released_at: "2018-06-26"
+      status: eol
+      released_at: '2018-06-26'
     - major: '2'
       status: current
-      released_at: "2019-12-05"
+      released_at: '2019-12-05'
 fit:
   use_when:
     - statement: "Authorised recon and continuous asset inventory: enumerating subdomains of owned domains before probing/scanning stages."
@@ -74,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/projectdiscovery/subfinder/releases?per_page=100&page=1). github releases projectdiscovery/subfinder: major 0 last tag 0.2 published 2018-05-28…'
+    source_url: https://api.github.com/repos/projectdiscovery/subfinder/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable subfinder version was not pinned in this entry; check GitHub releases before pinning."
   - "Passive sources and required API keys change; verify the pinned version's source list before promising coverage."

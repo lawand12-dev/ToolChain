@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Module-based OS (no kernel config like Zephyr Kconfig); builds with Make-based RIOT build system."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2026.10", "lts": null, "tracked_majors": [{major: "2013", status: "unknown", released_at: "2014-05-24"}, {major: "2014", status: "unknown", released_at: "2014-01-21"}, {major: "2015", status: "unknown", released_at: "2015-10-05"}, {major: "2016", status: "unknown", released_at: "2016-04-22"}, {major: "2017", status: "unknown", released_at: "2017-02-01"}, {major: "2018", status: "unknown", released_at: "2018-01-31"}, {major: "2019", status: "unknown", released_at: "2019-02-15"}, {major: "2020", status: "unknown", released_at: "2020-02-03"}, {major: "2021", status: "unknown", released_at: "2021-02-04"}, {major: "2022", status: "unknown", released_at: "2022-02-01"}, {major: "2023", status: "unknown", released_at: "2023-01-31"}, {major: "2024", status: "unknown", released_at: "2024-02-08"}, {major: "2025", status: "unknown", released_at: "2025-02-04"}, {major: "2026", status: "current", released_at: "2026-02-10"}]}
+versions: {"scheme":"semver","latest_stable":"2026.10","lts":null,"tracked_majors":[{"major":"2013","status":"eol","released_at":"2014-05-24"},{"major":"2014","status":"eol","released_at":"2014-01-21"},{"major":"2015","status":"eol","released_at":"2015-10-05"},{"major":"2016","status":"eol","released_at":"2016-04-22"},{"major":"2017","status":"eol","released_at":"2017-02-01"},{"major":"2018","status":"eol","released_at":"2018-01-31"},{"major":"2019","status":"eol","released_at":"2019-02-15"},{"major":"2020","status":"eol","released_at":"2020-02-03"},{"major":"2021","status":"eol","released_at":"2021-02-04"},{"major":"2022","status":"eol","released_at":"2022-02-01"},{"major":"2023","status":"eol","released_at":"2023-01-31"},{"major":"2024","status":"unknown","released_at":"2024-02-08"},{"major":"2025","status":"unknown","released_at":"2025-02-04"},{"major":"2026","status":"current","released_at":"2026-02-10"}]}
 fit:
   use_when:
     - statement: "You build IoT/MCU firmware needing low-power tickless operation, IPv6 (GNRC), and broad board support with C modules."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1). github releases RIOT-OS/RIOT: major 2013 last tag 2013.08 published 2014-05-24; major 2015 first ta…'
+    source_url: https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable RIOT release minor was not recorded; check doc.riot-os.org/releases before pinning an LTS-style branch."
 spec:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.75.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"8.75.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2021-04-12"},{"major":"5","status":"unknown","released_at":"2021-10-11"},{"major":"6","status":"unknown","released_at":"2023-07-10"},{"major":"7","status":"unknown","released_at":"2024-02-12"},{"major":"8","status":"current","released_at":"2024-07-31"}]}
+versions: {"scheme":"semver","latest_stable":"8.75.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2021-04-12"},{"major":"5","status":"eol","released_at":"2021-10-11"},{"major":"6","status":"unknown","released_at":"2023-07-10"},{"major":"7","status":"unknown","released_at":"2024-02-12"},{"major":"8","status":"current","released_at":"2024-07-31"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: An ESLint custom parser which leverages TypeScript ESTree."
@@ -73,6 +73,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40typescript-eslint%2Fparser). npm time: major 4 last published 2021-10-07; major 6 first published 2023-02-21; zero publishes since'
     source_url: https://registry.npmjs.org/%40typescript-eslint%2Fparser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/typescript-eslint/typescript-eslint/releases?per_page=100&page=1). github releases typescript-eslint/typescript-eslint: major 5 last tag v5.62.…'
+    source_url: https://api.github.com/repos/typescript-eslint/typescript-eslint/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

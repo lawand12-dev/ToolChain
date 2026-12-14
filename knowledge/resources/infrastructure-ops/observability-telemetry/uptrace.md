@@ -51,14 +51,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2021-12-25"
+      status: eol
+      released_at: '2021-12-25'
     - major: '1'
       status: unknown
-      released_at: "2022-09-06"
+      released_at: '2022-09-06'
     - major: '2'
       status: current
-      released_at: "2025-07-24"
+      released_at: '2025-07-24'
 fit:
   use_when:
     - statement: "You are OpenTelemetry-native and want a self-hosted traces/metrics/logs backend on ClickHouse with dashboards and alerting in one system."
@@ -127,6 +127,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/uptrace/uptrace/releases?per_page=100&page=1). github releases uptrace/uptrace: major 0 last tag v0.2.16 published 2022-06-08; major 2 first ta…'
+    source_url: https://api.github.com/repos/uptrace/uptrace/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact SPDX licensing for every Uptrace component/tier and current cloud pricing are not pinned here; verify on the official repository LICENSE and pricing pages before redistribution or budgeting."
 spec:

@@ -1,0 +1,2620 @@
+[
+  {
+    "record_id": "tech:release-it",
+    "reason": "rule-not-met",
+    "detail": "github release-it/release-it: cutoff 2023-12-14; major 17: last=2024-12-23 last_tag=17.11.0 higher_major=20 higher_first=2026-04-15 fails=last-publish 2024-12-23 after 2023-12-14 cutoff (a/c); major 18: last=2025-01-24 last_tag=18.1.2 higher_major=20 higher_first=2026-04-15 fails=last-publish 2025-01-24 after 2023-12-14 cutoff (a/c); major 19: last=2026-01-20 last_tag=19.2.4 higher_major=None higher_first=None fails=last-publish 2026-01-20 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-01-20 (b); major 20: last=2026-06-26 last_tag=20.2.1 higher_major=None higher_first=None fails=last-publish 2026-06-26 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-06-26 (b); releases_seen=300 dated_numeric=234 pages=3 truncated_at_3_pages=True",
+    "github_repo": "release-it/release-it",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/release-it/release-it/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "17",
+        "github_first_published": "2023-11-11",
+        "github_last_published": "2024-12-23",
+        "last_tag": "17.11.0",
+        "higher_major": "20",
+        "higher_major_first_published": "2026-04-15",
+        "higher_major_first_tag": "20.0.0",
+        "required_higher_first_on_or_after": "2025-12-23",
+        "fails": [
+          "last-publish 2024-12-23 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "18",
+        "github_first_published": "2025-01-06",
+        "github_last_published": "2025-01-24",
+        "last_tag": "18.1.2",
+        "higher_major": "20",
+        "higher_major_first_published": "2026-04-15",
+        "higher_major_first_tag": "20.0.0",
+        "required_higher_first_on_or_after": "2026-01-24",
+        "fails": [
+          "last-publish 2025-01-24 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "19",
+        "github_first_published": "2025-04-18",
+        "github_last_published": "2026-01-20",
+        "last_tag": "19.2.4",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-01-20",
+        "fails": [
+          "last-publish 2026-01-20 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-01-20 (b)"
+        ]
+      },
+      {
+        "major": "20",
+        "github_first_published": "2026-04-15",
+        "github_last_published": "2026-06-26",
+        "last_tag": "20.2.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-06-26",
+        "fails": [
+          "last-publish 2026-06-26 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-06-26 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:renpy",
+    "reason": "rule-not-met",
+    "detail": "github renpy/renpy: cutoff 2023-12-14; major 7: last=2025-03-18 last_tag=7.8.7.25031702 higher_major=None higher_first=None fails=last-publish 2025-03-18 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-03-18 (b); releases_seen=47 dated_numeric=47 pages=1 truncated_at_3_pages=False",
+    "github_repo": "renpy/renpy",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/renpy/renpy/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "7",
+        "github_first_published": "2022-06-27",
+        "github_last_published": "2025-03-18",
+        "last_tag": "7.8.7.25031702",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-03-18",
+        "fails": [
+          "last-publish 2025-03-18 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-03-18 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:rethinkdb",
+    "reason": "rule-not-met",
+    "detail": "github rethinkdb/rethinkdb: cutoff 2023-12-14; major 1: last=2015-03-27 last_tag=v1.16.3 higher_major=None higher_first=None fails=no higher major first published on/after 2016-03-27 (b); releases_seen=72 dated_numeric=65 pages=1 truncated_at_3_pages=False",
+    "github_repo": "rethinkdb/rethinkdb",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/rethinkdb/rethinkdb/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "1",
+        "github_first_published": "2013-07-02",
+        "github_last_published": "2015-03-27",
+        "last_tag": "v1.16.3",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2016-03-27",
+        "fails": [
+          "no higher major first published on/after 2016-03-27 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:rolldown",
+    "reason": "rule-not-met",
+    "detail": "github rolldown/rolldown: cutoff 2023-12-14; major 0: last=2024-12-02 last_tag=v0.15.0 higher_major=1 higher_first=2026-05-07 fails=last-publish 2024-12-02 after 2023-12-14 cutoff (a/c); releases_seen=128 dated_numeric=51 pages=2 truncated_at_3_pages=False",
+    "github_repo": "rolldown/rolldown",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/rolldown/rolldown/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2024-04-01",
+        "github_last_published": "2024-12-02",
+        "last_tag": "v0.15.0",
+        "higher_major": "1",
+        "higher_major_first_published": "2026-05-07",
+        "higher_major_first_tag": "v1.0.0",
+        "required_higher_first_on_or_after": "2025-12-02",
+        "fails": [
+          "last-publish 2024-12-02 after 2023-12-14 cutoff (a/c)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:rspack",
+    "reason": "rule-not-met",
+    "detail": "github web-infra-dev/rspack: cutoff 2023-12-14; major 0: last=2024-06-26 last_tag=v0.7.5 higher_major=2 higher_first=2026-04-22 fails=last-publish 2024-06-26 after 2023-12-14 cutoff (a/c); major 1: last=2026-06-17 last_tag=v1.7.12 higher_major=None higher_first=None fails=last-publish 2026-06-17 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-06-17 (b); releases_seen=252 dated_numeric=196 pages=3 truncated_at_3_pages=False",
+    "github_repo": "web-infra-dev/rspack",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/web-infra-dev/rspack/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2023-03-10",
+        "github_last_published": "2024-06-26",
+        "last_tag": "v0.7.5",
+        "higher_major": "2",
+        "higher_major_first_published": "2026-04-22",
+        "higher_major_first_tag": "v2.0.0",
+        "required_higher_first_on_or_after": "2025-06-26",
+        "fails": [
+          "last-publish 2024-06-26 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "1",
+        "github_first_published": "2024-08-28",
+        "github_last_published": "2026-06-17",
+        "last_tag": "v1.7.12",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-06-17",
+        "fails": [
+          "last-publish 2026-06-17 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-06-17 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:rubocop",
+    "reason": "rule-not-met",
+    "detail": "github rubocop/rubocop: cutoff 2023-12-14; major 0: last=2020-10-12 last_tag=v0.93.1 higher_major=None higher_first=None fails=no higher major first published on/after 2021-10-12 (b); releases_seen=296 dated_numeric=296 pages=3 truncated_at_3_pages=False",
+    "github_repo": "rubocop/rubocop",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/rubocop/rubocop/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2014-03-13",
+        "github_last_published": "2020-10-12",
+        "last_tag": "v0.93.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2021-10-12",
+        "fails": [
+          "no higher major first published on/after 2021-10-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:rubygems",
+    "reason": "rule-not-met",
+    "detail": "github rubygems/rubygems: cutoff 2023-12-14; major 3: last=2026-09-18 last_tag=v3.1.6 higher_major=None higher_first=None fails=last-publish 2026-09-18 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-09-18 (b); releases_seen=300 dated_numeric=153 pages=3 truncated_at_3_pages=True",
+    "github_repo": "rubygems/rubygems",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/rubygems/rubygems/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "3",
+        "github_first_published": "2020-12-10",
+        "github_last_published": "2026-09-18",
+        "last_tag": "v3.1.6",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-09-18",
+        "fails": [
+          "last-publish 2026-09-18 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-09-18 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:rust",
+    "reason": "rule-not-met",
+    "detail": "github rust-lang/rust: cutoff 2023-12-14; major 0: last=2020-09-10 last_tag=0.12.0 higher_major=None higher_first=None fails=no higher major first published on/after 2021-09-10 (b); releases_seen=159 dated_numeric=157 pages=2 truncated_at_3_pages=False",
+    "github_repo": "rust-lang/rust",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/rust-lang/rust/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2020-09-10",
+        "github_last_published": "2020-09-10",
+        "last_tag": "0.12.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2021-09-10",
+        "fails": [
+          "no higher major first published on/after 2021-09-10 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:salvo",
+    "reason": "rule-not-met",
+    "detail": "github salvo-rs/salvo: cutoff 2023-12-14; major 0: last=2026-08-27 last_tag=v0.96.0 higher_major=None higher_first=None fails=last-publish 2026-08-27 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-08-27 (b); releases_seen=112 dated_numeric=109 pages=2 truncated_at_3_pages=False",
+    "github_repo": "salvo-rs/salvo",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/salvo-rs/salvo/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2023-07-19",
+        "github_last_published": "2026-08-27",
+        "last_tag": "v0.96.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-08-27",
+        "fails": [
+          "last-publish 2026-08-27 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-08-27 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "reason": "rule-not-met",
+    "detail": "github webpack/sass-loader: cutoff 2023-12-14; major 10: last=2024-01-04 last_tag=v10.5.2 higher_major=17 higher_first=2026-05-19 fails=last-publish 2024-01-04 after 2023-12-14 cutoff (a/c); major 13: last=2023-12-25 last_tag=v13.3.3 higher_major=17 higher_first=2026-05-19 fails=last-publish 2023-12-25 after 2023-12-14 cutoff (a/c); major 14: last=2024-04-16 last_tag=v14.2.1 higher_major=17 higher_first=2026-05-19 fails=last-publish 2024-04-16 after 2023-12-14 cutoff (a/c); major 15: last=2024-07-23 last_tag=v15.0.0 higher_major=17 higher_first=2026-05-19 fails=last-publish 2024-07-23 after 2023-12-14 cutoff (a/c); major 16: last=2026-05-08 last_tag=v16.0.8 higher_major=None higher_first=None fails=last-publish 2026-05-08 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-05-08 (b); releases_seen=103 dated_numeric=102 pages=2 truncated_at_3_pages=False",
+    "github_repo": "webpack/sass-loader",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/webpack/sass-loader/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "10",
+        "github_first_published": "2020-08-24",
+        "github_last_published": "2024-01-04",
+        "last_tag": "v10.5.2",
+        "higher_major": "17",
+        "higher_major_first_published": "2026-05-19",
+        "higher_major_first_tag": "v17.0.0",
+        "required_higher_first_on_or_after": "2025-01-04",
+        "fails": [
+          "last-publish 2024-01-04 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "13",
+        "github_first_published": "2022-05-18",
+        "github_last_published": "2023-12-25",
+        "last_tag": "v13.3.3",
+        "higher_major": "17",
+        "higher_major_first_published": "2026-05-19",
+        "higher_major_first_tag": "v17.0.0",
+        "required_higher_first_on_or_after": "2024-12-25",
+        "fails": [
+          "last-publish 2023-12-25 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "14",
+        "github_first_published": "2024-01-15",
+        "github_last_published": "2024-04-16",
+        "last_tag": "v14.2.1",
+        "higher_major": "17",
+        "higher_major_first_published": "2026-05-19",
+        "higher_major_first_tag": "v17.0.0",
+        "required_higher_first_on_or_after": "2025-04-16",
+        "fails": [
+          "last-publish 2024-04-16 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "15",
+        "github_first_published": "2024-07-23",
+        "github_last_published": "2024-07-23",
+        "last_tag": "v15.0.0",
+        "higher_major": "17",
+        "higher_major_first_published": "2026-05-19",
+        "higher_major_first_tag": "v17.0.0",
+        "required_higher_first_on_or_after": "2025-07-23",
+        "fails": [
+          "last-publish 2024-07-23 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "16",
+        "github_first_published": "2024-07-26",
+        "github_last_published": "2026-05-08",
+        "last_tag": "v16.0.8",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-05-08",
+        "fails": [
+          "last-publish 2026-05-08 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-05-08 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:schema-utils",
+    "reason": "rule-not-met",
+    "detail": "github webpack/schema-utils: cutoff 2023-12-14; major 3: last=2023-06-14 last_tag=v3.3.0 higher_major=None higher_first=None fails=no higher major first published on/after 2024-06-14 (b); releases_seen=53 dated_numeric=53 pages=1 truncated_at_3_pages=False",
+    "github_repo": "webpack/schema-utils",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/webpack/schema-utils/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "3",
+        "github_first_published": "2020-10-05",
+        "github_last_published": "2023-06-14",
+        "last_tag": "v3.3.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2024-06-14",
+        "fails": [
+          "no higher major first published on/after 2024-06-14 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:schemathesis",
+    "reason": "rule-not-met",
+    "detail": "github schemathesis/schemathesis: cutoff 2023-12-14; major 3: last=2025-04-20 last_tag=v3.39.16 higher_major=None higher_first=None fails=last-publish 2025-04-20 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-04-20 (b); releases_seen=300 dated_numeric=287 pages=3 truncated_at_3_pages=True",
+    "github_repo": "schemathesis/schemathesis",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/schemathesis/schemathesis/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "3",
+        "github_first_published": "2023-02-18",
+        "github_last_published": "2025-04-20",
+        "last_tag": "v3.39.16",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-04-20",
+        "fails": [
+          "last-publish 2025-04-20 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-04-20 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:setuptools-scm",
+    "reason": "rule-not-met",
+    "detail": "github pypa/setuptools-scm: cutoff 2023-12-14; major 8: last=2025-04-23 last_tag=v8.3.1 higher_major=None higher_first=None fails=last-publish 2025-04-23 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-04-23 (b); major 9: last=2025-10-19 last_tag=v9.2.2 higher_major=None higher_first=None fails=last-publish 2025-10-19 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-10-19 (b); releases_seen=107 dated_numeric=65 pages=2 truncated_at_3_pages=False",
+    "github_repo": "pypa/setuptools-scm",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/pypa/setuptools-scm/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "8",
+        "github_first_published": "2023-09-20",
+        "github_last_published": "2025-04-23",
+        "last_tag": "v8.3.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-04-23",
+        "fails": [
+          "last-publish 2025-04-23 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-04-23 (b)"
+        ]
+      },
+      {
+        "major": "9",
+        "github_first_published": "2025-08-04",
+        "github_last_published": "2025-10-19",
+        "last_tag": "v9.2.2",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-10-19",
+        "fails": [
+          "last-publish 2025-10-19 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-10-19 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:sfml",
+    "reason": "rule-not-met",
+    "detail": "github SFML/SFML: cutoff 2023-12-14; major 2: last=2024-11-10 last_tag=2.6.2 higher_major=None higher_first=None fails=last-publish 2024-11-10 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-11-10 (b); releases_seen=11 dated_numeric=9 pages=1 truncated_at_3_pages=False",
+    "github_repo": "SFML/SFML",
+    "package_ecosystem": "source",
+    "package_name": "SFML",
+    "source_url": "https://api.github.com/repos/SFML/SFML/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "2",
+        "github_first_published": "2018-05-07",
+        "github_last_published": "2024-11-10",
+        "last_tag": "2.6.2",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2025-11-10",
+        "fails": [
+          "last-publish 2024-11-10 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-11-10 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:skopeo",
+    "reason": "rule-not-met",
+    "detail": "github containers/skopeo: cutoff 2023-12-14; major 0: last=2020-04-09 last_tag=v0.2.0 higher_major=None higher_first=None fails=no higher major first published on/after 2021-04-09 (b); releases_seen=96 dated_numeric=96 pages=1 truncated_at_3_pages=False",
+    "github_repo": "containers/skopeo",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/containers/skopeo/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2016-03-08",
+        "github_last_published": "2020-04-09",
+        "last_tag": "v0.2.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2021-04-09",
+        "fails": [
+          "no higher major first published on/after 2021-04-09 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:skyvern",
+    "reason": "rule-not-met",
+    "detail": "github Skyvern-AI/skyvern: cutoff 2023-12-14; major 0: last=2025-11-14 last_tag=v0.2.23 higher_major=None higher_first=None fails=last-publish 2025-11-14 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-11-14 (b); releases_seen=162 dated_numeric=162 pages=2 truncated_at_3_pages=False",
+    "github_repo": "Skyvern-AI/skyvern",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/Skyvern-AI/skyvern/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2024-03-17",
+        "github_last_published": "2025-11-14",
+        "last_tag": "v0.2.23",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-11-14",
+        "fails": [
+          "last-publish 2025-11-14 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-11-14 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:soketi",
+    "reason": "rule-not-met",
+    "detail": "github soketi/soketi: cutoff 2023-12-14; major 0: last=2022-05-18 last_tag=0.34.1 higher_major=None higher_first=None fails=no higher major first published on/after 2023-05-18 (b); releases_seen=77 dated_numeric=77 pages=1 truncated_at_3_pages=False",
+    "github_repo": "soketi/soketi",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/soketi/soketi/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2021-06-21",
+        "github_last_published": "2022-05-18",
+        "last_tag": "0.34.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2023-05-18",
+        "fails": [
+          "no higher major first published on/after 2023-05-18 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:solidstart",
+    "reason": "rule-not-met",
+    "detail": "github solidjs/solid-start: cutoff 2023-12-14; major 0: last=2024-03-08 last_tag=v0.7.0 higher_major=None higher_first=None fails=last-publish 2024-03-08 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-03-08 (b); releases_seen=66 dated_numeric=6 pages=1 truncated_at_3_pages=False",
+    "github_repo": "solidjs/solid-start",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/solidjs/solid-start/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2023-08-08",
+        "github_last_published": "2024-03-08",
+        "last_tag": "v0.7.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2025-03-08",
+        "fails": [
+          "last-publish 2024-03-08 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-03-08 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:spack",
+    "reason": "rule-not-met",
+    "detail": "github spack/spack: cutoff 2023-12-14; major 0: last=2025-02-21 last_tag=v0.22.5 higher_major=None higher_first=None fails=last-publish 2025-02-21 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-02-21 (b); releases_seen=63 dated_numeric=59 pages=1 truncated_at_3_pages=False",
+    "github_repo": "spack/spack",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/spack/spack/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2015-02-24",
+        "github_last_published": "2025-02-21",
+        "last_tag": "v0.22.5",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-02-21",
+        "fails": [
+          "last-publish 2025-02-21 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-02-21 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:sphinx",
+    "reason": "rule-not-met",
+    "detail": "github sphinx-doc/sphinx: cutoff 2023-12-14; major 7: last=2024-07-20 last_tag=v7.4.7 higher_major=9 higher_first=2025-11-30 fails=last-publish 2024-07-20 after 2023-12-14 cutoff (a/c); major 8: last=2025-03-02 last_tag=v8.2.3 higher_major=None higher_first=None fails=last-publish 2025-03-02 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-03-02 (b); releases_seen=81 dated_numeric=68 pages=1 truncated_at_3_pages=False",
+    "github_repo": "sphinx-doc/sphinx",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/sphinx-doc/sphinx/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "7",
+        "github_first_published": "2023-04-29",
+        "github_last_published": "2024-07-20",
+        "last_tag": "v7.4.7",
+        "higher_major": "9",
+        "higher_major_first_published": "2025-11-30",
+        "higher_major_first_tag": "v9.0.0",
+        "required_higher_first_on_or_after": "2025-07-20",
+        "fails": [
+          "last-publish 2024-07-20 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "8",
+        "github_first_published": "2024-07-29",
+        "github_last_published": "2025-03-02",
+        "last_tag": "v8.2.3",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-03-02",
+        "fails": [
+          "last-publish 2025-03-02 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-03-02 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:spring-ai",
+    "reason": "rule-not-met",
+    "detail": "github spring-projects/spring-ai: cutoff 2023-12-14; major 1: last=2026-06-12 last_tag=v1.1.8 higher_major=None higher_first=None fails=last-publish 2026-06-12 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-06-12 (b); releases_seen=41 dated_numeric=23 pages=1 truncated_at_3_pages=False",
+    "github_repo": "spring-projects/spring-ai",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/spring-projects/spring-ai/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "1",
+        "github_first_published": "2025-08-08",
+        "github_last_published": "2026-06-12",
+        "last_tag": "v1.1.8",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-06-12",
+        "fails": [
+          "last-publish 2026-06-12 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-06-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:sqlectron",
+    "reason": "rule-not-met",
+    "detail": "github sqlectron/sqlectron-gui: cutoff 2023-12-14; major 0: last=2015-11-12 last_tag=v0.1.1 higher_major=None higher_first=None fails=no higher major first published on/after 2016-11-12 (b); releases_seen=55 dated_numeric=52 pages=1 truncated_at_3_pages=False",
+    "github_repo": "sqlectron/sqlectron-gui",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/sqlectron/sqlectron-gui/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2015-11-10",
+        "github_last_published": "2015-11-12",
+        "last_tag": "v0.1.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2016-11-12",
+        "fails": [
+          "no higher major first published on/after 2016-11-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:sst",
+    "reason": "rule-not-met",
+    "detail": "github sst/sst: cutoff 2023-12-14; major 3: last=2026-02-23 last_tag=v3.19.3 higher_major=None higher_first=None fails=last-publish 2026-02-23 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-02-23 (b); releases_seen=300 dated_numeric=300 pages=3 truncated_at_3_pages=True",
+    "github_repo": "sst/sst",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/sst/sst/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "3",
+        "github_first_published": "2025-02-10",
+        "github_last_published": "2026-02-23",
+        "last_tag": "v3.19.3",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-02-23",
+        "fails": [
+          "last-publish 2026-02-23 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-02-23 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:standard-version",
+    "reason": "rule-not-met",
+    "detail": "github conventional-changelog/standard-version: cutoff 2023-12-14; major 8: last=2020-07-14 last_tag=v8.0.2 higher_major=None higher_first=None fails=no higher major first published on/after 2021-07-14 (b); releases_seen=12 dated_numeric=12 pages=1 truncated_at_3_pages=False",
+    "github_repo": "conventional-changelog/standard-version",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/conventional-changelog/standard-version/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "8",
+        "github_first_published": "2020-05-06",
+        "github_last_published": "2020-07-14",
+        "last_tag": "v8.0.2",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2021-07-14",
+        "fails": [
+          "no higher major first published on/after 2021-07-14 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:starlette",
+    "reason": "rule-not-met",
+    "detail": "github Kludex/starlette: cutoff 2023-12-14; major 0: last=2026-01-18 last_tag=0.52.1 higher_major=None higher_first=None fails=last-publish 2026-01-18 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-01-18 (b); releases_seen=103 dated_numeric=100 pages=2 truncated_at_3_pages=False",
+    "github_repo": "Kludex/starlette",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/Kludex/starlette/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2020-04-30",
+        "github_last_published": "2026-01-18",
+        "last_tag": "0.52.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-01-18",
+        "fails": [
+          "last-publish 2026-01-18 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-01-18 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:starship",
+    "reason": "rule-not-met",
+    "detail": "github starship/starship: cutoff 2023-12-14; major 0: last=2021-09-21 last_tag=v0.58.0 higher_major=None higher_first=None fails=no higher major first published on/after 2022-09-21 (b); releases_seen=143 dated_numeric=143 pages=2 truncated_at_3_pages=False",
+    "github_repo": "starship/starship",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/starship/starship/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2019-07-15",
+        "github_last_published": "2021-09-21",
+        "last_tag": "v0.58.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2022-09-21",
+        "fails": [
+          "no higher major first published on/after 2022-09-21 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:statamic",
+    "reason": "rule-not-met",
+    "detail": "github statamic/cms: cutoff 2023-12-14; major 3: last=2024-01-25 last_tag=v3.4.17 higher_major=6 higher_first=2026-01-28 fails=last-publish 2024-01-25 after 2023-12-14 cutoff (a/c); releases_seen=300 dated_numeric=263 pages=3 truncated_at_3_pages=True",
+    "github_repo": "statamic/cms",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/statamic/cms/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "3",
+        "github_first_published": "2023-10-24",
+        "github_last_published": "2024-01-25",
+        "last_tag": "v3.4.17",
+        "higher_major": "6",
+        "higher_major_first_published": "2026-01-28",
+        "higher_major_first_tag": "v6.0.0",
+        "required_higher_first_on_or_after": "2025-01-25",
+        "fails": [
+          "last-publish 2024-01-25 after 2023-12-14 cutoff (a/c)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:storm",
+    "reason": "rule-not-met",
+    "detail": "github apache/storm: cutoff 2023-12-14; major 2: last=2026-07-22 last_tag=v2.8.9 higher_major=None higher_first=None fails=last-publish 2026-07-22 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-07-22 (b); releases_seen=15 dated_numeric=15 pages=1 truncated_at_3_pages=False",
+    "github_repo": "apache/storm",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/apache/storm/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "2",
+        "github_first_published": "2025-01-09",
+        "github_last_published": "2026-07-22",
+        "last_tag": "v2.8.9",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-07-22",
+        "fails": [
+          "last-publish 2026-07-22 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-07-22 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:storybook",
+    "reason": "rule-not-met",
+    "detail": "github storybookjs/storybook: cutoff 2023-12-14; major 7: last=2026-03-06 last_tag=v7.6.24 higher_major=None higher_first=None fails=last-publish 2026-03-06 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-03-06 (b); major 8: last=2026-10-12 last_tag=v8.6.19 higher_major=None higher_first=None fails=last-publish 2026-10-12 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-10-12 (b); major 9: last=2026-10-12 last_tag=v9.1.21 higher_major=None higher_first=None fails=last-publish 2026-10-12 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-10-12 (b); major 10: last=2026-12-01 last_tag=v10.6.10 higher_major=None higher_first=None fails=last-publish 2026-12-01 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-12-01 (b); releases_seen=300 dated_numeric=123 pages=3 truncated_at_3_pages=True",
+    "github_repo": "storybookjs/storybook",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/storybookjs/storybook/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "7",
+        "github_first_published": "2025-12-17",
+        "github_last_published": "2026-03-06",
+        "last_tag": "v7.6.24",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-03-06",
+        "fails": [
+          "last-publish 2026-03-06 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-03-06 (b)"
+        ]
+      },
+      {
+        "major": "8",
+        "github_first_published": "2025-12-17",
+        "github_last_published": "2026-10-12",
+        "last_tag": "v8.6.19",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-10-12",
+        "fails": [
+          "last-publish 2026-10-12 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-10-12 (b)"
+        ]
+      },
+      {
+        "major": "9",
+        "github_first_published": "2025-06-10",
+        "github_last_published": "2026-10-12",
+        "last_tag": "v9.1.21",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-10-12",
+        "fails": [
+          "last-publish 2026-10-12 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-10-12 (b)"
+        ]
+      },
+      {
+        "major": "10",
+        "github_first_published": "2025-10-28",
+        "github_last_published": "2026-12-01",
+        "last_tag": "v10.6.10",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-12-01",
+        "fails": [
+          "last-publish 2026-12-01 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-12-01 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:strands-agents",
+    "reason": "rule-not-met",
+    "detail": "github strands-agents/sdk-python: cutoff 2023-12-14; major 0: last=None last_tag=None higher_major=None higher_first=None fails=major-not-in-releases; releases_seen=168 dated_numeric=0 pages=2 truncated_at_3_pages=False",
+    "github_repo": "strands-agents/sdk-python",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/strands-agents/sdk-python/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": null,
+        "github_last_published": null,
+        "last_tag": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-releases"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:strongswan",
+    "reason": "rule-not-met",
+    "detail": "github strongswan/strongswan: cutoff 2023-12-14; major 5: last=2024-03-19 last_tag=5.9.14 higher_major=None higher_first=None fails=last-publish 2024-03-19 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-03-19 (b); releases_seen=22 dated_numeric=22 pages=1 truncated_at_3_pages=False",
+    "github_repo": "strongswan/strongswan",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/strongswan/strongswan/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "5",
+        "github_first_published": "2021-07-06",
+        "github_last_published": "2024-03-19",
+        "last_tag": "5.9.14",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2025-03-19",
+        "fails": [
+          "last-publish 2024-03-19 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-03-19 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:stylelint-config-standard",
+    "reason": "rule-not-met",
+    "detail": "github stylelint/stylelint-config-standard: cutoff 2023-12-14; major 36: last=2024-06-21 last_tag=36.0.1 higher_major=39 higher_first=2025-07-29 fails=last-publish 2024-06-21 after 2023-12-14 cutoff (a/c); major 37: last=2025-01-12 last_tag=37.0.0 higher_major=40 higher_first=2026-01-15 fails=last-publish 2025-01-12 after 2023-12-14 cutoff (a/c); major 38: last=2025-04-06 last_tag=38.0.0 higher_major=41 higher_first=2026-11-03 fails=last-publish 2025-04-06 after 2023-12-14 cutoff (a/c); major 39: last=2025-10-06 last_tag=39.0.1 higher_major=41 higher_first=2026-11-03 fails=last-publish 2025-10-06 after 2023-12-14 cutoff (a/c); major 40: last=2026-01-15 last_tag=40.0.0 higher_major=None higher_first=None fails=last-publish 2026-01-15 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-01-15 (b); releases_seen=55 dated_numeric=54 pages=1 truncated_at_3_pages=False",
+    "github_repo": "stylelint/stylelint-config-standard",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/stylelint/stylelint-config-standard/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "36",
+        "github_first_published": "2023-12-25",
+        "github_last_published": "2024-06-21",
+        "last_tag": "36.0.1",
+        "higher_major": "39",
+        "higher_major_first_published": "2025-07-29",
+        "higher_major_first_tag": "39.0.0",
+        "required_higher_first_on_or_after": "2025-06-21",
+        "fails": [
+          "last-publish 2024-06-21 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "37",
+        "github_first_published": "2025-01-12",
+        "github_last_published": "2025-01-12",
+        "last_tag": "37.0.0",
+        "higher_major": "40",
+        "higher_major_first_published": "2026-01-15",
+        "higher_major_first_tag": "40.0.0",
+        "required_higher_first_on_or_after": "2026-01-12",
+        "fails": [
+          "last-publish 2025-01-12 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "38",
+        "github_first_published": "2025-04-06",
+        "github_last_published": "2025-04-06",
+        "last_tag": "38.0.0",
+        "higher_major": "41",
+        "higher_major_first_published": "2026-11-03",
+        "higher_major_first_tag": "41.0.0",
+        "required_higher_first_on_or_after": "2026-04-06",
+        "fails": [
+          "last-publish 2025-04-06 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "39",
+        "github_first_published": "2025-07-29",
+        "github_last_published": "2025-10-06",
+        "last_tag": "39.0.1",
+        "higher_major": "41",
+        "higher_major_first_published": "2026-11-03",
+        "higher_major_first_tag": "41.0.0",
+        "required_higher_first_on_or_after": "2026-10-06",
+        "fails": [
+          "last-publish 2025-10-06 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "40",
+        "github_first_published": "2026-01-15",
+        "github_last_published": "2026-01-15",
+        "last_tag": "40.0.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-01-15",
+        "fails": [
+          "last-publish 2026-01-15 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-01-15 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:surrealdb",
+    "reason": "rule-not-met",
+    "detail": "github surrealdb/surrealdb: cutoff 2023-12-14; major 1: last=2024-11-12 last_tag=v1.5.6 higher_major=3 higher_first=2026-02-17 fails=last-publish 2024-11-12 after 2023-12-14 cutoff (a/c); major 2: last=2026-09-28 last_tag=v2.7.0 higher_major=None higher_first=None fails=last-publish 2026-09-28 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-09-28 (b); major 3: last=2026-10-29 last_tag=v3.3.5 higher_major=None higher_first=None fails=last-publish 2026-10-29 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-10-29 (b); releases_seen=161 dated_numeric=94 pages=2 truncated_at_3_pages=False",
+    "github_repo": "surrealdb/surrealdb",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/surrealdb/surrealdb/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "1",
+        "github_first_published": "2023-09-13",
+        "github_last_published": "2024-11-12",
+        "last_tag": "v1.5.6",
+        "higher_major": "3",
+        "higher_major_first_published": "2026-02-17",
+        "higher_major_first_tag": "v3.0.0",
+        "required_higher_first_on_or_after": "2025-11-12",
+        "fails": [
+          "last-publish 2024-11-12 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "2",
+        "github_first_published": "2024-09-17",
+        "github_last_published": "2026-09-28",
+        "last_tag": "v2.7.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-09-28",
+        "fails": [
+          "last-publish 2026-09-28 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-09-28 (b)"
+        ]
+      },
+      {
+        "major": "3",
+        "github_first_published": "2026-02-17",
+        "github_last_published": "2026-10-29",
+        "last_tag": "v3.3.5",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-10-29",
+        "fails": [
+          "last-publish 2026-10-29 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-10-29 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:syncpack",
+    "reason": "rule-not-met",
+    "detail": "github JamieMason/syncpack: cutoff 2023-12-14; major 12: last=2024-07-24 last_tag=12.4.0 higher_major=14 higher_first=2026-02-16 fails=last-publish 2024-07-24 after 2023-12-14 cutoff (a/c); major 13: last=2025-04-27 last_tag=13.0.4 higher_major=15 higher_first=2026-05-04 fails=last-publish 2025-04-27 after 2023-12-14 cutoff (a/c); major 14: last=2026-04-26 last_tag=14.3.1 higher_major=None higher_first=None fails=last-publish 2026-04-26 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-04-26 (b); releases_seen=147 dated_numeric=103 pages=2 truncated_at_3_pages=False",
+    "github_repo": "JamieMason/syncpack",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/JamieMason/syncpack/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "12",
+        "github_first_published": "2023-12-24",
+        "github_last_published": "2024-07-24",
+        "last_tag": "12.4.0",
+        "higher_major": "14",
+        "higher_major_first_published": "2026-02-16",
+        "higher_major_first_tag": "14.0.0",
+        "required_higher_first_on_or_after": "2025-07-24",
+        "fails": [
+          "last-publish 2024-07-24 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "13",
+        "github_first_published": "2024-08-25",
+        "github_last_published": "2025-04-27",
+        "last_tag": "13.0.4",
+        "higher_major": "15",
+        "higher_major_first_published": "2026-05-04",
+        "higher_major_first_tag": "15.0.0",
+        "required_higher_first_on_or_after": "2026-04-27",
+        "fails": [
+          "last-publish 2025-04-27 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "14",
+        "github_first_published": "2026-02-16",
+        "github_last_published": "2026-04-26",
+        "last_tag": "14.3.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-04-26",
+        "fails": [
+          "last-publish 2026-04-26 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-04-26 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:talos",
+    "reason": "rule-not-met",
+    "detail": "github siderolabs/talos: cutoff 2023-12-14; major 0: last=2022-03-03 last_tag=v0.14.3 higher_major=None higher_first=None fails=no higher major first published on/after 2023-03-03 (b); releases_seen=300 dated_numeric=162 pages=3 truncated_at_3_pages=True",
+    "github_repo": "siderolabs/talos",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/siderolabs/talos/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2020-11-16",
+        "github_last_published": "2022-03-03",
+        "last_tag": "v0.14.3",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2023-03-03",
+        "fails": [
+          "no higher major first published on/after 2023-03-03 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tarantool",
+    "reason": "rule-not-met",
+    "detail": "github tarantool/tarantool: cutoff 2023-12-14; major 1: last=2023-02-20 last_tag=1.10.15 higher_major=None higher_first=None fails=no higher major first published on/after 2024-02-20 (b); releases_seen=119 dated_numeric=110 pages=2 truncated_at_3_pages=False",
+    "github_repo": "tarantool/tarantool",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/tarantool/tarantool/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "1",
+        "github_first_published": "2015-04-26",
+        "github_last_published": "2023-02-20",
+        "last_tag": "1.10.15",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2024-02-20",
+        "fails": [
+          "no higher major first published on/after 2024-02-20 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tekton",
+    "reason": "rule-not-met",
+    "detail": "github tektoncd/pipeline: cutoff 2023-12-14; major 0: last=2025-04-29 last_tag=v0.59.6 higher_major=None higher_first=None fails=last-publish 2025-04-29 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-04-29 (b); releases_seen=282 dated_numeric=278 pages=3 truncated_at_3_pages=False",
+    "github_repo": "tektoncd/pipeline",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/tektoncd/pipeline/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2019-02-20",
+        "github_last_published": "2025-04-29",
+        "last_tag": "v0.59.6",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-04-29",
+        "fails": [
+          "last-publish 2025-04-29 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-04-29 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:temporal",
+    "reason": "rule-not-met",
+    "detail": "github temporalio/temporal: cutoff 2023-12-14; major 0: last=2020-09-22 last_tag=v0.31.0 higher_major=None higher_first=None fails=no higher major first published on/after 2021-09-22 (b); releases_seen=183 dated_numeric=181 pages=2 truncated_at_3_pages=False",
+    "github_repo": "temporalio/temporal",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/temporalio/temporal/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2020-02-05",
+        "github_last_published": "2020-09-22",
+        "last_tag": "v0.31.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2021-09-22",
+        "fails": [
+          "no higher major first published on/after 2021-09-22 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:terragrunt",
+    "reason": "rule-not-met",
+    "detail": "github gruntwork-io/terragrunt: cutoff 2023-12-14; major 0: last=2026-03-26 last_tag=v0.99.5 higher_major=None higher_first=None fails=last-publish 2026-03-26 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-03-26 (b); releases_seen=300 dated_numeric=215 pages=3 truncated_at_3_pages=True",
+    "github_repo": "gruntwork-io/terragrunt",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/gruntwork-io/terragrunt/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2024-11-15",
+        "github_last_published": "2026-03-26",
+        "last_tag": "v0.99.5",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-03-26",
+        "fails": [
+          "last-publish 2026-03-26 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-03-26 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:terser-webpack-plugin",
+    "reason": "rule-not-met",
+    "detail": "github webpack/minimizer-webpack-plugin: cutoff 2023-12-14; major 1: last=2024-07-23 last_tag=v1.4.6 higher_major=None higher_first=None fails=last-publish 2024-07-23 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-07-23 (b); major 2: last=2020-08-12 last_tag=v2.3.8 higher_major=None higher_first=None fails=no higher major first published on/after 2021-08-12 (b); major 3: last=2020-08-03 last_tag=v3.1.0 higher_major=None higher_first=None fails=no higher major first published on/after 2021-08-03 (b); major 4: last=2020-10-07 last_tag=v4.2.3 higher_major=None higher_first=None fails=no higher major first published on/after 2021-10-07 (b); releases_seen=89 dated_numeric=89 pages=1 truncated_at_3_pages=False",
+    "github_repo": "webpack/minimizer-webpack-plugin",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/webpack/minimizer-webpack-plugin/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "1",
+        "github_first_published": "2018-08-02",
+        "github_last_published": "2024-07-23",
+        "last_tag": "v1.4.6",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2025-07-23",
+        "fails": [
+          "last-publish 2024-07-23 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-07-23 (b)"
+        ]
+      },
+      {
+        "major": "2",
+        "github_first_published": "2019-09-05",
+        "github_last_published": "2020-08-12",
+        "last_tag": "v2.3.8",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2021-08-12",
+        "fails": [
+          "no higher major first published on/after 2021-08-12 (b)"
+        ]
+      },
+      {
+        "major": "3",
+        "github_first_published": "2020-05-01",
+        "github_last_published": "2020-08-03",
+        "last_tag": "v3.1.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2021-08-03",
+        "fails": [
+          "no higher major first published on/after 2021-08-03 (b)"
+        ]
+      },
+      {
+        "major": "4",
+        "github_first_published": "2020-08-04",
+        "github_last_published": "2020-10-07",
+        "last_tag": "v4.2.3",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2021-10-07",
+        "fails": [
+          "no higher major first published on/after 2021-10-07 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:testcontainers",
+    "reason": "rule-not-met",
+    "detail": "github testcontainers/testcontainers-node: cutoff 2023-12-14; major 10: last=2025-05-23 last_tag=v10.28.0 higher_major=None higher_first=None fails=last-publish 2025-05-23 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-05-23 (b); major 11: last=2026-04-08 last_tag=v11.14.0 higher_major=None higher_first=None fails=last-publish 2026-04-08 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-04-08 (b); releases_seen=227 dated_numeric=227 pages=3 truncated_at_3_pages=False",
+    "github_repo": "testcontainers/testcontainers-node",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "10",
+        "github_first_published": "2023-08-03",
+        "github_last_published": "2025-05-23",
+        "last_tag": "v10.28.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-05-23",
+        "fails": [
+          "last-publish 2025-05-23 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-05-23 (b)"
+        ]
+      },
+      {
+        "major": "11",
+        "github_first_published": "2025-05-26",
+        "github_last_published": "2026-04-08",
+        "last_tag": "v11.14.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-04-08",
+        "fails": [
+          "last-publish 2026-04-08 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-04-08 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:textual",
+    "reason": "rule-not-met",
+    "detail": "github Textualize/textual: cutoff 2023-12-14; major 0: last=2024-12-05 last_tag=v0.89.1 higher_major=7 higher_first=2026-01-03 fails=last-publish 2024-12-05 after 2023-12-14 cutoff (a/c); major 1: last=2024-12-12 last_tag=v1.0.0 higher_major=7 higher_first=2026-01-03 fails=last-publish 2024-12-12 after 2023-12-14 cutoff (a/c); major 2: last=2025-02-26 last_tag=v2.1.2 higher_major=None higher_first=None fails=last-publish 2025-02-26 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-02-26 (b); major 3: last=2025-07-09 last_tag=v3.7.1 higher_major=None higher_first=None fails=last-publish 2025-07-09 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-07-09 (b); major 4: last=2025-07-12 last_tag=v4.0.0 higher_major=None higher_first=None fails=last-publish 2025-07-12 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-",
+    "github_repo": "Textualize/textual",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/Textualize/textual/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2021-06-24",
+        "github_last_published": "2024-12-05",
+        "last_tag": "v0.89.1",
+        "higher_major": "7",
+        "higher_major_first_published": "2026-01-03",
+        "higher_major_first_tag": "v7.0.0",
+        "required_higher_first_on_or_after": "2025-12-05",
+        "fails": [
+          "last-publish 2024-12-05 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "1",
+        "github_first_published": "2024-12-12",
+        "github_last_published": "2024-12-12",
+        "last_tag": "v1.0.0",
+        "higher_major": "7",
+        "higher_major_first_published": "2026-01-03",
+        "higher_major_first_tag": "v7.0.0",
+        "required_higher_first_on_or_after": "2025-12-12",
+        "fails": [
+          "last-publish 2024-12-12 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "2",
+        "github_first_published": "2025-02-16",
+        "github_last_published": "2025-02-26",
+        "last_tag": "v2.1.2",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-02-26",
+        "fails": [
+          "last-publish 2025-02-26 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-02-26 (b)"
+        ]
+      },
+      {
+        "major": "3",
+        "github_first_published": "2025-03-27",
+        "github_last_published": "2025-07-09",
+        "last_tag": "v3.7.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-07-09",
+        "fails": [
+          "last-publish 2025-07-09 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-07-09 (b)"
+        ]
+      },
+      {
+        "major": "4",
+        "github_first_published": "2025-07-12",
+        "github_last_published": "2025-07-12",
+        "last_tag": "v4.0.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-07-12",
+        "fails": [
+          "last-publish 2025-07-12 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-07-12 (b)"
+        ]
+      },
+      {
+        "major": "5",
+        "github_first_published": "2025-07-25",
+        "github_last_published": "2025-08-07",
+        "last_tag": "v5.3.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-08-07",
+        "fails": [
+          "last-publish 2025-08-07 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-08-07 (b)"
+        ]
+      },
+      {
+        "major": "6",
+        "github_first_published": "2025-08-31",
+        "github_last_published": "2026-01-02",
+        "last_tag": "v6.12.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-01-02",
+        "fails": [
+          "last-publish 2026-01-02 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-01-02 (b)"
+        ]
+      },
+      {
+        "major": "7",
+        "github_first_published": "2026-01-03",
+        "github_last_published": "2026-01-30",
+        "last_tag": "v7.5.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-01-30",
+        "fails": [
+          "last-publish 2026-01-30 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-01-30 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tfx",
+    "reason": "rule-not-met",
+    "detail": "github tensorflow/tfx: cutoff 2023-12-14; major 0: last=2021-07-09 last_tag=v0.30.2 higher_major=None higher_first=None fails=no higher major first published on/after 2022-07-09 (b); releases_seen=101 dated_numeric=62 pages=2 truncated_at_3_pages=False",
+    "github_repo": "tensorflow/tfx",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/tensorflow/tfx/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2019-05-15",
+        "github_last_published": "2021-07-09",
+        "last_tag": "v0.30.2",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2022-07-09",
+        "fails": [
+          "no higher major first published on/after 2022-07-09 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:theia",
+    "reason": "rule-not-met",
+    "detail": "github eclipse-theia/theia: cutoff 2023-12-14; major 0: last=2020-05-19 last_tag=v0.16.1 higher_major=None higher_first=None fails=no higher major first published on/after 2021-05-19 (b); releases_seen=147 dated_numeric=143 pages=2 truncated_at_3_pages=False",
+    "github_repo": "eclipse-theia/theia",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/eclipse-theia/theia/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2020-05-19",
+        "github_last_published": "2020-05-19",
+        "last_tag": "v0.16.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2021-05-19",
+        "fails": [
+          "no higher major first published on/after 2021-05-19 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tilix",
+    "reason": "rule-not-met",
+    "detail": "github gnunn1/tilix: cutoff 2023-12-14; major 0: last=2016-05-19 last_tag=0.60.2 higher_major=None higher_first=None fails=no higher major first published on/after 2017-05-19 (b); releases_seen=72 dated_numeric=63 pages=1 truncated_at_3_pages=False",
+    "github_repo": "gnunn1/tilix",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/gnunn1/tilix/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2015-12-31",
+        "github_last_published": "2016-05-19",
+        "last_tag": "0.60.2",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2017-05-19",
+        "fails": [
+          "no higher major first published on/after 2017-05-19 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tornado",
+    "reason": "rule-not-met",
+    "detail": "github tornadoweb/tornado: cutoff 2023-12-14; major 4: last=None last_tag=None higher_major=None higher_first=None fails=major-not-in-releases; major 5: last=None last_tag=None higher_major=None higher_first=None fails=major-not-in-releases; releases_seen=0 dated_numeric=0 pages=1 truncated_at_3_pages=False",
+    "github_repo": "tornadoweb/tornado",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/tornadoweb/tornado/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "4",
+        "github_first_published": null,
+        "github_last_published": null,
+        "last_tag": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-releases"
+        ]
+      },
+      {
+        "major": "5",
+        "github_first_published": null,
+        "github_last_published": null,
+        "last_tag": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-releases"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:toxiproxy",
+    "reason": "rule-not-met",
+    "detail": "github Shopify/toxiproxy: cutoff 2023-12-14; major 1: last=2015-07-24 last_tag=v1.2.1 higher_major=None higher_first=None fails=no higher major first published on/after 2016-07-24 (b); releases_seen=33 dated_numeric=28 pages=1 truncated_at_3_pages=False",
+    "github_repo": "Shopify/toxiproxy",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/Shopify/toxiproxy/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "1",
+        "github_first_published": "2015-01-07",
+        "github_last_published": "2015-07-24",
+        "last_tag": "v1.2.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2016-07-24",
+        "fails": [
+          "no higher major first published on/after 2016-07-24 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:traceroot",
+    "reason": "rule-not-met",
+    "detail": "github traceroot-ai/traceroot: cutoff 2023-12-14; major 0: last=2026-09-16 last_tag=v0.7.7 higher_major=None higher_first=None fails=last-publish 2026-09-16 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-09-16 (b); releases_seen=62 dated_numeric=62 pages=1 truncated_at_3_pages=False",
+    "github_repo": "traceroot-ai/traceroot",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/traceroot-ai/traceroot/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2025-08-08",
+        "github_last_published": "2026-09-16",
+        "last_tag": "v0.7.7",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-09-16",
+        "fails": [
+          "last-publish 2026-09-16 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-09-16 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:trino",
+    "reason": "rule-not-met",
+    "detail": "github trinodb/trino: cutoff 2023-12-14; major 477: last=2025-09-25 last_tag=477 higher_major=484 higher_first=2026-10-16 fails=last-publish 2025-09-25 after 2023-12-14 cutoff (a/c); major 478: last=2025-10-29 last_tag=478 higher_major=None higher_first=None fails=last-publish 2025-10-29 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-10-29 (b); major 479: last=2025-12-15 last_tag=479 higher_major=None higher_first=None fails=last-publish 2025-12-15 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-12-15 (b); major 480: last=2026-03-24 last_tag=480 higher_major=None higher_first=None fails=last-publish 2026-03-24 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-03-24 (b); major 481: last=2026-05-12 last_tag=481 higher_major=None higher_first=None fails=last-publish 2026-05-12 after 2023-12-14 cutoff (a/c),no",
+    "github_repo": "trinodb/trino",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/trinodb/trino/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "477",
+        "github_first_published": "2025-09-25",
+        "github_last_published": "2025-09-25",
+        "last_tag": "477",
+        "higher_major": "484",
+        "higher_major_first_published": "2026-10-16",
+        "higher_major_first_tag": "484",
+        "required_higher_first_on_or_after": "2026-09-25",
+        "fails": [
+          "last-publish 2025-09-25 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "478",
+        "github_first_published": "2025-10-29",
+        "github_last_published": "2025-10-29",
+        "last_tag": "478",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-10-29",
+        "fails": [
+          "last-publish 2025-10-29 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-10-29 (b)"
+        ]
+      },
+      {
+        "major": "479",
+        "github_first_published": "2025-12-15",
+        "github_last_published": "2025-12-15",
+        "last_tag": "479",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-12-15",
+        "fails": [
+          "last-publish 2025-12-15 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-12-15 (b)"
+        ]
+      },
+      {
+        "major": "480",
+        "github_first_published": "2026-03-24",
+        "github_last_published": "2026-03-24",
+        "last_tag": "480",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-03-24",
+        "fails": [
+          "last-publish 2026-03-24 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-03-24 (b)"
+        ]
+      },
+      {
+        "major": "481",
+        "github_first_published": "2026-05-12",
+        "github_last_published": "2026-05-12",
+        "last_tag": "481",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-05-12",
+        "fails": [
+          "last-publish 2026-05-12 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-05-12 (b)"
+        ]
+      },
+      {
+        "major": "482",
+        "github_first_published": "2026-06-25",
+        "github_last_published": "2026-06-25",
+        "last_tag": "482",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-06-25",
+        "fails": [
+          "last-publish 2026-06-25 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-06-25 (b)"
+        ]
+      },
+      {
+        "major": "483",
+        "github_first_published": "2026-07-18",
+        "github_last_published": "2026-07-18",
+        "last_tag": "483",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-07-18",
+        "fails": [
+          "last-publish 2026-07-18 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-07-18 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tsed",
+    "reason": "rule-not-met",
+    "detail": "github tsedio/tsed: cutoff 2023-12-14; major 6: last=2024-12-10 last_tag=v6.133.2 higher_major=None higher_first=None fails=last-publish 2024-12-10 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-12-10 (b); major 7: last=2025-12-02 last_tag=v7.87.9 higher_major=None higher_first=None fails=last-publish 2025-12-02 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-12-02 (b); releases_seen=300 dated_numeric=237 pages=3 truncated_at_3_pages=True",
+    "github_repo": "tsedio/tsed",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/tsedio/tsed/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "6",
+        "github_first_published": "2024-12-10",
+        "github_last_published": "2024-12-10",
+        "last_tag": "v6.133.2",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2025-12-10",
+        "fails": [
+          "last-publish 2024-12-10 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-12-10 (b)"
+        ]
+      },
+      {
+        "major": "7",
+        "github_first_published": "2024-07-21",
+        "github_last_published": "2025-12-02",
+        "last_tag": "v7.87.9",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-12-02",
+        "fails": [
+          "last-publish 2025-12-02 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-12-02 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tsup",
+    "reason": "rule-not-met",
+    "detail": "github egoist/tsup: cutoff 2023-12-14; major 8: last=2025-11-12 last_tag=v8.5.1 higher_major=None higher_first=None fails=last-publish 2025-11-12 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-11-12 (b); releases_seen=207 dated_numeric=207 pages=3 truncated_at_3_pages=False",
+    "github_repo": "egoist/tsup",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/egoist/tsup/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "8",
+        "github_first_published": "2023-11-19",
+        "github_last_published": "2025-11-12",
+        "last_tag": "v8.5.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-11-12",
+        "fails": [
+          "last-publish 2025-11-12 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-11-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tsx",
+    "reason": "rule-not-met",
+    "detail": "github privatenumber/tsx: cutoff 2023-12-14; major 3: last=2023-10-17 last_tag=v3.14.0 higher_major=None higher_first=None fails=no higher major first published on/after 2024-10-17 (b); releases_seen=142 dated_numeric=142 pages=2 truncated_at_3_pages=False",
+    "github_repo": "privatenumber/tsx",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/privatenumber/tsx/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "3",
+        "github_first_published": "2022-05-17",
+        "github_last_published": "2023-10-17",
+        "last_tag": "v3.14.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2024-10-17",
+        "fails": [
+          "no higher major first published on/after 2024-10-17 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:twisted",
+    "reason": "rule-not-met",
+    "detail": "github twisted/twisted: cutoff 2023-12-14; major 24: last=None last_tag=None higher_major=None higher_first=None fails=major-not-in-releases; major 25: last=None last_tag=None higher_major=None higher_first=None fails=major-not-in-releases; releases_seen=45 dated_numeric=0 pages=1 truncated_at_3_pages=False",
+    "github_repo": "twisted/twisted",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/twisted/twisted/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "24",
+        "github_first_published": null,
+        "github_last_published": null,
+        "last_tag": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-releases"
+        ]
+      },
+      {
+        "major": "25",
+        "github_first_published": null,
+        "github_last_published": null,
+        "last_tag": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-releases"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:ty",
+    "reason": "rule-not-met",
+    "detail": "github astral-sh/ty: cutoff 2023-12-14; major 0: last=2026-11-30 last_tag=0.0.115 higher_major=None higher_first=None fails=last-publish 2026-11-30 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-11-30 (b); releases_seen=161 dated_numeric=119 pages=2 truncated_at_3_pages=False",
+    "github_repo": "astral-sh/ty",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/astral-sh/ty/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2025-12-16",
+        "github_last_published": "2026-11-30",
+        "last_tag": "0.0.115",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-11-30",
+        "fails": [
+          "last-publish 2026-11-30 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-11-30 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:typesense",
+    "reason": "rule-not-met",
+    "detail": "github typesense/typesense: cutoff 2023-12-14; major 0: last=2024-01-03 last_tag=v0.25.2 higher_major=28 higher_first=2025-02-18 fails=last-publish 2024-01-03 after 2023-12-14 cutoff (a/c); major 26: last=2024-04-01 last_tag=v26.0 higher_major=29 higher_first=2025-06-30 fails=last-publish 2024-04-01 after 2023-12-14 cutoff (a/c); major 27: last=2024-09-27 last_tag=v27.1 higher_major=30 higher_first=2026-01-27 fails=last-publish 2024-09-27 after 2023-12-14 cutoff (a/c); major 28: last=2025-02-18 last_tag=v28.0 higher_major=None higher_first=None fails=last-publish 2025-02-18 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-02-18 (b); major 29: last=2026-04-19 last_tag=v29.1 higher_major=None higher_first=None fails=last-publish 2026-04-19 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-04-19 (b); releases_seen=38 dated_numeric=38 page",
+    "github_repo": "typesense/typesense",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/typesense/typesense/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2018-04-04",
+        "github_last_published": "2024-01-03",
+        "last_tag": "v0.25.2",
+        "higher_major": "28",
+        "higher_major_first_published": "2025-02-18",
+        "higher_major_first_tag": "v28.0",
+        "required_higher_first_on_or_after": "2025-01-03",
+        "fails": [
+          "last-publish 2024-01-03 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "26",
+        "github_first_published": "2024-04-01",
+        "github_last_published": "2024-04-01",
+        "last_tag": "v26.0",
+        "higher_major": "29",
+        "higher_major_first_published": "2025-06-30",
+        "higher_major_first_tag": "v29.0",
+        "required_higher_first_on_or_after": "2025-04-01",
+        "fails": [
+          "last-publish 2024-04-01 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "27",
+        "github_first_published": "2024-08-27",
+        "github_last_published": "2024-09-27",
+        "last_tag": "v27.1",
+        "higher_major": "30",
+        "higher_major_first_published": "2026-01-27",
+        "higher_major_first_tag": "v30.0",
+        "required_higher_first_on_or_after": "2025-09-27",
+        "fails": [
+          "last-publish 2024-09-27 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "28",
+        "github_first_published": "2025-02-18",
+        "github_last_published": "2025-02-18",
+        "last_tag": "v28.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-02-18",
+        "fails": [
+          "last-publish 2025-02-18 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-02-18 (b)"
+        ]
+      },
+      {
+        "major": "29",
+        "github_first_published": "2025-06-30",
+        "github_last_published": "2026-04-19",
+        "last_tag": "v29.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-04-19",
+        "fails": [
+          "last-publish 2026-04-19 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-04-19 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:unplugin",
+    "reason": "rule-not-met",
+    "detail": "github unjs/unplugin: cutoff 2023-12-14; major 2: last=2025-11-22 last_tag=v2.3.11 higher_major=None higher_first=None fails=last-publish 2025-11-22 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-11-22 (b); releases_seen=32 dated_numeric=26 pages=1 truncated_at_3_pages=False",
+    "github_repo": "unjs/unplugin",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/unjs/unplugin/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "2",
+        "github_first_published": "2024-12-05",
+        "github_last_published": "2025-11-22",
+        "last_tag": "v2.3.11",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-11-22",
+        "fails": [
+          "last-publish 2025-11-22 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-11-22 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:vald",
+    "reason": "rule-not-met",
+    "detail": "github vdaas/vald: cutoff 2023-12-14; major 0: last=2021-01-12 last_tag=v0.0.66 higher_major=None higher_first=None fails=no higher major first published on/after 2022-01-12 (b); releases_seen=114 dated_numeric=114 pages=2 truncated_at_3_pages=False",
+    "github_repo": "vdaas/vald",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/vdaas/vald/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2020-01-30",
+        "github_last_published": "2021-01-12",
+        "last_tag": "v0.0.66",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2022-01-12",
+        "fails": [
+          "no higher major first published on/after 2022-01-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:valibot",
+    "reason": "rule-not-met",
+    "detail": "github open-circle/valibot: cutoff 2023-12-14; major 0: last=2024-09-20 last_tag=v0.42.1 higher_major=None higher_first=None fails=last-publish 2024-09-20 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-09-20 (b); releases_seen=133 dated_numeric=65 pages=2 truncated_at_3_pages=False",
+    "github_repo": "open-circle/valibot",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/open-circle/valibot/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2023-07-12",
+        "github_last_published": "2024-09-20",
+        "last_tag": "v0.42.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2025-09-20",
+        "fails": [
+          "last-publish 2024-09-20 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-09-20 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:vespa",
+    "reason": "rule-not-met",
+    "detail": "github vespa-engine/vespa: cutoff 2023-12-14; major 7: last=2022-05-03 last_tag=v7.580.54 higher_major=None higher_first=None fails=no higher major first published on/after 2023-05-03 (b); releases_seen=300 dated_numeric=264 pages=3 truncated_at_3_pages=True",
+    "github_repo": "vespa-engine/vespa",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/vespa-engine/vespa/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "7",
+        "github_first_published": "2022-03-28",
+        "github_last_published": "2022-05-03",
+        "last_tag": "v7.580.54",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2023-05-03",
+        "fails": [
+          "no higher major first published on/after 2023-05-03 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:virtualenv",
+    "reason": "fetch-failed",
+    "detail": "https://api.github.com/repos/sponsors/gaborbernat/releases?per_page=100&page=1: HTTPError: HTTP Error 404: Not Found",
+    "github_repo": "sponsors/gaborbernat",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/sponsors/gaborbernat/releases?per_page=100&page=1"
+  },
+  {
+    "record_id": "tech:vite-node",
+    "reason": "rule-not-met",
+    "detail": "github antfu-collective/vite-node: cutoff 2023-12-14; major 5: last=2026-01-17 last_tag=v5.3.0 higher_major=None higher_first=None fails=last-publish 2026-01-17 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-01-17 (b); releases_seen=23 dated_numeric=22 pages=1 truncated_at_3_pages=False",
+    "github_repo": "antfu-collective/vite-node",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/antfu-collective/vite-node/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "5",
+        "github_first_published": "2025-11-06",
+        "github_last_published": "2026-01-17",
+        "last_tag": "v5.3.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-01-17",
+        "fails": [
+          "last-publish 2026-01-17 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-01-17 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:vite-plugin-pwa",
+    "reason": "rule-not-met",
+    "detail": "github vite-pwa/vite-plugin-pwa: cutoff 2023-12-14; major 0: last=2025-03-21 last_tag=v0.21.2 higher_major=2 higher_first=2026-10-03 fails=last-publish 2025-03-21 after 2023-12-14 cutoff (a/c); major 1: last=2026-05-05 last_tag=v1.3.0 higher_major=None higher_first=None fails=last-publish 2026-05-05 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-05-05 (b); releases_seen=135 dated_numeric=135 pages=2 truncated_at_3_pages=False",
+    "github_repo": "vite-pwa/vite-plugin-pwa",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/vite-pwa/vite-plugin-pwa/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2020-10-27",
+        "github_last_published": "2025-03-21",
+        "last_tag": "v0.21.2",
+        "higher_major": "2",
+        "higher_major_first_published": "2026-10-03",
+        "higher_major_first_tag": "v2.0.0",
+        "required_higher_first_on_or_after": "2026-03-21",
+        "fails": [
+          "last-publish 2025-03-21 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "1",
+        "github_first_published": "2025-03-29",
+        "github_last_published": "2026-05-05",
+        "last_tag": "v1.3.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-05-05",
+        "fails": [
+          "last-publish 2026-05-05 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-05-05 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:wafw00f",
+    "reason": "rule-not-met",
+    "detail": "github EnableSecurity/wafw00f: cutoff 2023-12-14; major 0: last=2019-02-20 last_tag=v0.9.6 higher_major=None higher_first=None fails=no higher major first published on/after 2020-02-20 (b); major 1: last=2019-05-01 last_tag=v1.0.0 higher_major=None higher_first=None fails=no higher major first published on/after 2020-05-01 (b); releases_seen=14 dated_numeric=14 pages=1 truncated_at_3_pages=False",
+    "github_repo": "EnableSecurity/wafw00f",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/EnableSecurity/wafw00f/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2014-05-15",
+        "github_last_published": "2019-02-20",
+        "last_tag": "v0.9.6",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2020-02-20",
+        "fails": [
+          "no higher major first published on/after 2020-02-20 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "github_first_published": "2019-05-01",
+        "github_last_published": "2019-05-01",
+        "last_tag": "v1.0.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2020-05-01",
+        "fails": [
+          "no higher major first published on/after 2020-05-01 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:wait-on",
+    "reason": "rule-not-met",
+    "detail": "github jeffbski/wait-on: cutoff 2023-12-14; major 8: last=2025-09-12 last_tag=v8.0.5 higher_major=None higher_first=None fails=last-publish 2025-09-12 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-09-12 (b); releases_seen=49 dated_numeric=46 pages=1 truncated_at_3_pages=False",
+    "github_repo": "jeffbski/wait-on",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/jeffbski/wait-on/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "8",
+        "github_first_published": "2024-08-20",
+        "github_last_published": "2025-09-12",
+        "last_tag": "v8.0.5",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-09-12",
+        "fails": [
+          "last-publish 2025-09-12 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-09-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:watchpack",
+    "reason": "rule-not-met",
+    "detail": "github webpack/watchpack: cutoff 2023-12-14; major 1: last=2020-11-10 last_tag=v1.7.5 higher_major=None higher_first=None fails=no higher major first published on/after 2021-11-10 (b); releases_seen=46 dated_numeric=33 pages=1 truncated_at_3_pages=False",
+    "github_repo": "webpack/watchpack",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/webpack/watchpack/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "1",
+        "github_first_published": "2016-12-30",
+        "github_last_published": "2020-11-10",
+        "last_tag": "v1.7.5",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2021-11-10",
+        "fails": [
+          "no higher major first published on/after 2021-11-10 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:web2py",
+    "reason": "rule-not-met",
+    "detail": "github web2py/web2py: cutoff 2023-12-14; major 2: last=2025-12-22 last_tag=v2.27.1 higher_major=None higher_first=None fails=last-publish 2025-12-22 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-12-22 (b); releases_seen=26 dated_numeric=3 pages=1 truncated_at_3_pages=False",
+    "github_repo": "web2py/web2py",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/web2py/web2py/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "2",
+        "github_first_published": "2020-03-21",
+        "github_last_published": "2025-12-22",
+        "last_tag": "v2.27.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-12-22",
+        "fails": [
+          "last-publish 2025-12-22 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-12-22 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:webpack-dev-server",
+    "reason": "rule-not-met",
+    "detail": "github webpack/webpack-dev-server: cutoff 2023-12-14; major 4: last=2024-03-20 last_tag=v4.15.2 higher_major=6 higher_first=2026-07-03 fails=last-publish 2024-03-20 after 2023-12-14 cutoff (a/c); major 5: last=2026-10-18 last_tag=v5.2.7 higher_major=None higher_first=None fails=last-publish 2026-10-18 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-10-18 (b); releases_seen=145 dated_numeric=125 pages=2 truncated_at_3_pages=False",
+    "github_repo": "webpack/webpack-dev-server",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/webpack/webpack-dev-server/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "4",
+        "github_first_published": "2021-08-18",
+        "github_last_published": "2024-03-20",
+        "last_tag": "v4.15.2",
+        "higher_major": "6",
+        "higher_major_first_published": "2026-07-03",
+        "higher_major_first_tag": "v6.0.0",
+        "required_higher_first_on_or_after": "2025-03-20",
+        "fails": [
+          "last-publish 2024-03-20 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "5",
+        "github_first_published": "2024-02-12",
+        "github_last_published": "2026-10-18",
+        "last_tag": "v5.2.7",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-10-18",
+        "fails": [
+          "last-publish 2026-10-18 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-10-18 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:why-is-node-running",
+    "reason": "rule-not-met",
+    "detail": "github mafintosh/why-is-node-running: cutoff 2023-12-14; major 2: last=2024-07-08 last_tag=v2.3.0 higher_major=None higher_first=None fails=last-publish 2024-07-08 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-07-08 (b); releases_seen=7 dated_numeric=7 pages=1 truncated_at_3_pages=False",
+    "github_repo": "mafintosh/why-is-node-running",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/mafintosh/why-is-node-running/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "2",
+        "github_first_published": "2024-07-08",
+        "github_last_published": "2024-07-08",
+        "last_tag": "v2.3.0",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2025-07-08",
+        "fails": [
+          "last-publish 2024-07-08 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-07-08 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:wiremock",
+    "reason": "rule-not-met",
+    "detail": "github wiremock/wiremock: cutoff 2023-12-14; major 2: last=2023-09-06 last_tag=2.35.1 higher_major=None higher_first=None fails=no higher major first published on/after 2024-09-06 (b); releases_seen=96 dated_numeric=37 pages=1 truncated_at_3_pages=False",
+    "github_repo": "wiremock/wiremock",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/wiremock/wiremock/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "2",
+        "github_first_published": "2021-12-02",
+        "github_last_published": "2023-09-06",
+        "last_tag": "2.35.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2024-09-06",
+        "fails": [
+          "no higher major first published on/after 2024-09-06 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:woocommerce",
+    "reason": "rule-not-met",
+    "detail": "github woocommerce/woocommerce: cutoff 2023-12-14; major 7: last=2024-06-11 last_tag=7.9.1 higher_major=10 higher_first=2025-07-14 fails=last-publish 2024-06-11 after 2023-12-14 cutoff (a/c); major 8: last=2024-06-11 last_tag=8.9.3 higher_major=10 higher_first=2025-07-14 fails=last-publish 2024-06-11 after 2023-12-14 cutoff (a/c); major 9: last=2026-12-11 last_tag=9.9.8 higher_major=None higher_first=None fails=last-publish 2026-12-11 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-12-11 (b); major 10: last=2026-12-11 last_tag=10.9.5 higher_major=None higher_first=None fails=last-publish 2026-12-11 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-12-11 (b); releases_seen=300 dated_numeric=157 pages=3 truncated_at_3_pages=True",
+    "github_repo": "woocommerce/woocommerce",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/woocommerce/woocommerce/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "7",
+        "github_first_published": "2023-06-27",
+        "github_last_published": "2024-06-11",
+        "last_tag": "7.9.1",
+        "higher_major": "10",
+        "higher_major_first_published": "2025-07-14",
+        "higher_major_first_tag": "10.0.2",
+        "required_higher_first_on_or_after": "2025-06-11",
+        "fails": [
+          "last-publish 2024-06-11 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "8",
+        "github_first_published": "2023-08-08",
+        "github_last_published": "2024-06-11",
+        "last_tag": "8.9.3",
+        "higher_major": "10",
+        "higher_major_first_published": "2025-07-14",
+        "higher_major_first_tag": "10.0.2",
+        "required_higher_first_on_or_after": "2025-06-11",
+        "fails": [
+          "last-publish 2024-06-11 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "9",
+        "github_first_published": "2024-06-18",
+        "github_last_published": "2026-12-11",
+        "last_tag": "9.9.8",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-12-11",
+        "fails": [
+          "last-publish 2026-12-11 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-12-11 (b)"
+        ]
+      },
+      {
+        "major": "10",
+        "github_first_published": "2025-07-14",
+        "github_last_published": "2026-12-11",
+        "last_tag": "10.9.5",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-12-11",
+        "fails": [
+          "last-publish 2026-12-11 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-12-11 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:wxwidgets",
+    "reason": "rule-not-met",
+    "detail": "github wxWidgets/wxWidgets: cutoff 2023-12-14; major 2: last=2015-10-26 last_tag=v2.9.5 higher_major=None higher_first=None fails=no higher major first published on/after 2016-10-26 (b); releases_seen=89 dated_numeric=86 pages=1 truncated_at_3_pages=False",
+    "github_repo": "wxWidgets/wxWidgets",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/wxWidgets/wxWidgets/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "2",
+        "github_first_published": "2015-10-25",
+        "github_last_published": "2015-10-26",
+        "last_tag": "v2.9.5",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2016-10-26",
+        "fails": [
+          "no higher major first published on/after 2016-10-26 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:xinference",
+    "reason": "fetch-failed",
+    "detail": "https://api.github.com/repos/xinferenceio/xinference/releases?per_page=100&page=1: HTTPError: HTTP Error 404: Not Found",
+    "github_repo": "xinferenceio/xinference",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/xinferenceio/xinference/releases?per_page=100&page=1"
+  },
+  {
+    "record_id": "tech:xtdb",
+    "reason": "rule-not-met",
+    "detail": "github xtdb/xtdb: cutoff 2023-12-14; major 1: last=2025-03-25 last_tag=1.24.5 higher_major=None higher_first=None fails=last-publish 2025-03-25 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-03-25 (b); releases_seen=64 dated_numeric=22 pages=1 truncated_at_3_pages=False",
+    "github_repo": "xtdb/xtdb",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/xtdb/xtdb/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "1",
+        "github_first_published": "2021-06-30",
+        "github_last_published": "2025-03-25",
+        "last_tag": "1.24.5",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-03-25",
+        "fails": [
+          "last-publish 2025-03-25 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-03-25 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:yazi",
+    "reason": "rule-not-met",
+    "detail": "github sxyazi/yazi: cutoff 2023-12-14; major 0: last=2024-12-20 last_tag=v0.4.2 higher_major=26 higher_first=2026-01-04 fails=last-publish 2024-12-20 after 2023-12-14 cutoff (a/c); major 25: last=2025-12-29 last_tag=v25.12.29 higher_major=None higher_first=None fails=last-publish 2025-12-29 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-12-29 (b); releases_seen=33 dated_numeric=32 pages=1 truncated_at_3_pages=False",
+    "github_repo": "sxyazi/yazi",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/sxyazi/yazi/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2023-07-19",
+        "github_last_published": "2024-12-20",
+        "last_tag": "v0.4.2",
+        "higher_major": "26",
+        "higher_major_first_published": "2026-01-04",
+        "higher_major_first_tag": "v26.1.4",
+        "required_higher_first_on_or_after": "2025-12-20",
+        "fails": [
+          "last-publish 2024-12-20 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "25",
+        "github_first_published": "2025-02-07",
+        "github_last_published": "2025-12-29",
+        "last_tag": "v25.12.29",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-12-29",
+        "fails": [
+          "last-publish 2025-12-29 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-12-29 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:yo",
+    "reason": "rule-not-met",
+    "detail": "github yeoman/yo: cutoff 2023-12-14; major 5: last=2024-12-13 last_tag=v5.1.0 higher_major=7 higher_first=2026-02-28 fails=last-publish 2024-12-13 after 2023-12-14 cutoff (a/c); major 6: last=2025-11-12 last_tag=v6.0.0 higher_major=8 higher_first=2026-12-04 fails=last-publish 2025-11-12 after 2023-12-14 cutoff (a/c); major 7: last=2026-04-09 last_tag=v7.0.1 higher_major=None higher_first=None fails=last-publish 2026-04-09 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-04-09 (b); releases_seen=50 dated_numeric=45 pages=1 truncated_at_3_pages=False",
+    "github_repo": "yeoman/yo",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/yeoman/yo/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "5",
+        "github_first_published": "2023-11-14",
+        "github_last_published": "2024-12-13",
+        "last_tag": "v5.1.0",
+        "higher_major": "7",
+        "higher_major_first_published": "2026-02-28",
+        "higher_major_first_tag": "v7.0.0",
+        "required_higher_first_on_or_after": "2025-12-13",
+        "fails": [
+          "last-publish 2024-12-13 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "6",
+        "github_first_published": "2025-11-12",
+        "github_last_published": "2025-11-12",
+        "last_tag": "v6.0.0",
+        "higher_major": "8",
+        "higher_major_first_published": "2026-12-04",
+        "higher_major_first_tag": "v8.0.0",
+        "required_higher_first_on_or_after": "2026-11-12",
+        "fails": [
+          "last-publish 2025-11-12 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "7",
+        "github_first_published": "2026-02-28",
+        "github_last_published": "2026-04-09",
+        "last_tag": "v7.0.1",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-04-09",
+        "fails": [
+          "last-publish 2026-04-09 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-04-09 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:zitadel",
+    "reason": "rule-not-met",
+    "detail": "github zitadel/zitadel: cutoff 2023-12-14; major 2: last=2025-11-12 last_tag=v2.71.19 higher_major=None higher_first=None fails=last-publish 2025-11-12 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-11-12 (b); major 3: last=2026-08-14 last_tag=v3.4.15 higher_major=None higher_first=None fails=last-publish 2026-08-14 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-08-14 (b); releases_seen=300 dated_numeric=270 pages=3 truncated_at_3_pages=True",
+    "github_repo": "zitadel/zitadel",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/zitadel/zitadel/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "2",
+        "github_first_published": "2024-08-29",
+        "github_last_published": "2025-11-12",
+        "last_tag": "v2.71.19",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2026-11-12",
+        "fails": [
+          "last-publish 2025-11-12 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-11-12 (b)"
+        ]
+      },
+      {
+        "major": "3",
+        "github_first_published": "2025-05-02",
+        "github_last_published": "2026-08-14",
+        "last_tag": "v3.4.15",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-08-14",
+        "fails": [
+          "last-publish 2026-08-14 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-08-14 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:zrok",
+    "reason": "rule-not-met",
+    "detail": "github openziti/zrok: cutoff 2023-12-14; major 0: last=2025-02-25 last_tag=v0.4.49 higher_major=2 higher_first=2026-03-23 fails=last-publish 2025-02-25 after 2023-12-14 cutoff (a/c); major 1: last=2026-09-28 last_tag=v1.1.13 higher_major=None higher_first=None fails=last-publish 2026-09-28 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-09-28 (b); releases_seen=99 dated_numeric=95 pages=1 truncated_at_3_pages=False",
+    "github_repo": "openziti/zrok",
+    "package_ecosystem": null,
+    "package_name": null,
+    "source_url": "https://api.github.com/repos/openziti/zrok/releases?per_page=100&page=1",
+    "majors": [
+      {
+        "major": "0",
+        "github_first_published": "2022-11-02",
+        "github_last_published": "2025-02-25",
+        "last_tag": "v0.4.49",
+        "higher_major": "2",
+        "higher_major_first_published": "2026-03-23",
+        "higher_major_first_tag": "v2.0.0",
+        "required_higher_first_on_or_after": "2026-02-25",
+        "fails": [
+          "last-publish 2025-02-25 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "1",
+        "github_first_published": "2025-03-14",
+        "github_last_published": "2026-09-28",
+        "last_tag": "v1.1.13",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "higher_major_first_tag": null,
+        "required_higher_first_on_or_after": "2027-09-28",
+        "fails": [
+          "last-publish 2026-09-28 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-09-28 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:seldon",
+    "reason": "LEADER EXCLUDED: cross-wave conflict — wave-latest-github marked major 2 current from releases/latest tag after this sweep snapshot; its eol draft conflicts. Current status stands."
+  }
+]

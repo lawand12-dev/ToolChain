@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.1.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2021-11-02"}, {major: "2", status: "unknown", released_at: "2021-11-04"}, {major: "3", status: "unknown", released_at: "2024-08-16"}, {major: "4", status: "current", released_at: "2026-09-14"}]}
+versions: {"scheme":"semver","latest_stable":"4.1.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2021-11-02"},{"major":"2","status":"unknown","released_at":"2021-11-04"},{"major":"3","status":"unknown","released_at":"2024-08-16"},{"major":"4","status":"current","released_at":"2026-09-14"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: VS Code Extensions Manager."
@@ -144,6 +144,12 @@ evidence:
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Microsoft/vsce). README: ''> _The Visual Studio Code Extension Manager_''; ''This tool assists in packaging and publishing Visual Studio Code extensions.'''
     source_url: https://github.com/Microsoft/vsce
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-015
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/Microsoft/vsce/releases?per_page=100&page=1). github releases Microsoft/vsce: major 1 last tag v1.103.1 published 2021-11-04; major 3 first tag…'
+    source_url: https://api.github.com/repos/Microsoft/vsce/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

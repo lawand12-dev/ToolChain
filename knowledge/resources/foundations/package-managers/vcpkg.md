@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Manifest mode (`vcpkg.json`) is the recommended modern workflow.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: date_based, latest_stable: "2026.10.16", lts: null, tracked_majors: [{major: "2019", status: "unknown", released_at: "2019-07-19"}, {major: "2020", status: "unknown", released_at: "2020-02-06"}, {major: "2021", status: "unknown", released_at: "2021-05-02"}, {major: "2022", status: "unknown", released_at: "2022-02-25"}, {major: "2023", status: "unknown", released_at: "2023-01-09"}, {major: "2024", status: "unknown", released_at: "2024-01-13"}, {major: "2025", status: "unknown", released_at: "2025-01-17"}, {major: "2026", status: "current", released_at: "2026-01-21"}]}
+versions: {"scheme":"date_based","latest_stable":"2026.10.16","lts":null,"tracked_majors":[{"major":"2019","status":"eol","released_at":"2019-07-19"},{"major":"2020","status":"eol","released_at":"2020-02-06"},{"major":"2021","status":"eol","released_at":"2021-05-02"},{"major":"2022","status":"eol","released_at":"2022-02-25"},{"major":"2023","status":"eol","released_at":"2023-01-09"},{"major":"2024","status":"unknown","released_at":"2024-01-13"},{"major":"2025","status":"unknown","released_at":"2025-01-17"},{"major":"2026","status":"current","released_at":"2026-01-21"}]}
 fit:
   use_when:
     - statement: You build CMake C++ projects and want curated ports built from source with one manifest file.
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/microsoft/vcpkg/releases?per_page=100&page=1). github releases microsoft/vcpkg: major 2019 last tag 2019.12 published 2020-01-09; major 2021 fi…'
+    source_url: https://api.github.com/repos/microsoft/vcpkg/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - vcpkg versions are monthly date-stamped baselines; no latest_stable is recorded.
 spec:

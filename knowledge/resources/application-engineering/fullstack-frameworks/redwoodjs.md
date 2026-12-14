@@ -37,32 +37,32 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2020-04-23"
+      status: eol
+      released_at: '2020-04-23'
     - major: '1'
-      status: unknown
-      released_at: "2022-04-04"
+      status: eol
+      released_at: '2022-04-04'
     - major: '2'
-      status: unknown
-      released_at: "2022-06-17"
+      status: eol
+      released_at: '2022-06-17'
     - major: '3'
-      status: unknown
-      released_at: "2022-09-14"
+      status: eol
+      released_at: '2022-09-14'
     - major: '4'
-      status: unknown
-      released_at: "2023-01-30"
+      status: eol
+      released_at: '2023-01-30'
     - major: '5'
-      status: unknown
-      released_at: "2023-04-27"
+      status: eol
+      released_at: '2023-04-27'
     - major: '6'
       status: unknown
-      released_at: "2023-07-28"
+      released_at: '2023-07-28'
     - major: '7'
       status: unknown
-      released_at: "2024-02-20"
+      released_at: '2024-02-20'
     - major: '8'
       status: current
-      released_at: "2024-09-04"
+      released_at: '2024-09-04'
 fit:
   use_when:
     - {statement: "You maintain an existing RedwoodJS app built on cells/services/GraphQL and Prisma.", evidence_ids: ["ev-002"]}
@@ -92,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1). github releases redwoodjs/redwood: major 0 last tag v0.50.0 published 2022-03-23; major 5 firs…'
+    source_url: https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official RedwoodJS releases."
   - "The maintained successor path (RedwoodSDK versus renamed GraphQL line) needs project-specific verification before new adoption."

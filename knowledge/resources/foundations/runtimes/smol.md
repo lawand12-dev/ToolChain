@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Minimal building-block runtime from the smol-rs collective; complement to async-io and async-executor crates."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.0.2", "lts": null, "tracked_majors": [{major: "1", status: "unknown", released_at: "2022-11-29"}, {major: "2", status: "current", released_at: "2023-12-31"}]}
+versions: {"scheme":"semver","latest_stable":"2.0.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2022-11-29"},{"major":"2","status":"current","released_at":"2023-12-31"}]}
 fit:
   use_when:
     - statement: "You want a small Rust async runtime assembled from composable blocks, or only an executor wrapper around async-io."
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/smol-rs/smol/releases?per_page=100&page=1). github releases smol-rs/smol: major 1 last tag v1.3.0 published 2022-11-29; major 2 first tag v2.0.…'
+    source_url: https://api.github.com/repos/smol-rs/smol/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable smol minor was not recorded; pin smol together with async-io and async-executor versions in Cargo.lock."
 spec:

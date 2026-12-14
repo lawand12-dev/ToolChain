@@ -41,14 +41,14 @@ versions:
   latest_stable: "3.9.0"
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2017-07-22"
+      status: eol
+      released_at: '2017-07-22'
     - major: '2'
       status: unknown
-      released_at: "2019-11-18"
+      released_at: '2019-11-18'
     - major: '3'
       status: current
-      released_at: "2026-11-01"
+      released_at: '2026-11-01'
 fit:
   use_when:
     - {statement: "You want a polished self-hosted wiki with Markdown editing, search, groups, and themes on your own infrastructure.", evidence_ids: ["ev-002"]}
@@ -74,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/requarks/wiki/releases?per_page=100&page=1). github releases requarks/wiki: major 1 last tag v1.0.102 published 2018-08-03; major 2 first tag 2…'
+    source_url: https://api.github.com/repos/requarks/wiki/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check js.wiki before citing one."
   - "Major-version storage and module differences affect upgrades; follow the Wiki.js upgrade notes for your storage backend."

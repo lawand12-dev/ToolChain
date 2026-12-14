@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Kconfig/CMake-driven; supports hundreds of boards via devicetree.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "4.5.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2017-03-12"}, {major: "2", status: "unknown", released_at: "2022-04-22"}, {major: "3", status: "unknown", released_at: "2022-09-30"}, {major: "4", status: "current", released_at: "2024-11-16"}]}
+versions: {"scheme":"semver","latest_stable":"4.5.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-03-12"},{"major":"2","status":"unknown","released_at":"2022-04-22"},{"major":"3","status":"unknown","released_at":"2022-09-30"},{"major":"4","status":"current","released_at":"2024-11-16"}]}
 fit:
   use_when:
     - statement: You build firmware for constrained MCUs (sensors, BLE, industrial) across vendors with a modern RTOS and drivers.
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/zephyrproject-rtos/zephyr/releases?per_page=100&page=1). github releases zephyrproject-rtos/zephyr: major 1 last tag v1.14.3 published 2021-11-…'
+    source_url: https://api.github.com/repos/zephyrproject-rtos/zephyr/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - The exact latest stable Zephyr LTS minor was not recorded; check docs.zephyrproject.org/releases before pinning an LTS.
 spec:

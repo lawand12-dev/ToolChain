@@ -37,32 +37,32 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-11-29"
+      status: eol
+      released_at: '2016-11-29'
     - major: '18'
-      status: unknown
-      released_at: "2018-12-27"
+      status: eol
+      released_at: '2018-12-27'
     - major: '19'
-      status: unknown
-      released_at: "2019-03-17"
+      status: eol
+      released_at: '2019-03-17'
     - major: '20'
-      status: unknown
-      released_at: "2020-05-14"
+      status: eol
+      released_at: '2020-05-14'
     - major: '21'
-      status: unknown
-      released_at: "2021-03-21"
+      status: eol
+      released_at: '2021-03-21'
     - major: '22'
-      status: unknown
-      released_at: "2022-03-31"
+      status: eol
+      released_at: '2022-03-31'
     - major: '23'
       status: unknown
-      released_at: "2023-03-26"
+      released_at: '2023-03-26'
     - major: '24'
       status: unknown
-      released_at: "2024-06-30"
+      released_at: '2024-06-30'
     - major: '25'
       status: current
-      released_at: "2025-03-31"
+      released_at: '2025-03-31'
 fit:
   use_when:
     - {statement: "You build a Python async HTTP API/microservice and want decorator routing, middleware, and async handlers with low ceremony.", evidence_ids: ["ev-002"]}
@@ -92,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1). github releases sanic-org/sanic: major 0 last tag 0.8.0 published 2018-08-17; major 20 first tag…'
+    source_url: https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Sanic version and release cadence were not pinned in this revision; GitHub releases showed irregular numbering/dates, so verify the current release and maintenance health before adopting."
   - "Exact Python/asyncio runtime pairing for the adopted Sanic release was not pinned in this revision."

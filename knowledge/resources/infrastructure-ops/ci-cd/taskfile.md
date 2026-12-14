@@ -47,14 +47,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2017-02-28"
+      status: eol
+      released_at: '2017-02-28'
     - major: '2'
       status: unknown
-      released_at: "2018-03-08"
+      released_at: '2018-03-08'
     - major: '3'
       status: current
-      released_at: "2020-08-17"
+      released_at: '2020-08-17'
 fit:
   use_when:
     - statement: "You want one cross-platform Taskfile.yml for build/test/lint/deploy chores (deps, env, vars, parallel tasks) runnable identically on laptops and CI without Make/shell portability pain."
@@ -111,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/go-task/task/releases?per_page=100&page=1). github releases go-task/task: major 1 last tag v1.4.4 published 2017-11-19; major 3 first tag v3.0.…'
+    source_url: https://api.github.com/repos/go-task/task/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Task release and schema-version details are not pinned here; check go-task/task releases/docs and pin the Task version/sha in CI images."
 spec:

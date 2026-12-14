@@ -54,17 +54,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2022-02-25"
+      status: eol
+      released_at: '2022-02-25'
     - major: '1'
       status: unknown
-      released_at: "2023-07-12"
+      released_at: '2023-07-12'
     - major: '2'
       status: unknown
-      released_at: "2024-09-26"
+      released_at: '2024-09-26'
     - major: '3'
       status: current
-      released_at: "2026-06-11"
+      released_at: '2026-06-11'
 fit:
   use_when:
     - {statement: "Streaming pipelines need SQL materialized views maintained incrementally and served with low query latency.", evidence_ids: ["ev-002"]}
@@ -101,6 +101,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/risingwavelabs/risingwave/releases?per_page=100&page=1). github releases risingwavelabs/risingwave: major 0 last tag v0.19.3 published 2023-06-…'
+    source_url: https://api.github.com/repos/risingwavelabs/risingwave/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "RisingWave Cloud pricing, region availability, and connector support matrix were not verified in this record."

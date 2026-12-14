@@ -37,11 +37,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2013-09-16"
+      status: eol
+      released_at: '2013-09-16'
     - major: '1'
       status: current
-      released_at: "2020-07-12"
+      released_at: '2020-07-12'
 fit:
   use_when:
     - {statement: "You build complete Go web applications and want routing, templating, sessions, validation, and jobs from one framework.", evidence_ids: ["ev-002"]}
@@ -70,6 +70,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/revel/revel/releases?per_page=100&page=1). github releases revel/revel: major 0 last tag v0.21.0 published 2018-10-30; major 1 first tag v1.0.0…'
+    source_url: https://api.github.com/repos/revel/revel/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Revel releases."
   - "Current supported Go versions for Revel releases were not pinned in this revision."

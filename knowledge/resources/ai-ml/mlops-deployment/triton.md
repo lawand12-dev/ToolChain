@@ -47,14 +47,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-11-27"
+      status: eol
+      released_at: '2018-11-27'
     - major: '1'
       status: unknown
-      released_at: "2019-03-18"
+      released_at: '2019-03-18'
     - major: '2'
       status: current
-      released_at: "2020-06-30"
+      released_at: '2020-06-30'
 fit:
   use_when:
     - {"statement": "You serve heterogeneous models (TensorRT/ONNX/PyTorch/TF) behind one performant GPU inference server.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -85,6 +85,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/triton-inference-server/server/releases?per_page=100&page=1). github releases triton-inference-server/server: major 0 last tag v0.11.0 publishe…'
+    source_url: https://api.github.com/repos/triton-inference-server/server/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Container tags must match your CUDA/driver and backend set; pin the exact tritonserver image per GPU host."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

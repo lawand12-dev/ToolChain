@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.3.6 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.3.6", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2018-11-27"}, {major: "1", status: "unknown", released_at: "2018-09-12"}, {major: "2", status: "current", released_at: "2020-09-17"}]}
+versions: {"scheme":"semver","latest_stable":"2.3.6","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-11-27"},{"major":"1","status":"eol","released_at":"2018-09-12"},{"major":"2","status":"current","released_at":"2020-09-17"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Just a little module for plugins."
@@ -74,6 +74,12 @@ evidence:
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack/tapable). README: ''The tapable package exposes many Hook classes, which can be used to create hooks for plugins.'''
     source_url: https://github.com/webpack/tapable
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/webpack/tapable/releases?per_page=100&page=1). github releases webpack/tapable: major 0 last tag v0.2.9 published 2018-11-27; major 2 first tag…'
+    source_url: https://api.github.com/repos/webpack/tapable/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

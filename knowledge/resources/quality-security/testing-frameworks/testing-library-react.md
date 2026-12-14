@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 16.3.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"16.3.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-03-19"},{"major":"1","status":"unknown","released_at":"2018-03-19"},{"major":"2","status":"unknown","released_at":"2018-04-06"},{"major":"3","status":"unknown","released_at":"2018-05-06"},{"major":"4","status":"unknown","released_at":"2018-06-19"},{"major":"5","status":"unknown","released_at":"2018-08-09"},{"major":"6","status":"unknown","released_at":"2019-02-24"},{"major":"7","status":"unknown","released_at":"2019-04-25"},{"major":"8","status":"eol","released_at":"2019-05-30"},{"major":"9","status":"eol","released_at":"2019-08-09"},{"major":"10","status":"eol","released_at":"2020-03-12"},{"major":"11","status":"eol","released_at":"2020-09-02"},{"major":"12","status":"eol","released_at":"2021-06-23"},{"major":"13","status":"eol","released_at":"2022-03-31"},{"major":"14","status":"unknown","released_at":"2023-02-16"},{"major":"15","status":"unknown","released_at":"2024-04-10"},{"major":"16","status":"current","released_at":"2024-06-03"}]}
+versions: {"scheme":"semver","latest_stable":"16.3.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-03-19"},{"major":"1","status":"eol","released_at":"2018-03-19"},{"major":"2","status":"eol","released_at":"2018-04-06"},{"major":"3","status":"eol","released_at":"2018-05-06"},{"major":"4","status":"eol","released_at":"2018-06-19"},{"major":"5","status":"eol","released_at":"2018-08-09"},{"major":"6","status":"eol","released_at":"2019-02-24"},{"major":"7","status":"eol","released_at":"2019-04-25"},{"major":"8","status":"eol","released_at":"2019-05-30"},{"major":"9","status":"eol","released_at":"2019-08-09"},{"major":"10","status":"eol","released_at":"2020-03-12"},{"major":"11","status":"eol","released_at":"2020-09-02"},{"major":"12","status":"eol","released_at":"2021-06-23"},{"major":"13","status":"eol","released_at":"2022-03-31"},{"major":"14","status":"unknown","released_at":"2023-02-16"},{"major":"15","status":"unknown","released_at":"2024-04-10"},{"major":"16","status":"current","released_at":"2024-06-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Simple and complete React DOM testing utilities that encourage good testing practices."
@@ -103,6 +103,12 @@ evidence:
   - id: ev-010
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40testing-library%2Freact). npm time: major 0 last published 2019-05-30; major 11 first published 2020-08-30; zero publishes since || npm time:…'
     source_url: https://registry.npmjs.org/%40testing-library%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-011
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1). github releases testing-library/react-testing-library: major 1 last tag v1…'
+    source_url: https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

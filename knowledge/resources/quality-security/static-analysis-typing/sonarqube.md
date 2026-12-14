@@ -63,26 +63,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '7'
-      status: unknown
-      released_at: "2021-03-30"
+      status: eol
+      released_at: '2021-03-30'
     - major: '8'
-      status: unknown
-      released_at: "2020-04-29"
+      status: eol
+      released_at: '2020-04-29'
     - major: '9'
       status: unknown
-      released_at: "2021-07-05"
+      released_at: '2021-07-05'
     - major: '10'
       status: unknown
-      released_at: "2023-04-04"
+      released_at: '2023-04-04'
     - major: '24'
       status: unknown
-      released_at: "2024-12-02"
+      released_at: '2024-12-02'
     - major: '25'
       status: unknown
-      released_at: "2025-01-07"
+      released_at: '2025-01-07'
     - major: '26'
       status: current
-      released_at: "2026-01-06"
+      released_at: '2026-01-06'
 fit:
   use_when:
     - statement: "An organisation wants centralised quality gates, security hotspot review, and historical trend reporting across many repositories."
@@ -138,6 +138,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/SonarSource/sonarqube/releases?per_page=100&page=1). github releases SonarSource/sonarqube: major 7 last tag 7.9.6 published 2021-03-30; major…'
+    source_url: https://api.github.com/repos/SonarSource/sonarqube/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact SPDX/license for the SonarQube edition you deploy was not pinned here; Community and commercial editions differ, so confirm terms before production use."
   - "Exact latest stable SonarQube version and official Docker image tag were not pinned in this entry; check SonarSource download/Docker Hub pages."

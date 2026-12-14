@@ -41,17 +41,17 @@ versions:
   latest_stable: "7.3"
   tracked_majors:
     - major: '4'
-      status: unknown
-      released_at: "2017-01-17"
+      status: eol
+      released_at: '2017-01-17'
     - major: '5'
-      status: unknown
-      released_at: "2019-03-19"
+      status: eol
+      released_at: '2019-03-19'
     - major: '6'
       status: unknown
-      released_at: "2022-10-29"
+      released_at: '2022-10-29'
     - major: '7'
       status: current
-      released_at: "2026-04-26"
+      released_at: '2026-04-26'
 fit:
   use_when:
     - {statement: "A program fails mysteriously and you need to see which open, connect, exec, or permission syscall fails.", evidence_ids: ["ev-002"]}
@@ -77,6 +77,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/strace/strace/releases?per_page=100&page=1). github releases strace/strace: major 4 last tag v4.26 published 2018-12-27; major 6 first tag v6.0…'
+    source_url: https://api.github.com/repos/strace/strace/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro packages move independently."
 spec:

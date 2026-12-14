@@ -44,34 +44,34 @@ versions:
   lts: null
   tracked_majors:
     - major: '2'
-      status: unknown
+      status: eol
       released_at: '2016-07-12'
     - major: '3'
-      status: unknown
+      status: eol
       released_at: '2018-12-10'
     - major: '4'
-      status: unknown
+      status: eol
       released_at: '2019-11-05'
     - major: '5'
-      status: unknown
+      status: eol
       released_at: '2020-01-13'
     - major: '7'
-      status: unknown
+      status: eol
       released_at: '2020-07-28'
     - major: '8'
-      status: unknown
+      status: eol
       released_at: '2020-10-27'
     - major: '9'
-      status: unknown
+      status: eol
       released_at: '2021-01-26'
     - major: '10'
-      status: unknown
+      status: eol
       released_at: '2021-04-27'
     - major: '11'
-      status: unknown
+      status: eol
       released_at: '2021-07-27'
     - major: '12'
-      status: unknown
+      status: eol
       released_at: '2021-10-26'
     - major: '13'
       status: eol
@@ -153,6 +153,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/vitess/releases/13). endoflife.date product ''vitess'' (https://endoflife.date/api/v1/products/vitess), latest cycle ''24'', observed 202…'
     source_url: https://endoflife.date/api/v1/products/vitess/releases/13
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1). github releases vitessio/vitess: major 2 last tag v2.2 published 2018-05-31; major 4 first tag v…'
+    source_url: https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

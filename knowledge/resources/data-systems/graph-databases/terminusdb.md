@@ -51,26 +51,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2019-10-01"
+      status: eol
+      released_at: '2019-10-01'
     - major: '2'
-      status: unknown
-      released_at: "2020-07-08"
+      status: eol
+      released_at: '2020-07-08'
     - major: '3'
-      status: unknown
-      released_at: "2020-09-09"
+      status: eol
+      released_at: '2020-09-09'
     - major: '4'
-      status: unknown
-      released_at: "2020-12-04"
+      status: eol
+      released_at: '2020-12-04'
     - major: '10'
-      status: unknown
-      released_at: "2021-09-10"
+      status: eol
+      released_at: '2021-09-10'
     - major: '11'
       status: unknown
-      released_at: "2023-01-30"
+      released_at: '2023-01-30'
     - major: '12'
       status: current
-      released_at: "2025-12-02"
+      released_at: '2025-12-02'
 fit:
   use_when:
     - {statement: "Data needs auditable version history with branching and merging like source control for documents and graphs.", evidence_ids: ["ev-002"]}
@@ -108,6 +108,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/terminusdb/terminusdb/releases?per_page=100&page=1). github releases terminusdb/terminusdb: major 1 last tag v1.1.3 published 2020-01-23; major…'
+    source_url: https://api.github.com/repos/terminusdb/terminusdb/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TerminusDB license terms, edition limits, and hosted options were not verified in this record."

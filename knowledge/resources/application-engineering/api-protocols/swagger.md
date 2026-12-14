@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2019-02-24"
+      status: eol
+      released_at: '2019-02-24'
     - major: '4'
       status: unknown
-      released_at: "2021-11-03"
+      released_at: '2021-11-03'
     - major: '5'
       status: current
-      released_at: "2023-06-12"
+      released_at: '2023-06-12'
 fit:
   use_when:
     - {statement: "You publish an OpenAPI description and want Swagger UI rendering with try-it-out requests for consumers.", evidence_ids: ["ev-002"]}
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/swagger-api/swagger-ui/releases?per_page=100&page=1). github releases swagger-api/swagger-ui: major 3 last tag v3.52.5 published 2021-10-14; ma…'
+    source_url: https://api.github.com/repos/swagger-api/swagger-ui/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable versions per Swagger tool were not verified in this revision; each tool releases independently."
   - "SwaggerHub hosted plan pricing and feature boundaries were not verified in this revision."

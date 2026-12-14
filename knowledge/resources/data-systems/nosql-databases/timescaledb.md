@@ -62,14 +62,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2017-06-28"
+      status: eol
+      released_at: '2017-06-28'
     - major: '1'
       status: unknown
-      released_at: "2018-10-30"
+      released_at: '2018-10-30'
     - major: '2'
       status: current
-      released_at: "2020-12-21"
+      released_at: '2020-12-21'
 fit:
   use_when:
     - {statement: "Time-series data grows large in PostgreSQL and needs partitioning by time with compression.", evidence_ids: ["ev-002"]}
@@ -107,6 +107,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/timescale/timescaledb/releases?per_page=100&page=1). github releases timescale/timescaledb: major 0 last tag 0.12.1 published 2018-09-19; major…'
+    source_url: https://api.github.com/repos/timescale/timescaledb/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact TimescaleDB licensing boundaries between community and enterprise features were not verified in this record."

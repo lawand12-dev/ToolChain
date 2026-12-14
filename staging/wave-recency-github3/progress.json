@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-12-14",
+  "catalog_mtime_utc_at_sweep_start": "2026-12-14T18:10:16.326775+00:00",
+  "catalog_size_at_sweep_start": 56363839,
+  "pass1_excluded_ids_total": 161,
+  "pass2_excluded_ids_total": 169,
+  "prior_passes_excluded_ids_total": 330,
+  "pool_before_prior_exclusion_records": 436,
+  "excluded_prior_ids_in_pool": 302,
+  "pool_records": 134,
+  "pool_unknown_released_entries": 432,
+  "pool_strict_no_package_name_records": 133,
+  "pool_distinct_github_slugs": 131,
+  "processed_records": 134,
+  "drafted_records": 57,
+  "drafted_entries": 170,
+  "residual_records": 77,
+  "residual_by_reason": {
+    "fetch-failed": 2,
+    "rule-not-met": 75
+  },
+  "fetches_used": 234,
+  "fetches_cap": 300,
+  "cache_hits": 3,
+  "cached_slugs": 131,
+  "next_unprocessed_record_id": null,
+  "stop_reason": "pool-exhausted",
+  "catalog_mtime_utc_at_final_validation": "2026-12-14T18:12:33.567537+00:00",
+  "catalog_size_at_final_validation": 56634188,
+  "catalog_note": "Drafts validated deep-equal-except-status unknown->eol vs catalog at final validation mtime above; leader must re-validate before applying (catalog may regenerate). No rebase needed: final validation errors=0."
+}

@@ -53,23 +53,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-02-22"
+      status: eol
+      released_at: '2018-02-22'
     - major: '1'
-      status: unknown
-      released_at: "2018-05-04"
+      status: eol
+      released_at: '2018-05-04'
     - major: '2'
       status: unknown
-      released_at: "2019-09-17"
+      released_at: '2019-09-17'
     - major: '2024'
       status: unknown
-      released_at: "2024-06-04"
+      released_at: '2024-06-04'
     - major: '2025'
       status: unknown
-      released_at: "2025-07-23"
+      released_at: '2025-07-23'
     - major: '2026'
       status: current
-      released_at: "2026-06-29"
+      released_at: '2026-06-29'
 fit:
   use_when:
     - {statement: "You need PostgreSQL-compatible SQL that scales horizontally across availability zones without manual sharding.", evidence_ids: ["ev-002"]}
@@ -106,6 +106,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/yugabyte/yugabyte-db/releases?per_page=100&page=1). github releases yugabyte/yugabyte-db: major 0 last tag v0.9.8 published 2018-03-21; major 2…'
+    source_url: https://api.github.com/repos/yugabyte/yugabyte-db/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "YugabyteDB Aeon pricing and enterprise feature terms were not verified in this record."

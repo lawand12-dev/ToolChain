@@ -1,0 +1,2409 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:redwoodjs",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1",
+      "evidence_note": "github releases redwoodjs/redwood: major 0 last tag v0.50.0 published 2022-03-23; major 5 first tag v5.0.0 published 2023-04-27; zero publishes since || github releases redwoodjs/redwood: major 1 last tag v1.5.2 published 2022-06-13; major 6 first tag v6.0.1 published 2023-07-28; zero publishes since || github releases redwoodjs/redwood: major 2 last tag v2.2.5 published 2022-11-09; major 7 first tag v7.0.0 published 2024-02-20; zero publishes since || github releases redwoodjs/redwood: major 3 last tag v3.8.0 published 2022-12-22; major 7 first tag v7.0.0 published 2024-02-20; zero publishes since || github releases redwoodjs/redwood: major 4 last tag v4.5.0 published 2023-04-11; major 8 first tag v8.0.0 published 2024-09-04; zero publishes since || github releases redwoodjs/redwood: major 5 last tag v5.4.3 published 2023-07-09; major 8 first tag v8.0.0 published 2024-09-04; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2020-04-23"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2022-04-04"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2022-06-17"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2022-09-14"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2023-01-30"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2023-04-27"
+        },
+        {
+          "major": "6",
+          "status": "unknown",
+          "released_at": "2023-07-28"
+        },
+        {
+          "major": "7",
+          "status": "unknown",
+          "released_at": "2024-02-20"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2024-09-04"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:rescript",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1",
+      "evidence_note": "github releases rescript-lang/rescript: major 1 last tag 1.9.0 published 2017-08-25; major 5 first tag 5.2.0 published 2019-09-23; zero publishes since || github releases rescript-lang/rescript: major 2 last tag 2.2.3 published 2018-03-19; major 5 first tag 5.2.0 published 2019-09-23; zero publishes since || github releases rescript-lang/rescript: major 3 last tag 3.1.0 published 2018-05-21; major 5 first tag 5.2.0 published 2019-09-23; zero publishes since || github releases rescript-lang/rescript: major 5 last tag 5.2.1 published 2019-10-17; major 9 first tag 9.0.0 published 2021-02-10; zero publishes since || github releases rescript-lang/rescript: major 6 last tag 6.2.1 published 2019-10-17; major 9 first tag 9.0.0 published 2021-02-10; zero publishes since || github releases rescript-lang/rescript: major 7 last tag 7.3.2 published 2020-05-08; major 10 first tag 10.0.0 published 2022-08-24; zero publishes since || github releases rescript-lang/rescript: major 8 last tag 8.4.2 published 2020-12-11; major 10 first tag 10.0.0 published 2022-08-24; zero publishes since || github releases rescript-lang/rescript: major 9 last tag 9.1.4 published 2021-06-20; major 10 first tag 10.0.0 published 2022-08-24; zero publishes since || github releases rescript-lang/rescript: major 10 last tag 10.1.4 published 2023-03-28; major 12 first tag v12.0.0 published 2025-11-25; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2016-08-31"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2018-03-19"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2018-04-15"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2019-09-23"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-09-25"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2019-12-08"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2020-06-24"
+        },
+        {
+          "major": "9",
+          "status": "eol",
+          "released_at": "2021-02-10"
+        },
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2022-08-24"
+        },
+        {
+          "major": "11",
+          "status": "unknown",
+          "released_at": "2024-01-11"
+        },
+        {
+          "major": "12",
+          "status": "current",
+          "released_at": "2025-11-25"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:retirejs",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/RetireJS/retire.js/releases?per_page=100&page=1",
+      "evidence_note": "github releases RetireJS/retire.js: major 1 last tag 1.1.1 published 2015-07-22; major 4 first tag 4.2.1 published 2023-05-02; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2015-04-07"
+        },
+        {
+          "major": "4",
+          "status": "unknown",
+          "released_at": "2023-05-02"
+        },
+        {
+          "major": "5",
+          "status": "unknown",
+          "released_at": "2024-05-29"
+        },
+        {
+          "major": "6",
+          "status": "current",
+          "released_at": "2026-10-06"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:revel",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/revel/revel/releases?per_page=100&page=1",
+      "evidence_note": "github releases revel/revel: major 0 last tag v0.21.0 published 2018-10-30; major 1 first tag v1.0.0 published 2020-07-12; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2013-09-16"
+        },
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2020-07-12"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:riot-os",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1",
+      "evidence_note": "github releases RIOT-OS/RIOT: major 2013 last tag 2013.08 published 2014-05-24; major 2015 first tag 2015.09 published 2015-10-05; zero publishes since || github releases RIOT-OS/RIOT: major 2014 last tag 2014.12 published 2015-01-03; major 2016 first tag 2016.04 published 2016-04-22; zero publishes since || github releases RIOT-OS/RIOT: major 2015 last tag 2015.12 published 2016-01-10; major 2017 first tag 2017.01 published 2017-02-01; zero publishes since || github releases RIOT-OS/RIOT: major 2016 last tag 2016.10 published 2016-11-11; major 2018 first tag 2018.01 published 2018-01-31; zero publishes since || github releases RIOT-OS/RIOT: major 2017 last tag 2017.10 published 2017-10-27; major 2019 first tag 2019.01 published 2019-02-15; zero publishes since || github releases RIOT-OS/RIOT: major 2018 last tag 2018.10.1 published 2019-02-05; major 2021 first tag 2021.01 published 2021-02-04; zero publishes since || github releases RIOT-OS/RIOT: major 2019 last tag 2019.10 published 2019-10-31; major 2021 first tag 2021.01 published 2021-02-04; zero publishes since || github releases RIOT-OS/RIOT: major 2020 last tag 2020.10 published 2020-10-30; major 2022 first tag 2022.01 published 2022-02-01; zero publishes since || github releases RIOT-OS/RIOT: major 2021 last tag 2021.10 published 2021-10-28; major 2023 first tag 2023.01 published 2023-01-31; zero publishes since || github releases RIOT-OS/RIOT: major 2022 last tag 2022.10 published 2022-12-02; major 2024 first tag 2024.01 published 2024-02-08; zero publishes since || github releases RIOT-OS/RIOT: major 2023 last tag 2023.10 published 2023-11-21; major 2025 first tag 2025.01 published 2025-02-04; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "2013",
+          "status": "eol",
+          "released_at": "2014-05-24"
+        },
+        {
+          "major": "2014",
+          "status": "eol",
+          "released_at": "2014-01-21"
+        },
+        {
+          "major": "2015",
+          "status": "eol",
+          "released_at": "2015-10-05"
+        },
+        {
+          "major": "2016",
+          "status": "eol",
+          "released_at": "2016-04-22"
+        },
+        {
+          "major": "2017",
+          "status": "eol",
+          "released_at": "2017-02-01"
+        },
+        {
+          "major": "2018",
+          "status": "eol",
+          "released_at": "2018-01-31"
+        },
+        {
+          "major": "2019",
+          "status": "eol",
+          "released_at": "2019-02-15"
+        },
+        {
+          "major": "2020",
+          "status": "eol",
+          "released_at": "2020-02-03"
+        },
+        {
+          "major": "2021",
+          "status": "eol",
+          "released_at": "2021-02-04"
+        },
+        {
+          "major": "2022",
+          "status": "eol",
+          "released_at": "2022-02-01"
+        },
+        {
+          "major": "2023",
+          "status": "eol",
+          "released_at": "2023-01-31"
+        },
+        {
+          "major": "2024",
+          "status": "unknown",
+          "released_at": "2024-02-08"
+        },
+        {
+          "major": "2025",
+          "status": "unknown",
+          "released_at": "2025-02-04"
+        },
+        {
+          "major": "2026",
+          "status": "current",
+          "released_at": "2026-02-10"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:risingwave",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/risingwavelabs/risingwave/releases?per_page=100&page=1",
+      "evidence_note": "github releases risingwavelabs/risingwave: major 0 last tag v0.19.3 published 2023-06-28; major 2 first tag v2.0.1 published 2024-09-26; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2022-02-25"
+        },
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2023-07-12"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2024-09-26"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2026-06-11"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:rocksdb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/facebook/rocksdb/releases?per_page=100&page=1",
+      "evidence_note": "github releases facebook/rocksdb: major 3 last tag v3.10 published 2015-04-03; major 5 first tag v5.0.1 published 2017-01-06; zero publishes since || github releases facebook/rocksdb: major 4 last tag v4.13.5 published 2016-12-12; major 6 first tag v6.0.1 published 2019-04-16; zero publishes since || github releases facebook/rocksdb: major 5 last tag v5.18.4 published 2020-02-11; major 7 first tag v7.0.1 published 2022-03-12; zero publishes since || github releases facebook/rocksdb: major 6 last tag v6.29.5 published 2022-03-29; major 9 first tag v9.0.0 published 2024-03-19; zero publishes since || github releases facebook/rocksdb: major 7 last tag v7.10.2 published 2023-03-02; major 9 first tag v9.0.0 published 2024-03-19; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2015-04-03"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2015-10-21"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2017-01-06"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-04-16"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2022-03-12"
+        },
+        {
+          "major": "8",
+          "status": "unknown",
+          "released_at": "2023-03-18"
+        },
+        {
+          "major": "9",
+          "status": "unknown",
+          "released_at": "2024-03-19"
+        },
+        {
+          "major": "10",
+          "status": "unknown",
+          "released_at": "2025-03-31"
+        },
+        {
+          "major": "11",
+          "status": "current",
+          "released_at": "2026-04-07"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:rr",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/rr-debugger/rr/releases?per_page=100&page=1",
+      "evidence_note": "github releases rr-debugger/rr: major 3 last tag 3.2.0 published 2015-10-22; major 5 first tag 5.0.0 published 2017-09-07; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2015-10-22"
+        },
+        {
+          "major": "4",
+          "status": "unknown",
+          "released_at": "2015-10-22"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2017-09-07"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:rt-thread",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/RT-Thread/rt-thread/releases?per_page=100&page=1",
+      "evidence_note": "github releases RT-Thread/rt-thread: major 1 last tag v1.2.5 published 2015-10-15; major 3 first tag v3.0.0 published 2017-11-06; zero publishes since || github releases RT-Thread/rt-thread: major 2 last tag v2.1.0 published 2016-04-24; major 3 first tag v3.0.0 published 2017-11-06; zero publishes since || github releases RT-Thread/rt-thread: major 3 last tag v3.1.5 published 2021-06-08; major 5 first tag v5.0.0 published 2023-03-31; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2014-11-03"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2015-02-02"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2017-11-06"
+        },
+        {
+          "major": "4",
+          "status": "unknown",
+          "released_at": "2019-01-27"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2023-03-31"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sanic",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1",
+      "evidence_note": "github releases sanic-org/sanic: major 0 last tag 0.8.0 published 2018-08-17; major 20 first tag v20.3.0 published 2020-05-14; zero publishes since || github releases sanic-org/sanic: major 18 last tag 18.12.0 published 2018-12-27; major 20 first tag v20.3.0 published 2020-05-14; zero publishes since || github releases sanic-org/sanic: major 19 last tag v19.12.5 published 2021-02-16; major 22 first tag v22.3.0 published 2022-03-31; zero publishes since || github releases sanic-org/sanic: major 20 last tag v20.12.7 published 2022-07-31; major 24 first tag v24.6.0 published 2024-06-30; zero publishes since || github releases sanic-org/sanic: major 21 last tag v21.12.2 published 2022-07-31; major 24 first tag v24.6.0 published 2024-06-30; zero publishes since || github releases sanic-org/sanic: major 22 last tag v22.12.0 published 2022-12-27; major 24 first tag v24.6.0 published 2024-06-30; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2016-11-29"
+        },
+        {
+          "major": "18",
+          "status": "eol",
+          "released_at": "2018-12-27"
+        },
+        {
+          "major": "19",
+          "status": "eol",
+          "released_at": "2019-03-17"
+        },
+        {
+          "major": "20",
+          "status": "eol",
+          "released_at": "2020-05-14"
+        },
+        {
+          "major": "21",
+          "status": "eol",
+          "released_at": "2021-03-21"
+        },
+        {
+          "major": "22",
+          "status": "eol",
+          "released_at": "2022-03-31"
+        },
+        {
+          "major": "23",
+          "status": "unknown",
+          "released_at": "2023-03-26"
+        },
+        {
+          "major": "24",
+          "status": "unknown",
+          "released_at": "2024-06-30"
+        },
+        {
+          "major": "25",
+          "status": "current",
+          "released_at": "2025-03-31"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:semantic-release",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/semantic-release/semantic-release/releases?per_page=100&page=1",
+      "evidence_note": "github releases semantic-release/semantic-release: major 15 last tag v15.14.0 published 2019-12-21; major 18 first tag v18.0.0 published 2021-09-17; zero publishes since || github releases semantic-release/semantic-release: major 16 last tag v16.0.4 published 2020-01-27; major 18 first tag v18.0.0 published 2021-09-17; zero publishes since || github releases semantic-release/semantic-release: major 17 last tag v17.4.7 published 2021-08-25; major 20 first tag v20.0.0 published 2023-01-06; zero publishes since || github releases semantic-release/semantic-release: major 18 last tag v18.0.1 published 2021-11-24; major 20 first tag v20.0.0 published 2023-01-06; zero publishes since || github releases semantic-release/semantic-release: major 19 last tag v19.0.5 published 2022-08-23; major 22 first tag v22.0.0 published 2023-09-16; zero publishes since || github releases semantic-release/semantic-release: major 20 last tag v20.1.3 published 2023-03-17; major 24 first tag v24.0.0 published 2024-05-31; zero publishes since || github releases semantic-release/semantic-release: major 21 last tag v21.1.2 published 2023-09-16; major 25 first tag v25.0.0 published 2025-10-15; zero publishes since || github releases semantic-release/semantic-release: major 22 last tag v22.0.12 published 2023-12-12; major 25 first tag v25.0.0 published 2025-10-15; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "15",
+          "status": "eol",
+          "released_at": "2018-09-07"
+        },
+        {
+          "major": "16",
+          "status": "eol",
+          "released_at": "2020-01-09"
+        },
+        {
+          "major": "17",
+          "status": "eol",
+          "released_at": "2020-01-27"
+        },
+        {
+          "major": "18",
+          "status": "eol",
+          "released_at": "2021-09-17"
+        },
+        {
+          "major": "19",
+          "status": "eol",
+          "released_at": "2022-01-18"
+        },
+        {
+          "major": "20",
+          "status": "eol",
+          "released_at": "2023-01-06"
+        },
+        {
+          "major": "21",
+          "status": "eol",
+          "released_at": "2023-03-24"
+        },
+        {
+          "major": "22",
+          "status": "eol",
+          "released_at": "2023-09-16"
+        },
+        {
+          "major": "23",
+          "status": "unknown",
+          "released_at": "2024-01-12"
+        },
+        {
+          "major": "24",
+          "status": "unknown",
+          "released_at": "2024-05-31"
+        },
+        {
+          "major": "25",
+          "status": "unknown",
+          "released_at": "2025-10-15"
+        },
+        {
+          "major": "26",
+          "status": "current",
+          "released_at": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:serverless-framework",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/serverless/serverless/releases?per_page=100&page=1",
+      "evidence_note": "github releases serverless/serverless: major 1 last tag v1.83.3 published 2021-03-23; major 4 first tag v4.0.26 published 2024-05-23; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2021-03-23"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2020-11-26"
+        },
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2022-01-27"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2024-05-23"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:skaffold",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/GoogleContainerTools/skaffold/releases?per_page=100&page=1",
+      "evidence_note": "github releases GoogleContainerTools/skaffold: major 0 last tag v0.41.0 published 2019-10-25; major 2 first tag v2.0.0 published 2022-10-20; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-03-05"
+        },
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2019-11-07"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2022-10-20"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:slim",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/slimphp/Slim/releases?per_page=100&page=1",
+      "evidence_note": "github releases slimphp/Slim: major 2 last tag 2.6.3 published 2017-01-07; major 4 first tag 4.0.0 published 2019-08-01; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2013-07-14"
+        },
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2015-12-07"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2019-08-01"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:smol",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/smol-rs/smol/releases?per_page=100&page=1",
+      "evidence_note": "github releases smol-rs/smol: major 1 last tag v1.3.0 published 2022-11-29; major 2 first tag v2.0.0 published 2023-12-31; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2022-11-29"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2023-12-31"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sonarqube",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/SonarSource/sonarqube/releases?per_page=100&page=1",
+      "evidence_note": "github releases SonarSource/sonarqube: major 7 last tag 7.9.6 published 2021-03-30; major 10 first tag 10.0.0.68432 published 2023-04-04; zero publishes since || github releases SonarSource/sonarqube: major 8 last tag 8.9.10.61524 published 2022-10-21; major 24 first tag 24.12.0.100206 published 2024-12-02; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2021-03-30"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2020-04-29"
+        },
+        {
+          "major": "9",
+          "status": "unknown",
+          "released_at": "2021-07-05"
+        },
+        {
+          "major": "10",
+          "status": "unknown",
+          "released_at": "2023-04-04"
+        },
+        {
+          "major": "24",
+          "status": "unknown",
+          "released_at": "2024-12-02"
+        },
+        {
+          "major": "25",
+          "status": "unknown",
+          "released_at": "2025-01-07"
+        },
+        {
+          "major": "26",
+          "status": "current",
+          "released_at": "2026-01-06"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:spin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/fermyon/spin/releases?per_page=100&page=1",
+      "evidence_note": "github releases fermyon/spin: major 0 last tag v0.10.1 published 2023-03-08; major 3 first tag v3.0.0 published 2024-11-08; zero publishes since || github releases fermyon/spin: major 1 last tag v1.5.1 published 2023-09-26; major 3 first tag v3.0.0 published 2024-11-08; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2022-03-31"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2023-03-21"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2023-11-03"
+        },
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2024-11-08"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2026-04-20"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sqlfluff",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/sqlfluff/sqlfluff/releases?per_page=100&page=1",
+      "evidence_note": "github releases sqlfluff/sqlfluff: major 0 last tag 0.13.2 published 2022-05-20; major 3 first tag 3.0.0 published 2024-03-12; zero publishes since || github releases sqlfluff/sqlfluff: major 1 last tag 1.4.5 published 2022-12-19; major 3 first tag 3.0.0 published 2024-03-12; zero publishes since || github releases sqlfluff/sqlfluff: major 2 last tag 2.3.5 published 2023-10-27; major 4 first tag 4.0.0 published 2026-01-15; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-11-09"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2022-06-17"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2023-03-14"
+        },
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2024-03-12"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2026-01-15"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:stack",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/commercialhaskell/stack/releases?per_page=100&page=1",
+      "evidence_note": "github releases commercialhaskell/stack: major 0 last tag v0.1.10.1 published 2015-12-13; major 2 first tag v2.1.0.1 published 2019-05-26; zero publishes since || github releases commercialhaskell/stack: major 1 last tag v1.9.3 published 2018-12-02; major 3 first tag v3.1.1 published 2024-07-28; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2015-06-23"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2015-12-24"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2019-05-26"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2024-07-28"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:starrocks",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/StarRocks/starrocks/releases?per_page=100&page=1",
+      "evidence_note": "github releases StarRocks/starrocks: major 1 last tag 1.19.5 published 2021-12-20; major 3 first tag 3.0.0 published 2023-05-17; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2021-11-02"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2022-01-22"
+        },
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2023-05-17"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2025-10-17"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:staticcheck",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/dominikh/go-tools/releases?per_page=100&page=1",
+      "evidence_note": "github releases dominikh/go-tools: major 0 last tag v0.3.3 published 2022-07-29; major 2024 first tag 2024.1 published 2024-08-13; zero publishes since || github releases dominikh/go-tools: major 2017 last tag 2017.2.2 published 2018-01-11; major 2020 first tag 2020.1.2 published 2020-02-21; zero publishes since || github releases dominikh/go-tools: major 2019 last tag 2019.2.3 published 2019-09-04; major 2021 first tag 2021.1 published 2021-05-25; zero publishes since || github releases dominikh/go-tools: major 2020 last tag 2020.2.4 published 2021-05-01; major 2023 first tag 2023.1 published 2023-02-03; zero publishes since || github releases dominikh/go-tools: major 2021 last tag 2021.1.2 published 2021-11-11; major 2023 first tag 2023.1 published 2023-02-03; zero publishes since || github releases dominikh/go-tools: major 2022 last tag 2022.1.2 published 2022-05-17; major 2024 first tag 2024.1 published 2024-08-13; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2022-07-29"
+        },
+        {
+          "major": "2017",
+          "status": "eol",
+          "released_at": "2017-11-20"
+        },
+        {
+          "major": "2019",
+          "status": "eol",
+          "released_at": "2019-01-02"
+        },
+        {
+          "major": "2020",
+          "status": "eol",
+          "released_at": "2020-02-21"
+        },
+        {
+          "major": "2021",
+          "status": "eol",
+          "released_at": "2021-05-25"
+        },
+        {
+          "major": "2022",
+          "status": "eol",
+          "released_at": "2022-03-30"
+        },
+        {
+          "major": "2023",
+          "status": "unknown",
+          "released_at": "2023-02-03"
+        },
+        {
+          "major": "2024",
+          "status": "unknown",
+          "released_at": "2024-08-13"
+        },
+        {
+          "major": "2025",
+          "status": "unknown",
+          "released_at": "2025-02-11"
+        },
+        {
+          "major": "2026",
+          "status": "current",
+          "released_at": "2026-02-13"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:strace",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/strace/strace/releases?per_page=100&page=1",
+      "evidence_note": "github releases strace/strace: major 4 last tag v4.26 published 2018-12-27; major 6 first tag v6.0 published 2022-10-29; zero publishes since || github releases strace/strace: major 5 last tag v5.19 published 2022-08-12; major 7 first tag v7.0 published 2026-04-26; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2017-01-17"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2019-03-19"
+        },
+        {
+          "major": "6",
+          "status": "unknown",
+          "released_at": "2022-10-29"
+        },
+        {
+          "major": "7",
+          "status": "current",
+          "released_at": "2026-04-26"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:stryker-mutator-core",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/stryker-mutator/stryker-js/releases?per_page=100&page=1",
+      "evidence_note": "github releases stryker-mutator/stryker-js: major 0 last tag v0.2.1 published 2016-04-14; major 4 first tag v4.0.0 published 2020-10-07; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2016-03-24"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2020-10-07"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2021-05-14"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2022-05-03"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2023-06-02"
+        },
+        {
+          "major": "8",
+          "status": "unknown",
+          "released_at": "2023-11-30"
+        },
+        {
+          "major": "9",
+          "status": "unknown",
+          "released_at": "2025-05-13"
+        },
+        {
+          "major": "10",
+          "status": "current",
+          "released_at": "2026-08-14"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:subfinder",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/projectdiscovery/subfinder/releases?per_page=100&page=1",
+      "evidence_note": "github releases projectdiscovery/subfinder: major 0 last tag 0.2 published 2018-05-28; major 2 first tag v2.0 published 2019-12-05; zero publishes since || github releases projectdiscovery/subfinder: major 1 last tag 1.2 published 2018-10-27; major 2 first tag v2.0 published 2019-12-05; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-04-30"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2018-06-26"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2019-12-05"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:swagger",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/swagger-api/swagger-ui/releases?per_page=100&page=1",
+      "evidence_note": "github releases swagger-api/swagger-ui: major 3 last tag v3.52.5 published 2021-10-14; major 5 first tag v5.0.0 published 2023-06-12; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2019-02-24"
+        },
+        {
+          "major": "4",
+          "status": "unknown",
+          "released_at": "2021-11-03"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2023-06-12"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:swoole",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/swoole/swoole-src/releases?per_page=100&page=1",
+      "evidence_note": "github releases swoole/swoole-src: major 1 last tag v1.10.5 published 2018-05-14; major 5 first tag v5.0.0 published 2022-08-01; zero publishes since || github releases swoole/swoole-src: major 2 last tag v2.2.0 published 2018-05-23; major 5 first tag v5.0.0 published 2022-08-01; zero publishes since || github releases swoole/swoole-src: major 4 last tag v4.8.13 published 2023-02-23; major 6 first tag v6.0.0 published 2024-12-16; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2017-01-09"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2016-12-02"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2018-06-14"
+        },
+        {
+          "major": "5",
+          "status": "unknown",
+          "released_at": "2022-08-01"
+        },
+        {
+          "major": "6",
+          "status": "current",
+          "released_at": "2024-12-16"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tapable",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/webpack/tapable/releases?per_page=100&page=1",
+      "evidence_note": "github releases webpack/tapable: major 0 last tag v0.2.9 published 2018-11-27; major 2 first tag v2.0.0 published 2020-09-17; zero publishes since || github releases webpack/tapable: major 1 last tag v1.1.3 published 2019-06-14; major 2 first tag v2.0.0 published 2020-09-17; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-11-27"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2018-09-12"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2020-09-17"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:taskfile",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/go-task/task/releases?per_page=100&page=1",
+      "evidence_note": "github releases go-task/task: major 1 last tag v1.4.4 published 2017-11-19; major 3 first tag v3.0.0 published 2020-08-17; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2017-02-28"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2018-03-08"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2020-08-17"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tempo",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/grafana/tempo/releases?per_page=100&page=1",
+      "evidence_note": "github releases grafana/tempo: major 0 last tag v0.7.0 published 2021-04-22; major 2 first tag v2.0.0 published 2023-01-31; zero publishes since || github releases grafana/tempo: major 1 last tag v1.5.0 published 2022-08-17; major 3 first tag v3.0.0 published 2026-05-28; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2020-10-23"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2021-06-08"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2023-01-31"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2026-05-28"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:terminusdb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/terminusdb/terminusdb/releases?per_page=100&page=1",
+      "evidence_note": "github releases terminusdb/terminusdb: major 1 last tag v1.1.3 published 2020-01-23; major 10 first tag v10.0.0 published 2021-09-10; zero publishes since || github releases terminusdb/terminusdb: major 2 last tag v2.0.3 published 2022-03-24; major 12 first tag v12.0.0 published 2025-12-02; zero publishes since || github releases terminusdb/terminusdb: major 3 last tag v3.0.4 published 2022-03-24; major 12 first tag v12.0.0 published 2025-12-02; zero publishes since || github releases terminusdb/terminusdb: major 4 last tag v4.2.1 published 2021-04-23; major 11 first tag v11.0.0 published 2023-01-30; zero publishes since || github releases terminusdb/terminusdb: major 10 last tag v10.1.11 published 2023-01-04; major 12 first tag v12.0.0 published 2025-12-02; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2019-10-01"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2020-07-08"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2020-09-09"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2020-12-04"
+        },
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2021-09-10"
+        },
+        {
+          "major": "11",
+          "status": "unknown",
+          "released_at": "2023-01-30"
+        },
+        {
+          "major": "12",
+          "status": "current",
+          "released_at": "2025-12-02"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testcontainers-postgresql",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1",
+      "evidence_note": "github releases testcontainers/testcontainers-node: major 2 last tag v2.20.0 published 2020-07-19; major 8 first tag v8.1.0 published 2021-12-10; zero publishes since || github releases testcontainers/testcontainers-node: major 3 last tag v3.5.0 published 2020-09-17; major 8 first tag v8.1.0 published 2021-12-10; zero publishes since || github releases testcontainers/testcontainers-node: major 4 last tag v4.7.0 published 2020-10-26; major 8 first tag v8.1.0 published 2021-12-10; zero publishes since || github releases testcontainers/testcontainers-node: major 5 last tag v5.1.0 published 2020-11-03; major 8 first tag v8.1.0 published 2021-12-10; zero publishes since || github releases testcontainers/testcontainers-node: major 6 last tag v6.4.2 published 2021-01-20; major 9 first tag v9.0.0 published 2022-10-29; zero publishes since || github releases testcontainers/testcontainers-node: major 7 last tag v7.24.0 published 2021-11-29; major 10 first tag v10.0.1 published 2023-08-03; zero publishes since || github releases testcontainers/testcontainers-node: major 8 last tag v8.16.0 published 2022-10-22; major 11 first tag v11.0.0 published 2025-05-26; zero publishes since || github releases testcontainers/testcontainers-node: major 9 last tag v9.12.0 published 2023-07-20; major 11 first tag v11.0.0 published 2025-05-26; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2020-07-06"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2020-07-21"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2020-09-17"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2020-10-29"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2020-11-06"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2021-01-23"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2021-12-10"
+        },
+        {
+          "major": "9",
+          "status": "eol",
+          "released_at": "2022-10-29"
+        },
+        {
+          "major": "10",
+          "status": "unknown",
+          "released_at": "2023-08-03"
+        },
+        {
+          "major": "11",
+          "status": "unknown",
+          "released_at": "2025-05-26"
+        },
+        {
+          "major": "12",
+          "status": "current",
+          "released_at": "2026-05-19"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-angular",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/testing-library/angular-testing-library/releases?per_page=100&page=1",
+      "evidence_note": "github releases testing-library/angular-testing-library: major 1 last tag v1.1.0 published 2018-07-29; major 8 first tag v8.0.0 published 2019-09-18; zero publishes since || github releases testing-library/angular-testing-library: major 2 last tag v2.0.0 published 2018-10-20; major 9 first tag v9.0.0 published 2020-03-24; zero publishes since || github releases testing-library/angular-testing-library: major 3 last tag v3.2.0 published 2019-03-24; major 9 first tag v9.0.0 published 2020-03-24; zero publishes since || github releases testing-library/angular-testing-library: major 4 last tag v4.0.3 published 2019-05-13; major 10 first tag v10.0.0 published 2020-06-28; zero publishes since || github releases testing-library/angular-testing-library: major 5 last tag v5.0.1 published 2019-05-31; major 10 first tag v10.0.0 published 2020-06-28; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2018-07-28"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2018-10-20"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2018-11-02"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2019-05-05"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2019-05-29"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-05-31"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2019-06-17"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2019-09-18"
+        },
+        {
+          "major": "9",
+          "status": "eol",
+          "released_at": "2020-03-24"
+        },
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2020-06-28"
+        },
+        {
+          "major": "11",
+          "status": "eol",
+          "released_at": "2021-12-03"
+        },
+        {
+          "major": "12",
+          "status": "eol",
+          "released_at": "2022-06-09"
+        },
+        {
+          "major": "13",
+          "status": "eol",
+          "released_at": "2022-12-14"
+        },
+        {
+          "major": "14",
+          "status": "eol",
+          "released_at": "2023-05-01"
+        },
+        {
+          "major": "15",
+          "status": "unknown",
+          "released_at": "2023-11-28"
+        },
+        {
+          "major": "16",
+          "status": "unknown",
+          "released_at": "2024-04-18"
+        },
+        {
+          "major": "17",
+          "status": "unknown",
+          "released_at": "2024-07-02"
+        },
+        {
+          "major": "18",
+          "status": "unknown",
+          "released_at": "2025-08-07"
+        },
+        {
+          "major": "19",
+          "status": "current",
+          "released_at": "2026-01-05"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-react",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1",
+      "evidence_note": "github releases testing-library/react-testing-library: major 1 last tag v1.10.0 published 2018-04-05; major 7 first tag v7.0.0 published 2019-04-25; zero publishes since || github releases testing-library/react-testing-library: major 2 last tag v2.5.2 published 2018-05-04; major 8 first tag v8.0.1 published 2019-05-30; zero publishes since || github releases testing-library/react-testing-library: major 3 last tag v3.1.7 published 2018-06-13; major 9 first tag v9.0.2 published 2019-08-09; zero publishes since || github releases testing-library/react-testing-library: major 4 last tag v4.1.8 published 2018-08-09; major 9 first tag v9.0.2 published 2019-08-09; zero publishes since || github releases testing-library/react-testing-library: major 5 last tag v5.9.0 published 2019-02-19; major 10 first tag v10.0.0 published 2020-03-12; zero publishes since || github releases testing-library/react-testing-library: major 6 last tag v6.1.2 published 2019-04-05; major 11 first tag v11.0.0 published 2020-09-02; zero publishes since || github releases testing-library/react-testing-library: major 7 last tag v7.0.1 published 2019-05-19; major 11 first tag v11.0.0 published 2020-09-02; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-03-19"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2018-03-19"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2018-04-06"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2018-05-06"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2018-06-19"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2018-08-09"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-02-24"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2019-04-25"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2019-05-30"
+        },
+        {
+          "major": "9",
+          "status": "eol",
+          "released_at": "2019-08-09"
+        },
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2020-03-12"
+        },
+        {
+          "major": "11",
+          "status": "eol",
+          "released_at": "2020-09-02"
+        },
+        {
+          "major": "12",
+          "status": "eol",
+          "released_at": "2021-06-23"
+        },
+        {
+          "major": "13",
+          "status": "eol",
+          "released_at": "2022-03-31"
+        },
+        {
+          "major": "14",
+          "status": "unknown",
+          "released_at": "2023-02-16"
+        },
+        {
+          "major": "15",
+          "status": "unknown",
+          "released_at": "2024-04-10"
+        },
+        {
+          "major": "16",
+          "status": "current",
+          "released_at": "2024-06-03"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-svelte",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/testing-library/svelte-testing-library/releases?per_page=100&page=1",
+      "evidence_note": "github releases testing-library/svelte-testing-library: major 1 last tag v1.11.2 published 2020-03-13; major 4 first tag v4.0.0 published 2023-06-24; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2019-05-03"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2020-03-13"
+        },
+        {
+          "major": "4",
+          "status": "unknown",
+          "released_at": "2023-06-24"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2024-04-18"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-vue",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/testing-library/vue-testing-library/releases?per_page=100&page=1",
+      "evidence_note": "github releases testing-library/vue-testing-library: major 0 last tag 0.16.0 published 2019-03-23; major 6 first tag v6.0.0 published 2020-10-31; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-12-07"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2019-06-01"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2019-08-13"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2019-08-19"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2019-10-09"
+        },
+        {
+          "major": "5",
+          "status": "unknown",
+          "released_at": "2020-03-13"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2020-10-31"
+        },
+        {
+          "major": "7",
+          "status": "unknown",
+          "released_at": "2023-03-11"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2023-10-31"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:textlint",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/textlint/textlint/releases?per_page=100&page=1",
+      "evidence_note": "github releases textlint/textlint: major 13 last tag v13.4.1 published 2023-11-25; major 15 first tag v15.0.0 published 2025-06-22; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "12",
+          "status": "eol",
+          "released_at": "2021-05-24"
+        },
+        {
+          "major": "13",
+          "status": "eol",
+          "released_at": "2023-01-27"
+        },
+        {
+          "major": "14",
+          "status": "unknown",
+          "released_at": "2024-02-03"
+        },
+        {
+          "major": "15",
+          "status": "unknown",
+          "released_at": "2025-06-22"
+        },
+        {
+          "major": "16",
+          "status": "current",
+          "released_at": "2026-11-15"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:timescaledb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/timescale/timescaledb/releases?per_page=100&page=1",
+      "evidence_note": "github releases timescale/timescaledb: major 0 last tag 0.12.1 published 2018-09-19; major 2 first tag 2.0.0 published 2020-12-21; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2017-06-28"
+        },
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2018-10-30"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2020-12-21"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:triton",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/triton-inference-server/server/releases?per_page=100&page=1",
+      "evidence_note": "github releases triton-inference-server/server: major 0 last tag v0.11.0 published 2019-02-28; major 2 first tag v2.0.0 published 2020-06-30; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-11-27"
+        },
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2019-03-18"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2020-06-30"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:typedb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/typedb/typedb/releases?per_page=100&page=1",
+      "evidence_note": "github releases typedb/typedb: major 0 last tag 0.18.0 published 2017-11-27; major 2 first tag 2.0.0 published 2021-04-01; zero publishes since || github releases typedb/typedb: major 1 last tag 1.8.4 published 2020-11-10; major 3 first tag 3.0.0 published 2024-12-20; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2016-09-15"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2017-12-14"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2021-04-01"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2024-12-20"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:typescript-eslint",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/typescript-eslint/typescript-eslint/releases?per_page=100&page=1",
+      "evidence_note": "github releases typescript-eslint/typescript-eslint: major 4 last tag v4.33.0 published 2021-10-04; major 6 first tag v6.0.0 published 2023-07-10; zero publishes since || github releases typescript-eslint/typescript-eslint: major 5 last tag v5.62.0 published 2023-07-10; major 8 first tag v8.0.0 published 2024-07-31; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2021-04-12"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2021-10-11"
+        },
+        {
+          "major": "6",
+          "status": "unknown",
+          "released_at": "2023-07-10"
+        },
+        {
+          "major": "7",
+          "status": "unknown",
+          "released_at": "2024-02-12"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2024-07-31"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:typescript-eslint-eslint-plugin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/typescript-eslint/typescript-eslint/releases?per_page=100&page=1",
+      "evidence_note": "github releases typescript-eslint/typescript-eslint: major 5 last tag v5.62.0 published 2023-07-10; major 8 first tag v8.0.0 published 2024-07-31; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2021-04-12"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2021-10-11"
+        },
+        {
+          "major": "6",
+          "status": "unknown",
+          "released_at": "2023-07-10"
+        },
+        {
+          "major": "7",
+          "status": "unknown",
+          "released_at": "2024-02-12"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2024-07-31"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:typescript-eslint-parser",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/typescript-eslint/typescript-eslint/releases?per_page=100&page=1",
+      "evidence_note": "github releases typescript-eslint/typescript-eslint: major 5 last tag v5.62.0 published 2023-07-10; major 8 first tag v8.0.0 published 2024-07-31; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2021-04-12"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2021-10-11"
+        },
+        {
+          "major": "6",
+          "status": "unknown",
+          "released_at": "2023-07-10"
+        },
+        {
+          "major": "7",
+          "status": "unknown",
+          "released_at": "2024-02-12"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2024-07-31"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:unbuild",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/unjs/unbuild/releases?per_page=100&page=1",
+      "evidence_note": "github releases unjs/unbuild: major 1 last tag v1.2.1 published 2023-04-13; major 3 first tag v3.0.1 published 2024-12-13; zero publishes since || github releases unjs/unbuild: major 2 last tag v2.0.0 published 2023-08-22; major 3 first tag v3.0.1 published 2024-12-13; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2023-03-31"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2023-08-22"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2024-12-13"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:unleash",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/Unleash/Unleash/releases?per_page=100&page=1",
+      "evidence_note": "github releases Unleash/Unleash: major 4 last tag v4.22.9 published 2023-06-06; major 6 first tag v6.0.0 published 2024-06-06; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2023-04-25"
+        },
+        {
+          "major": "5",
+          "status": "unknown",
+          "released_at": "2023-04-26"
+        },
+        {
+          "major": "6",
+          "status": "unknown",
+          "released_at": "2024-06-06"
+        },
+        {
+          "major": "7",
+          "status": "unknown",
+          "released_at": "2025-06-11"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2026-06-09"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:uptrace",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/uptrace/uptrace/releases?per_page=100&page=1",
+      "evidence_note": "github releases uptrace/uptrace: major 0 last tag v0.2.16 published 2022-06-08; major 2 first tag v2.0.0 published 2025-07-24; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2021-12-25"
+        },
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2022-09-06"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2025-07-24"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vcpkg",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/releases?per_page=100&page=1",
+      "evidence_note": "github releases microsoft/vcpkg: major 2019 last tag 2019.12 published 2020-01-09; major 2021 first tag 2021.04.30 published 2021-05-02; zero publishes since || github releases microsoft/vcpkg: major 2020 last tag 2020.11 published 2020-11-03; major 2022 first tag 2022.02.23 published 2022-02-25; zero publishes since || github releases microsoft/vcpkg: major 2021 last tag 2021.12.31 published 2022-02-25; major 2024 first tag 2024.01.12 published 2024-01-13; zero publishes since || github releases microsoft/vcpkg: major 2022 last tag 2022.11.14 published 2022-11-14; major 2024 first tag 2024.01.12 published 2024-01-13; zero publishes since || github releases microsoft/vcpkg: major 2023 last tag 2023.12.12 published 2023-12-13; major 2025 first tag 2025.01.13 published 2025-01-17; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "2019",
+          "status": "eol",
+          "released_at": "2019-07-19"
+        },
+        {
+          "major": "2020",
+          "status": "eol",
+          "released_at": "2020-02-06"
+        },
+        {
+          "major": "2021",
+          "status": "eol",
+          "released_at": "2021-05-02"
+        },
+        {
+          "major": "2022",
+          "status": "eol",
+          "released_at": "2022-02-25"
+        },
+        {
+          "major": "2023",
+          "status": "eol",
+          "released_at": "2023-01-09"
+        },
+        {
+          "major": "2024",
+          "status": "unknown",
+          "released_at": "2024-01-13"
+        },
+        {
+          "major": "2025",
+          "status": "unknown",
+          "released_at": "2025-01-17"
+        },
+        {
+          "major": "2026",
+          "status": "current",
+          "released_at": "2026-01-21"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vitess",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1",
+      "evidence_note": "github releases vitessio/vitess: major 2 last tag v2.2 published 2018-05-31; major 4 first tag v4.0.0 published 2019-11-05; zero publishes since || github releases vitessio/vitess: major 3 last tag v3.0 published 2018-12-10; major 5 first tag v5.0.0 published 2020-01-13; zero publishes since || github releases vitessio/vitess: major 4 last tag v4.0.1 published 2019-11-15; major 9 first tag v9.0.0 published 2021-01-26; zero publishes since || github releases vitessio/vitess: major 5 last tag v5.0.1 published 2020-01-15; major 9 first tag v9.0.0 published 2021-01-26; zero publishes since || github releases vitessio/vitess: major 7 last tag v7.0.3 published 2020-10-22; major 12 first tag v12.0.0 published 2021-10-26; zero publishes since || github releases vitessio/vitess: major 8 last tag v8.0.0 published 2020-10-27; major 13 first tag v13.0.0 published 2022-02-22; zero publishes since || github releases vitessio/vitess: major 9 last tag v9.0.2 published 2021-05-25; major 14 first tag v14.0.0 published 2022-06-28; zero publishes since || github releases vitessio/vitess: major 10 last tag v10.0.5 published 2022-01-10; major 16 first tag v16.0.0 published 2023-02-28; zero publishes since || github releases vitessio/vitess: major 11 last tag v11.0.4 published 2022-01-10; major 16 first tag v16.0.0 published 2023-02-28; zero publishes since || github releases vitessio/vitess: major 12 last tag v12.0.6 published 2022-09-01; major 18 first tag v18.0.0 published 2023-11-06; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2016-07-12"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2018-12-10"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2019-11-05"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2020-01-13"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2020-07-28"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2020-10-27"
+        },
+        {
+          "major": "9",
+          "status": "eol",
+          "released_at": "2021-01-26"
+        },
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2021-04-27"
+        },
+        {
+          "major": "11",
+          "status": "eol",
+          "released_at": "2021-07-27"
+        },
+        {
+          "major": "12",
+          "status": "eol",
+          "released_at": "2021-10-26"
+        },
+        {
+          "major": "13",
+          "status": "eol",
+          "released_at": "2022-02-22",
+          "eol_at": "2023-02-22"
+        },
+        {
+          "major": "14",
+          "status": "eol",
+          "released_at": "2022-06-28",
+          "eol_at": "2023-06-28"
+        },
+        {
+          "major": "15",
+          "status": "eol",
+          "released_at": "2022-10-25",
+          "eol_at": "2023-10-25"
+        },
+        {
+          "major": "16",
+          "status": "eol",
+          "released_at": "2023-02-28",
+          "eol_at": "2024-02-28"
+        },
+        {
+          "major": "17",
+          "status": "eol",
+          "released_at": "2023-06-27",
+          "eol_at": "2024-06-27"
+        },
+        {
+          "major": "18",
+          "status": "eol",
+          "released_at": "2023-11-06",
+          "eol_at": "2024-11-07"
+        },
+        {
+          "major": "19",
+          "status": "eol",
+          "released_at": "2024-03-06",
+          "eol_at": "2025-03-06"
+        },
+        {
+          "major": "20",
+          "status": "eol",
+          "released_at": "2024-06-27",
+          "eol_at": "2025-06-27"
+        },
+        {
+          "major": "21",
+          "status": "eol",
+          "released_at": "2024-10-29",
+          "eol_at": "2025-10-29"
+        },
+        {
+          "major": "22",
+          "status": "eol",
+          "released_at": "2025-04-29",
+          "eol_at": "2026-04-29"
+        },
+        {
+          "major": "23",
+          "status": "eol",
+          "released_at": "2025-11-04",
+          "eol_at": "2026-11-04"
+        },
+        {
+          "major": "24",
+          "status": "current",
+          "released_at": "2026-04-30"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vscode-vsce",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/Microsoft/vsce/releases?per_page=100&page=1",
+      "evidence_note": "github releases Microsoft/vsce: major 1 last tag v1.103.1 published 2021-11-04; major 3 first tag v3.0.0 published 2024-08-16; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2021-11-02"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2021-11-04"
+        },
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2024-08-16"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2026-09-14"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wasmer",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/wasmerio/wasmer/releases?per_page=100&page=1",
+      "evidence_note": "github releases wasmerio/wasmer: major 0 last tag 0.17.1 published 2020-06-24; major 3 first tag v3.0.0 published 2022-11-20; zero publishes since || github releases wasmerio/wasmer: major 1 last tag 1.0.2 published 2021-02-05; major 3 first tag v3.0.0 published 2022-11-20; zero publishes since || github releases wasmerio/wasmer: major 2 last tag 2.3.0 published 2022-06-07; major 4 first tag v4.0.0 published 2023-06-22; zero publishes since || github releases wasmerio/wasmer: major 3 last tag v3.3.0 published 2023-05-03; major 5 first tag v5.0.0 published 2024-10-29; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-11-23"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2021-01-05"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2021-06-16"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2022-11-20"
+        },
+        {
+          "major": "4",
+          "status": "unknown",
+          "released_at": "2023-06-22"
+        },
+        {
+          "major": "5",
+          "status": "unknown",
+          "released_at": "2024-10-29"
+        },
+        {
+          "major": "6",
+          "status": "unknown",
+          "released_at": "2025-04-24"
+        },
+        {
+          "major": "7",
+          "status": "current",
+          "released_at": "2026-01-28"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wasmtime",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/bytecodealliance/wasmtime/releases?per_page=100&page=1",
+      "evidence_note": "github releases bytecodealliance/wasmtime: major 0 last tag v0.40.1 published 2022-08-31; major 13 first tag v13.0.0 published 2023-09-20; zero publishes since || github releases bytecodealliance/wasmtime: major 1 last tag v1.0.2 published 2022-11-11; major 15 first tag v15.0.0 published 2023-11-20; zero publishes since || github releases bytecodealliance/wasmtime: major 2 last tag v2.0.2 published 2022-11-10; major 15 first tag v15.0.0 published 2023-11-20; zero publishes since || github releases bytecodealliance/wasmtime: major 3 last tag v3.0.1 published 2022-12-01; major 16 first tag v16.0.0 published 2023-12-20; zero publishes since || github releases bytecodealliance/wasmtime: major 4 last tag v4.0.1 published 2023-03-08; major 19 first tag v19.0.0 published 2024-03-20; zero publishes since || github releases bytecodealliance/wasmtime: major 5 last tag v5.0.1 published 2023-03-08; major 19 first tag v19.0.0 published 2024-03-20; zero publishes since || github releases bytecodealliance/wasmtime: major 6 last tag v6.0.2 published 2023-04-27; major 21 first tag v21.0.0 published 2024-05-20; zero publishes since || github releases bytecodealliance/wasmtime: major 7 last tag v7.0.1 published 2023-04-27; major 21 first tag v21.0.0 published 2024-05-20; zero publishes since || github releases bytecodealliance/wasmtime: major 8 last tag v8.0.1 published 2023-04-27; major 21 first tag v21.0.0 published 2024-05-20; zero publishes since || github releases bytecodealliance/wasmtime: major 9 last tag v9.0.4 published 2023-06-13; major 22 first tag v22.0.0 published 2024-06-20; zero publishes since || github releases bytecodealliance/wasmtime: major 10 last tag v10.0.2 published 2023-09-14; major 25 first tag v25.0.0 published 2024-09-20; zero publishes since || github releases bytecodealliance/wasmtime: major 11 last tag v11.0.2 published 2023-09-14; major 25 first tag v25.0.0 published 2024-09-20; zero publishes since || github releases bytecodealliance/wasmtime: major 12 last tag v12.0.2 published 2023-09-14; major 25 first tag v25.0.0 published 2024-09-20; zero publishes since || github releases bytecodealliance/wasmtime: major 13 last tag v13.0.1 published 2023-10-26; major 27 first tag v27.0.0 published 2024-11-20; zero publishes since || github releases bytecodealliance/wasmtime: major 14 last tag v14.0.4 published 2023-11-01; major 27 first tag v27.0.0 published 2024-11-20; zero publishes since || github releases bytecodealliance/wasmtime: major 15 last tag v15.0.1 published 2023-12-01; major 28 first tag v28.0.0 published 2024-12-20; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2019-08-21"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2022-09-20"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2022-10-20"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2022-11-21"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2022-12-21"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2023-01-20"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2023-02-20"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2023-03-20"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2023-04-20"
+        },
+        {
+          "major": "9",
+          "status": "eol",
+          "released_at": "2023-05-22"
+        },
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2023-06-20"
+        },
+        {
+          "major": "11",
+          "status": "eol",
+          "released_at": "2023-07-20"
+        },
+        {
+          "major": "12",
+          "status": "eol",
+          "released_at": "2023-08-21"
+        },
+        {
+          "major": "13",
+          "status": "eol",
+          "released_at": "2023-09-20"
+        },
+        {
+          "major": "14",
+          "status": "eol",
+          "released_at": "2023-10-20"
+        },
+        {
+          "major": "15",
+          "status": "eol",
+          "released_at": "2023-11-20"
+        },
+        {
+          "major": "16",
+          "status": "unknown",
+          "released_at": "2023-12-20"
+        },
+        {
+          "major": "17",
+          "status": "unknown",
+          "released_at": "2024-01-25"
+        },
+        {
+          "major": "18",
+          "status": "unknown",
+          "released_at": "2024-02-20"
+        },
+        {
+          "major": "19",
+          "status": "unknown",
+          "released_at": "2024-03-20"
+        },
+        {
+          "major": "20",
+          "status": "unknown",
+          "released_at": "2024-04-22"
+        },
+        {
+          "major": "21",
+          "status": "unknown",
+          "released_at": "2024-05-20"
+        },
+        {
+          "major": "22",
+          "status": "unknown",
+          "released_at": "2024-06-20"
+        },
+        {
+          "major": "23",
+          "status": "unknown",
+          "released_at": "2024-07-22"
+        },
+        {
+          "major": "24",
+          "status": "unknown",
+          "released_at": "2024-08-20"
+        },
+        {
+          "major": "25",
+          "status": "unknown",
+          "released_at": "2024-09-20"
+        },
+        {
+          "major": "26",
+          "status": "unknown",
+          "released_at": "2024-10-22"
+        },
+        {
+          "major": "27",
+          "status": "unknown",
+          "released_at": "2024-11-20"
+        },
+        {
+          "major": "28",
+          "status": "unknown",
+          "released_at": "2024-12-20"
+        },
+        {
+          "major": "29",
+          "status": "unknown",
+          "released_at": "2025-01-20"
+        },
+        {
+          "major": "30",
+          "status": "unknown",
+          "released_at": "2025-02-20"
+        },
+        {
+          "major": "31",
+          "status": "unknown",
+          "released_at": "2025-03-20"
+        },
+        {
+          "major": "32",
+          "status": "unknown",
+          "released_at": "2025-04-21"
+        },
+        {
+          "major": "33",
+          "status": "unknown",
+          "released_at": "2025-05-20"
+        },
+        {
+          "major": "34",
+          "status": "unknown",
+          "released_at": "2025-06-20"
+        },
+        {
+          "major": "35",
+          "status": "unknown",
+          "released_at": "2025-07-22"
+        },
+        {
+          "major": "36",
+          "status": "unknown",
+          "released_at": "2025-08-20"
+        },
+        {
+          "major": "37",
+          "status": "unknown",
+          "released_at": "2025-09-20"
+        },
+        {
+          "major": "38",
+          "status": "unknown",
+          "released_at": "2025-10-20"
+        },
+        {
+          "major": "39",
+          "status": "unknown",
+          "released_at": "2025-11-20"
+        },
+        {
+          "major": "40",
+          "status": "unknown",
+          "released_at": "2025-12-22"
+        },
+        {
+          "major": "41",
+          "status": "unknown",
+          "released_at": "2026-01-20"
+        },
+        {
+          "major": "42",
+          "status": "unknown",
+          "released_at": "2026-02-24"
+        },
+        {
+          "major": "43",
+          "status": "unknown",
+          "released_at": "2026-03-20"
+        },
+        {
+          "major": "44",
+          "status": "unknown",
+          "released_at": "2026-04-20"
+        },
+        {
+          "major": "45",
+          "status": "unknown",
+          "released_at": "2026-05-21"
+        },
+        {
+          "major": "46",
+          "status": "unknown",
+          "released_at": "2026-06-22"
+        },
+        {
+          "major": "47",
+          "status": "unknown",
+          "released_at": "2026-07-20"
+        },
+        {
+          "major": "48",
+          "status": "current",
+          "released_at": "2026-08-20"
+        },
+        {
+          "major": "49",
+          "status": "unknown",
+          "released_at": "2026-09-21"
+        },
+        {
+          "major": "50",
+          "status": "unknown",
+          "released_at": "2026-10-20"
+        },
+        {
+          "major": "51",
+          "status": "unknown",
+          "released_at": "2026-11-20"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:wikijs",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/requarks/wiki/releases?per_page=100&page=1",
+      "evidence_note": "github releases requarks/wiki: major 1 last tag v1.0.102 published 2018-08-03; major 2 first tag 2.0.1 published 2019-11-18; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2017-07-22"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2019-11-18"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:windows-terminal",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/microsoft/terminal/releases?per_page=100&page=1",
+      "evidence_note": "github releases microsoft/terminal: major 1708 last tag 1708.14008 published 2017-08-14; major 1810 first tag 1810.02002 published 2018-10-02; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2019-07-09"
+        },
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2020-05-19"
+        },
+        {
+          "major": "1708",
+          "status": "eol",
+          "released_at": "2017-08-14"
+        },
+        {
+          "major": "1810",
+          "status": "unknown",
+          "released_at": "2018-10-02"
+        },
+        {
+          "major": "1904",
+          "status": "unknown",
+          "released_at": "2019-04-29"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:yaak",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/mountain-loop/yaak/releases?per_page=100&page=1",
+      "evidence_note": "github releases mountain-loop/yaak: major 2023 last tag v2023.3.0 published 2023-11-17; major 2025 first tag v2025.1.1 published 2025-02-19; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "2023",
+          "status": "eol",
+          "released_at": "2023-04-03"
+        },
+        {
+          "major": "2024",
+          "status": "unknown",
+          "released_at": "2024-01-09"
+        },
+        {
+          "major": "2025",
+          "status": "unknown",
+          "released_at": "2025-02-19"
+        },
+        {
+          "major": "2026",
+          "status": "current",
+          "released_at": "2026-01-19"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:yugabytedb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/yugabyte/yugabyte-db/releases?per_page=100&page=1",
+      "evidence_note": "github releases yugabyte/yugabyte-db: major 0 last tag v0.9.8 published 2018-03-21; major 2 first tag v2.0.0 published 2019-09-17; zero publishes since || github releases yugabyte/yugabyte-db: major 1 last tag v1.3.1 published 2019-08-08; major 2024 first tag v2024.1.0.0 published 2024-06-04; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-02-22"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2018-05-04"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2019-09-17"
+        },
+        {
+          "major": "2024",
+          "status": "unknown",
+          "released_at": "2024-06-04"
+        },
+        {
+          "major": "2025",
+          "status": "unknown",
+          "released_at": "2025-07-23"
+        },
+        {
+          "major": "2026",
+          "status": "current",
+          "released_at": "2026-06-29"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:zephyr",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/zephyrproject-rtos/zephyr/releases?per_page=100&page=1",
+      "evidence_note": "github releases zephyrproject-rtos/zephyr: major 1 last tag v1.14.3 published 2021-11-16; major 4 first tag v4.0.0 published 2024-11-16; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2017-03-12"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2022-04-22"
+        },
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2022-09-30"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2024-11-16"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:zipkin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://api.github.com/repos/openzipkin/zipkin/releases?per_page=100&page=1",
+      "evidence_note": "github releases openzipkin/zipkin: major 1 last tag 1.30.3 published 2018-03-27; major 3 first tag 3.0.0 published 2024-01-11; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2013-08-27"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2017-09-12"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2024-01-11"
+        }
+      ]
+    }
+  ]
+}

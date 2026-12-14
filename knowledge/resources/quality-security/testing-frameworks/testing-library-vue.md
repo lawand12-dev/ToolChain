@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"8.1.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2018-12-07"},{"major":"1","status":"eol","released_at":"2019-06-01"},{"major":"2","status":"eol","released_at":"2019-08-13"},{"major":"3","status":"eol","released_at":"2019-08-19"},{"major":"4","status":"eol","released_at":"2019-10-09"},{"major":"5","status":"unknown","released_at":"2020-03-13"},{"major":"6","status":"eol","released_at":"2020-10-31"},{"major":"7","status":"unknown","released_at":"2023-03-11"},{"major":"8","status":"current","released_at":"2023-10-31"}]}
+versions: {"scheme":"semver","latest_stable":"8.1.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-12-07"},{"major":"1","status":"eol","released_at":"2019-06-01"},{"major":"2","status":"eol","released_at":"2019-08-13"},{"major":"3","status":"eol","released_at":"2019-08-19"},{"major":"4","status":"eol","released_at":"2019-10-09"},{"major":"5","status":"unknown","released_at":"2020-03-13"},{"major":"6","status":"eol","released_at":"2020-10-31"},{"major":"7","status":"unknown","released_at":"2023-03-11"},{"major":"8","status":"current","released_at":"2023-10-31"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Simple and complete Vue DOM testing utilities that encourage good testing practices."
@@ -73,6 +73,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40testing-library%2Fvue). npm time: major 1 last published 2019-07-30; major 6 first published 2020-10-31; zero publishes since || npm time: maj…'
     source_url: https://registry.npmjs.org/%40testing-library%2Fvue
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/testing-library/vue-testing-library/releases?per_page=100&page=1). github releases testing-library/vue-testing-library: major 0 last tag 0.16.0…'
+    source_url: https://api.github.com/repos/testing-library/vue-testing-library/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

@@ -43,19 +43,19 @@ versions:
   tracked_majors:
     - major: '0'
       status: unknown
-      released_at: "2019-07-09"
+      released_at: '2019-07-09'
     - major: '1'
       status: current
-      released_at: "2020-05-19"
+      released_at: '2020-05-19'
     - major: '1708'
-      status: unknown
-      released_at: "2017-08-14"
+      status: eol
+      released_at: '2017-08-14'
     - major: '1810'
       status: unknown
-      released_at: "2018-10-02"
+      released_at: '2018-10-02'
     - major: '1904'
       status: unknown
-      released_at: "2019-04-29"
+      released_at: '2019-04-29'
 fit:
   use_when:
     - {statement: "You work in PowerShell, Command Prompt, or WSL on Windows and want tabs, panes, profiles, and GPU text rendering in one host.", evidence_ids: ["ev-002"]}
@@ -82,6 +82,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/microsoft/terminal/releases?per_page=100&page=1). github releases microsoft/terminal: major 1708 last tag 1708.14008 published 2017-08-14; majo…'
+    source_url: https://api.github.com/repos/microsoft/terminal/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Profile schema and shell integration differ by Windows build; confirm PowerShell and WSL profile behaviour on your target machines."

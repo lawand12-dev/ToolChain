@@ -37,20 +37,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2017-01-09"
+      status: eol
+      released_at: '2017-01-09'
     - major: '2'
-      status: unknown
-      released_at: "2016-12-02"
+      status: eol
+      released_at: '2016-12-02'
     - major: '4'
-      status: unknown
-      released_at: "2018-06-14"
+      status: eol
+      released_at: '2018-06-14'
     - major: '5'
       status: unknown
-      released_at: "2022-08-01"
+      released_at: '2022-08-01'
     - major: '6'
       status: current
-      released_at: "2024-12-16"
+      released_at: '2024-12-16'
 fit:
   use_when:
     - {statement: "You build high-concurrency PHP HTTP or WebSocket services and want resident coroutine workers.", evidence_ids: ["ev-002"]}
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/swoole/swoole-src/releases?per_page=100&page=1). github releases swoole/swoole-src: major 1 last tag v1.10.5 published 2018-05-14; major 5 firs…'
+    source_url: https://api.github.com/repos/swoole/swoole-src/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Swoole version was not pinned in this revision; check official Swoole releases."
   - "Exact supported PHP version range per Swoole release was not pinned; check the release you build."

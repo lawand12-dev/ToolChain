@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '2'
-      status: unknown
-      released_at: "2013-07-14"
+      status: eol
+      released_at: '2013-07-14'
     - major: '3'
       status: unknown
-      released_at: "2015-12-07"
+      released_at: '2015-12-07'
     - major: '4'
       status: current
-      released_at: "2019-08-01"
+      released_at: '2019-08-01'
 fit:
   use_when:
     - {statement: "You need a minimal PHP HTTP API or microservice with routing and PSR-15 middleware you assemble yourself.", evidence_ids: ["ev-002"]}
@@ -74,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/slimphp/Slim/releases?per_page=100&page=1). github releases slimphp/Slim: major 2 last tag 2.6.3 published 2017-01-07; major 4 first tag 4.0.0…'
+    source_url: https://api.github.com/repos/slimphp/Slim/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Slim patch version was not verified in this revision; check the official Slim releases."
   - "Slim 4 support horizon and any future major roadmap details were not pinned in this revision."

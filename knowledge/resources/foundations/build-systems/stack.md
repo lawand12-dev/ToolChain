@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Stack reads stack.yaml snapshots (LTS/Nightly) to select a GHC and a fixed dependency set, then builds and runs Haskell projects reproducibly."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.11.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-06-23"}, {major: "1", status: "unknown", released_at: "2015-12-24"}, {major: "2", status: "unknown", released_at: "2019-05-26"}, {major: "3", status: "current", released_at: "2024-07-28"}]}
+versions: {"scheme":"semver","latest_stable":"3.11.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-06-23"},{"major":"1","status":"eol","released_at":"2015-12-24"},{"major":"2","status":"unknown","released_at":"2019-05-26"},{"major":"3","status":"current","released_at":"2024-07-28"}]}
 fit:
   use_when:
     - statement: "You build Haskell projects and want reproducible GHC/dependency snapshots with one tool for build, test, REPL, and scripts."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/commercialhaskell/stack/releases?per_page=100&page=1). github releases commercialhaskell/stack: major 0 last tag v0.1.10.1 published 2015-12-13…'
+    source_url: https://api.github.com/repos/commercialhaskell/stack/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Stack minor was not recorded; check docs.haskellstack.org before pinning."
 spec:

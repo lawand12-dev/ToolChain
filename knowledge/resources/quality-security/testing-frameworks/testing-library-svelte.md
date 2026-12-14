@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.4.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.4.2","lts":null,"tracked_majors":[{"major":"1","status":"unknown","released_at":"2019-05-03"},{"major":"3","status":"eol","released_at":"2020-03-13"},{"major":"4","status":"unknown","released_at":"2023-06-24"},{"major":"5","status":"current","released_at":"2024-04-18"}]}
+versions: {"scheme":"semver","latest_stable":"5.4.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-05-03"},{"major":"3","status":"eol","released_at":"2020-03-13"},{"major":"4","status":"unknown","released_at":"2023-06-24"},{"major":"5","status":"current","released_at":"2024-04-18"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Simple and complete Svelte testing utilities that encourage good testing practices."
@@ -73,6 +73,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40testing-library%2Fsvelte). npm time: major 3 last published 2022-10-06; major 5 first published 2024-04-18; zero publishes since'
     source_url: https://registry.npmjs.org/%40testing-library%2Fsvelte
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/testing-library/svelte-testing-library/releases?per_page=100&page=1). github releases testing-library/svelte-testing-library: major 1 last tag…'
+    source_url: https://api.github.com/repos/testing-library/svelte-testing-library/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

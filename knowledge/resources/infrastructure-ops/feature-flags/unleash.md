@@ -53,20 +53,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '4'
-      status: unknown
-      released_at: "2023-04-25"
+      status: eol
+      released_at: '2023-04-25'
     - major: '5'
       status: unknown
-      released_at: "2023-04-26"
+      released_at: '2023-04-26'
     - major: '6'
       status: unknown
-      released_at: "2024-06-06"
+      released_at: '2024-06-06'
     - major: '7'
       status: unknown
-      released_at: "2025-06-11"
+      released_at: '2025-06-11'
     - major: '8'
       status: current
-      released_at: "2026-06-09"
+      released_at: '2026-06-09'
 fit:
   use_when:
     - statement: "You want open-source feature flags with SDK sync, either self-hosted under AGPL-3.0 or on hosted Enterprise cloud."
@@ -129,6 +129,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/Unleash/Unleash/releases?per_page=100&page=1). github releases Unleash/Unleash: major 4 last tag v4.22.9 published 2023-06-06; major 6 first ta…'
+    source_url: https://api.github.com/repos/Unleash/Unleash/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Annual Enterprise contract pricing beyond Pay-As-You-Go was not pinned here; check official Unleash pricing."
 spec:

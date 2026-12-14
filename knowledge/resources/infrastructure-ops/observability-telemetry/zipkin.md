@@ -47,14 +47,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2013-08-27"
+      status: eol
+      released_at: '2013-08-27'
     - major: '2'
       status: unknown
-      released_at: "2017-09-12"
+      released_at: '2017-09-12'
     - major: '3'
       status: current
-      released_at: "2024-01-11"
+      released_at: '2024-01-11'
 fit:
   use_when:
     - statement: "You want a small self-hosted trace collector/UI for Zipkin-format spans (Brave or OTel Zipkin exporter) without running Jaeger/Tempo."
@@ -111,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/openzipkin/zipkin/releases?per_page=100&page=1). github releases openzipkin/zipkin: major 1 last tag 1.30.3 published 2018-03-27; major 3 first…'
+    source_url: https://api.github.com/repos/openzipkin/zipkin/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Zipkin server release number is not pinned here; check openzipkin/zipkin releases before pinning container images."
 spec:

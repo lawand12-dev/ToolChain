@@ -44,17 +44,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-09-15"
+      status: eol
+      released_at: '2016-09-15'
     - major: '1'
-      status: unknown
-      released_at: "2017-12-14"
+      status: eol
+      released_at: '2017-12-14'
     - major: '2'
       status: unknown
-      released_at: "2021-04-01"
+      released_at: '2021-04-01'
     - major: '3'
       status: current
-      released_at: "2024-12-20"
+      released_at: '2024-12-20'
 fit:
   use_when:
     - {statement: "Knowledge graphs with strict typed schemas, polymorphic relations, and rules where invalid states should be unrepresentable.", evidence_ids: ["ev-002"]}
@@ -86,6 +86,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/typedb/typedb/releases?per_page=100&page=1). github releases typedb/typedb: major 0 last tag 0.18.0 published 2017-11-27; major 2 first tag 2.0…'
+    source_url: https://api.github.com/repos/typedb/typedb/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TypeDB Cloud pricing, cluster limits, and TypeQL compatibility across major versions were not verified in this record."

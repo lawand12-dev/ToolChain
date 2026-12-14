@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 12.2.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "12.2.2", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2020-07-06"}, {major: "3", status: "unknown", released_at: "2020-07-21"}, {major: "4", status: "unknown", released_at: "2020-09-17"}, {major: "5", status: "unknown", released_at: "2020-10-29"}, {major: "6", status: "unknown", released_at: "2020-11-06"}, {major: "7", status: "unknown", released_at: "2021-01-23"}, {major: "8", status: "unknown", released_at: "2021-12-10"}, {major: "9", status: "unknown", released_at: "2022-10-29"}, {major: "10", status: "unknown", released_at: "2023-08-03"}, {major: "11", status: "unknown", released_at: "2025-05-26"}, {major: "12", status: "current", released_at: "2026-05-19"}]}
+versions: {"scheme":"semver","latest_stable":"12.2.2","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2020-07-06"},{"major":"3","status":"eol","released_at":"2020-07-21"},{"major":"4","status":"eol","released_at":"2020-09-17"},{"major":"5","status":"eol","released_at":"2020-10-29"},{"major":"6","status":"eol","released_at":"2020-11-06"},{"major":"7","status":"eol","released_at":"2021-01-23"},{"major":"8","status":"eol","released_at":"2021-12-10"},{"major":"9","status":"eol","released_at":"2022-10-29"},{"major":"10","status":"unknown","released_at":"2023-08-03"},{"major":"11","status":"unknown","released_at":"2025-05-26"},{"major":"12","status":"current","released_at":"2026-05-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: PostgreSQL module for Testcontainers."
@@ -74,6 +74,12 @@ evidence:
     claim: 'Staging draft evidence: summary enriched from official page (source: https://node.testcontainers.org/modules/postgresql/). Official docs (documentation domain linked from catalog): ''await using container = await new PostgreSqlContainer(image).start();'', ''co…'
     source_url: https://node.testcontainers.org/modules/postgresql/
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1). github releases testcontainers/testcontainers-node: major 2 last tag v2.20.0…'
+    source_url: https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -47,17 +47,17 @@ versions:
   latest_stable: "2026.9.1"
   tracked_majors:
     - major: '2023'
-      status: unknown
-      released_at: "2023-04-03"
+      status: eol
+      released_at: '2023-04-03'
     - major: '2024'
       status: unknown
-      released_at: "2024-01-09"
+      released_at: '2024-01-09'
     - major: '2025'
       status: unknown
-      released_at: "2025-02-19"
+      released_at: '2025-02-19'
     - major: '2026'
       status: current
-      released_at: "2026-01-19"
+      released_at: '2026-01-19'
 fit:
   use_when:
     - {statement: "You want a fast local-first desktop API client for REST, GraphQL, and gRPC without cloud-workspace defaults.", evidence_ids: ["ev-002"]}
@@ -91,6 +91,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/mountain-loop/yaak/releases?per_page=100&page=1). github releases mountain-loop/yaak: major 2023 last tag v2023.3.0 published 2023-11-17; major…'
+    source_url: https://api.github.com/repos/mountain-loop/yaak/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check yaak.app downloads before citing one."
   - "Current free versus paid plan boundaries and licence terms were not verified as a pinned record on 2026-12-11."

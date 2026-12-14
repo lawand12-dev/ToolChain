@@ -47,17 +47,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2015-04-07"
+      status: eol
+      released_at: '2015-04-07'
     - major: '4'
       status: unknown
-      released_at: "2023-05-02"
+      released_at: '2023-05-02'
     - major: '5'
       status: unknown
-      released_at: "2024-05-29"
+      released_at: '2024-05-29'
     - major: '6'
       status: current
-      released_at: "2026-10-06"
+      released_at: '2026-10-06'
 fit:
   use_when:
     - statement: "Legacy front-end estates with vendored JS files that lockfile scanners (npm audit/OSV) cannot see."
@@ -114,6 +114,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/RetireJS/retire.js/releases?per_page=100&page=1). github releases RetireJS/retire.js: major 1 last tag 1.1.1 published 2015-07-22; major 4 firs…'
+    source_url: https://api.github.com/repos/RetireJS/retire.js/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Retire.js version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Vulnerability repository freshness/coverage changes over time; pin or stamp the data version used in CI."
