@@ -1,0 +1,290 @@
+[
+  {
+    "record_id": "resource:chatbot-arena",
+    "reason_code": "dataset-no-license-grant-on-official-page",
+    "reason": "Record site lmarena.ai fetched via shell curl this session redirects to arena.ai and returns a JavaScript challenge page beginning verbatim 'Just a moment... Enable JavaScript and cookies to continue'. Context.dev web-scrape of https://arena.ai/terms this session returns markdown beginning verbatim '404' and 'Sorry, we cannot find the page you are looking for.' No dataset license grant stated on any fetched official page; not drafted.",
+    "source_url": "https://arena.ai/terms"
+  },
+  {
+    "record_id": "resource:cifar-10",
+    "reason_code": "dataset-no-license-grant-on-official-page",
+    "reason": "Official CIFAR page fetched via shell curl this session (redirect to cave.cs.toronto.edu/kriz/cifar.html) begins verbatim 'CIFAR-10 and CIFAR-100 datasets The CIFAR-10 and CIFAR-100 datasets are labeled subsets of the 80 million tiny images dataset. CIFAR-10 and CIFAR-100 were created by Alex Krizhevsky, Vinod Nair, and' with download material; the extracted page text contains no license or copyright grant. Not drafted.",
+    "source_url": "https://www.cs.toronto.edu/~kriz/cifar.html"
+  },
+  {
+    "record_id": "resource:claude-md",
+    "reason_code": "convention-no-license-grant-on-official-page",
+    "reason": "Official documentation page https://code.claude.com/docs/en/memory fetched via shell curl this session (HTTP 200) contains no license or copyright grant in the extracted page text. Covering the CLAUDE.md convention itself, no license grant is stated; not drafted.",
+    "source_url": "https://code.claude.com/docs/en/memory"
+  },
+  {
+    "record_id": "resource:continue-rules",
+    "reason_code": "convention-no-license-grant-on-official-page",
+    "reason": "Official site continue.dev fetched via shell curl this session states verbatim 'Continue was acquired by Cursor' and 'Continue has joined Cursor'; docs.continue.dev fetched this session contains no license or copyright grant in the extracted text. No license name/grant for the .continue/rules convention stated; not drafted.",
+    "source_url": "https://continue.dev"
+  },
+  {
+    "record_id": "resource:copilot-instructions",
+    "reason_code": "convention-no-license-grant-on-official-page",
+    "reason": "Official GitHub docs page for custom instructions fetched via shell curl this session (redirect to docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) contains 'licens' hits only in navigation about Copilot billing/seats, e.g. verbatim 'View license usage' and 'License changes', with no license grant for the muse-instructions.md convention stated. Not drafted.",
+    "source_url": "https://docs.github.com/en/copilot/customizing-copilot/adding-custom-instructions-for-github-copilot"
+  },
+  {
+    "record_id": "resource:cursor-rules",
+    "reason_code": "convention-no-license-grant-on-official-page",
+    "reason": "Official docs URL docs.cursor.com/context/rules fetched via shell curl this session redirects to docs.grok.com/build, whose text begins verbatim 'Agents Window overview | SpaceXSI Docs'; the extracted page contains no license or copyright grant for the .cursorrules convention. Not drafted.",
+    "source_url": "https://docs.cursor.com/context/rules"
+  },
+  {
+    "record_id": "resource:exercism",
+    "reason_code": "mixed-various-licenses-per-content-class",
+    "reason": "Official Terms of Service fetched via webfetch this session states for Exercism content: 'All materials displayed on our Website and/or Platform are Copyright Exercism.' and for community content: 'All of the exercises delivered through the platform have been built by a community of volunteers and are licensed mainly under the MIT License.' User contributed content is distributed under CC BY-NC-SA per the same Terms. The official licenses page fetched this session states verbatim 'Exercism uses various licenses for different repositories and content.' listing MIT, AGPL 3.0 and Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International. The website code repository exercism/website LICENCE.md is the AGPLv3 text (GitHub license API: key agpl-3.0, spdx_id AGPL-3.0), but this record describes the whole platform (record repository is null), whose exercises are only 'mainly' MIT and whose user content is CC BY-NC-SA; no single license for the record stated. Not drafted.",
+    "source_url": "https://exercism.org/terms-of-service"
+  },
+  {
+    "record_id": "resource:glue",
+    "reason_code": "dataset-varies-original-licenses",
+    "reason": "Official GLUE FAQ fetched via Context.dev web-scrape this session, question '5. What license is the GLUE data distributed under?' answers verbatim: 'The primary GLUE tasks are built on and derived from existing datasets. We refer users to the original licenses accompanying each dataset.' Dataset license varies per original dataset; not drafted.",
+    "source_url": "https://gluebenchmark.com/faq"
+  },
+  {
+    "record_id": "resource:imagenet",
+    "reason_code": "official-site-unreachable",
+    "reason": "Official site image-net.org unreachable this session by both channels: Context.dev web-scrape returned verbatim '{\"success\":false,\"data\":null,\"error_code\":\"WEBSITE_ACCESS_ERROR\",\"message\":\"The page could not be retrieved or had no usable content. Check that the URL is publicly reachable, then retry.\"}' and shell curl to https://www.image-net.org/, /download.php and /about-download returned http_code 000. No terms text fetched; not drafted.",
+    "source_url": "https://www.image-net.org/"
+  },
+  {
+    "record_id": "resource:javascript30",
+    "reason_code": "no-license-statement-fetched",
+    "reason": "Recorded repo wesbos/JavaScript30 fetched via GitHub MCP get_file_contents this session: root listing on master contains no LICENSE file and a LICENSE path request fails verbatim 'Error: Failed to get file contents. The path does not point to a file or directory, or the file does not exist in the repository.'; readme.md fetched via GitHub MCP and raw URL contains no license statement (grep hits are only the word 'links' in community-content lines). Official site javascript30.com fetched this session states verbatim 'These videos are free as a thank-you to everyone who has supported my premium courses' with no license grant. Not drafted.",
+    "source_url": "https://github.com/wesbos/JavaScript30"
+  },
+  {
+    "record_id": "resource:kiro-steering",
+    "reason_code": "convention-no-license-grant-for-record",
+    "reason": "Official Kiro license page https://kiro.dev/license/ fetched via webfetch this session states verbatim: 'The Kiro IDE and Kiro CLI are each licensed to you as “AWS Content” under the AWS Customer Agreement or other written agreement with us governing your use of AWS services'. That covers the IDE/CLI products, not a license grant for steering files. Not drafted.",
+    "source_url": "https://kiro.dev/license/"
+  },
+  {
+    "record_id": "resource:mnist",
+    "reason_code": "dataset-page-gone-no-terms-fetched",
+    "reason": "Official MNIST URL https://yann.lecun.com/exdb/mnist/ fetched via Context.dev web-scrape this session serves only a bare directory index beginning verbatim '# Index of /exdb/mnist' and ending 'Apache/2.4.62 (Ubuntu) Server at yann.lecun.com Port 80'; shell curl returned http_code 000. No dataset terms fetched; not drafted.",
+    "source_url": "https://yann.lecun.com/exdb/mnist/"
+  },
+  {
+    "record_id": "resource:oauth-2-specification",
+    "reason_code": "standard-publishes-no-spec-license-grant",
+    "reason": "RFC 6749 page fetched via shell curl this session states verbatim: 'Copyright (c) 2012 IETF Trust and the persons identified as the document authors. All rights reserved. This document is subject to BCP 78 and the IETF Trust Legal Provisions Relating to IETF Documents' and 'Code Components extracted from this document must include Simplified BSD License text as described in Section 4.e of the Trust Legal Provisions'. The Simplified BSD grant covers extracted code components only, not a license for the specification record; not drafted.",
+    "source_url": "https://datatracker.ietf.org/doc/html/rfc6749"
+  },
+  {
+    "record_id": "resource:openid-connect-specification",
+    "reason_code": "standard-custom-unnamed-grant",
+    "reason": "OpenID Connect Core 1.0 spec page fetched via shell curl this session, Appendix C Notices, states verbatim: 'Copyright (c) 2023 The OpenID Foundation. The OpenID Foundation (OIDF) grants to any Contributor, developer, implementer, or other interested party a non-exclusive, royalty free, worldwide copyright license to reproduce, prepare derivative works from, distribute, perform and display, this Implementers Draft or Final Specification'. Custom unnamed grant with no SPDX license named; not drafted.",
+    "source_url": "https://openid.net/specs/openid-connect-core-1_0.html"
+  },
+  {
+    "record_id": "resource:roo-rules",
+    "reason_code": "convention-no-license-grant-for-record",
+    "reason": "Official site roocode.com fetched via shell curl this session redirects to roomote.dev, which states verbatim: 'Is this open source? Yes. Roomote is licensed under the Apache License 2.0.' That statement covers the successor Roomote product, not a license grant for the Roo Code .roo/rules convention recorded here; docs.roocode.com fetched this session redirects to roocodeinc.github.io/Roo-Code/ with no license statement in the extracted text. Not drafted.",
+    "source_url": "https://roocode.com"
+  },
+  {
+    "record_id": "resource:teach-yourself-cs",
+    "reason_code": "no-license-statement-on-official-page",
+    "reason": "Official site teachyourselfcs.com fetched via shell curl this session is a reading-list guide beginning verbatim 'Teach Yourself Computer Science Teach Yourself Computer Science Note: this guide was extensively updated in May 2020.'; the extracted page text contains no license or copyright grant. Not drafted.",
+    "source_url": "https://teachyourselfcs.com/"
+  },
+  {
+    "record_id": "resource:trae-rules",
+    "reason_code": "convention-no-license-grant-on-official-page",
+    "reason": "Official site trae.ai fetched via shell curl this session returns only minimal script text beginning verbatim 'TRAE - Collaborate with Intelligence'; a Context.dev web-scrape of https://www.trae.ai/terms this session redirects to the homepage product text with no license statement; docs.trae.ai fetched this session redirects to a migration notice. No license grant for Trae rules stated; not drafted.",
+    "source_url": "https://www.trae.ai"
+  },
+  {
+    "record_id": "resource:wikitext",
+    "reason_code": "dataset-conflicting-multi-license-statements",
+    "reason": "Record site blog.einstein.ai is dead (wave-license5). The record documentation source, Hugging Face dataset Salesforce/wikitext, fetched via API this session returns cardData license verbatim as a two-entry list: '\"license\": [ \"cc-by-sa-3.0\", \"gfdl\" ]', while its README Licensing Information section fetched this session states verbatim: 'The dataset is available under the Creative Commons Attribution-ShareAlike License (CC BY-SA 4.0).' The card prose says only 'available under the Creative Commons Attribution-ShareAlike License' with no version. Conflicting/multiple licenses with no version for GFDL and no stated OR/AND expression; no single SPDX drafted from inference.",
+    "source_url": "https://huggingface.co/api/datasets/Salesforce/wikitext"
+  },
+  {
+    "record_id": "resource:windsurf-rules",
+    "reason_code": "convention-no-license-grant-on-official-page",
+    "reason": "Official docs URL docs.windsurf.com/windsurf/cascade/memories fetched via shell curl this session redirects to docs.devin.ai/desktop/devin-local/customizations; the extracted text contains no license grant for Windsurf Rules (only SDK type names such as 'AuthInstallLicenseParams'). Not drafted.",
+    "source_url": "https://docs.windsurf.com/windsurf/cascade/memories"
+  },
+  {
+    "record_id": "resource:wmt",
+    "reason_code": "dataset-no-license-grant-on-official-page",
+    "reason": "Official WMT23 page fetched via shell curl this session (redirect to www2.statmt.org/wmt23) begins verbatim 'WMT 2023 Home Table of Contents IMPORTANT DATES OVERVIEW REGISTRATION AND VISA INFORMATION SHARED TASKS'; the extracted page text contains no license or copyright grant. The WMT24 page fetched this session likewise contains no license statement. Not drafted.",
+    "source_url": "https://www.statmt.org/wmt23/"
+  },
+  {
+    "record_id": "skill:travisvn-awesome-claude-skills",
+    "reason_code": "no-license-statement-fetched",
+    "reason": "Recorded repo travisvn/awesome-claude-skills fetched via GitHub MCP get_file_contents this session: root listing on main contains only .gitignore, CONTRIBUTING.md and README.md, and a LICENSE path request fails verbatim 'Error: Failed to get file contents. The path does not point to a file or directory, or the file does not exist in the repository.' The README.md fetched via GitHub MCP and via raw URL this session contains no license statement (shell grep for 'licen' found no lines); raw LICENSE on main and master both return '404: Not Found'. Not drafted.",
+    "source_url": "https://raw.githubusercontent.com/travisvn/awesome-claude-skills/main/README.md"
+  },
+  {
+    "record_id": "tech:arm-gnu",
+    "reason_code": "mixed-component-licenses-no-single-statement",
+    "reason": "Official Arm page fetched via Context.dev web-scrape this session states the Arm GNU Toolchain releases 'enable partners, developers and the community to use new features from recent Arm Architecture and from open-source projects GCC, Binutils, glibc, Newlib, and GDB', are 'Free to download and use' and 'Published with no warranty', with a per-project source table (GCC/Binutils/GDB/Newlib/Glibc). The linked official GitLab README (gitlab.arm.com/tooling/gnu-toolchains-for-arm) fetched this session repeats the same per-project table, and its root LICENSE returns HTTP 404. No single license for the Arm bundle is stated; components carry different licenses, so no single SPDX drafted from component inference.",
+    "source_url": "https://developer.arm.com/tools-and-software/gnu-toolchain"
+  },
+  {
+    "record_id": "tech:assembly",
+    "reason_code": "no-official-source-in-record",
+    "reason": "Catalog record has no official_site and no repository (both null). Its only documentation link, the GNU assembler manual at sourceware.org/binutils/docs/as/, fetched this session states verbatim: 'This document is distributed under the terms of the GNU Free Documentation License.' That is the manual license, not a license for the Assembly language/concept, which has many implementations. Not drafted.",
+    "source_url": "https://sourceware.org/binutils/docs/as/"
+  },
+  {
+    "record_id": "tech:balena",
+    "reason_code": "recorded-repo-gone-site-no-license",
+    "reason": "Recorded repo balena-os/balenaos license API fetched via shell curl this session returns verbatim '{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/licenses/licenses#get-the-license-for-a-repository\",\"status\":\"404\"}'. The official legal page https://www.balena.io/legal fetched this session contains no license grant in the extracted text (only footer 'Copyright 2026 Balena | All Rights Reserved.'), and https://www.balena.io/terms returns HTTP 404. Not drafted.",
+    "source_url": "https://github.com/balena-os/balenaos"
+  },
+  {
+    "record_id": "tech:c",
+    "reason_code": "standard-publishes-no-license-grant",
+    "reason": "WG14 page fetched via shell curl this session begins verbatim 'ISO/IEC JTC1/SC22/WG14 - C Welcome to the official home of JTC1/SC22/WG14 - C'; the extracted page text contains no license or copyright grant. Not drafted.",
+    "source_url": "https://www.open-std.org/jtc1/sc22/wg14/"
+  },
+  {
+    "record_id": "tech:cobol",
+    "reason_code": "official-site-unreachable",
+    "reason": "Official site cobol.org fetched via Context.dev web-scrape this session returns markdown beginning verbatim '# This site can’t be reached' followed by garbled encoded content; shell curl returned http_code 000. No license statement retrievable; not drafted.",
+    "source_url": "https://www.cobol.org/"
+  },
+  {
+    "record_id": "tech:cpp",
+    "reason_code": "standard-publishes-no-license-grant",
+    "reason": "WG21 page fetched via shell curl this session begins verbatim 'ISO/IEC JTC1/SC22/WG21 - The C++ Standards Committee - ISOCPP Welcome to the home of JTC1/SC22/WG21'; the extracted page text contains no license or copyright grant. Not drafted.",
+    "source_url": "https://www.open-std.org/jtc1/sc22/wg21/"
+  },
+  {
+    "record_id": "tech:dtrace",
+    "reason_code": "no-license-statement-on-official-page",
+    "reason": "Official dtrace.org fetched via shell curl this session (extracted text 398 chars) begins verbatim 'DTrace is a performance analysis and troubleshooting tool that is included b' in the About navigation text and contains no license or copyright grant. Implementations differ; not drafted.",
+    "source_url": "https://dtrace.org/"
+  },
+  {
+    "record_id": "tech:fortran",
+    "reason_code": "standard-no-license-grant-on-official-page",
+    "reason": "Official fortran-lang.org fetched via shell curl this session contains only the site footer hit verbatim '© Copyright 2020-2026, Fortran Community.' with no license grant for the language/standard stated. Not drafted.",
+    "source_url": "https://fortran-lang.org"
+  },
+  {
+    "record_id": "tech:gcloud",
+    "reason_code": "no-sdk-specific-license-statement-fetched",
+    "reason": "Official SDK terms URLs https://cloud.google.com/sdk/terms and https://docs.cloud.google.com/sdk/terms both return HTTP 404 this session via shell curl, body beginning verbatim '404 | Page Not Found | Google Cloud Documentation'. The gcloud overview page fetched this session footer states verbatim: 'Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License.' That covers page content/code samples only; no SDK-specific license statement fetched, so Proprietary not drafted.",
+    "source_url": "https://docs.cloud.google.com/sdk/terms"
+  },
+  {
+    "record_id": "tech:gluon",
+    "reason_code": "commercial-product-no-spdx-stated",
+    "reason": "Official Gluon docs fetched via shell curl this session state verbatim: 'Some Gluon components require a license in certain circumstances. Check https://gluonhq.com/pricing/ for more information'; the guessed licensing URL https://gluonhq.com/licensing/ returns HTTP 404 and the product page contains no license name/version. A commercial license-key product, but no SPDX license is stated on fetched pages; not drafted.",
+    "source_url": "https://docs.gluonhq.com/"
+  },
+  {
+    "record_id": "tech:hack",
+    "reason_code": "no-license-statement-on-official-page",
+    "reason": "Official hacklang.org fetched via shell curl this session contains no license or copyright hits in the extracted text. The implementation repository facebook/hhvm has no root LICENSE or LICENSE.txt (raw URLs return 404 this session); its GitHub license API returns key 'other' with spdx_id 'NOASSERTION', and its LICENSE.PHP file fetched this session begins verbatim 'The PHP License, version 3.01' for the PHP component, not a Hack language license statement. Not drafted.",
+    "source_url": "https://hacklang.org/"
+  },
+  {
+    "record_id": "tech:internlm2",
+    "reason_code": "hf-license-other-custom-weights-terms",
+    "reason": "Hugging Face API GET https://huggingface.co/api/models/internlm/internlm2-chat-7b fetched this session returns cardData {'pipeline_tag': 'text-generation', 'license': 'other'} (tag 'license:other'). The model card README fetched this session (frontmatter 'license: other') 'Open Source License' section states verbatim: 'The code is licensed under Apache-2.0, while model weights are fully open for academic research and also allow free commercial usage. To apply for a commercial license, please fill in the application form'. Apache-2.0 covers code only; weights are under unnamed application-form terms with HF license 'other', so no single SPDX for the model record drafted.",
+    "source_url": "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md"
+  },
+  {
+    "record_id": "tech:lepton",
+    "reason_code": "official-site-unreachable",
+    "reason": "Record site lepton.ai fetched via shell curl this session returns http_code 000 with empty body for https://www.lepton.ai, https://www.lepton.ai/terms and https://docs.lepton.ai. No terms/license text fetched; not drafted.",
+    "source_url": "https://www.lepton.ai"
+  },
+  {
+    "record_id": "tech:lisp",
+    "reason_code": "language-standard-no-grant",
+    "reason": "Record is the Common Lisp language; official common-lisp.net fetched via shell curl this session begins verbatim 'Welcome to Common-Lisp.net Skip to the content Common-Lisp.net Get started Docs Libraries Community Projects' and the extracted page text contains no license or copyright grant. The recorded repo sbcl/sbcl is the SBCL implementation (drafted separately for tech:sbcl in wave-license5 from its COPYING); its terms are not stated as the language license. Not drafted.",
+    "source_url": "https://common-lisp.net/"
+  },
+  {
+    "record_id": "tech:mqtt",
+    "reason_code": "standard-no-license-grant-on-official-page",
+    "reason": "Official mqtt.org fetched via shell curl this session states verbatim: 'MQTT is an OASIS standard messaging protocol for the Internet of Things (IoT).' and the extracted text contains no license or copyright grant; https://mqtt.org/about/ returns HTTP 404 with body verbatim '404 Page not found :('. Not drafted.",
+    "source_url": "https://mqtt.org"
+  },
+  {
+    "record_id": "tech:objective-c",
+    "reason_code": "official-page-404-no-grant-fetched",
+    "reason": "Record site developer.apple.com/documentation/objective-c fetched via shell curl this session returns HTTP 404 with body beginning verbatim 'Apple Developer Documentation This page requires JavaScript. Please turn on JavaScript in your browser and refresh the page to view its content.' No license statement for the language fetched; not drafted.",
+    "source_url": "https://developer.apple.com/documentation/objective-c"
+  },
+  {
+    "record_id": "tech:odata",
+    "reason_code": "standard-no-license-grant-on-official-page",
+    "reason": "Official odata.org and https://www.odata.org/documentation/ fetched via shell curl this session contain no license or copyright grant in the extracted text. Not drafted.",
+    "source_url": "https://www.odata.org"
+  },
+  {
+    "record_id": "tech:openbmc",
+    "reason_code": "meta-repo-conglomerate-no-single-license",
+    "reason": "Recorded repo openbmc/openbmc root LICENSE fetched this session contains only the pointer text verbatim 'upstream-layers/openembedded-core/LICENSE'. That upstream file, fetched this session via the GitHub license API content, states verbatim: 'Different components of OpenEmbedded are under different licenses (a mix of MIT and GPLv2). See LICENSE.GPL-2.0-only and LICENSE.MIT for further details of the individual licenses.' and 'All metadata is MIT licensed unless otherwise stated.' Meta-repository aggregating upstream layers with differing licenses; no single SPDX stated. Not drafted.",
+    "source_url": "https://raw.githubusercontent.com/openbmc/openbmc/master/LICENSE"
+  },
+  {
+    "record_id": "tech:openssh",
+    "reason_code": "mixed-bsd-isc-conglomerate-no-single-spdx",
+    "reason": "The guessed license page https://www.openssh.com/license.html fetched via webfetch this session fails verbatim 'StatusCode: non 2xx status code (404 GET https://www.openssh.org/license.html)' after redirect. Official homepage openssh.org fetched via shell curl this session states verbatim: 'OpenSSH is developed by a few developers of the OpenBSD Project and made available under a BSD-style license.' The recorded repo LICENCE file fetched this session summarizes verbatim 'all components are under a BSD licence, or a licence more free than that' and then lists differing component terms, including 'One component of the ssh source code is under a 3-clause BSD license', 'Remaining components of the software are provided under a standard 2-term BSD licence', a NIST-derived component 'placed in the public domain', and an MIT-style base64 component. No single SPDX identifier covers the suite and no named 'OpenSSH License' is stated from which a LicenseRef could be formed (catalog LicenseRefs name a specific license, e.g. LicenseRef-W3C-Document-License); not drafted.",
+    "source_url": "https://raw.githubusercontent.com/openssh/openssh-portable/master/LICENCE"
+  },
+  {
+    "record_id": "tech:pascal",
+    "reason_code": "mixed-gpl-and-modified-lgpl",
+    "reason": "Free Pascal official FAQ fetched this session (https://www.freepascal.org/docs/faq/general/) section 5 states verbatim: 'Applications created by the compiler and using the runtime library (RTL) come under a modified Library GNU Public License (LGPL).' and 'The following exception has been added to the LGPL variant that applies to the FPC RTL:' followed by the special-exception linking permission; the same section states verbatim 'The compiler source code, on the other hand, comes under the GNU General Public License'. Section 1 states verbatim 'The source files are distributed under the GPLv2+ and included.' in the context of the compiler. The recorded repo README fetched this session states verbatim: 'The compiler is licensed under GPL v2, the run-time files are licensed under modified LGPL.' The LGPL-with-exception statement is for the RTL/applications, not for the compiler the record points to (freepascal.org compiler site and fpc/source repo), and the distribution is mixed GPL-2.0 compiler + modified-LGPL runtime with no single SPDX expression stated. Not drafted.",
+    "source_url": "https://www.freepascal.org/docs/faq/general/"
+  },
+  {
+    "record_id": "tech:raml",
+    "reason_code": "no-single-license-for-specification",
+    "reason": "Official RAML legal page https://raml.org/legal (linked as 'Licensing' in the site footer) fetched via webfetch this session states verbatim: 'The RAML Parser is a parser for the RAML language that is made available under an Apache License, Version 2.0' and 'The RAML language can be used freely without a license; in other words, you can describe APIs in RAML without restriction. The documentation for RAML is provided under the Creative Commons BY-SA license.' Apache-2.0 covers the parser software, the language itself is stated license-free, and the documentation CC BY-SA version is unstated; no single SPDX for the RAML specification record. Not drafted.",
+    "source_url": "https://raml.org/legal"
+  },
+  {
+    "record_id": "tech:scheme",
+    "reason_code": "language-standards-hub-no-license-grant",
+    "reason": "Official schemers.org fetched via shell curl this session redirects to www.scheme.org/schemers/ beginning verbatim 'The Scheme Programming Language Home Docs Community Standards Implementations Scheme Welcome to Scheme.org , a new home page for Scheme. We host a snapshot of the old Schemers.org.'; the extracted text contains no license or copyright grant. Not drafted.",
+    "source_url": "https://schemers.org/"
+  },
+  {
+    "record_id": "tech:sql",
+    "reason_code": "standard-publishes-no-license-grant",
+    "reason": "Record documentation page https://www.iso.org/standard/63555.html fetched via shell curl this session returns HTTP 403 with body verbatim 'Just a moment... Enable JavaScript and cookies to continue'. No license grant for the SQL standard fetched; not drafted.",
+    "source_url": "https://www.iso.org/standard/63555.html"
+  },
+  {
+    "record_id": "tech:verilog",
+    "reason_code": "standard-no-license-grant-fetched",
+    "reason": "Record documentation page https://standards.ieee.org/standard/1364-2005.html fetched via shell curl this session returns a Cloudflare block page beginning verbatim 'Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked'; record site standards.ieee.org was likewise unreachable for content in wave-license5. No license grant for Verilog/IEEE 1364 fetched; not drafted.",
+    "source_url": "https://standards.ieee.org/standard/1364-2005.html"
+  },
+  {
+    "record_id": "tech:vhdl",
+    "reason_code": "standard-no-license-grant-on-official-page",
+    "reason": "Official accellera.org fetched via shell curl this session contains only the footer hit verbatim 'Copyright © 2026 Accellera Systems Initiative . All rights reserved.' with no license grant for VHDL stated on the fetched page. Not drafted.",
+    "source_url": "https://www.accellera.org/"
+  },
+  {
+    "record_id": "tech:visual-basic",
+    "reason_code": "language-docs-no-license-grant",
+    "reason": "Microsoft Learn Visual Basic documentation fetched via shell curl this session contains no license or copyright grant in the extracted text (page begins with the browser-support notice verbatim 'This browser is no longer supported.'). No license grant for the language stated; not drafted.",
+    "source_url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/"
+  },
+  {
+    "record_id": "tech:jsonrpc",
+    "reason_code": "standard-custom-unnamed-grant",
+    "reason": "JSON-RPC 2.0 Specification page fetched via shell curl this session states verbatim: 'Copyright (C) 2007-2010 by the JSON-RPC Working Group This document and translations of it may be used to implement JSON-RPC, it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this paragraph are included on all such copies and derivative works. However, this document itself may not bemodified in any way.' Custom unnamed grant, no SPDX license named; not drafted.",
+    "source_url": "https://www.jsonrpc.org/specification"
+  }
+]

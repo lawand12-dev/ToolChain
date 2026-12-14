@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:27:29.000Z",
+  "generated_at": "2026-12-14T17:30:25.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -28070,7 +28070,7 @@
       ],
       "summary": "Generic proof assistant built around Isabelle/HOL higher-order logic for formalising mathematics and verifying software and hardware correctness.",
       "latest_stable": "2026",
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -51831,7 +51831,7 @@
       ],
       "summary": "SLSA (Supply-chain Levels for Software Artifacts) is an OpenSSF security framework defining build levels and provenance requirements to prevent tampering with software artifacts.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "Community-Spec-1.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -52043,7 +52043,7 @@
       ],
       "summary": "W3C XML messaging protocol for RPC-style service calls using envelope, header, and body messages with WSDL contracts in enterprise service stacks.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-W3C-Document-License",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"

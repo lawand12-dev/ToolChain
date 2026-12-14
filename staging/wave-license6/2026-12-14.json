@@ -1,0 +1,42 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "license.spdx pass on the 51 residuals in staging/wave-license5/residual.json: mixed conglomerates re-checked (pascal, isabelle, openssh, internlm2, exercism, openbmc, arm-gnu) plus travisvn-awesome-claude-skills and javascript30 via GitHub MCP, and one official-page fetch for other records with a plausible licensing page (official /terms, /licensing, /legal, repo LICENSE/COPYRIGHT, HF API/card, site footer), all fetched 2026-12-14 via shell curl, Context.dev web-scrape, GitHub MCP get_file_contents, and webfetch. Drafted only where an official source fetched this session states the license verbatim.",
+  "drafts": [
+    {
+      "record_id": "tech:isabelle",
+      "observed_at": "2026-12-14",
+      "source_url": "https://isabelle.in.tum.de/repos/isabelle/raw-file/default/COPYRIGHT",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "BSD-3-Clause",
+          "evidence_note": "Official homepage isabelle.in.tum.de fetched this session states verbatim: 'Isabelle is distributed for free under a conglomerate of open-source licenses, but the main code-base is subject to BSD-style regulations.' license.html and terms.html both return HTTP 404 this session (shell curl). The COPYRIGHT file in the official Mercurial repository at isabelle.in.tum.de/repos/isabelle (raw-file/default/COPYRIGHT fetched this session; COPYING returns 'error: COPYING@42ba9da00e51: not found in manifest' HTTP 404) is headed verbatim 'ISABELLE COPYRIGHT NOTICE, LICENCE AND DISCLAIMER.' and states the three conditions verbatim: 'Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.' / 'Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.' / 'Neither the name of the University of Cambridge or the Technische Universitaet Muenchen nor the names of their contributors may be used to endorse or promote products derived from this software without specific prior written permission.' Those are the three BSD-3-Clause conditions; drafted BSD-3-Clause for the main code-base per the homepage qualification, with the conglomerate caveat noted here."
+        }
+      }
+    },
+    {
+      "record_id": "tech:slsa",
+      "observed_at": "2026-12-14",
+      "source_url": "https://slsa.dev/spec/latest/",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Community-Spec-1.0",
+          "evidence_note": "Official specification page slsa.dev/spec/latest/ fetched this session (redirects to https://slsa.dev/spec/v1.2/) footer states verbatim: '© 2026 The Linux Foundation, under the terms of the Community Specification License 1.0' (the same footer appears on the slsa.dev homepage fetched this session). Drafted Community-Spec-1.0, matching the catalog precedent for the SPDX specification record (resource:spdx-specification, Community-Spec-1.0)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:soap",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.w3.org/copyright/document-license-2023/",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-W3C-Document-License",
+          "evidence_note": "Official W3C SOAP 1.2 Part 1 page fetched this session states verbatim: 'Copyright © 2007 W3C® (MIT, ERCIM, Keio), All Rights Reserved. W3C liability, trademark and document use rules apply.' with 'document use' linking to https://www.w3.org/Consortium/Legal/copyright-documents, which redirects to the W3C document license page fetched this session (https://www.w3.org/copyright/document-license-2023/). That page states verbatim: 'Public documents on the W3C site are provided by the copyright holders under the following license.' and 'Permission to copy, and distribute the contents of this document, or the W3C document from which this statement is linked, in any medium for any purpose and without fee or royalty is hereby granted, provided that you include the following on ALL copies of the document'. Drafted LicenseRef-W3C-Document-License per the catalog precedent for W3C specification records (resource:webauthn-specification)."
+        }
+      }
+    }
+  ]
+}

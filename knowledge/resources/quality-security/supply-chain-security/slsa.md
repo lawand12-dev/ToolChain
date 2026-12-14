@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Community-Spec-1.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -87,6 +87,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:slsa: license.spdx (source: https://slsa.dev/spec/latest/).'
+    source_url: https://slsa.dev/spec/latest/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact normative SLSA specification version adopted by your tooling was not pinned in this entry; pin the spec version in provenance expectations."
   - "License terms for SLSA specification text/repositories were not pinned in this entry; verify before redistributing spec content."

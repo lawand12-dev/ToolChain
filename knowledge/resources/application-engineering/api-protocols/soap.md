@@ -12,7 +12,7 @@ tags: ["open-standard", "rpc", "messaging", "api-first"]
 maintainer: {name: "W3C", type: "foundation", url: "https://www.w3.org"}
 links: {official_site: "https://www.w3.org/TR/soap12-part1/", documentation: "https://www.w3.org/TR/soap12-part2/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: LicenseRef-W3C-Document-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -56,6 +56,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "W3C SOAP 1.2 Part 1 defines the SOAP messaging framework, envelope, header blocks, and processing model.", source_url: "https://www.w3.org/TR/soap12-part1/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "W3C SOAP 1.2 Part 2 defines adjuncts including HTTP binding and related XML processing requirements.", source_url: "https://www.w3.org/TR/soap12-part2/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:soap: license.spdx (source: https://www.w3.org/copyright/document-license-2023/).'
+    source_url: https://www.w3.org/copyright/document-license-2023/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact interoperability profiles (for example WS-I Basic Profile) applicable per deployment were not pinned in this revision."
   - "Exact current W3C errata state was not pinned in this revision; check the W3C SOAP 1.2 Recommendations."
