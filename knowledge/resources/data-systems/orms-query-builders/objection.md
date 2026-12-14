@@ -48,9 +48,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2018-02-14'
+      snapshot_path: "knowledge/versions/tech-objection/1.md"
+      migration_url: "https://registry.npmjs.org/objection"
     - major: '2'
       status: eol
       released_at: '2019-11-30'
+      snapshot_path: "knowledge/versions/tech-objection/2.md"
+      migration_url: "https://registry.npmjs.org/objection"
     - major: '3'
       status: unknown
       released_at: '2021-11-09'

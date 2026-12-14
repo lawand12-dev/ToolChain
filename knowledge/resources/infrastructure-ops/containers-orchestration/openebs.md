@@ -52,9 +52,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2019-06-22'
+      snapshot_path: "knowledge/versions/tech-openebs/1.md"
+      migration_url: "https://api.github.com/repos/openebs/openebs/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2020-08-15'
+      snapshot_path: "knowledge/versions/tech-openebs/2.md"
+      migration_url: "https://api.github.com/repos/openebs/openebs/releases?per_page=100&page=1"
     - major: '3'
       status: unknown
       released_at: '2021-09-24'

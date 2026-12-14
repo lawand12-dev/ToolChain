@@ -50,6 +50,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-06-20'
+      snapshot_path: "knowledge/versions/tech-openbmc/1.md"
+      migration_url: "https://api.github.com/repos/openbmc/openbmc/releases?per_page=100&page=1"
     - major: '2'
       status: current
       released_at: '2021-02-19'

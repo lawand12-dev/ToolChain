@@ -55,6 +55,8 @@ versions:
     - major: '5'
       status: eol
       released_at: '2015-11-29'
+      snapshot_path: "knowledge/versions/tech-mongoose-c/5.md"
+      migration_url: "https://api.github.com/repos/cesanta/mongoose/releases?per_page=100&page=1"
     - major: '6'
       status: unknown
       released_at: '2015-09-21'

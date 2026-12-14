@@ -61,6 +61,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2019-06-27'
+      snapshot_path: "knowledge/versions/tech-ory/1.md"
+      migration_url: "https://api.github.com/repos/ory/hydra/releases?per_page=100&page=1"
     - major: '2'
       status: unknown
       released_at: '2022-10-27'

@@ -42,6 +42,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2018-03-28'
+      snapshot_path: "knowledge/versions/tech-orleans/2.md"
+      migration_url: "https://api.github.com/repos/dotnet/orleans/releases?per_page=100&page=1"
     - major: '3'
       status: unknown
       released_at: '2019-10-26'

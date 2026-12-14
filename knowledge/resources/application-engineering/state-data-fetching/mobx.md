@@ -54,15 +54,23 @@ versions:
     - major: '2'
       status: eol
       released_at: '2016-02-26'
+      snapshot_path: "knowledge/versions/tech-mobx/2.md"
+      migration_url: "https://registry.npmjs.org/mobx"
     - major: '3'
       status: eol
       released_at: '2017-01-09'
+      snapshot_path: "knowledge/versions/tech-mobx/3.md"
+      migration_url: "https://registry.npmjs.org/mobx"
     - major: '4'
       status: eol
       released_at: '2018-03-12'
+      snapshot_path: "knowledge/versions/tech-mobx/4.md"
+      migration_url: "https://registry.npmjs.org/mobx"
     - major: '5'
       status: eol
       released_at: '2018-06-07'
+      snapshot_path: "knowledge/versions/tech-mobx/5.md"
+      migration_url: "https://registry.npmjs.org/mobx"
     - major: '6'
       status: unknown
       released_at: '2020-09-30'

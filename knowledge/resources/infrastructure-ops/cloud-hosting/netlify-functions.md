@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"7.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2021-02-22"},{"major":"1","status":"eol","released_at":"2022-02-15"},{"major":"2","status":"unknown","released_at":"2023-08-22"},{"major":"3","status":"unknown","released_at":"2024-12-19"},{"major":"4","status":"unknown","released_at":"2025-05-28"},{"major":"5","status":"unknown","released_at":"2025-10-14"},{"major":"6","status":"unknown","released_at":"2026-08-18"},{"major":"7","status":"current","released_at":"2026-12-10"}]}
+versions: {"scheme":"semver","latest_stable":"7.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2021-02-22"},{"major":"1","status":"eol","released_at":"2022-02-15","snapshot_path":"knowledge/versions/tech-netlify-functions/1.md","migration_url":"https://registry.npmjs.org/%40netlify%2Ffunctions"},{"major":"2","status":"unknown","released_at":"2023-08-22"},{"major":"3","status":"unknown","released_at":"2024-12-19"},{"major":"4","status":"unknown","released_at":"2025-05-28"},{"major":"5","status":"unknown","released_at":"2025-10-14"},{"major":"6","status":"unknown","released_at":"2026-08-18"},{"major":"7","status":"current","released_at":"2026-12-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: TypeScript utilities for interacting with Netlify Functions."

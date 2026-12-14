@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-04-11"},{"major":"1","status":"eol","released_at":"2015-07-20"},{"major":"2","status":"eol","released_at":"2016-09-03"},{"major":"3","status":"unknown","released_at":"2019-01-08"},{"major":"4","status":"current","released_at":"2026-09-28"}]}
+versions: {"scheme":"semver","latest_stable":"4.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-04-11"},{"major":"1","status":"eol","released_at":"2015-07-20","snapshot_path":"knowledge/versions/tech-oauthlib/1.md","migration_url":"https://pypi.org/pypi/oauthlib/json"},{"major":"2","status":"eol","released_at":"2016-09-03","snapshot_path":"knowledge/versions/tech-oauthlib/2.md","migration_url":"https://pypi.org/pypi/oauthlib/json"},{"major":"3","status":"unknown","released_at":"2019-01-08"},{"major":"4","status":"current","released_at":"2026-09-28"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A generic, spec-compliant, thorough implementation of the OAuth request-signing logic."

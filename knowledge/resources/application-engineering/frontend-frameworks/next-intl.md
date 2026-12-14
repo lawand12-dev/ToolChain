@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.17.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.17.2","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2020-11-19"},{"major":"1","status":"eol","released_at":"2021-01-13"},{"major":"2","status":"eol","released_at":"2021-08-26"},{"major":"3","status":"unknown","released_at":"2023-11-14"},{"major":"4","status":"current","released_at":"2025-03-12"}]}
+versions: {"scheme":"semver","latest_stable":"4.17.2","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2020-11-19"},{"major":"1","status":"eol","released_at":"2021-01-13","snapshot_path":"knowledge/versions/tech-next-intl/1.md","migration_url":"https://registry.npmjs.org/next-intl"},{"major":"2","status":"eol","released_at":"2021-08-26","snapshot_path":"knowledge/versions/tech-next-intl/2.md","migration_url":"https://registry.npmjs.org/next-intl"},{"major":"3","status":"unknown","released_at":"2023-11-14"},{"major":"4","status":"current","released_at":"2025-03-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Next-intl internationalization for Next.js applications."

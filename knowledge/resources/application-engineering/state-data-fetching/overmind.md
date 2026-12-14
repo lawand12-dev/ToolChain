@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2018-09-09'
+      snapshot_path: "knowledge/versions/tech-overmind/1.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '2'
       status: eol
       released_at: '2018-09-11'

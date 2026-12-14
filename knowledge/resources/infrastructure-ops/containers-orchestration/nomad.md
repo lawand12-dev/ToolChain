@@ -53,6 +53,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2020-12-08'
+      snapshot_path: "knowledge/versions/tech-nomad/1.md"
+      migration_url: "https://endoflife.date/api/v1/products/nomad/releases/0.12"
       eol_at: '2026-10-31'
     - major: '2'
       status: current

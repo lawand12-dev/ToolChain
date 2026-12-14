@@ -47,6 +47,8 @@ versions:
     - major: '7'
       status: eol
       released_at: '2016-09-22'
+      snapshot_path: "knowledge/versions/tech-notepad-plus-plus/7.md"
+      migration_url: "https://endoflife.date/api/v1/products/notepad-plus-plus/releases/6.9"
       eol_at: '2021-06-07'
     - major: '8'
       status: current

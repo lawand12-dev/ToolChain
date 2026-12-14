@@ -52,12 +52,18 @@ versions:
     - major: '2'
       status: eol
       released_at: '2010-11-11'
+      snapshot_path: "knowledge/versions/tech-minitest/2.md"
+      migration_url: "https://rubygems.org/api/v1/versions/minitest.json"
     - major: '3'
       status: eol
       released_at: '2012-05-09'
+      snapshot_path: "knowledge/versions/tech-minitest/3.md"
+      migration_url: "https://rubygems.org/api/v1/versions/minitest.json"
     - major: '4'
       status: eol
       released_at: '2012-09-29'
+      snapshot_path: "knowledge/versions/tech-minitest/4.md"
+      migration_url: "https://rubygems.org/api/v1/versions/minitest.json"
     - major: '5'
       status: unknown
       released_at: '2013-05-10'

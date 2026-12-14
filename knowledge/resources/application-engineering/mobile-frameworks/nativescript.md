@@ -42,15 +42,23 @@ versions:
     - major: '1'
       status: eol
       released_at: '2015-04-29'
+      snapshot_path: "knowledge/versions/tech-nativescript/1.md"
+      migration_url: "https://registry.npmjs.org/nativescript"
     - major: '2'
       status: eol
       released_at: '2016-04-27'
+      snapshot_path: "knowledge/versions/tech-nativescript/2.md"
+      migration_url: "https://registry.npmjs.org/nativescript"
     - major: '3'
       status: eol
       released_at: '2017-05-22'
+      snapshot_path: "knowledge/versions/tech-nativescript/3.md"
+      migration_url: "https://registry.npmjs.org/nativescript"
     - major: '4'
       status: eol
       released_at: '2018-04-12'
+      snapshot_path: "knowledge/versions/tech-nativescript/4.md"
+      migration_url: "https://registry.npmjs.org/nativescript"
     - major: '6'
       status: current
       released_at: '2019-07-17'

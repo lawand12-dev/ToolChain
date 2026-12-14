@@ -52,15 +52,23 @@ versions:
     - major: '6'
       status: eol
       released_at: '2019-04-05'
+      snapshot_path: "knowledge/versions/tech-openvas/6.md"
+      migration_url: "https://api.github.com/repos/greenbone/openvas-scanner/releases?per_page=100&page=1"
     - major: '7'
       status: eol
       released_at: '2019-10-11'
+      snapshot_path: "knowledge/versions/tech-openvas/7.md"
+      migration_url: "https://api.github.com/repos/greenbone/openvas-scanner/releases?per_page=100&page=1"
     - major: '20'
       status: eol
       released_at: '2020-08-11'
+      snapshot_path: "knowledge/versions/tech-openvas/20.md"
+      migration_url: "https://api.github.com/repos/greenbone/openvas-scanner/releases?per_page=100&page=1"
     - major: '21'
       status: eol
       released_at: '2021-04-15'
+      snapshot_path: "knowledge/versions/tech-openvas/21.md"
+      migration_url: "https://api.github.com/repos/greenbone/openvas-scanner/releases?per_page=100&page=1"
     - major: '22'
       status: unknown
       released_at: '2022-07-18'

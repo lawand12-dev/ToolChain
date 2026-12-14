@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2017-01-30'
+      snapshot_path: "knowledge/versions/tech-mithril/1.md"
+      migration_url: "https://registry.npmjs.org/mithril"
     - major: '2'
       status: current
       released_at: '2019-07-24'

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.0.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"11.0.4","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-04-14"},{"major":"6","status":"eol","released_at":"2019-03-26"},{"major":"7","status":"eol","released_at":"2019-10-15"},{"major":"8","status":"eol","released_at":"2021-03-02"},{"major":"9","status":"eol","released_at":"2023-03-20"},{"major":"10","status":"unknown","released_at":"2023-12-19"},{"major":"11","status":"current","released_at":"2025-11-15"}]}
+versions: {"scheme":"semver","latest_stable":"11.0.4","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-04-14"},{"major":"6","status":"eol","released_at":"2019-03-26","snapshot_path":"knowledge/versions/tech-open/6.md","migration_url":"https://registry.npmjs.org/open"},{"major":"7","status":"eol","released_at":"2019-10-15","snapshot_path":"knowledge/versions/tech-open/7.md","migration_url":"https://registry.npmjs.org/open"},{"major":"8","status":"eol","released_at":"2021-03-02","snapshot_path":"knowledge/versions/tech-open/8.md","migration_url":"https://registry.npmjs.org/open"},{"major":"9","status":"eol","released_at":"2023-03-20","snapshot_path":"knowledge/versions/tech-open/9.md","migration_url":"https://registry.npmjs.org/open"},{"major":"10","status":"unknown","released_at":"2023-12-19"},{"major":"11","status":"current","released_at":"2025-11-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Open stuff like URLs, files, executables."

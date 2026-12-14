@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.19.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"9.19.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2021-08-27"},{"major":"5","status":"eol","released_at":"2021-11-16"},{"major":"6","status":"unknown","released_at":"2023-03-03"},{"major":"7","status":"unknown","released_at":"2024-03-22"},{"major":"8","status":"unknown","released_at":"2025-04-17"},{"major":"9","status":"current","released_at":"2026-04-08"}]}
+versions: {"scheme":"semver","latest_stable":"9.19.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2021-08-27"},{"major":"5","status":"eol","released_at":"2021-11-16","snapshot_path":"knowledge/versions/tech-mui-x-data-grid/5.md","migration_url":"https://registry.npmjs.org/%40mui%2Fx-data-grid"},{"major":"6","status":"unknown","released_at":"2023-03-03"},{"major":"7","status":"unknown","released_at":"2024-03-22"},{"major":"8","status":"unknown","released_at":"2025-04-17"},{"major":"9","status":"current","released_at":"2026-04-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Material UI X data grid component for React tables."

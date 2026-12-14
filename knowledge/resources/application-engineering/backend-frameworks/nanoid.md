@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.0.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-08-06"},{"major":"1","status":"eol","released_at":"2017-10-22"},{"major":"2","status":"eol","released_at":"2018-11-04"},{"major":"3","status":"unknown","released_at":"2020-03-26"},{"major":"4","status":"eol","released_at":"2022-06-08"},{"major":"5","status":"unknown","released_at":"2023-09-12"},{"major":"6","status":"current","released_at":"2026-07-12"}]}
+versions: {"scheme":"semver","latest_stable":"6.0.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-08-06"},{"major":"1","status":"eol","released_at":"2017-10-22","snapshot_path":"knowledge/versions/tech-nanoid/1.md","migration_url":"https://registry.npmjs.org/nanoid"},{"major":"2","status":"eol","released_at":"2018-11-04","snapshot_path":"knowledge/versions/tech-nanoid/2.md","migration_url":"https://registry.npmjs.org/nanoid"},{"major":"3","status":"unknown","released_at":"2020-03-26"},{"major":"4","status":"eol","released_at":"2022-06-08","snapshot_path":"knowledge/versions/tech-nanoid/4.md","migration_url":"https://registry.npmjs.org/nanoid"},{"major":"5","status":"unknown","released_at":"2023-09-12"},{"major":"6","status":"current","released_at":"2026-07-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Tiny, secure, URL-friendly unique string identifiers for IDs."

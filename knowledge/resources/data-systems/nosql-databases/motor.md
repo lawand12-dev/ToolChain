@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.7.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-03-06"},{"major":"1","status":"eol","released_at":"2016-11-02"},{"major":"2","status":"unknown","released_at":"2018-07-11"},{"major":"3","status":"current","released_at":"2022-04-28"}]}
+versions: {"scheme":"semver","latest_stable":"3.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-03-06"},{"major":"1","status":"eol","released_at":"2016-11-02","snapshot_path":"knowledge/versions/tech-motor/1.md","migration_url":"https://pypi.org/pypi/motor/json"},{"major":"2","status":"unknown","released_at":"2018-07-11"},{"major":"3","status":"current","released_at":"2022-04-28"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Non-blocking MongoDB driver for Tornado or asyncio."

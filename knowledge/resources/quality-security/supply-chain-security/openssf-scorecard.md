@@ -52,9 +52,13 @@ versions:
     - major: '2'
       status: eol
       released_at: '2021-06-29'
+      snapshot_path: "knowledge/versions/tech-openssf-scorecard/2.md"
+      migration_url: "https://api.github.com/repos/ossf/scorecard/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2021-10-08'
+      snapshot_path: "knowledge/versions/tech-openssf-scorecard/3.md"
+      migration_url: "https://api.github.com/repos/ossf/scorecard/releases?per_page=100&page=1"
     - major: '4'
       status: unknown
       released_at: '2022-01-13'

@@ -47,30 +47,48 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-12-26'
+      snapshot_path: "knowledge/versions/tech-mitmproxy/1.md"
+      migration_url: "https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2017-02-21'
+      snapshot_path: "knowledge/versions/tech-mitmproxy/2.md"
+      migration_url: "https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2018-02-22'
+      snapshot_path: "knowledge/versions/tech-mitmproxy/3.md"
+      migration_url: "https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2018-05-17'
+      snapshot_path: "knowledge/versions/tech-mitmproxy/4.md"
+      migration_url: "https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2019-12-16'
+      snapshot_path: "knowledge/versions/tech-mitmproxy/5.md"
+      migration_url: "https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1"
     - major: '6'
       status: eol
       released_at: '2020-12-13'
+      snapshot_path: "knowledge/versions/tech-mitmproxy/6.md"
+      migration_url: "https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1"
     - major: '7'
       status: eol
       released_at: '2021-07-16'
+      snapshot_path: "knowledge/versions/tech-mitmproxy/7.md"
+      migration_url: "https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1"
     - major: '8'
       status: eol
       released_at: '2022-03-19'
+      snapshot_path: "knowledge/versions/tech-mitmproxy/8.md"
+      migration_url: "https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1"
     - major: '9'
       status: eol
       released_at: '2022-10-28'
+      snapshot_path: "knowledge/versions/tech-mitmproxy/9.md"
+      migration_url: "https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1"
     - major: '10'
       status: unknown
       released_at: '2023-08-04'

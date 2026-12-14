@@ -85,6 +85,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2014-02-03'
+      snapshot_path: "knowledge/versions/tech-neo4j/2.md"
+      migration_url: "https://endoflife.date/api/v1/products/neo4j/releases/1.9"
       eol_at: '2017-04-21'
     - major: '3'
       status: current

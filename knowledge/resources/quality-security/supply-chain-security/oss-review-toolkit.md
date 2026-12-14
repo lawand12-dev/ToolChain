@@ -52,30 +52,48 @@ versions:
     - major: '2'
       status: eol
       released_at: '2023-09-28'
+      snapshot_path: "knowledge/versions/tech-oss-review-toolkit/2.md"
+      migration_url: "https://api.github.com/repos/oss-review-toolkit/ort/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2023-10-05'
+      snapshot_path: "knowledge/versions/tech-oss-review-toolkit/3.md"
+      migration_url: "https://api.github.com/repos/oss-review-toolkit/ort/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2023-10-12'
+      snapshot_path: "knowledge/versions/tech-oss-review-toolkit/4.md"
+      migration_url: "https://api.github.com/repos/oss-review-toolkit/ort/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2023-10-19'
+      snapshot_path: "knowledge/versions/tech-oss-review-toolkit/5.md"
+      migration_url: "https://api.github.com/repos/oss-review-toolkit/ort/releases?per_page=100&page=1"
     - major: '6'
       status: eol
       released_at: '2023-11-02'
+      snapshot_path: "knowledge/versions/tech-oss-review-toolkit/6.md"
+      migration_url: "https://api.github.com/repos/oss-review-toolkit/ort/releases?per_page=100&page=1"
     - major: '7'
       status: eol
       released_at: '2023-11-16'
+      snapshot_path: "knowledge/versions/tech-oss-review-toolkit/7.md"
+      migration_url: "https://api.github.com/repos/oss-review-toolkit/ort/releases?per_page=100&page=1"
     - major: '8'
       status: eol
       released_at: '2023-11-30'
+      snapshot_path: "knowledge/versions/tech-oss-review-toolkit/8.md"
+      migration_url: "https://api.github.com/repos/oss-review-toolkit/ort/releases?per_page=100&page=1"
     - major: '9'
       status: eol
       released_at: '2023-12-07'
+      snapshot_path: "knowledge/versions/tech-oss-review-toolkit/9.md"
+      migration_url: "https://api.github.com/repos/oss-review-toolkit/ort/releases?per_page=100&page=1"
     - major: '10'
       status: eol
       released_at: '2023-12-14'
+      snapshot_path: "knowledge/versions/tech-oss-review-toolkit/10.md"
+      migration_url: "https://api.github.com/repos/oss-review-toolkit/ort/releases?per_page=100&page=1"
     - major: '11'
       status: unknown
       released_at: '2023-12-21'

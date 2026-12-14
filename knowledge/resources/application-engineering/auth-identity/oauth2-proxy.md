@@ -42,6 +42,8 @@ versions:
     - major: '4'
       status: eol
       released_at: '2019-08-16'
+      snapshot_path: "knowledge/versions/tech-oauth2-proxy/4.md"
+      migration_url: "https://api.github.com/repos/oauth2-proxy/oauth2-proxy/releases?per_page=100&page=1"
     - major: '5'
       status: unknown
       released_at: '2020-01-29'

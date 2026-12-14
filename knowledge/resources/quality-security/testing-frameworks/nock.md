@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.0.7 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"15.0.7","lts":null,"tracked_majors":[{"major":"9","status":"eol","released_at":"2017-10-20"},{"major":"10","status":"eol","released_at":"2018-09-14"},{"major":"11","status":"eol","released_at":"2019-09-04"},{"major":"12","status":"eol","released_at":"2020-02-16"},{"major":"13","status":"unknown","released_at":"2020-06-15"},{"major":"14","status":"unknown","released_at":"2025-01-24"},{"major":"15","status":"current","released_at":"2025-09-29"}]}
+versions: {"scheme":"semver","latest_stable":"15.0.7","lts":null,"tracked_majors":[{"major":"9","status":"eol","released_at":"2017-10-20"},{"major":"10","status":"eol","released_at":"2018-09-14","snapshot_path":"knowledge/versions/tech-nock/10.md","migration_url":"https://registry.npmjs.org/nock"},{"major":"11","status":"eol","released_at":"2019-09-04","snapshot_path":"knowledge/versions/tech-nock/11.md","migration_url":"https://registry.npmjs.org/nock"},{"major":"12","status":"eol","released_at":"2020-02-16","snapshot_path":"knowledge/versions/tech-nock/12.md","migration_url":"https://registry.npmjs.org/nock"},{"major":"13","status":"unknown","released_at":"2020-06-15"},{"major":"14","status":"unknown","released_at":"2025-01-24"},{"major":"15","status":"current","released_at":"2025-09-29"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: HTTP server mocking and expectations library for Node.js."

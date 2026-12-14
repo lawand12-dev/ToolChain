@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.8 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.0.8","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-11-25"},{"major":"1","status":"eol","released_at":"2014-12-28"},{"major":"2","status":"eol","released_at":"2015-03-06"},{"major":"3","status":"eol","released_at":"2017-05-29"},{"major":"4","status":"current","released_at":"2019-04-10"}]}
+versions: {"scheme":"semver","latest_stable":"4.0.8","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-11-25"},{"major":"1","status":"eol","released_at":"2014-12-28","snapshot_path":"knowledge/versions/tech-micromatch/1.md","migration_url":"https://registry.npmjs.org/micromatch"},{"major":"2","status":"eol","released_at":"2015-03-06","snapshot_path":"knowledge/versions/tech-micromatch/2.md","migration_url":"https://registry.npmjs.org/micromatch"},{"major":"3","status":"eol","released_at":"2017-05-29","snapshot_path":"knowledge/versions/tech-micromatch/3.md","migration_url":"https://registry.npmjs.org/micromatch"},{"major":"4","status":"current","released_at":"2019-04-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Glob matching for javascript/node.js."

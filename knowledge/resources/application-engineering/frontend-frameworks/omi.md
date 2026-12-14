@@ -42,18 +42,28 @@ versions:
     - major: '1'
       status: eol
       released_at: '2017-03-21'
+      snapshot_path: "knowledge/versions/tech-omi/1.md"
+      migration_url: "https://registry.npmjs.org/omi"
     - major: '2'
       status: eol
       released_at: '2018-05-03'
+      snapshot_path: "knowledge/versions/tech-omi/2.md"
+      migration_url: "https://registry.npmjs.org/omi"
     - major: '3'
       status: eol
       released_at: '2018-05-03'
+      snapshot_path: "knowledge/versions/tech-omi/3.md"
+      migration_url: "https://registry.npmjs.org/omi"
     - major: '4'
       status: eol
       released_at: '2018-10-16'
+      snapshot_path: "knowledge/versions/tech-omi/4.md"
+      migration_url: "https://registry.npmjs.org/omi"
     - major: '5'
       status: eol
       released_at: '2018-11-25'
+      snapshot_path: "knowledge/versions/tech-omi/5.md"
+      migration_url: "https://registry.npmjs.org/omi"
     - major: '6'
       status: unknown
       released_at: '2019-03-14'

@@ -54,12 +54,18 @@ versions:
     - major: '1'
       status: eol
       released_at: '2018-08-24'
+      snapshot_path: "knowledge/versions/tech-mockoon/1.md"
+      migration_url: "https://api.github.com/repos/mockoon/mockoon/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2023-04-28'
+      snapshot_path: "knowledge/versions/tech-mockoon/3.md"
+      migration_url: "https://api.github.com/repos/mockoon/mockoon/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2023-07-24'
+      snapshot_path: "knowledge/versions/tech-mockoon/4.md"
+      migration_url: "https://api.github.com/repos/mockoon/mockoon/releases?per_page=100&page=1"
     - major: '5'
       status: unknown
       released_at: '2023-10-02'

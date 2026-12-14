@@ -46,36 +46,58 @@ versions:
     - major: '10'
       status: eol
       released_at: '2022-06-16'
+      snapshot_path: "knowledge/versions/tech-netbeans/10.md"
+      migration_url: "https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1"
     - major: '11'
       status: eol
       released_at: '2022-06-16'
+      snapshot_path: "knowledge/versions/tech-netbeans/11.md"
+      migration_url: "https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1"
     - major: '12'
       status: eol
       released_at: '2022-06-16'
+      snapshot_path: "knowledge/versions/tech-netbeans/12.md"
+      migration_url: "https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1"
     - major: '13'
       status: eol
       released_at: '2022-06-16'
+      snapshot_path: "knowledge/versions/tech-netbeans/13.md"
+      migration_url: "https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1"
     - major: '14'
       status: eol
       released_at: '2022-06-16'
+      snapshot_path: "knowledge/versions/tech-netbeans/14.md"
+      migration_url: "https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1"
     - major: '15'
       status: eol
       released_at: '2022-09-06'
+      snapshot_path: "knowledge/versions/tech-netbeans/15.md"
+      migration_url: "https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1"
     - major: '16'
       status: eol
       released_at: '2022-11-30'
+      snapshot_path: "knowledge/versions/tech-netbeans/16.md"
+      migration_url: "https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1"
     - major: '17'
       status: eol
       released_at: '2023-02-21'
+      snapshot_path: "knowledge/versions/tech-netbeans/17.md"
+      migration_url: "https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1"
     - major: '18'
       status: eol
       released_at: '2023-05-30'
+      snapshot_path: "knowledge/versions/tech-netbeans/18.md"
+      migration_url: "https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1"
     - major: '19'
       status: eol
       released_at: '2023-09-01'
+      snapshot_path: "knowledge/versions/tech-netbeans/19.md"
+      migration_url: "https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1"
     - major: '20'
       status: eol
       released_at: '2023-12-01'
+      snapshot_path: "knowledge/versions/tech-netbeans/20.md"
+      migration_url: "https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1"
     - major: '21'
       status: unknown
       released_at: '2024-02-20'
