@@ -39,7 +39,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 6.0.0
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official electron-vite/electron-vite repository publishes the Electron-Vite Vite plugin and related tooling under the MIT licence.", source_url: "https://github.com/electron-vite/electron-vite", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Electron-Vite templates documentation describes out-of-the-box templates that can be cloned locally for a quick start, including Vue and React variants.", source_url: "https://electron-vite.github.io/guide/templates.html", source_tier: "tier1_official_primary", version_scope: "current docs", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to resource:electron-vite: versions.latest_stable (source: https://github.com/alex8088/electron-vite/releases/tag/v6.0.0).'
+    source_url: https://github.com/alex8088/electron-vite/releases/tag/v6.0.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable release number and exact template list were not pinned for this record on 2026-12-11; confirm against the templates page for your version."
 spec:

@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.4.5
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "FLTK is provided under the GNU Library/Lesser General Public License terms with FLTK exceptions in the fltk/fltk repository on GitHub.", source_url: "https://github.com/fltk/fltk/blob/master/COPYING", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official FLTK documentation covers installation, widgets, window programming, drawing, OpenGL, and the FLUID UI builder.", source_url: "https://www.fltk.org/documentation.php", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:fltk: versions.latest_stable (source: https://www.fltk.org/software.php).'
+    source_url: https://www.fltk.org/software.php
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official FLTK releases."
   - "Current FLTK 1.4 platform and packaging specifics were not pinned here."

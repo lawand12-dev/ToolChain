@@ -21,7 +21,7 @@ links:
   pricing: "https://www.simulithic.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -120,6 +120,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:simulithic: license.spdx (source: https://www.simulithic.com/pricing).'
+    source_url: https://www.simulithic.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Dollar prices for Starter/Team/Enterprise were not published on fetched pages."
   - "Proprietary service license terms were not pinned here."

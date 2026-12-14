@@ -56,7 +56,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 1.106.5
   lts: null
   tracked_majors: []
 fit:
@@ -100,6 +100,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:tailscale: versions.latest_stable (source: https://github.com/tailscale/tailscale/releases/tag/v1.106.5).'
+    source_url: https://github.com/tailscale/tailscale/releases/tag/v1.106.5
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current pricing, plan limits, and compliance certifications change over time; check official Tailscale pricing/docs before budgeting."
 spec:

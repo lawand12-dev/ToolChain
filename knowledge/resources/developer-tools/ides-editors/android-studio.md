@@ -17,7 +17,7 @@ links:
   official_site: "https://developer.android.com/studio"
   documentation: "https://developer.android.com/studio/intro"
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -58,6 +58,12 @@ evidence:
   - {id: "ev-003", claim: "Official Android developer page for downloading Android Studio builds for supported desktop platforms.", source_url: "https://developer.android.com/studio#downloads", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-004", "claim": "Official pricing page states: Free to download from official Android Developers download page (Windows, Mac and Linux packages listed) under Google SDK licence terms. (accessed 2026-12-12).", "source_url": "https://developer.android.com/studio", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Latest stable version 2026.2.3 confirmed via Official Android Studio releases page download offer heading: 'Download Android Studio Rabbit 3 | 2026.2.3' (latest stable channel download on the page). (accessed 2026-12-12).", "source_url": "https://developer.android.com/studio/releases", "source_tier": "tier1_official_primary", "version_scope": "2026.2.3", "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:android-studio: license.spdx (source: https://developer.android.com/studio).'
+    source_url: https://developer.android.com/studio
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Component licences inside the bundled SDK vary by component and were not collapsed into one SPDX identifier."
 spec:

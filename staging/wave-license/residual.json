@@ -1,0 +1,282 @@
+[
+ {
+  "record_id": "resource:chatbot-arena",
+  "reason": "LMSYS dataset mixes CC-BY-4.0 (prompts) and CC-BY-NC-4.0 (outputs); no single license for the resource."
+ },
+ {
+  "record_id": "resource:cifar-10",
+  "reason": "Official CIFAR page states no SPDX license for the dataset."
+ },
+ {
+  "record_id": "resource:claude-md",
+  "reason": "Rules-file convention for a proprietary tool; official page states no license for the convention."
+ },
+ {
+  "record_id": "resource:codewars",
+  "reason": "Official Codewars site fetched states no SPDX license; inconclusive."
+ },
+ {
+  "record_id": "resource:continue-rules",
+  "reason": "Rules-file convention; official Continue page states no license for the convention."
+ },
+ {
+  "record_id": "resource:copilot-instructions",
+  "reason": "Repository instruction convention for a proprietary tool; no license concept stated officially."
+ },
+ {
+  "record_id": "resource:cs50",
+  "reason": "Official CS50 pages mention free audit/paid certificates but state no SPDX license."
+ },
+ {
+  "record_id": "resource:cursor-rules",
+  "reason": "Rules-file convention; official Cursor docs state no license for the convention."
+ },
+ {
+  "record_id": "resource:exercism",
+  "reason": "Official Exercism site states no explicit SPDX license."
+ },
+ {
+  "record_id": "resource:imagenet",
+  "reason": "ImageNet restricts data to non-commercial research under custom terms; no SPDX identifier."
+ },
+ {
+  "record_id": "resource:kiro-steering",
+  "reason": "Steering-file convention for a proprietary tool; no license stated officially."
+ },
+ {
+  "record_id": "resource:mnist",
+  "reason": "Official MNIST page specifies no SPDX license."
+ },
+ {
+  "record_id": "resource:oauth-2-specification",
+  "reason": "IETF standard (RFC 6749); standards documents have no SPDX software license to draft."
+ },
+ {
+  "record_id": "resource:openid-connect-specification",
+  "reason": "OpenID Connect specification (standard); no SPDX software license stated."
+ },
+ {
+  "record_id": "resource:roo-rules",
+  "reason": "Official roocode.com Apache-2.0 statement refers to the Roomote product, not unambiguously to the rules convention."
+ },
+ {
+  "record_id": "resource:swe-bench-verified",
+  "reason": "Official swebench.com site states no license; inconclusive."
+ },
+ {
+  "record_id": "resource:teach-yourself-cs",
+  "reason": "Official site states no license information."
+ },
+ {
+  "record_id": "resource:thealgorithms",
+  "reason": "Official the-algorithms.com site states no SPDX license; inconclusive."
+ },
+ {
+  "record_id": "resource:trae-rules",
+  "reason": "Rules-file convention for a proprietary tool; no license stated officially."
+ },
+ {
+  "record_id": "resource:wikitext",
+  "reason": "Official WikiText page could not be fetched this session (curl failure); license unverified."
+ },
+ {
+  "record_id": "resource:windsurf-rules",
+  "reason": "Rules-file convention; official Windsurf docs state no license for the convention."
+ },
+ {
+  "record_id": "resource:wmt",
+  "reason": "Workshop data pools multiple datasets/licenses; official page states no single SPDX license."
+ },
+ {
+  "record_id": "tech:apl",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:arm-gnu",
+  "reason": "Arm developer page returned 403; Arm GNU Toolchain mixes GPL/LGPL/BSD component licenses with no single SPDX id."
+ },
+ {
+  "record_id": "tech:assembly",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:berkeley-db",
+  "reason": "Oracle Berkeley DB page fetched states no BSD-3-Clause license; Berkeley DB uses the Sleepycat license, so no SPDX draft made."
+ },
+ {
+  "record_id": "tech:bloom",
+  "reason": "BLOOM model card license is the custom BigScience BLOOM RAIL 1.0 license, which has no SPDX id."
+ },
+ {
+  "record_id": "tech:c",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:cobol",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:codegemma",
+  "reason": "CodeGemma model page lists custom \"gemma\" license, which is not an SPDX identifier."
+ },
+ {
+  "record_id": "tech:cpp",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:deps-dev",
+  "reason": "Official deps.dev page presents a free Google service with no license disclosed; inconclusive."
+ },
+ {
+  "record_id": "tech:devto",
+  "reason": "DEV.to homepage commercial signals are sponsor-related only; no proprietary license for the platform stated on official page."
+ },
+ {
+  "record_id": "tech:dtrace",
+  "reason": "Official dtrace.org page states no open-source license; licensing inconclusive."
+ },
+ {
+  "record_id": "tech:editorconfig",
+  "reason": "Official editorconfig.org CC BY 3.0 statement covers the website, not the EditorConfig specification/product."
+ },
+ {
+  "record_id": "tech:exaone",
+  "reason": "EXAONE official Hugging Face page discloses no explicit SPDX license; custom/inconclusive."
+ },
+ {
+  "record_id": "tech:forth",
+  "reason": "Programming language record; GPL statement applies to the Gforth implementation, not the Forth language itself."
+ },
+ {
+  "record_id": "tech:fortran",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:gcloud",
+  "reason": "Google Cloud SDK docs page licenses apply to page content/code samples; no product SPDX license stated."
+ },
+ {
+  "record_id": "tech:gluon",
+  "reason": "Official GluonHQ page fetched this session states no license or commercial terms; inconclusive."
+ },
+ {
+  "record_id": "tech:hack",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:hunyuan",
+  "reason": "Official Tencent Hunyuan page fetched states no license; custom model license not stated as SPDX."
+ },
+ {
+  "record_id": "tech:internlm2",
+  "reason": "InternLM2 model page lists a custom license with no SPDX identifier."
+ },
+ {
+  "record_id": "tech:isabelle",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:javascriptcore",
+  "reason": "Official webkit.org licensing page states portions are under LGPL and BSD; mixed licenses, no single SPDX id."
+ },
+ {
+  "record_id": "tech:jsonrpc",
+  "reason": "JSON-RPC specification (standard); no SPDX software license stated."
+ },
+ {
+  "record_id": "tech:lepton",
+  "reason": "Official lepton.ai hostname could not be fetched this session (Context: WEBSITE_NOT_FOUND; curl 000); no official license/pricing evidence obtained."
+ },
+ {
+  "record_id": "tech:ltrace",
+  "reason": "No official_site/documentation in record (SourceForge link only); license unverified this session."
+ },
+ {
+  "record_id": "tech:mqtt",
+  "reason": "MQTT specification page displays no license statement."
+ },
+ {
+  "record_id": "tech:nemotron",
+  "reason": "Nemotron research page specifies no SPDX-recognized license; NVIDIA custom model license, inconclusive."
+ },
+ {
+  "record_id": "tech:nmap",
+  "reason": "Official Nmap legal page uses the custom Nmap Public Source License (NPSL), which has no SPDX id."
+ },
+ {
+  "record_id": "tech:objective-c",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:odata",
+  "reason": "OData specification (standard); no SPDX software license stated."
+ },
+ {
+  "record_id": "tech:pascal",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:prolog",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:qmake",
+  "reason": "Qt offers LGPL/GPL/commercial multi-licensing (qt.io/licensing); no single SPDX id applies to qmake record."
+ },
+ {
+  "record_id": "tech:raku",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:raml",
+  "reason": "RAML specification (standard); no SPDX software license stated."
+ },
+ {
+  "record_id": "tech:rexx",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:sbcl",
+  "reason": "Official sbcl.org pages fetched state no SPDX license (license page 404); inconclusive."
+ },
+ {
+  "record_id": "tech:scheme",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:slsa",
+  "reason": "Official slsa.dev site states no explicit license declaration."
+ },
+ {
+  "record_id": "tech:soap",
+  "reason": "W3C SOAP standard; no SPDX software license applies."
+ },
+ {
+  "record_id": "tech:spice",
+  "reason": "Official ngspice page fetched mentions only the documentation license; code license inconclusive."
+ },
+ {
+  "record_id": "tech:sql",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:unreal",
+  "reason": "Official unrealengine.com pages could not be fetched this session (curl 403, Context 404 on /licensing); no official evidence obtained."
+ },
+ {
+  "record_id": "tech:verilog",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:vhdl",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:visual-basic",
+  "reason": "Programming language/standard; no software license applies to the language itself."
+ },
+ {
+  "record_id": "tech:wave",
+  "reason": "Official wave.webaim.org page fetched states no license; inconclusive."
+ }
+]

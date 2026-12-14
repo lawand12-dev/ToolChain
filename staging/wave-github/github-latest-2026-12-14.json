@@ -1,0 +1,1499 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "GitHub API (api.github.com)",
+  "generated_by": "scripts/draft-github-latest.ts",
+  "summary": {
+    "observed_at": "2026-12-14",
+    "limit": 500,
+    "selected": 219,
+    "succeeded": 53,
+    "failed": 166,
+    "stopped_early_rate_limit": false,
+    "drafted": {
+      "versions_latest_stable": 53
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-14",
+      "limit": 500,
+      "selected": 219,
+      "succeeded": 53,
+      "failed": 166,
+      "stopped_early_rate_limit": false,
+      "drafted": {
+        "versions_latest_stable": 53
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "plugin:opencode-plugins",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.5.1",
+          "evidence_note": "GitHub latest release tag for anomalyco/opencode: \"v2.5.1\""
+        }
+      }
+    },
+    {
+      "record_id": "resource:arc-agi",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/arcprize/ARC-AGI/releases/tag/v0.9.6",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.9.6",
+          "evidence_note": "GitHub latest release tag for arcprize/ARC-AGI: \"v0.9.6\""
+        }
+      }
+    },
+    {
+      "record_id": "resource:bfcl",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ShishirPatil/gorilla/releases/tag/v1.3",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.3",
+          "evidence_note": "GitHub latest release tag for ShishirPatil/gorilla: \"v1.3\""
+        }
+      }
+    },
+    {
+      "record_id": "resource:bigcodebench",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/bigcode-project/bigcodebench/releases/tag/v0.2.4",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.2.4",
+          "evidence_note": "GitHub latest release tag for bigcode-project/bigcodebench: \"v0.2.4\""
+        }
+      }
+    },
+    {
+      "record_id": "resource:workarena",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ServiceNow/WorkArena/releases/tag/v0.5.3",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.5.3",
+          "evidence_note": "GitHub latest release tag for ServiceNow/WorkArena: \"v0.5.3\""
+        }
+      }
+    },
+    {
+      "record_id": "skill:agent-skills-for-context-engineering",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/releases/tag/v2.3.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.3.0",
+          "evidence_note": "GitHub latest release tag for muratcankoylan/Agent-Skills-for-Context-Engineering: \"v2.3.0\""
+        }
+      }
+    },
+    {
+      "record_id": "skill:alirezarezvani-claude-skills",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/alirezarezvani/claude-skills/releases/tag/v2.14.20",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.14.20",
+          "evidence_note": "GitHub latest release tag for alirezarezvani/claude-skills: \"v2.14.20\""
+        }
+      }
+    },
+    {
+      "record_id": "skill:antigravity-awesome-skills",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sickn33/agentic-awesome-skills/releases/tag/v22.3.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "22.3.0",
+          "evidence_note": "GitHub latest release tag for sickn33/antigravity-awesome-skills: \"v22.3.0\""
+        }
+      }
+    },
+    {
+      "record_id": "skill:claude-code-templates",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/davila7/claude-code-templates/releases/tag/v1.29.7",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.29.7",
+          "evidence_note": "GitHub latest release tag for davila7/claude-code-templates: \"v1.29.7\""
+        }
+      }
+    },
+    {
+      "record_id": "skill:claude-scientific-skills",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/releases/tag/v2.72.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.72.0",
+          "evidence_note": "GitHub latest release tag for K-Dense-AI/claude-scientific-skills: \"v2.72.0\""
+        }
+      }
+    },
+    {
+      "record_id": "skill:everything-claude-code",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/affaan-m/ECC/releases/tag/v2.2.3",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.2.3",
+          "evidence_note": "GitHub latest release tag for affaan-m/everything-claude-code: \"v2.2.3\""
+        }
+      }
+    },
+    {
+      "record_id": "skill:jeffallan-claude-skills",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Jeffallan/claude-skills/releases/tag/v0.5.4",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.5.4",
+          "evidence_note": "GitHub latest release tag for Jeffallan/claude-skills: \"v0.5.4\""
+        }
+      }
+    },
+    {
+      "record_id": "skill:marketing-skills",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/coreyhaines31/marketingskills/releases/tag/v2.14.59",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.14.59",
+          "evidence_note": "GitHub latest release tag for coreyhaines31/marketingskills: \"v2.14.59\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:ably",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ably/ably-pubsub-js/releases/tag/3.4.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.4.0",
+          "evidence_note": "GitHub latest release tag for ably/ably-js: \"3.4.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:agent-relay",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/AgentWorkforce/relay/releases/tag/v18.22.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "18.22.0",
+          "evidence_note": "GitHub latest release tag for agentworkforce/relay: \"v18.22.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:codesandbox-sdk",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/codesandbox/codesandbox-sdk/releases/tag/v2.4.2",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.4.2",
+          "evidence_note": "GitHub latest release tag for codesandbox/codesandbox-sdk: \"v2.4.2\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:deepseek-r1",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/deepseek-ai/DeepSeek-R1/releases/tag/v1.0.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.0.0",
+          "evidence_note": "GitHub latest release tag for deepseek-ai/DeepSeek-R1: \"v1.0.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:devcontainers",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/microsoft/vscode-dev-containers/releases/tag/v0.245.2",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.245.2",
+          "evidence_note": "GitHub latest release tag for microsoft/vscode-dev-containers: \"v0.245.2\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:executor",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/UsefulSoftwareCo/executor/releases/tag/v1.6.11",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.6.11",
+          "evidence_note": "GitHub latest release tag for UsefulSoftwareCo/executor: \"v1.6.11\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:factor",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/factor/factor/releases/tag/0.102",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.102",
+          "evidence_note": "GitHub latest release tag for factor/factor: \"0.102\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:fly-io",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/superfly/flyctl/releases/tag/v0.5.33",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.5.33",
+          "evidence_note": "GitHub latest release tag for superfly/flyctl: \"v0.5.33\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:gitnexus",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/abhigyanpatwari/GitNexus/releases/tag/v1.6.12",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.6.12",
+          "evidence_note": "GitHub latest release tag for abhigyanpatwari/GitNexus: \"v1.6.12\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:graphify",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.130",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.9.130",
+          "evidence_note": "GitHub latest release tag for Graphify-Labs/graphify: \"v0.9.130\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:growthbook",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/growthbook/growthbook/releases/tag/v5.2.1",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5.2.1",
+          "evidence_note": "GitHub latest release tag for growthbook/growthbook: \"v5.2.1\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:herdr",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/herdrdev/herdr/releases/tag/v0.9.5",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.9.5",
+          "evidence_note": "GitHub latest release tag for herdrdev/herdr: \"v0.9.5\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:heroku",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/heroku/cli/releases/tag/v11.15.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "11.15.0",
+          "evidence_note": "GitHub latest release tag for heroku/cli: \"v11.15.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:hetzner",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/hetznercloud/cli/releases/tag/v1.72.1",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.72.1",
+          "evidence_note": "GitHub latest release tag for hetznercloud/cli: \"v1.72.1\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:homebrew",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Homebrew/brew/releases/tag/7.0.21",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "7.0.21",
+          "evidence_note": "GitHub latest release tag for Homebrew/brew: \"7.0.21\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:honcho",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/plastic-labs/honcho/releases/tag/v3.8.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.8.0",
+          "evidence_note": "GitHub latest release tag for plastic-labs/honcho: \"v3.8.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:koboldcpp",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/LostRuins/koboldcpp/releases/tag/v1.126.2",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.126.2",
+          "evidence_note": "GitHub latest release tag for LostRuins/KoboldCpp: \"v1.126.2\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:llava",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/haotian-liu/LLaVA/releases/tag/v1.2.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.2.0",
+          "evidence_note": "GitHub latest release tag for haotian-liu/LLaVA: \"v1.2.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:logto",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/logto-io/logto/releases/tag/v1.47.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.47.0",
+          "evidence_note": "GitHub latest release tag for logto-io/logto: \"v1.47.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:luminal",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/luminal-ai/luminal/releases/tag/0.2",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.2",
+          "evidence_note": "GitHub latest release tag for luminal-ai/luminal: \"0.2\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:mailgun",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/mailgun/mailgun.js/releases/tag/v14.1.1",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "14.1.1",
+          "evidence_note": "GitHub latest release tag for mailgun/mailgun-js: \"v14.1.1\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:mapbox",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/mapbox/mapbox-gl-js/releases/tag/v3.37.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.37.0",
+          "evidence_note": "GitHub latest release tag for mapbox/mapbox-gl-js: \"v3.37.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:minicpm",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/OpenBMB/MiniCPM/releases/tag/5.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5.0",
+          "evidence_note": "GitHub latest release tag for OpenBMB/MiniCPM: \"5.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:mpt",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/mosaicml/llm-foundry/releases/tag/v0.22.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.22.0",
+          "evidence_note": "GitHub latest release tag for mosaicml/llm-foundry: \"v0.22.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:netlify",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/netlify/cli/releases/tag/v27.29.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "27.29.0",
+          "evidence_note": "GitHub latest release tag for netlify/cli: \"v27.29.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:onecli",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/onecli/onecli/releases/tag/v3.4.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.4.0",
+          "evidence_note": "GitHub latest release tag for onecli/onecli: \"v3.4.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:opencrawl",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/getopencrawl/opencrawl-core/releases/tag/v0.6.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.6.0",
+          "evidence_note": "GitHub latest release tag for getopencrawl/opencrawl-core: \"v0.6.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:particle",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/particle-iot/device-os/releases/tag/v6.6.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "6.6.0",
+          "evidence_note": "GitHub latest release tag for particle-iot/device-os: \"v6.6.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:pusher",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pusher/pusher-js/releases/tag/v8.6.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "8.6.0",
+          "evidence_note": "GitHub latest release tag for pusher/pusher-js: \"v8.6.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:pythia",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/EleutherAI/gpt-neox/releases/tag/v2.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.0",
+          "evidence_note": "GitHub latest release tag for EleutherAI/gpt-neox: \"v2.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:sanity",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sanity-io/sanity/releases/tag/v7.0.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "7.0.0",
+          "evidence_note": "GitHub latest release tag for sanity-io/sanity: \"v7.0.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:scaleway",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/scaleway/scaleway-cli/releases/tag/v2.68.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.68.0",
+          "evidence_note": "GitHub latest release tag for scaleway/scaleway-cli: \"v2.68.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:segment",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/segmentio/analytics-node/releases/tag/v6.2.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "6.2.0",
+          "evidence_note": "GitHub latest release tag for segmentio/analytics-node: \"v6.2.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:sendgrid",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sendgrid/sendgrid-nodejs/releases/tag/8.1.6",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "8.1.6",
+          "evidence_note": "GitHub latest release tag for sendgrid/sendgrid-nodejs: \"8.1.6\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:smalltalk",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pharo-project/pharo/releases/tag/v14.0.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "14.0.0",
+          "evidence_note": "GitHub latest release tag for pharo-project/pharo: \"v14.0.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:tailscale",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/tailscale/tailscale/releases/tag/v1.106.5",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.106.5",
+          "evidence_note": "GitHub latest release tag for tailscale/tailscale: \"v1.106.5\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:tolmo",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/tolmohq/tolmo/releases/tag/v0.58.9",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.58.9",
+          "evidence_note": "GitHub latest release tag for tolmohq/tolmo: \"v0.58.9\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:tracer",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/adrida/tracer/releases/tag/v0.3.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.3.0",
+          "evidence_note": "GitHub latest release tag for adrida/tracer: \"v0.3.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:upcloud",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/UpCloudLtd/upcloud-cli/releases/tag/v3.37.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.37.0",
+          "evidence_note": "GitHub latest release tag for UpCloudLtd/upcloud-cli: \"v3.37.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:vespin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ReviewStage/vespin/releases/tag/v0.62.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.62.0",
+          "evidence_note": "GitHub latest release tag for ReviewStage/vespin: \"v0.62.0\""
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "record_id": "mcp:atlassian-mcp",
+      "source_url": "https://api.github.com/repos/atlassian/atlassian-mcp-server/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "mcp:docker-gateway",
+      "source_url": "https://api.github.com/repos/docker/mcp-gateway/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "mcp:docs7",
+      "source_url": "https://api.github.com/repos/upstash/docs7/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "plugin:wshobson-agents",
+      "source_url": "https://api.github.com/repos/wshobson/agents/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:agentbench",
+      "source_url": "https://api.github.com/repos/THUDM/AgentBench/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:apps-benchmark",
+      "source_url": "https://api.github.com/repos/hendrycks/apps/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:big-bench",
+      "source_url": "https://api.github.com/repos/google/BIG-bench/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:clickbench",
+      "source_url": "https://api.github.com/repos/ClickHouse/ClickBench/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:commit0",
+      "source_url": "https://api.github.com/repos/commit0/commit0/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:create-expo-app",
+      "source_url": "https://api.github.com/repos/expo/expo/releases/latest",
+      "reason": "latest release tag \"expo-template-tabs@59.0.1\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "resource:create-tauri-app",
+      "source_url": "https://api.github.com/repos/tauri-apps/create-tauri-app/releases/latest",
+      "reason": "latest release tag \"create-tauri-app-js-v4.8.1\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "resource:cyclonedx-specification",
+      "source_url": "https://api.github.com/repos/CycloneDX/cyclonedx-specification/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:did-specification",
+      "source_url": "https://api.github.com/repos/w3c/did-core/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:ds1000",
+      "source_url": "https://api.github.com/repos/xlang-ai/DS-1000/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:electron-vite",
+      "source_url": "https://api.github.com/repos/electron-vite/electron-vite/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:eshoponweb",
+      "source_url": "https://api.github.com/repos/dotnet-architecture/eShopOnWeb/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:free-programming-books",
+      "source_url": "https://api.github.com/repos/EbookFoundation/free-programming-books/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:freecodecamp",
+      "source_url": "https://api.github.com/repos/freeCodeCamp/freeCodeCamp/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:glue",
+      "source_url": "https://api.github.com/repos/nyu-mll/glue-baselines/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:gpqa",
+      "source_url": "https://api.github.com/repos/idavidrein/gpqa/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:humaneval",
+      "source_url": "https://api.github.com/repos/openai/human-eval/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:javascript-info",
+      "source_url": "https://api.github.com/repos/javascript-tutorial/en.javascript.info/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:javascript30",
+      "source_url": "https://api.github.com/repos/wesbos/JavaScript30/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:kernelbench",
+      "source_url": "https://api.github.com/repos/ScalingIntelligence/KernelBench/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:kubernetes-examples",
+      "source_url": "https://api.github.com/repos/kubernetes/examples/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:livecodebench",
+      "source_url": "https://api.github.com/repos/LiveCodeBench/LiveCodeBench/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:math-benchmark",
+      "source_url": "https://api.github.com/repos/hendrycks/math/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:mind2web",
+      "source_url": "https://api.github.com/repos/OSU-NLP-Group/Mind2Web/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:missing-semester",
+      "source_url": "https://api.github.com/repos/missing-semester/missing-semester/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:mmlu",
+      "source_url": "https://api.github.com/repos/hendrycks/test/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:mmlu-pro",
+      "source_url": "https://api.github.com/repos/TIGER-AI-Lab/MMLU-Pro/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:multipl-e",
+      "source_url": "https://api.github.com/repos/nuprl/MultiPL-E/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:open-images",
+      "source_url": "https://api.github.com/repos/quiltdata/open-images/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:ossu",
+      "source_url": "https://api.github.com/repos/ossu/computer-science/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:osworld",
+      "source_url": "https://api.github.com/repos/xlang-ai/OSWorld/releases/latest",
+      "reason": "latest release tag \"desktop-env-v1.0.3\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "resource:owasp-top-10",
+      "source_url": "https://api.github.com/repos/OWASP/Top10/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:paperbench",
+      "source_url": "https://api.github.com/repos/openai/frontier-evals/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:realworld",
+      "source_url": "https://api.github.com/repos/gothinkster/realworld/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:roadmapsh",
+      "source_url": "https://api.github.com/repos/kamranahmedse/roadmap.sh/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:sci-code",
+      "source_url": "https://api.github.com/repos/scicode-bench/SciCode/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:spiffe-specification",
+      "source_url": "https://api.github.com/repos/spiffe/spiffe/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:spring-petclinic",
+      "source_url": "https://api.github.com/repos/spring-projects/spring-petclinic/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:squad",
+      "source_url": "https://api.github.com/repos/rajpurkar/SQuAD/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:swe-bench-live",
+      "source_url": "https://api.github.com/repos/microsoft/SWE-bench-Live/releases/latest",
+      "reason": "latest release tag \"v1.0-multi-language-multi-os-benchmarking\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "resource:swe-gym",
+      "source_url": "https://api.github.com/repos/SWE-Gym/SWE-Gym/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:swe-smith",
+      "source_url": "https://api.github.com/repos/SWE-smith/SWE-smith/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:system-design-primer",
+      "source_url": "https://api.github.com/repos/donnemartin/system-design-primer/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:tau-bench",
+      "source_url": "https://api.github.com/repos/sierra-research/tau-bench/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:terminal-bench",
+      "source_url": "https://api.github.com/repos/laude-institute/terminal-bench/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:the-odin-project",
+      "source_url": "https://api.github.com/repos/TheOdinProject/theodinproject/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:twelve-factor",
+      "source_url": "https://api.github.com/repos/12factor/12factor/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:verifiable-credentials",
+      "source_url": "https://api.github.com/repos/w3c/vc-data-model/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:webauthn-specification",
+      "source_url": "https://api.github.com/repos/w3c/webauthn/releases/latest",
+      "reason": "latest release tag \"CR-00-20180320\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "resource:you-dont-know-js",
+      "source_url": "https://api.github.com/repos/getify/You-Dont-Know-JS/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "skill:anthropic-skills",
+      "source_url": "https://api.github.com/repos/anthropics/skills/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "skill:awesome-claude-code",
+      "source_url": "https://api.github.com/repos/hesreallyhim/awesome-claude-code/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "skill:composio-awesome-claude-skills",
+      "source_url": "https://api.github.com/repos/ComposioHQ/awesome-claude-skills/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "skill:travisvn-awesome-claude-skills",
+      "source_url": "https://api.github.com/repos/travisvn/awesome-claude-skills/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "skill:vercel-agent-skills",
+      "source_url": "https://api.github.com/repos/vercel-labs/agent-skills/releases/latest",
+      "reason": "latest release tag \"agent-skills-18e8440f8e9eebe072fe1617bf19af957e942a97\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "skill:voltagent-awesome-agent-skills",
+      "source_url": "https://api.github.com/repos/VoltAgent/awesome-agent-skills/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:acyclic-labs",
+      "source_url": "https://api.github.com/repos/acyclic-labs/sdk/releases/latest",
+      "reason": "latest release tag \"inference-v1.0.0-rc.3\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:antinuous",
+      "source_url": "https://api.github.com/repos/api-evangelist/antinuous/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:arangodb",
+      "source_url": "https://api.github.com/repos/arangodb/arangodb/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:arcade",
+      "source_url": "https://api.github.com/repos/ArcadeAI/arcade-ai/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:artichoke",
+      "source_url": "https://api.github.com/repos/artichoke/artichoke/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:autogpt",
+      "source_url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT/releases/latest",
+      "reason": "latest release tag \"autogpt-platform-beta-v0.12.3\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:awk",
+      "source_url": "https://api.github.com/repos/onetrueawk/awk/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:azure",
+      "source_url": "https://api.github.com/repos/Azure/azure-cli/releases/latest",
+      "reason": "latest release tag \"azure-cli-2.94.1\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:babyagi",
+      "source_url": "https://api.github.com/repos/yoheikikuta/babyagi/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:baichuan",
+      "source_url": "https://api.github.com/repos/baichuan-inc/Baichuan2/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:balena",
+      "source_url": "https://api.github.com/repos/balena-os/balenaos/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:bark",
+      "source_url": "https://api.github.com/repos/suno-ai/bark/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:bleve",
+      "source_url": "https://api.github.com/repos/bleve/bleve/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:blip",
+      "source_url": "https://api.github.com/repos/salesforce/BLIP/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:carbon-lang",
+      "source_url": "https://api.github.com/repos/carbon-language/carbon-lang/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:cargo",
+      "source_url": "https://api.github.com/repos/rust-lang/cargo/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:cargo-test",
+      "source_url": "https://api.github.com/repos/rust-lang/cargo/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:checkstyle",
+      "source_url": "https://api.github.com/repos/checkstyle/checkstyle/releases/latest",
+      "reason": "latest release tag \"checkstyle-14.5.0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:clip",
+      "source_url": "https://api.github.com/repos/openai/CLIP/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:clippy",
+      "source_url": "https://api.github.com/repos/rust-lang/rust-clippy/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:codellama",
+      "source_url": "https://api.github.com/repos/meta-llama/codellama/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:composio",
+      "source_url": "https://api.github.com/repos/ComposioHQ/composio/releases/latest",
+      "reason": "latest release tag \"@composio/cli@0.6.6\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:confluent",
+      "source_url": "https://api.github.com/repos/confluentinc/confluent-platform/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:couchbase",
+      "source_url": "https://api.github.com/repos/couchbase/couchbase/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:cvc5",
+      "source_url": "https://api.github.com/repos/cvc5/cvc5/releases/latest",
+      "reason": "latest release tag \"cvc5-1.5.0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:deepseek-coder",
+      "source_url": "https://api.github.com/repos/deepseek-ai/DeepSeek-Coder/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:dependabot",
+      "source_url": "https://api.github.com/repos/github/dependabot-core/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:doit",
+      "source_url": "https://api.github.com/repos/pydoit/doit/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:dojo",
+      "source_url": "https://api.github.com/repos/dojo/dojo/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:dokuwiki",
+      "source_url": "https://api.github.com/repos/dokuwiki/dokuwiki/releases/latest",
+      "reason": "latest release tag \"release-2026-07-14d\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:druid",
+      "source_url": "https://api.github.com/repos/apache/druid/releases/latest",
+      "reason": "latest release tag \"druid-39.0.0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:e2e",
+      "source_url": "https://api.github.com/repos/e2e-inc/e2e/releases/latest",
+      "reason": "latest release tag \"@e2e-dev/core@0.26.1\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:electric",
+      "source_url": "https://api.github.com/repos/electric-sql/electric/releases/latest",
+      "reason": "latest release tag \"@electric-sql/y-electric@0.1.54\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:electrode",
+      "source_url": "https://api.github.com/repos/electrode-io/electrode/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:espnet",
+      "source_url": "https://api.github.com/repos/espnet/espnet/releases/latest",
+      "reason": "latest release tag \"v.202612.post1\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:ffmpeg",
+      "source_url": "https://api.github.com/repos/FFmpeg/FFmpeg/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:flagd",
+      "source_url": "https://api.github.com/repos/open-feature/flagd/releases/latest",
+      "reason": "latest release tag \"flagd/v0.19.0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:flake8",
+      "source_url": "https://api.github.com/repos/PyCQA/flake8/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:flame",
+      "source_url": "https://api.github.com/repos/flame-engine/flame/releases/latest",
+      "reason": "latest release tag \"flame_vector_rasterizer-v0.1.0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:fltk",
+      "source_url": "https://api.github.com/repos/fltk/fltk/releases/latest",
+      "reason": "latest release tag \"release-1.4.5\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:foreman",
+      "source_url": "https://api.github.com/repos/theforeman/foreman/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:fusionjs",
+      "source_url": "https://api.github.com/repos/fusionjs/fusionjs/releases/latest",
+      "reason": "latest release tag \"releases/2022-10-25/194430/autumn-hill\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:gbstudio",
+      "source_url": "https://api.github.com/repos/chrismaltby/gbstudio/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:geode",
+      "source_url": "https://api.github.com/repos/apache/geode/releases/latest",
+      "reason": "latest release tag \"rel/v2.0.4\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:ghidra",
+      "source_url": "https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest",
+      "reason": "latest release tag \"Ghidra_12.2_build\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:glab",
+      "source_url": "https://api.github.com/repos/gitlab-org/cli/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:go-fuzz",
+      "source_url": "https://api.github.com/repos/dvyukov/go-fuzz/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:go-testing",
+      "source_url": "https://api.github.com/repos/golang/go/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:gperftools",
+      "source_url": "https://api.github.com/repos/gperftools/gperftools/releases/latest",
+      "reason": "latest release tag \"gperftools-2.19.3\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:graphql",
+      "source_url": "https://api.github.com/repos/graphql/graphql-spec/releases/latest",
+      "reason": "latest release tag \"September2026\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:graylog",
+      "source_url": "https://api.github.com/repos/Graylog2/graylog/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:groovy",
+      "source_url": "https://api.github.com/repos/apache/groovy/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:haxeflixel",
+      "source_url": "https://api.github.com/repos/HaxeFlixel/flixel/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:hbase",
+      "source_url": "https://api.github.com/repos/apache/hbase/releases/latest",
+      "reason": "latest release tag \"rel/3.0.0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:highlight",
+      "source_url": "https://api.github.com/repos/highlight/highlight/releases/latest",
+      "reason": "latest release tag \"docker-v0.5.6\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:honggfuzz",
+      "source_url": "https://api.github.com/repos/google/honggfuzz/releases/latest",
+      "reason": "latest release tag \"oss-fuzz\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:hudi",
+      "source_url": "https://api.github.com/repos/apache/hudi/releases/latest",
+      "reason": "latest release tag \"release-1.2.1\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:hyperdx",
+      "source_url": "https://api.github.com/repos/hyperdxio/hyperdx/releases/latest",
+      "reason": "latest release tag \"@hyperdx/common-utils@0.37.0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:ignite",
+      "source_url": "https://api.github.com/repos/apache/ignite/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:j",
+      "source_url": "https://api.github.com/repos/jsoftware/jsource/releases/latest",
+      "reason": "latest release tag \"build96\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:jan",
+      "source_url": "https://api.github.com/repos/jan-ai/jan/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:janus",
+      "source_url": "https://api.github.com/repos/meetecho/janus-gateway/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:javafx",
+      "source_url": "https://api.github.com/repos/openjdk/jfx/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:javalin",
+      "source_url": "https://api.github.com/repos/javalin/javalin/releases/latest",
+      "reason": "latest release tag \"javalin-parent-7.3.0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:jetty",
+      "source_url": "https://api.github.com/repos/eclipse/jetty-project/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:jq",
+      "source_url": "https://api.github.com/repos/jqlang/jq/releases/latest",
+      "reason": "latest release tag \"jq-1.8.2\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:kate",
+      "source_url": "https://api.github.com/repos/KDE/kate/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:keystone",
+      "source_url": "https://api.github.com/repos/keystonejs/keystone/releases/latest",
+      "reason": "latest release tag \"2026-11-26\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:ksqldb",
+      "source_url": "https://api.github.com/repos/confluentinc/ksqldb/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:laminas",
+      "source_url": "https://api.github.com/repos/laminas/laminas/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:limrun",
+      "source_url": "https://api.github.com/repos/api-evangelist/limrun/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:lingo-dev",
+      "source_url": "https://api.github.com/repos/lingodotdev/lingo.dev/releases/latest",
+      "reason": "latest release tag \"@lingo.dev/compiler@0.4.16\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:lisp",
+      "source_url": "https://api.github.com/repos/sbcl/sbcl/releases/latest",
+      "reason": "latest release tag \"sbcl-2.6.11\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:luajit",
+      "source_url": "https://api.github.com/repos/LuaJIT/LuaJIT/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:metasploit",
+      "source_url": "https://api.github.com/repos/rapid7/metasploit-framework/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:neon",
+      "source_url": "https://api.github.com/repos/neondatabase/neon/releases/latest",
+      "reason": "latest release tag \"release-proxy-8853\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:nuget",
+      "source_url": "https://api.github.com/repos/NuGet/NuGet.Client/releases/latest",
+      "reason": "latest release tag \"3.4.4-rtm\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:openai-swarm",
+      "source_url": "https://api.github.com/repos/openai/swarm/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:openframeworks",
+      "source_url": "https://api.github.com/repos/openframeworks/openFrameworks/releases/latest",
+      "reason": "latest release tag \"nightly\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:opengauss",
+      "source_url": "https://api.github.com/repos/opengauss/openGauss-server/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:openssl",
+      "source_url": "https://api.github.com/repos/openssl/openssl/releases/latest",
+      "reason": "latest release tag \"openssl-4.1.1\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:openstack",
+      "source_url": "https://api.github.com/repos/openstack/openstack/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:oss-fuzz",
+      "source_url": "https://api.github.com/repos/google/oss-fuzz/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:paradev",
+      "source_url": "https://api.github.com/repos/Paradevai/paradev/releases/latest",
+      "reason": "latest release tag \"desktop-v2.0.16\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:photino",
+      "source_url": "https://api.github.com/repos/Photino/Photino/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:polar",
+      "source_url": "https://api.github.com/repos/polarsource/polar/releases/latest",
+      "reason": "latest release tag \"@polar-sh/nextjs@1.2.0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:polardb",
+      "source_url": "https://api.github.com/repos/polardb/polardb-postgresql/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:postmark",
+      "source_url": "https://api.github.com/repos/wildbit/postmark-node/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:processing",
+      "source_url": "https://api.github.com/repos/processing/processing/releases/latest",
+      "reason": "latest release tag \"processing-0270-3.5.4\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:pub",
+      "source_url": "https://api.github.com/repos/dart-lang/pub/releases/latest",
+      "reason": "latest release tag \"SDK-2.0.0-dev.41.0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:sap-hana",
+      "source_url": "https://api.github.com/repos/sap-architecture/sap-hana/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:sciter",
+      "source_url": "https://api.github.com/repos/c-smile/sciter-sdk/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:screenpipe",
+      "source_url": "https://api.github.com/repos/screenpipe/screenpipe/releases/latest",
+      "reason": "latest release tag \"app-v2.7.213\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:segment-anything",
+      "source_url": "https://api.github.com/repos/facebookresearch/segment-anything/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:spark",
+      "source_url": "https://api.github.com/repos/apache/spark/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:squid",
+      "source_url": "https://api.github.com/repos/squid-cache/squid/releases/latest",
+      "reason": "latest release tag \"SQUID_7_8\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:stable-diffusion",
+      "source_url": "https://api.github.com/repos/Stability-AI/stablediffusion/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:starcoder-2",
+      "source_url": "https://api.github.com/repos/bigcode-project/starcoder2/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:superglue",
+      "source_url": "https://api.github.com/repos/superglue-ai/superglue/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:supermemory",
+      "source_url": "https://api.github.com/repos/supermemoryai/supermemory/releases/latest",
+      "reason": "latest release tag \"server-v0.0.9\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:tcl",
+      "source_url": "https://api.github.com/repos/tcltk/tcl/releases/latest",
+      "reason": "latest release tag \"core-9-1-0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:varnish",
+      "source_url": "https://api.github.com/repos/varnishcache/varnish/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:vertx",
+      "source_url": "https://api.github.com/repos/eclipse-vertx/vert.x/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:webrtc",
+      "source_url": "https://api.github.com/repos/w3c/webrtc-pc/releases/latest",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:z3",
+      "source_url": "https://api.github.com/repos/Z3Prover/z3/releases/latest",
+      "reason": "latest release tag \"z3-5.5.0\" is not a numeric-dotted stable version"
+    },
+    {
+      "record_id": "tech:zookeeper",
+      "source_url": "https://api.github.com/repos/apache/zookeeper/releases/latest",
+      "reason": "HTTP 404"
+    }
+  ]
+}

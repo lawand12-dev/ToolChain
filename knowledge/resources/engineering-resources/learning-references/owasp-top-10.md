@@ -20,7 +20,7 @@ links:
   documentation: "https://owasp.org/Top10/2021/"
   repository: "https://github.com/OWASP/Top10"
 license:
-  spdx: null
+  spdx: CC-BY-SA-4.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -60,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "The official OWASP Top 10 site publishes the Top 10 web application security risks awareness document.", source_url: "https://owasp.org/Top10/", source_tier: "tier1_official_primary", version_scope: "2021 edition baseline", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The OWASP Top 10 2021 pages enumerate risk categories such as broken access control, cryptographic failures, and injection with mitigations.", source_url: "https://owasp.org/Top10/2021/", source_tier: "tier1_official_primary", version_scope: "2021 edition", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Repository LICENSE is the Creative Commons Attribution-ShareAlike 4.0 International Public License, per official repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/OWASP/Top10/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:owasp-top-10: license.spdx (source: https://raw.githubusercontent.com/OWASP/Top10/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/OWASP/Top10/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX licence expression was verified for this document for this record on 2026-12-11; follow OWASP terms for reproduction."
   - "Edition status (2021 baseline versus newer editions in preparation) should be confirmed on owasp.org before citing a current list."

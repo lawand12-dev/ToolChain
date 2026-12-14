@@ -21,7 +21,7 @@ links:
   pricing: "https://app.routerplus.com/docs/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -136,6 +136,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: registry draft applied to tech:routerplus: license.spdx (source: https://app.routerplus.com/docs/pricing).'
+    source_url: https://app.routerplus.com/docs/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No monthly subscription tiers exist to pin; per-model prices live in the public catalog (app.routerplus.com/api/models.json) and change per model."
   - "Request-log content retention (up to 30 days for non-dedicated endpoints per docs) and BYOK/dedicated-endpoint terms should be confirmed in the data-policy docs for regulated workloads."

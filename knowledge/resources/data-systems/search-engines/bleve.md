@@ -40,7 +40,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 2.6.3
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Bleve GitHub repository publishes the Go search library under the MIT License.", source_url: "https://github.com/bleve/bleve", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Bleve documentation covers index mappings, analyzers, documents, and search requests.", source_url: "https://blevesearch.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:bleve: versions.latest_stable (source: https://github.com/blevesearch/bleve/releases/tag/v2.6.3).'
+    source_url: https://github.com/blevesearch/bleve/releases/tag/v2.6.3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Bleve distribution and clustering options beyond single-node embedding were not verified in this record."

@@ -21,7 +21,7 @@ links:
   pricing: "https://flashdrive.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -134,6 +134,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:flashdrive: license.spdx (source: https://flashdrive.com/pricing).'
+    source_url: https://flashdrive.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact agent-facing APIs/protocols (mounts, MCP, sync clients per OS) were not pinned here; check official docs before building agent workflows on it."
   - "Hosted service license identifier recorded as unknown per record policy."

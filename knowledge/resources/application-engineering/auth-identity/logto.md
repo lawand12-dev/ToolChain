@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 1.47.0
   lts: null
   tracked_majors: []
 fit:
@@ -74,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:logto: versions.latest_stable (source: https://github.com/logto-io/logto/releases/tag/v1.47.0).'
+    source_url: https://github.com/logto-io/logto/releases/tag/v1.47.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version was not verified in this revision; check official Logto releases."
   - "Logto Cloud pricing, MAU limits, and the open-core/proprietary feature boundary were not verified in this revision."

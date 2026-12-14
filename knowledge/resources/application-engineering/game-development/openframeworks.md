@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 0.12.1
   lts: null
   tracked_majors:
     - major: '0'
@@ -66,6 +66,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openframeworks: versions.latest_stable (source: https://github.com/openframeworks/openFrameworks/releases/tag/0.12.1).'
+    source_url: https://github.com/openframeworks/openFrameworks/releases/tag/0.12.1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official openFrameworks releases."
   - "Per-platform addon compatibility in the current release line was not pinned here."

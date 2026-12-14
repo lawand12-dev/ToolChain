@@ -21,7 +21,7 @@ links:
   pricing: "https://papaya.fyi/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -144,6 +144,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:papaya: license.spdx (source: https://papaya.fyi/pricing).'
+    source_url: https://papaya.fyi/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact trace-ingestion SDK/API and retention periods were not pinned here; check official docs before sending production traces."
   - "Hosted service license identifier recorded as unknown per record policy."

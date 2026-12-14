@@ -21,7 +21,7 @@ links:
   pricing: "https://www.coreweave.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "CoreWeave documentation describes its Kubernetes-based GPU cloud platform and services.", "source_url": "https://docs.coreweave.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "CoreWeave presents its specialized GPU cloud for AI workloads on its official site.", "source_url": "https://www.coreweave.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:coreweave: license.spdx (source: https://www.coreweave.com/pricing).'
+    source_url: https://www.coreweave.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "GPU types, regions, interconnect, quotas, and prices vary by contract and change over time; verify at adoption."
   - "Latest stable version is not asserted here; hosted cloud is unversioned, pin instance/cluster shape at adoption time."

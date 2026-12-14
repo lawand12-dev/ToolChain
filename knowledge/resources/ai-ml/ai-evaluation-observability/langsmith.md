@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -66,6 +66,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "LangSmith documentation describes tracing, datasets, and evaluations for LLM applications built with LangChain tooling.", "source_url": "https://docs.smith.langchain.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LangChain's LangSmith product page presents hosted tracing, evaluation, and monitoring for LLM/agents applications.", "source_url": "https://www.langchain.com/langsmith", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:langsmith: license.spdx (source: https://www.langchain.com/pricing).'
+    source_url: https://www.langchain.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact plan tiers, trace-volume pricing, retention, and any enterprise self-hosting options were not pinned here."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

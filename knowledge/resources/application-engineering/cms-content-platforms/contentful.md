@@ -12,7 +12,7 @@ tags: ["managed-saas", "api-first", "free-tier"]
 maintainer: {name: "Contentful", type: "company", url: "https://www.contentful.com"}
 links: {official_site: "https://www.contentful.com", documentation: "https://www.contentful.com/developers/docs/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -54,6 +54,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Contentful describes its hosted headless content platform on the official Contentful site under proprietary SaaS terms; no single SPDX licence expression applies.", source_url: "https://www.contentful.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Contentful developer documentation covers the Content Delivery and Preview APIs, content modeling, GraphQL, and management APIs.", source_url: "https://www.contentful.com/developers/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:contentful: license.spdx (source: https://www.contentful.com/pricing/).'
+    source_url: https://www.contentful.com/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current plan tiers, API limits, and prices were not verified in this revision; check the official Contentful pricing page."
   - "Regional and compliance offerings per plan were not verified in this revision."

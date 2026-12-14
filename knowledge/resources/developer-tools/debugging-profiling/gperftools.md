@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 2.19.3
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official gperftools/gperftools repository publishes gperftools under BSD terms in its COPYING file, and describes tcmalloc-based performance tools.", source_url: "https://github.com/gperftools/gperftools", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The gperftools README documents tcmalloc, heap and CPU profilers, and pprof-based profile analysis workflows.", source_url: "https://github.com/gperftools/gperftools#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:gperftools: versions.latest_stable (source: https://github.com/gperftools/gperftools/releases/tag/gperftools-2.19.3).'
+    source_url: https://github.com/gperftools/gperftools/releases/tag/gperftools-2.19.3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Allocator behaviour interacts with glibc arenas and jemalloc choices; benchmark alternatives on your own workload before switching."

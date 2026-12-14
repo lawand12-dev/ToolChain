@@ -21,7 +21,7 @@ links:
   pricing: "https://www.datadoghq.com/pricing/"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -104,6 +104,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:datadog: license.spdx (source: https://www.datadoghq.com/pricing/).'
+    source_url: https://www.datadoghq.com/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current prices per host/ingested GB and module differ by contract; check official Datadog pricing before budgeting."
 spec:

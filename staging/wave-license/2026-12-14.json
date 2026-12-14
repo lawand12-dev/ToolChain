@@ -1,0 +1,4602 @@
+{
+ "observed_at": "2026-12-14",
+ "source": "Context.dev official-site research",
+ "drafts": [
+  {
+   "record_id": "mcp:airtable-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.airtable.com/platform/mcp",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Airtable page states MCP is included in all plans, presenting it as part of the commercial Airtable platform."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:asana-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developers.asana.com/docs/mcp-server",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Asana developer docs present the MCP server as an Asana-hosted feature of its commercial platform."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:canva-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.canva.com/help/mcp-agent-setup/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Canva help page lists the MCP connector as a feature of Canva plans."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:databricks-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.databricks.com/product/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Databricks pricing page presents MCP as part of its paid data platform."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:datadog-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.datadoghq.com/product/ai/mcp-server/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Datadog product page presents the MCP server as a Datadog platform service."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:figma-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developers.figma.com/docs/figma-mcp-server/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Figma developer docs present the MCP server as a feature of Figma plans."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:gitlab-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://about.gitlab.com/blog/mcp-server-ga/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official GitLab announcement presents the MCP server as part of GitLab commercial tiers."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:google-workspace-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developers.google.com/workspace/guides/quota-pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Google quota/pricing guide treats the Workspace MCP servers as billed Workspace API services."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:hubspot-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developers.hubspot.com/docs/build-with-ai/developer-mcp-server",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official HubSpot developer docs present the MCP server as a HubSpot platform service."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:intercom-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.intercom.com/integrations/connectors/intercom-mcp-server",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Intercom page lists the MCP server as an Intercom product feature."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:miro-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://help.miro.com/hc/en-us/articles/34163677309202-MCP-features-on-Enterprise-Advanced-licenses",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Miro help article ties MCP features to licensed Miro plans."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:oracle-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.oracle.com/autonomous-database/mcp-server/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Oracle page presents the MCP server as a feature of the Autonomous Database service."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:paypal-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developer.paypal.com/ai-tools/mcp-server/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official PayPal developer guide presents the MCP server as a PayPal platform service."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:salesforce-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/overview",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Salesforce docs present the hosted MCP servers as a Salesforce platform service."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:slack-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://docs.slack.dev/ai/slack-mcp-server/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Slack developer docs present the MCP server as a Slack-provided platform service."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:snowflake-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Snowflake docs present MCP as a Snowflake managed (Cortex) service."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:stripe",
+   "observed_at": "2026-12-14",
+   "source_url": "https://docs.stripe.com/mcp",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Stripe docs present the MCP server as a feature of the Stripe platform."
+    }
+   }
+  },
+  {
+   "record_id": "mcp:vercel-mcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://vercel.com/docs/agent-resources/vercel-mcp",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Vercel docs state MCP is available on all plans under Vercel product terms."
+    }
+   }
+  },
+  {
+   "record_id": "plugin:tabnine",
+   "observed_at": "2026-12-14",
+   "source_url": "https://docs.tabnine.com/main/getting-started/tabnine-agent/mcp-intro-and-setup",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Tabnine docs present MCP as part of the Tabnine subscription offering."
+    }
+   }
+  },
+  {
+   "record_id": "resource:coco",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/cocodataset/cocoapi/blob/master/license.txt",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "CC-BY-4.0",
+     "evidence_note": "Official COCO API license file states annotations are licensed under Creative Commons Attribution 4.0."
+    }
+   }
+  },
+  {
+   "record_id": "resource:create-astro",
+   "observed_at": "2026-12-14",
+   "source_url": "https://astro.build/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "MIT",
+     "evidence_note": "Official Astro site footer states MIT License for Astro (create-astro starter)."
+    }
+   }
+  },
+  {
+   "record_id": "resource:create-nuxt",
+   "observed_at": "2026-12-14",
+   "source_url": "https://nuxt.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "MIT",
+     "evidence_note": "Official Nuxt site states Nuxt is free and open source under the MIT License."
+    }
+   }
+  },
+  {
+   "record_id": "resource:create-vite",
+   "observed_at": "2026-12-14",
+   "source_url": "https://vite.dev/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "MIT",
+     "evidence_note": "Official Vite site states Vite is MIT Licensed and free/open source."
+    }
+   }
+  },
+  {
+   "record_id": "resource:fullstackopen",
+   "observed_at": "2026-12-14",
+   "source_url": "https://fullstackopen.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "CC-BY-NC-SA-3.0",
+     "evidence_note": "Official Full Stack Open site states materials are licensed under Creative Commons BY-NC-SA 3.0."
+    }
+   }
+  },
+  {
+   "record_id": "resource:open-images",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/openimages/dataset/blob/main/LICENSE",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Apache-2.0",
+     "evidence_note": "Official Open Images dataset repository LICENSE file states the Apache License 2.0."
+    }
+   }
+  },
+  {
+   "record_id": "resource:opencode-config",
+   "observed_at": "2026-12-14",
+   "source_url": "https://opencode.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "MIT",
+     "evidence_note": "Official OpenCode site states OpenCode is MIT licensed."
+    }
+   }
+  },
+  {
+   "record_id": "resource:sv-create",
+   "observed_at": "2026-12-14",
+   "source_url": "https://svelte.dev/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "MIT",
+     "evidence_note": "Official Svelte site states the project is MIT licensed (sv create starter)."
+    }
+   }
+  },
+  {
+   "record_id": "resource:terraform-aws-modules",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/master/LICENSE",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Apache-2.0",
+     "evidence_note": "Official terraform-aws-modules flagship module repositories carry Apache-2.0 LICENSE files (verified via GitHub API)."
+    }
+   }
+  },
+  {
+   "record_id": "tech:100ms",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.100ms.live",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:1password",
+   "observed_at": "2026-12-14",
+   "source_url": "https://1password.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:adobe-commerce",
+   "observed_at": "2026-12-14",
+   "source_url": "https://business.adobe.com/products/commerce/pricing.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Adobe Commerce pricing page shows the platform sold under Adobe commercial licensing."
+    }
+   }
+  },
+  {
+   "record_id": "tech:agentmail",
+   "observed_at": "2026-12-14",
+   "source_url": "https://agentmail.to/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $20) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:agentweb",
+   "observed_at": "2026-12-14",
+   "source_url": "https://agentweb.us/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.01) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:agnost",
+   "observed_at": "2026-12-14",
+   "source_url": "https://agnost.ai/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $499) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:agora",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.agora.io",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:ai21",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.ai21.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official AI21 pricing page describes usage-based pricing for its AI products."
+    }
+   }
+  },
+  {
+   "record_id": "tech:akamai",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.akamai.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $100) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:algolia",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.algolia.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $3.1) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:alibaba",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.alibabacloud.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $200) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:alloydb",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cloud.google.com/alloydb",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $300) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:amazon-bedrock",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/bedrock/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:amazon-ec2",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/ec2/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:amazon-eks",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/eks/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.10) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:amazon-s3",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/s3/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.00) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:amp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://ampcode.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $20) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:amplitude",
+   "observed_at": "2026-12-14",
+   "source_url": "https://amplitude.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:anchor-browser",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.anchorbrowser.io",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $50) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:android-studio",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developer.android.com/studio",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Android Studio page distributes the IDE under the Android SDK license agreement."
+    }
+   }
+  },
+  {
+   "record_id": "tech:antinuous",
+   "observed_at": "2026-12-14",
+   "source_url": "https://antinuous.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:anyscale",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.anyscale.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $500) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:apify",
+   "observed_at": "2026-12-14",
+   "source_url": "https://apify.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $2) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:aqua-security",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.aquasec.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:archil",
+   "observed_at": "2026-12-14",
+   "source_url": "https://archil.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:ardent",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.tryardent.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:arduino",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.arduino.cc/en/software/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "GPL-3.0-only",
+     "evidence_note": "Official Arduino software page states the IDE is licensed under the GNU GPL v3."
+    }
+   }
+  },
+  {
+   "record_id": "tech:arize",
+   "observed_at": "2026-12-14",
+   "source_url": "https://arize.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $50) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:assemblyai",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.assemblyai.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $50) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:augment-code",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.augmentcode.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $20) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:aurora",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/aurora/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:auth0",
+   "observed_at": "2026-12-14",
+   "source_url": "https://auth0.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:autosana",
+   "observed_at": "2026-12-14",
+   "source_url": "https://autosana.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:aws",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:aws-kms",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/kms/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $1) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:aws-lambda",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/lambda/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.20) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:axiom",
+   "observed_at": "2026-12-14",
+   "source_url": "https://axiom.co/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $25) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:azure-ai-search",
+   "observed_at": "2026-12-14",
+   "source_url": "https://azure.microsoft.com/en-us/products/ai-search",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:azure-cache",
+   "observed_at": "2026-12-14",
+   "source_url": "https://azure.microsoft.com/en-us/products/cache/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $1) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:azure-keyvault",
+   "observed_at": "2026-12-14",
+   "source_url": "https://azure.microsoft.com/en-us/products/key-vault",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:azure-openai",
+   "observed_at": "2026-12-14",
+   "source_url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $200) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:bamboo",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.atlassian.com/software/bamboo",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Atlassian page sells Bamboo under commercial licensing."
+    }
+   }
+  },
+  {
+   "record_id": "tech:bandwidth",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.bandwidth.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:baseten",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.baseten.co",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $600) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:better-stack",
+   "observed_at": "2026-12-14",
+   "source_url": "https://betterstack.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $6.05) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:bigquery",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cloud.google.com/bigquery",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $300) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:binary-ninja",
+   "observed_at": "2026-12-14",
+   "source_url": "https://docs.binary.ninja/about/license/commercial.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Binary Ninja docs describe its commercial software license."
+    }
+   }
+  },
+  {
+   "record_id": "tech:bird",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.bird.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:blacksmith",
+   "observed_at": "2026-12-14",
+   "source_url": "https://blacksmith.sh/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $1) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:blaxel",
+   "observed_at": "2026-12-14",
+   "source_url": "https://blaxel.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.00) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:boxes-dev",
+   "observed_at": "2026-12-14",
+   "source_url": "https://boxes.dev",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $0) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:braintrust",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.braintrust.dev/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:bright-data",
+   "observed_at": "2026-12-14",
+   "source_url": "https://brightdata.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $1) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:browserbase",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.browserbase.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:browserless",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.browserless.io",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:browserstack",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.browserstack.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:builder",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.builder.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Builder.io pricing page lists paid plans at $24 and $40 per user/mo."
+    }
+   }
+  },
+  {
+   "record_id": "tech:burp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://portswigger.net/burp",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official PortSwigger page presents Burp Suite as a commercial product with paid editions."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cartesia",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cartesia.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:caution",
+   "observed_at": "2026-12-14",
+   "source_url": "https://caution.co/pricing.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $210) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cekura",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cekura.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cerebras",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.cerebras.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:chargebee",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.chargebee.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $66) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:charles",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.charlesproxy.com/buy/purchase-charles-licenses/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Charles page sells licenses under a commercial end-user license agreement."
+    }
+   }
+  },
+  {
+   "record_id": "tech:chronosphere",
+   "observed_at": "2026-12-14",
+   "source_url": "https://chronosphere.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:circleci",
+   "observed_at": "2026-12-14",
+   "source_url": "https://circleci.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cirrusci",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cirrus-ci.org/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Cirrus CI pricing page shows paid plans for the commercial CI service."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cloud-sql",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cloud.google.com/sql",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $300) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cloudant",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.ibm.com/products/cloudant",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official IBM product page offers Cloudant as a managed commercial database service."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cloudflare-kv",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.cloudflare.com/product/workers-kv/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cloudflare-pages",
+   "observed_at": "2026-12-14",
+   "source_url": "https://pages.cloudflare.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cockpit",
+   "observed_at": "2026-12-14",
+   "source_url": "https://getcockpit.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "MIT",
+     "evidence_note": "Official Cockpit site states it is MIT licensed, forever free."
+    }
+   }
+  },
+  {
+   "record_id": "tech:codag",
+   "observed_at": "2026-12-14",
+   "source_url": "https://codag.ai/pricing.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.05) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:codeblocks",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.codeblocks.org/license/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "GPL-3.0-only",
+     "evidence_note": "Official Code::Blocks license page states distribution under the GNU GPL v3."
+    }
+   }
+  },
+  {
+   "record_id": "tech:codefresh",
+   "observed_at": "2026-12-14",
+   "source_url": "https://codefresh.io/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $4,000) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:codesandbox",
+   "observed_at": "2026-12-14",
+   "source_url": "https://codesandbox.io",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:codespaces",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/features/codespaces",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cody",
+   "observed_at": "2026-12-14",
+   "source_url": "https://sourcegraph.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $16) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:comet",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.comet.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $19) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:confident-ai",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.confident-ai.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:confluence",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.atlassian.com/software/confluence",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $500) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:confluent",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.confluent.io/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $400) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:construct3",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.construct.net/en/make-games/buy-construct",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Construct page offers Construct 3 via paid subscription licensing."
+    }
+   }
+  },
+  {
+   "record_id": "tech:contabo",
+   "observed_at": "2026-12-14",
+   "source_url": "https://contabo.com/en-us/vps/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:contentful",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.contentful.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Contentful pricing page shows paid platform plans."
+    }
+   }
+  },
+  {
+   "record_id": "tech:convex",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.convex.dev/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:coreweave",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.coreweave.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $30.76) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:corretto",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/corretto/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "GPL-2.0-only WITH Classpath-exception-2.0",
+     "evidence_note": "Official Amazon Corretto page describes a no-cost OpenJDK distribution; OpenJDK is GPL-2.0-only with the Classpath Exception."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cosmosdb",
+   "observed_at": "2026-12-14",
+   "source_url": "https://azure.microsoft.com/en-us/products/cosmos-db",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:coval",
+   "observed_at": "2026-12-14",
+   "source_url": "https://coval.dev/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $28) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cribl",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cribl.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $1) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cryengine",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.cryengine.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $5) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:ctest",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cmake.org/licensing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "BSD-3-Clause",
+     "evidence_note": "Official CMake licensing page states CMake/CTest is released under the BSD 3-Clause license."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cubic",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cubic.dev/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $40) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:cuda",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developer.nvidia.com/cuda-toolkit",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official NVIDIA CUDA Toolkit page distributes the toolkit under NVIDIA proprietary terms."
+    }
+   }
+  },
+  {
+   "record_id": "tech:current",
+   "observed_at": "2026-12-14",
+   "source_url": "https://joincurrent.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:daily",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.daily.co",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:databricks",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.databricks.com/product/data-lakehouse",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:databuddy",
+   "observed_at": "2026-12-14",
+   "source_url": "https://databuddy.cc/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $299) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:datadog",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.datadoghq.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 20) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:datagrip",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.jetbrains.com/datagrip/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:datomic",
+   "observed_at": "2026-12-14",
+   "source_url": "https://building.nu.com/datomic-is-available-free-of-licensing-fees/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Apache-2.0",
+     "evidence_note": "Official Nubank (Datomic owner) announcement states Datomic binaries are released under the Apache 2.0 license."
+    }
+   }
+  },
+  {
+   "record_id": "tech:db2",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.ibm.com/products/db2-database",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:dbvisualizer",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.dbvis.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:dedalus-labs",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.dedaluslabs.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:deepgram",
+   "observed_at": "2026-12-14",
+   "source_url": "https://deepgram.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $200) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:deepinfra",
+   "observed_at": "2026-12-14",
+   "source_url": "https://deepinfra.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $0.07) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:deepseek-api",
+   "observed_at": "2026-12-14",
+   "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.003) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:deno-deploy",
+   "observed_at": "2026-12-14",
+   "source_url": "https://deno.com/deploy/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:depot",
+   "observed_at": "2026-12-14",
+   "source_url": "https://depot.dev/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $20) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:descope",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.descope.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:devin",
+   "observed_at": "2026-12-14",
+   "source_url": "https://devin.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:digitalocean",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.digitalocean.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 0.0535) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:documentdb",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/documentdb/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:doppler",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.doppler.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $8) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:ducklake",
+   "observed_at": "2026-12-14",
+   "source_url": "https://ducklake.select/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "MIT",
+     "evidence_note": "Official DuckLake site states the specification and DuckDB extension are released under the MIT license."
+    }
+   }
+  },
+  {
+   "record_id": "tech:dynamic",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.dynamic.xyz",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:dynamodb",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/dynamodb/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:dynatrace",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.dynatrace.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $7) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:ecos",
+   "observed_at": "2026-12-14",
+   "source_url": "https://ecos.sourceware.org/legal.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "GPL-2.0-only",
+     "evidence_note": "Official eCos legal page covers eCos under a modified (GPL-compatible) GPL license."
+    }
+   }
+  },
+  {
+   "record_id": "tech:elevenlabs",
+   "observed_at": "2026-12-14",
+   "source_url": "https://elevenlabs.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $1) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:ellipsis",
+   "observed_at": "2026-12-14",
+   "source_url": "https://ellipsis.dev/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $1,000) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:equinix-metal",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.equinix.com/about/legal/terms",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Equinix terms of use govern commercial use of the Metal service."
+    }
+   }
+  },
+  {
+   "record_id": "tech:eventbridge",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/eventbridge/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:exoscale",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.exoscale.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:expanse",
+   "observed_at": "2026-12-14",
+   "source_url": "https://expanse.sh",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $8) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:extend",
+   "observed_at": "2026-12-14",
+   "source_url": "https://extend.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $100) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:extjs",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.sencha.com/products/extjs/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $0) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:firebase",
+   "observed_at": "2026-12-14",
+   "source_url": "https://firebase.google.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $300) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:fireworks",
+   "observed_at": "2026-12-14",
+   "source_url": "https://fireworks.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.05) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:fivetran",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.fivetran.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Fivetran pricing page lists paid data-integration plans."
+    }
+   }
+  },
+  {
+   "record_id": "tech:flashdrive",
+   "observed_at": "2026-12-14",
+   "source_url": "https://flashdrive.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:fluid",
+   "observed_at": "2026-12-14",
+   "source_url": "https://fluid.sh/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.49) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:flux",
+   "observed_at": "2026-12-14",
+   "source_url": "https://blackforestlabs.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Black Forest Labs site presents FLUX models under proprietary commercial terms."
+    }
+   }
+  },
+  {
+   "record_id": "tech:freestyle",
+   "observed_at": "2026-12-14",
+   "source_url": "https://freestyle.sh/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $20) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:frontegg",
+   "observed_at": "2026-12-14",
+   "source_url": "https://frontegg.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:fusionauth",
+   "observed_at": "2026-12-14",
+   "source_url": "https://fusionauth.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 162) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:galileo",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.galileo.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:gaussdb",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.huawei.com/en/products/database/gaussdb",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:gbrain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://gbrain.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $49) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:gcp",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cloud.google.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $300) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:gcp-secret-manager",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cloud.google.com/secret-manager",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $300) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:gcs",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cloud.google.com/storage/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.000027397) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:gitbook",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.gitbook.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:gitcafe",
+   "observed_at": "2026-12-14",
+   "source_url": "https://git.cafe/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:gitlab-ci",
+   "observed_at": "2026-12-14",
+   "source_url": "https://about.gitlab.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:gitpod",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/gitpod-io/gitpod/blob/main/LICENSE.md",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "AGPL-3.0",
+     "evidence_note": "Official Gitpod repository LICENSE file declares the AGPL-3.0 license."
+    }
+   }
+  },
+  {
+   "record_id": "tech:gke",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cloud.google.com/kubernetes-engine/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $74.40) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:glean",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.glean.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:graphide",
+   "observed_at": "2026-12-14",
+   "source_url": "https://graphide.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.0020) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:gremlin",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.gremlin.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:greptile",
+   "observed_at": "2026-12-14",
+   "source_url": "https://greptile.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $1) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:groq",
+   "observed_at": "2026-12-14",
+   "source_url": "https://console.groq.com/docs/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $1) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:hashnode",
+   "observed_at": "2026-12-14",
+   "source_url": "https://hashnode.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $ 5) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:heap",
+   "observed_at": "2026-12-14",
+   "source_url": "https://heap.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $1.7) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:hedra",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.hedra.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $8.25) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:helicone",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.helicone.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $79) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:heygen",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.heygen.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:honeycomb",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.honeycomb.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $150) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:honeyhive",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.honeyhive.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:hoplite",
+   "observed_at": "2026-12-14",
+   "source_url": "https://hoplite.sh/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $5.5) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:hue",
+   "observed_at": "2026-12-14",
+   "source_url": "https://hue.run/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Hue homepage presents Hue as a commercial SaaS offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:huggingface",
+   "observed_at": "2026-12-14",
+   "source_url": "https://huggingface.co/inference-providers",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:hyperbrowser",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.hyperbrowser.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $ 0) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:hyperprobe",
+   "observed_at": "2026-12-14",
+   "source_url": "https://hyperprobe.co/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:iar",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.iar.com/embedded-development-tools/iar-embedded-workbench",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official IAR Embedded Workbench page offers the product via request-pricing commercial sales."
+    }
+   }
+  },
+  {
+   "record_id": "tech:ibm-cloud",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.ibm.com/cloud",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:ida-pro",
+   "observed_at": "2026-12-14",
+   "source_url": "https://hex-rays.com/ida-pro",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $1) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:incident-io",
+   "observed_at": "2026-12-14",
+   "source_url": "https://incident.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 19) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:informix",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.ibm.com/products/informix",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official IBM Informix page presents a commercial database product under proprietary licensing."
+    }
+   }
+  },
+  {
+   "record_id": "tech:instana",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.ibm.com/products/instana/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official IBM Instana pricing page shows commercial licensing."
+    }
+   }
+  },
+  {
+   "record_id": "tech:interfaze",
+   "observed_at": "2026-12-14",
+   "source_url": "https://interfaze.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $1.50) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:isoquant",
+   "observed_at": "2026-12-14",
+   "source_url": "https://isoquant.ai/terms",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Isoquant terms of service govern use of its commercial inference service."
+    }
+   }
+  },
+  {
+   "record_id": "tech:jules",
+   "observed_at": "2026-12-14",
+   "source_url": "https://jules.google.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Google Jules page presents Jules as a Google commercial agentic development platform."
+    }
+   }
+  },
+  {
+   "record_id": "tech:kamatera",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.kamatera.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $4) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:keeper",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.keepersecurity.com/keeper-secrets-manager/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:keil",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.keil.arm.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Keil MDK page states editions are available to buy and commercial use requires a license."
+    }
+   }
+  },
+  {
+   "record_id": "tech:kernel",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.kernel.sh/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:kinde",
+   "observed_at": "2026-12-14",
+   "source_url": "https://kinde.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:kinesis",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/kinesis/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:lambda-labs",
+   "observed_at": "2026-12-14",
+   "source_url": "https://lambda.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $9.86) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:langsmith",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.langchain.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official LangChain pricing page outlines paid LangSmith plans."
+    }
+   }
+  },
+  {
+   "record_id": "tech:latitude",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.latitude.sh/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:launchdarkly",
+   "observed_at": "2026-12-14",
+   "source_url": "https://launchdarkly.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:lightsprint",
+   "observed_at": "2026-12-14",
+   "source_url": "https://lightsprint.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:limrun",
+   "observed_at": "2026-12-14",
+   "source_url": "https://limrun.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.460) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:linode",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.linode.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $100) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:lm-studio",
+   "observed_at": "2026-12-14",
+   "source_url": "https://lmstudio.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official LM Studio pricing page presents paid Bionic cloud plans for the proprietary product."
+    }
+   }
+  },
+  {
+   "record_id": "tech:lovable",
+   "observed_at": "2026-12-14",
+   "source_url": "https://lovable.dev/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:luma",
+   "observed_at": "2026-12-14",
+   "source_url": "https://lumalabs.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $30) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:magic",
+   "observed_at": "2026-12-14",
+   "source_url": "https://magic.link",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:manufact",
+   "observed_at": "2026-12-14",
+   "source_url": "https://manufact.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 100) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:matlab",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.mathworks.com/pricing-licensing.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official MathWorks pricing/licensing page sells MATLAB under commercial licenses."
+    }
+   }
+  },
+  {
+   "record_id": "tech:memory-store",
+   "observed_at": "2026-12-14",
+   "source_url": "https://mem.store",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $150) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:minimax",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.minimax.io",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:mintlify",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.mintlify.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:mirrors",
+   "observed_at": "2026-12-14",
+   "source_url": "https://mirrors.dev/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:mistral-api",
+   "observed_at": "2026-12-14",
+   "source_url": "https://mistral.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $14.99) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:mixpanel",
+   "observed_at": "2026-12-14",
+   "source_url": "https://mixpanel.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Mixpanel pricing page shows paid analytics plans."
+    }
+   }
+  },
+  {
+   "record_id": "tech:mojo",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.modular.com/mojo",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Apache-2.0",
+     "evidence_note": "Official Modular Mojo page states Mojo is fully open source under the Apache License 2.0."
+    }
+   }
+  },
+  {
+   "record_id": "tech:momentic",
+   "observed_at": "2026-12-14",
+   "source_url": "https://momentic.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:moonshot",
+   "observed_at": "2026-12-14",
+   "source_url": "https://platform.moonshot.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $2.00) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:motherduck",
+   "observed_at": "2026-12-14",
+   "source_url": "https://motherduck.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:mssql",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.microsoft.com/en-us/sql-server",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $200) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:msvc",
+   "observed_at": "2026-12-14",
+   "source_url": "https://visualstudio.microsoft.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Visual Studio page presents MSVC as part of the commercial Visual Studio product with licensing terms."
+    }
+   }
+  },
+  {
+   "record_id": "tech:multion",
+   "observed_at": "2026-12-14",
+   "source_url": "https://docs.multion.ai/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Multion docs present a commercial cloud browser-agent service with paid plans."
+    }
+   }
+  },
+  {
+   "record_id": "tech:namespace",
+   "observed_at": "2026-12-14",
+   "source_url": "https://namespace.so",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $42) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:neptune",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/neptune/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:nessus",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.tenable.com/products/nessus",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $4,790) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:newrelic",
+   "observed_at": "2026-12-14",
+   "source_url": "https://newrelic.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.40) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:ngrok",
+   "observed_at": "2026-12-14",
+   "source_url": "https://ngrok.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.06) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:nhost",
+   "observed_at": "2026-12-14",
+   "source_url": "https://nhost.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:nodus-compute",
+   "observed_at": "2026-12-14",
+   "source_url": "https://nodus-compute.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $2.600) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:notion",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.notion.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $8) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:novita",
+   "observed_at": "2026-12-14",
+   "source_url": "https://novita.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $1) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:observe",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.observeinc.com/legal",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Observe legal page sets terms for use of its commercial observability service."
+    }
+   }
+  },
+  {
+   "record_id": "tech:obsessiondb",
+   "observed_at": "2026-12-14",
+   "source_url": "https://obsessiondb.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $3,840) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:obsidian",
+   "observed_at": "2026-12-14",
+   "source_url": "https://obsidian.md/license",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Obsidian license page requires paid commercial licenses for commercial use."
+    }
+   }
+  },
+  {
+   "record_id": "tech:oci",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.oracle.com/cloud/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.25) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:okta",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.okta.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 6) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:openhack",
+   "observed_at": "2026-12-14",
+   "source_url": "https://openhack.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:openj9",
+   "observed_at": "2026-12-14",
+   "source_url": "https://raw.githubusercontent.com/eclipse-openj9/openj9/master/LICENSE",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "EPL-2.0 OR Apache-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR GPL-2.0-only WITH OpenJDK-assembly-exception-1.0",
+     "evidence_note": "Official OpenJ9 LICENSE file SPDX line declares EPL-2.0 OR Apache-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR GPL-2.0-only WITH OpenJDK-assembly-exception-1.0."
+    }
+   }
+  },
+  {
+   "record_id": "tech:openrouter",
+   "observed_at": "2026-12-14",
+   "source_url": "https://openrouter.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $25,000) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:openshift",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.openshift.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:openwork",
+   "observed_at": "2026-12-14",
+   "source_url": "https://openworklabs.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $10) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:oracle",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.oracle.com/database/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:orbstack",
+   "observed_at": "2026-12-14",
+   "source_url": "https://orbstack.dev/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:orca-security",
+   "observed_at": "2026-12-14",
+   "source_url": "https://orca.security/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $1.5) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:ovh",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.ovhcloud.com/en/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:paddle",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.paddle.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $100,000) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:pagerduty",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.pagerduty.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $2,800) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:papaya",
+   "observed_at": "2026-12-14",
+   "source_url": "https://papaya.fyi/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $500) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:patronus",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.patronus.ai/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Patronus AI site presents a commercial AI evaluation service."
+    }
+   }
+  },
+  {
+   "record_id": "tech:perforce",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.perforce.com/products/helix-core",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $39) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:perplexity",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.perplexity.ai/hub/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Perplexity pricing page lists subscription tiers."
+    }
+   }
+  },
+  {
+   "record_id": "tech:picovoice",
+   "observed_at": "2026-12-14",
+   "source_url": "https://picovoice.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:pika",
+   "observed_at": "2026-12-14",
+   "source_url": "https://pika.art",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:pinecone",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.pinecone.io",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:planetscale",
+   "observed_at": "2026-12-14",
+   "source_url": "https://planetscale.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $5) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:plivo",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.plivo.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $0.0065) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:polardb",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.alibabacloud.com/product/polardb",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:poolside",
+   "observed_at": "2026-12-14",
+   "source_url": "https://poolside.ai/legal",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Poolside legal page contains an end-user license agreement for the platform."
+    }
+   }
+  },
+  {
+   "record_id": "tech:postman",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.postman.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Postman pricing page shows paid subscription plans."
+    }
+   }
+  },
+  {
+   "record_id": "tech:prisma-cloud",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.paloaltonetworks.com/prisma/cloud",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:privy",
+   "observed_at": "2026-12-14",
+   "source_url": "https://privy.io",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $25) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:probe",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.useprobe.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:promptless",
+   "observed_at": "2026-12-14",
+   "source_url": "https://promptless.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $500) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:pubnub",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.pubnub.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $2.7) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:pubsub",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cloud.google.com/pubsub",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $600) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:pyglet",
+   "observed_at": "2026-12-14",
+   "source_url": "https://pyglet.org",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "BSD-3-Clause",
+     "evidence_note": "Official pyglet site states pyglet is provided under the BSD open-source license; the pyglet repository LICENSE is BSD-3-Clause."
+    }
+   }
+  },
+  {
+   "record_id": "tech:railway",
+   "observed_at": "2026-12-14",
+   "source_url": "https://railway.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:rds",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/rds/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:readme",
+   "observed_at": "2026-12-14",
+   "source_url": "https://readme.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Readme pricing page shows paid plans."
+    }
+   }
+  },
+  {
+   "record_id": "tech:redshift",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/redshift/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:reducto",
+   "observed_at": "2026-12-14",
+   "source_url": "https://reducto.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $150) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:relevance-ai",
+   "observed_at": "2026-12-14",
+   "source_url": "https://relevanceai.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $7) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:relvy",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.relvy.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Relvy pricing page offers a paid subscription requiring a license key."
+    }
+   }
+  },
+  {
+   "record_id": "tech:render",
+   "observed_at": "2026-12-14",
+   "source_url": "https://render.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:replicate",
+   "observed_at": "2026-12-14",
+   "source_url": "https://replicate.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.04) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:replit",
+   "observed_at": "2026-12-14",
+   "source_url": "https://replit.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $20) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:respan",
+   "observed_at": "2026-12-14",
+   "source_url": "https://respan.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.09) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:revyl",
+   "observed_at": "2026-12-14",
+   "source_url": "https://revyl.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:routerplus",
+   "observed_at": "2026-12-14",
+   "source_url": "https://app.routerplus.com/docs/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:rpgmaker",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.rpgmakerweb.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:runloop",
+   "observed_at": "2026-12-14",
+   "source_url": "https://runloop.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $50) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:runpod",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.runpod.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $ 9.29) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:runware",
+   "observed_at": "2026-12-14",
+   "source_url": "https://runware.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.15) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:runway",
+   "observed_at": "2026-12-14",
+   "source_url": "https://runwayml.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:rystic",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.rystic.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:ryvn",
+   "observed_at": "2026-12-14",
+   "source_url": "https://ryvn.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:s3-vectors",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/s3/features/vectors/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:sambanova",
+   "observed_at": "2026-12-14",
+   "source_url": "https://sambanova.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $1) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:sap-hana",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.sap.com/products/technology-platform/hana.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:scale-ai",
+   "observed_at": "2026-12-14",
+   "source_url": "https://scale.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Scale AI site presents commercial AI data and platform services."
+    }
+   }
+  },
+  {
+   "record_id": "tech:scrapfly",
+   "observed_at": "2026-12-14",
+   "source_url": "https://scrapfly.io",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $30) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:scrapingbee",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.scrapingbee.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $19) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:secrets-manager",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/secrets-manager/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $200) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:seq",
+   "observed_at": "2026-12-14",
+   "source_url": "https://datalust.com/seq",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Seq page presents Seq under a commercial end-user license agreement."
+    }
+   }
+  },
+  {
+   "record_id": "tech:shopify",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.shopify.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $48) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:signalwire",
+   "observed_at": "2026-12-14",
+   "source_url": "https://signalwire.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:siliconflow",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.siliconflow.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $ 0.045) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:silmaril",
+   "observed_at": "2026-12-14",
+   "source_url": "https://silmaril.security",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:simulithic",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.simulithic.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:sinch",
+   "observed_at": "2026-12-14",
+   "source_url": "https://sinch.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:singlestore",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.singlestore.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $40) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:snowflake",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.snowflake.com/en/pricing-options/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Snowflake pricing-options page details paid cloud data platform services."
+    }
+   }
+  },
+  {
+   "record_id": "tech:socat",
+   "observed_at": "2026-12-14",
+   "source_url": "https://repo.or.cz/socat",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "GPL-2.0-only",
+     "evidence_note": "Official Socat repository page lists the project under the GPL-2.0 license."
+    }
+   }
+  },
+  {
+   "record_id": "tech:sonarcloud",
+   "observed_at": "2026-12-14",
+   "source_url": "https://sonarcloud.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $34) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:sora",
+   "observed_at": "2026-12-14",
+   "source_url": "https://openai.com/sora",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:spacelift",
+   "observed_at": "2026-12-14",
+   "source_url": "https://spacelift.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:spanner",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cloud.google.com/spanner",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $0.030) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:sparkles",
+   "observed_at": "2026-12-14",
+   "source_url": "https://sparkles.dev/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $50) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:splunk",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.splunk.com/en_us/products/pricing.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $15) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:spur",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.spurtest.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $400) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:sqs",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/sqs/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:st",
+   "observed_at": "2026-12-14",
+   "source_url": "https://git.suckless.org/st/plain/LICENSE",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "MIT",
+     "evidence_note": "Official st LICENSE file is the MIT/X Consortium License."
+    }
+   }
+  },
+  {
+   "record_id": "tech:stable-audio",
+   "observed_at": "2026-12-14",
+   "source_url": "https://stableaudio.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:stackblitz",
+   "observed_at": "2026-12-14",
+   "source_url": "https://stackblitz.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:stacktrace",
+   "observed_at": "2026-12-14",
+   "source_url": "https://stacktrace.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:stardog",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.stardog.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:statsig",
+   "observed_at": "2026-12-14",
+   "source_url": "https://statsig.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $150) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:steadybit",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.steadybit.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:stepfunctions",
+   "observed_at": "2026-12-14",
+   "source_url": "https://aws.amazon.com/step-functions/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:stitch",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.stitchdata.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $100) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:stoplight",
+   "observed_at": "2026-12-14",
+   "source_url": "https://stoplight.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $44) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:stytch",
+   "observed_at": "2026-12-14",
+   "source_url": "https://stytch.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:sublime-text",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.sublimetext.com/download",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Sublime Text download page states a license must be purchased for continued use."
+    }
+   }
+  },
+  {
+   "record_id": "tech:suno",
+   "observed_at": "2026-12-14",
+   "source_url": "https://suno.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:superlog",
+   "observed_at": "2026-12-14",
+   "source_url": "https://superlog.sh/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $200) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:swiftui",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developer.apple.com/swiftui/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Apple developer page distributes SwiftUI under Apple proprietary software terms."
+    }
+   }
+  },
+  {
+   "record_id": "tech:synthesia",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.synthesia.io/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $19,) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:tableplus",
+   "observed_at": "2026-12-14",
+   "source_url": "https://tableplus.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:teamcity",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.jetbrains.com/help/teamcity/licensing-policy.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official JetBrains TeamCity licensing policy describes commercial price-based licensing."
+    }
+   }
+  },
+  {
+   "record_id": "tech:temurin",
+   "observed_at": "2026-12-14",
+   "source_url": "https://adoptium.net/docs/faq/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "GPL-2.0-only WITH Classpath-exception-2.0",
+     "evidence_note": "Official Adoptium FAQ states Temurin binaries are provided under GPLv2 with the Classpath Exception."
+    }
+   }
+  },
+  {
+   "record_id": "tech:tencent",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.tencentcloud.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:teradata",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.teradata.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Teradata pricing page describes paid capacity-based pricing for the database platform."
+    }
+   }
+  },
+  {
+   "record_id": "tech:thunder-client",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.thunderclient.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:thunder-compute",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.thundercompute.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $3.20) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:tigergraph",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.tigergraph.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $248.90) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:tilion",
+   "observed_at": "2026-12-14",
+   "source_url": "https://tilion.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $5) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:together-ai",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.together.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $1.26) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:tolmo",
+   "observed_at": "2026-12-14",
+   "source_url": "https://tolmo.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:traceforce",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.traceforce.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:trae",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.trae.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:travisci",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.travis-ci.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:turbopuffer",
+   "observed_at": "2026-12-14",
+   "source_url": "https://turbopuffer.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $0.33) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:twilio",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.twilio.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:unity",
+   "observed_at": "2026-12-14",
+   "source_url": "https://unity.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $50) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:upstash",
+   "observed_at": "2026-12-14",
+   "source_url": "https://upstash.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $0.02) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:uptimerobot",
+   "observed_at": "2026-12-14",
+   "source_url": "https://uptimerobot.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $15) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:v0",
+   "observed_at": "2026-12-14",
+   "source_url": "https://v0.dev/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:vapi",
+   "observed_at": "2026-12-14",
+   "source_url": "https://vapi.ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:vectara",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.vectara.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $100) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:veo",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cloud.google.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $300) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:vertex-ai",
+   "observed_at": "2026-12-14",
+   "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.75) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:visual-studio",
+   "observed_at": "2026-12-14",
+   "source_url": "https://visualstudio.microsoft.com/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:vonage",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.vonage.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Vonage pricing page lists commercial communications API plans."
+    }
+   }
+  },
+  {
+   "record_id": "tech:vorflux",
+   "observed_at": "2026-12-14",
+   "source_url": "https://vorflux.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0.2117) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:vultr",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.vultr.com/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Vultr pricing page outlines paid cloud compute offerings."
+    }
+   }
+  },
+  {
+   "record_id": "tech:wakeshift",
+   "observed_at": "2026-12-14",
+   "source_url": "https://wakeshift.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $29) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:watsonx",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.ibm.com/products/watsonx-ai",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:webflow",
+   "observed_at": "2026-12-14",
+   "source_url": "https://webflow.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $4) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:webview2",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developer.microsoft.com/en-us/microsoft-edge/webview2",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Microsoft WebView2 page distributes the runtime under Microsoft commercial license terms."
+    }
+   }
+  },
+  {
+   "record_id": "tech:weights-and-biases",
+   "observed_at": "2026-12-14",
+   "source_url": "https://wandb.ai/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:windbg",
+   "observed_at": "2026-12-14",
+   "source_url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Microsoft WinDbg docs provide the tool under Microsoft commercial licensing."
+    }
+   }
+  },
+  {
+   "record_id": "tech:windsurf",
+   "observed_at": "2026-12-14",
+   "source_url": "https://windsurf.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $0) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:wiz",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.wiz.io/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $ 1) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:workers-ai",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developers.cloudflare.com/workers-ai/pricing/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:workos",
+   "observed_at": "2026-12-14",
+   "source_url": "https://workos.com/pricing",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official pricing page fetched this session lists paid plans (e.g. $0) for this commercial offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:xai",
+   "observed_at": "2026-12-14",
+   "source_url": "https://x.ai/legal/terms-of-service-enterprise",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official xAI enterprise terms describe commercial licensing of the service."
+    }
+   }
+  },
+  {
+   "record_id": "tech:xcode",
+   "observed_at": "2026-12-14",
+   "source_url": "https://developer.apple.com/xcode/",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official Apple Xcode page governs the IDE under Apple proprietary software license terms."
+    }
+   }
+  },
+  {
+   "record_id": "tech:zenrows",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.zenrows.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $149.00) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:zep",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.getzep.com",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans (e.g. $4.2) for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:zilliz",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.zilliz.com/cloud",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  },
+  {
+   "record_id": "tech:zoom",
+   "observed_at": "2026-12-14",
+   "source_url": "https://zoom.us",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "Proprietary",
+     "evidence_note": "Official product page fetched this session presents paid/commercial plans for this offering."
+    }
+   }
+  }
+ ]
+}

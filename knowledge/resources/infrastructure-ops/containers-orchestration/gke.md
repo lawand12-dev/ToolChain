@@ -21,7 +21,7 @@ links:
   pricing: "https://cloud.google.com/kubernetes-engine/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official GKE pricing page explains cluster management fees, compute pricing by mode, and a financially backed SLA; specific current prices are not pinned in this entry.", source_url: "https://cloud.google.com/kubernetes-engine/pricing", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Google Kubernetes Engine documentation covers deploying, managing, and scaling containerized applications on Kubernetes powered by Google Cloud.", source_url: "https://cloud.google.com/kubernetes-engine/docs", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:gke: license.spdx (source: https://cloud.google.com/kubernetes-engine/pricing).'
+    source_url: https://cloud.google.com/kubernetes-engine/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current prices, free-tier credits, SLA tiers, and regional/zone availability differ per cluster mode and change over time; check official GKE pricing before budgeting."
   - "Feature parity between Standard and Autopilot modes and per-release Kubernetes minor-version support windows were not verified in this record."

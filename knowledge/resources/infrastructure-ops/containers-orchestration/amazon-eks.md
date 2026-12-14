@@ -13,7 +13,7 @@ maintainer: {name: "Amazon Web Services", type: "company", url: "https://aws.ama
 external_ids: {}
 links: {official_site: "https://aws.amazon.com/eks/", documentation: "https://docs.aws.amazon.com/eks/latest/userguide/", repository: null, changelog: null, pricing: "https://aws.amazon.com/eks/pricing/", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -58,6 +58,12 @@ evidence:
   - {id: "ev-001", claim: "Official EKS user guide covers cluster creation, managed node groups, Fargate profiles, IAM roles for service accounts and add-ons.", source_url: "https://docs.aws.amazon.com/eks/latest/userguide/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Amazon EKS product page describes running Kubernetes on AWS with a managed control plane and worker nodes.", source_url: "https://aws.amazon.com/eks/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.37 confirmed via Official Amazon EKS docs 'Available versions on standard support': '1.37 1.36 1.35' currently available; release calendar lists 1.37 (EKS release Oct 1, 2026) as newest. (accessed 2026-12-12).", "source_url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html", "source_tier": "tier1_official_primary", "version_scope": "1.37", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:amazon-eks: license.spdx (source: https://aws.amazon.com/eks/pricing/).'
+    source_url: https://aws.amazon.com/eks/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable release is not pinned for this rolling AWS service (null); supported Kubernetes minor versions rotate on AWS's schedule."
   - "Exact control-plane, node and load-balancer prices by Region were not pinned; confirm them on the live pricing page before budgeting."

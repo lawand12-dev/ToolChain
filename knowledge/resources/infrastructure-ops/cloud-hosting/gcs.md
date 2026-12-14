@@ -13,7 +13,7 @@ maintainer: {name: "Google Cloud", type: "company", url: "https://cloud.google.c
 external_ids: {}
 links: {official_site: "https://cloud.google.com/storage", documentation: "https://cloud.google.com/storage/docs", repository: null, changelog: null, pricing: "https://cloud.google.com/storage/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Cloud Storage documentation covers buckets, objects, storage classes, lifecycle policies, IAM and signed URLs.", source_url: "https://cloud.google.com/storage/docs", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Google Cloud Storage product page describes object storage for data lakes, backups, archives and serving content.", source_url: "https://cloud.google.com/storage", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:gcs: license.spdx (source: https://cloud.google.com/storage/pricing).'
+    source_url: https://cloud.google.com/storage/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable release is not pinned for this rolling Google Cloud service (null); client library versions are pinned in your code instead."
   - "Exact storage, request and egress prices by class and region were not pinned; confirm them on the live pricing page before budgeting."

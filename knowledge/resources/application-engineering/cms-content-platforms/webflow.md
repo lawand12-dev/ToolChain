@@ -12,7 +12,7 @@ tags: ["managed-saas", "frontend", "components", "api-first"]
 maintainer: {name: "Webflow", type: "company", url: "https://webflow.com"}
 links: {official_site: "https://webflow.com", documentation: "https://help.webflow.com", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -55,6 +55,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Webflow presents Webflow on webflow.com as its managed website builder and hosting platform.", source_url: "https://webflow.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Webflow help documentation covers the Designer, CMS collections, hosting, publishing, and site settings.", source_url: "https://help.webflow.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:webflow: license.spdx (source: https://webflow.com).'
+    source_url: https://webflow.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; API versions were not pinned in this revision."
   - "Webflow pricing, CMS item limits, bandwidth, and code-export behaviour were not verified in this revision."

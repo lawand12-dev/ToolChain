@@ -21,7 +21,7 @@ links:
   pricing: "https://cloud.google.com/vertex-ai/generative-ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ evidence:
   - {"id": "ev-001", "claim": "Vertex AI's Model Garden centralizes discovering, customizing, and deploying Google, partner, and open-source models.", "source_url": "https://cloud.google.com/model-garden", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Google Cloud documentation describes using models from the Model Garden catalog via Vertex AI endpoints.", "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-garden/use-models", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Vertex AI Gemini pricing is usage-based and documented on the official Google Cloud pricing page.", "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:vertex-ai: license.spdx (source: https://cloud.google.com/vertex-ai/generative-ai/pricing).'
+    source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns: ["Per-model availability, context limits, and token prices vary across the Model Garden catalog and by Region; verify at adoption.", "Partner-model licensing inside Model Garden follows each model's own terms, not Google's."]
 spec:
   service_model: "saas_api"

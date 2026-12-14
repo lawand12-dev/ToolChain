@@ -12,7 +12,7 @@ tags: ["open-source", "self-hosted", "api-first"]
 maintainer: {name: "Cockpit CMS contributors", type: "community", url: "https://getcockpit.com"}
 links: {official_site: "https://getcockpit.com", documentation: "https://getcockpit.com/documentation/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: MIT
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:cockpit: license.spdx (source: https://getcockpit.com).'
+    source_url: https://getcockpit.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence terms for the current Cockpit release line were not pinned in this revision; check the official release you download."
   - "Exact latest stable Cockpit version and canonical repository were not verified in this revision; check getcockpit.com releases."

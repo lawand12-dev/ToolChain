@@ -1,0 +1,462 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "GitHub API (api.github.com)",
+  "generated_by": "scripts/draft-github-backfill.ts",
+  "summary": {
+    "observed_at": "2026-12-14",
+    "limit": 1000,
+    "selected": 84,
+    "succeeded": 1,
+    "failed": 83,
+    "stopped_early_rate_limit": false,
+    "drafted": {
+      "license_spdx": 1,
+      "maintainer": 0
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-14",
+      "limit": 1000,
+      "selected": 84,
+      "succeeded": 1,
+      "failed": 83,
+      "stopped_early_rate_limit": false,
+      "drafted": {
+        "license_spdx": 1,
+        "maintainer": 0
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "tech:sap-hana",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sap-architecture/sap-hana",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "EPL-2.0",
+          "evidence_note": "GitHub repo license for sap-architecture/sap-hana: spdx_id \"EPL-2.0\""
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "record_id": "resource:clickbench",
+      "source_url": "https://api.github.com/repos/ClickHouse/ClickBench",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:commit0",
+      "source_url": "https://api.github.com/repos/commit0/commit0",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:did-specification",
+      "source_url": "https://api.github.com/repos/w3c/did-core",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:glue",
+      "source_url": "https://api.github.com/repos/nyu-mll/glue-baselines",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:javascript-info",
+      "source_url": "https://api.github.com/repos/javascript-tutorial/en.javascript.info",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:javascript30",
+      "source_url": "https://api.github.com/repos/wesbos/JavaScript30",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:missing-semester",
+      "source_url": "https://api.github.com/repos/missing-semester/missing-semester",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:open-images",
+      "source_url": "https://api.github.com/repos/quiltdata/open-images",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:owasp-top-10",
+      "source_url": "https://api.github.com/repos/OWASP/Top10",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:roadmapsh",
+      "source_url": "https://api.github.com/repos/kamranahmedse/roadmap.sh",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:squad",
+      "source_url": "https://api.github.com/repos/rajpurkar/SQuAD",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:swe-smith",
+      "source_url": "https://api.github.com/repos/SWE-smith/SWE-smith",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "resource:system-design-primer",
+      "source_url": "https://api.github.com/repos/donnemartin/system-design-primer",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:verifiable-credentials",
+      "source_url": "https://api.github.com/repos/w3c/vc-data-model",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:webassembly-specification",
+      "source_url": "https://api.github.com/repos/WebAssembly/spec",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:webauthn-specification",
+      "source_url": "https://api.github.com/repos/w3c/webauthn",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "resource:you-dont-know-js",
+      "source_url": "https://api.github.com/repos/getify/You-Dont-Know-JS",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:awesome-claude-code",
+      "source_url": "https://api.github.com/repos/hesreallyhim/awesome-claude-code",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:composio-awesome-claude-skills",
+      "source_url": "https://api.github.com/repos/ComposioHQ/awesome-claude-skills",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:travisvn-awesome-claude-skills",
+      "source_url": "https://api.github.com/repos/travisvn/awesome-claude-skills",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "skill:vercel-agent-skills",
+      "source_url": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:airbyte",
+      "source_url": "https://api.github.com/repos/airbytehq/airbyte",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:antinuous",
+      "source_url": "https://api.github.com/repos/api-evangelist/antinuous",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:attrs",
+      "source_url": "https://api.github.com/repos/sponsors/hynek",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:autogpt",
+      "source_url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:awk",
+      "source_url": "https://api.github.com/repos/onetrueawk/awk",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:balena",
+      "source_url": "https://api.github.com/repos/balena-os/balenaos",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:c3",
+      "source_url": "https://api.github.com/repos/c3lang/c3",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:cockroachdb",
+      "source_url": "https://api.github.com/repos/cockroachdb/cockroach",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:codellama",
+      "source_url": "https://api.github.com/repos/meta-llama/codellama",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:codeql",
+      "source_url": "https://api.github.com/repos/github/codeql-cli-binaries",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:confluent",
+      "source_url": "https://api.github.com/repos/confluentinc/confluent-platform",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:couchbase",
+      "source_url": "https://api.github.com/repos/couchbase/couchbase",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:craft",
+      "source_url": "https://api.github.com/repos/craftcms/cms",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:defold",
+      "source_url": "https://api.github.com/repos/defold/defold",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:dependabot",
+      "source_url": "https://api.github.com/repos/github/dependabot-core",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:dify",
+      "source_url": "https://api.github.com/repos/langgenius/dify",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:directus",
+      "source_url": "https://api.github.com/repos/directus/directus",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:elasticsearch",
+      "source_url": "https://api.github.com/repos/elastic/elasticsearch",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:granian",
+      "source_url": "https://api.github.com/repos/sponsors/gi0baro",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:graylog",
+      "source_url": "https://api.github.com/repos/Graylog2/graylog",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:heaptrack",
+      "source_url": "https://api.github.com/repos/KDE/heaptrack",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:highcharts",
+      "source_url": "https://api.github.com/repos/highcharts/highcharts",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:intellij-idea",
+      "source_url": "https://api.github.com/repos/JetBrains/intellij-community",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:j",
+      "source_url": "https://api.github.com/repos/jsoftware/jsource",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:joserfc",
+      "source_url": "https://api.github.com/repos/sponsors/authlib",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:kate",
+      "source_url": "https://api.github.com/repos/KDE/kate",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:kibana",
+      "source_url": "https://api.github.com/repos/elastic/kibana",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:kirby",
+      "source_url": "https://api.github.com/repos/getkirby/kirby",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:limrun",
+      "source_url": "https://api.github.com/repos/api-evangelist/limrun",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:lisp",
+      "source_url": "https://api.github.com/repos/sbcl/sbcl",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:lmdb",
+      "source_url": "https://api.github.com/repos/LMDB/lmdb",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:mediatr",
+      "source_url": "https://api.github.com/repos/LuckyPennySoftware/MediatR",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:mistune",
+      "source_url": "https://api.github.com/repos/sponsors/lepture",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:mongodb-compass",
+      "source_url": "https://api.github.com/repos/mongodb-js/compass",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:octobercms",
+      "source_url": "https://api.github.com/repos/octobercms/october",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:open-webui",
+      "source_url": "https://api.github.com/repos/open-webui/open-webui",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:openbmc",
+      "source_url": "https://api.github.com/repos/openbmc/openbmc",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:openssh",
+      "source_url": "https://api.github.com/repos/openssh/openssh-portable",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:paypal",
+      "source_url": "https://api.github.com/repos/paypal/CheckoutNodeJs",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:polardb",
+      "source_url": "https://api.github.com/repos/polardb/polardb-postgresql",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:pypdfium2",
+      "source_url": "https://api.github.com/repos/pypdfium2-team/pypdfium2",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:qt",
+      "source_url": "https://api.github.com/repos/qt/qtbase",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:redis-insight",
+      "source_url": "https://api.github.com/repos/redis/RedisInsight",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:restfox",
+      "source_url": "https://api.github.com/repos/restfox/restfox",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:rpm",
+      "source_url": "https://api.github.com/repos/rpm-software-management/rpm",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:rr",
+      "source_url": "https://api.github.com/repos/rr-debugger/rr",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:rstudio",
+      "source_url": "https://api.github.com/repos/rstudio/rstudio",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:ruby",
+      "source_url": "https://api.github.com/repos/ruby/ruby",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:sciter",
+      "source_url": "https://api.github.com/repos/c-smile/sciter-sdk",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:screenpipe",
+      "source_url": "https://api.github.com/repos/screenpipe/screenpipe",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:soapui",
+      "source_url": "https://api.github.com/repos/SmartBear/soapui",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:spdx-correct",
+      "source_url": "https://api.github.com/repos/jslicense/spdx-correct",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:spdx-expression-parse",
+      "source_url": "https://api.github.com/repos/jslicense/spdx-expression-parse",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:stable-diffusion",
+      "source_url": "https://api.github.com/repos/Stability-AI/stablediffusion",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:statamic",
+      "source_url": "https://api.github.com/repos/statamic/cms",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:strongswan",
+      "source_url": "https://api.github.com/repos/strongswan/strongswan",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:superglue",
+      "source_url": "https://api.github.com/repos/superglue-ai/superglue",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:tolmo",
+      "source_url": "https://api.github.com/repos/tolmohq/tolmo",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:truffleruby",
+      "source_url": "https://api.github.com/repos/oracle/truffleruby",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:ultralight",
+      "source_url": "https://api.github.com/repos/ultralight-ux/Ultralight",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:virtualenv",
+      "source_url": "https://api.github.com/repos/sponsors/gaborbernat",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:webrtc",
+      "source_url": "https://api.github.com/repos/w3c/webrtc-pc",
+      "reason": "no draftable fields in GitHub response (all gaps underivable)"
+    }
+  ]
+}

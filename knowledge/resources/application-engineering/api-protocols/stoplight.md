@@ -12,7 +12,7 @@ tags: ["managed-saas", "api-first", "open-standard", "documentation"]
 maintainer: {name: "Stoplight (SmartBear)", type: "company", url: "https://stoplight.io"}
 links: {official_site: "https://stoplight.io/api-design", documentation: "https://docs.stoplight.io/", repository: null, changelog: null, pricing: "https://stoplight.io/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:

@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -66,6 +66,12 @@ evidence:
   - {"id": "ev-001", "claim": "Confident AI presents its hosted LLM evaluation and guardrailing platform on its official site.", "source_url": "https://www.confident-ai.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "DeepEval documentation describes the Confident AI platform integration for evaluation results.", "source_url": "https://deepeval.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official Y Combinator directory page lists this company in the Winter 2025 batch (Active).", "source_url": "https://www.ycombinator.com/companies/confident-ai", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:confident-ai: license.spdx (source: https://www.confident-ai.com).'
+    source_url: https://www.confident-ai.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Plan tiers, seat pricing, retention, and guardrail limits were not pinned in this record; verify on the pricing page at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

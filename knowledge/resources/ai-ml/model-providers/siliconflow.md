@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "SiliconFlow documentation describes hosted model APIs for LLM, embedding, and image endpoints.", "source_url": "https://docs.siliconflow.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "SiliconFlow presents its hosted AI inference platform and model catalogue on its official site.", "source_url": "https://www.siliconflow.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:siliconflow: license.spdx (source: https://www.siliconflow.com).'
+    source_url: https://www.siliconflow.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Available models, rate limits, and per-token rates vary by plan and change over time; verify at adoption."
   - "Latest stable version is not asserted here; hosted APIs are unversioned, pin the SDK and model name at adoption time."

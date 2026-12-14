@@ -1,0 +1,222 @@
+[
+  {
+    "record_id": "resource:commit0",
+    "field": "license.spdx",
+    "reason": "GitHub repo commit0/commit0 HTTP 404 (staging/wave-github errors) and raw HEAD/LICENSE + HEAD/LICENSE.md both 404; no license evidence fetched."
+  },
+  {
+    "record_id": "resource:glue",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at nyu-mll/glue-baselines HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "resource:javascript30",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at wesbos/JavaScript30 HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "resource:missing-semester",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at missing-semester/missing-semester HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "resource:roadmapsh",
+    "field": "license.spdx",
+    "reason": "GitHub repo kamranahmedse/roadmap.sh HTTP 404 (staging/wave-github errors) and raw HEAD/LICENSE + HEAD/LICENSE.md both 404; no license evidence fetched."
+  },
+  {
+    "record_id": "resource:squad",
+    "field": "license.spdx",
+    "reason": "GitHub repo rajpurkar/SQuAD HTTP 404 (staging/wave-github errors) and raw HEAD/LICENSE + HEAD/LICENSE.md both 404; no license evidence fetched."
+  },
+  {
+    "record_id": "resource:swe-smith",
+    "field": "license.spdx",
+    "reason": "GitHub repo SWE-smith/SWE-smith HTTP 404 (staging/wave-github errors) and raw HEAD/LICENSE + HEAD/LICENSE.md both 404; no license evidence fetched."
+  },
+  {
+    "record_id": "resource:system-design-primer",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at donnemartin/system-design-primer HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "resource:webassembly-specification",
+    "field": "license.spdx",
+    "reason": "LICENSE at HEAD lists different licenses per top-level directory (document/specification: W3C Software and Document Notice, spectec/interpreter/test: Apache-2.0, proposals: CC0-1.0, papers: CC-BY-4.0); no single repo-wide license.spdx."
+  },
+  {
+    "record_id": "resource:you-dont-know-js",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at getify/You-Dont-Know-JS HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "skill:composio-awesome-claude-skills",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at ComposioHQ/awesome-claude-skills HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "skill:travisvn-awesome-claude-skills",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at travisvn/awesome-claude-skills HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "skill:vercel-agent-skills",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at vercel-labs/agent-skills HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:awk",
+    "field": "license.spdx",
+    "reason": "LICENSE at HEAD is custom Lucent Technologies 1997 permissive text (use/copy/modify/distribute without fee, name not used in advertising); no standard SPDX identifier confidently mappable in catalog convention."
+  },
+  {
+    "record_id": "tech:balena",
+    "field": "license.spdx",
+    "reason": "GitHub repo balena-os/balenaos HTTP 404 (staging/wave-github errors) and raw HEAD/LICENSE + HEAD/LICENSE.md both 404; no license evidence fetched."
+  },
+  {
+    "record_id": "tech:c3",
+    "field": "license.spdx",
+    "reason": "GitHub repo c3lang/c3 HTTP 404 (staging/wave-github errors) and raw HEAD/LICENSE + HEAD/LICENSE.md both 404; no license evidence fetched."
+  },
+  {
+    "record_id": "tech:couchbase",
+    "field": "license.spdx",
+    "reason": "GitHub repo couchbase/couchbase HTTP 404 (staging/wave-github errors) and raw HEAD/LICENSE + HEAD/LICENSE.md both 404; no license evidence fetched."
+  },
+  {
+    "record_id": "tech:defold",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at HEAD (both 404); Context.dev scrape of defold.com describes Defold as free forever and source available under a developer-friendly license, no proprietary terms fetched; no draft."
+  },
+  {
+    "record_id": "tech:dependabot",
+    "field": "license.spdx",
+    "reason": "GitHub repo github/dependabot-core HTTP 404 (staging/wave-github errors) and raw HEAD/LICENSE + HEAD/LICENSE.md both 404; no license evidence fetched."
+  },
+  {
+    "record_id": "tech:dify",
+    "field": "license.spdx",
+    "reason": "LICENSE at HEAD states Dify is under a modified Apache-2.0 with additional multi-tenant and logo/copyright conditions (commercial license must be obtained in those cases); modified text has no standard SPDX identifier."
+  },
+  {
+    "record_id": "tech:directus",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at HEAD (both 404); Context.dev scrape of directus.io (redirect directus.com) fetched commercial product homepage with no license terms establishing Proprietary for directus/directus repo; no draft."
+  },
+  {
+    "record_id": "tech:elasticsearch",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at HEAD (both 404); Context.dev scrape of elastic.co Elasticsearch homepage fetched commercial product page with no license terms establishing Proprietary for elastic/elasticsearch repo; no draft."
+  },
+  {
+    "record_id": "tech:graylog",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at HEAD (both 404; wave-github HTTP 404); Context.dev scrape of graylog.org labels Graylog Open as source-available, no proprietary license evidence fetched."
+  },
+  {
+    "record_id": "tech:heaptrack",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at KDE/heaptrack HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:intellij-idea",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at HEAD for JetBrains/intellij-community (both 404); Context.dev scrape of jetbrains.com/idea homepage shows commercial IDEA product/pricing but does not establish a single proprietary license for the community repo; no draft."
+  },
+  {
+    "record_id": "tech:j",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at jsoftware/jsource HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:kate",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at KDE/kate HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:kibana",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at HEAD (both 404); Context.dev scrape of elastic.co Kibana homepage fetched commercial product page with no license terms establishing Proprietary for elastic/kibana repo; no draft."
+  },
+  {
+    "record_id": "tech:lisp",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at sbcl/sbcl HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:lmdb",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at LMDB/lmdb HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:open-webui",
+    "field": "license.spdx",
+    "reason": "LICENSE at HEAD is BSD-3-Clause text plus an additional material branding restriction (removal/alteration of Open WebUI branding beyond 50 end users etc.); modified BSD text, no clean standard SPDX."
+  },
+  {
+    "record_id": "tech:openbmc",
+    "field": "license.spdx",
+    "reason": "LICENSE at HEAD contains only symlink-target text 'upstream-layers/openembedded-core/LICENSE' (41 chars fetched), not license terms; no single license established within 2-path limit."
+  },
+  {
+    "record_id": "tech:openssh",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at openssh/openssh-portable HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:paypal",
+    "field": "license.spdx",
+    "reason": "GitHub repo paypal/CheckoutNodeJs HTTP 404 (staging/wave-github errors) and raw HEAD/LICENSE + HEAD/LICENSE.md both 404; no license evidence fetched."
+  },
+  {
+    "record_id": "tech:pypdfium2",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at pypdfium2-team/pypdfium2 HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:qt",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at qt/qtbase HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:restfox",
+    "field": "license.spdx",
+    "reason": "GitHub repo restfox/restfox HTTP 404 (staging/wave-github errors) and raw HEAD/LICENSE + HEAD/LICENSE.md both 404; no license evidence fetched."
+  },
+  {
+    "record_id": "tech:rpm",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at rpm-software-management/rpm HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:rr",
+    "field": "license.spdx",
+    "reason": "LICENSE at HEAD concatenates multiple third-party license texts (MIT-style top block, BSD redistribution terms, GPL/LGPL FSF texts, zlib/Julia contributors etc.); no single repo-wide license statement."
+  },
+  {
+    "record_id": "tech:rstudio",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at rstudio/rstudio HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:ruby",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at ruby/ruby HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:stable-diffusion",
+    "field": "license.spdx",
+    "reason": "Repo Stability-AI/stablediffusion HTTP 404 (wave-github) and no LICENSE/LICENSE.md at HEAD; Context.dev scrape of stability.ai homepage fetched only a Self-Hosted License nav link and license-page scrape was rate-limited (429 RATE_LIMITED), no single proprietary terms text fetched for this record."
+  },
+  {
+    "record_id": "tech:truffleruby",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at oracle/truffleruby HEAD (raw HEAD/LICENSE and HEAD/LICENSE.md both 404 within task 2-path limit); no proprietary evidence established; no draft."
+  },
+  {
+    "record_id": "tech:ultralight",
+    "field": "license.spdx",
+    "reason": "No LICENSE/LICENSE.md at HEAD (both 404); Context.dev web-scrape of catalog official_site https://ultralightjs.com failed WEBSITE_NOT_FOUND 'The URL's hostname does not exist. Check the URL for typos.'; no proprietary evidence fetched."
+  }
+]

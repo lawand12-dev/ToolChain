@@ -12,7 +12,7 @@ tags: ["managed-saas", "api-first", "free-tier"]
 maintainer: {name: "Daily", type: "company", url: "https://www.daily.co"}
 links: {official_site: "https://www.daily.co", documentation: "https://docs.daily.co", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -55,6 +55,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Daily presents Daily.co as its managed WebRTC platform for video calls, live streaming, and recording.", source_url: "https://www.daily.co", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Daily documentation covers rooms, tokens, client SDKs, recording, live streaming, REST APIs, and webhooks.", source_url: "https://docs.daily.co", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:daily: license.spdx (source: https://www.daily.co).'
+    source_url: https://www.daily.co
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Daily pricing per participant-minute, region coverage, and compliance certifications were not verified here."

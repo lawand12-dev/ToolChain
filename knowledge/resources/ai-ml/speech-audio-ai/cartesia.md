@@ -21,7 +21,7 @@ links:
   pricing: "https://cartesia.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Cartesia documentation describes streaming text-to-speech APIs for realtime voice applications.", "source_url": "https://docs.cartesia.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cartesia's official site presents its hosted realtime speech AI platform and API offering.", "source_url": "https://cartesia.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:cartesia: license.spdx (source: https://cartesia.ai/pricing).'
+    source_url: https://cartesia.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Model/voice catalogue, version headers, and per-character pricing change across tiers; verify current rates and headers at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

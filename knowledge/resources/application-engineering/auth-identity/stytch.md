@@ -13,7 +13,7 @@ maintainer: {name: "Stytch", type: "company", url: "https://stytch.com"}
 external_ids: {}
 links: {official_site: "https://stytch.com", documentation: "https://stytch.com/docs", repository: null, changelog: null, pricing: "https://stytch.com/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Stytch presents its managed authentication platform on stytch.com as its official product site.", source_url: "https://stytch.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Stytch documentation covers passwordless, passkeys, OAuth/SSO, sessions, and SDK/API integration.", source_url: "https://stytch.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:stytch: license.spdx (source: https://stytch.com/pricing).'
+    source_url: https://stytch.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version was not verified in this revision; check official Stytch docs/changelog."
   - "Stytch pricing, per-MAU limits, and plan-gated features were not verified in this revision."

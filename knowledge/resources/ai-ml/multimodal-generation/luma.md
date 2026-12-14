@@ -21,7 +21,7 @@ links:
   pricing: "https://lumalabs.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Luma pricing page describes credit costs per video generation by model, duration, and resolution.", "source_url": "https://lumalabs.ai/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Luma AI official site presents its Dream Machine generative video platform.", "source_url": "https://lumalabs.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:luma: license.spdx (source: https://lumalabs.ai/pricing).'
+    source_url: https://lumalabs.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Model names (Ray family), credit-per-second rates, and API fields change across releases; pin model and rates from current Luma docs/pricing at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

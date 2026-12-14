@@ -21,7 +21,7 @@ links:
   pricing: "https://interfaze.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -134,6 +134,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:interfaze: license.spdx (source: https://interfaze.ai/pricing).'
+    source_url: https://interfaze.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Licence terms differ per model (1.1 Lite weights combine models under separate licences); check the Hugging Face licence before self-hosting."
 spec:

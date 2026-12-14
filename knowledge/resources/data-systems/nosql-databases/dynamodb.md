@@ -18,7 +18,7 @@ links:
   documentation: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "AWS describes DynamoDB as a serverless NoSQL database service for key-value and document data at any scale.", source_url: "https://aws.amazon.com/dynamodb/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "AWS DynamoDB developer guide documents tables, items, queries, PartiQL, and transactions.", source_url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:dynamodb: license.spdx (source: https://aws.amazon.com/dynamodb/).'
+    source_url: https://aws.amazon.com/dynamodb/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "DynamoDB pricing tiers, quotas, and regional availability were not verified in this record."

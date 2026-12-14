@@ -21,7 +21,7 @@ links:
   pricing: "https://www.together.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ evidence:
   - {"id": "ev-001", "claim": "Together AI offers serverless inference, dedicated endpoints, fine-tuning, and GPU clusters per its official pricing page.", "source_url": "https://www.together.ai/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Together's API is compatible with OpenAI REST APIs and SDKs across chat, completions, vision, image, and speech endpoints.", "source_url": "https://docs.together.ai/docs/inference/openai-compatibility", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Dedicated endpoints offer on-demand per-minute pricing and committed-capacity options per official docs.", "source_url": "https://docs.together.ai/docs/dedicated-endpoints/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:together-ai: license.spdx (source: https://www.together.ai/pricing).'
+    source_url: https://www.together.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns: ["Hosted model slugs, per-token prices, and fine-tuning base-model availability change and were not pinned here.", "Each hosted model's licence (e.g. Llama Community License) applies separately from Together's service terms."]
 spec:
   service_model: "saas_api"

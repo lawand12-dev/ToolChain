@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -41,7 +41,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 0.58.9
   lts: null
   tracked_majors: []
 fit:
@@ -134,6 +134,18 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:tolmo: versions.latest_stable (source: https://github.com/tolmohq/tolmo/releases/tag/v0.58.9).'
+    source_url: https://github.com/tolmohq/tolmo/releases/tag/v0.58.9
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: registry draft applied to tech:tolmo: license.spdx (source: https://tolmo.com).'
+    source_url: https://tolmo.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Public pricing and invite criteria were not pinned here; the GitHub CLI repo (tolmohq/tolmo) showed no licence file when checked."
 spec:

@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 12.1.16
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Jetty documentation states Jetty is freely available under either the Eclipse Public License v2 or the Apache License v2.", source_url: "https://jetty.org/docs/jetty/12/index.html", source_tier: tier1_official_primary, version_scope: "12", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Jetty project presents Jetty as a scalable, memory-efficient web server and servlet container supporting HTTP and WebSocket.", source_url: "https://jetty.org/", source_tier: tier1_official_primary, version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:jetty: versions.latest_stable (source: https://github.com/jetty/jetty.project/releases/tag/jetty-12.1.16).'
+    source_url: https://github.com/jetty/jetty.project/releases/tag/jetty-12.1.16
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Jetty release and its servlet/JDK baseline are not pinned here; check the adopted Jetty line's official documentation."
   - "Which Jetty modules a given embedded or standalone deployment enables was not verified in this record."

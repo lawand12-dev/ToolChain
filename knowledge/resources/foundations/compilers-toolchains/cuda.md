@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "Proprietary", "status": "unknown", "evidence_ids": ["ev-001"]}
 pricing: {"model": "free", "summary": "Proprietary NVIDIA toolkit distributed under NVIDIA licence terms; no SPDX identifier applies.", "status": "verified", "evidence_ids": ["ev-001"]}
 platforms: ["linux", "windows"]
 languages: ["C", "C++"]
@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "CUDA Toolkit releases continue on NVIDIA GPU architectures; toolkit terms are proprietary."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "13.5", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You compile and run C/C++ kernels on NVIDIA GPUs inside data-center, workstation, or embedded systems."
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-001", "claim": "The CUDA Toolkit documentation hub is published by NVIDIA under its proprietary toolkit terms rather than an SPDX licence.", "source_url": "https://docs.nvidia.com/cuda/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "CUDA documentation describes the toolkit as a comprehensive development environment for GPU-accelerated C and C++ applications, including a compiler and runtime library.", "source_url": "https://docs.nvidia.com/cuda/index.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: NVIDIA CUDA Toolkit is offered as a free download/toolkit (official page titled Free Tools and Training, with Download Now), under NVIDIA licence terms. (accessed 2026-12-12).", "source_url": "https://developer.nvidia.com/cuda-toolkit", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cuda: license.spdx (source: https://developer.nvidia.com/cuda-toolkit).'
+    source_url: https://developer.nvidia.com/cuda-toolkit
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No SPDX identifier was recorded: CUDA is proprietary NVIDIA software under toolkit licence terms."
   - "The exact latest stable CUDA Toolkit release and the driver version it requires were not recorded."

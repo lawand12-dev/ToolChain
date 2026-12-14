@@ -21,7 +21,7 @@ links:
   pricing: "https://suno.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Suno Platform presents a REST API for generating original songs, covers, and mashups from a prompt.", "source_url": "https://platform.suno.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Suno's official site presents its hosted AI music generation platform and subscription offering.", "source_url": "https://suno.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:suno: license.spdx (source: https://suno.com/pricing).'
+    source_url: https://suno.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "API endpoints, model names, credit rates, and cover/remix rights change across plans; pin the exact generation endpoint and terms from current Suno Platform docs at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

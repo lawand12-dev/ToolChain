@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Particle sells current-generation devices and continues Device OS and cloud development."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "unversioned", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "unversioned", "latest_stable": "6.6.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You ship connected products on Particle hardware and want cloud device management plus OTA firmware without building your own fleet backend."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:particle: versions.latest_stable (source: https://github.com/particle-iot/device-os/releases/tag/v6.6.0).'
+    source_url: https://github.com/particle-iot/device-os/releases/tag/v6.6.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX identifier was recorded: Device OS, cloud services, and hardware carry different terms."
   - "Exact current Particle cloud pricing tiers were not recorded."

@@ -42,7 +42,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 0.2.4
   tracked_majors: []
 fit:
   use_when:
@@ -71,6 +71,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:bigcodebench: versions.latest_stable (source: https://github.com/bigcode-project/bigcodebench/releases/tag/v0.2.4).'
+    source_url: https://github.com/bigcode-project/bigcodebench/releases/tag/v0.2.4
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "A licence expression covering benchmark code, task data, and tests was not pinned in this record; confirm terms in the repository before redistributing data."
   - "The official repository was archived (read-only) in 2026; confirm which dataset mirror and evaluator endpoint remain authoritative for your run."

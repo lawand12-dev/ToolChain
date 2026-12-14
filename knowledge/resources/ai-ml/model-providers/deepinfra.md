@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "DeepInfra documentation describes its hosted inference API for open-weight models behind HTTP endpoints.", "source_url": "https://deepinfra.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "DeepInfra's official site presents hosted GPU inference for LLMs, embeddings, and ML models on a pay-per-use basis.", "source_url": "https://deepinfra.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:deepinfra: license.spdx (source: https://deepinfra.com).'
+    source_url: https://deepinfra.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Hosted model slugs, endpoint paths, and per-token prices change and were not pinned here."
   - "Each hosted model's licence applies separately from DeepInfra's service terms."

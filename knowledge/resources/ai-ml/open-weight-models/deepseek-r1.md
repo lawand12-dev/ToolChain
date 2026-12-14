@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 1.0.0
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "DeepSeek-R1 model card describes the RL-trained reasoning model with 128K-class context and MIT-licensed weights on Hugging Face.", "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Amazon Bedrock's DeepSeek-R1 model card lists a 128K-token context window and 8K max output tokens for that hosted deployment.", "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-deepseek-deepseek-r1.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:deepseek-r1: versions.latest_stable (source: https://github.com/deepseek-ai/DeepSeek-R1/releases/tag/v1.0.0).'
+    source_url: https://github.com/deepseek-ai/DeepSeek-R1/releases/tag/v1.0.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "context_window_tokens is recorded conservatively as 131072 per the checkpoint configuration; hosted deployments may expose 128K (131072-class) limits, so confirm per endpoint."
   - "max_output_tokens is recorded as 8192, matching a documented hosted cap; self-hosted generation limits depend on sampler settings and remaining context."

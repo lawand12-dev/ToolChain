@@ -21,7 +21,7 @@ links:
   pricing: "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Azure OpenAI documentation describes OpenAI-compatible APIs for Azure-hosted model deployments with Azure authentication.", "source_url": "https://learn.microsoft.com/en-us/azure/ai-services/openai/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Microsoft's Azure OpenAI product page presents hosted OpenAI models with enterprise security and regional deployment options.", "source_url": "https://azure.microsoft.com/en-us/products/ai-services/openai-service/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:azure-openai: license.spdx (source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/).'
+    source_url: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Available models, deployment quotas, and per-token rates vary by Azure region and subscription; verify at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

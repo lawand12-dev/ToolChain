@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: '2.0'
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "EleutherAI's Pythia-12B model card describes the Pythia suite trained on the Pile with a 2048-token context.", "source_url": "https://huggingface.co/EleutherAI/pythia-12b", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "GPT-NeoX is the codebase used to train Pythia models, covering distributed pretraining workflows.", "source_url": "https://github.com/EleutherAI/gpt-neox", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:pythia: versions.latest_stable (source: https://github.com/EleutherAI/gpt-neox/releases/tag/v2.0).'
+    source_url: https://github.com/EleutherAI/gpt-neox/releases/tag/v2.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "max_output_tokens is set conservatively equal to the 2048-token context; Pythia base checkpoints have no separate documented API output cap."
   - "Context window 2048 is the trained context for the suite; any extension via fine-tuning was not asserted."

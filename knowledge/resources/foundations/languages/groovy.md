@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Mature JVM language; widely embedded in Gradle, Jenkins, and Grails pipelines.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "5.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You write JVM build scripts, DSLs, or glue code and want concise dynamic scripting with direct Java interop.
@@ -45,6 +45,12 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: The apache/groovy repository LICENSE states Apache Groovy is distributed under the Apache License 2.0., source_url: 'https://github.com/apache/groovy/blob/master/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Official Groovy documentation describes Groovy as an agile, dynamic language for the Java platform with concise syntax and easy Java integration.', source_url: 'https://groovy-lang.org/documentation.html', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:groovy: versions.latest_stable (source: https://groovy.apache.org/download.html).'
+    source_url: https://groovy.apache.org/download.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - The exact latest stable Groovy release minor was not recorded; check groovy-lang.org/download before pinning.
 spec:

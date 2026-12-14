@@ -18,7 +18,7 @@ links:
   documentation: "https://docs.zilliz.com/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Zilliz describes Zilliz Cloud as a fully managed vector database service built on Milvus.", source_url: "https://www.zilliz.com/cloud", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Zilliz documentation covers clusters, collections, vector indexes, and SDK access.", source_url: "https://docs.zilliz.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:zilliz: license.spdx (source: https://www.zilliz.com/cloud).'
+    source_url: https://www.zilliz.com/cloud
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Zilliz Cloud pricing, region availability, and index limits were not verified in this record."

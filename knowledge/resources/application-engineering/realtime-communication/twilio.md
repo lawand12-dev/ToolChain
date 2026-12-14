@@ -12,7 +12,7 @@ tags: ["managed-saas", "api-first", "messaging", "security"]
 maintainer: {name: "Twilio", type: "company", url: "https://www.twilio.com"}
 links: {official_site: "https://www.twilio.com", documentation: "https://www.twilio.com/docs", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -55,6 +55,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Twilio presents Twilio at twilio.com as its managed customer-engagement communications platform for applications.", source_url: "https://www.twilio.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Twilio documentation covers voice, messaging, video, email, verify, numbers, webhooks, and client SDKs.", source_url: "https://www.twilio.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:twilio: license.spdx (source: https://www.twilio.com).'
+    source_url: https://www.twilio.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Twilio pricing per channel/country, trial limits, and compliance certifications were not verified in this revision."

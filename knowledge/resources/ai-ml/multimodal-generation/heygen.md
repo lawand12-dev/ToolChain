@@ -21,7 +21,7 @@ links:
   pricing: "https://www.heygen.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "HeyGen documentation describes its avatar video generation API for creating videos from inputs and scripts.", "source_url": "https://docs.heygen.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "HeyGen official site presents its AI avatar video platform and API offering.", "source_url": "https://www.heygen.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:heygen: license.spdx (source: https://www.heygen.com/pricing).'
+    source_url: https://www.heygen.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Avatar/voice catalogue, credit-per-minute rates, and API fields change across plans; pin avatar, voice, and model IDs from current docs at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

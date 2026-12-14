@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: BSD-3-Clause
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -56,6 +56,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:pyglet: license.spdx (source: https://pyglet.org).'
+    source_url: https://pyglet.org
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

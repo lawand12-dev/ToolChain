@@ -12,7 +12,7 @@ tags: ["managed-saas", "baas", "fullstack", "serverless", "typescript", "react",
 maintainer: {name: "Convex", type: "company", url: "https://www.convex.dev"}
 links: {official_site: "https://www.convex.dev", documentation: "https://docs.convex.dev", repository: null, changelog: null, pricing: "https://www.convex.dev/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:

@@ -21,7 +21,7 @@ links:
   pricing: "https://replicate.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Replicate documentation describes running and deploying models via its API, including version pinning and predictions.", "source_url": "https://replicate.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Replicate pricing page describes pay-per-use pricing based on model runs and hardware.", "source_url": "https://replicate.com/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:replicate: license.spdx (source: https://replicate.com/pricing).'
+    source_url: https://replicate.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Model versions, hardware types, and prices change frequently and were not pinned here."
   - "Each hosted model's licence applies separately from Replicate's platform terms."

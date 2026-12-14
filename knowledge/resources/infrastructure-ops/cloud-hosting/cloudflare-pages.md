@@ -13,7 +13,7 @@ maintainer: {name: "Cloudflare, Inc.", type: "company", url: "https://pages.clou
 external_ids: {}
 links: {official_site: "https://pages.cloudflare.com/", documentation: "https://developers.cloudflare.com/pages/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -73,6 +73,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cloudflare-pages: license.spdx (source: https://pages.cloudflare.com/).'
+    source_url: https://pages.cloudflare.com/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable release is not pinned for this rolling hosted service (null); build images and limits change without a version number."
   - "Exact free-tier limits and paid-plan pricing were not pinned in this revision; confirm on the live pricing page before budgeting."

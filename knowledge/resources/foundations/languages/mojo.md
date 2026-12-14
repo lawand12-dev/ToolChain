@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-002"]}
+license: {"spdx": "Apache-2.0", "status": "unknown", "evidence_ids": ["ev-002"]}
 pricing: {"model": "open_source_free", "summary": null, "status": "verified", "evidence_ids": ["ev-002"]}
 platforms: ["linux", "macos", "cross-platform"]
 languages: ["Mojo", "Python"]
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "Modular's Mojo page presents Mojo as part of the Modular platform and SDK for building AI applications and accelerators.", "source_url": "https://www.modular.com/mojo", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Mojo is fully open source under Apache License 2.0 per official Modular Mojo page. (accessed 2026-12-12).", "source_url": "https://www.modular.com/mojo", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 1.2.0 confirmed via Official Mojo releases page: 'Latest release: 1.2.0 (Oct 22, 2026)'; stable table lists Mojo v1.2.0 above v1.1.0/v1.0.0 (nightly 1.3.0.dev excluded). (accessed 2026-12-12).", "source_url": "https://docs.modular.com/mojo/changelog", "source_tier": "tier1_official_primary", "version_scope": "1.2.0", "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:mojo: license.spdx (source: https://www.modular.com/mojo).'
+    source_url: https://www.modular.com/mojo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Mojo SDK licence terms were not recorded as an SPDX identifier; license is left null until the current SDK terms are verified."
   - "Language maturity, API stability, and the exact latest stable Mojo release were not recorded; check Modular release notes before committing production code."

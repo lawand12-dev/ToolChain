@@ -13,7 +13,7 @@ maintainer: {name: "Statamic", type: "company", url: "https://statamic.com"}
 external_ids: {github_repo: "statamic/cms"}
 links: {official_site: "https://statamic.com", documentation: "https://statamic.dev/", repository: "https://github.com/statamic/cms", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -78,6 +78,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:statamic: license.spdx (source: https://raw.githubusercontent.com/statamic/cms/HEAD/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/statamic/cms/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Statamic releases."
   - "Current Statamic production licensing tiers were not verified in this revision."

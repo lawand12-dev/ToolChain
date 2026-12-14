@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -96,6 +96,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:scale-ai: license.spdx (source: https://scale.com/).'
+    source_url: https://scale.com/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Public pricing tiers, per-unit data/eval prices, and SLA terms were not pinned here; pricing is demo/enterprise-led."
   - "Exact compliance certifications in scope for a given deployment were not pinned here; check scale.com/security and contract."

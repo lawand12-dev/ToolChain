@@ -13,7 +13,7 @@ maintainer: {name: "Open Images project (Google)", type: "company", url: "https:
 external_ids: {}
 links: {official_site: "https://storage.googleapis.com/openimages/web/index.html", documentation: "https://storage.googleapis.com/openimages/web/download_v7.html", repository: "https://github.com/quiltdata/open-images", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Apache-2.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 platforms: ["cross-platform"]
@@ -58,6 +58,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:open-images: license.spdx (source: https://github.com/openimages/dataset/blob/main/LICENSE).'
+    source_url: https://github.com/openimages/dataset/blob/main/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Licence terms for images versus annotations were not pinned to a single SPDX expression in this record; verify the current official terms before reuse."
   - "Exact latest stable edition beyond V7 was not pinned; cite the edition, split and annotation subset used with any score."

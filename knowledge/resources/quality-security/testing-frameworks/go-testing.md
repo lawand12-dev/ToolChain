@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.26.12
   lts: null
   tracked_majors: []
 fit:
@@ -89,6 +89,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:go-testing: versions.latest_stable (source: https://go.dev/dl/).'
+    source_url: https://go.dev/dl/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Go version was not pinned in this entry; check go.dev releases before pinning a toolchain."
   - "Newer testing additions (for example synctest helpers) vary by Go release and need per-version verification."

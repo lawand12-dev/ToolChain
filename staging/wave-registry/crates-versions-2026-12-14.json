@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "crates.io API (crates.io/api/v1/crates)",
+  "generated_by": "scripts/draft-crates-versions.ts",
+  "summary": {
+    "observed_at": "2026-12-14",
+    "limit": 500,
+    "selected": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "drafted": {
+      "versions_tracked_majors": 0,
+      "versions_latest_stable": 0
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-14",
+      "limit": 500,
+      "selected": 0,
+      "succeeded": 0,
+      "failed": 0,
+      "drafted": {
+        "versions_tracked_majors": 0,
+        "versions_latest_stable": 0
+      }
+    }
+  ],
+  "drafts": [],
+  "errors": []
+}

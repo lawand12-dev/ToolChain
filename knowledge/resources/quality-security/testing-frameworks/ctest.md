@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: BSD-3-Clause
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -94,6 +94,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "4.5.1"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ctest: license.spdx (source: https://cmake.org/licensing/).'
+    source_url: https://cmake.org/licensing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable CMake/CTest version was not pinned here (see tech:cmake); pin the CMake version per project."
   - "CTest dashboard/CDash submission endpoints and drop-site terms vary by project; verify before submitting results."

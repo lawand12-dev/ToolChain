@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Patronus AI presents its LLM evaluation and guardrails platform on its official site.", "source_url": "https://www.patronus.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Patronus documentation covers evaluation APIs and guardrail checks for LLM applications.", "source_url": "https://docs.patronus.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:patronus: license.spdx (source: https://www.patronus.ai/).'
+    source_url: https://www.patronus.ai/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Graders, pricing, retention, and API details change over time; verify compliance/regions at adoption."
   - "Latest stable version is not asserted here; hosted SaaS is unversioned, pin SDK/API version at adoption time."

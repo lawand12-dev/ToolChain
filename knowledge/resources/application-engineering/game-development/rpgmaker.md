@@ -12,7 +12,7 @@ tags: ["desktop"]
 maintainer: {name: "Gotcha Games", type: "company", url: "https://www.rpgmakerweb.com"}
 links: {official_site: "https://www.rpgmakerweb.com", documentation: null, repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -56,6 +56,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "RPG Maker is commercial proprietary software; exact licence terms per version were not pinned in this revision.", source_url: "https://www.rpgmakerweb.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official RPG Maker site presents RPG Maker tools for creating 2D RPG games with visual editing and exports.", source_url: "https://www.rpgmakerweb.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:rpgmaker: license.spdx (source: https://www.rpgmakerweb.com).'
+    source_url: https://www.rpgmakerweb.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current RPG Maker version features were not pinned; this record covers the series generally."
   - "Exact commercial edition and runtime distribution terms were not pinned in this revision."

@@ -13,7 +13,7 @@ maintainer: {name: "W3C and IETF", type: "foundation", url: "https://www.w3.org"
 external_ids: {github_repo: "w3c/webrtc-pc"}
 links: {official_site: "https://webrtc.org", documentation: "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API", repository: "https://github.com/w3c/webrtc-pc", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: LicenseRef-W3C-Software-and-Document-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -56,6 +56,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "WebRTC is an open web standard promoted at webrtc.org; the W3C WebRTC specification source lives in the w3c/webrtc-pc repository on GitHub.", source_url: "https://github.com/w3c/webrtc-pc", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The W3C WebRTC specification defines RTCPeerConnection, media streams, data channels, and peer connection negotiation for browsers.", source_url: "https://www.w3.org/TR/webrtc/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:webrtc: license.spdx (source: https://raw.githubusercontent.com/w3c/webrtc-pc/HEAD/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/w3c/webrtc-pc/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable specification edition was not verified in this revision; check the W3C WebRTC specification for the current edition."
   - "Browser feature support (for example advanced codecs) varies and was not pinned in this revision."

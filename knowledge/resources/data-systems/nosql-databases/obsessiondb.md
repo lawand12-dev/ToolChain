@@ -21,7 +21,7 @@ links:
   pricing: "https://obsessiondb.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -146,6 +146,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:obsessiondb: license.spdx (source: https://obsessiondb.com/pricing).'
+    source_url: https://obsessiondb.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Final per-region prices vary (page states indicative pricing); confirm a sized quote for your cloud/region before committing."
   - "BYOC annual fee amount was not displayed on the fetched pricing page."

@@ -11,7 +11,7 @@ subcategory: "api-protocols"
 tags: ["open-source", "testing", "api-first", "javascript"]
 maintainer: {name: "Pact Foundation", type: "community", url: "https://docs.pact.io"}
 external_ids: {npm_package: "@pact-foundation/pact", purl: "pkg:npm/%40pact-foundation/pact", github_repo: "pact-foundation/pact-js"}
-links: {official_site: "https://docs.pact.io", documentation: null, repository: "https://github.com/pact-foundation/pact-js", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://docs.pact.io", documentation: "https://docs.pact.io/implementation_guides/javascript/", repository: "https://github.com/pact-foundation/pact-js", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"

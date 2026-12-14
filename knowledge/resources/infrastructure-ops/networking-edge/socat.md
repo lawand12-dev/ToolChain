@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: GPL-2.0-only
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -41,7 +41,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.8.1.1
   lts: null
   tracked_majors: []
 fit:
@@ -81,6 +81,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:socat: license.spdx (source: https://repo.or.cz/socat).'
+    source_url: https://repo.or.cz/socat
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:socat: versions.latest_stable (source: https://www.dest-unreach.org/socat/).'
+    source_url: https://www.dest-unreach.org/socat/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact SPDX variant of socat's GPL2 terms, latest stable release, and platform support matrix are not pinned here; check the official site/distribution COPYING for your version."
 spec:

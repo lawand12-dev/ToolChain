@@ -18,7 +18,7 @@ links:
   documentation: "https://developers.cloudflare.com/kv/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Cloudflare describes Workers KV as a global key-value storage service for edge applications.", source_url: "https://www.cloudflare.com/developer-platform/products/workers-kv/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Cloudflare KV documentation covers namespaces, bindings, eventual consistency, and API access.", source_url: "https://developers.cloudflare.com/kv/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:cloudflare-kv: license.spdx (source: https://www.cloudflare.com/product/workers-kv/).'
+    source_url: https://www.cloudflare.com/product/workers-kv/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Cloudflare KV pricing tiers, limits, and regional behavior were not verified in this record."

@@ -24,7 +24,7 @@ links:
   pricing: null
   security_advisories: "https://github.com/LuckyPennySoftware/MediatR/security/advisories"
 license:
-  spdx: null
+  spdx: RPL-1.5
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -128,6 +128,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:mediatr: license.spdx (source: https://raw.githubusercontent.com/LuckyPennySoftware/MediatR/HEAD/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/LuckyPennySoftware/MediatR/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable MediatR version was not verified in this revision; versions.latest_stable is intentionally null."
   - "Current licence entitlement and pricing for a given MediatR version/client were not verified in this record; confirm on mediatr.io before upgrading past 12.x."

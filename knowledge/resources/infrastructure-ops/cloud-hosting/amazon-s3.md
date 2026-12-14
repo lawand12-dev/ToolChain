@@ -13,7 +13,7 @@ maintainer: {name: "Amazon Web Services", type: "company", url: "https://aws.ama
 external_ids: {}
 links: {official_site: "https://aws.amazon.com/s3/", documentation: "https://docs.aws.amazon.com/s3/index.html", repository: null, changelog: null, pricing: "https://aws.amazon.com/s3/pricing/", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official AWS S3 documentation covers buckets, objects, storage classes, versioning, lifecycle and access control through the S3 API.", source_url: "https://docs.aws.amazon.com/s3/index.html", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Amazon S3 product page describes object storage for data backup, archives, data lakes and static websites at any scale.", source_url: "https://aws.amazon.com/s3/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:amazon-s3: license.spdx (source: https://aws.amazon.com/s3/pricing/).'
+    source_url: https://aws.amazon.com/s3/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable release is not pinned for this rolling AWS service (null); SDK and API versions are pinned in client code instead."
   - "Exact storage, request and egress prices by class and region were not pinned; confirm them on the live pricing page before budgeting."

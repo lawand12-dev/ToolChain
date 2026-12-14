@@ -21,7 +21,7 @@ links:
   pricing: "https://www.traceforce.ai/pricing"
   security_advisories: "https://www.traceforce.ai/security-advisories"
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -144,6 +144,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:traceforce: license.spdx (source: https://www.traceforce.ai/pricing).'
+    source_url: https://www.traceforce.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Per-device Pro price was not displayed on the fetched pricing page; obtain it from Traceforce before budgeting (no price invented here)."
   - "Exact on-device agent permissions per OS were not pinned here; check official docs/security pages before fleet deployment."

@@ -21,7 +21,7 @@ links:
   pricing: "https://x.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "xAI documentation describes the hosted xAI API for Grok chat and related model endpoints.", "source_url": "https://docs.x.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "xAI presents its Grok models and API offerings for developers on its official site.", "source_url": "https://x.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:xai: license.spdx (source: https://x.ai/legal/terms-of-service-enterprise).'
+    source_url: https://x.ai/legal/terms-of-service-enterprise
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Available models, rate limits, and per-token rates vary by plan and change over time; verify at adoption."
   - "Latest stable version is not asserted here; hosted APIs are unversioned, pin the SDK and model name at adoption time."

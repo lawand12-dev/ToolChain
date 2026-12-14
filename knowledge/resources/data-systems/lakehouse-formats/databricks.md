@@ -18,7 +18,7 @@ links:
   documentation: "https://docs.databricks.com/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Databricks describes its platform as a unified data and AI lakehouse built on lakehouse architecture.", source_url: https://www.databricks.com/product/data-lakehouse, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Databricks documentation covers workspaces, Delta Lake, SQL warehouses, jobs, and Unity Catalog.", source_url: https://docs.databricks.com/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:databricks: license.spdx (source: https://www.databricks.com/product/data-lakehouse).'
+    source_url: https://www.databricks.com/product/data-lakehouse
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Databricks DBUs pricing, workspace limits, and regional availability were not verified in this record."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Guile 3.x is the current line; it is the official extension language of the GNU project."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "3.0.12", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You embed a Scheme extension language in a C application or write GNU system tools in Scheme."
@@ -44,6 +44,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The GNU Guile site presents Guile as GNU free software distributed under the GNU General Public License version 3 or later.", "source_url": "https://www.gnu.org/software/guile/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "GNU describes Guile as an implementation of Scheme supporting R5RS and most of R6RS, with an efficient compiler and virtual machine and C/C++ integration.", "source_url": "https://www.gnu.org/software/guile/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:guile: versions.latest_stable (source: https://www.gnu.org/software/guile/).'
+    source_url: https://www.gnu.org/software/guile/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable Guile 3.x minor was not recorded; check gnu.org/software/guile before pinning."
   - "Which parts of R6RS and R7RS your workload needs beyond R5RS was not recorded."

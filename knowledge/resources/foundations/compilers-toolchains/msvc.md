@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
+license: {spdx: "Proprietary", status: "unknown", evidence_ids: ["ev-001"]}
 pricing: {model: "freemium", summary: "Proprietary compiler distributed with Visual Studio editions under Microsoft terms; edition terms vary.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["windows"]
 languages: ["C", "C++"]
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-002", "claim": "Microsoft documentation describes MSVC compiler options for building C and C++ programs with Visual Studio.", "source_url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiler-options", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Visual Studio page offers 'Get free downloads' and lists Community, Professional and Enterprise editions to download; no edition prices in highlights. (accessed 2026-12-12).", "source_url": "https://visualstudio.microsoft.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 14.51 confirmed via Microsoft Learn MSVC compiler-versioning table for Visual Studio 2026+: MSVC Build Tools 14.51 listed as Standard (14.50 Long-term below it; 14.52 marked Preview and excluded). (accessed 2026-12-12).", "source_url": "https://learn.microsoft.com/en-us/cpp/overview/compiler-versions", "source_tier": "tier1_official_primary", "version_scope": "14.51", "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:msvc: license.spdx (source: https://visualstudio.microsoft.com/).'
+    source_url: https://visualstudio.microsoft.com/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No SPDX identifier was recorded: MSVC is proprietary Microsoft software distributed with Visual Studio editions."
   - "The exact latest MSVC toolset minor was not recorded; check Visual Studio release notes before pinning."

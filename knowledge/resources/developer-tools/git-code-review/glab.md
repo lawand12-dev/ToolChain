@@ -39,7 +39,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.139.0
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "GitLab's official gitlab-org/cli repository publishes glab under the MIT licence.", source_url: "https://gitlab.com/gitlab-org/cli", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GitLab documentation covers glab installation, authentication, and commands for issues, merge requests, and pipelines.", source_url: "https://docs.gitlab.com/cli/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:glab: versions.latest_stable (source: https://gitlab.com/gitlab-org/cli/-/releases).'
+    source_url: https://gitlab.com/gitlab-org/cli/-/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitLab releases before citing one."
 spec:

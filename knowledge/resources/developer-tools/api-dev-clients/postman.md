@@ -17,7 +17,7 @@ links:
   official_site: "https://www.postman.com"
   documentation: "https://learning.postman.com/docs/introduction/overview/"
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -57,6 +57,12 @@ evidence:
   - {id: "ev-001", claim: "Postman's official pages describe its API platform and clients under proprietary terms; no single SPDX licence covers the product.", source_url: "https://www.postman.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Postman learning documentation covers requests, collections, environments, scripts, and Newman CLI runs.", source_url: "https://learning.postman.com/docs/introduction/overview/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Free plan $0; Solo, Team and Enterprise are per user/month billed annually (amounts not in scraped highlights), per official pricing page. (accessed 2026-12-12).", "source_url": "https://www.postman.com/pricing/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:postman: license.spdx (source: https://www.postman.com/pricing).'
+    source_url: https://www.postman.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11."
   - "Current free versus paid plan boundaries were not verified for this record; check postman.com/pricing before standardising."

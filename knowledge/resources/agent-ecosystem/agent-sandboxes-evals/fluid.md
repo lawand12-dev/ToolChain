@@ -21,7 +21,7 @@ links:
   pricing: "https://fluid.sh/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -130,6 +130,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:fluid: license.spdx (source: https://fluid.sh/pricing).'
+    source_url: https://fluid.sh/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Proprietary service license terms were not pinned here."
 spec:

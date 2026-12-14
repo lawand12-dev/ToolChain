@@ -19,7 +19,7 @@ links:
   documentation: "https://docs.airbyte.com"
   repository: "https://github.com/airbytehq/airbyte"
 license:
-  spdx: null
+  spdx: Elastic-2.0
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -82,6 +82,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:airbyte: license.spdx (source: https://raw.githubusercontent.com/airbytehq/airbyte/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/airbytehq/airbyte/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Airbyte edition license boundaries and Cloud pricing were not verified in this record."

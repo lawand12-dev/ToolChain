@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -94,6 +94,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "2026.12.2"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:burp: license.spdx (source: https://portswigger.net/burp).'
+    source_url: https://portswigger.net/burp
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current Burp Suite edition pricing/licence terms were not pinned here; confirm with PortSwigger before procurement."
   - "Burp/proxy CA handling and extension trust must be reviewed per engagement."

@@ -21,7 +21,7 @@ links:
   pricing: "https://console.groq.com/docs/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ evidence:
   - {"id": "ev-001", "claim": "Groq provides fast LLM inference through its cloud API documented at console.groq.com.", "source_url": "https://console.groq.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Groq's API is mostly compatible with OpenAI client libraries by changing the base URL and API key.", "source_url": "https://console.groq.com/docs/openai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Groq pricing is usage-based per model and documented in the official console pricing docs.", "source_url": "https://console.groq.com/docs/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:groq: license.spdx (source: https://console.groq.com/docs/pricing).'
+    source_url: https://console.groq.com/docs/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns: ["Currently hosted model slugs, per-token prices, and rate limits change frequently and were not pinned in this entry.", "Groq's throughput claims must be benchmarked on your own prompt lengths."]
 spec:
   service_model: "saas_api"

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Actively developed SMT solver (successor to the CVC4 line) used in verification and synthesis tools."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.5.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You need to decide satisfiability of logical constraints, generate models, or produce unsat cores for verification and testing tools."
@@ -44,6 +44,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The cvc5/cvc5 repository LICENSE states cvc5 is distributed under the BSD 3-Clause License.", "source_url": "https://github.com/cvc5/cvc5/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official cvc5 documentation describes cvc5 as an SMT solver for SMT-LIB input and C++, Java, and Python APIs checking satisfiability of theories including strings and finite fields.", "source_url": "https://cvc5.github.io/docs/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:cvc5: versions.latest_stable (source: https://github.com/cvc5/cvc5/releases/tag/cvc5-1.5.0).'
+    source_url: https://github.com/cvc5/cvc5/releases/tag/cvc5-1.5.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable cvc5 release minor was not recorded; check the repository releases before pinning a version."
   - "Which SMT logics your formulas need and whether they stay decidable was not recorded."

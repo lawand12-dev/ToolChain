@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
+license: {spdx: "EPL-2.0 OR Apache-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 OR GPL-2.0-only WITH OpenJDK-assembly-exception-1.0", status: "unknown", evidence_ids: ["ev-001"]}
 pricing: {model: "open_source_free", summary: "Open-source JVM distributed under dual Eclipse and Apache terms; no single SPDX identifier was recorded.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Java"]
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-001", "claim": "OpenJ9 documentation is published by the Eclipse OpenJ9 project under its project licensing terms.", "source_url": "https://openj9.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Eclipse OpenJ9 documentation describes OpenJ9 as a high-performance JVM for cloud and container deployments.", "source_url": "https://eclipse.dev/openj9/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.63.0 confirmed via Official Eclipse OpenJ9 docs release-notes navigation lists 'Version 0.63.0' first (newest), above 0.62.0/0.61.0. (accessed 2026-12-12).", "source_url": "https://eclipse.dev/openj9/docs/", "source_tier": "tier1_official_primary", "version_scope": "0.63.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:openj9: license.spdx (source: https://raw.githubusercontent.com/eclipse-openj9/openj9/master/LICENSE).'
+    source_url: https://raw.githubusercontent.com/eclipse-openj9/openj9/master/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX identifier was recorded: the exact dual-licence expression for this OpenJ9 build was not verified here."
   - "The exact latest OpenJ9 release paired with your Java version was not recorded; check eclipse.dev/openj9 before pinning."

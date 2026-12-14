@@ -21,7 +21,7 @@ links:
   pricing: "https://runwayml.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Runway documentation describes its generative video APIs for creating and managing video generations.", "source_url": "https://docs.runwayml.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Runway pricing page describes credit-based plans for its generative media platform.", "source_url": "https://runwayml.com/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:runway: license.spdx (source: https://runwayml.com/pricing).'
+    source_url: https://runwayml.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Model versions, credit rates, and API fields change frequently; pin the exact model and version header/path from current Runway docs at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

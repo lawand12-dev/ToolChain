@@ -27,7 +27,7 @@ platforms: ["cloud", "linux", "macos", "windows", "ios", "android"]
 languages: ["TypeScript", "JavaScript", "Python", "Java", "Swift", "Kotlin", "Ruby", "PHP"]
 software_status: {state: "active", replaced_by: null, note: "Hosted customer data infrastructure: collection sources and destination routing are vendor-operated; not self-hostable as a service."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "unversioned", latest_stable: "6.2.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "Product apps that must send one consistent event taxonomy to many analytics, marketing, and warehouse destinations.", evidence_ids: ["ev-002"]}
@@ -70,6 +70,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:segment: versions.latest_stable (source: https://github.com/segmentio/analytics-node/releases/tag/v6.2.0).'
+    source_url: https://github.com/segmentio/analytics-node/releases/tag/v6.2.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "MTU/event billing definitions, free-tier allowances, and destination add-on costs change with pricing; check the official pricing page."
   - "Warehouse-native deployment requirements per plan were not pinned in this revision."

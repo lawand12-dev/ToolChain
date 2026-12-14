@@ -1,0 +1,341 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "resource:create-tauri-app",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/tauri-apps/create-tauri-app/releases/tag/create-tauri-app-v4.8.1",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "4.8.1",
+          "evidence_note": "GitHub releases list (repo-prefixed numeric-dotted tag) for tauri-apps/create-tauri-app: \"create-tauri-app-v4.8.1\""
+        }
+      }
+    },
+    {
+      "record_id": "resource:cyclonedx-specification",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/CycloneDX/specification/releases/tag/1.7.2",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.7.2",
+          "evidence_note": "renamed repo found via GitHub search_repositories: CycloneDX/cyclonedx-specification -> CycloneDX/specification; GitHub releases list (bare numeric-dotted) for CycloneDX/specification: \"1.7.2\""
+        }
+      }
+    },
+    {
+      "record_id": "resource:electron-vite",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/alex8088/electron-vite/releases/tag/v6.0.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "6.0.0",
+          "evidence_note": "renamed repo found via GitHub search_repositories: electron-vite/electron-vite -> alex8088/electron-vite; GitHub releases list (bare numeric-dotted) for alex8088/electron-vite: \"v6.0.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:bleve",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/blevesearch/bleve/releases/tag/v2.6.3",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.6.3",
+          "evidence_note": "renamed repo found via GitHub search_repositories: bleve/bleve -> blevesearch/bleve; GitHub releases list (bare numeric-dotted) for blevesearch/bleve: \"v2.6.3\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:checkstyle",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/checkstyle/checkstyle/releases/tag/checkstyle-14.5.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "14.5.0",
+          "evidence_note": "GitHub releases list (repo-prefixed numeric-dotted tag) for checkstyle/checkstyle: \"checkstyle-14.5.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:couchbase",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.couchbase.com/downloads/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "8.0.4",
+          "evidence_note": "GitHub slug couchbase/couchbase 404 and no server repo found via search_repositories; Context.dev web-scrape of official downloads page: Couchbase Server \"Version 8.0.4 (Current)\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:cvc5",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/cvc5/cvc5/releases/tag/cvc5-1.5.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.5.0",
+          "evidence_note": "GitHub releases list (repo-prefixed numeric-dotted tag) for cvc5/cvc5: \"cvc5-1.5.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:dependabot",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/dependabot/dependabot-core/releases/tag/v0.408.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.408.0",
+          "evidence_note": "renamed repo found via GitHub search_repositories: github/dependabot-core -> dependabot/dependabot-core; GitHub releases list (bare numeric-dotted) for dependabot/dependabot-core: \"v0.408.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:druid",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/apache/druid/releases/tag/druid-39.0.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "39.0.0",
+          "evidence_note": "GitHub releases list (repo-prefixed numeric-dotted tag) for apache/druid: \"druid-39.0.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:ffmpeg",
+      "observed_at": "2026-12-14",
+      "source_url": "https://ffmpeg.org/download.html",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "9.1",
+          "evidence_note": "Context.dev web-scrape of official FFmpeg download page: \"9.1 was released on 2026-11-20. It is the latest stable FFmpeg release from the 9.1 release branch\" (highest stable branch listed); GitHub FFmpeg/FFmpeg releases list empty"
+        }
+      }
+    },
+    {
+      "record_id": "tech:flagd",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/open-feature/flagd/releases/tag/flagd/v0.19.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.19.0",
+          "evidence_note": "GitHub releases list (repo-prefixed numeric-dotted tag) for open-feature/flagd: \"flagd/v0.19.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:flake8",
+      "observed_at": "2026-12-14",
+      "source_url": "https://flake8.pycqa.org/en/latest/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "7.5.0",
+          "evidence_note": "Context.dev web-scrape of official Flake8 latest docs: page title \"flake8 7.5.0 documentation\"; GitHub PyCQA/flake8 releases list empty"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fltk",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.fltk.org/software.php",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.4.5",
+          "evidence_note": "Context.dev web-scrape of official FLTK download page: \"We recommend to use the latest stable release FLTK 1.4.5\"; GitHub tags release-1.4.5 style"
+        }
+      }
+    },
+    {
+      "record_id": "tech:gbstudio",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/chrismaltby/gb-studio/releases/tag/v4.3.3",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "4.3.3",
+          "evidence_note": "renamed repo found via GitHub search_repositories: chrismaltby/gbstudio -> chrismaltby/gb-studio; GitHub releases list (bare numeric-dotted) for chrismaltby/gb-studio: \"v4.3.3\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:ghidra",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/NationalSecurityAgency/ghidra",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "12.2",
+          "evidence_note": "Context.dev web-scrape (ghidra-sre.org resolved to GitHub repo) releases widget: \"Ghidra 12.2 Latest\"; GitHub releases tags are Ghidra_12.2_build style (non-pure numeric-dotted)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:glab",
+      "observed_at": "2026-12-14",
+      "source_url": "https://gitlab.com/gitlab-org/cli/-/releases",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.139.0",
+          "evidence_note": "GitHub slug gitlab-org/cli 404 and no GitHub equivalent found via search_repositories; Context.dev web-scrape of GitLab releases page lists v1.139.0 first"
+        }
+      }
+    },
+    {
+      "record_id": "tech:go-testing",
+      "observed_at": "2026-12-14",
+      "source_url": "https://go.dev/dl/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.26.12",
+          "evidence_note": "Context.dev web-scrape of official Go releases page: \"Stable versions > go1.26.12\"; GitHub golang/go releases list empty"
+        }
+      }
+    },
+    {
+      "record_id": "tech:gperftools",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/gperftools/gperftools/releases/tag/gperftools-2.19.3",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.19.3",
+          "evidence_note": "GitHub releases list (repo-prefixed numeric-dotted tag) for gperftools/gperftools: \"gperftools-2.19.3\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:groovy",
+      "observed_at": "2026-12-14",
+      "source_url": "https://groovy.apache.org/download.html",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5.1",
+          "evidence_note": "Context.dev web-scrape of official Groovy download page: \"Groovy 5.1 is the latest stable version of Groovy designed for JDK11+\"; GitHub apache/groovy releases list empty"
+        }
+      }
+    },
+    {
+      "record_id": "tech:honggfuzz",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/google/honggfuzz/releases/tag/2.6",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.6",
+          "evidence_note": "GitHub releases list (non-prerelease) for google/honggfuzz: \"2.6\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:jetty",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jetty/jetty.project/releases/tag/jetty-12.1.16",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "12.1.16",
+          "evidence_note": "renamed repo found via GitHub search_repositories: eclipse/jetty-project -> jetty/jetty.project; GitHub releases list (repo-prefixed numeric-dotted tag) for jetty/jetty.project: \"jetty-12.1.16\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:jq",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jqlang/jq/releases/tag/jq-1.8.2",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.8.2",
+          "evidence_note": "GitHub releases list (repo-prefixed numeric-dotted tag) for jqlang/jq: \"jq-1.8.2\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:ksqldb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/confluentinc/ksql/releases/tag/v5.0.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5.0.0",
+          "evidence_note": "renamed repo found via GitHub search_repositories: confluentinc/ksqldb -> confluentinc/ksql; GitHub releases list (bare numeric-dotted) for confluentinc/ksql: \"v5.0.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:openframeworks",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/openframeworks/openFrameworks/releases/tag/0.12.1",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.12.1",
+          "evidence_note": "GitHub releases list (non-prerelease) for openframeworks/openFrameworks: \"0.12.1\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:openssl",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/openssl/openssl/releases/tag/openssl-4.1.1",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "4.1.1",
+          "evidence_note": "GitHub releases list (repo-prefixed numeric-dotted tag) for openssl/openssl: \"openssl-4.1.1\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:spark",
+      "observed_at": "2026-12-14",
+      "source_url": "https://spark.apache.org/downloads.html",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "4.3.0",
+          "evidence_note": "Context.dev web-scrape of official Apache Spark downloads page: \"Choose a Spark release: 4.3.0 (Oct 30 2026)\" listed first/highest among stable releases; GitHub apache/spark releases list empty"
+        }
+      }
+    },
+    {
+      "record_id": "tech:z3",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Z3Prover/z3/releases/tag/z3-5.5.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5.5.0",
+          "evidence_note": "GitHub releases list (repo-prefixed numeric-dotted tag) for Z3Prover/z3: \"z3-5.5.0\""
+        }
+      }
+    },
+    {
+      "record_id": "tech:zookeeper",
+      "observed_at": "2026-12-14",
+      "source_url": "https://zookeeper.apache.org/releases/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.9.7",
+          "evidence_note": "Context.dev web-scrape of official ZooKeeper releases page: \"The stable version is 3.9.7\" / \"3.9.7 our latest stable release\" (distinct from current 3.10.0); GitHub apache/zookeeper releases list empty"
+        }
+      }
+    }
+  ]
+}

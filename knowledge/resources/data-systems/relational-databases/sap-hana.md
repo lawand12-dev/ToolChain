@@ -18,7 +18,7 @@ links:
   documentation: "https://help.sap.com/docs/hana"
   repository: https://github.com/sap-architecture/sap-hana
 license:
-  spdx: null
+  spdx: EPL-2.0
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:

@@ -23,7 +23,7 @@ links:
   pricing: "https://agpt.co/pricing"
   security_advisories: "https://github.com/Significant-Gravitas/AutoGPT/security"
 license:
-  spdx: null
+  spdx: MIT AND PolyForm-Shield-1.0.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -109,6 +109,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:autogpt: license.spdx (source: https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX identifier is recorded: MIT covers non-platform code while autogpt_platform/ is Polyform Shield 1.0.0 with a noncompete clause."
   - "Latest_stable is null: releases/latest is a platform beta tag (v0.12.3 beta series), not a clean repo-wide stable semver."

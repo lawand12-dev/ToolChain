@@ -18,7 +18,7 @@ links:
   documentation: "https://docs.confluent.io/"
   repository: "https://github.com/confluentinc/confluent-platform"
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Confluent publishes Confluent Platform and Confluent Cloud as its enterprise streaming data platform based on Apache Kafka.", source_url: "https://www.confluent.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Confluent documentation covers Kafka clusters, Connect, Schema Registry, ksqlDB, and security.", source_url: "https://docs.confluent.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:confluent: license.spdx (source: https://www.confluent.io/).'
+    source_url: https://www.confluent.io/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Confluent edition boundaries between self-managed Platform and Confluent Cloud, and pricing tiers, were not verified in this record."

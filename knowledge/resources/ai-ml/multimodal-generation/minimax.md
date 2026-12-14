@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "MiniMax's official site presents its multimodal model family and API platform for enterprises and developers worldwide.", "source_url": "https://www.minimax.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MiniMax's developer platform provides API access/console for its hosted models to developers.", "source_url": "https://platform.minimax.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:minimax: license.spdx (source: https://www.minimax.io).'
+    source_url: https://www.minimax.io
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Model names (including Hailuo video), endpoints, regions, and credit rates change frequently; pin them from current MiniMax platform docs at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

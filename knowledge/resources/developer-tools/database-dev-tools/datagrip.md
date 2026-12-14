@@ -17,7 +17,7 @@ links:
   official_site: "https://www.jetbrains.com/datagrip/"
   documentation: "https://www.jetbrains.com/help/datagrip/"
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -57,6 +57,12 @@ evidence:
   - {id: "ev-001", claim: "JetBrains' official DataGrip pages describe a proprietary subscription database IDE; no single SPDX licence covers the product.", source_url: "https://www.jetbrains.com/datagrip/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official JetBrains DataGrip documentation covers data sources, SQL editing, data editors, and database tools.", source_url: "https://www.jetbrains.com/help/datagrip/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Paid JetBrains subscription billed annually with multi-year options; buy page lists DataGrip Non-Commercial at $10.00/month, per official JetBrains buy page. (accessed 2026-12-12).", "source_url": "https://www.jetbrains.com/datagrip/buy/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:datagrip: license.spdx (source: https://www.jetbrains.com/datagrip/).'
+    source_url: https://www.jetbrains.com/datagrip/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check jetbrains.com/datagrip before citing one."
   - "Current subscription pricing and free/trial boundaries were not verified as a pinned record on 2026-12-11."

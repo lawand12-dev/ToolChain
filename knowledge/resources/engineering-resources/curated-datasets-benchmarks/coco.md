@@ -13,7 +13,7 @@ maintainer: {name: "COCO consortium", type: "foundation", url: "https://cocodata
 external_ids: {}
 links: {official_site: "https://cocodataset.org/", documentation: null, repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: CC-BY-4.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 platforms: ["cross-platform"]
@@ -52,6 +52,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official COCO site provides dataset downloads for detection, segmentation, captioning and related tasks under its stated terms of use.", source_url: "https://cocodataset.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Lin et al. describe COCO as a large-scale everyday-scene dataset for object detection, segmentation and captioning (arXiv:1404.2555).", source_url: "https://arxiv.org/abs/1404.2555", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to resource:coco: license.spdx (source: https://github.com/cocodataset/cocoapi/blob/master/license.txt).'
+    source_url: https://github.com/cocodataset/cocoapi/blob/master/license.txt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "COCO image terms restrict use to research purposes, so no SPDX expression was pinned; confirm the current official terms before any commercial use."
   - "Exact split year and task (2017/2020, detection/segmentation/captioning) must be cited with any score; latest stable was not pinned."

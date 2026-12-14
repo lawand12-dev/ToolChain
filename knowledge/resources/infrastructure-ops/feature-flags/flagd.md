@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 0.19.0
   lts: null
   tracked_majors:
     - major: '0'
@@ -99,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:flagd: versions.latest_stable (source: https://github.com/open-feature/flagd/releases/tag/flagd/v0.19.0).'
+    source_url: https://github.com/open-feature/flagd/releases/tag/flagd/v0.19.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable flagd release number is not pinned here; check open-feature/flagd releases before pinning daemon images."
 spec:

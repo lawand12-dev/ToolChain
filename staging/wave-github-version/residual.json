@@ -1,0 +1,287 @@
+[
+  {
+    "record_id": "mcp:atlassian-mcp",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "atlassian/atlassian-mcp-server"
+  },
+  {
+    "record_id": "mcp:docs7",
+    "reason": "repo 404 (upstash/docs7); GitHub search_repositories found no renamed equivalent on GitHub",
+    "github_repo": "upstash/docs7"
+  },
+  {
+    "record_id": "resource:clickbench",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "ClickHouse/ClickBench"
+  },
+  {
+    "record_id": "resource:commit0",
+    "reason": "no-releases in renamed repo found via GitHub search_repositories repo commit-0/commit0 (empty releases list)",
+    "github_repo": "commit-0/commit0"
+  },
+  {
+    "record_id": "resource:create-expo-app",
+    "reason": "monorepo-tag-mismatch: expo/expo release tag \"expo@59.0.1\" is the Expo SDK/framework version, not a create-expo-app package version; no create-expo-app@ numeric tag found in releases checked",
+    "github_repo": "expo/expo"
+  },
+  {
+    "record_id": "resource:eshoponweb",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "dotnet-architecture/eShopOnWeb"
+  },
+  {
+    "record_id": "resource:livecodebench",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "LiveCodeBench/LiveCodeBench"
+  },
+  {
+    "record_id": "resource:spiffe-specification",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "spiffe/spiffe"
+  },
+  {
+    "record_id": "resource:spring-petclinic",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "spring-projects/spring-petclinic"
+  },
+  {
+    "record_id": "resource:swe-smith",
+    "reason": "no-releases in renamed repo found via GitHub search_repositories repo SWE-bench/SWE-smith (empty releases list)",
+    "github_repo": "SWE-bench/SWE-smith"
+  },
+  {
+    "record_id": "resource:terminal-bench",
+    "reason": "HTTP 301 redirect from laude-institute/terminal-bench to harbor-framework/terminal-bench-1 (confirmed via Context.dev tags-page scrape resolving there); renamed repo has no GitHub releases and no tag version evidence found",
+    "github_repo": "laude-institute/terminal-bench"
+  },
+  {
+    "record_id": "tech:arangodb",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "arangodb/arangodb"
+  },
+  {
+    "record_id": "tech:artichoke",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "artichoke/artichoke"
+  },
+  {
+    "record_id": "tech:autogpt",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['autogpt-platform-beta-v0.12.3', 'autogpt-platform-beta-v0.12.2', 'autogpt-platform-beta-v0.12.1', 'autogpt-platform-beta-v0.12.0', 'autogpt-platform-beta-v0.11.3', 'autogpt-platform-beta-v0.11.2', 'autogpt-platform-beta-v0.11.1', 'autogpt-platform-beta-v0.11.0']",
+    "github_repo": "Significant-Gravitas/AutoGPT"
+  },
+  {
+    "record_id": "tech:babyagi",
+    "reason": "no-releases in renamed repo found via GitHub search_repositories repo yoheinakajima/babyagi (empty releases list)",
+    "github_repo": "yoheinakajima/babyagi"
+  },
+  {
+    "record_id": "tech:cargo",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "rust-lang/cargo"
+  },
+  {
+    "record_id": "tech:cargo-test",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "rust-lang/cargo"
+  },
+  {
+    "record_id": "tech:clippy",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "rust-lang/rust-clippy"
+  },
+  {
+    "record_id": "tech:composio",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['py@0.36.0', '@composio/vercel@0.14.0', '@composio/typesafe@0.3.0', '@composio/slim@0.34.0']",
+    "github_repo": "ComposioHQ/composio"
+  },
+  {
+    "record_id": "tech:doit",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "pydoit/doit"
+  },
+  {
+    "record_id": "tech:dojo",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "dojo/dojo"
+  },
+  {
+    "record_id": "tech:dokuwiki",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['release-2026-07-14d', 'release-2026-07-14c', 'release-2026-07-14b', 'release-2026-07-14a', 'release-2026-07-14', 'release-2025-05-14b', 'release-2025-05-14a', 'release-2025-05-14']",
+    "github_repo": "dokuwiki/dokuwiki"
+  },
+  {
+    "record_id": "tech:electric",
+    "reason": "monorepo multi-package scoped tags only, no bare or @electric tag in releases checked: no acceptable numeric-dotted stable tag after HTTP 301 redirect on original slug electric-sql/electric; stable tags seen=['expo-db-electric-starter@1.0.29', '@electric-sql/y-electric@0.1.54', '@electric-sql/react@1.0.57', '@electric-sql/experimental@6.0.28', '@electric-sql/client@1.5.28'] all tags=['agents-desktop-canary', 'expo-db-electric-starter@1.0.29', '@electric-sql/y-electric@0.1.54']",
+    "github_repo": "electric-sql/electric"
+  },
+  {
+    "record_id": "tech:electrode",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "electrode-io/electrode"
+  },
+  {
+    "record_id": "tech:espnet",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['v.202612.post1', 'v.202612', 'v.202611', 'v.202610.post2', 'v.202610.post1', 'v.202610', 'v.202609', 'v.202604-patch1']",
+    "github_repo": "espnet/espnet"
+  },
+  {
+    "record_id": "tech:flame",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['flame_vector_rasterizer-v0.1.0']",
+    "github_repo": "flame-engine/flame"
+  },
+  {
+    "record_id": "tech:foreman",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "theforeman/foreman"
+  },
+  {
+    "record_id": "tech:fusionjs",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['releases/2022-10-25/194430/autumn-hill', 'releases/2022-10-14/192711/autumn-river', 'releases/2022-10-13/032001/gaudy-mountain', 'releases/2022-10-04/183709/dry-heart', 'releases/2022-09-06/225239/lively-meadow', 'releases/2022-08-31/194508/bitter-feather', 'releases/2022-08-15/163449/twilight-mouse', 'releases/2022-07-29/184458/green-bird']",
+    "github_repo": "fusionjs/fusionjs"
+  },
+  {
+    "record_id": "tech:geode",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['rel/v1.15.6', 'rel/v2.0.4', 'rel/v2.0.3', 'rel/v1.15.5', 'rel/v2.0.2', 'rel/v1.15.4', 'rel/v1.15.3', 'rel/v2.0.1']",
+    "github_repo": "apache/geode"
+  },
+  {
+    "record_id": "tech:go-fuzz",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "dvyukov/go-fuzz"
+  },
+  {
+    "record_id": "tech:graylog",
+    "reason": "no-releases in renamed repo found via GitHub search_repositories repo Graylog2/graylog2-server (empty releases list)",
+    "github_repo": "Graylog2/graylog2-server"
+  },
+  {
+    "record_id": "tech:haxeflixel",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "HaxeFlixel/flixel"
+  },
+  {
+    "record_id": "tech:hbase",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['rel/2.6.7', 'rel/2.5.16', 'rel/3.0.0', 'rel/2.6.5', 'rel/2.5.14', 'rel/2.6.4', 'rel/2.5.13', 'rel/2.5.12']",
+    "github_repo": "apache/hbase"
+  },
+  {
+    "record_id": "tech:hudi",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['release-1.1.2', 'release-1.2.1', 'release-0.14.2', 'release-1.2.0', 'release-0.15.1', 'release-1.1.1', 'release-1.1.0', 'release-1.0.2']",
+    "github_repo": "apache/hudi"
+  },
+  {
+    "record_id": "tech:hyperdx",
+    "reason": "monorepo multi-package scoped tags only, no bare or @hyperdx tag in releases checked: no acceptable numeric-dotted stable tag after HTTP 301 redirect on original slug hyperdxio/hyperdx; stable tags seen=['@hyperdx/otel-collector@2.48.0', '@hyperdx/common-utils@0.37.0', '@hyperdx/app@2.48.0', '@hyperdx/api@2.48.0', 'cli-v0.9.2'] all tags=['@hyperdx/otel-collector@2.48.0', '@hyperdx/common-utils@0.37.0', '@hyperdx/app@2.48.0']",
+    "github_repo": "hyperdxio/hyperdx"
+  },
+  {
+    "record_id": "tech:ignite",
+    "reason": "no-releases (empty releases list); Context.dev scrape of ignite.apache.org/download found dual lines (2.18.0 download heading/recommended 2.x, Ignite 3.1.0 remains available) - ambiguous which is latest_stable",
+    "github_repo": "apache/ignite"
+  },
+  {
+    "record_id": "tech:janus",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "meetecho/janus-gateway"
+  },
+  {
+    "record_id": "tech:javafx",
+    "reason": "no-releases (empty releases list); Context.dev scrape of openjfx.io found no current version stated",
+    "github_repo": "openjdk/jfx"
+  },
+  {
+    "record_id": "tech:javalin",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['javalin-parent-7.3.0', 'javalin-parent-7.2.4', 'javalin-parent-7.2.3', 'javalin-parent-7.2.2', 'javalin-parent-7.2.0', 'javalin-parent-7.1.0', 'javalin-parent-7.0.1', 'javalin-parent-7.0.0']",
+    "github_repo": "javalin/javalin"
+  },
+  {
+    "record_id": "tech:kate",
+    "reason": "no-releases (empty releases list); Context.dev scrapes of kate-editor.org and /get-it/ found no current release version stated (nightly links only)",
+    "github_repo": "KDE/kate"
+  },
+  {
+    "record_id": "tech:keystone",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['2026-11-26', '2026-11-03', '2026-10-27', '2026-08-31', '2026-08-20', '2026-08-18', '2026-08-11', '2026-08-10']",
+    "github_repo": "keystonejs/keystone"
+  },
+  {
+    "record_id": "tech:laminas",
+    "reason": "repo 404 (laminas/laminas); GitHub search_repositories found no renamed equivalent on GitHub",
+    "github_repo": "laminas/laminas"
+  },
+  {
+    "record_id": "tech:luajit",
+    "reason": "no-releases (empty releases list); Context.dev scrape of luajit.org/download.html: LuaJIT uses rolling releases, no release tarballs or version stated",
+    "github_repo": "LuaJIT/LuaJIT"
+  },
+  {
+    "record_id": "tech:metasploit",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "rapid7/metasploit-framework"
+  },
+  {
+    "record_id": "tech:neon",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['release-proxy-8853', 'release-compute-9073', 'release-9129', 'release-proxy-8786', 'release-compute-9011', 'release-9067', 'release-proxy-8730', 'release-compute-8942']",
+    "github_repo": "neondatabase/neon"
+  },
+  {
+    "record_id": "tech:nuget",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['3.4.4-rtm', 'v3.4.3.855-VSIX-Dev14']",
+    "github_repo": "NuGet/NuGet.Client"
+  },
+  {
+    "record_id": "tech:openai-swarm",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "openai/swarm"
+  },
+  {
+    "record_id": "tech:opengauss",
+    "reason": "no-releases in renamed repo found via GitHub search_repositories repo opengauss-mirror/openGauss-server (empty releases list)",
+    "github_repo": "opengauss-mirror/openGauss-server"
+  },
+  {
+    "record_id": "tech:openstack",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "openstack/openstack"
+  },
+  {
+    "record_id": "tech:photino",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "Photino/Photino"
+  },
+  {
+    "record_id": "tech:processing",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['processing-0270-3.5.4', 'processing-0269-3.5.3', 'processing-0268-3.5.2', 'processing-0267-3.5.1', 'processing-0266-3.5', 'processing-0265-3.4', 'processing-0264-3.3.7.2', 'processing-0264-3.3.7.1']",
+    "github_repo": "processing/processing"
+  },
+  {
+    "record_id": "tech:pub",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['SDK-2.0.0-dev.41.0', 'SDK-2.0.0-dev.39.0', 'SDK-2.0.0-dev.37.0', 'SDK-2.0.0-dev.32.0']",
+    "github_repo": "dart-lang/pub"
+  },
+  {
+    "record_id": "tech:sciter",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "c-smile/sciter-sdk"
+  },
+  {
+    "record_id": "tech:segment-anything",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "facebookresearch/segment-anything"
+  },
+  {
+    "record_id": "tech:squid",
+    "reason": "no numeric-dotted stable tag in releases; stable tags seen=['SQUID_7_8', 'SQUID_7_7', 'SQUID_7_6', 'SQUID_7_5', 'SQUID_7_4', 'SQUID_7_3', 'SQUID_7_2', 'SQUID_7_1']; Context.dev scrape of squid-cache.org found no current version stated",
+    "github_repo": "squid-cache/squid"
+  },
+  {
+    "record_id": "tech:varnish",
+    "reason": "no-releases in renamed repo found via GitHub search_repositories repo varnishcache/varnish-cache (empty releases list)",
+    "github_repo": "varnishcache/varnish-cache"
+  },
+  {
+    "record_id": "tech:vertx",
+    "reason": "no-releases (empty releases list)",
+    "github_repo": "eclipse-vertx/vert.x"
+  }
+]

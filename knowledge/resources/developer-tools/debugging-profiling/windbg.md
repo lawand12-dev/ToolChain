@@ -19,7 +19,7 @@ links:
   documentation: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/getting-started-with-windbg"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -59,6 +59,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Microsoft Learn debugger documentation describes WinDbg for kernel debugging, user-mode debugging, and crash dump analysis on Windows.", source_url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Microsoft getting-started documentation covers opening dump files, loading symbols, and running initial analysis in WinDbg.", source_url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/getting-started-with-windbg", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:windbg: license.spdx (source: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/).'
+    source_url: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary debugger; no public repository is linked here."

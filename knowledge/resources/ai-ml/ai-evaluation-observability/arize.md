@@ -21,7 +21,7 @@ links:
   pricing: "https://arize.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002", "ev-003"]
 pricing:

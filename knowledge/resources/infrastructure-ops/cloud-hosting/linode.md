@@ -21,7 +21,7 @@ links:
   pricing: "https://www.linode.com/pricing/"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -87,6 +87,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:linode: license.spdx (source: https://www.linode.com/pricing/).'
+    source_url: https://www.linode.com/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current prices, VM plans, and location list change over time; check official Linode pricing and docs before budgeting."
 spec:

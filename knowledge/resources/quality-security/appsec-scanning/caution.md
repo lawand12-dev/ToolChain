@@ -21,7 +21,7 @@ links:
   pricing: "https://caution.co/pricing.html"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -144,6 +144,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:caution: license.spdx (source: https://caution.co/pricing.html).'
+    source_url: https://caution.co/pricing.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Licence of the published platform code and non-AWS hardware timelines were not pinned here."
 spec:

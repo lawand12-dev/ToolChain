@@ -42,7 +42,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 3.37.0
   lts: null
   tracked_majors: []
 fit:
@@ -95,6 +95,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:upcloud: versions.latest_stable (source: https://github.com/UpCloudLtd/upcloud-cli/releases/tag/v3.37.0).'
+    source_url: https://github.com/UpCloudLtd/upcloud-cli/releases/tag/v3.37.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current prices, server plans, and location list change over time; check official UpCloud pricing and docs before budgeting."
 spec:

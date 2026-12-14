@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 4.3.3
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The chrismaltby/gbstudio repository distributes GB Studio under the MIT License.", source_url: "https://github.com/chrismaltby/gbstudio", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official GB Studio site presents GB Studio for creating Game Boy games with a visual editor and ROM exports.", source_url: "https://www.gbstudio.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:gbstudio: versions.latest_stable (source: https://github.com/chrismaltby/gb-studio/releases/tag/v4.3.3).'
+    source_url: https://github.com/chrismaltby/gb-studio/releases/tag/v4.3.3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable GB Studio version was not pinned in this revision; check official GB Studio releases."
   - "Exact export targets per GB Studio version were not pinned in this revision."

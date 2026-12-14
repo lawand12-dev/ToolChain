@@ -18,7 +18,7 @@ links:
   documentation: "https://cloud.ibm.com/docs/cloudant"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "IBM describes Cloudant as a managed NoSQL document database service compatible with CouchDB.", source_url: https://www.ibm.com/products/cloudant, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official IBM Cloudant documentation covers provisioning, documents, replication, queries, and search.", source_url: https://cloud.ibm.com/docs/cloudant, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:cloudant: license.spdx (source: https://www.ibm.com/products/cloudant).'
+    source_url: https://www.ibm.com/products/cloudant
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Cloudant pricing tiers, capacity units, and regional availability were not verified in this record."

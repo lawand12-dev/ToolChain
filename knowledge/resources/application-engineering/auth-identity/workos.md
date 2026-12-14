@@ -12,7 +12,7 @@ tags: ["managed-saas", "auth", "api-first", "security"]
 maintainer: {name: "WorkOS", type: "company", url: "https://workos.com"}
 links: {official_site: "https://workos.com", documentation: "https://workos.com/docs", repository: null, changelog: null, pricing: "https://workos.com/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -56,6 +56,12 @@ evidence:
   - {id: "ev-001", claim: "WorkOS presents WorkOS on workos.com as its managed enterprise identity platform for applications.", source_url: "https://workos.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WorkOS documentation covers AuthKit, SSO connections, directory sync, organizations, users, and SDK integrations.", source_url: "https://workos.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: AuthKit pricing: first 1M MAUs free, each additional 1M MAUs $2,500/mo; staging free, only production billed, per official pricing page. (accessed 2026-12-12).", "source_url": "https://workos.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:workos: license.spdx (source: https://workos.com/pricing).'
+    source_url: https://workos.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "WorkOS pricing, MAU/action limits, and plan-gated features were not verified in this revision; check workos.com/pricing."

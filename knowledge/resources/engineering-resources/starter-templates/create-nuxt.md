@@ -19,7 +19,7 @@ links:
   repository: null
   changelog: null
 license:
-  spdx: null
+  spdx: MIT
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -59,6 +59,12 @@ evidence:
   - {id: "ev-001", claim: "Official Nuxt installation documentation describes starting a project with npm create nuxt@latest.", source_url: "https://nuxt.com/docs/getting-started/installation", source_tier: "tier1_official_primary", version_scope: "current docs", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Nuxt website presents Nuxt as the Vue framework for full-stack applications.", source_url: "https://nuxt.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Nuxt site states Nuxt is and will always remain free and open source under the MIT License, per official Nuxt page. (accessed 2026-12-12).", "source_url": "https://nuxt.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:create-nuxt: license.spdx (source: https://nuxt.com/).'
+    source_url: https://nuxt.com/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence expression for the scaffolding package and generated templates was not pinned for this record on 2026-12-11; confirm in Nuxt package notices."
   - "Latest stable release number was not pinned for this record; pin the create-nuxt/Nuxt versions used to scaffold each project."

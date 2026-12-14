@@ -21,7 +21,7 @@ links:
   pricing: "https://developers.cloudflare.com/workers-ai/pricing/"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Cloudflare Workers AI documentation describes running AI models on Cloudflare's network via Workers bindings and REST APIs.", "source_url": "https://developers.cloudflare.com/workers-ai/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cloudflare's Workers AI pricing documentation describes usage-based billing by model inference units.", "source_url": "https://developers.cloudflare.com/workers-ai/pricing/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:workers-ai: license.spdx (source: https://developers.cloudflare.com/workers-ai/pricing/).'
+    source_url: https://developers.cloudflare.com/workers-ai/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The model catalogue, per-model limits, and neuron pricing change over time; verify current models and rates at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

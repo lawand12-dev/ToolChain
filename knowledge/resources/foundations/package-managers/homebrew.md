@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Installs into /home/linuxbrew (Linux) or Apple Silicon/Intel prefixes on macOS without sudo."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "unversioned", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "unversioned", "latest_stable": "7.0.21", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You develop on macOS/Linux and need current CLI tools, libraries, and GUI casks installed per-user without rebuilding from source."
@@ -43,6 +43,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The Homebrew/brew repository LICENSE states Homebrew is distributed under the BSD 2-clause license.", "source_url": "https://github.com/Homebrew/brew/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Homebrew documentation describes installing formulae (CLI/toolchain packages) and casks (GUI applications).", "source_url": "https://docs.brew.sh", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:homebrew: versions.latest_stable (source: https://github.com/Homebrew/brew/releases/tag/7.0.21).'
+    source_url: https://github.com/Homebrew/brew/releases/tag/7.0.21
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Homebrew is a rolling-release tool with no single latest_stable version to record."
 spec:

@@ -13,7 +13,7 @@ maintainer: {name: "Kirby", type: "company", url: "https://getkirby.com"}
 external_ids: {github_repo: "getkirby/kirby"}
 links: {official_site: "https://getkirby.com", documentation: "https://getkirby.com/docs", repository: "https://github.com/getkirby/kirby", changelog: null, pricing: "https://getkirby.com/license/", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -76,6 +76,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:kirby: license.spdx (source: https://raw.githubusercontent.com/getkirby/kirby/HEAD/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/getkirby/kirby/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Kirby releases."
   - "Current Kirby license pricing and terms were not verified beyond the LICENSE.md requirement to purchase one."

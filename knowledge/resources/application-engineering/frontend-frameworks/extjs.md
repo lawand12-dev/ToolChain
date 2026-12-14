@@ -12,7 +12,7 @@ tags: ["javascript", "frontend", "components", "extensible"]
 maintainer: {name: "Sencha", type: "company", url: "https://www.sencha.com"}
 links: {official_site: "https://www.sencha.com/products/extjs/", documentation: "https://docs.sencha.com/extjs/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -32,7 +32,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: '8.1'
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sencha presents Ext JS on sencha.com as its commercial JavaScript framework product, so no SPDX identifier is claimed in this record.", source_url: "https://www.sencha.com/products/extjs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sencha Ext JS documentation covers the component model, data package, grids, forms, charts, and MVVM application structure.", source_url: "https://docs.sencha.com/extjs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:extjs: license.spdx (source: https://www.sencha.com/products/extjs/).'
+    source_url: https://www.sencha.com/products/extjs/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Ext JS version was not verified in this revision; check official Sencha releases."
   - "Current Ext JS licence pricing, editions, and support terms were not verified in this revision."

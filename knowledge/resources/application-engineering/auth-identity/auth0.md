@@ -15,7 +15,7 @@ links:
   documentation: "https://auth0.com/docs"
   pricing: "https://auth0.com/pricing"
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -84,6 +84,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:auth0: license.spdx (source: https://auth0.com/pricing).'
+    source_url: https://auth0.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns: ["Exact latest stable version was not verified in this revision; check official releases.", "Auth0 pricing, MAU limits, and plan-gated features were not verified in this revision; check the official Auth0 pricing page."]
 spec:
   service_model: "saas_api"

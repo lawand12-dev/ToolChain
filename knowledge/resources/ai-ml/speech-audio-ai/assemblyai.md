@@ -21,7 +21,7 @@ links:
   pricing: "https://www.assemblyai.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "AssemblyAI documentation describes speech-to-text APIs for prerecorded and realtime transcription.", "source_url": "https://www.assemblyai.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "AssemblyAI's official site presents its hosted speech-to-text platform and pricing for developers.", "source_url": "https://www.assemblyai.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:assemblyai: license.spdx (source: https://www.assemblyai.com/pricing).'
+    source_url: https://www.assemblyai.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Model tiers, feature pricing (diarisation, PII, summarisation), and retention defaults change; verify current rates and settings at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

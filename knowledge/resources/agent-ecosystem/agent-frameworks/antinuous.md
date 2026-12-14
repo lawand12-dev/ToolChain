@@ -21,7 +21,7 @@ links:
   pricing: "https://antinuous.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -110,6 +110,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:antinuous: license.spdx (source: https://antinuous.com/pricing).'
+    source_url: https://antinuous.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact MCP/A2A authentication methods, API rate limits, and docs portal were not pinned here; check official docs before integrating."
   - "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."

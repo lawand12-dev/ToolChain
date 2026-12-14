@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: "https://github.com/github/codeql-cli-binaries/security/advisories"
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -98,6 +98,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:codeql: license.spdx (source: https://raw.githubusercontent.com/github/codeql-cli-binaries/HEAD/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/github/codeql-cli-binaries/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact license terms for the CodeQL CLI bundle and permitted private/commercial use were not pinned in this entry; check GitHub licensing before local private-repo use."
   - "Exact latest stable CodeQL CLI bundle version was not pinned in this entry; bundles are released frequently and tied to query pack versions."

@@ -35,7 +35,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 7.2.6
   tracked_majors: []
 fit:
   use_when:
@@ -56,6 +56,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Mercurial site presents Mercurial as free software distributed under GPLv2-or-later terms by the project.", source_url: "https://www.mercurial-scm.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Mercurial wiki documents commands, bookmarks, phases, extensions, and repository workflows for hg.", source_url: "https://wiki.mercurial-scm.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:mercurial: versions.latest_stable (source: https://www.mercurial-scm.org/).'
+    source_url: https://www.mercurial-scm.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro packages move independently."
   - "Upstream Mercurial development pace varies; check the wiki for current maintainer guidance before standardising."

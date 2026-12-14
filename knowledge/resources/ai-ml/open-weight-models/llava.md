@@ -41,7 +41,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 1.2.0
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "llava-hf publishes LLaVA-1.5 checkpoints on Hugging Face, and the LLaVA project publishes its code on GitHub.", "source_url": "https://huggingface.co/llava-hf/llava-1.5-7b-hf", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The vLLM multimodal example serves llava-1.5-7b-hf with max_model_len=4096.", "source_url": "https://docs.vllm.ai/en/stable/examples/generate/multimodal/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:llava: versions.latest_stable (source: https://github.com/haotian-liu/LLaVA/releases/tag/v1.2.0).'
+    source_url: https://github.com/haotian-liu/LLaVA/releases/tag/v1.2.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Context window 4096 is the conservative LLaVA-1.5 length (Vicuna-v1.5 backbone); confirm per checkpoint before relying on it."
   - "max_output_tokens is recorded as 1024, a conservative generation budget after image tokens, not a reported architecture cap; verify per checkpoint."

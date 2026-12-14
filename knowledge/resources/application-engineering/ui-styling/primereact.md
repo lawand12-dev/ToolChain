@@ -11,7 +11,7 @@ subcategory: "ui-styling"
 tags: ["typescript", "javascript", "react", "frontend", "components"]
 maintainer: {name: "PrimeTek Informatics", type: "company", url: "https://primereact.org"}
 external_ids: {npm_package: "primereact", purl: "pkg:npm/primereact", github_repo: "primefaces/primereact"}
-links: {official_site: "https://primereact.org", documentation: null, repository: "https://github.com/primefaces/primereact", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://primereact.org", documentation: "https://primereact.dev/", repository: "https://github.com/primefaces/primereact", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "unknown"
@@ -62,6 +62,12 @@ evidence:
   - {"id":"ev-004","claim":"GitHub latest release confirms primefaces/primereact license MIT (accessed 2026-12-12).","source_url":"https://github.com/primefaces/primereact/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Existing MIT-licensed PrimeReact releases remain MIT forever per official repository README, and repository resources show MIT license; version-specific terms should be checked for newer releases. (accessed 2026-12-12).", "source_url": "https://github.com/primefaces/primereact", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-006", "claim": "Tracked majors (11) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/primereact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:primereact: links.documentation (source: https://registry.npmjs.org/primereact).'
+    source_url: https://registry.npmjs.org/primereact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence terms applicable to a given PrimeReact major, theme, or commercial add-on were not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check official PrimeReact releases."

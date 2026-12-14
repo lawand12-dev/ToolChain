@@ -18,7 +18,7 @@ links:
   documentation: "https://cloud.google.com/pubsub/docs"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Google describes Cloud Pub/Sub as a managed messaging service for scalable event ingestion and delivery.", source_url: "https://cloud.google.com/pubsub", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Pub/Sub documentation covers topics, subscriptions, ordering keys, dead-letter policies, and client libraries.", source_url: "https://cloud.google.com/pubsub/docs", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:pubsub: license.spdx (source: https://cloud.google.com/pubsub).'
+    source_url: https://cloud.google.com/pubsub
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Pub/Sub pricing tiers, quotas, and regional availability were not verified in this record."

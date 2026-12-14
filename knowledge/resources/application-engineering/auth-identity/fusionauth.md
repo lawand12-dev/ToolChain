@@ -12,7 +12,7 @@ tags: ["self-hosted", "managed-saas", "auth", "api-first", "security"]
 maintainer: {name: "FusionAuth", type: "company", url: "https://fusionauth.io"}
 links: {official_site: "https://fusionauth.io", documentation: "https://fusionauth.io/docs/", repository: null, changelog: null, pricing: "https://fusionauth.io/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:

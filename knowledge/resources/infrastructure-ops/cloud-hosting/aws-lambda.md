@@ -13,7 +13,7 @@ maintainer: {name: "Amazon Web Services", type: "company", url: "https://aws.ama
 external_ids: {}
 links: {official_site: "https://aws.amazon.com/lambda/", documentation: "https://docs.aws.amazon.com/lambda/latest/dg/", repository: null, changelog: null, pricing: "https://aws.amazon.com/lambda/pricing/", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Lambda developer guide covers functions, triggers, execution roles, concurrency, layers and runtime behaviour.", source_url: "https://docs.aws.amazon.com/lambda/latest/dg/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official AWS Lambda product page describes running code without provisioning or managing servers in response to events.", source_url: "https://aws.amazon.com/lambda/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:aws-lambda: license.spdx (source: https://aws.amazon.com/lambda/pricing/).'
+    source_url: https://aws.amazon.com/lambda/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable release is not pinned for this rolling AWS service (null); runtimes are pinned per function instead."
   - "Exact per-request and per-GB-second prices by Region and architecture were not pinned; confirm them on the live pricing page."

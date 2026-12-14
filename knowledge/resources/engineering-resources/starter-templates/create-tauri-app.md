@@ -39,7 +39,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 4.8.1
   tracked_majors: []
 fit:
   use_when:
@@ -62,6 +62,12 @@ evidence:
   - {id: "ev-002", claim: "Official Tauri documentation describes creating a project with create-tauri-app and choosing a frontend stack.", source_url: "https://v2.tauri.app/start/create-project/", source_tier: "tier1_official_primary", version_scope: "Tauri v2 docs", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms tauri-apps/create-tauri-app license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/tauri-apps/create-tauri-app/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository shows Apache-2.0 and MIT licenses found (MIT or MIT/Apache 2.0 where applicable), per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/tauri-apps/create-tauri-app", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:create-tauri-app: versions.latest_stable (source: https://github.com/tauri-apps/create-tauri-app/releases/tag/create-tauri-app-v4.8.1).'
+    source_url: https://github.com/tauri-apps/create-tauri-app/releases/tag/create-tauri-app-v4.8.1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence expression for the generator and generated templates was not pinned for this record on 2026-12-11; confirm in the repository LICENSE files."
   - "Latest stable release number and template option list were not pinned for this record; check the generator help for your version."

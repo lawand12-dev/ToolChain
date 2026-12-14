@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Factor continues to release new versions; the ecosystem remains a focused community project."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "unversioned", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "unversioned", "latest_stable": "0.102", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build tools or prototypes in a concatenative, stack-based style and value an interactive listener with instant feedback."
@@ -45,6 +45,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The factor/factor repository LICENSE states Factor is distributed under the BSD license.", "source_url": "https://github.com/factor/factor", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Factor website describes Factor as a concatenative, stack-based programming language with interactive development.", "source_url": "https://factorcode.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:factor: versions.latest_stable (source: https://github.com/factor/factor/releases/tag/0.102).'
+    source_url: https://github.com/factor/factor/releases/tag/0.102
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable Factor release number was not recorded; check factorcode.org before pinning a download."
   - "Which C libraries your program needs through the FFI was not recorded."

@@ -21,7 +21,7 @@ links:
   pricing: "https://www.runpod.io/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "RunPod documentation describes creating GPU pods and connecting to them.", "source_url": "https://docs.runpod.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "RunPod presents its on-demand GPU cloud offerings on its official site.", "source_url": "https://www.runpod.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:runpod: license.spdx (source: https://www.runpod.io/pricing).'
+    source_url: https://www.runpod.io/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "GPU types, host quality, regions, and prices vary by pod tier and availability; verify at adoption."
   - "Latest stable version is not asserted here; hosted cloud is unversioned, pin pod/image shape at adoption time."

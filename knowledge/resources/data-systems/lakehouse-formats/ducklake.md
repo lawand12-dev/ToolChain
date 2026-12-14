@@ -18,7 +18,7 @@ links:
   documentation: "https://ducklake.select/docs/stable/"
   repository: null
 license:
-  spdx: null
+  spdx: MIT
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: '1.1'
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,12 @@ evidence:
   - {id: ev-001, claim: "DuckLake official site publishes the DuckLake specification and documentation for the SQL-powered lakehouse format.", source_url: "https://ducklake.select/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official DuckLake documentation describes specification version 1.0, catalog tables, file pruning, and time travel.", source_url: "https://ducklake.select/docs/stable/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official FAQ states the DuckLake specification and ducklake DuckDB extension are released under the MIT license, per official site page. (accessed 2026-12-12).", "source_url": "https://ducklake.select/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ducklake: license.spdx (source: https://ducklake.select/).'
+    source_url: https://ducklake.select/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable format version beyond the published specification was not verified; versions.latest_stable is intentionally null."
   - "License terms for DuckLake specification artifacts and extension implementations were not verified in this record."

@@ -12,7 +12,7 @@ tags: ["managed-saas", "api-first", "messaging", "email"]
 maintainer: {name: "Sinch", type: "company", url: "https://sinch.com"}
 links: {official_site: "https://sinch.com", documentation: "https://developers.sinch.com/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -55,6 +55,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sinch presents cloud communications APIs at sinch.com; exact proprietary service terms and rates were not pinned here.", source_url: "https://sinch.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sinch developer documentation covers messaging, voice, and verification APIs for applications.", source_url: "https://developers.sinch.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:sinch: license.spdx (source: https://sinch.com).'
+    source_url: https://sinch.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact Sinch channel pricing and free allowances were not pinned in this revision."
   - "Exact API authentication scopes per Sinch product were not pinned here."

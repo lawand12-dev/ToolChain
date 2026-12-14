@@ -21,7 +21,7 @@ links:
   pricing: "https://sparkles.dev/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -147,6 +147,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: registry draft applied to tech:sparkles: license.spdx (source: https://sparkles.dev/pricing).'
+    source_url: https://sparkles.dev/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact credit consumption per model/agent runtime beyond the $0.10-per-credit definition was not pinned here; check official pricing before budgeting team usage."
   - "Hosted service license identifier recorded as unknown per record policy."

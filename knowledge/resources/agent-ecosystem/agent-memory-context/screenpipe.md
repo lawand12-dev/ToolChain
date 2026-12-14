@@ -23,7 +23,7 @@ links:
   pricing: "https://screenpipe.com/onboarding"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-004"]
 pricing:
@@ -145,6 +145,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:screenpipe: license.spdx (source: https://raw.githubusercontent.com/screenpipe/screenpipe/HEAD/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/screenpipe/screenpipe/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Whether the homepage SOC 2 Type 2 / HIPAA / GDPR / CCPA trust links map to audited reports was not inspected for this record."
   - "Exact CPU/battery/storage footprint and per-OS permission requirements were not pinned here; see docs before fleet rollout."

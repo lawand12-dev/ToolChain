@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -93,6 +93,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "13.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:bamboo: license.spdx (source: https://www.atlassian.com/software/bamboo).'
+    source_url: https://www.atlassian.com/software/bamboo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Current Bamboo release numbers, Server versus Data Center lifecycle dates, and licence prices are not pinned here; check Atlassian lifecycle pages."
 spec:

@@ -12,7 +12,7 @@ tags: ["managed-saas", "messaging", "api-first", "distributed-systems"]
 maintainer: {name: "PubNub", type: "company", url: "https://www.pubnub.com"}
 links: {official_site: "https://www.pubnub.com", documentation: "https://www.pubnub.com/docs", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -55,6 +55,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "PubNub presents PubNub on pubnub.com as its managed realtime messaging and chat platform.", source_url: "https://www.pubnub.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PubNub documentation covers publish/subscribe, presence, history, access management, functions, and client SDKs.", source_url: "https://www.pubnub.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:pubnub: license.spdx (source: https://www.pubnub.com).'
+    source_url: https://www.pubnub.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "PubNub pricing, message limits, and region coverage were not verified in this revision."

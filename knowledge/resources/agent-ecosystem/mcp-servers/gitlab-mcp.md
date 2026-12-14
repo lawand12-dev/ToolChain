@@ -26,7 +26,7 @@ links:
   changelog: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids:
   - ev-001

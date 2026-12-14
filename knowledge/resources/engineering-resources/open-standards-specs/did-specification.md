@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/w3c/did-core"
   changelog: null
 license:
-  spdx: null
+  spdx: LicenseRef-W3C-Software-and-Document-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -63,6 +63,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:did-specification: license.spdx (source: https://raw.githubusercontent.com/w3c/did-core/HEAD/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/w3c/did-core/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow W3C document terms for reproduction/permissive document licence."
   - "Concrete DID methods are separate specifications evolving outside this core document; record the exact method specification and version your implementation targets."

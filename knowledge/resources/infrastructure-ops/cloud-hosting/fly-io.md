@@ -42,7 +42,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 0.5.33
   lts: null
   tracked_majors: []
 fit:
@@ -88,6 +88,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:fly-io: versions.latest_stable (source: https://github.com/superfly/flyctl/releases/tag/v0.5.33).'
+    source_url: https://github.com/superfly/flyctl/releases/tag/v0.5.33
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current pricing, included allowances, and region list change over time; check official Fly.io pricing and region docs before budgeting."
   - "Latest flyctl release number is not pinned in this partially verified entry."

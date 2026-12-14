@@ -42,7 +42,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 1.72.1
   lts: null
   tracked_majors: []
 fit:
@@ -95,6 +95,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hetzner: versions.latest_stable (source: https://github.com/hetznercloud/cli/releases/tag/v1.72.1).'
+    source_url: https://github.com/hetznercloud/cli/releases/tag/v1.72.1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current prices, server types, and location list change over time; check official Hetzner pricing and docs before budgeting."
   - "Latest hcloud CLI release number is not pinned in this partially verified entry."

@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 0.3.0
   lts: null
   tracked_majors: []
 fit:
@@ -148,6 +148,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: registry draft applied to tech:tracer: versions.latest_stable (source: https://github.com/adrida/tracer/releases/tag/v0.3.0).'
+    source_url: https://github.com/adrida/tracer/releases/tag/v0.3.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Hosted pricing/access terms for app.tracerml.ai models were not pinned here; the fetched pricing-capability page is a research paper, not a price list, so no tiers are recorded."
   - "License terms for individual open-weight model artifacts (e.g. PIIX-560m on Hugging Face) were not pinned here; the MIT finding covers the adrida/tracer repository."

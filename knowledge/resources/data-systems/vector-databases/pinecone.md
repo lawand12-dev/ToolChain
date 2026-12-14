@@ -17,7 +17,7 @@ links:
   documentation: "https://docs.pinecone.io"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -63,6 +63,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Pinecone describes its product as a managed vector database for building vector search applications.", source_url: "https://www.pinecone.io", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Pinecone documentation covers indexes, namespaces, upserts, and similarity queries.", source_url: "https://docs.pinecone.io", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:pinecone: license.spdx (source: https://www.pinecone.io).'
+    source_url: https://www.pinecone.io
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Pinecone pricing tiers, region availability, and index limits were not verified in this record."

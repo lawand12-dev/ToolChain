@@ -21,7 +21,7 @@ links:
   pricing: "https://relvy.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -92,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:relvy: license.spdx (source: https://www.relvy.ai/pricing).'
+    source_url: https://www.relvy.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Pricing could not be verified from the JS-rendered pricing page on 2026-12-12; no tiers are pinned here."
   - "Exact integrations, authentication methods and docs URL were not pinned here; the YC launch text describes connecting to existing observability tools and Slack/on-call channels."

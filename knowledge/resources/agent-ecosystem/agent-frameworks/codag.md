@@ -21,7 +21,7 @@ links:
   pricing: "https://codag.ai/pricing.html"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -134,6 +134,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:codag: license.spdx (source: https://codag.ai/pricing.html).'
+    source_url: https://codag.ai/pricing.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact install package name/channels and the open-source components linked from codag.ai/open-source.html were not pinned here."
 spec:

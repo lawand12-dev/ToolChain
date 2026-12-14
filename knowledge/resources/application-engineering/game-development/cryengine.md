@@ -12,7 +12,7 @@ tags: ["desktop", "cross-platform", "source-available", "components"]
 maintainer: {name: "Crytek", type: "company", url: "https://www.cryengine.com"}
 links: {official_site: "https://www.cryengine.com", documentation: "https://docs.cryengine.com/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -32,7 +32,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: '5.6'
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,12 @@ evidence:
   - {id: "ev-001", claim: "CRYENGINE is presented by Crytek at cryengine.com as its source-available 3D engine under the CRYENGINE license agreement, so no SPDX identifier is claimed in this record.", source_url: "https://www.cryengine.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CRYENGINE documentation covers installation, Sandbox, entities/components, rendering, physics, animation, and building games.", source_url: "https://docs.cryengine.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Use CRYENGINE for free; 5% royalty applies when you ship a project, with first $5K annual revenue per project royalty-free, per official Crytek homepage. (accessed 2026-12-12).", "source_url": "https://www.cryengine.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cryengine: license.spdx (source: https://www.cryengine.com).'
+    source_url: https://www.cryengine.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable engine release was not verified in this revision; check official CRYENGINE releases."
   - "Current CRYENGINE licensing/revenue terms and platform support horizon were not pinned beyond maintenance status."

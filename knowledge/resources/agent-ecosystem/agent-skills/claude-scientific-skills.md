@@ -54,7 +54,7 @@ verification:
   review_interval_days: 90
 versions:
   scheme: unversioned
-  latest_stable: null
+  latest_stable: 2.72.0
   lts: null
   tracked_majors: []
 fit:

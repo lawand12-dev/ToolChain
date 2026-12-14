@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: GPL-2.0-or-later
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -108,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:strongswan: license.spdx (source: https://raw.githubusercontent.com/strongswan/strongswan/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/strongswan/strongswan/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact SPDX license expression and latest strongSwan release are not pinned here; check official source/licence files and release notes before redistribution or upgrades."
 spec:

@@ -12,7 +12,7 @@ tags: ["managed-saas", "api-first", "messaging", "email"]
 maintainer: {name: "Bird", type: "company", url: "https://www.bird.com"}
 links: {official_site: "https://www.bird.com", documentation: null, repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -55,6 +55,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bird at bird.com is the rebranded MessageBird cloud communications platform; exact proprietary terms and rates were not pinned here.", source_url: "https://www.bird.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Bird presents messaging, voice, and customer-engagement APIs for applications under the Bird brand.", source_url: "https://www.bird.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:bird: license.spdx (source: https://www.bird.com).'
+    source_url: https://www.bird.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact Bird channel pricing and allowances were not pinned in this revision."
   - "Exact current API endpoints under the Bird brand were not pinned here."

@@ -11,7 +11,7 @@ subcategory: "state-data-fetching"
 tags: ["typescript", "javascript", "state-management", "frontend", "open-source", "typed"]
 maintainer: {name: "Overmind contributors", type: "community", url: "https://overmindjs.org"}
 external_ids: {npm_package: "overmind", purl: "pkg:npm/overmind", github_repo: "overmindjs/overmind"}
-links: {official_site: "https://overmindjs.org", documentation: null, repository: "https://github.com/overmindjs/overmind", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://overmindjs.org", documentation: "https://github.com/cerebral/overmind#readme", repository: "https://github.com/overmindjs/overmind", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"

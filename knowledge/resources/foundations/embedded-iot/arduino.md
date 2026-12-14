@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: null, status: unknown, evidence_ids: [ev-001]}
+license: {spdx: "GPL-3.0-only", status: unknown, evidence_ids: [ev-001]}
 pricing: {model: "open_source_free", summary: 'Licensing is mixed: the IDE is GPLv2, cores LGPL, and libraries vary.', status: unknown, evidence_ids: [ev-001]}
 platforms: [linux, macos, windows, cross-platform]
 languages: [C++]
@@ -44,6 +44,12 @@ evidence:
   - {id: ev-001, claim: 'The Arduino IDE 1.x repository license.txt covers the IDE under GPL terms, while Arduino cores carry LGPL terms — licensing is mixed across the platform.', source_url: 'https://github.com/arduino/Arduino/blob/master/license.txt', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Arduino documentation describes boards, cores, libraries, and the IDE/arduino-cli workflow for building and uploading sketches.', source_url: 'https://docs.arduino.cc/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
   - {"id": "ev-003", "claim": "Official pricing page states: Arduino IDE 2.0 is open source with source hosted on GitHub and a free browser IDE experience per official Arduino software page; boards/hardware are separate. (accessed 2026-12-12).", "source_url": "https://www.arduino.cc/en/software", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:arduino: license.spdx (source: https://www.arduino.cc/en/software/).'
+    source_url: https://www.arduino.cc/en/software/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - 'No single SPDX identifier was recorded: IDE, cores, and libraries carry different licences (GPL/LGPL/various).'
   - Which upstream repository is canonical varies by component (IDE, cores, cli), so the repository link is null.

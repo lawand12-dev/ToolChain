@@ -21,7 +21,7 @@ links:
   pricing: "https://ryvn.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -94,6 +94,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:ryvn: license.spdx (source: https://ryvn.ai/pricing).'
+    source_url: https://ryvn.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No public prices are listed on the pricing page (demo-gated Starter/Custom), so no pricing tiers are pinned here."
   - "Exact API/auth surface beyond the Ryvn CLI, Helm/Terraform and GitOps support named on the pricing page was not pinned here."

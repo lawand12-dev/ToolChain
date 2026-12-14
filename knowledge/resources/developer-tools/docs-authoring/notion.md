@@ -13,7 +13,7 @@ maintainer: {name: "Notion", type: "company", url: "https://www.notion.com/"}
 external_ids: {}
 links: {official_site: "https://www.notion.com/", documentation: "https://developers.notion.com/", repository: null, changelog: null, pricing: "https://www.notion.com/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:

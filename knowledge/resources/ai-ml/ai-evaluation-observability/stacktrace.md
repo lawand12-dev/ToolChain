@@ -21,7 +21,7 @@ links:
   pricing: "https://stacktrace.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -140,6 +140,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:stacktrace: license.spdx (source: https://stacktrace.ai/pricing).'
+    source_url: https://stacktrace.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Enterprise and Gateway dollar prices are custom and were not published on fetched pages."
   - "Proprietary service license terms were not pinned here."

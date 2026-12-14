@@ -21,7 +21,7 @@ links:
   pricing: "https://databuddy.cc/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -149,6 +149,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: registry draft applied to tech:databuddy: license.spdx (source: https://databuddy.cc/pricing).'
+    source_url: https://databuddy.cc/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Proprietary service license terms were not pinned here."
   - "Exact overage totals depend on plan band widths; use the official pricing calculator for a given volume."

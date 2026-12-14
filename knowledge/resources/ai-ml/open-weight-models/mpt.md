@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 0.22.0
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "MosaicML's MPT-30B model card describes an 8k-token context window and Apache-2.0 open-weight release.", "source_url": "https://huggingface.co/mosaicml/mpt-30b", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MosaicML LLM Foundry is the training codebase for MPT models, covering fine-tuning and deployment workflows.", "source_url": "https://github.com/mosaicml/llm-foundry", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:mpt: versions.latest_stable (source: https://github.com/mosaicml/llm-foundry/releases/tag/v0.22.0).'
+    source_url: https://github.com/mosaicml/llm-foundry/releases/tag/v0.22.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "max_output_tokens is set conservatively equal to the 8192-token context; base checkpoints have no separate documented API output cap."
   - "Base MPT context is recorded as 8192; longer-context variants (for example 8K-trained or extended checkpoints) differ per checkpoint and were not asserted here."

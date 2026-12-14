@@ -12,7 +12,7 @@ tags: ["managed-saas", "api-first", "messaging", "free-tier"]
 maintainer: {name: "Agora", type: "company", url: "https://www.agora.io"}
 links: {official_site: "https://www.agora.io", documentation: "https://docs.agora.io/en", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -55,6 +55,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Agora presents Agora on agora.io as its managed realtime voice, video, and messaging platform.", source_url: "https://www.agora.io", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Agora documentation covers RTC voice/video, RTM messaging, tokens, client SDKs, and cloud recording integrations.", source_url: "https://docs.agora.io/en", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:agora: license.spdx (source: https://www.agora.io).'
+    source_url: https://www.agora.io
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Agora pricing per minute, region coverage, and compliance certifications were not verified in this revision."

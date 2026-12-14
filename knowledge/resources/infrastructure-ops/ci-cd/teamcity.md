@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -93,6 +93,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "2026.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:teamcity: license.spdx (source: https://www.jetbrains.com/help/teamcity/licensing-policy.html).'
+    source_url: https://www.jetbrains.com/help/teamcity/licensing-policy.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current version numbers, agent licensing prices, and Cloud limits change over time; check official JetBrains pages before budgeting."
 spec:

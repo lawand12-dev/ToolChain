@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "OpenAI's developer site presents video generation with Sora, including a Sora starter app showcasing API integrations.", "source_url": "https://developers.openai.com/learn/videogen", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "OpenAI's Sora 2 prompting guide documents API parameters model, size, and seconds for sora-2 and sora-2-pro generations.", "source_url": "https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:sora: license.spdx (source: https://openai.com/sora).'
+    source_url: https://openai.com/sora
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Model names, resolutions, durations, rate limits, and pricing change across releases; pin model and parameters from current OpenAI docs at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

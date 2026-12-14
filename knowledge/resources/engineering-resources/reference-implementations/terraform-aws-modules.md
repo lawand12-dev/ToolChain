@@ -19,7 +19,7 @@ links:
   repository: null
   changelog: null
 license:
-  spdx: null
+  spdx: Apache-2.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -58,6 +58,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official terraform-aws-modules GitHub organisation publishes reusable Terraform AWS module repositories.", source_url: "https://github.com/terraform-aws-modules", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The terraform-aws-modules/terraform-aws-vpc repository is an organisation module example for AWS VPC provisioning.", source_url: "https://github.com/terraform-aws-modules/terraform-aws-vpc", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to resource:terraform-aws-modules: license.spdx (source: https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/master/LICENSE).'
+    source_url: https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/master/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence expression varies by module repository and was not pinned for this record on 2026-12-11; confirm per module before redistribution."
   - "Latest stable version differs per module and was not pinned for this record; pin a module version constraint in every root module."

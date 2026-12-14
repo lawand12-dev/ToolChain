@@ -19,7 +19,7 @@ links:
   documentation: "https://docs.binary.ninja/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -59,6 +59,12 @@ evidence:
   - {id: "ev-001", claim: "The official Binary Ninja site describes Vector35's binary analysis platform with disassembly, decompilation, and debugging tooling.", source_url: "https://binary.ninja/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Binary Ninja documentation covers its analysis APIs, scripting, and headless usage.", source_url: "https://docs.binary.ninja/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 6.0 confirmed via Official Binary Ninja homepage banner announces 'Binary Ninja 6.0!' as the current release; no patch number is published on the homepage/download entry points. (accessed 2026-12-12).", "source_url": "https://binary.ninja/", "source_tier": "tier1_official_primary", "version_scope": "6.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:binary-ninja: license.spdx (source: https://docs.binary.ninja/about/license/commercial.html).'
+    source_url: https://docs.binary.ninja/about/license/commercial.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary product; no public repository is linked here."

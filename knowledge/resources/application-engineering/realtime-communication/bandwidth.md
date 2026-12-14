@@ -12,7 +12,7 @@ tags: ["managed-saas", "api-first", "messaging"]
 maintainer: {name: "Bandwidth", type: "company", url: "https://www.bandwidth.com"}
 links: {official_site: "https://www.bandwidth.com", documentation: "https://dev.bandwidth.com/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -54,6 +54,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bandwidth presents Bandwidth at bandwidth.com as its cloud communications platform for voice, messaging, numbers, and emergency services.", source_url: "https://www.bandwidth.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Bandwidth developer documentation covers voice, messaging, numbers, emergency service, authentication, SDKs, and webhooks.", source_url: "https://dev.bandwidth.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:bandwidth: license.spdx (source: https://www.bandwidth.com).'
+    source_url: https://www.bandwidth.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Bandwidth pricing, number coverage, and compliance certifications were not verified here."

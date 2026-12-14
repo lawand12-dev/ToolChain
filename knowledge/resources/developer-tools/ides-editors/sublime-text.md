@@ -17,7 +17,7 @@ links:
   official_site: "https://www.sublimetext.com/"
   documentation: "https://www.sublimetext.com/docs/"
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -58,6 +58,12 @@ evidence:
   - {id: "ev-002", claim: "Official Sublime Text documentation covers settings, key bindings, packages, and the Python API for editor customisation.", source_url: "https://www.sublimetext.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version Build 4215 confirmed via Official Sublime Text download page: 'Sublime Text 4 is the current version... Version: Build 4215'. See caveats. (accessed 2026-12-12).", "source_url": "https://www.sublimetext.com/download", "source_tier": "tier1_official_primary", "version_scope": "Build 4215", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: May be downloaded and evaluated for free, but a licence must be purchased for continued use; personal licences are a one-off purchase with 3 years of updates, per official buy page. (accessed 2026-12-12).", "source_url": "https://www.sublimetext.com/buy", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:sublime-text: license.spdx (source: https://www.sublimetext.com/download).'
+    source_url: https://www.sublimetext.com/download
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11."
   - "Current personal-licence price and tier terms were not verified as a pinned record on 2026-12-11; check sublimetext.com before purchasing."

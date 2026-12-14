@@ -18,7 +18,7 @@ links:
   documentation: "https://docs.aws.amazon.com/neptune/latest/userguide/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "AWS describes Amazon Neptune as a managed graph database service for property graphs and RDF data.", source_url: "https://aws.amazon.com/neptune/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Neptune documentation covers Gremlin, Cypher, SPARQL, clusters, and Neptune Analytics.", source_url: "https://docs.aws.amazon.com/neptune/latest/userguide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:neptune: license.spdx (source: https://aws.amazon.com/neptune/).'
+    source_url: https://aws.amazon.com/neptune/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Neptune pricing tiers, instance limits, and regional availability were not verified in this record."

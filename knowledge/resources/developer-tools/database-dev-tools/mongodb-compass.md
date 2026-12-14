@@ -20,7 +20,7 @@ links:
   documentation: "https://www.mongodb.com/docs/compass/current/"
   repository: "https://github.com/mongodb-js/compass"
 license:
-  spdx: null
+  spdx: SSPL-1.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -70,6 +70,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:mongodb-compass: license.spdx (source: https://raw.githubusercontent.com/mongodb-js/compass/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/mongodb-js/compass/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check mongodb.com downloads before citing one."
   - "No single SPDX identifier is recorded here; Compass terms are set by MongoDB and should be checked before redistribution."

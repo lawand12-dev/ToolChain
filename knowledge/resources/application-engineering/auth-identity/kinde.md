@@ -12,7 +12,7 @@ tags: ["managed-saas", "auth", "api-first", "security", "javascript", "typescrip
 maintainer: {name: "Kinde", type: "company", url: "https://kinde.com"}
 links: {official_site: "https://kinde.com", documentation: "https://kinde.com/docs", repository: null, changelog: null, pricing: "https://kinde.com/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:

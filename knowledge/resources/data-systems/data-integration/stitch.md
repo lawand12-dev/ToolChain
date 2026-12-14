@@ -18,7 +18,7 @@ links:
   repository: null
   pricing: "https://www.stitchdata.com/pricing/"
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:

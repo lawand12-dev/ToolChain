@@ -11,7 +11,7 @@ subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "frontend", "state-management", "performance"]
 maintainer: {name: "Jorge Bucaran", type: "individual", url: "https://hyperapp.js.org"}
 external_ids: {npm_package: "hyperapp", purl: "pkg:npm/hyperapp", github_repo: "jorgebucaran/hyperapp"}
-links: {official_site: "https://hyperapp.js.org/", documentation: null, repository: "https://github.com/jorgebucaran/hyperapp", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://hyperapp.js.org/", documentation: "https://hyperapp.dev/", repository: "https://github.com/jorgebucaran/hyperapp", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"

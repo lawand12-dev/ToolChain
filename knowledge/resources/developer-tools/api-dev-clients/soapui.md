@@ -20,7 +20,7 @@ links:
   documentation: null
   repository: "https://github.com/SmartBear/soapui"
 license:
-  spdx: null
+  spdx: EUPL-1.1
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -69,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:soapui: license.spdx (source: https://raw.githubusercontent.com/SmartBear/soapui/HEAD/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/SmartBear/soapui/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check soapui.org before citing one."
   - "No single SPDX identifier is recorded here; check current SoapUI edition and licence terms before redistributing or standardising."

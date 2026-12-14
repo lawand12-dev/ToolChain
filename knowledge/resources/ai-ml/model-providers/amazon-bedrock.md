@@ -21,7 +21,7 @@ links:
   pricing: "https://aws.amazon.com/bedrock/pricing/"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ evidence:
   - {"id": "ev-001", "claim": "Amazon Bedrock is an AWS managed service for building generative AI applications with foundation models.", "source_url": "https://aws.amazon.com/bedrock/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Bedrock Converse API provides a consistent API across models that support messages, alongside InvokeModel operations.", "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Bedrock pricing is usage-based per model and documented on the official AWS pricing page.", "source_url": "https://aws.amazon.com/bedrock/pricing/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:amazon-bedrock: license.spdx (source: https://aws.amazon.com/bedrock/pricing/).'
+    source_url: https://aws.amazon.com/bedrock/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns: ["Which foundation models are available varies by AWS Region and account enablement; verify per Region at adoption.", "Guardrails, provisioned-throughput pricing, and per-model rates were not pinned in this entry."]
 spec:
   service_model: "saas_api"

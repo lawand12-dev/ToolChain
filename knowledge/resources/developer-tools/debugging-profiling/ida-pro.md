@@ -19,7 +19,7 @@ links:
   documentation: "https://docs.hex-rays.com/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: '9.5'
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Hex-Rays IDA Pro page describes IDA as a powerful disassembler, decompiler, and debugger across platforms and processor families.", source_url: "https://hex-rays.com/ida-pro", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Hex-Rays documentation covers IDA's interactive analysis, Hex-Rays decompiler, and scripting interfaces.", source_url: "https://docs.hex-rays.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:ida-pro: license.spdx (source: https://hex-rays.com/ida-pro).'
+    source_url: https://hex-rays.com/ida-pro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary product; no public repository is linked here."

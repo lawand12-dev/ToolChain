@@ -21,7 +21,7 @@ links:
   pricing: "https://stableaudio.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Stability AI documentation describes a Stable Audio text-to-audio API endpoint for generating audio from prompts.", "source_url": "https://docs.stability.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Stable Audio site presents hosted music generation in full mixes, loops, and samples with credit plans.", "source_url": "https://stableaudio.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:stable-audio: license.spdx (source: https://stableaudio.com/pricing).'
+    source_url: https://stableaudio.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Model names, durations, credit costs, and sync versus async API paths change; pin the exact model and endpoint from current Stability AI docs at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

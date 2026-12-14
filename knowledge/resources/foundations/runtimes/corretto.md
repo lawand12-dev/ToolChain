@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
+license: {spdx: "GPL-2.0-only WITH Classpath-exception-2.0", status: "unknown", evidence_ids: ["ev-001"]}
 pricing: {model: "free", summary: "Amazon Corretto is provided at no cost as a production-ready OpenJDK distribution.", status: "verified", evidence_ids: ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Java"]
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-001", "claim": "Amazon Corretto pages describe Corretto as a no-cost, multi-platform, production-ready OpenJDK distribution.", "source_url": "https://aws.amazon.com/corretto/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The corretto/corretto-21 repository presents Amazon Corretto 21 build sources based on OpenJDK.", "source_url": "https://github.com/corretto/corretto-21", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 25.0.5.1.2 confirmed via Official corretto/corretto-25 GitHub latest release tag 25.0.5.1.2 — the newest JDK major line (the 21 LTS line is at 21.0.13.1.2 in corretto/corretto-21). (accessed 2026-12-12).", "source_url": "https://github.com/corretto/corretto-25/releases/tag/25.0.5.1.2", "source_tier": "tier1_official_primary", "version_scope": "25.0.5.1.2", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:corretto: license.spdx (source: https://aws.amazon.com/corretto/).'
+    source_url: https://aws.amazon.com/corretto/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX identifier was recorded: Corretto mixes OpenJDK GPLv2-with-Classpath-Exception code with its own build licences."
   - "The exact latest Corretto LTS Java version and minor were not recorded; check aws.amazon.com/corretto before pinning."

@@ -1,0 +1,150 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "PyPI (pypi.org)",
+  "generated_by": "scripts/draft-pypi-backfill.ts",
+  "summary": {
+    "observed_at": "2026-12-14",
+    "limit": 500,
+    "selected": 19,
+    "succeeded": 0,
+    "failed": 19,
+    "drafted": {
+      "versions_tracked_majors": 0,
+      "versions_latest_stable": 0,
+      "license_spdx": 0,
+      "maintainer": 0
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-14",
+      "limit": 500,
+      "selected": 19,
+      "succeeded": 0,
+      "failed": 19,
+      "drafted": {
+        "versions_tracked_majors": 0,
+        "versions_latest_stable": 0,
+        "license_spdx": 0,
+        "maintainer": 0
+      }
+    }
+  ],
+  "drafts": [],
+  "errors": [
+    {
+      "record_id": "tech:attrs",
+      "package_name": "attrs",
+      "source_url": "https://pypi.org/pypi/attrs/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:beautifulsoup4",
+      "package_name": "beautifulsoup4",
+      "source_url": "https://pypi.org/pypi/beautifulsoup4/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:databricks-sdk",
+      "package_name": "databricks-sdk",
+      "source_url": "https://pypi.org/pypi/databricks-sdk/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:docutils",
+      "package_name": "docutils",
+      "source_url": "https://pypi.org/pypi/docutils/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:espnet",
+      "package_name": "espnet",
+      "source_url": "https://pypi.org/pypi/espnet/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:granian",
+      "package_name": "granian",
+      "source_url": "https://pypi.org/pypi/granian/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:hypercorn",
+      "package_name": "Hypercorn",
+      "source_url": "https://pypi.org/pypi/Hypercorn/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:joserfc",
+      "package_name": "joserfc",
+      "source_url": "https://pypi.org/pypi/joserfc/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:mistune",
+      "package_name": "mistune",
+      "source_url": "https://pypi.org/pypi/mistune/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:mlc-llm",
+      "package_name": "mlc-llm",
+      "source_url": "https://pypi.org/pypi/mlc-llm/json",
+      "reason": "HTTP 404"
+    },
+    {
+      "record_id": "tech:mplfinance",
+      "package_name": "mplfinance",
+      "source_url": "https://pypi.org/pypi/mplfinance/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:numba",
+      "package_name": "numba",
+      "source_url": "https://pypi.org/pypi/numba/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:protobuf",
+      "package_name": "protobuf",
+      "source_url": "https://pypi.org/pypi/protobuf/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:py-key-value-aio",
+      "package_name": "py-key-value-aio",
+      "source_url": "https://pypi.org/pypi/py-key-value-aio/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:pyglet",
+      "package_name": "pyglet",
+      "source_url": "https://pypi.org/pypi/pyglet/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:pypdfium2",
+      "package_name": "pypdfium2",
+      "source_url": "https://pypi.org/pypi/pypdfium2/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:python-socketio",
+      "package_name": "python-socketio",
+      "source_url": "https://pypi.org/pypi/python-socketio/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:requests-file",
+      "package_name": "requests-file",
+      "source_url": "https://pypi.org/pypi/requests-file/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    },
+    {
+      "record_id": "tech:virtualenv",
+      "package_name": "virtualenv",
+      "source_url": "https://pypi.org/pypi/virtualenv/json",
+      "reason": "no draftable fields in PyPI document (all gaps underivable)"
+    }
+  ]
+}

@@ -62,8 +62,18 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:spdx-correct: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/jslicense).'
+    source_url: https://github.com/jslicense
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+maintainer:
+  name: jslicense
+  type: company
+  url: https://github.com/jslicense
 ---
 
 # spdx-correct

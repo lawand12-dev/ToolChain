@@ -25,7 +25,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: AGPL-3.0
   status: unknown
   evidence_ids:
   - ev-001

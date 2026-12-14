@@ -21,7 +21,7 @@ links:
   pricing: "https://nodus-compute.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -120,6 +120,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:nodus-compute: license.spdx (source: https://nodus-compute.ai/pricing).'
+    source_url: https://nodus-compute.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current GPU hourly prices load dynamically and were not pinned here."
   - "Proprietary platform license terms were not pinned here."

@@ -19,7 +19,7 @@ links:
   documentation: "https://www.charlesproxy.com/documentation/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -60,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "The official Charles Proxy site describes Charles as an HTTP proxy and web debugging tool for inspecting web and mobile traffic.", source_url: "https://www.charlesproxy.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Charles documentation covers SSL proxying, throttling, breakpoints, and request rewriting.", source_url: "https://www.charlesproxy.com/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.2.3 confirmed via Official Charles Proxy download page: 'Version 5.2.3 ... The latest version of Charles is 5.2.3'. (accessed 2026-12-12).", "source_url": "https://www.charlesproxy.com/download/", "source_tier": "tier1_official_primary", "version_scope": "5.2.3", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:charles: license.spdx (source: https://www.charlesproxy.com/buy/purchase-charles-licenses/).'
+    source_url: https://www.charlesproxy.com/buy/purchase-charles-licenses/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary product; no public repository is linked here."

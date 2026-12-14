@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: '2.6'
   lts: null
   tracked_majors:
     - major: '0'

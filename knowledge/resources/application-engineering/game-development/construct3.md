@@ -12,7 +12,7 @@ tags: ["editor", "frontend", "cross-platform", "mobile", "desktop"]
 maintainer: {name: "Scirra", type: "company", url: "https://www.construct.net"}
 links: {official_site: "https://www.construct.net/en", documentation: "https://www.construct.net/en/make-games/manuals/construct-3", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -57,6 +57,12 @@ evidence:
   - {id: "ev-001", claim: "Construct.net presents Construct 3 as Scirra's visual HTML5 game editor; it is a proprietary commercial product, so no SPDX identifier is claimed in this record.", source_url: "https://www.construct.net/en", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Construct 3 manuals cover layouts, event sheets, behaviors, debugging, publishing, and exporting games.", source_url: "https://www.construct.net/en/make-games/manuals/construct-3", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version r506.4 confirmed via Official Construct 3 stable releases page lists 'Stable r506.4' at the top, ahead of r506.3/r506.2/r506 and the r495 line. (accessed 2026-12-12).", "source_url": "https://www.construct.net/en/make-games/releases/stable", "source_tier": "tier1_official_primary", "version_scope": "r506.4", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:construct3: license.spdx (source: https://www.construct.net/en/make-games/buy-construct).'
+    source_url: https://www.construct.net/en/make-games/buy-construct
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable editor release was not verified in this revision; check official Construct releases."
   - "Construct 3 subscription pricing, tiers, and export rights per plan were not verified here."

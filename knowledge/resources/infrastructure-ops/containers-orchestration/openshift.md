@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -40,7 +40,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: '5'
   lts: null
   tracked_majors: []
 fit:
@@ -87,6 +87,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:openshift: license.spdx (source: https://www.openshift.com).'
+    source_url: https://www.openshift.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current OpenShift release, managed-service variants (ROSA/ARO etc.), regions, and subscription prices are not pinned here; check official Red Hat docs before committing."
 spec:

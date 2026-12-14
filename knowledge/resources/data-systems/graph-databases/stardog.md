@@ -18,7 +18,7 @@ links:
   documentation: "https://docs.stardog.com/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Stardog describes its enterprise knowledge graph platform for unifying and querying data.", source_url: "https://www.stardog.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Stardog documentation covers RDF storage, SPARQL, virtual graphs, and access control.", source_url: "https://docs.stardog.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:stardog: license.spdx (source: https://www.stardog.com/).'
+    source_url: https://www.stardog.com/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Stardog edition pricing, deployment limits, and support terms were not verified in this record."

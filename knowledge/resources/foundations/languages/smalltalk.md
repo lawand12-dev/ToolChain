@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Living implementations include Pharo and Squeak; no single governing body owns the language."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: unversioned, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: unversioned, latest_stable: "14.0.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You prototype GUIs, simulations, or live-programming tools where an inspectable object image and immediate feedback speed iteration."
@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-001", "claim": "Pharo Consortium states the licence of Pharo is MIT with some original parts under Apache, showing Smalltalk implementations carry differing licences.", "source_url": "https://consortium.pharo.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Pharo describes itself as a pure object-oriented Smalltalk-inspired language and environment, and its homepage gives a wget installer plus pharo eval example.", "source_url": "https://pharo.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/pharo-project/pharo/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:smalltalk: versions.latest_stable (source: https://github.com/pharo-project/pharo/releases/tag/v14.0.0).'
+    source_url: https://github.com/pharo-project/pharo/releases/tag/v14.0.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX identifier was recorded: licensing varies between Pharo (MIT/Apache parts) and GNU Smalltalk (GPL)."
   - "The exact latest stable Pharo release was not recorded; check pharo.org before pinning an image."

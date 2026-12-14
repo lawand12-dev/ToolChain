@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 3.4.0
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,12 @@ evidence:
   - {id: "ev-001", claim: "Ably describes its hosted realtime platform on the official Ably site under proprietary SaaS terms; no single SPDX licence expression applies to the hosted service.", source_url: "https://ably.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ably documentation covers channels, publish/subscribe, presence, history, authentication with tokens and capabilities, and client libraries.", source_url: "https://ably.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms ably/ably-js license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/ably/ably-js/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ably: versions.latest_stable (source: https://github.com/ably/ably-pubsub-js/releases/tag/3.4.0).'
+    source_url: https://github.com/ably/ably-pubsub-js/releases/tag/3.4.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current plan tiers, message/connection limits, and prices were not verified in this revision; check the official Ably pricing page."
   - "The ably-js client library licence does not describe the hosted Ably platform licence."

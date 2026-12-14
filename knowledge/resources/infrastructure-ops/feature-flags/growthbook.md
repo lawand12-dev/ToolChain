@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 5.2.1
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:growthbook: versions.latest_stable (source: https://github.com/growthbook/growthbook/releases/tag/v5.2.1).'
+    source_url: https://github.com/growthbook/growthbook/releases/tag/v5.2.1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current cloud plan limits/prices change over time; check official GrowthBook pricing before budgeting. Self-hosted version pinning should track growthbook/growthbook releases."
 spec:

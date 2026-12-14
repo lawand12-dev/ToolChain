@@ -21,7 +21,7 @@ links:
   pricing: "https://lambda.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Lambda documentation describes provisioning and connecting to cloud GPU instances.", "source_url": "https://docs.lambda.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Lambda presents its cloud GPUs and AI infrastructure offerings on its official site.", "source_url": "https://lambda.ai/cloud", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:lambda-labs: license.spdx (source: https://lambda.ai/pricing).'
+    source_url: https://lambda.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "GPU types, regions, quotas, and per-hour rates vary by instance class and change over time; verify at adoption."
   - "Latest stable version is not asserted here; hosted cloud is unversioned, pin instance type and image at adoption time."

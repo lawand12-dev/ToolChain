@@ -19,7 +19,7 @@ links:
   documentation: "https://learn.microsoft.com/en-us/visualstudio/ide/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -60,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "The official Visual Studio site describes Microsoft's IDE for Windows covering code editing, debugging, and development across .NET and other workloads.", source_url: "https://visualstudio.microsoft.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Microsoft Learn Visual Studio documentation covers the IDE, editors, debuggers, and workload tooling for Windows development.", source_url: "https://learn.microsoft.com/en-us/visualstudio/ide/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 18.13.0 confirmed via Official Visual Studio 2026 release notes (Microsoft Learn): 'the availability of the Visual Studio 2026 December update' — '18.13.0 Released on December 8, 2026', the newest entry on the page. (accessed 2026-12-12).", "source_url": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes", "source_tier": "tier1_official_primary", "version_scope": "18.13.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:visual-studio: license.spdx (source: https://visualstudio.microsoft.com/).'
+    source_url: https://visualstudio.microsoft.com/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No single SPDX identifier applies to proprietary Visual Studio editions; check current Community, Professional, and Enterprise terms before redistributing or standardising."

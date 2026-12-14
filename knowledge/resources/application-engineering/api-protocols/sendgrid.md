@@ -27,7 +27,7 @@ platforms: ["cloud", "linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript", "Python", "Go", "PHP", "Ruby", "Java", "C#"]
 software_status: {state: "active", replaced_by: null, note: "Cloud email API; official SDKs are client libraries for the hosted service, not a self-hostable mail server."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "unversioned", latest_stable: "8.1.6", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "Server applications sending transactional mail (verification codes, receipts, password resets, notifications) through a hosted REST API or SMTP relay.", evidence_ids: ["ev-002"]}
@@ -50,6 +50,12 @@ evidence:
   - {id: "ev-001", claim: "SendGrid official documentation describes the v3 REST API, SMTP sending, event webhooks, and official open-source SDKs including Node.js.", source_url: "https://www.twilio.com/docs/sendgrid/api-reference", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "SendGrid official site describes transactional and marketing email sending, templates, analytics, and deliverability tooling at scale.", source_url: "https://sendgrid.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @sendgrid/mail license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@sendgrid%2fmail","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:sendgrid: versions.latest_stable (source: https://github.com/sendgrid/sendgrid-nodejs/releases/tag/8.1.6).'
+    source_url: https://github.com/sendgrid/sendgrid-nodejs/releases/tag/8.1.6
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact free-tier daily quota, plan overage rates, and dedicated IP thresholds change with pricing; check the official pricing page."
   - "Regional data-residency options for mail content were not pinned in this revision."

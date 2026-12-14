@@ -11,7 +11,7 @@ subcategory: "ui-styling"
 tags: ["open-source", "css", "frontend", "components", "accessibility", "git"]
 maintainer: {name: "GitHub Primer team", type: "company", url: "https://primer.style"}
 external_ids: {npm_package: "@primer/css", purl: "pkg:npm/%40primer/css", github_repo: "primer/css"}
-links: {official_site: "https://primer.style", documentation: null, repository: "https://github.com/primer/css", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://primer.style", documentation: "https://primer.style/css", repository: "https://github.com/primer/css", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"

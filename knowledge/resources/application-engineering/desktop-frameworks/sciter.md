@@ -13,7 +13,7 @@ maintainer: {name: "Terra Informatica Software", type: "company", url: "https://
 external_ids: {github_repo: "c-smile/sciter-sdk"}
 links: {official_site: "https://sciter.com", documentation: null, repository: "https://github.com/c-smile/sciter-sdk", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sciter is offered under its own end-user license agreement in the c-smile/sciter-sdk repository, so no single SPDX identifier is claimed here.", source_url: "https://github.com/c-smile/sciter-sdk/blob/HEAD/license.htm", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sciter site presents Sciter as an embeddable HTML/CSS/scripting engine for desktop and mobile user interfaces.", source_url: "https://sciter.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:sciter: license.spdx (source: https://sciter.com/prices/).'
+    source_url: https://sciter.com/prices/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable SDK version was not verified in this revision; check the official Sciter downloads."
   - "Current commercial pricing and redistribution terms were not verified in this revision."

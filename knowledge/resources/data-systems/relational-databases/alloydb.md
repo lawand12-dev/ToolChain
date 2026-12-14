@@ -18,7 +18,7 @@ links:
   documentation: "https://cloud.google.com/alloydb/docs"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Google describes AlloyDB as a fully managed PostgreSQL-compatible database service for demanding workloads.", source_url: "https://cloud.google.com/alloydb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official AlloyDB documentation covers clusters, instances, high availability, and PostgreSQL compatibility.", source_url: "https://cloud.google.com/alloydb/docs", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:alloydb: license.spdx (source: https://cloud.google.com/alloydb).'
+    source_url: https://cloud.google.com/alloydb
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "AlloyDB pricing, instance limits, and regional availability were not verified in this record."

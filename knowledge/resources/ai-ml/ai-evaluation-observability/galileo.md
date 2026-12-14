@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Galileo AI presents its LLM application evaluation and observability platform on its official site.", "source_url": "https://www.galileo.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Galileo documentation covers logging traces and running evaluations with its SDK/API.", "source_url": "https://docs.galileo.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:galileo: license.spdx (source: https://www.galileo.ai).'
+    source_url: https://www.galileo.ai
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Evaluators, pricing, data-retention, and SDK APIs change over time; verify regions/compliance at adoption."
   - "Latest stable version is not asserted here; hosted SaaS is unversioned, pin SDK/API version at adoption time."

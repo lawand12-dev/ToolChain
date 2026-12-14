@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: "https://sonarcloud.io/pricing"
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "Proprietary", "status": "unknown", "evidence_ids": ["ev-001"]}
 pricing: {"model": "freemium", "summary": "Free for public open-source projects with paid plans for private code; exact limits are SonarSource's and not pinned here.", "status": "unknown", "evidence_ids": ["ev-001", "ev-002"], "tiers": [{name: "Free", price_usd_month: 0, summary: "$0: free tier for private projects up to 50k LOC (no card, no expiry); public OSI-licensed OSS repos free forever; SonarQube for IDE always free"}, {name: "Team", price_usd_month: 34, summary: "$34/month starting price, monthly invoiced (upfront max private LOC; $34 covers up to 100k LOC, higher increments cost more): under 50 developers, 35+ languages, EU/US region, 14-day trial"}, {name: "Enterprise", price_usd_month: null, summary: "Contact sales, tailored annual pricing: over 50 developers, whole platform incl. 45+ languages, SSO/SCIM, portfolios, OWASP/MISRA reporting, zero retention/BYOK with LLMs; no fixed price shown"}]}
 platforms: ["cloud"]
 software_status:

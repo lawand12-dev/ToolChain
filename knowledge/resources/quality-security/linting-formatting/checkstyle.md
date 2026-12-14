@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 14.5.0
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:checkstyle: versions.latest_stable (source: https://github.com/checkstyle/checkstyle/releases/tag/checkstyle-14.5.0).'
+    source_url: https://github.com/checkstyle/checkstyle/releases/tag/checkstyle-14.5.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Checkstyle version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "Whether google_checks or a custom config fits a codebase needs a per-project decision."

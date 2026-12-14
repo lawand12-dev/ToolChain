@@ -12,7 +12,7 @@ tags: ["managed-saas", "api-first", "payments", "fullstack"]
 maintainer: {name: "Shopify", type: "company", url: "https://www.shopify.com"}
 links: {official_site: "https://www.shopify.com", documentation: "https://shopify.dev/docs", repository: null, changelog: null, pricing: "https://www.shopify.com/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:

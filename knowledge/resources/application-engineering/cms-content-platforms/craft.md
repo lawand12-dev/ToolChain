@@ -13,7 +13,7 @@ maintainer: {name: "Craft CMS", type: "company", url: "https://craftcms.com"}
 external_ids: {github_repo: "craftcms/cms"}
 links: {official_site: "https://craftcms.com", documentation: "https://craftcms.com/docs", repository: "https://github.com/craftcms/cms", changelog: null, pricing: "https://craftcms.com/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -73,6 +73,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:craft: license.spdx (source: https://raw.githubusercontent.com/craftcms/cms/HEAD/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/craftcms/cms/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Craft CMS releases."
   - "Current Craft CMS licence pricing and edition boundaries were not verified in this revision."

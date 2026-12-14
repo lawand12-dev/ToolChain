@@ -19,7 +19,7 @@ links:
   repository: null
   pricing: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-002"]
 pricing:
@@ -59,6 +59,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Hashnode documentation describes Hashnode publications, posts, drafts, and API access for developer blogging.", source_url: "https://docs.hashnode.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Hashnode site presents Hashnode as a hosted blogging and publication platform for developers and engineering teams.", source_url: "https://hashnode.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:hashnode: license.spdx (source: https://hashnode.com).'
+    source_url: https://hashnode.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Current plan tiers, API plan gating, and pricing were not pinned for this record on 2026-12-11; check hashnode.com pricing and docs before citing limits."
   - "Hashnode API endpoint and authentication details change over time; verify the current GraphQL endpoint and token requirements in the official docs."

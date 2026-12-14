@@ -13,7 +13,7 @@ maintainer: {name: "Amazon Web Services", type: "company", url: "https://aws.ama
 external_ids: {}
 links: {official_site: "https://aws.amazon.com/ec2/", documentation: "https://docs.aws.amazon.com/ec2/latest/userguide/", repository: null, changelog: null, pricing: "https://aws.amazon.com/ec2/pricing/", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official EC2 user guide covers instance types, AMIs, block storage, networking, security groups and IAM roles for instances.", source_url: "https://docs.aws.amazon.com/ec2/latest/userguide/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Amazon EC2 product page describes secure, resizable compute capacity in the AWS Cloud with many instance types.", source_url: "https://aws.amazon.com/ec2/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:amazon-ec2: license.spdx (source: https://aws.amazon.com/ec2/pricing/).'
+    source_url: https://aws.amazon.com/ec2/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable release is not pinned for this rolling AWS service (null); instance generations and AMIs change without a service version."
   - "Exact per-instance hourly prices by type, Region and billing option were not pinned; confirm them on the live pricing page."

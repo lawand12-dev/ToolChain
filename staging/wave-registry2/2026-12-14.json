@@ -1,0 +1,209 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:cuda",
+      "observed_at": "2026-12-14",
+      "source_url": "https://developer.nvidia.com/cuda-toolkit",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "13.5",
+          "evidence_note": "Official CUDA Toolkit page features \"CUDA 13.5\" (\"CUDA 13.5 brings general availability to new platforms\"; \"Learn More About CUDA Toolkit 13.5\") next to Download Now, fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:db2",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.ibm.com/products/db2-database",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "12.1.6",
+          "evidence_note": "Official IBM Db2 page overview lead: \"Advancing enterprise AI and resilient operations with IBM Db2 12.1.6.\", fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:cryengine",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.cryengine.com",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5.6",
+          "evidence_note": "Official CRYENGINE homepage features \"New in 5.6\" / \"CRYENGINE 5.6 comes with significant improvements\" with CTA \"Access the latest version of the engine\", fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:deno-test",
+      "observed_at": "2026-12-14",
+      "source_url": "https://deno.com",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.9.9",
+          "evidence_note": "Official deno.com homepage install section: \"Install Deno 2.9.9\" (page also badges v2.9). The Deno test runner is built into the Deno runtime, so its version tracks the Deno release stated there; fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:ducklake",
+      "observed_at": "2026-12-14",
+      "source_url": "https://ducklake.select/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.1",
+          "evidence_note": "Official DuckLake homepage banner \"DuckLake 1.1 is out\"; FAQ: \"We published DuckLake 1.0 in April 2026... DuckLake 1.1, released in October 2026, is a minor release\", fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:extjs",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.sencha.com/products/extjs/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "8.1",
+          "evidence_note": "Official Sencha Ext JS page heroes \"Ext JS 8.1\"; FAQ: \"Ext JS 8.0 was released in April 2026, and Ext JS 8.1, a quality, security and performance release, followed in November 2026\", fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:ghc",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.haskell.org/ghc/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "9.14.2",
+          "evidence_note": "Official GHC homepage Latest News top item: \"GHC 9.14.2 Released! [download]\", fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:gtk",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.gtk.org",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "4.24.2",
+          "evidence_note": "Official GTK homepage downloads block: \"Latest stable 4.24.2\" (unstable 4.25.1 listed separately), fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:guile",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.gnu.org/software/guile/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.0.12",
+          "evidence_note": "Official GNU Guile page News top item: \"GNU Guile 3.0.12 released\" (December 1, 2026): \"We are pleased to announce the release of GNU Guile 3.0.12!\", fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:ida-pro",
+      "observed_at": "2026-12-14",
+      "source_url": "https://hex-rays.com/ida-pro",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "9.5",
+          "evidence_note": "Official IDA Pro page features \"IDA 9.5\" (\"IDA 9.5 is a purpose-built release for the agentic era\"; \"New in 9.5\" feature sections), fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:jvm",
+      "observed_at": "2026-12-14",
+      "source_url": "https://openjdk.org",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "27",
+          "evidence_note": "Official OpenJDK homepage: \"Download and install the latest open-source JDK\" and \"production-ready OpenJDK JDK 27 binaries ... are available at jdk.java.net/27\", fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:keil",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.keil.arm.com/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "6",
+          "evidence_note": "Official Arm Keil page heroes the current product as \"Arm Keil MDK v6\" (\"Keil MDK simplifies embedded software development...\") with download/licensing for that edition, fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:mercurial",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.mercurial-scm.org/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "7.2.6",
+          "evidence_note": "Official Mercurial homepage states \"Latest: 7.2.6\", fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:mssql",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.microsoft.com/en-us/sql-server",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2025",
+          "evidence_note": "Official Microsoft SQL Server page heroes \"Microsoft SQL Server 2025\" (\"Reinvent your business with SQL Server 2025\") as the current offering with edition downloads, fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:openshift",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.openshift.com",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5",
+          "evidence_note": "Official Red Hat OpenShift page: \"Red Hat OpenShift 5 is here\" ... \"available in the latest version. Explore Red Hat OpenShift 5\", fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:oracle",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.oracle.com/database/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "26ai",
+          "evidence_note": "Official Oracle Database page: \"Try Oracle AI Database - 26ai free\" and \"Build, test, and explore Oracle AI Database 26ai at no cost\" with 26ai documentation links, fetched 2026-12-14 via Context.dev web-scrape."
+        }
+      }
+    },
+    {
+      "record_id": "tech:socat",
+      "observed_at": "2026-12-14",
+      "source_url": "http://www.dest-unreach.org/socat/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.8.1.1",
+          "evidence_note": "Official socat page Recent Releases (fetched 2026-12-14 via Context.dev web-search highlights of the official URL; direct scrape returned HTTP 404 to the fetcher): top entry \"2026-02-12: Socat version 1.8.1.1 has been released.\""
+        }
+      }
+    }
+  ]
+}

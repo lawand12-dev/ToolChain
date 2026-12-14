@@ -21,7 +21,7 @@ links:
   pricing: "https://fireworks.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Fireworks AI documentation describes serverless inference, fine-tuning, and an OpenAI-compatible API for hosted models.", "source_url": "https://docs.fireworks.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Fireworks AI pricing page lists usage-based pricing for hosted inference and fine-tuning.", "source_url": "https://fireworks.ai/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:fireworks: license.spdx (source: https://fireworks.ai/pricing).'
+    source_url: https://fireworks.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Hosted model slugs, rate limits, and per-token prices change and were not pinned here."
   - "Each hosted model's licence applies separately from Fireworks' service terms."

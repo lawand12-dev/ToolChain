@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Perplexity API documentation describes Sonar models and a chat-completions API with search-grounded, cited answers.", "source_url": "https://docs.perplexity.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Perplexity's official site presents its API/Sonar offering for developers building search-grounded AI applications.", "source_url": "https://www.perplexity.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:perplexity: license.spdx (source: https://www.perplexity.ai/hub/pricing).'
+    source_url: https://www.perplexity.ai/hub/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact Sonar model slugs, per-token prices, and retention terms change and were not pinned here."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

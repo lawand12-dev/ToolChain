@@ -39,7 +39,7 @@ platforms: ["cloud", "linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript", "Python", "PHP", "Java", "Go", "Ruby"]
 software_status: {state: "active", replaced_by: null, note: "Cloud email API with inbound routing and validation primitives; the hosted sending infrastructure is not self-hostable."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "unversioned", latest_stable: "14.1.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "Applications needing programmatic transactional sending plus inbound email routing/parsing in the same hosted account.", evidence_ids: ["ev-002"]}
@@ -72,6 +72,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:mailgun: versions.latest_stable (source: https://github.com/mailgun/mailgun.js/releases/tag/v14.1.1).'
+    source_url: https://github.com/mailgun/mailgun.js/releases/tag/v14.1.1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact free/entry allowances, overage rates, and log-retention windows vary by plan; check the official pricing page."
   - "Dedicated IP minimum volume thresholds were not pinned in this revision."

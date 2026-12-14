@@ -12,7 +12,7 @@ tags: ["managed-saas", "api-first", "messaging", "free-tier"]
 maintainer: {name: "Vonage", type: "company", url: "https://www.vonage.com"}
 links: {official_site: "https://www.vonage.com", documentation: "https://developer.vonage.com/en/documentation", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -54,6 +54,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Vonage presents Vonage at vonage.com as its communications platform for voice, messaging, video, and related API products.", source_url: "https://www.vonage.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vonage developer documentation covers Voice, SMS, Messaging, Video, numbers, authentication, SDKs, and webhooks.", source_url: "https://developer.vonage.com/en/documentation", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:vonage: license.spdx (source: https://www.vonage.com/pricing/).'
+    source_url: https://www.vonage.com/pricing/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Vonage pricing per product, number availability, and compliance certifications were not verified here."

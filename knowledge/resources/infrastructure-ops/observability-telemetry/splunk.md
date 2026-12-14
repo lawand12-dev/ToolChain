@@ -21,7 +21,7 @@ links:
   pricing: "https://www.splunk.com/en_us/products/pricing.html"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -88,6 +88,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:splunk: license.spdx (source: https://www.splunk.com/en_us/products/pricing.html).'
+    source_url: https://www.splunk.com/en_us/products/pricing.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Splunk Platform, Security and ITSI prices are quote-based and were not pinned here; Observability Cloud edition prices are pinned in the summary only."
   - "Official help site returned HTTP 403 to the fetcher on 2026-12-12; documentation URL is taken from the official pricing-page footer."

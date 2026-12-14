@@ -18,7 +18,7 @@ links:
   documentation: "https://docs.oracle.com/en/database/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 26ai
   lts: null
   tracked_majors: []
 fit:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Oracle publishes Oracle Database as its enterprise relational database for transactional and analytical workloads.", source_url: https://www.oracle.com/database/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Oracle Database documentation covers SQL, PL/SQL, RAC, partitioning, and database administration.", source_url: https://docs.oracle.com/en/database/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:oracle: license.spdx (source: https://www.oracle.com/database/).'
+    source_url: https://www.oracle.com/database/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Oracle edition boundaries, processor and cloud licensing rules, and supported release versions were not verified in this record."

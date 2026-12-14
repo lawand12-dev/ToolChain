@@ -12,7 +12,7 @@ tags: ["managed-saas", "api-first", "messaging"]
 maintainer: {name: "SignalWire", type: "company", url: "https://signalwire.com"}
 links: {official_site: "https://signalwire.com", documentation: "https://developer.signalwire.com/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -56,6 +56,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "SignalWire presents cloud communications APIs at signalwire.com; exact proprietary service terms and rates were not pinned here.", source_url: "https://signalwire.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official SignalWire developer documentation covers voice, messaging, and video APIs for applications.", source_url: "https://developer.signalwire.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:signalwire: license.spdx (source: https://signalwire.com).'
+    source_url: https://signalwire.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact SignalWire pricing per product was not pinned in this revision."
   - "Exact API authentication scopes per SignalWire product were not pinned here."

@@ -12,7 +12,7 @@ tags: ["desktop", "frontend", "components"]
 maintainer: {name: "Microsoft", type: "company", url: "https://developer.microsoft.com/en-us/microsoft-edge/webview2"}
 links: {official_site: "https://developer.microsoft.com/en-us/microsoft-edge/webview2", documentation: "https://learn.microsoft.com/en-us/microsoft-edge/webview2/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -57,6 +57,12 @@ evidence:
   - {id: "ev-001", claim: "Microsoft distributes WebView2 under proprietary terms; no SPDX licence identifier is pinned for the runtime or SDK here.", source_url: "https://developer.microsoft.com/en-us/microsoft-edge/webview2", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Microsoft Learn documentation describes WebView2 for embedding HTML, CSS, and JavaScript in native Windows applications.", source_url: "https://learn.microsoft.com/en-us/microsoft-edge/webview2/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 158.0.4370.33 confirmed via Official WebView2 Runtime release notes (Microsoft Learn): 'Runtime 158.0.4370.33 (Nov. 21, 2026)' is the newest non-preview entry; the 159.0.4402.13 entry above it is labelled Preview Runtime. (accessed…", "source_url": "https://learn.microsoft.com/en-us/microsoft-edge/webview2/release-notes/runtime/", "source_tier": "tier1_official_primary", "version_scope": "158.0.4370.33", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:webview2: license.spdx (source: https://developer.microsoft.com/en-us/microsoft-edge/webview2).'
+    source_url: https://developer.microsoft.com/en-us/microsoft-edge/webview2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact WebView2 SDK and Evergreen runtime versions were not pinned here; check Microsoft Learn release notes."
   - "Exact proprietary WebView2 licence terms per distribution channel were not pinned in this revision."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Repository link omitted: openjdk/jdk is already the canonical repository of tech:java in this catalogue."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "27", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You run Java/Kotlin/Scala/Clojure bytecode and need portable JIT performance, mature GCs, and the Java ecosystem."
@@ -45,6 +45,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_s
 evidence:
   - {"id": "ev-001", "claim": "The OpenJDK JDK LICENSE is GPLv2 with the Classpath exception governing the HotSpot/OpenJDK source distribution.", "source_url": "https://raw.githubusercontent.com/openjdk/jdk/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Oracle's Java VM guide describes the Java Virtual Machine technology including the HotSpot VM's execution and compilation model.", "source_url": "https://docs.oracle.com/en/java/javase/21/vm/index.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:jvm: versions.latest_stable (source: https://openjdk.org).'
+    source_url: https://openjdk.org
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable JDK/HotSpot feature release was not recorded here; check openjdk.org before pinning a production JDK."
 spec:

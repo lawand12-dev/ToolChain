@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -63,6 +63,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "LM Studio provides installers to download the desktop app for running local models across supported platforms.", "source_url": "https://lmstudio.ai/download", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official LM Studio documentation covers discovering, loading, and serving local models with its built-in server.", "source_url": "https://lmstudio.ai/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:lm-studio: license.spdx (source: https://lmstudio.ai/pricing).'
+    source_url: https://lmstudio.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns: ["Pricing/licence terms for commercial or team use were not verified from the official site in this entry.", "No exact latest-stable version is asserted; the desktop app auto-updates outside package managers."]
 spec:
   interface: "gui"

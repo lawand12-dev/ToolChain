@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/w3c/vc-data-model"
   changelog: null
 license:
-  spdx: null
+  spdx: LicenseRef-W3C-Software-and-Document-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -63,6 +63,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:verifiable-credentials: license.spdx (source: https://raw.githubusercontent.com/w3c/vc-data-model/HEAD/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/w3c/vc-data-model/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow W3C document terms for reproduction."
   - "Securing mechanisms (for example Data Integrity proofs and JOSE/COSE enveloping proofs) are separate specifications; record which profiles and versions your implementation targets, including v1.1 interop needs."

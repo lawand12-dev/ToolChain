@@ -23,7 +23,7 @@ links:
   pricing: "https://superglue.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: FSL-1.1-ALv2
   status: "unknown"
   evidence_ids: ["ev-002"]
 pricing:
@@ -97,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:superglue: license.spdx (source: https://raw.githubusercontent.com/superglue-ai/superglue/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/superglue-ai/superglue/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "License: repo LICENSE text is FSL-1.1 (Functional Source License 1.1, Apache-2.0 future license) but its SPDX identifier is unverified, so spdx is recorded null/unknown."
   - "No public pricing tiers exist on the fetched pricing page; project prices are negotiated."

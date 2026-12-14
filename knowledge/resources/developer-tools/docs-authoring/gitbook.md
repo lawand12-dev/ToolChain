@@ -19,7 +19,7 @@ links:
   documentation: "https://docs.gitbook.com/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -59,6 +59,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official GitBook site describes GitBook as a documentation platform for publishing product and knowledge-base content.", source_url: "https://www.gitbook.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GitBook documentation covers spaces, publishing, Git sync, and site customisation.", source_url: "https://docs.gitbook.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:gitbook: license.spdx (source: https://www.gitbook.com/).'
+    source_url: https://www.gitbook.com/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary SaaS platform; no public repository is linked here for the current hosted product."

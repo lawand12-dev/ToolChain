@@ -13,7 +13,7 @@ maintainer: {name: "October CMS", type: "company", url: "https://octobercms.com"
 external_ids: {github_repo: "octobercms/october"}
 links: {official_site: "https://octobercms.com", documentation: "https://docs.octobercms.com/", repository: "https://github.com/octobercms/october", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:octobercms: license.spdx (source: https://raw.githubusercontent.com/octobercms/october/HEAD/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/octobercms/october/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official October CMS releases."
   - "Current license-key pricing and plan boundaries were not verified in this revision."

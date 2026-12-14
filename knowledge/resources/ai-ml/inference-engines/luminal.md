@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: '0.2'
   lts: null
   tracked_majors: []
 fit:
@@ -97,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:luminal: versions.latest_stable (source: https://github.com/luminal-ai/luminal/releases/tag/0.2).'
+    source_url: https://github.com/luminal-ai/luminal/releases/tag/0.2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Hosted service license terms beyond the open-source SDK were not pinned here; check luminal.com terms."
   - "Full live model catalogue and contract-specific rates change; only the published page rates above were recorded."

@@ -51,7 +51,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 1.6.11
   lts: null
   tracked_majors: []
 fit:
@@ -107,6 +107,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:executor: versions.latest_stable (source: https://github.com/UsefulSoftwareCo/executor/releases/tag/v1.6.11).'
+    source_url: https://github.com/UsefulSoftwareCo/executor/releases/tag/v1.6.11
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Hosted-cloud data residency and SOC 2 status were not pinned here beyond 'on request' on the pricing page."
 spec:

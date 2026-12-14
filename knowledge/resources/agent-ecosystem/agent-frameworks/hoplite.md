@@ -21,7 +21,7 @@ links:
   pricing: "https://hoplite.sh/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -134,6 +134,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:hoplite: license.spdx (source: https://hoplite.sh/pricing).'
+    source_url: https://hoplite.sh/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact Platform API auth scopes and sandbox networking controls were not pinned here; check official docs before connecting production repositories."
   - "Hosted service license identifier recorded as unknown per record policy."

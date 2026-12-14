@@ -19,7 +19,7 @@ links:
   documentation: "https://docs.readme.com/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -59,6 +59,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official ReadMe site describes a hosted documentation and API reference platform for developer-facing docs.", source_url: "https://readme.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ReadMe documentation covers documentation authoring, API references, and the rdme sync tooling.", source_url: "https://docs.readme.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:readme: license.spdx (source: https://readme.com/pricing).'
+    source_url: https://readme.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary SaaS platform; no public repository is linked here."

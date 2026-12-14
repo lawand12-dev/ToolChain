@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
+license: {spdx: "Proprietary", status: "unknown", evidence_ids: ["ev-001"]}
 pricing: {model: "paid", summary: "Commercial CNAPP subscription priced by monitored cloud accounts/resources; exact terms are Wiz's and not pinned here.", status: "unknown", evidence_ids: ["ev-001", "ev-002"]}
 platforms: ["cloud"]
 software_status:
@@ -56,6 +56,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Wiz is a commercial cloud-native application protection platform (CNAPP) offered as a SaaS subscription; no SPDX licence is pinned here.", source_url: "https://www.wiz.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Wiz site describes agentless CNAPP scanning across cloud, Kubernetes, code, containers, and workloads with risk-graph prioritisation of exploitable paths.", source_url: "https://www.wiz.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:wiz: license.spdx (source: https://www.wiz.io/).'
+    source_url: https://www.wiz.io/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current pricing, included asset counts, and plan-gated features were not pinned here; confirm with Wiz."
   - "Supported cloud/Kubernetes scope, connector permissions, and API/auth details per plan were not pinned here; verify before rollout."

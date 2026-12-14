@@ -11,7 +11,7 @@ subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "frontend", "components", "routing"]
 maintainer: {name: "Marionette contributors", type: "community", url: "https://marionettejs.org"}
 external_ids: {npm_package: "backbone.marionette", purl: "pkg:npm/backbone.marionette", github_repo: "marionettejs/backbone.marionette"}
-links: {official_site: "https://marionettejs.org", documentation: null, repository: "https://github.com/marionettejs/backbone.marionette", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://marionettejs.org", documentation: "https://marionettejs.com/", repository: "https://github.com/marionettejs/backbone.marionette", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"

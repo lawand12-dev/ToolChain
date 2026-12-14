@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Pika's developer site describes one Pika API key calling video, image, audio, music, and 3D models through REST media endpoints.", "source_url": "https://dev.pika.art/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Pika's official site/API docs page presents Pika as an idea-to-video platform with API documentation.", "source_url": "https://pika.art/docs/api", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:pika: license.spdx (source: https://pika.art).'
+    source_url: https://pika.art
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Model endpoints, fields, rate limits, and pricing change frequently; pin the exact endpoint and model from current dev.pika.art docs at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

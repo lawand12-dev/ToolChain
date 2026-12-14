@@ -14,7 +14,7 @@ maintainer: {name: "Highsoft", type: "company", url: "https://www.highcharts.com
 external_ids: {context7_id: "/highcharts/highcharts", github_repo: "highcharts/highcharts", npm_package: "highcharts", purl: "pkg:npm/highcharts"}
 links: {official_site: "https://www.highcharts.com", documentation: "https://www.highcharts.com/docs/", repository: "https://github.com/highcharts/highcharts", changelog: null, pricing: "https://www.highcharts.com/pricing/", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -54,6 +54,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:highcharts: license.spdx (source: https://shop.highcharts.com/license).'
+    source_url: https://shop.highcharts.com/license
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Current per-developer pricing tiers and OEM terms were not pinned; check the official pricing page."
   - "Rangeserver/export-server deployment terms were not pinned in this revision."

@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 0.9.6
   tracked_majors: []
 fit:
   use_when:
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to resource:arc-agi: versions.latest_stable (source: https://github.com/arcprize/ARC-AGI/releases/tag/v0.9.6).'
+    source_url: https://github.com/arcprize/ARC-AGI/releases/tag/v0.9.6
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence/access terms and current ARC-AGI version naming were not pinned for this record on 2026-12-11; confirm in the repository before redistributing tasks."
   - "Latest stable dataset revision was not pinned for this record; cite the ARC-AGI version, split, and attempt budget you scored."

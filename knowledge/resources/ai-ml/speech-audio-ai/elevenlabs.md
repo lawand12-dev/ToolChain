@@ -21,7 +21,7 @@ links:
   pricing: "https://elevenlabs.io/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -88,6 +88,12 @@ evidence:
   - {"id": "ev-001", "claim": "ElevenLabs documentation describes text-to-speech, voice cloning, and speech-to-text APIs for developers.", "source_url": "https://elevenlabs.io/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ElevenLabs' official site presents its AI voice platform and the hosted speech APIs.", "source_url": "https://elevenlabs.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official ElevenLabs pricing page lists Free, Starter, Creator, Pro, Scale, Business and Enterprise subscription plans with monthly prices and credit allowances (accessed 2026-12-12).", "source_url": "https://elevenlabs.io/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:elevenlabs: license.spdx (source: https://elevenlabs.io/pricing).'
+    source_url: https://elevenlabs.io/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Voice catalogue, quota multipliers, and per-character pricing change across tiers; verify current rates at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

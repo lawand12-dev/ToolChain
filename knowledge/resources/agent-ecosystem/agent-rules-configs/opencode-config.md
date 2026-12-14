@@ -22,7 +22,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: MIT
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:

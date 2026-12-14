@@ -12,7 +12,7 @@ tags: ["managed-saas", "auth", "api-first", "security"]
 maintainer: {name: "Descope", type: "company", url: "https://www.descope.com"}
 links: {official_site: "https://www.descope.com", documentation: "https://docs.descope.com/", repository: null, changelog: null, pricing: "https://www.descope.com/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:

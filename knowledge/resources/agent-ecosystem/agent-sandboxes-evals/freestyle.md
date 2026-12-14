@@ -22,7 +22,7 @@ links:
   pricing: https://freestyle.sh/pricing
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:

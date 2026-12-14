@@ -17,7 +17,7 @@ links:
   documentation: "https://upstash.com/docs/redis/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -100,6 +100,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:upstash: license.spdx (source: https://upstash.com).'
+    source_url: https://upstash.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Upstash pricing tiers, regional availability, and command limits were not verified in this record."

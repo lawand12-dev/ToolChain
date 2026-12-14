@@ -17,7 +17,7 @@ links:
   documentation: "https://www.algolia.com/doc/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -63,6 +63,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Algolia describes its platform as a hosted search and discovery service with search APIs and relevance tooling.", source_url: "https://www.algolia.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Algolia documentation covers indexing, search configuration, facets, and API clients.", source_url: "https://www.algolia.com/doc/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:algolia: license.spdx (source: https://www.algolia.com).'
+    source_url: https://www.algolia.com
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Algolia pricing tiers, usage limits, and regional options were not verified in this record."

@@ -21,7 +21,7 @@ links:
   pricing: "https://superlog.sh/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -101,6 +101,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:superlog: license.spdx (source: https://superlog.sh/pricing).'
+    source_url: https://superlog.sh/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact ingest/API auth methods and fingerprinting SLAs were not pinned here; check official docs before wiring production telemetry."
   - "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."

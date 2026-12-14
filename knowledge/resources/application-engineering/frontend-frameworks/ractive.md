@@ -11,7 +11,7 @@ subcategory: "frontend-frameworks"
 tags: ["javascript", "frontend", "components", "open-source", "state-management"]
 maintainer: {name: "Ractive contributors", type: "community", url: "https://ractivejs.org"}
 external_ids: {npm_package: "ractive", purl: "pkg:npm/ractive", github_repo: "ractivejs/ractive"}
-links: {official_site: "https://ractivejs.org", documentation: null, repository: "https://github.com/ractivejs/ractive", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://ractivejs.org", documentation: "https://ractive.js.org/", repository: "https://github.com/ractivejs/ractive", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"

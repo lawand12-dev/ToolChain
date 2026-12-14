@@ -1,0 +1,430 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "GitHub LICENSE files + Context.dev official-site research",
+  "drafts": [
+    {
+      "record_id": "resource:clickbench",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/ClickHouse/ClickBench/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "CC-BY-NC-SA-4.0",
+          "evidence_note": "LICENSE at HEAD titled 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License' for ClickHouse/ClickBench."
+        }
+      }
+    },
+    {
+      "record_id": "resource:did-specification",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/w3c/did-core/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-W3C-Software-and-Document-License",
+          "evidence_note": "LICENSE.md at HEAD: 'All documents in this Repository are licensed by contributors under the W3C Software and Document License' (w3c/did-core); no SPDX-listed identifier, LicenseRef per catalog convention."
+        }
+      }
+    },
+    {
+      "record_id": "resource:javascript-info",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/javascript-tutorial/en.javascript.info/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "CC-BY-NC-4.0",
+          "evidence_note": "LICENSE.md at HEAD: 'The license is based on CC-BY-NC' linking https://creativecommons.org/licenses/by-nc/4.0/legalcode, with Attribution and NonCommercial terms."
+        }
+      }
+    },
+    {
+      "record_id": "resource:owasp-top-10",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/OWASP/Top10/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "CC-BY-SA-4.0",
+          "evidence_note": "LICENSE at HEAD titled 'Creative Commons Attribution-ShareAlike 4.0 International Public License' for OWASP/Top10."
+        }
+      }
+    },
+    {
+      "record_id": "resource:verifiable-credentials",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/w3c/vc-data-model/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-W3C-Software-and-Document-License",
+          "evidence_note": "LICENSE.md at HEAD: 'All documents in this Repository are licensed by contributors under the W3C Software and Document License' (w3c/vc-data-model); LicenseRef per catalog convention."
+        }
+      }
+    },
+    {
+      "record_id": "resource:webauthn-specification",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/w3c/webauthn/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-W3C-Document-License",
+          "evidence_note": "LICENSE.md at HEAD: 'All documents in this Repository are licensed by contributors under the W3C Document License' (w3c/webauthn); LicenseRef per catalog convention."
+        }
+      }
+    },
+    {
+      "record_id": "skill:awesome-claude-code",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/hesreallyhim/awesome-claude-code/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "CC-BY-NC-ND-4.0",
+          "evidence_note": "LICENSE at HEAD: 'Awesome Claude Code is licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International' with CC BY-NC-ND 4.0 link."
+        }
+      }
+    },
+    {
+      "record_id": "tech:airbyte",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/airbytehq/airbyte/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Elastic-2.0",
+          "evidence_note": "LICENSE at HEAD begins 'Elastic License 2.0 (ELv2)' for airbytehq/airbyte."
+        }
+      }
+    },
+    {
+      "record_id": "tech:autogpt",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "MIT AND PolyForm-Shield-1.0.0",
+          "evidence_note": "LICENSE at HEAD: everything inside autogpt_platform folder under Polyform Shield License, everything outside under MIT License (Significant-Gravitas/AutoGPT); folder-split licenses combined with AND."
+        }
+      }
+    },
+    {
+      "record_id": "tech:cockroachdb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/cockroachdb/cockroach/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "LICENSE at HEAD is the custom 'CockroachDB Software License': licensed use requires a License Key except Limited Non-Production Use, telemetry mandatory, 'grants You no other licenses or rights' (cockroachdb/cockroach)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:codellama",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/facebookresearch/llama/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-Llama-2-Community",
+          "evidence_note": "codellama LICENSE at HEAD states 'Please refer to license: https://github.com/facebookresearch/llama/blob/main/LICENSE'; that fetched LICENSE is titled 'LLAMA 2 COMMUNITY LICENSE AGREEMENT' (Llama 2, July 18 2023); LicenseRef per catalog Llama convention."
+        }
+      }
+    },
+    {
+      "record_id": "tech:codeql",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/github/codeql-cli-binaries/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "LICENSE.md at HEAD is 'GitHub CodeQL Terms and Conditions': software licensed per user only for enumerated uses, 'The Software is licensed, not sold. GitHub reserves all rights not expressly granted' (github/codeql-cli-binaries)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:craft",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/craftcms/cms/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "LICENSE.md at HEAD (Pixel & Tonic): each licensed copy in no more than one production environment, licensing features shall not be altered, 'Pay up' payment owed (craftcms/cms)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:highcharts",
+      "observed_at": "2026-12-14",
+      "source_url": "https://shop.highcharts.com/license",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "Context.dev web-scrape of official license page (redirected to shop.highcharts.com/license): Highcharts Standard License Agreement sets terms for purchases of Licenses, 'Software is licensed, not sold. Highsoft reserves all rights not expressly granted', unless non-commercial separate terms."
+        }
+      }
+    },
+    {
+      "record_id": "tech:kirby",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/getkirby/kirby/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "LICENSE.md at HEAD 'Kirby License Agreement': 'While Kirby source code is publicly available, Kirby is not free. To use Kirby in production, you need to purchase a license' (getkirby/kirby)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:mediatr",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/LuckyPennySoftware/MediatR/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "RPL-1.5",
+          "evidence_note": "LICENSE.md at HEAD: license to Lucky Penny Software source code/binaries 'is governed by the Reciprocal Public License 1.5 (RPL1.5)' (LuckyPennySoftware/MediatR)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:mongodb-compass",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/mongodb-js/compass/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "SSPL-1.0",
+          "evidence_note": "LICENSE at HEAD titled 'Server Side Public License VERSION 1, OCTOBER 16, 2018' (mongodb-js/compass)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:octobercms",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/octobercms/october/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "LICENSE.md at HEAD is October CMS EULA: user responsible 'for paying the full License Fee prior to installing', License Key per project, licensors 'retain all rights... in the ... proprietary materials' (octobercms/october)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:redis-insight",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/redis/RedisInsight/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "SSPL-1.0",
+          "evidence_note": "LICENSE at HEAD titled 'Server Side Public License VERSION 1, OCTOBER 16, 2018' (redis/RedisInsight)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:screenpipe",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/screenpipe/screenpipe/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "LICENSE.md at HEAD titled 'Screenpipe Commercial License': all rights reserved, free only for personal/non-commercial, non-profit/educational/research or 7-day evaluation (screenpipe/screenpipe)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:sciter",
+      "observed_at": "2026-12-14",
+      "source_url": "https://sciter.com/prices/",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "No LICENSE/LICENSE.md at HEAD for c-smile/sciter-sdk; Context.dev web-scrape of official Licensing & Prices page (linked from sciter.com): free tier is binary form as published, Indie $310 lifetime license for source access/static linking, Indie+ $620, i.e. paid commercial SDK licenses."
+        }
+      }
+    },
+    {
+      "record_id": "tech:soapui",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/SmartBear/soapui/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "EUPL-1.1",
+          "evidence_note": "LICENSE.md at HEAD: 'SoapUI ... Licensed under the EUPL, Version 1.1' followed by European Union Public Licence V.1.1 text (SmartBear/soapui)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:statamic",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/statamic/cms/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "LICENSE.md at HEAD (Statamic, LLC): each licensed copy in no more than one production environment, licensing features shall not be altered, proprietary code may not be reused without consent (statamic/cms)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:strongswan",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/strongswan/strongswan/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "GPL-2.0-or-later",
+          "evidence_note": "LICENSE at HEAD: except des/md4/md5 plugins below, program is free software under 'GNU General Public License ... either version 2 of the License, or (at your option) any later version' (strongswan/strongswan)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:superglue",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/superglue-ai/superglue/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "FSL-1.1-ALv2",
+          "evidence_note": "LICENSE at HEAD titled 'Functional Source License, Version 1.1, Apache 2.0 Future License', abbreviation FSL-1.1-Apache-2.0 (superglue-ai/superglue); catalog SPDX form FSL-1.1-ALv2."
+        }
+      }
+    },
+    {
+      "record_id": "tech:webrtc",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/w3c/webrtc-pc/HEAD/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-W3C-Software-and-Document-License",
+          "evidence_note": "LICENSE.md at HEAD: 'All documents in this Repository are licensed by contributors under the W3C Software and Document License' (w3c/webrtc-pc); LicenseRef per catalog convention."
+        }
+      }
+    },
+    {
+      "record_id": "tech:attrs",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/python-attrs",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "python-attrs",
+            "type": "company",
+            "url": "https://github.com/python-attrs"
+          },
+          "evidence_note": "Catalog github_repo 'sponsors/hynek' is not a repo; GitHub MCP search_repositories repo:python-attrs/attrs returned owner python-attrs (Organization) at https://github.com/python-attrs."
+        }
+      }
+    },
+    {
+      "record_id": "tech:granian",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/emmett-framework",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "emmett-framework",
+            "type": "company",
+            "url": "https://github.com/emmett-framework"
+          },
+          "evidence_note": "Catalog github_repo 'sponsors/gi0baro' is not a repo; GitHub MCP search_repositories for granian returned emmett-framework/granian, owner emmett-framework (Organization)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:joserfc",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/authlib",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "authlib",
+            "type": "company",
+            "url": "https://github.com/authlib"
+          },
+          "evidence_note": "Catalog github_repo 'sponsors/authlib' is not a repo; GitHub MCP search_repositories repo:authlib/joserfc returned owner authlib (Organization)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:mistune",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/lepture",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "lepture",
+            "type": "individual",
+            "url": "https://github.com/lepture"
+          },
+          "evidence_note": "Catalog github_repo 'sponsors/lepture' is not a repo; GitHub MCP search_repositories repo:lepture/mistune returned owner lepture (User)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:spdx-correct",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jslicense",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jslicense",
+            "type": "company",
+            "url": "https://github.com/jslicense"
+          },
+          "evidence_note": "Catalog github_repo 'jslicense/spdx-correct' 404s; GitHub MCP search_repositories found real repo jslicense/spdx-correct.js, owner jslicense (Organization)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:spdx-expression-parse",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jslicense",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "jslicense",
+            "type": "company",
+            "url": "https://github.com/jslicense"
+          },
+          "evidence_note": "Catalog github_repo 'jslicense/spdx-expression-parse' 404s; GitHub MCP search_repositories found real repo jslicense/spdx-expression-parse.js, owner jslicense (Organization)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:virtualenv",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pypa",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pypa",
+            "type": "company",
+            "url": "https://github.com/pypa"
+          },
+          "evidence_note": "Catalog github_repo 'sponsors/gaborbernat' is not a repo; GitHub MCP search_repositories repo:pypa/virtualenv returned owner pypa (Organization), 'Virtual Python Environment builder'."
+        }
+      }
+    }
+  ]
+}

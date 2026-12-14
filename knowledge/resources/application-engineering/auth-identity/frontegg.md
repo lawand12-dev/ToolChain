@@ -12,7 +12,7 @@ tags: ["managed-saas", "auth", "api-first", "security", "frontend", "components"
 maintainer: {name: "Frontegg", type: "company", url: "https://frontegg.com"}
 links: {official_site: "https://frontegg.com", documentation: "https://frontegg.com/docs", repository: null, changelog: null, pricing: "https://frontegg.com/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -56,6 +56,12 @@ evidence:
   - {id: "ev-001", claim: "Frontegg presents Frontegg on frontegg.com as its managed customer-identity and user-management platform.", source_url: "https://frontegg.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Frontegg documentation covers authentication, users and tenants, roles, hosted admin components, and SDK integration.", source_url: "https://frontegg.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Pay-as-you-go starts at $0/month for up to 7,500 monthly active users and 5 enterprise SSO/SCIM connections with no credit card; you are billed for users who log in, per official Frontegg pricing page. (accessed 2026-12-12).", "source_url": "https://frontegg.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:frontegg: license.spdx (source: https://frontegg.com/pricing).'
+    source_url: https://frontegg.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Frontegg pricing, MAU limits, and plan-gated features were not verified in this revision; check frontegg.com/pricing."

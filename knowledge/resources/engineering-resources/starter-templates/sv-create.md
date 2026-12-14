@@ -19,7 +19,7 @@ links:
   repository: null
   changelog: null
 license:
-  spdx: null
+  spdx: MIT
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -60,6 +60,12 @@ evidence:
   - {id: "ev-002", claim: "The official sveltejs/kit-template-default repository is the default SvelteKit template generated for new projects.", source_url: "https://github.com/sveltejs/kit-template-default", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.10.0 confirmed via npm registry 'sv' package (the Svelte CLI behind `npx sv create`): latest dist-tag 1.10.0, description 'A command line interface (CLI) for creating and maintaining Svelte applications'. (accessed 2026-12-12).", "source_url": "https://www.npmjs.com/package/sv", "source_tier": "tier1_official_primary", "version_scope": "1.10.0", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Svelte CLI repo (sv create) is MIT licensed and states Svelte is an MIT-licensed open source project, per official Svelte CLI repo page. (accessed 2026-12-12).", "source_url": "https://github.com/sveltejs/cli", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:sv-create: license.spdx (source: https://svelte.dev/).'
+    source_url: https://svelte.dev/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence expression for the sv CLI and generated templates was not pinned for this record on 2026-12-11; confirm in SvelteKit repository notices."
   - "Latest stable release number was not pinned for this record; pin the sv/SvelteKit versions used to scaffold each project."

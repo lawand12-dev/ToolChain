@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: LicenseRef-Llama-2-Community
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -66,6 +66,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Meta's Code Llama model card documents the 7B/13B/34B/70B family fine-tuned from Llama 2 for code generation and infilling.", "source_url": "https://github.com/meta-llama/codellama/blob/main/MODEL_CARD.md", "source_tier": "tier1_official_primary", "version_scope": "Code Llama", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Code Llama weights are released under the same custom Llama Community License as Llama 2, per the official paper and model card.", "source_url": "https://arxiv.org/abs/2308.12950", "source_tier": "tier1_official_primary", "version_scope": "Code Llama", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:codellama: license.spdx (source: https://raw.githubusercontent.com/facebookresearch/llama/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/facebookresearch/llama/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns: ["Weights use the custom Llama Community License (not an SPDX licence); the 100K-context Llama 2 Long variants are separate checkpoints not claimed here.", "A conservative 4096-token maximum generation length is used; practical output limits depend on serving configuration."]
 spec:
   modality_in: ["text", "code"]

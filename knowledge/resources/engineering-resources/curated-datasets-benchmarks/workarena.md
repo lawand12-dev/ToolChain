@@ -39,7 +39,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 0.5.3
   tracked_majors: []
 fit:
   use_when:
@@ -62,6 +62,12 @@ evidence:
   - {id: "ev-002", claim: "The official WorkArena project site presents the benchmark and its web-agent tasks in ServiceNow environments.", source_url: "https://servicenow.github.io/WorkArena/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/ServiceNow/WorkArena/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: LICENSE file is Apache License Version 2.0; repo setup notes a ServiceNow instance is needed to run it, per official repo/LICENSE. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/ServiceNow/WorkArena/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:workarena: versions.latest_stable (source: https://github.com/ServiceNow/WorkArena/releases/tag/v0.5.3).'
+    source_url: https://github.com/ServiceNow/WorkArena/releases/tag/v0.5.3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence/access terms for task data and code were not pinned for this record on 2026-12-11; confirm in the repository before redistributing tasks."
   - "Exact task set/count varies by release; cite the repository commit and task configuration you evaluated on."

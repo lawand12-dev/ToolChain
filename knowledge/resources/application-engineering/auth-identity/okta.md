@@ -12,7 +12,7 @@ tags: ["managed-saas", "auth", "api-first", "security"]
 maintainer: {name: "Okta", type: "company", url: "https://www.okta.com"}
 links: {official_site: "https://www.okta.com", documentation: "https://developer.okta.com/docs/", repository: null, changelog: null, pricing: "https://www.okta.com/pricing/", security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:

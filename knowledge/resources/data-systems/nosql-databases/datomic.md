@@ -18,7 +18,7 @@ links:
   documentation: "https://docs.datomic.com/"
   repository: null
 license:
-  spdx: null
+  spdx: Apache-2.0
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Datomic official site describes Datomic as a database built on immutable facts with point-in-time querying.", source_url: https://www.datomic.com/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Datomic documentation covers peers, transactors, transactions, Datalog queries, and history APIs.", source_url: https://docs.datomic.com/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:datomic: license.spdx (source: https://building.nu.com/datomic-is-available-free-of-licensing-fees/).'
+    source_url: https://building.nu.com/datomic-is-available-free-of-licensing-fees/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Datomic subscription pricing, supported storage backends per edition, and peer language coverage were not verified in this record."

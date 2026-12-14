@@ -14,7 +14,7 @@ links:
   official_site: "https://developer.apple.com/swiftui/"
   documentation: "https://developer.apple.com/documentation/swiftui"
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -63,6 +63,12 @@ evidence:
     source_url: "https://developer.apple.com/documentation/swiftui"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:swiftui: license.spdx (source: https://developer.apple.com/swiftui/).'
+    source_url: https://developer.apple.com/swiftui/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns: ["Exact latest stable version was not verified in this revision; check official releases.", "SwiftUI has no standalone version or open-source license; exact OS availability must be checked per API in Apple docs."]
 spec:
   domain: "apple_platform_ui"

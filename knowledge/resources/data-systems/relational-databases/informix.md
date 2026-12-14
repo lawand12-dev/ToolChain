@@ -12,7 +12,7 @@ tags: ["sql", "acid", "self-hosted"]
 maintainer: {name: "IBM", type: "company", url: "https://www.ibm.com"}
 links: {official_site: "https://www.ibm.com/products/informix", documentation: "https://www.ibm.com/docs/en/informix-servers/15.0.0", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -58,6 +58,12 @@ lock_in:
 evidence:
   - {id: "ev-001", claim: "IBM lists IBM Informix Enterprise Edition 15.0.x as generally available 19-Nov-2024 under the International Program License Agreement with a 5-year support cycle.", source_url: "https://www.ibm.com/support/pages/ibm-informix-enterprise-edition150x", source_tier: tier1_official_primary, version_scope: "15.0.x", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "IBM announced that Continuing Support for IBM Informix ends on 30 April 2025 for versions that had reached end of support.", source_url: "https://www.ibm.com/support/pages/continuing-support-ibm-informix-ends-30-april-2025", source_tier: tier1_official_primary, version_scope: "lifecycle", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:informix: license.spdx (source: https://www.ibm.com/products/informix).'
+    source_url: https://www.ibm.com/products/informix
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Informix release, supported-version matrix, and edition boundaries are not pinned here; check IBM lifecycle pages before adopting or upgrading."
   - "Claims that Informix sits in maintenance mode under another owner (e.g. Workday) were not verified against IBM primary sources in this record; do not rely on them without current IBM evidence."

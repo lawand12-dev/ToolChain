@@ -21,7 +21,7 @@ links:
   pricing: "https://picovoice.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Picovoice documentation describes on-device SDKs for wake word, speech-to-text, and related voice processing.", "source_url": "https://picovoice.ai/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Picovoice's official site presents its on-device voice AI platform and SDK offering.", "source_url": "https://picovoice.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:picovoice: license.spdx (source: https://picovoice.ai/pricing).'
+    source_url: https://picovoice.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "SDK engines, languages, platforms, AccessKey limits, and pricing tiers change; pin SDK, model files, and plan limits from current Picovoice docs at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

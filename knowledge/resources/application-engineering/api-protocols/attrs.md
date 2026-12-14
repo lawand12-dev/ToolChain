@@ -46,6 +46,12 @@ evidence:
   - {"id": "ev-003", "claim": "Tracked majors (26) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/attrs/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:python documented: Attrs describes itself as a Python-only package hosted on PyPI for classes without boilerplate.", "source_url": "https://www.attrs.org/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id":"ev-005","claim":"PyPI registry confirms attrs module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/attrs/json","source_tier":"tier2_registry_advisory","version_scope":"26.1.0","observed_at":"2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:attrs: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-attrs).'
+    source_url: https://github.com/python-attrs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -53,6 +59,10 @@ spec:
   package_name: "attrs"
   install_command: "pip install attrs"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: python-attrs
+  type: company
+  url: https://github.com/python-attrs
 ---
 
 # attrs

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "GHC is the reference Haskell compiler: one program acts as batch compiler (ghc) and interactive interpreter (ghci)."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "major_minor", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "major_minor", latest_stable: "9.14.2", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You compile Haskell 2010 (plus GHC extensions) to native code and need its optimising compiler, GHCi, and profiling tooling."
@@ -44,6 +44,12 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "The GHC User's Guide licence section states GHC redistribution terms under a BSD-style 3-clause licence.", source_url: "https://downloads.haskell.org/ghc/latest/docs/users_guide/intro.html", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The GHC User's Guide introduction describes GHC as an interactive and batch compilation system for Haskell 2010, with GHCi as its interpreter.", source_url: "https://downloads.haskell.org/ghc/latest/docs/users_guide/intro.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:ghc: versions.latest_stable (source: https://www.haskell.org/ghc/).'
+    source_url: https://www.haskell.org/ghc/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Repository link omitted: github.com/haskell/ghc is already used by the Haskell record, so it is set to null here per the unique-repository rule."
   - "The exact latest stable GHC major/minor was not recorded; check downloads.haskell.org before pinning a compiler."

@@ -18,7 +18,7 @@ links:
   documentation: "https://www.ibm.com/docs/en/db2"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 12.1.6
   lts: null
   tracked_majors: []
 fit:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "IBM publishes Db2 as its enterprise relational database for transactional and analytical workloads.", source_url: https://www.ibm.com/products/db2-database, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official IBM Db2 documentation covers SQL, installation, BLU acceleration, high availability, and administration.", source_url: https://www.ibm.com/docs/en/db2, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:db2: license.spdx (source: https://www.ibm.com/products/db2-database).'
+    source_url: https://www.ibm.com/products/db2-database
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Db2 edition boundaries, licensing terms, and supported release versions were not verified in this record."

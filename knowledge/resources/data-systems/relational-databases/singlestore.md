@@ -18,7 +18,7 @@ links:
   documentation: "https://docs.singlestore.com/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "SingleStore describes its distributed SQL database for transactional and analytical workloads on its official site.", source_url: "https://www.singlestore.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official SingleStore documentation covers workspaces, rowstore and columnstore tables, and distributed SQL.", source_url: "https://docs.singlestore.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:singlestore: license.spdx (source: https://www.singlestore.com/).'
+    source_url: https://www.singlestore.com/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "SingleStore edition licensing, pricing, and self-managed support terms were not verified in this record."

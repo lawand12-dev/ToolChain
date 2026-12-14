@@ -56,7 +56,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 27.29.0
   lts: null
   tracked_majors: []
 fit:
@@ -108,6 +108,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:netlify: versions.latest_stable (source: https://github.com/netlify/cli/releases/tag/v27.29.0).'
+    source_url: https://github.com/netlify/cli/releases/tag/v27.29.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current pricing, build-minute allowances, and function limits change by plan; check official Netlify pricing docs before budgeting."
 spec:

@@ -18,7 +18,7 @@ links:
   documentation: "https://docs.aws.amazon.com/documentdb/latest/developerguide/"
   repository: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -64,6 +64,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "AWS describes Amazon DocumentDB as a managed MongoDB-compatible document database service.", source_url: https://aws.amazon.com/documentdb/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Amazon DocumentDB documentation covers clusters, compatibility, migrations, and administration.", source_url: https://docs.aws.amazon.com/documentdb/latest/developerguide/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:documentdb: license.spdx (source: https://aws.amazon.com/documentdb/).'
+    source_url: https://aws.amazon.com/documentdb/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact DocumentDB pricing tiers, instance limits, and API compatibility gaps per version were not verified in this record."

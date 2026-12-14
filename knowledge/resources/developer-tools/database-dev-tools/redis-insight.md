@@ -20,7 +20,7 @@ links:
   documentation: "https://redis.io/docs/latest/insight/"
   repository: "https://github.com/redis/RedisInsight"
 license:
-  spdx: null
+  spdx: SSPL-1.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -73,6 +73,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:redis-insight: license.spdx (source: https://raw.githubusercontent.com/redis/RedisInsight/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/redis/RedisInsight/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check redis.io/insight before citing one."
   - "No single SPDX identifier is recorded here; RedisInsight licence terms are set by Redis and should be checked before redistribution."

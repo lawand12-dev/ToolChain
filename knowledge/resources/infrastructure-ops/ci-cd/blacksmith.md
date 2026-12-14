@@ -21,7 +21,7 @@ links:
   pricing: "https://blacksmith.sh/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -89,6 +89,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:blacksmith: license.spdx (source: https://blacksmith.sh/pricing).'
+    source_url: https://blacksmith.sh/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact per-minute rates by machine type are not pinned here; check the official pricing page."
   - "Supported runner images/labels and compliance certifications are not verified in this entry."

@@ -56,7 +56,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "unversioned"
-  latest_stable: null
+  latest_stable: 3.4.0
   lts: null
   tracked_majors: []
 fit:
@@ -155,6 +155,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: registry draft applied to tech:onecli: versions.latest_stable (source: https://github.com/onecli/onecli/releases/tag/v3.4.0).'
+    source_url: https://github.com/onecli/onecli/releases/tag/v3.4.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact proxy protocol/policy-rule surface and vault integrations beyond the homepage list were not pinned here; check official docs before routing production credentials."
   - "SOC 2 Type II is stated on the homepage; the underlying report itself was not inspected for this record."

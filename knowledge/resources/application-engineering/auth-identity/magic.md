@@ -12,7 +12,7 @@ tags: ["managed-saas", "auth", "api-first", "security"]
 maintainer: {name: "Magic", type: "company", url: "https://magic.link"}
 links: {official_site: "https://magic.link", documentation: "https://docs.magic.link", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -55,6 +55,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Magic presents Magic at magic.link as its managed passwordless authentication platform for applications.", source_url: "https://magic.link", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Magic documentation covers passwordless login options, embedded wallets, authentication flows, and SDK integrations.", source_url: "https://docs.magic.link", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:magic: license.spdx (source: https://magic.link).'
+    source_url: https://magic.link
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Magic pricing, MAU limits, and wallet/passkey feature availability by plan were not verified in this revision."

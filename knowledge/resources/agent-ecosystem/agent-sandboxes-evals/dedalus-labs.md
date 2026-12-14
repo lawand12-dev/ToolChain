@@ -21,7 +21,7 @@ links:
   pricing: "https://www.dedaluslabs.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -97,6 +97,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:dedalus-labs: license.spdx (source: https://www.dedaluslabs.ai/pricing).'
+    source_url: https://www.dedaluslabs.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Current per-second CPU/memory rates, plan tiers, machine limits, regions, and SDK package details were not pinned here; verify on dedaluslabs.ai/pricing."
 spec:

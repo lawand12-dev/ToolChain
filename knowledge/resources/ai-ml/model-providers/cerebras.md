@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Cerebras inference documentation describes its OpenAI-compatible API for running supported models on Cerebras systems.", "source_url": "https://inference-docs.cerebras.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cerebras official site presents its wafer-scale AI systems and cloud inference offerings.", "source_url": "https://www.cerebras.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:cerebras: license.spdx (source: https://www.cerebras.ai).'
+    source_url: https://www.cerebras.ai
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Hosted model slugs, token limits, and per-token prices change and were not pinned here."
   - "Each hosted model's licence applies separately from Cerebras' service terms."

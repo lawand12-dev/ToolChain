@@ -40,7 +40,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 39.0.0
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Druid GitHub repository publishes Druid under the Apache License 2.0.", source_url: "https://github.com/apache/druid", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Druid documentation describes a real-time analytics database for fast slice-and-dice OLAP queries on large datasets.", source_url: "https://druid.apache.org/docs/latest/design/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:druid: versions.latest_stable (source: https://github.com/apache/druid/releases/tag/druid-39.0.0).'
+    source_url: https://github.com/apache/druid/releases/tag/druid-39.0.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed Druid offerings, cloud pricing, and ingestion connector version compatibility were not verified in this record."
