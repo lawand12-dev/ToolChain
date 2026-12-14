@@ -1,0 +1,7248 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "https://endoflife.date/api/v1/products",
+  "method": {
+    "pool": "records in generated/catalog.json with versions.tracked_majors entry status=unknown AND released_at present, excluding drafted ids (drafts[] only) from staging/wave-lifecycle/, wave-lifecycle2/, wave-archived{,2,3}/, wave-recency*/ (424+50+221+12 recency drafts). Current file alias total counted 2089 top-level aliases (brief said 5305; current file differs).",
+    "candidate_generation": "per record: name, aliases, id-tail (after first ':'), name with parenthetical stripped. No github/npm/pypi/spec/purl candidates and no scoped-stripped or token-dropped variants in pass 3 (token-drop diagnostics found 54 would-be subset hits such as electron-forge->electron, python-pptx->python, upstash-redis->redis; rejected as non-exact and pass-2-veto class). Normalization literal per task: lowercase, strip spaces and hyphens only.",
+    "matching": "accept ONLY single-product exact normalized candidate==product slug_name/label/alias. Multi-product exact -> ambiguous residual, no fetch. Pass-1+pass-2 veto (record_id,slug) pairs blocked before fetch: 11 pairs / 10 records are in this pool; 3 records hit-and-blocked, 7 records scoped/github candidate forms not generated in pass 3. Alias-only product-form matches require vendor corroboration (maintainer/github-owner token in product slug/label/alias/tag tokens) else residual. Parenthetical-qualifier-disjoint alias-only and id-tail-only wrapper-superset (mcp/server/sdk/client/js/library/testing/plugin/wrapper/adapter/driver/tool/cli/for) vetoes from pass 2 applied (no additional hits beyond blocked pairs).",
+    "cycle_mapping": "fetch https://endoflife.date/api/<slug>.json ONLY for single live exact matches, this session. Exact cycle==major first, else first cycle in releases order with cycle startswith major+'.' (all prefix cycles would be noted in evidence_note if classified). No latest_stable shortcut.",
+    "status_precedence": "pass-2 precedence translated to old-API fields, per-cycle authority: eol is True or eol date <=2026-12-14 -> eol (+eol_at=eol date if string); else cycle==releases[0] -> current; else support date >2026-12-14 -> supported, support <= -> maintenance; support True->supported, False->maintenance; support absent -> supported (pass-2 absent fallback). Task paraphrase (eol passed->eol; support future+eol future->supported; maintenance window->maintenance) is the non-latest-cycle case of this precedence. No matched entry reached classification in pass 3, so precedence did not affect drafts.",
+    "fetch_note": "https://endoflife.date/api/products.json returned HTTPError 404: 'Not Found' this session; used pass-2 index https://endoflife.date/api/v1/products (490 products) for name list. Product fetches this run = index 1 + matched singles 7. Ambiguous/vetoed products not fetched."
+  },
+  "counts": {
+    "pool_records_before_exclusion": 1213,
+    "pool_entries_before_exclusion": 2946,
+    "pool_records": 600,
+    "pool_entries": 1564,
+    "excluded_drafted_union": 774,
+    "excluded_by_wave_drafted_counts": {
+      "wave-lifecycle": 21,
+      "wave-lifecycle2": 24,
+      "wave-archived": 25,
+      "wave-recency*": 707
+    },
+    "products_total_in_index": 490,
+    "products_index_generated_at": "2026-12-14T13:02:31+00:00",
+    "matched_unique_records": 7,
+    "matched_entries": 8,
+    "ambiguous_match_records": 1,
+    "ambiguous_match_entries": 6,
+    "veto_blocked_on_exact_hit_records": 2,
+    "veto_pairs_in_pool": 11,
+    "veto_records_in_pool": 10,
+    "alias_only_uncorroborated_records": 0,
+    "no_exact_hit_records": 590,
+    "unmatched_records_no_live_single_match": 593,
+    "unmatched_entries_no_live_single_match": 1556,
+    "drafted_records": 0,
+    "classified_entries": 0,
+    "classified_by_status": {},
+    "matched_entries_unmapped": 8,
+    "matched_records_fully_unclassifiable": 7,
+    "matched_records_partially_unclassifiable": 0,
+    "per_cycle_vs_product_list_status_mismatches_count": 0,
+    "fetches_used_main_run": 8,
+    "fetches_cap": 250,
+    "validation_deep_equal_except_status_eol_at": true
+  },
+  "matched_but_unclassifiable": [
+    {
+      "record_id": "tech:elixir",
+      "name": "Elixir",
+      "slug": "elixir",
+      "latest_cycle": "1.20",
+      "source_url": "https://endoflife.date/api/elixir.json",
+      "match_reason": "name 'Elixir' == product slug_name 'elixir' (normalized 'elixir', exact_normalized); name 'Elixir' == product label 'Elixir' (normalized 'elixir', exact_normalized); id_tail 'elixir' == product slug_name 'elixir' (normalized 'elixir', exact_normalized); id_tail 'elixir' == product label 'Elixir' (normalized 'elixir', exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'elixir' releases from https://endoflife.date/api/elixir.json (exact/prefix per task; cycles fetched this session: ['1.20', '1.19', '1.18', '1.17', '1.16']... total 17)"
+        }
+      ],
+      "classified_majors": [],
+      "fetched_cycles_total": 17
+    },
+    {
+      "record_id": "tech:etcd",
+      "name": "etcd",
+      "slug": "etcd",
+      "latest_cycle": "3.7",
+      "source_url": "https://endoflife.date/api/etcd.json",
+      "match_reason": "name 'etcd' == product slug_name 'etcd' (normalized 'etcd', exact_normalized); name 'etcd' == product label 'etcd' (normalized 'etcd', exact_normalized); id_tail 'etcd' == product slug_name 'etcd' (normalized 'etcd', exact_normalized); id_tail 'etcd' == product label 'etcd' (normalized 'etcd', exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'etcd' releases from https://endoflife.date/api/etcd.json (exact/prefix per task; cycles fetched this session: ['3.7', '3.6', '3.5', '3.4', '3.3']... total 8)"
+        },
+        {
+          "major": "2",
+          "reason": "no cycle matching major '2' in product 'etcd' releases from https://endoflife.date/api/etcd.json (exact/prefix per task; cycles fetched this session: ['3.7', '3.6', '3.5', '3.4', '3.3']... total 8)"
+        }
+      ],
+      "classified_majors": [],
+      "fetched_cycles_total": 8
+    },
+    {
+      "record_id": "tech:fluxcd",
+      "name": "Flux CD",
+      "slug": "flux",
+      "latest_cycle": "2.10",
+      "source_url": "https://endoflife.date/api/flux.json",
+      "match_reason": "name 'Flux CD' == product alias 'fluxcd' (normalized 'fluxcd', exact_normalized); id_tail 'fluxcd' == product alias 'fluxcd' (normalized 'fluxcd', exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'flux' releases from https://endoflife.date/api/flux.json (exact/prefix per task; cycles fetched this session: ['2.10', '2.9', '2.8', '2.7', '2.6']... total 12)"
+        }
+      ],
+      "classified_majors": [],
+      "fetched_cycles_total": 12
+    },
+    {
+      "record_id": "tech:julia",
+      "name": "Julia",
+      "slug": "julia",
+      "latest_cycle": "1.13",
+      "source_url": "https://endoflife.date/api/julia.json",
+      "match_reason": "name 'Julia' == product slug_name 'julia' (normalized 'julia', exact_normalized); name 'Julia' == product label 'Julia' (normalized 'julia', exact_normalized); id_tail 'julia' == product slug_name 'julia' (normalized 'julia', exact_normalized); id_tail 'julia' == product label 'Julia' (normalized 'julia', exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'julia' releases from https://endoflife.date/api/julia.json (exact/prefix per task; cycles fetched this session: ['1.13', '1.12', '1.11', '1.10', '1.6']... total 6)"
+        }
+      ],
+      "classified_majors": [],
+      "fetched_cycles_total": 6
+    },
+    {
+      "record_id": "tech:metabase",
+      "name": "Metabase",
+      "slug": "metabase",
+      "latest_cycle": "0.65",
+      "source_url": "https://endoflife.date/api/metabase.json",
+      "match_reason": "name 'Metabase' == product slug_name 'metabase' (normalized 'metabase', exact_normalized); name 'Metabase' == product label 'Metabase' (normalized 'metabase', exact_normalized); id_tail 'metabase' == product slug_name 'metabase' (normalized 'metabase', exact_normalized); id_tail 'metabase' == product label 'Metabase' (normalized 'metabase', exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "1",
+          "reason": "no cycle matching major '1' in product 'metabase' releases from https://endoflife.date/api/metabase.json (exact/prefix per task; cycles fetched this session: ['0.65', '0.64', '0.63', '0.62', '0.61']... total 57)"
+        }
+      ],
+      "classified_majors": [],
+      "fetched_cycles_total": 57
+    },
+    {
+      "record_id": "tech:phoenix",
+      "name": "Phoenix",
+      "slug": "phoenix-framework",
+      "latest_cycle": "1.8",
+      "source_url": "https://endoflife.date/api/phoenix-framework.json",
+      "match_reason": "name 'Phoenix' == product alias 'phoenix' (normalized 'phoenix', exact_normalized); alias 'Phoenix Framework' == product slug_name 'phoenix-framework' (normalized 'phoenixframework', exact_normalized); alias 'Phoenix Framework' == product label 'Phoenix Framework' (normalized 'phoenixframework', exact_normalized); alias 'Phoenix Framework' == product alias 'phoenixframework' (normalized 'phoenixframework', exact_normalized); id_tail 'phoenix' == product alias 'phoenix' (normalized 'phoenix', exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'phoenix-framework' releases from https://endoflife.date/api/phoenix-framework.json (exact/prefix per task; cycles fetched this session: ['1.8', '1.7', '1.6', '1.5', '1.4']... total 9)"
+        }
+      ],
+      "classified_majors": [],
+      "fetched_cycles_total": 9
+    },
+    {
+      "record_id": "tech:rust",
+      "name": "Rust",
+      "slug": "rust",
+      "latest_cycle": "1.100",
+      "source_url": "https://endoflife.date/api/rust.json",
+      "match_reason": "name 'Rust' == product slug_name 'rust' (normalized 'rust', exact_normalized); name 'Rust' == product label 'Rust' (normalized 'rust', exact_normalized); alias 'rust-lang' == product alias 'rustlang' (normalized 'rustlang', exact_normalized); alias 'rust-lang' == product alias 'rust-lang' (normalized 'rustlang', exact_normalized); id_tail 'rust' == product slug_name 'rust' (normalized 'rust', exact_normalized); id_tail 'rust' == product label 'Rust' (normalized 'rust', exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'rust' releases from https://endoflife.date/api/rust.json (exact/prefix per task; cycles fetched this session: ['1.100', '1.99', '1.98', '1.97', '1.96']... total 72)"
+        }
+      ],
+      "classified_majors": [],
+      "fetched_cycles_total": 72
+    }
+  ],
+  "ambiguous_match": [
+    {
+      "record_id": "tech:sonarqube",
+      "name": "SonarQube",
+      "candidate_slugs": [
+        "sonarqube-community",
+        "sonarqube-server"
+      ],
+      "via": {
+        "sonarqube-community": [
+          "name/alias-full"
+        ],
+        "sonarqube-server": [
+          "name/alias-full"
+        ]
+      },
+      "pass1_veto_pairs": [
+        "sonarqube-community",
+        "sonarqube-server"
+      ],
+      "note": "Both exact-match products are pass-1 ambiguous/veto pairs; residual per task (ambiguous multi-product -> residual), no fetch, no draft.",
+      "target_majors": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "24",
+        "25"
+      ],
+      "latest_stable": "26.12.0.136340"
+    }
+  ],
+  "vetoed_match": [
+    {
+      "record_id": "mcp:git",
+      "name": "Git MCP Server",
+      "vetoed_pass2_pairs": [
+        "git"
+      ],
+      "blocked_on_pass3_exact_hit": [
+        "git"
+      ],
+      "target_majors": [
+        "0",
+        "2025"
+      ]
+    },
+    {
+      "record_id": "tech:prism",
+      "name": "Prism (Stoplight)",
+      "vetoed_pass2_pairs": [
+        "nutanix-prism"
+      ],
+      "blocked_on_pass3_exact_hit": [
+        "nutanix-prism"
+      ],
+      "target_majors": [
+        "0",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  ],
+  "veto_pairs_in_pool": [
+    {
+      "record_id": "mcp:git",
+      "slug": "git",
+      "pass3_disposition": "blocked_on_exact_hit"
+    },
+    {
+      "record_id": "tech:apache-phoenix",
+      "slug": "phoenix-framework",
+      "pass3_disposition": "not_generated_scoped_or_github_form_in_pass3_scope_no_draft"
+    },
+    {
+      "record_id": "tech:heroui",
+      "slug": "react",
+      "pass3_disposition": "not_generated_scoped_or_github_form_in_pass3_scope_no_draft"
+    },
+    {
+      "record_id": "tech:inertia",
+      "slug": "react",
+      "pass3_disposition": "not_generated_scoped_or_github_form_in_pass3_scope_no_draft"
+    },
+    {
+      "record_id": "tech:langchain-openai",
+      "slug": "openai-api-models",
+      "pass3_disposition": "not_generated_scoped_or_github_form_in_pass3_scope_no_draft"
+    },
+    {
+      "record_id": "tech:prism",
+      "slug": "nutanix-prism",
+      "pass3_disposition": "blocked_on_exact_hit"
+    },
+    {
+      "record_id": "tech:sonarqube",
+      "slug": "sonarqube-community",
+      "pass3_disposition": "ambiguous_multi_product_and_pass1_vetoed_no_fetch_no_draft"
+    },
+    {
+      "record_id": "tech:sonarqube",
+      "slug": "sonarqube-server",
+      "pass3_disposition": "ambiguous_multi_product_and_pass1_vetoed_no_fetch_no_draft"
+    },
+    {
+      "record_id": "tech:testcontainers-postgresql",
+      "slug": "postgresql",
+      "pass3_disposition": "not_generated_scoped_or_github_form_in_pass3_scope_no_draft"
+    },
+    {
+      "record_id": "tech:upstash-redis",
+      "slug": "redis",
+      "pass3_disposition": "not_generated_scoped_or_github_form_in_pass3_scope_no_draft"
+    },
+    {
+      "record_id": "tech:xyflow-react",
+      "slug": "react",
+      "pass3_disposition": "not_generated_scoped_or_github_form_in_pass3_scope_no_draft"
+    }
+  ],
+  "per_cycle_vs_product_list_status_mismatches": [],
+  "products_cycles_fetched": {
+    "elixir": [
+      "1.20",
+      "1.19",
+      "1.18",
+      "1.17",
+      "1.16",
+      "1.15",
+      "1.14",
+      "1.13",
+      "1.12",
+      "1.11",
+      "1.10",
+      "1.9",
+      "1.8",
+      "1.7",
+      "1.6",
+      "1.5",
+      "1.4"
+    ],
+    "etcd": [
+      "3.7",
+      "3.6",
+      "3.5",
+      "3.4",
+      "3.3",
+      "3.2",
+      "3.1",
+      "3.0"
+    ],
+    "flux": [
+      "2.10",
+      "2.9",
+      "2.8",
+      "2.7",
+      "2.6",
+      "2.5",
+      "2.4",
+      "2.3",
+      "2.2",
+      "2.1",
+      "2.0",
+      "1.25"
+    ],
+    "julia": [
+      "1.13",
+      "1.12",
+      "1.11",
+      "1.10",
+      "1.6",
+      "1.0"
+    ],
+    "metabase": [
+      "0.65",
+      "0.64",
+      "0.63",
+      "0.62",
+      "0.61",
+      "0.60",
+      "0.59",
+      "0.58",
+      "0.57",
+      "0.56",
+      "0.55",
+      "0.54",
+      "0.53",
+      "0.52",
+      "0.51",
+      "0.50",
+      "0.49",
+      "0.48",
+      "0.47",
+      "0.46",
+      "0.45",
+      "0.44",
+      "0.43",
+      "0.42",
+      "0.41",
+      "0.40",
+      "0.39",
+      "0.38",
+      "0.37",
+      "0.36",
+      "0.35",
+      "0.34",
+      "0.33",
+      "0.32",
+      "0.31",
+      "0.30",
+      "0.29",
+      "0.28",
+      "0.27",
+      "0.26",
+      "0.25",
+      "0.24",
+      "0.23",
+      "0.22",
+      "0.21",
+      "0.20",
+      "0.19",
+      "0.18",
+      "0.17",
+      "0.16",
+      "0.15",
+      "0.14",
+      "0.13",
+      "0.12",
+      "0.11",
+      "0.10",
+      "0.9"
+    ],
+    "phoenix-framework": [
+      "1.8",
+      "1.7",
+      "1.6",
+      "1.5",
+      "1.4",
+      "1.3",
+      "1.2",
+      "1.1",
+      "1.0"
+    ],
+    "rust": [
+      "1.100",
+      "1.99",
+      "1.98",
+      "1.97",
+      "1.96",
+      "1.95",
+      "1.94",
+      "1.93",
+      "1.92",
+      "1.91",
+      "1.90",
+      "1.89",
+      "1.88",
+      "1.87",
+      "1.86",
+      "1.85",
+      "1.84",
+      "1.83",
+      "1.82",
+      "1.81",
+      "1.80",
+      "1.79",
+      "1.78",
+      "1.77",
+      "1.76",
+      "1.75",
+      "1.74",
+      "1.73",
+      "1.72",
+      "1.71",
+      "1.70",
+      "1.69",
+      "1.68",
+      "1.67",
+      "1.66",
+      "1.65",
+      "1.64",
+      "1.63",
+      "1.62",
+      "1.61",
+      "1.60",
+      "1.59",
+      "1.58",
+      "1.57",
+      "1.56",
+      "1.55",
+      "1.54",
+      "1.53",
+      "1.52",
+      "1.51",
+      "1.50",
+      "1.49",
+      "1.48",
+      "1.47",
+      "1.46",
+      "1.45",
+      "1.44",
+      "1.43",
+      "1.42",
+      "1.41",
+      "1.40",
+      "1.39",
+      "1.38",
+      "1.37",
+      "1.36",
+      "1.35",
+      "1.34",
+      "1.33",
+      "1.32",
+      "1.31",
+      "1.30",
+      "1.29"
+    ]
+  },
+  "fetch_errors": {},
+  "unmatched_records_count": 593,
+  "unmatched_entries_count": 1556,
+  "unmatched_sample_first_25": [
+    {
+      "record_id": "mcp:aws-mcp",
+      "name": "AWS MCP Servers (awslabs)",
+      "latest_stable": "2026.12.20261209191324",
+      "target_majors": [
+        "0",
+        "2025"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "mcp:fetch",
+      "name": "Fetch MCP Server",
+      "latest_stable": "2026.12.11",
+      "target_majors": [
+        "0",
+        "2025"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "mcp:time",
+      "name": "Time MCP Server",
+      "latest_stable": "2026.12.5",
+      "target_majors": [
+        "0",
+        "2025"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "resource:asyncapi-specification",
+      "name": "AsyncAPI specification",
+      "latest_stable": "3.1.0",
+      "target_majors": [
+        "2"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "resource:create-react-app",
+      "name": "create-react-app",
+      "latest_stable": "5.0.1",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "target_entries": 5
+    },
+    {
+      "record_id": "resource:electron-forge",
+      "name": "Electron Forge",
+      "latest_stable": "8.0.1",
+      "target_majors": [
+        "3",
+        "6",
+        "7"
+      ],
+      "target_entries": 3
+    },
+    {
+      "record_id": "resource:in-toto",
+      "name": "in-toto attestation framework",
+      "latest_stable": "3.1.0",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "target_entries": 3
+    },
+    {
+      "record_id": "resource:opentelemetry-demo",
+      "name": "OpenTelemetry Astronomy Shop Demo",
+      "latest_stable": "3.1.0",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "tech:actix-web",
+      "name": "Actix Web",
+      "latest_stable": "4.22.0",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "target_entries": 4
+    },
+    {
+      "record_id": "tech:aerospike",
+      "name": "Aerospike",
+      "latest_stable": "8.2.0.1",
+      "target_majors": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "target_entries": 4
+    },
+    {
+      "record_id": "tech:airbyte",
+      "name": "Airbyte",
+      "latest_stable": "2.0.0",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "tech:allegro",
+      "name": "Allegro",
+      "latest_stable": "5.2.11.3",
+      "target_majors": [
+        "4"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "tech:ansible-lint",
+      "name": "ansible-lint",
+      "latest_stable": "26.11.1",
+      "target_majors": [
+        "4",
+        "5",
+        "6",
+        "24",
+        "25"
+      ],
+      "target_entries": 5
+    },
+    {
+      "record_id": "tech:apache-phoenix",
+      "name": "Apache Phoenix",
+      "latest_stable": "5.3.2",
+      "target_majors": [
+        "4"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "tech:apptainer",
+      "name": "Apptainer",
+      "latest_stable": "1.6.0",
+      "target_majors": [
+        "0"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "tech:appwrite",
+      "name": "Appwrite",
+      "latest_stable": "2.8.0",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "tech:argo-rollouts",
+      "name": "Argo Rollouts",
+      "latest_stable": "1.11.0",
+      "target_majors": [
+        "0"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "tech:armory3d",
+      "name": "Armory3D",
+      "latest_stable": "26.11",
+      "target_majors": [
+        "18",
+        "19",
+        "20",
+        "21",
+        "23"
+      ],
+      "target_entries": 5
+    },
+    {
+      "record_id": "tech:asciidoctor",
+      "name": "Asciidoctor",
+      "latest_stable": "2.0.26",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "tech:aspnet-core",
+      "name": "ASP.NET Core",
+      "latest_stable": "10.0.16",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "target_entries": 8
+    },
+    {
+      "record_id": "tech:asterisk",
+      "name": "Asterisk",
+      "latest_stable": "24.0.0",
+      "target_majors": [
+        "16",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23"
+      ],
+      "target_entries": 7
+    },
+    {
+      "record_id": "tech:async-std",
+      "name": "async-std",
+      "latest_stable": "1.13.2",
+      "target_majors": [
+        "0"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "tech:atuin",
+      "name": "Atuin",
+      "latest_stable": "18.28.0",
+      "target_majors": [
+        "0",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17"
+      ],
+      "target_entries": 8
+    },
+    {
+      "record_id": "tech:authelia",
+      "name": "Authelia",
+      "latest_stable": "4.39.28",
+      "target_majors": [
+        "3"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "tech:aws-cdk",
+      "name": "AWS CDK",
+      "latest_stable": "2.279.0",
+      "target_majors": [
+        "1"
+      ],
+      "target_entries": 1
+    }
+  ],
+  "residual_records": [
+    {
+      "record_id": "mcp:aws-mcp",
+      "name": "AWS MCP Servers (awslabs)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2025"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "mcp:fetch",
+      "name": "Fetch MCP Server",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2025"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "mcp:git",
+      "name": "Git MCP Server",
+      "reason": "pass2_vetoed_pair_blocked_on_exact_hit_no_fetch_no_draft",
+      "target_majors": [
+        "0",
+        "2025"
+      ],
+      "detail": {
+        "blocked_slugs": [
+          "git"
+        ],
+        "pass2_veto_pairs_in_pool": [
+          "git"
+        ]
+      }
+    },
+    {
+      "record_id": "mcp:time",
+      "name": "Time MCP Server",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2025"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "resource:asyncapi-specification",
+      "name": "AsyncAPI specification",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "resource:create-react-app",
+      "name": "create-react-app",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "resource:electron-forge",
+      "name": "Electron Forge",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "6",
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "resource:in-toto",
+      "name": "in-toto attestation framework",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "resource:opentelemetry-demo",
+      "name": "OpenTelemetry Astronomy Shop Demo",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:actix-web",
+      "name": "Actix Web",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:aerospike",
+      "name": "Aerospike",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:airbyte",
+      "name": "Airbyte",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:allegro",
+      "name": "Allegro",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:ansible-lint",
+      "name": "ansible-lint",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4",
+        "5",
+        "6",
+        "24",
+        "25"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:apache-phoenix",
+      "name": "Apache Phoenix",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4"
+      ],
+      "detail": {
+        "pass2_veto_pairs_in_pool": [
+          "phoenix-framework"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:apptainer",
+      "name": "Apptainer",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:appwrite",
+      "name": "Appwrite",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:argo-rollouts",
+      "name": "Argo Rollouts",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:armory3d",
+      "name": "Armory3D",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "18",
+        "19",
+        "20",
+        "21",
+        "23"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:asciidoctor",
+      "name": "Asciidoctor",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:aspnet-core",
+      "name": "ASP.NET Core",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:asterisk",
+      "name": "Asterisk",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "16",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:async-std",
+      "name": "async-std",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:atuin",
+      "name": "Atuin",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:authelia",
+      "name": "Authelia",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:aws-cdk",
+      "name": "AWS CDK",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:bandit-server",
+      "name": "Bandit (Elixir web server)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:beego",
+      "name": "Beego (Go)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:beekeeper-studio",
+      "name": "Beekeeper Studio",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:bitwarden",
+      "name": "Bitwarden",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:black",
+      "name": "Black",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:blinker",
+      "name": "blinker",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:blitzjs",
+      "name": "Blitz.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:bloodhound",
+      "name": "BloodHound",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:bludit",
+      "name": "Bludit",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:body-parser",
+      "name": "body-parser",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:boltcms",
+      "name": "Bolt CMS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:bookshelf",
+      "name": "Bookshelf.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:bookstack",
+      "name": "BookStack",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:boto3",
+      "name": "Boto3",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:brotli",
+      "name": "brotli",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:browserify",
+      "name": "Browserify",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "13",
+        "15",
+        "16"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:brunch",
+      "name": "Brunch",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:buf",
+      "name": "Buf",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:build",
+      "name": "build",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:buildah",
+      "name": "Buildah",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:buildbot",
+      "name": "Buildbot",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:byobu",
+      "name": "Byobu",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cacheable",
+      "name": "cacheable",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cactus-compute",
+      "name": "Cactus Compute",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:casdoor",
+      "name": "Casdoor",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:catboost",
+      "name": "CatBoost",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:ccxt",
+      "name": "ccxt",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cdxgen",
+      "name": "CDXGen",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:centrifugo",
+      "name": "Centrifugo",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:chaos-mesh",
+      "name": "Chaos Mesh",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:chaosblade",
+      "name": "ChaosBlade",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:chapel",
+      "name": "Chapel",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cheerio",
+      "name": "cheerio",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:chocolatey",
+      "name": "Chocolatey",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:chokidar",
+      "name": "chokidar",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:circuitpython",
+      "name": "CircuitPython",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:citus",
+      "name": "Citus",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "14"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:clickhouse-connect",
+      "name": "clickhouse-connect",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:clone-deep",
+      "name": "clone-deep",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cloudflare-sandbox",
+      "name": "Cloudflare Sandbox SDK",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cloudflared",
+      "name": "Cloudflare Tunnel (cloudflared)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cobe",
+      "name": "Cobe",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cocoapods",
+      "name": "CocoaPods",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:code-server",
+      "name": "code-server",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:codecov",
+      "name": "Codecov",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "9",
+        "10"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:codenameone",
+      "name": "Codename One",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cognee",
+      "name": "Cognee",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:coinbase-wallet-sdk",
+      "name": "Coinbase Wallet SDK",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:colord",
+      "name": "Colord",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:commix",
+      "name": "Commix",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:conan",
+      "name": "Conan",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:concourse",
+      "name": "Concourse",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:conda",
+      "name": "Conda",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4",
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:confluentinc-kafka-javascript",
+      "name": "@confluentinc/kafka-javascript",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:conjur",
+      "name": "CyberArk Conjur",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:connectrpc-connect",
+      "name": "ConnectRPC (Connect)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:connectrpc-connect-node",
+      "name": "@connectrpc/connect-node",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:constructs",
+      "name": "constructs",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:contextily",
+      "name": "contextily",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cookie",
+      "name": "cookie",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:coq",
+      "name": "Coq (Rocq)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "8"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cors",
+      "name": "cors",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cowboy",
+      "name": "Cowboy (Erlang)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:crawlee",
+      "name": "crawlee",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:crossplane",
+      "name": "Crossplane",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:crypto-js",
+      "name": "CryptoJS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:crystal",
+      "name": "Crystal",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cyclejs",
+      "name": "Cycle.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cython",
+      "name": "Cython",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:cytoscape",
+      "name": "Cytoscape.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dacite",
+      "name": "dacite",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dafny",
+      "name": "Dafny",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dagster",
+      "name": "Dagster",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dalfox",
+      "name": "Dalfox",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dayjs",
+      "name": "Day.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dbeaver",
+      "name": "DBeaver",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dbgate",
+      "name": "DbGate",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dedent",
+      "name": "dedent",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:delta-lake",
+      "name": "Delta Lake",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:deltalake",
+      "name": "deltalake",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dep-scan",
+      "name": "dep-scan (OWASP)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:deprecated",
+      "name": "Deprecated",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:deprecation",
+      "name": "deprecation",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dify",
+      "name": "Dify",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:directus",
+      "name": "Directus",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:distro",
+      "name": "distro",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dlt",
+      "name": "dlt",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dnf",
+      "name": "DNF",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:docker-compose",
+      "name": "Docker Compose",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:docsify",
+      "name": "Docsify",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:doctest",
+      "name": "doctest",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:doctrine",
+      "name": "Doctrine ORM",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:doris",
+      "name": "Apache Doris",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:dotnet-maui",
+      "name": ".NET MAUI",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:drone",
+      "name": "Drone CI",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:duckdb-node-api",
+      "name": "@duckdb/node-api",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:duktape",
+      "name": "Duktape",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:echo",
+      "name": "Echo (Go)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:effect",
+      "name": "Effect",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:element-plus",
+      "name": "Element Plus",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:eleventy",
+      "name": "Eleventy (11ty)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:elf-state",
+      "name": "Elf",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:elixir",
+      "name": "Elixir",
+      "reason": "matched_product_but_no_cycle_for_target_majors",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {
+        "slug": "elixir",
+        "source_url": "https://endoflife.date/api/elixir.json",
+        "unmapped_majors": [
+          {
+            "major": "0",
+            "reason": "no cycle matching major '0' in product 'elixir' releases from https://endoflife.date/api/elixir.json (exact/prefix per task; cycles fetched this session: ['1.20', '1.19', '1.18', '1.17', '1.16']... total 17)"
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:elysia",
+      "name": "Elysia",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:emissary",
+      "name": "Emissary-ingress (Ambassador)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:empathic",
+      "name": "empathic",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:emscripten",
+      "name": "Emscripten",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:eslint-plugin-import",
+      "name": "eslint-plugin-import",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:eslint-plugin-promise",
+      "name": "eslint-plugin-promise",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:eslint-plugin-sonarjs",
+      "name": "eslint-plugin-sonarjs",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:esp-idf",
+      "name": "ESP-IDF",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:etcd",
+      "name": "etcd",
+      "reason": "matched_product_but_no_cycle_for_target_majors",
+      "target_majors": [
+        "0",
+        "2"
+      ],
+      "detail": {
+        "slug": "etcd",
+        "source_url": "https://endoflife.date/api/etcd.json",
+        "unmapped_majors": [
+          {
+            "major": "0",
+            "reason": "no cycle matching major '0' in product 'etcd' releases from https://endoflife.date/api/etcd.json (exact/prefix per task; cycles fetched this session: ['3.7', '3.6', '3.5', '3.4', '3.3']... total 8)"
+          },
+          {
+            "major": "2",
+            "reason": "no cycle matching major '2' in product 'etcd' releases from https://endoflife.date/api/etcd.json (exact/prefix per task; cycles fetched this session: ['3.7', '3.6', '3.5', '3.4', '3.3']... total 8)"
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:excalibur",
+      "name": "Excalibur.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:exchange-calendars",
+      "name": "exchange_calendars",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:fastjsonschema",
+      "name": "fastjsonschema",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:fastmcp",
+      "name": "fastmcp",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:feathers",
+      "name": "FeathersJS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:ffuf",
+      "name": "ffuf",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:fiber",
+      "name": "Fiber",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:fiftyone",
+      "name": "FiftyOne",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:file-saver",
+      "name": "FileSaver.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:fiona",
+      "name": "fiona",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:firebird",
+      "name": "Firebird",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:fish",
+      "name": "Fish",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:flagger",
+      "name": "Flagger",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:flags",
+      "name": "Flags SDK",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:flame",
+      "name": "Flame (game engine)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:flash-attention",
+      "name": "FlashAttention",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:flipt",
+      "name": "Flipt",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:fluentui",
+      "name": "Fluent UI",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:fluxcd",
+      "name": "Flux CD",
+      "reason": "matched_product_but_no_cycle_for_target_majors",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {
+        "slug": "flux",
+        "source_url": "https://endoflife.date/api/flux.json",
+        "unmapped_majors": [
+          {
+            "major": "0",
+            "reason": "no cycle matching major '0' in product 'flux' releases from https://endoflife.date/api/flux.json (exact/prefix per task; cycles fetched this session: ['2.10', '2.9', '2.8', '2.7', '2.6']... total 12)"
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:flyte",
+      "name": "Flyte",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:folium",
+      "name": "folium",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:forgit",
+      "name": "forgit",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:foundation-sites",
+      "name": "Foundation Sites",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:freertos",
+      "name": "FreeRTOS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "10"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:fsharp",
+      "name": "F#",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "11",
+        "12"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:fusionjs",
+      "name": "FusionJS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:garnet",
+      "name": "Garnet",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:gel",
+      "name": "Gel (EdgeDB)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:geopandas",
+      "name": "geopandas",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:gh-cli",
+      "name": "GitHub CLI (gh)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:ghost",
+      "name": "Ghost",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:giget",
+      "name": "giget",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:git-cliff",
+      "name": "git-cliff",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:git-extras",
+      "name": "git-extras",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:gitleaks",
+      "name": "Gitleaks",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:golangci-lint",
+      "name": "golangci-lint",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:google-api-python-client",
+      "name": "google-api-python-client",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:google-cloud-vertexai",
+      "name": "@google-cloud/vertexai",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:google-genai",
+      "name": "@google/genai",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:googlemaps-js-api-loader",
+      "name": "Google Maps JS API Loader",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:gosec",
+      "name": "gosec",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:granian",
+      "name": "granian",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:graphql-tag",
+      "name": "GraphQL Tag",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:grav",
+      "name": "Grav CMS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:great-expectations",
+      "name": "Great Expectations",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:groq-sdk",
+      "name": "Groq SDK",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:grpc-gateway",
+      "name": "grpc-gateway",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:grpc-grpc-js",
+      "name": "@grpc/grpc-js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:guac",
+      "name": "GUAC",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:guarddog",
+      "name": "GuardDog",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:gulp",
+      "name": "Gulp.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:gvisor",
+      "name": "gVisor",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:h5py",
+      "name": "h5py",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:hadolint",
+      "name": "hadolint",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:hasura",
+      "name": "Hasura GraphQL Engine",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:hatchling",
+      "name": "hatchling",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:hazelcast",
+      "name": "Hazelcast",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:heaps",
+      "name": "Heaps (Haxe game engine)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:heidisql",
+      "name": "HeidiSQL",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "9",
+        "10",
+        "11"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:helidon",
+      "name": "Helidon",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:helix",
+      "name": "Helix",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "22",
+        "23",
+        "24"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:helm",
+      "name": "Helm",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:helmfile",
+      "name": "Helmfile",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:heroui",
+      "name": "HeroUI (NextUI)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2"
+      ],
+      "detail": {
+        "pass2_veto_pairs_in_pool": [
+          "react"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:hex",
+      "name": "Hex",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:honggfuzz",
+      "name": "Honggfuzz",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:howler",
+      "name": "Howler.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:htmlhint",
+      "name": "htmlhint",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:htop",
+      "name": "htop",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:http-proxy",
+      "name": "http-proxy",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:httpcore",
+      "name": "httpcore",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:httpx-toolkit",
+      "name": "httpx (ProjectDiscovery)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:huggingface-hub",
+      "name": "huggingface-hub",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:huggingface-transformers",
+      "name": "@huggingface/transformers",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:hummingbird",
+      "name": "Hummingbird (Swift)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:hydra-core",
+      "name": "hydra-core",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:immich",
+      "name": "Immich",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:inertia",
+      "name": "Inertia.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {
+        "pass2_veto_pairs_in_pool": [
+          "react"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:infer",
+      "name": "Infer (Meta)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:instructor",
+      "name": "instructor",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:isomorphic-git",
+      "name": "isomorphic-git",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:isort",
+      "name": "isort",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:itemloaders",
+      "name": "itemloaders",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:jinja2",
+      "name": "Jinja2",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:joblib",
+      "name": "joblib",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:joplin",
+      "name": "Joplin",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:joserfc",
+      "name": "joserfc",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:json-schema-traverse",
+      "name": "json-schema-traverse",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:json-stringify-safe",
+      "name": "json-stringify-safe",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:jsonpatch",
+      "name": "jsonpatch",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:jsonref",
+      "name": "jsonref",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:julia",
+      "name": "Julia",
+      "reason": "matched_product_but_no_cycle_for_target_majors",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {
+        "slug": "julia",
+        "source_url": "https://endoflife.date/api/julia.json",
+        "unmapped_majors": [
+          {
+            "major": "0",
+            "reason": "no cycle matching major '0' in product 'julia' releases from https://endoflife.date/api/julia.json (exact/prefix per task; cycles fetched this session: ['1.13', '1.12', '1.11', '1.10', '1.6']... total 6)"
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:just",
+      "name": "just",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:k3d",
+      "name": "k3d",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:k6",
+      "name": "k6",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:kamal",
+      "name": "Kamal",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:kedro",
+      "name": "Kedro",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:keydb",
+      "name": "KeyDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:kitura",
+      "name": "Kitura (Swift)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:kivy",
+      "name": "Kivy",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:koa",
+      "name": "Koa",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:kpt",
+      "name": "kpt",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:krkn",
+      "name": "Krkn",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:ktlint",
+      "name": "ktlint",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:kubeflow",
+      "name": "Kubeflow",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:kubernetes-client-node",
+      "name": "Kubernetes Client (Node)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:kubescape",
+      "name": "Kubescape",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:kubevirt",
+      "name": "KubeVirt",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:langchain-core",
+      "name": "LangChain Core (JS)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:langchain-openai",
+      "name": "@langchain/openai",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {
+        "pass2_veto_pairs_in_pool": [
+          "openai-api-models"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:langchain4j",
+      "name": "LangChain4j",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:langflow",
+      "name": "Langflow",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:langwatch",
+      "name": "LangWatch",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:lark",
+      "name": "lark",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:launchdarkly-js-client-sdk",
+      "name": "LaunchDarkly JS Client SDK",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:launchdarkly-node-server-sdk",
+      "name": "LaunchDarkly Node Server SDK",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "8"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:lens",
+      "name": "Lens (Kubernetes IDE)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:libgdx",
+      "name": "libGDX",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:libphonenumber-js",
+      "name": "Libphonenumber.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:librosa",
+      "name": "librosa",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:lighthouse",
+      "name": "Lighthouse",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:lightning",
+      "name": "PyTorch Lightning",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:lite-xl",
+      "name": "Lite XL",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:litellm",
+      "name": "litellm",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:litmuschaos",
+      "name": "LitmusChaos",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:livekit",
+      "name": "LiveKit",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:livekit-agents",
+      "name": "LiveKit Agents",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:livekit-client",
+      "name": "Livekit Client",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:livekit-components-react",
+      "name": "Components React",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:llama-stack",
+      "name": "Llama Stack (Meta)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:localai",
+      "name": "LocalAI",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:localforage",
+      "name": "Localforage",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:loco",
+      "name": "Loco (Rust)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:locust",
+      "name": "Locust",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:logseq",
+      "name": "Logseq",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:love2d",
+      "name": "LÖVE",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:luarocks",
+      "name": "LuaRocks",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:lucia",
+      "name": "Lucia",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:lucide-react",
+      "name": "Lucide",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:lunr",
+      "name": "Lunr.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:lvgl",
+      "name": "LVGL",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:magic-string",
+      "name": "magic-string",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:magit",
+      "name": "Magit",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mako",
+      "name": "Mako",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mamba",
+      "name": "Mamba",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:manticoresearch",
+      "name": "Manticore Search",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "9",
+        "10",
+        "13"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:markdownify",
+      "name": "markdownify",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:marker",
+      "name": "Marker (PDF extraction)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:martini",
+      "name": "Martini (Go)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:materialize",
+      "name": "Materialize",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mcp",
+      "name": "mcp",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mcp-proxy",
+      "name": "mcp-proxy",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mdxeditor-editor",
+      "name": "MDXEditor",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mediapipe-tasks-vision",
+      "name": "Tasks Vision",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "20230919",
+        "20230920"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:medusa",
+      "name": "Medusa",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:meltano",
+      "name": "Meltano",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mem0",
+      "name": "Mem0",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:memgraph",
+      "name": "Memgraph",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:meshoptimizer",
+      "name": "Meshoptimizer",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:meson",
+      "name": "Meson",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:metabase",
+      "name": "Metabase",
+      "reason": "matched_product_but_no_cycle_for_target_majors",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {
+        "slug": "metabase",
+        "source_url": "https://endoflife.date/api/metabase.json",
+        "unmapped_majors": [
+          {
+            "major": "1",
+            "reason": "no cycle matching major '1' in product 'metabase' releases from https://endoflife.date/api/metabase.json (exact/prefix per task; cycles fetched this session: ['0.65', '0.64', '0.63', '0.62', '0.61']... total 57)"
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:micro-editor",
+      "name": "Micro",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:minikube",
+      "name": "Minikube",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:minimist",
+      "name": "minimist",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mistralai",
+      "name": "mistralai",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mistralai-mistralai",
+      "name": "Mistral AI SDK",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mitmproxy",
+      "name": "mitmproxy",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mlrun",
+      "name": "MLRun",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mockoon",
+      "name": "Mockoon",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:modelcontextprotocol-sdk",
+      "name": "MCP TypeScript SDK (v1)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mongoose-c",
+      "name": "Mongoose (C embedded web server)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "5",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:ms-swift",
+      "name": "MS-SWIFT",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:msal",
+      "name": "msal",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:msgpack",
+      "name": "msgpack",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:msw",
+      "name": "MSW",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mybatis",
+      "name": "MyBatis",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mysql-connector-python",
+      "name": "mysql-connector-python",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "8",
+        "9"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:mysten-sui",
+      "name": "Sui TS SDK",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:nanostores",
+      "name": "Nanostores",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:napi-rs-canvas",
+      "name": "@napi-rs/canvas",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:narwhals",
+      "name": "narwhals",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:nebulagraph",
+      "name": "NebulaGraph",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:neondatabase-serverless",
+      "name": "@neondatabase/serverless",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:nerdctl",
+      "name": "nerdctl",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:netbeans",
+      "name": "Apache NetBeans",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:nmap",
+      "name": "Nmap",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:nodeenv",
+      "name": "nodeenv",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:npm-run-all",
+      "name": "npm-run-all",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:nsq",
+      "name": "NSQ",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:numeral",
+      "name": "Numeral",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:oauth2-proxy",
+      "name": "OAuth2 Proxy",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:ocaml",
+      "name": "OCaml",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:octobercms",
+      "name": "October CMS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:oh-my-posh",
+      "name": "Oh My Posh",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:okteto",
+      "name": "Okteto",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:omegaconf",
+      "name": "omegaconf",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:onefetch",
+      "name": "onefetch",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:onlook",
+      "name": "Onlook",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:onsen-ui",
+      "name": "Onsen UI",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:opam",
+      "name": "opam",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:openbmc",
+      "name": "OpenBMC",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:opencart",
+      "name": "OpenCart",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:opencode",
+      "name": "OpenCode",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:openebs",
+      "name": "OpenEBS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:openfeature",
+      "name": "OpenFeature",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:openobserve",
+      "name": "OpenObserve",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:openssf-scorecard",
+      "name": "OpenSSF Scorecard",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:opentelemetry-api",
+      "name": "OpenTelemetry API",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:openvas",
+      "name": "OpenVAS (Greenbone)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "5",
+        "6",
+        "7",
+        "20",
+        "21",
+        "22"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:opik",
+      "name": "Opik",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:orc",
+      "name": "Apache ORC",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:orchardcore",
+      "name": "Orchard Core",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:orientdb",
+      "name": "OrientDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:orleans",
+      "name": "Orleans (Microsoft)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "7",
+        "8",
+        "9"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:ormsgpack",
+      "name": "ormsgpack",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:ory",
+      "name": "ORY Stack",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "25"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:oss-review-toolkit",
+      "name": "OSS Review Toolkit",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "71",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "90",
+        "91",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "97",
+        "98",
+        "99",
+        "100"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:outlines",
+      "name": "outlines",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pa11y",
+      "name": "pa11y",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "7",
+        "8",
+        "9"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:paddle-paddle-js",
+      "name": "@paddle/paddle-js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:paddle-paddle-node-sdk",
+      "name": "@paddle/paddle-node-sdk",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pagefind",
+      "name": "Pagefind",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:papaparse",
+      "name": "papaparse",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:parlant",
+      "name": "Parlant",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:parseable",
+      "name": "Parseable",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:parsel",
+      "name": "parsel",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:passbolt",
+      "name": "Passbolt",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:payload",
+      "name": "Payload CMS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:paypal-paypal-server-sdk",
+      "name": "@paypal/paypal-server-sdk",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pdf-lib",
+      "name": "pdf-lib",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:perfetto",
+      "name": "Perfetto",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:petals",
+      "name": "Petals",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pg-mem",
+      "name": "pg-mem",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:phalcon",
+      "name": "Phalcon",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:phoenix",
+      "name": "Phoenix",
+      "reason": "matched_product_but_no_cycle_for_target_majors",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {
+        "slug": "phoenix-framework",
+        "source_url": "https://endoflife.date/api/phoenix-framework.json",
+        "unmapped_majors": [
+          {
+            "major": "0",
+            "reason": "no cycle matching major '0' in product 'phoenix-framework' releases from https://endoflife.date/api/phoenix-framework.json (exact/prefix per task; cycles fetched this session: ['1.8', '1.7', '1.6', '1.5', '1.4']... total 9)"
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:phpcs",
+      "name": "PHP_CodeSniffer",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:phpstan",
+      "name": "PHPStan",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:phpunit",
+      "name": "PHPUnit",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pico-sdk",
+      "name": "Raspberry Pi Pico SDK",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:picocolors",
+      "name": "picocolors",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pinecone-database-pinecone",
+      "name": "@pinecone-database/pinecone",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pipecat",
+      "name": "Pipecat",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pipenv",
+      "name": "Pipenv",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2018",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:platformdirs",
+      "name": "platformdirs",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:platformio",
+      "name": "PlatformIO",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:play-framework",
+      "name": "Play Framework",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:playcanvas",
+      "name": "PlayCanvas",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:please",
+      "name": "Please",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "14",
+        "15",
+        "16"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:plug",
+      "name": "Plug (Elixir)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:poem",
+      "name": "Poem (Rust)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:poetry",
+      "name": "Poetry",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:poetry-core",
+      "name": "poetry-core",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:polars",
+      "name": "Polars",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:polymer",
+      "name": "Polymer",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:postgraphile",
+      "name": "PostGraphile",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:praisonai",
+      "name": "PraisonAI",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pre-commit",
+      "name": "pre-commit",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:prefect",
+      "name": "Prefect",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:prestashop",
+      "name": "PrestaShop",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "8"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:prism",
+      "name": "Prism (Stoplight)",
+      "reason": "pass2_vetoed_pair_blocked_on_exact_hit_no_fetch_no_draft",
+      "target_majors": [
+        "0",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {
+        "blocked_slugs": [
+          "nutanix-prism"
+        ],
+        "pass2_veto_pairs_in_pool": [
+          "nutanix-prism"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:procrastinate",
+      "name": "procrastinate",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:prompts",
+      "name": "prompts",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:prosemirror-model",
+      "name": "prosemirror-model",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:prosemirror-view",
+      "name": "prosemirror-view",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:prowler",
+      "name": "Prowler",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:psalm",
+      "name": "Psalm (PHP)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pycryptodome",
+      "name": "pycryptodome",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pyglet",
+      "name": "pyglet",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pylint",
+      "name": "Pylint",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pymssql",
+      "name": "pymssql",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pymupdf",
+      "name": "pymupdf",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pymysql",
+      "name": "PyMySQL",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pynacl",
+      "name": "PyNaCl",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pyproject-hooks",
+      "name": "pyproject-hooks",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pyrefly",
+      "name": "Pyrefly",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:pytest-asyncio",
+      "name": "pytest-asyncio",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:python-dotenv",
+      "name": "python-dotenv",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:python-pptx",
+      "name": "python-pptx",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:qr-code-styling",
+      "name": "Qr Code Styling",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:quartz",
+      "name": "Quartz",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:quartz-scheduler",
+      "name": "Quartz Scheduler",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:questdb",
+      "name": "QuestDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:quill",
+      "name": "Quill",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:qwik",
+      "name": "Qwik",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:racket",
+      "name": "Racket",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "8"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:radare2",
+      "name": "radare2",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rainbow-me-rainbowkit",
+      "name": "@rainbow-me/rainbowkit",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rancher-desktop",
+      "name": "Rancher Desktop",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rasterio",
+      "name": "rasterio",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:ravendb",
+      "name": "RavenDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "5",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:react-email-components",
+      "name": "Components",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:react-google-maps-api",
+      "name": "React Google Maps",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:react-native-async-storage-async-storage",
+      "name": "Async Storage",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:react-native-fs",
+      "name": "React Native Fs",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:react-spring-core",
+      "name": "Core",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "9"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:react-spring-web",
+      "name": "Web",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "9"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:realm",
+      "name": "Realm",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "13",
+        "20"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:redis-insight",
+      "name": "RedisInsight",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:redwoodjs",
+      "name": "RedwoodJS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:renpy",
+      "name": "Ren'Py",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:requests",
+      "name": "Requests (Python)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:requests-toolbelt",
+      "name": "requests-toolbelt",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rescript",
+      "name": "ReScript",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rethinkdb",
+      "name": "RethinkDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:retirejs",
+      "name": "Retire.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "4",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:revel",
+      "name": "Revel (Go)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rich-click",
+      "name": "rich-click",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:riot-os",
+      "name": "RIOT OS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:risingwave",
+      "name": "RisingWave",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rocksdb",
+      "name": "RocksDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rolldown",
+      "name": "Rolldown",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rr",
+      "name": "rr debugger",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rspack",
+      "name": "Rspack",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rt-thread",
+      "name": "RT-Thread",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rubocop",
+      "name": "RuboCop",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rubygems",
+      "name": "RubyGems",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:rust",
+      "name": "Rust",
+      "reason": "matched_product_but_no_cycle_for_target_majors",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {
+        "slug": "rust",
+        "source_url": "https://endoflife.date/api/rust.json",
+        "unmapped_majors": [
+          {
+            "major": "0",
+            "reason": "no cycle matching major '0' in product 'rust' releases from https://endoflife.date/api/rust.json (exact/prefix per task; cycles fetched this session: ['1.100', '1.99', '1.98', '1.97', '1.96']... total 72)"
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:salvo",
+      "name": "Salvo (Rust)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:sandpack",
+      "name": "Sandpack",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:sanic",
+      "name": "Sanic",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:sax",
+      "name": "sax",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:scalar-api-reference",
+      "name": "Scalar API Reference",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:scanpy",
+      "name": "scanpy",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:scramp",
+      "name": "scramp",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:seldon",
+      "name": "Seldon Core",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:selectolax",
+      "name": "selectolax",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:semantic-release",
+      "name": "semantic-release",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:semantic-ui",
+      "name": "Semantic UI",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:serde",
+      "name": "Serde",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:serve-static",
+      "name": "serve-static",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:serverless-framework",
+      "name": "Serverless Framework",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:sfml",
+      "name": "SFML",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:shapely",
+      "name": "shapely",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:sherpa-onnx",
+      "name": "sherpa-onnx",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:shiki",
+      "name": "Shiki",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:shopify-flash-list",
+      "name": "FlashList",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:skaffold",
+      "name": "Skaffold",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:skopeo",
+      "name": "Skopeo",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:skyvern",
+      "name": "Skyvern",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:slim",
+      "name": "Slim (PHP)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:smol",
+      "name": "smol",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:smol-toml",
+      "name": "smol-toml",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:soketi",
+      "name": "Soketi",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:solidstart",
+      "name": "SolidStart",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:sonarqube",
+      "name": "SonarQube",
+      "reason": "ambiguous_multi_product_exact_match_pass1_vetoed_no_fetch_no_draft",
+      "target_majors": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "24",
+        "25"
+      ],
+      "detail": {
+        "candidate_slugs": [
+          "sonarqube-community",
+          "sonarqube-server"
+        ],
+        "pass2_veto_pairs_in_pool": [
+          "sonarqube-community",
+          "sonarqube-server"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:sortablejs",
+      "name": "SortableJS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:spack",
+      "name": "Spack",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:speakeasy",
+      "name": "Speakeasy",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:spin",
+      "name": "Spin",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:spring-ai",
+      "name": "Spring AI",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:sqlectron",
+      "name": "Sqlectron",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:sqlfluff",
+      "name": "SQLFluff",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:srvx",
+      "name": "srvx",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:sst",
+      "name": "SST",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:stack",
+      "name": "Stack (Haskell)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:stagehand",
+      "name": "Stagehand",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:standard-version",
+      "name": "standard-version",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "8"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:starlette",
+      "name": "Starlette",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:starrocks",
+      "name": "StarRocks",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:starship",
+      "name": "Starship",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:staticcheck",
+      "name": "staticcheck",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2017",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:statsig-js-client",
+      "name": "@statsig/js-client",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:storm",
+      "name": "Apache Storm",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:storybook",
+      "name": "Storybook",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:strace",
+      "name": "strace",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4",
+        "5",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:strands-agents",
+      "name": "AWS Strands Agents",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:strongswan",
+      "name": "strongSwan",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:subfinder",
+      "name": "subfinder",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:surrealdb",
+      "name": "SurrealDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:swagger",
+      "name": "Swagger tooling",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:swoole",
+      "name": "Swoole",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "4",
+        "5"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:swr",
+      "name": "SWR",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:sympy",
+      "name": "sympy",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tables",
+      "name": "tables",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:taiko",
+      "name": "Taiko",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:talos",
+      "name": "Talos Linux",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tanstack-form",
+      "name": "TanStack Form",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tapable",
+      "name": "tapable",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:taskfile",
+      "name": "Taskfile",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tekton",
+      "name": "Tekton",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tempo",
+      "name": "Grafana Tempo",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:temporal",
+      "name": "Temporal",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:temporalio-client",
+      "name": "Temporal TypeScript Client",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:temporalio-worker",
+      "name": "@temporalio/worker",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tensorrt-llm",
+      "name": "TensorRT-LLM",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:terminusdb",
+      "name": "TerminusDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "10",
+        "11"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:terragrunt",
+      "name": "Terragrunt",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:terser-webpack-plugin",
+      "name": "terser-webpack-plugin",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:testcontainers-postgresql",
+      "name": "@testcontainers/postgresql",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "detail": {
+        "pass2_veto_pairs_in_pool": [
+          "postgresql"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:textual",
+      "name": "Textual",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tfx",
+      "name": "TensorFlow Extended (TFX)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:theia",
+      "name": "Eclipse Theia",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:three-stdlib",
+      "name": "Three Stdlib",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tilix",
+      "name": "Tilix",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:timescaledb",
+      "name": "TimescaleDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tinycolor2",
+      "name": "TinyColor2",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tiptap",
+      "name": "Tiptap",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:together",
+      "name": "together",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tomli",
+      "name": "tomli",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tomli-w",
+      "name": "tomli-w",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:toolz",
+      "name": "toolz",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:torchaudio",
+      "name": "torchaudio",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tortoise-orm",
+      "name": "Tortoise ORM",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:toxiproxy",
+      "name": "Toxiproxy",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:traceroot",
+      "name": "traceroot",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tree-kill",
+      "name": "tree-kill",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:trigger-dev-sdk",
+      "name": "@trigger.dev/sdk",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:trino",
+      "name": "Trino",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "477",
+        "478",
+        "479",
+        "480",
+        "481",
+        "482",
+        "483"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:triton",
+      "name": "Triton Inference Server",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tsed",
+      "name": "Ts.ED",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "6",
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tslib",
+      "name": "tslib",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:tweetnacl",
+      "name": "tweetnacl",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:ty",
+      "name": "ty (Astral)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:typedb",
+      "name": "TypeDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:typedoc",
+      "name": "TypeDoc",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:typeorm",
+      "name": "TypeORM",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:typescript-eslint",
+      "name": "typescript-eslint",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:typesense",
+      "name": "Typesense",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:uikit",
+      "name": "UIkit",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:unbuild",
+      "name": "unbuild",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:undetected-chromedriver",
+      "name": "undetected-chromedriver",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:unleash",
+      "name": "Unleash",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:unplugin",
+      "name": "unplugin",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:upstash-redis",
+      "name": "Upstash Redis",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {
+        "pass2_veto_pairs_in_pool": [
+          "redis"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:uptrace",
+      "name": "Uptrace",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:vald",
+      "name": "Vald",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:valibot",
+      "name": "valibot",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:vcpkg",
+      "name": "vcpkg",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:vespa",
+      "name": "Vespa",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "7"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:viem",
+      "name": "Viem",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:vite-plugin-pwa",
+      "name": "vite-plugin-pwa",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:vscode-vsce",
+      "name": "vsce",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:wafw00f",
+      "name": "WAFW00F",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:wagmi",
+      "name": "Wagmi",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:wagmi-core",
+      "name": "Wagmi Core",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:wasmer",
+      "name": "Wasmer",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:wasmtime",
+      "name": "Wasmtime",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "49",
+        "50",
+        "51"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:watchfiles",
+      "name": "watchfiles",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:watchpack",
+      "name": "watchpack",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:web2py",
+      "name": "web2py",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:websocket-client",
+      "name": "websocket-client",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:why-is-node-running",
+      "name": "why-is-node-running",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:whylogs",
+      "name": "WhyLogs",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:wikijs",
+      "name": "Wiki.js",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:windows-terminal",
+      "name": "Windows Terminal",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1708",
+        "1810",
+        "1904"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:wiremock",
+      "name": "WireMock",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:woocommerce",
+      "name": "WooCommerce",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:wxwidgets",
+      "name": "wxWidgets",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:xenova-transformers",
+      "name": "Transformers.js (Xenova)",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:xinference",
+      "name": "Xinference",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:xmltodict",
+      "name": "xmltodict",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:xtdb",
+      "name": "XTDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:xyflow-react",
+      "name": "React Flow",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "12"
+      ],
+      "detail": {
+        "pass2_veto_pairs_in_pool": [
+          "react"
+        ]
+      }
+    },
+    {
+      "record_id": "tech:yaak",
+      "name": "Yaak",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:yazi",
+      "name": "Yazi",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "25"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:yfinance",
+      "name": "yfinance",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:yugabytedb",
+      "name": "YugabyteDB",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "2024",
+        "2025"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:yup",
+      "name": "Yup",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:zephyr",
+      "name": "Zephyr RTOS",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:zipkin",
+      "name": "Zipkin",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:zitadel",
+      "name": "ZITADEL",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "2",
+        "3"
+      ],
+      "detail": {}
+    },
+    {
+      "record_id": "tech:zrok",
+      "name": "zrok",
+      "reason": "no_exact_normalized_alias_name_match",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "detail": {}
+    }
+  ]
+}
