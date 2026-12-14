@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:conf
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-006"]
+  - target_id: tech:cosmiconfig
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-007"]
+  - target_id: tech:eas-cli
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-008"]
+  - target_id: tech:typespec
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists env-paths version 4.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/env-paths", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.0", "observed_at": "2026-12-12"}
@@ -55,6 +71,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:conf for tech:env-paths: Reciprocity draft: reverse of original catalog edge tech:conf -requires(unknown)-> tech:env-paths (ev-008 on tech:conf); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry…'
+    source_url: https://registry.npmjs.org/conf
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:cosmiconfig for tech:env-paths: Reciprocity draft: reverse of original catalog edge tech:cosmiconfig -requires(unknown)-> tech:env-paths (ev-005 on tech:cosmiconfig); re-fetched evidence_url 2026-12-14…'
+    source_url: https://registry.npmjs.org/cosmiconfig
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:eas-cli for tech:env-paths: Reciprocity draft: reverse of original catalog edge tech:eas-cli -requires(unknown)-> tech:env-paths (ev-011 on tech:eas-cli); re-fetched evidence_url 2026-12-14 (HTTP 200): npm…'
+    source_url: https://registry.npmjs.org/eas-cli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship works_with tech:typespec for tech:env-paths: Reciprocity draft: reverse of original catalog edge tech:typespec -requires(unknown)-> tech:env-paths (ev-005 on tech:typespec); re-fetched evidence_url 2026-12-14 (HTTP 200):…'
+    source_url: https://registry.npmjs.org/%40typespec%2Fcompiler
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

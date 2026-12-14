@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:bull
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-007"]
+  - target_id: tech:parcel
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-008"]
+  - target_id: tech:testcontainers
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists get-port version 7.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/get-port", "source_tier": "tier2_registry_advisory", "version_scope": "7.2.0", "observed_at": "2026-12-12"}
@@ -61,6 +73,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:bull for tech:get-port: Reciprocity draft: reverse of original catalog edge tech:bull -requires(unknown)-> tech:get-port (ev-006 on tech:bull); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry…'
+    source_url: https://registry.npmjs.org/bull
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:parcel for tech:get-port: Reciprocity draft: reverse of original catalog edge tech:parcel -requires(unknown)-> tech:get-port (ev-012 on tech:parcel); re-fetched evidence_url 2026-12-14 (HTTP 200): npm…'
+    source_url: https://registry.npmjs.org/parcel-bundler
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship works_with tech:testcontainers for tech:get-port: Reciprocity draft: reverse of original catalog edge tech:testcontainers -requires(unknown)-> tech:get-port (ev-006 on tech:testcontainers); re-fetched evidence_url…'
+    source_url: https://registry.npmjs.org/testcontainers
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

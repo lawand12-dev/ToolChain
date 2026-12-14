@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:commitizen
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-005"]
+  - target_id: tech:promptfoo
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-006"]
+  - target_id: tech:shadcn-ui
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-007"]
+  - target_id: tech:typeorm
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists dedent version 1.7.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/dedent", "source_tier": "tier2_registry_advisory", "version_scope": "1.7.2", "observed_at": "2026-12-12"}
@@ -49,6 +65,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:commitizen for tech:dedent: Reciprocity draft: reverse of original catalog edge tech:commitizen -requires(unknown)-> tech:dedent (ev-004 on tech:commitizen); re-fetched evidence_url 2026-12-14 (HTTP 200):…'
+    source_url: https://registry.npmjs.org/commitizen
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:promptfoo for tech:dedent: Reciprocity draft: reverse of original catalog edge tech:promptfoo -requires(unknown)-> tech:dedent (ev-022 on tech:promptfoo); re-fetched evidence_url 2026-12-14 (HTTP 200): npm…'
+    source_url: https://registry.npmjs.org/promptfoo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:shadcn-ui for tech:dedent: Reciprocity draft: reverse of original catalog edge tech:shadcn-ui -requires(unknown)-> tech:dedent (ev-008 on tech:shadcn-ui); re-fetched evidence_url 2026-12-14 (HTTP 200): npm…'
+    source_url: https://registry.npmjs.org/shadcn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:typeorm for tech:dedent: Reciprocity draft: reverse of original catalog edge tech:typeorm -requires(unknown)-> tech:dedent (ev-007 on tech:typeorm); re-fetched evidence_url 2026-12-14 (HTTP 200): npm…'
+    source_url: https://registry.npmjs.org/typeorm
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

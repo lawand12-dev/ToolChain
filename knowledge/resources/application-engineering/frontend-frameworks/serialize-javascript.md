@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:copy-webpack-plugin
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists serialize-javascript version 7.1.5 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/serialize-javascript", "source_tier": "tier2_registry_advisory", "version_scope": "7.1.5", "observed_at": "2026-12-12"}
@@ -55,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:copy-webpack-plugin for tech:serialize-javascript: Reciprocity draft: reverse of original catalog edge tech:copy-webpack-plugin -requires(unknown)-> tech:serialize-javascript (ev-005 on…'
+    source_url: https://registry.npmjs.org/copy-webpack-plugin
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

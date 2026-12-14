@@ -1,0 +1,90 @@
+[
+  {
+    "record_id": "resource:arc-agi",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=resource:arc-agi in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: ARC-AGI leaderboard/GPT/Claude/Gemini queries + scrape of arcprize.org/results returned a scores table under 'Model performance across ARC-AGI benchmarks' (rows such as 'GoogleGemini 4 Neon98.5%'); tabular scores are not a relationship sentence and the specific GPT/Gemini model versions have no catalog records (only API-family records) - rejected."
+  },
+  {
+    "record_id": "resource:javascript-info",
+    "reason": "Wave10 reciprocity rejected: incoming edge(s) are alternative_to only, out of scope for works_with-only reciprocal drafts (alternative_to reverse not drafted per instructions; substitution is not a works_with pairing): resource:javascript30 -alternative_to(verified)-> resource:javascript-info via https://javascript30.com/ (re-fetched HTTP 200, snippet names source product only, pool product absent); resource:you-dont-know-js -alternative_to(verified)-> resource:javascript-info via https://github.com/getify/You-Dont-Know-JS (re-fetched HTTP 200, snippet names source product only, pool product absent). Wave9: Wave9 search-driven: JavaScript.info/MDN queries found javascript.info 'Manuals and specifications' recommending that 'MDN (Mozilla) JavaScript Reference is the main manual...' - a manual recommendation on the tutorial site, not an integration/works-with sentence naming JavaScript.info + MDN; no other official pairing fetched."
+  },
+  {
+    "record_id": "tech:compressorjs",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:compressorjs in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: Compressorjs/React queries returned only third-party React blogs (Medium/CSDN); official site sentence is 'JavaScript image compressor' with no catalog target named."
+  },
+  {
+    "record_id": "tech:currency-js",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:currency-js in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: Currency.js Intl.NumberFormat/accounting.js queries returned MDN Intl pages and accounting.js's own site, neither naming Currency.js; no official both-products sentence fetched."
+  },
+  {
+    "record_id": "tech:debounce",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:debounce in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: debounce lodash/p-debounce queries found sindresorhus/debounce repo and es-toolkit Lodash-compat page with no sentence pairing sindresorhus debounce to a catalog target; p-debounce has no catalog record."
+  },
+  {
+    "record_id": "tech:deep-equal",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:deep-equal in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: deep-equal lodash/fast-deep-equal queries returned Node assert.deepEqual docs, es-toolkit isEqual compat page and third-party npm-compare; no official sentence pairing deep-equal (inspect-js) with a catalog record."
+  },
+  {
+    "record_id": "tech:file-saver",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:file-saver in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: FileSaver.js Blob/StreamSaver queries - official README suggests 'the more advanced StreamSaver.js' for large files, but StreamSaver has no catalog record; Blob/browsers have no records."
+  },
+  {
+    "record_id": "tech:howler",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:howler in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: Howler.js Phaser/Web Audio queries - official sentence 'howler.js is an audio library for the modern web. It defaults to Web Audio API and falls back to HTML5 Audio.' names only non-catalog targets; Phaser pairings are third-party blogs."
+  },
+  {
+    "record_id": "tech:interactjs",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:interactjs in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: InteractJS React/Vue/Angular queries + official docs snippet ('interact.js is a JavaScript library for drag and drop, resizing and multi-touch gestures for modern browsers') - framework hits are third-party ports/blogs only, no official both-products sentence."
+  },
+  {
+    "record_id": "tech:io-ts",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:io-ts in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: io-ts fp-ts/TypeScript queries - official docs sentence 'The Either type returned by decode is defined in fp-ts, a library containing implementations of common algebraic types in TypeScript.' fp-ts has no catalog record and the sentence does not pair io-ts with TypeScript as a product relationship."
+  },
+  {
+    "record_id": "tech:js-joda-core",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:js-joda-core in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: js-joda Java/React/Moment queries - official 'js-joda is an immutable date and time library for JavaScript.'; prior rejected angles stand (Java port-origin sentence, React/Flux sentence lacking js-joda token) and no new official both-products sentence was fetched."
+  },
+  {
+    "record_id": "tech:kill-port",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:kill-port in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: kill-port lsof/Node queries - official README sentence 'Kill any process running on a specified port.' names no catalog target; lsof has no catalog record."
+  },
+  {
+    "record_id": "tech:lottie-web",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:lottie-web in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: Lottie Web React/Vue/React Native/dotLottie queries - Airbnb docs list sibling platforms ('Lottie for Android, iOS, Web, React Native, and Windows...') with no pairing sentence between lottie-web and lottie-react-native; Adobe After Effects/Bodymovin have no records."
+  },
+  {
+    "record_id": "tech:multiformats",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:multiformats in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: multiformats IPFS/Filecoin queries + official docs ('This library defines common interfaces and low level building blocks for various interrelated multiformat technologies (multicodec, multihash, multibase, and CID).') - IPFS/Filecoin have no catalog records and no other catalog target is named."
+  },
+  {
+    "record_id": "tech:npm-normalize-package-bin",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:npm-normalize-package-bin in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: npm-normalize-package-bin npm queries returned only 'Turn any flavor of allowable package.json bin into a normalized object.' - npm-org repo context names no npm/Node.js target in a sentence."
+  },
+  {
+    "record_id": "tech:numeral",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:numeral in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: Numeral.js moment/accounting/locales queries + official site snippet ('Numbers can be formatted to look like currency, percentages, times, or even plain old numbers...') name no catalog target."
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:serialport-parser-readline in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: SerialPort/ReadlineParser queries + serialport.io snippet ('A transform stream that emits data after a newline delimiter is received.') - SerialPort has no catalog record (only this parser record itself exists)."
+  },
+  {
+    "record_id": "tech:short-unique-id",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:short-unique-id in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: short-unique-id UUID queries + scrape of shortunique.id ('library for generating random or sequential UUID of any length', 'with a default UUID length of 6') - UUID here is the identifier format, not the tech:uuid package, and no explicit replacement sentence naming the uuid package was fetched."
+  },
+  {
+    "record_id": "tech:speakeasy",
+    "reason": "Wave10 reciprocity rejected: incoming edge(s) are alternative_to only, out of scope for works_with-only reciprocal drafts (alternative_to reverse not drafted per instructions; substitution is not a works_with pairing): tech:otplib -alternative_to(conditional)-> tech:speakeasy via https://registry.npmjs.org/otplib (re-fetched HTTP 200, snippet names source product only, pool product absent). Wave9: Wave9 search-driven: speakeasy otplib/Google Authenticator queries - official 'Speakeasy is a one-time passcode generator, ideal for use in two-factor authentication, that supports Google Authenticator and other two-factor devices.' Google Authenticator has no catalog record; otplib pairing exists only on third-party compare sites."
+  },
+  {
+    "record_id": "tech:terminal-link",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:terminal-link in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: terminal-link iTerm2/WezTerm queries - official 'Create clickable links in the terminal.' with supported terminals only via external gist; WezTerm hyperlink docs name no terminal-link."
+  },
+  {
+    "record_id": "tech:text-table",
+    "reason": "Wave10 reciprocity: no incoming catalog edge (no relationship with target_id=tech:text-table in generated/catalog.json, searched all 3226 records) and no other record evidence claim pairing both product names (refined claim search over evidence[].claim with pool/source name variants, word-boundary, wrong-package substrings excluded); no reciprocity candidate to re-fetch. Wave9: Wave9 search-driven: text-table cli-table/browserify/Node queries - npm/README wording ('generate borderless text table strings suitable for printing to stdout') names no catalog target; hits are third-party tutorials."
+  },
+  {
+    "record_id": "tech:tinycolor2",
+    "reason": "Wave10 reciprocity rejected: incoming edge(s) are alternative_to only, out of scope for works_with-only reciprocal drafts (alternative_to reverse not drafted per instructions; substitution is not a works_with pairing): tech:chroma-js -alternative_to(conditional)-> tech:tinycolor2 via https://registry.npmjs.org/chroma-js (re-fetched HTTP 200, snippet names source product only, pool product absent). Wave9: Wave9 search-driven: TinyColor2 chroma.js queries + scrape of bgrins.github.io/TinyColor/ ('TinyColor is a micro framework for inputting colors and outputting colors as different formats.'; Credit list less.js/jQuery xColor) - JavaScript has no record and a credit acknowledgment is not an integration sentence; no chroma.js pairing fetched."
+  }
+]

@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:concurrently
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-006"]
+  - target_id: tech:stryker-mutator-core
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-007"]
+  - target_id: tech:tsup
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists tree-kill version 1.2.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/tree-kill", "source_tier": "tier2_registry_advisory", "version_scope": "1.2.2", "observed_at": "2026-12-12"}
@@ -55,6 +67,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:concurrently for tech:tree-kill: Reciprocity draft: reverse of original catalog edge tech:concurrently -requires(unknown)-> tech:tree-kill (ev-007 on tech:concurrently); re-fetched evidence_url 2026-12-14…'
+    source_url: https://registry.npmjs.org/concurrently
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:stryker-mutator-core for tech:tree-kill: Reciprocity draft: reverse of original catalog edge tech:stryker-mutator-core -requires(unknown)-> tech:tree-kill (ev-011 on tech:stryker-mutator-core); re-fetched…'
+    source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:tsup for tech:tree-kill: Reciprocity draft: reverse of original catalog edge tech:tsup -requires(unknown)-> tech:tree-kill (ev-011 on tech:tsup); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry…'
+    source_url: https://registry.npmjs.org/tsup
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

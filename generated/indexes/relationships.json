@@ -2488,6 +2488,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:p-timeout",
+        "target_id": "plugin:cline",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ]
   },
@@ -8791,7 +8800,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:slugify",
+        "target_id": "tech:11ty-eleventy",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:1password": {
     "outgoing": [
@@ -9764,7 +9783,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:deepmerge",
+        "target_id": "tech:adonisjs-lucid",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:adyen": {
     "outgoing": [
@@ -17668,6 +17697,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:smol-toml",
+        "target_id": "tech:astro",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ]
   },
@@ -19847,7 +19885,26 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:figures",
+        "target_id": "tech:ava",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:p-map",
+        "target_id": "tech:ava",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:avalonia": {
     "outgoing": [
@@ -27788,7 +27845,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:get-port",
+        "target_id": "tech:bull",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:bullmq": {
     "outgoing": [
@@ -28107,6 +28174,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:run-applescript",
+        "target_id": "tech:bundle-name",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       }
     ]
@@ -32634,7 +32710,24 @@
     "incoming": []
   },
   "tech:citty": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nitropack",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:unbuild",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:nitropack",
@@ -36679,7 +36772,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:figures",
+        "target_id": "tech:codeceptjs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:codecov": {
     "outgoing": [
@@ -38379,7 +38482,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:dedent",
+        "target_id": "tech:commitizen",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:commitlint": {
     "outgoing": [
@@ -38795,7 +38908,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:tree-kill",
+        "target_id": "tech:concurrently",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:conda": {
     "outgoing": [
@@ -38878,7 +39001,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:env-paths",
+        "target_id": "tech:conf",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:confident-ai": {
     "outgoing": [
@@ -40153,7 +40286,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:serialize-javascript",
+        "target_id": "tech:copy-webpack-plugin",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:coq": {
     "outgoing": [
@@ -40743,6 +40886,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:env-paths",
+        "target_id": "tech:cosmiconfig",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -43717,6 +43869,24 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:figures",
+        "target_id": "tech:cucumber",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:is-installed-globally",
+        "target_id": "tech:cucumber",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ]
   },
@@ -43786,7 +43956,24 @@
     "incoming": []
   },
   "tech:culori": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:plotly-js",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:preline",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:colord",
@@ -44585,6 +44772,15 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:is-installed-globally",
+        "target_id": "tech:cypress",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -47844,7 +48040,16 @@
     "incoming": []
   },
   "tech:decorator": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:librosa",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:datasets",
@@ -47974,7 +48179,40 @@
     ]
   },
   "tech:dedent": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:commitizen",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:promptfoo",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:shadcn-ui",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:typeorm",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:commitizen",
@@ -48719,7 +48957,40 @@
     "incoming": []
   },
   "tech:deepmerge": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:adonisjs-lucid",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:gatsby",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:react-native-community-cli",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:shadcn-ui",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:adonisjs-lucid",
@@ -50053,7 +50324,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:is-installed-globally",
+        "target_id": "tech:dependency-cruiser",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ]
   },
   "tech:depot": {
     "outgoing": [
@@ -54065,6 +54346,15 @@
         ]
       },
       {
+        "source_id": "tech:p-map",
+        "target_id": "tech:docusaurus",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:readme",
         "target_id": "tech:docusaurus",
         "relation": "alternative_to",
@@ -56991,7 +57281,26 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:env-paths",
+        "target_id": "tech:eas-cli",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:figures",
+        "target_id": "tech:eas-cli",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ]
   },
   "tech:easyocr": {
     "outgoing": [
@@ -58855,7 +59164,40 @@
     ]
   },
   "tech:env-paths": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:conf",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:cosmiconfig",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:eas-cli",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:typespec",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:conf",
@@ -62929,7 +63271,16 @@
     ]
   },
   "tech:fast-xml-parser": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:google-cloud-storage",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:google-cloud-storage",
@@ -64096,6 +64447,15 @@
         ]
       },
       {
+        "source_id": "tech:rfdc",
+        "target_id": "tech:fastify",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:sinclair-typebox",
         "target_id": "tech:fastify",
         "relation": "integrates_with",
@@ -65016,7 +65376,64 @@
     "incoming": []
   },
   "tech:figures": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:ava",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:codeceptjs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:cucumber",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:eas-cli",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
+        "target_id": "tech:nx",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      },
+      {
+        "target_id": "tech:standard-version",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-011"
+        ]
+      },
+      {
+        "target_id": "tech:yo",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-012"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:ava",
@@ -65706,7 +66123,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:libsodium-wrappers",
+        "target_id": "tech:firebase-tools",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:firebird": {
     "outgoing": [
@@ -69837,6 +70264,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:deepmerge",
+        "target_id": "tech:gatsby",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:unified",
         "target_id": "tech:gatsby",
         "relation": "works_with",
@@ -70882,7 +71318,32 @@
     ]
   },
   "tech:get-port": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bull",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:parcel",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:testcontainers",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:bull",
@@ -75518,6 +75979,15 @@
         "evidence_ids": [
           "ev-004"
         ]
+      },
+      {
+        "source_id": "tech:fast-xml-parser",
+        "target_id": "tech:google-cloud-storage",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ]
   },
@@ -75633,7 +76103,16 @@
     ]
   },
   "tech:googlemaps-js-api-loader": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react-google-maps-api",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:react-google-maps-api",
@@ -85912,7 +86391,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:json-stringify-safe",
+        "target_id": "tech:inngest",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:inquirer": {
     "outgoing": [
@@ -87086,7 +87575,32 @@
     ]
   },
   "tech:is-installed-globally": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:cucumber",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:cypress",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:dependency-cruiser",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:cucumber",
@@ -89990,7 +90504,24 @@
     ]
   },
   "tech:js-cookie": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:okta-okta-auth-js",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:segment-analytics-next",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:okta-okta-auth-js",
@@ -90288,7 +90819,16 @@
     ]
   },
   "tech:json-stringify-safe": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:inngest",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:inngest",
@@ -93354,7 +93894,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:smol-toml",
+        "target_id": "tech:knip",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:knockout": {
     "outgoing": [
@@ -98351,6 +98901,15 @@
         ]
       },
       {
+        "source_id": "tech:decorator",
+        "target_id": "tech:librosa",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      },
+      {
         "source_id": "tech:diffusers",
         "target_id": "tech:librosa",
         "relation": "requires",
@@ -98398,7 +98957,16 @@
     ]
   },
   "tech:libsodium-wrappers": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:firebase-tools",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:firebase-tools",
@@ -102167,6 +102735,15 @@
         "target_id": "tech:log4js",
         "relation": "requires",
         "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:rfdc",
+        "target_id": "tech:log4js",
+        "relation": "works_with",
+        "status": "conditional",
         "evidence_ids": [
           "ev-007"
         ]
@@ -107379,7 +107956,16 @@
     "incoming": []
   },
   "tech:meow": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:yo",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:yo",
@@ -117466,7 +118052,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:citty",
+        "target_id": "tech:nitropack",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:nivo-bar": {
     "outgoing": [
@@ -122931,6 +123527,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:figures",
+        "target_id": "tech:nx",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      },
+      {
         "source_id": "tech:just",
         "target_id": "tech:nx",
         "relation": "alternative_to",
@@ -122976,6 +123581,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:smol-toml",
+        "target_id": "tech:nx",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -123840,7 +124454,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:js-cookie",
+        "target_id": "tech:okta-okta-auth-js",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:okteto": {
     "outgoing": [
@@ -130296,7 +130920,24 @@
     ]
   },
   "tech:p-map": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:ava",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:docusaurus",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:ava",
@@ -130385,7 +131026,24 @@
     ]
   },
   "tech:p-retry": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:uppy-core",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:webpack-dev-server",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:uppy-core",
@@ -130408,7 +131066,16 @@
     ]
   },
   "tech:p-timeout": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "plugin:cline",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "plugin:cline",
@@ -133377,6 +134044,15 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:get-port",
+        "target_id": "tech:parcel",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
       {
         "source_id": "tech:ol",
         "target_id": "tech:parcel",
@@ -137364,6 +138040,15 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:safe-stable-stringify",
+        "target_id": "tech:pino",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ]
   },
@@ -138918,7 +139603,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:culori",
+        "target_id": "tech:plotly-js",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:plug": {
     "outgoing": [
@@ -142112,7 +142807,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:culori",
+        "target_id": "tech:preline",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ]
   },
   "tech:premake": {
     "outgoing": [
@@ -143561,6 +144266,15 @@
         ]
       },
       {
+        "source_id": "tech:dedent",
+        "target_id": "tech:promptfoo",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:giskard",
         "target_id": "tech:promptfoo",
         "relation": "alternative_to",
@@ -143900,7 +144614,24 @@
     ]
   },
   "tech:prosemirror-model": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:prosemirror-state",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:prosemirror-view",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:prosemirror-state",
@@ -143943,6 +144674,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:prosemirror-model",
+        "target_id": "tech:prosemirror-state",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:prosemirror-view",
         "target_id": "tech:prosemirror-state",
         "relation": "requires",
@@ -143973,6 +144713,15 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:prosemirror-model",
+        "target_id": "tech:prosemirror-view",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
       {
         "source_id": "tech:prosemirror-state",
         "target_id": "tech:prosemirror-view",
@@ -161680,7 +162429,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:googlemaps-js-api-loader",
+        "target_id": "tech:react-google-maps-api",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:react-hook-form": {
     "outgoing": [
@@ -162325,7 +163084,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:deepmerge",
+        "target_id": "tech:react-native-community-cli",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ]
   },
   "tech:react-native-community-netinfo": {
     "outgoing": [
@@ -166703,7 +167472,24 @@
     ]
   },
   "tech:rfdc": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:fastify",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:log4js",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:fastify",
@@ -169223,7 +170009,16 @@
     ]
   },
   "tech:run-applescript": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bundle-name",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:bundle-name",
@@ -170461,7 +171256,24 @@
     ]
   },
   "tech:safe-stable-stringify": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:pino",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:winston",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:pino",
@@ -173528,7 +174340,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:js-cookie",
+        "target_id": "tech:segment-analytics-next",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:segment-anything": {
     "outgoing": [
@@ -175355,7 +176177,16 @@
     "incoming": []
   },
   "tech:serialize-javascript": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:copy-webpack-plugin",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:copy-webpack-plugin",
@@ -176403,6 +177234,24 @@
         ]
       },
       {
+        "source_id": "tech:dedent",
+        "target_id": "tech:shadcn-ui",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:deepmerge",
+        "target_id": "tech:shadcn-ui",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
         "source_id": "tech:mantine",
         "target_id": "tech:shadcn-ui",
         "relation": "alternative_to",
@@ -176424,6 +177273,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:stringify-object",
+        "target_id": "tech:shadcn-ui",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       }
     ]
@@ -177994,7 +178852,16 @@
     "incoming": []
   },
   "tech:slugify": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:11ty-eleventy",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:11ty-eleventy",
@@ -178139,7 +179006,32 @@
     "incoming": []
   },
   "tech:smol-toml": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:astro",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:knip",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:nx",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:astro",
@@ -183254,7 +184146,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:figures",
+        "target_id": "tech:standard-version",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-011"
+        ]
+      }
+    ]
   },
   "tech:starcoder-2": {
     "outgoing": [
@@ -184714,7 +185616,16 @@
     ]
   },
   "tech:stringify-object": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:shadcn-ui",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:shadcn-ui",
@@ -185104,7 +186015,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:tree-kill",
+        "target_id": "tech:stryker-mutator-core",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:stunnel": {
     "outgoing": [
@@ -190790,6 +191711,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:get-port",
+        "target_id": "tech:testcontainers",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
         "source_id": "tech:testcontainers-postgresql",
         "target_id": "tech:testcontainers",
         "relation": "requires",
@@ -196339,7 +197269,32 @@
     "incoming": []
   },
   "tech:tree-kill": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:concurrently",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:stryker-mutator-core",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:tsup",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:concurrently",
@@ -198139,7 +199094,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:tree-kill",
+        "target_id": "tech:tsup",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ]
   },
   "tech:tsx": {
     "outgoing": [
@@ -199015,7 +199980,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:dedent",
+        "target_id": "tech:typeorm",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ]
   },
   "tech:typer": {
     "outgoing": [
@@ -200913,7 +201888,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:env-paths",
+        "target_id": "tech:typespec",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ]
   },
   "tech:typo3": {
     "outgoing": [
@@ -201560,7 +202545,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:citty",
+        "target_id": "tech:unbuild",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:uncalled-for": {
     "outgoing": [
@@ -202796,7 +203791,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:p-retry",
+        "target_id": "tech:uppy-core",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:upstash": {
     "outgoing": [
@@ -210521,6 +211526,15 @@
         "evidence_ids": [
           "ev-021"
         ]
+      },
+      {
+        "source_id": "tech:p-retry",
+        "target_id": "tech:webpack-dev-server",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ]
   },
@@ -212097,6 +213111,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-014"
+        ]
+      },
+      {
+        "source_id": "tech:safe-stable-stringify",
+        "target_id": "tech:winston",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -214955,7 +215978,26 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:figures",
+        "target_id": "tech:yo",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-012"
+        ]
+      },
+      {
+        "source_id": "tech:meow",
+        "target_id": "tech:yo",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:yocto": {
     "outgoing": [

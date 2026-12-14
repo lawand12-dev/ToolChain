@@ -1,0 +1,585 @@
+{
+  "observed_at": "2026-12-14",
+  "edges": [
+    {
+      "source_id": "tech:citty",
+      "record_id": "tech:citty",
+      "target_id": "tech:nitropack",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/nitropack",
+      "source_url": "https://registry.npmjs.org/nitropack",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:nitropack -requires(unknown)-> tech:citty (ev-006 on tech:nitropack); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 2.14.0 object names \"nitropack\" and its dependencies include \"citty\": \"^0.2.2\". Original claim: \"Staging draft evidence: relationship requires tech:citty for tech:nitropack: npm registry dependencies of nitropack@2.14.0: citty ^0.2.2 (source: https://registry.npmjs.org/nitropack).\""
+    },
+    {
+      "source_id": "tech:citty",
+      "record_id": "tech:citty",
+      "target_id": "tech:unbuild",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/unbuild",
+      "source_url": "https://registry.npmjs.org/unbuild",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:unbuild -requires(unknown)-> tech:citty (ev-006 on tech:unbuild); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 3.6.1 object names \"unbuild\" and its dependencies include \"citty\": \"^0.1.6\". Original claim: \"Staging draft evidence: relationship requires tech:citty for tech:unbuild: npm registry dependencies of unbuild@3.6.1: citty ^0.1.6 (source: https://registry.npmjs.org/unbuild).\""
+    },
+    {
+      "source_id": "tech:culori",
+      "record_id": "tech:culori",
+      "target_id": "tech:plotly-js",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/plotly.js",
+      "source_url": "https://registry.npmjs.org/plotly.js",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:plotly-js -requires(unknown)-> tech:culori (ev-005 on tech:plotly-js); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 4.3.1 object names \"plotly.js\" and its dependencies include \"culori\": \"^4.0.2\". Original claim: \"Staging draft evidence: relationship requires tech:culori for tech:plotly-js: npm registry dependencies of plotly.js@4.3.1: ^4.0.2 (source: https://registry.npmjs.org/plotly.js).\""
+    },
+    {
+      "source_id": "tech:culori",
+      "record_id": "tech:culori",
+      "target_id": "tech:preline",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/preline",
+      "source_url": "https://registry.npmjs.org/preline",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:preline -requires(unknown)-> tech:culori (ev-005 on tech:preline); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 5.1.0 object names \"preline\" and its dependencies include \"culori\": \"^4.0.2\". Original claim: \"Staging draft evidence: relationship requires tech:culori for tech:preline: npm registry dependencies of preline@5.1.0: ^4.0.2 (source: https://registry.npmjs.org/preline).\""
+    },
+    {
+      "source_id": "tech:decorator",
+      "record_id": "tech:decorator",
+      "target_id": "tech:librosa",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://pypi.org/pypi/librosa/json",
+      "source_url": "https://pypi.org/pypi/librosa/json",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:librosa -requires(unknown)-> tech:decorator (ev-010 on tech:librosa); re-fetched evidence_url 2026-12-14 (HTTP 200): PyPI info names \"librosa\" (version 1.1.0 at fetch; claim pinned 1.0.1) and requires_dist includes \"decorator>=5.2.1\". Original claim: \"Staging draft evidence: relationship requires tech:decorator for tech:librosa: PyPI requires_dist of librosa@1.0.1: decorator>=5.2.1 (source: https://pypi.org/pypi/librosa/json).\""
+    },
+    {
+      "source_id": "tech:dedent",
+      "record_id": "tech:dedent",
+      "target_id": "tech:commitizen",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/commitizen",
+      "source_url": "https://registry.npmjs.org/commitizen",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:commitizen -requires(unknown)-> tech:dedent (ev-004 on tech:commitizen); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 6.1.0 object names \"commitizen\" and its dependencies include \"dedent\": \"1.7.2\". Original claim: \"Staging draft evidence: relationship requires tech:dedent for tech:commitizen: npm registry dependencies of commitizen@6.1.0: dedent 1.7.2 (source: https://registry.npmjs.org/commitizen).\""
+    },
+    {
+      "source_id": "tech:dedent",
+      "record_id": "tech:dedent",
+      "target_id": "tech:promptfoo",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/promptfoo",
+      "source_url": "https://registry.npmjs.org/promptfoo",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:promptfoo -requires(unknown)-> tech:dedent (ev-022 on tech:promptfoo); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 0.128.0 object names \"promptfoo\" and its dependencies include \"dedent\": \"^1.7.2\". Original claim: \"Staging draft evidence: relationship requires tech:dedent for tech:promptfoo: npm registry dependencies of promptfoo@0.128.0: dedent ^1.7.2 (source: https://registry.npmjs.org/promptfoo).\""
+    },
+    {
+      "source_id": "tech:dedent",
+      "record_id": "tech:dedent",
+      "target_id": "tech:shadcn-ui",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/shadcn",
+      "source_url": "https://registry.npmjs.org/shadcn",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:shadcn-ui -requires(unknown)-> tech:dedent (ev-008 on tech:shadcn-ui); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 4.24.1 object names \"shadcn\" and its dependencies include \"dedent\": \"^1.6.0\". Original claim: \"Staging draft evidence: relationship requires tech:dedent for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^1.6.0 (source: https://registry.npmjs.org/shadcn).\""
+    },
+    {
+      "source_id": "tech:dedent",
+      "record_id": "tech:dedent",
+      "target_id": "tech:typeorm",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/typeorm",
+      "source_url": "https://registry.npmjs.org/typeorm",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:typeorm -requires(unknown)-> tech:dedent (ev-007 on tech:typeorm); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 1.1.4 object names \"typeorm\" and its dependencies include \"dedent\": \"^1.7.2\". Original claim: \"Staging draft evidence: relationship requires tech:dedent for tech:typeorm: npm registry dependencies of typeorm@1.1.4: ^1.7.2 (source: https://registry.npmjs.org/typeorm).\""
+    },
+    {
+      "source_id": "tech:deepmerge",
+      "record_id": "tech:deepmerge",
+      "target_id": "tech:adonisjs-lucid",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40adonisjs%2Flucid",
+      "source_url": "https://registry.npmjs.org/%40adonisjs%2Flucid",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:adonisjs-lucid -requires(unknown)-> tech:deepmerge (ev-008 on tech:adonisjs-lucid); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 22.5.1 object names \"@adonisjs/lucid\" and its dependencies include \"deepmerge\": \"^4.3.1\". Original claim: \"Staging draft evidence: relationship requires tech:deepmerge for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^4.3.1 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).\""
+    },
+    {
+      "source_id": "tech:deepmerge",
+      "record_id": "tech:deepmerge",
+      "target_id": "tech:gatsby",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/gatsby",
+      "source_url": "https://registry.npmjs.org/gatsby",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:gatsby -requires(unknown)-> tech:deepmerge (ev-020 on tech:gatsby); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 5.16.1 object names \"gatsby\" and its dependencies include \"deepmerge\": \"^4.3.1\". Original claim: \"Staging draft evidence: relationship requires tech:deepmerge for tech:gatsby: npm registry dependencies of gatsby@5.16.1: deepmerge ^4.3.1 (source: https://registry.npmjs.org/gatsby).\""
+    },
+    {
+      "source_id": "tech:deepmerge",
+      "record_id": "tech:deepmerge",
+      "target_id": "tech:react-native-community-cli",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40react-native-community%2Fcli",
+      "source_url": "https://registry.npmjs.org/%40react-native-community%2Fcli",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:react-native-community-cli -requires(unknown)-> tech:deepmerge (ev-005 on tech:react-native-community-cli); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 21.1.2 object names \"@react-native-community/cli\" and its dependencies include \"deepmerge\": \"^4.3.0\". Original claim: \"Staging draft evidence: relationship requires tech:deepmerge for tech:react-native-community-cli: npm registry dependencies of @react-native-community/cli@21.1.2: deepmerge ^4.3.0 (source: https://registry.npmjs.org/%40react-native-community%2Fcli).\""
+    },
+    {
+      "source_id": "tech:deepmerge",
+      "record_id": "tech:deepmerge",
+      "target_id": "tech:shadcn-ui",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/shadcn",
+      "source_url": "https://registry.npmjs.org/shadcn",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:shadcn-ui -requires(unknown)-> tech:deepmerge (ev-009 on tech:shadcn-ui); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 4.24.1 object names \"shadcn\" and its dependencies include \"deepmerge\": \"^4.3.1\". Original claim: \"Staging draft evidence: relationship requires tech:deepmerge for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^4.3.1 (source: https://registry.npmjs.org/shadcn).\""
+    },
+    {
+      "source_id": "tech:env-paths",
+      "record_id": "tech:env-paths",
+      "target_id": "tech:conf",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/conf",
+      "source_url": "https://registry.npmjs.org/conf",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:conf -requires(unknown)-> tech:env-paths (ev-008 on tech:conf); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 16.0.0 object names \"conf\" and its dependencies include \"env-paths\": \"^4.0.0\". Original claim: \"Staging draft evidence: relationship requires tech:env-paths for tech:conf: npm registry dependencies of conf@16.0.0: ^4.0.0 (source: https://registry.npmjs.org/conf).\""
+    },
+    {
+      "source_id": "tech:env-paths",
+      "record_id": "tech:env-paths",
+      "target_id": "tech:cosmiconfig",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/cosmiconfig",
+      "source_url": "https://registry.npmjs.org/cosmiconfig",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:cosmiconfig -requires(unknown)-> tech:env-paths (ev-005 on tech:cosmiconfig); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 10.0.1 object names \"cosmiconfig\" and its dependencies include \"env-paths\": \"^2.2.1\". Original claim: \"Staging draft evidence: relationship requires tech:env-paths for tech:cosmiconfig: npm registry dependencies of cosmiconfig@10.0.1: ^2.2.1 (source: https://registry.npmjs.org/cosmiconfig).\""
+    },
+    {
+      "source_id": "tech:env-paths",
+      "record_id": "tech:env-paths",
+      "target_id": "tech:eas-cli",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/eas-cli",
+      "source_url": "https://registry.npmjs.org/eas-cli",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:eas-cli -requires(unknown)-> tech:env-paths (ev-011 on tech:eas-cli); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 28.3.1 object names \"eas-cli\" and its dependencies include \"env-paths\": \"2.2.0\". Original claim: \"Staging draft evidence: relationship requires tech:env-paths for tech:eas-cli: npm registry dependencies of eas-cli@28.3.1: env-paths 2.2.0 (source: https://registry.npmjs.org/eas-cli).\""
+    },
+    {
+      "source_id": "tech:env-paths",
+      "record_id": "tech:env-paths",
+      "target_id": "tech:typespec",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40typespec%2Fcompiler",
+      "source_url": "https://registry.npmjs.org/%40typespec%2Fcompiler",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:typespec -requires(unknown)-> tech:env-paths (ev-005 on tech:typespec); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 1.19.0 object names \"@typespec/compiler\" and its dependencies include \"env-paths\": \"^4.0.0\". Original claim: \"Staging draft evidence: relationship requires tech:env-paths for tech:typespec: npm registry dependencies of @typespec/compiler@1.19.0: env-paths ^4.0.0 (source: https://registry.npmjs.org/%40typespec%2Fcompiler).\""
+    },
+    {
+      "source_id": "tech:fast-xml-parser",
+      "record_id": "tech:fast-xml-parser",
+      "target_id": "tech:google-cloud-storage",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40google-cloud%2Fstorage",
+      "source_url": "https://registry.npmjs.org/%40google-cloud%2Fstorage",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:google-cloud-storage -requires(unknown)-> tech:fast-xml-parser (ev-007 on tech:google-cloud-storage); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 9.0.0 object names \"@google-cloud/storage\" and its dependencies include \"fast-xml-parser\": \"^5.3.4\". Original claim: \"Staging draft evidence: relationship requires tech:fast-xml-parser for tech:google-cloud-storage: npm registry dependencies of @google-cloud/storage@9.0.0: ^5.3.4 (source: https://registry.npmjs.org/%40google-cloud%2Fstorage).\""
+    },
+    {
+      "source_id": "tech:figures",
+      "record_id": "tech:figures",
+      "target_id": "tech:ava",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/ava",
+      "source_url": "https://registry.npmjs.org/ava",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:ava -requires(unknown)-> tech:figures (ev-011 on tech:ava); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 8.6.0 object names \"ava\" and its dependencies include \"figures\": \"^6.1.0\". Original claim: \"Staging draft evidence: relationship requires tech:figures for tech:ava: npm registry dependencies of ava@8.6.0: ^6.1.0 (source: https://registry.npmjs.org/ava).\""
+    },
+    {
+      "source_id": "tech:figures",
+      "record_id": "tech:figures",
+      "target_id": "tech:codeceptjs",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/codeceptjs",
+      "source_url": "https://registry.npmjs.org/codeceptjs",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:codeceptjs -requires(unknown)-> tech:figures (ev-015 on tech:codeceptjs); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 4.2.10 object names \"codeceptjs\" and its dependencies include \"figures\": \"3.2.0\". Original claim: \"Staging draft evidence: relationship requires tech:figures for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 3.2.0 (source: https://registry.npmjs.org/codeceptjs).\""
+    },
+    {
+      "source_id": "tech:figures",
+      "record_id": "tech:figures",
+      "target_id": "tech:cucumber",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40cucumber%2Fcucumber",
+      "source_url": "https://registry.npmjs.org/%40cucumber%2Fcucumber",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:cucumber -requires(unknown)-> tech:figures (ev-007 on tech:cucumber); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 13.3.0 object names \"@cucumber/cucumber\" and its dependencies include \"figures\": \"^6.0.0\". Original claim: \"Staging draft evidence: relationship requires tech:figures for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: ^6.0.0 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).\""
+    },
+    {
+      "source_id": "tech:figures",
+      "record_id": "tech:figures",
+      "target_id": "tech:eas-cli",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/eas-cli",
+      "source_url": "https://registry.npmjs.org/eas-cli",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:eas-cli -requires(unknown)-> tech:figures (ev-014 on tech:eas-cli); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 28.3.1 object names \"eas-cli\" and its dependencies include \"figures\": \"3.2.0\". Original claim: \"Staging draft evidence: relationship requires tech:figures for tech:eas-cli: npm registry dependencies of eas-cli@28.3.1: figures 3.2.0 (source: https://registry.npmjs.org/eas-cli).\""
+    },
+    {
+      "source_id": "tech:figures",
+      "record_id": "tech:figures",
+      "target_id": "tech:nx",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json",
+      "source_url": "https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:nx -requires(unknown)-> tech:figures (ev-016 on tech:nx); re-fetched evidence_url 2026-12-14 (HTTP 200): tagged packages/nx/package.json (tag 24.1.0, via blob evidence_url) names \"nx\" and dependencies \"figures\": \"3.2.0\". Original claim: \"Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares figures 3.2.0 as a core dependency.\""
+    },
+    {
+      "source_id": "tech:figures",
+      "record_id": "tech:figures",
+      "target_id": "tech:standard-version",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/standard-version",
+      "source_url": "https://registry.npmjs.org/standard-version",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:standard-version -requires(unknown)-> tech:figures (ev-005 on tech:standard-version); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 9.5.0 object names \"standard-version\" and its dependencies include \"figures\": \"^3.1.0\". Original claim: \"Staging draft evidence: relationship requires tech:figures for tech:standard-version: npm registry dependencies of standard-version@9.5.0: figures ^3.1.0 (source: https://registry.npmjs.org/standard-version).\""
+    },
+    {
+      "source_id": "tech:figures",
+      "record_id": "tech:figures",
+      "target_id": "tech:yo",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/yo",
+      "source_url": "https://registry.npmjs.org/yo",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:yo -requires(unknown)-> tech:figures (ev-006 on tech:yo); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 8.1.0 object names \"yo\" and its dependencies include \"figures\": \"^6.1.0\". Original claim: \"Staging draft evidence: relationship requires tech:figures for tech:yo: npm registry dependencies of yo@8.1.0: figures ^6.1.0 (source: https://registry.npmjs.org/yo).\""
+    },
+    {
+      "source_id": "tech:get-port",
+      "record_id": "tech:get-port",
+      "target_id": "tech:bull",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/bull",
+      "source_url": "https://registry.npmjs.org/bull",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:bull -requires(unknown)-> tech:get-port (ev-006 on tech:bull); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 4.16.5 object names \"bull\" and its dependencies include \"get-port\": \"^5.1.1\". Original claim: \"Staging draft evidence: relationship requires tech:get-port for tech:bull: npm registry dependencies of bull@4.16.5: ^5.1.1 (source: https://registry.npmjs.org/bull).\""
+    },
+    {
+      "source_id": "tech:get-port",
+      "record_id": "tech:get-port",
+      "target_id": "tech:parcel",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/parcel-bundler",
+      "source_url": "https://registry.npmjs.org/parcel-bundler",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:parcel -requires(unknown)-> tech:get-port (ev-012 on tech:parcel); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 1.12.5 object names \"parcel-bundler\" and its dependencies include \"get-port\": \"^3.2.0\". Original claim: \"Staging draft evidence: relationship requires tech:get-port for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: get-port ^3.2.0 (source: https://registry.npmjs.org/parcel-bundler).\""
+    },
+    {
+      "source_id": "tech:get-port",
+      "record_id": "tech:get-port",
+      "target_id": "tech:testcontainers",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/testcontainers",
+      "source_url": "https://registry.npmjs.org/testcontainers",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:testcontainers -requires(unknown)-> tech:get-port (ev-006 on tech:testcontainers); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 12.2.2 object names \"testcontainers\" and its dependencies include \"get-port\": \"^5.1.1\". Original claim: \"Staging draft evidence: relationship requires tech:get-port for tech:testcontainers: npm registry dependencies of testcontainers@12.2.2: get-port ^5.1.1 (source: https://registry.npmjs.org/testcontainers).\""
+    },
+    {
+      "source_id": "tech:googlemaps-js-api-loader",
+      "record_id": "tech:googlemaps-js-api-loader",
+      "target_id": "tech:react-google-maps-api",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40react-google-maps%2Fapi",
+      "source_url": "https://registry.npmjs.org/%40react-google-maps%2Fapi",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:react-google-maps-api -requires(unknown)-> tech:googlemaps-js-api-loader (ev-005 on tech:react-google-maps-api); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 2.20.8 object names \"@react-google-maps/api\" and its dependencies include \"@googlemaps/js-api-loader\": \"1.16.8\". Original claim: \"Staging draft evidence: relationship requires tech:googlemaps-js-api-loader for tech:react-google-maps-api: npm registry dependencies of @react-google-maps/api@2.20.8: 1.16.8 (source: https://registry.npmjs.org/%40react-google-maps%2Fapi).\""
+    },
+    {
+      "source_id": "tech:is-installed-globally",
+      "record_id": "tech:is-installed-globally",
+      "target_id": "tech:cucumber",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40cucumber%2Fcucumber",
+      "source_url": "https://registry.npmjs.org/%40cucumber%2Fcucumber",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:cucumber -requires(unknown)-> tech:is-installed-globally (ev-008 on tech:cucumber); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 13.3.0 object names \"@cucumber/cucumber\" and its dependencies include \"is-installed-globally\": \"^1.0.0\". Original claim: \"Staging draft evidence: relationship requires tech:is-installed-globally for tech:cucumber: npm registry dependencies of @cucumber/cucumber@13.3.0: ^1.0.0 (source: https://registry.npmjs.org/%40cucumber%2Fcucumber).\""
+    },
+    {
+      "source_id": "tech:is-installed-globally",
+      "record_id": "tech:is-installed-globally",
+      "target_id": "tech:cypress",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/cypress",
+      "source_url": "https://registry.npmjs.org/cypress",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:cypress -requires(unknown)-> tech:is-installed-globally (ev-012 on tech:cypress); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 16.5.1 object names \"cypress\" and its dependencies include \"is-installed-globally\": \"~0.4.0\". Original claim: \"Staging draft evidence: relationship requires tech:is-installed-globally for tech:cypress: npm registry dependencies of cypress@16.5.1: is-installed-globally ~0.4.0 (source: https://registry.npmjs.org/cypress).\""
+    },
+    {
+      "source_id": "tech:is-installed-globally",
+      "record_id": "tech:is-installed-globally",
+      "target_id": "tech:dependency-cruiser",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/dependency-cruiser",
+      "source_url": "https://registry.npmjs.org/dependency-cruiser",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:dependency-cruiser -requires(unknown)-> tech:is-installed-globally (ev-009 on tech:dependency-cruiser); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 18.9.1 object names \"dependency-cruiser\" and its dependencies include \"is-installed-globally\": \"1.0.1\". Original claim: \"Staging draft evidence: relationship requires tech:is-installed-globally for tech:dependency-cruiser: npm registry dependencies of dependency-cruiser@18.9.1: is-installed-globally 1.0.1 (source: https://registry.npmjs.org/dependency-cruiser).\""
+    },
+    {
+      "source_id": "tech:js-cookie",
+      "record_id": "tech:js-cookie",
+      "target_id": "tech:okta-okta-auth-js",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40okta%2Fokta-auth-js",
+      "source_url": "https://registry.npmjs.org/%40okta%2Fokta-auth-js",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:okta-okta-auth-js -requires(unknown)-> tech:js-cookie (ev-005 on tech:okta-okta-auth-js); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 8.0.1 object names \"@okta/okta-auth-js\" and its dependencies include \"js-cookie\": \"^3.0.5\". Original claim: \"Staging draft evidence: relationship requires tech:js-cookie for tech:okta-okta-auth-js: npm registry dependencies of @okta/okta-auth-js@8.0.1: ^3.0.5 (source: https://registry.npmjs.org/%40okta%2Fokta-auth-js).\""
+    },
+    {
+      "source_id": "tech:js-cookie",
+      "record_id": "tech:js-cookie",
+      "target_id": "tech:segment-analytics-next",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40segment%2Fanalytics-next",
+      "source_url": "https://registry.npmjs.org/%40segment%2Fanalytics-next",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:segment-analytics-next -requires(unknown)-> tech:js-cookie (ev-005 on tech:segment-analytics-next); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 1.84.4 object names \"@segment/analytics-next\" and its dependencies include \"js-cookie\": \"^3.0.7\". Original claim: \"Staging draft evidence: relationship requires tech:js-cookie for tech:segment-analytics-next: npm registry dependencies of @segment/analytics-next@1.84.4: ^3.0.7 (source: https://registry.npmjs.org/%40segment%2Fanalytics-next).\""
+    },
+    {
+      "source_id": "tech:json-stringify-safe",
+      "record_id": "tech:json-stringify-safe",
+      "target_id": "tech:inngest",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/inngest",
+      "source_url": "https://registry.npmjs.org/inngest",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:inngest -requires(unknown)-> tech:json-stringify-safe (ev-009 on tech:inngest); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 4.27.0 object names \"inngest\" and its dependencies include \"json-stringify-safe\": \"^5.0.1\". Original claim: \"Staging draft evidence: relationship requires tech:json-stringify-safe for tech:inngest: npm registry dependencies of inngest@4.27.0: ^5.0.1 (source: https://registry.npmjs.org/inngest).\""
+    },
+    {
+      "source_id": "tech:libsodium-wrappers",
+      "record_id": "tech:libsodium-wrappers",
+      "target_id": "tech:firebase-tools",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/firebase-tools",
+      "source_url": "https://registry.npmjs.org/firebase-tools",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:firebase-tools -requires(unknown)-> tech:libsodium-wrappers (ev-023 on tech:firebase-tools); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 15.39.0 object names \"firebase-tools\" and its dependencies include \"libsodium-wrappers\": \"^0.7.10\". Original claim: \"Staging draft evidence: relationship requires tech:libsodium-wrappers for tech:firebase-tools: npm registry dependencies of firebase-tools@15.39.0: libsodium-wrappers ^0.7.10 (source: https://registry.npmjs.org/firebase-tools).\""
+    },
+    {
+      "source_id": "tech:meow",
+      "record_id": "tech:meow",
+      "target_id": "tech:yo",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/yo",
+      "source_url": "https://registry.npmjs.org/yo",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:yo -requires(unknown)-> tech:meow (ev-008 on tech:yo); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 8.1.0 object names \"yo\" and its dependencies include \"meow\": \"^14.1.0\". Original claim: \"Staging draft evidence: relationship requires tech:meow for tech:yo: npm registry dependencies of yo@8.1.0: meow ^14.1.0 (source: https://registry.npmjs.org/yo).\""
+    },
+    {
+      "source_id": "tech:p-map",
+      "record_id": "tech:p-map",
+      "target_id": "tech:ava",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/ava",
+      "source_url": "https://registry.npmjs.org/ava",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:ava -requires(unknown)-> tech:p-map (ev-013 on tech:ava); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 8.6.0 object names \"ava\" and its dependencies include \"p-map\": \"^7.1.1\". Original claim: \"Staging draft evidence: relationship requires tech:p-map for tech:ava: npm registry dependencies of ava@8.6.0: ^7.1.1 (source: https://registry.npmjs.org/ava).\""
+    },
+    {
+      "source_id": "tech:p-map",
+      "record_id": "tech:p-map",
+      "target_id": "tech:docusaurus",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40docusaurus%2Fcore",
+      "source_url": "https://registry.npmjs.org/%40docusaurus%2Fcore",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:docusaurus -requires(unknown)-> tech:p-map (ev-015 on tech:docusaurus); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 3.10.2 object names \"@docusaurus/core\" and its dependencies include \"p-map\": \"^4.0.0\". Original claim: \"Staging draft evidence: relationship requires tech:p-map for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: p-map ^4.0.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).\""
+    },
+    {
+      "source_id": "tech:p-retry",
+      "record_id": "tech:p-retry",
+      "target_id": "tech:uppy-core",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40uppy%2Fcore",
+      "source_url": "https://registry.npmjs.org/%40uppy%2Fcore",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:uppy-core -requires(unknown)-> tech:p-retry (ev-009 on tech:uppy-core); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 6.3.2 object names \"@uppy/core\" and its dependencies include \"p-retry\": \"^8.0.0\". Original claim: \"Staging draft evidence: relationship requires tech:p-retry for tech:uppy-core: npm registry dependencies of @uppy/core@6.3.2: ^8.0.0 (source: https://registry.npmjs.org/%40uppy%2Fcore).\""
+    },
+    {
+      "source_id": "tech:p-retry",
+      "record_id": "tech:p-retry",
+      "target_id": "tech:webpack-dev-server",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/webpack-dev-server",
+      "source_url": "https://registry.npmjs.org/webpack-dev-server",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:webpack-dev-server -requires(unknown)-> tech:p-retry (ev-011 on tech:webpack-dev-server); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 6.2.1 object names \"webpack-dev-server\" and its dependencies include \"p-retry\": \"^9.0.0\". Original claim: \"Staging draft evidence: relationship requires tech:p-retry for tech:webpack-dev-server: npm registry dependencies of webpack-dev-server@6.2.1: p-retry ^9.0.0 (source: https://registry.npmjs.org/webpack-dev-server).\""
+    },
+    {
+      "source_id": "tech:p-timeout",
+      "record_id": "tech:p-timeout",
+      "target_id": "plugin:cline",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/claude-dev",
+      "source_url": "https://registry.npmjs.org/claude-dev",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge plugin:cline -requires(unknown)-> tech:p-timeout (ev-020 on plugin:cline); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 3.10.10 object names \"claude-dev\" and its dependencies include \"p-timeout\": \"^6.1.4\". Original claim: \"Staging draft evidence: relationship requires tech:p-timeout for plugin:cline: npm registry dependencies of claude-dev@3.10.10: p-timeout ^6.1.4 (source: https://registry.npmjs.org/claude-dev).\""
+    },
+    {
+      "source_id": "tech:prosemirror-model",
+      "record_id": "tech:prosemirror-model",
+      "target_id": "tech:prosemirror-state",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/prosemirror-state",
+      "source_url": "https://registry.npmjs.org/prosemirror-state",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:prosemirror-state -requires(unknown)-> tech:prosemirror-model (ev-005 on tech:prosemirror-state); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 1.4.4 object names \"prosemirror-state\" and its dependencies include \"prosemirror-model\": \"^1.0.0\". Original claim: \"Staging draft evidence: relationship requires tech:prosemirror-model for tech:prosemirror-state: npm registry dependencies of prosemirror-state@1.4.4: ^1.0.0 (source: https://registry.npmjs.org/prosemirror-state).\""
+    },
+    {
+      "source_id": "tech:prosemirror-model",
+      "record_id": "tech:prosemirror-model",
+      "target_id": "tech:prosemirror-view",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/prosemirror-view",
+      "source_url": "https://registry.npmjs.org/prosemirror-view",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:prosemirror-view -requires(unknown)-> tech:prosemirror-model (ev-005 on tech:prosemirror-view); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 1.44.3 object names \"prosemirror-view\" and its dependencies include \"prosemirror-model\": \"^1.25.12\". Original claim: \"Staging draft evidence: relationship requires tech:prosemirror-model for tech:prosemirror-view: npm registry dependencies of prosemirror-view@1.44.3: ^1.25.12 (source: https://registry.npmjs.org/prosemirror-view).\""
+    },
+    {
+      "source_id": "tech:rfdc",
+      "record_id": "tech:rfdc",
+      "target_id": "tech:fastify",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/fastify",
+      "source_url": "https://registry.npmjs.org/fastify",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:fastify -requires(unknown)-> tech:rfdc (ev-006 on tech:fastify); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 5.12.9 object names \"fastify\" and its dependencies include \"rfdc\": \"^1.3.1\". Original claim: \"Staging draft evidence: relationship requires tech:rfdc for tech:fastify: npm registry dependencies of fastify@5.12.9: rfdc ^1.3.1 (source: https://registry.npmjs.org/fastify).\""
+    },
+    {
+      "source_id": "tech:rfdc",
+      "record_id": "tech:rfdc",
+      "target_id": "tech:log4js",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/log4js",
+      "source_url": "https://registry.npmjs.org/log4js",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:log4js -requires(unknown)-> tech:rfdc (ev-007 on tech:log4js); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 6.9.1 object names \"log4js\" and its dependencies include \"rfdc\": \"^1.3.0\". Original claim: \"Staging draft evidence: relationship requires tech:rfdc for tech:log4js: npm registry dependencies of log4js@6.9.1: ^1.3.0 (source: https://registry.npmjs.org/log4js).\""
+    },
+    {
+      "source_id": "tech:run-applescript",
+      "record_id": "tech:run-applescript",
+      "target_id": "tech:bundle-name",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/bundle-name",
+      "source_url": "https://registry.npmjs.org/bundle-name",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:bundle-name -requires(unknown)-> tech:run-applescript (ev-005 on tech:bundle-name); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 4.1.1 object names \"bundle-name\" and its dependencies include \"run-applescript\": \"^7.0.0\". Original claim: \"Staging draft evidence: relationship requires tech:run-applescript for tech:bundle-name: npm registry dependencies of bundle-name@4.1.1: ^7.0.0 (source: https://registry.npmjs.org/bundle-name).\""
+    },
+    {
+      "source_id": "tech:safe-stable-stringify",
+      "record_id": "tech:safe-stable-stringify",
+      "target_id": "tech:pino",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/pino",
+      "source_url": "https://registry.npmjs.org/pino",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:pino -requires(unknown)-> tech:safe-stable-stringify (ev-005 on tech:pino); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 10.4.0 object names \"pino\" and its dependencies include \"safe-stable-stringify\": \"^2.3.1\". Original claim: \"Staging draft evidence: relationship requires tech:safe-stable-stringify for tech:pino: npm registry dependencies of pino@10.4.0: ^2.3.1 (source: https://registry.npmjs.org/pino).\""
+    },
+    {
+      "source_id": "tech:safe-stable-stringify",
+      "record_id": "tech:safe-stable-stringify",
+      "target_id": "tech:winston",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/winston",
+      "source_url": "https://registry.npmjs.org/winston",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:winston -requires(unknown)-> tech:safe-stable-stringify (ev-005 on tech:winston); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 3.19.0 object names \"winston\" and its dependencies include \"safe-stable-stringify\": \"^2.3.1\". Original claim: \"Staging draft evidence: relationship requires tech:safe-stable-stringify for tech:winston: npm registry dependencies of winston@3.19.0: ^2.3.1 (source: https://registry.npmjs.org/winston).\""
+    },
+    {
+      "source_id": "tech:serialize-javascript",
+      "record_id": "tech:serialize-javascript",
+      "target_id": "tech:copy-webpack-plugin",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/copy-webpack-plugin",
+      "source_url": "https://registry.npmjs.org/copy-webpack-plugin",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:copy-webpack-plugin -requires(unknown)-> tech:serialize-javascript (ev-005 on tech:copy-webpack-plugin); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 14.0.0 object names \"copy-webpack-plugin\" and its dependencies include \"serialize-javascript\": \"^7.0.3\". Original claim: \"Staging draft evidence: relationship requires tech:serialize-javascript for tech:copy-webpack-plugin: npm registry dependencies of copy-webpack-plugin@14.0.0: serialize-javascript ^7.0.3 (source: https://registry.npmjs.org/copy-webpack-plugin).\""
+    },
+    {
+      "source_id": "tech:slugify",
+      "record_id": "tech:slugify",
+      "target_id": "tech:11ty-eleventy",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%4011ty%2Feleventy",
+      "source_url": "https://registry.npmjs.org/%4011ty%2Feleventy",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:11ty-eleventy -requires(unknown)-> tech:slugify (ev-014 on tech:11ty-eleventy); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 3.1.8 object names \"@11ty/eleventy\" and its dependencies include \"slugify\": \"^1.6.9\". Original claim: \"Staging draft evidence: relationship requires tech:slugify for tech:11ty-eleventy: npm registry dependencies of @11ty/eleventy@3.1.8: slugify ^1.6.9 (source: https://registry.npmjs.org/%4011ty%2Feleventy).\""
+    },
+    {
+      "source_id": "tech:smol-toml",
+      "record_id": "tech:smol-toml",
+      "target_id": "tech:astro",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/astro",
+      "source_url": "https://registry.npmjs.org/astro",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:astro -requires(unknown)-> tech:smol-toml (ev-016 on tech:astro); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 7.5.1 object names \"astro\" and its dependencies include \"smol-toml\": \"^1.9.1\". Original claim: \"Staging draft evidence: relationship requires tech:smol-toml for tech:astro: npm registry dependencies of astro@7.5.1: smol-toml ^1.9.1 (source: https://registry.npmjs.org/astro).\""
+    },
+    {
+      "source_id": "tech:smol-toml",
+      "record_id": "tech:smol-toml",
+      "target_id": "tech:knip",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/knip",
+      "source_url": "https://registry.npmjs.org/knip",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:knip -requires(unknown)-> tech:smol-toml (ev-005 on tech:knip); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 6.56.0 object names \"knip\" and its dependencies include \"smol-toml\": \"^1.9.1\". Original claim: \"Staging draft evidence: relationship requires tech:smol-toml for tech:knip: npm registry dependencies of knip@6.56.0: smol-toml ^1.9.1 (source: https://registry.npmjs.org/knip).\""
+    },
+    {
+      "source_id": "tech:smol-toml",
+      "record_id": "tech:smol-toml",
+      "target_id": "tech:nx",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json",
+      "source_url": "https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:nx -requires(unknown)-> tech:smol-toml (ev-024 on tech:nx); re-fetched evidence_url 2026-12-14 (HTTP 200): tagged packages/nx/package.json (tag 24.1.0, via blob evidence_url) names \"nx\" and dependencies \"smol-toml\": \"1.9.0\". Original claim: \"Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares smol-toml 1.9.0 as a core dependency.\""
+    },
+    {
+      "source_id": "tech:stringify-object",
+      "record_id": "tech:stringify-object",
+      "target_id": "tech:shadcn-ui",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/shadcn",
+      "source_url": "https://registry.npmjs.org/shadcn",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:shadcn-ui -requires(unknown)-> tech:stringify-object (ev-019 on tech:shadcn-ui); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 4.24.1 object names \"shadcn\" and its dependencies include \"stringify-object\": \"^5.0.0\". Original claim: \"Staging draft evidence: relationship requires tech:stringify-object for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^5.0.0 (source: https://registry.npmjs.org/shadcn).\""
+    },
+    {
+      "source_id": "tech:tree-kill",
+      "record_id": "tech:tree-kill",
+      "target_id": "tech:concurrently",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/concurrently",
+      "source_url": "https://registry.npmjs.org/concurrently",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:concurrently -requires(unknown)-> tech:tree-kill (ev-007 on tech:concurrently); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 10.1.0 object names \"concurrently\" and its dependencies include \"tree-kill\": \"1.2.2\". Original claim: \"Staging draft evidence: relationship requires tech:tree-kill for tech:concurrently: npm registry dependencies of concurrently@10.1.0: tree-kill 1.2.2 (source: https://registry.npmjs.org/concurrently).\""
+    },
+    {
+      "source_id": "tech:tree-kill",
+      "record_id": "tech:tree-kill",
+      "target_id": "tech:stryker-mutator-core",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/%40stryker-mutator%2Fcore",
+      "source_url": "https://registry.npmjs.org/%40stryker-mutator%2Fcore",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:stryker-mutator-core -requires(unknown)-> tech:tree-kill (ev-011 on tech:stryker-mutator-core); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 10.1.1 object names \"@stryker-mutator/core\" and its dependencies include \"tree-kill\": \"~1.2.2\". Original claim: \"Staging draft evidence: relationship requires tech:tree-kill for tech:stryker-mutator-core: npm registry dependencies of @stryker-mutator/core@10.1.1: tree-kill ~1.2.2 (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore).\""
+    },
+    {
+      "source_id": "tech:tree-kill",
+      "record_id": "tech:tree-kill",
+      "target_id": "tech:tsup",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://registry.npmjs.org/tsup",
+      "source_url": "https://registry.npmjs.org/tsup",
+      "evidence_note": "Reciprocity draft: reverse of original catalog edge tech:tsup -requires(unknown)-> tech:tree-kill (ev-011 on tech:tsup); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry version 9.0.0 object names \"tsup\" and its dependencies include \"tree-kill\": \"^1.2.2\". Original claim: \"Staging draft evidence: relationship requires tech:tree-kill for tech:tsup: npm registry dependencies of tsup@9.0.0: tree-kill ^1.2.2 (source: https://registry.npmjs.org/tsup).\""
+    }
+  ]
+}

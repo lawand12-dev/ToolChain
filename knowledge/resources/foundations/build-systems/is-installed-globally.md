@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:cucumber
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-006"]
+  - target_id: tech:cypress
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-007"]
+  - target_id: tech:dependency-cruiser
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists is-installed-globally version 1.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/is-installed-globally", "source_tier": "tier2_registry_advisory", "version_scope": "1.0.1", "observed_at": "2026-12-12"}
@@ -55,6 +67,24 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:cucumber for tech:is-installed-globally: Reciprocity draft: reverse of original catalog edge tech:cucumber -requires(unknown)-> tech:is-installed-globally (ev-008 on tech:cucumber); re-fetched evidence_url…'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:cypress for tech:is-installed-globally: Reciprocity draft: reverse of original catalog edge tech:cypress -requires(unknown)-> tech:is-installed-globally (ev-012 on tech:cypress); re-fetched evidence_url…'
+    source_url: https://registry.npmjs.org/cypress
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:dependency-cruiser for tech:is-installed-globally: Reciprocity draft: reverse of original catalog edge tech:dependency-cruiser -requires(unknown)-> tech:is-installed-globally (ev-009 on…'
+    source_url: https://registry.npmjs.org/dependency-cruiser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

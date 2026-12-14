@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:firebase-tools
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists libsodium-wrappers version 0.8.4 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/libsodium-wrappers", "source_tier": "tier2_registry_advisory", "version_scope": "0.8.4", "observed_at": "2026-12-12"}
@@ -49,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:firebase-tools for tech:libsodium-wrappers: Reciprocity draft: reverse of original catalog edge tech:firebase-tools -requires(unknown)-> tech:libsodium-wrappers (ev-023 on tech:firebase-tools); re-fetched…'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

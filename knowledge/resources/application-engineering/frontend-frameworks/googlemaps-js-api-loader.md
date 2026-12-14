@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:react-google-maps-api
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @googlemaps/js-api-loader version 2.1.3 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@googlemaps%2fjs-api-loader", "source_tier": "tier2_registry_advisory", "version_scope": "2.1.3", "observed_at": "2026-12-12"}
@@ -49,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:react-google-maps-api for tech:googlemaps-js-api-loader: Reciprocity draft: reverse of original catalog edge tech:react-google-maps-api -requires(unknown)-> tech:googlemaps-js-api-loader (ev-005 on…'
+    source_url: https://registry.npmjs.org/%40react-google-maps%2Fapi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
