@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "anndata"
 aliases: []
-summary: "Annotated data package."
+summary: anndata is a Python package for handling annotated data matrices in memory and on disk, positioned between pandas and xarray, with sparse data support and lazy operations.
 primary_category: "data-systems"
 subcategory: "data-integration"
 tags: ["open-source"]
@@ -150,6 +150,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/scverse/anndata). README: ''anndata is a Python package for handling annotated data matrices in memory and on disk, positioned between pandas and xarray. anndata offers a…'
+    source_url: https://github.com/scverse/anndata
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

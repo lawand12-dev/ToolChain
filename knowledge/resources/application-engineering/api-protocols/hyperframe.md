@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "hyperframe"
 aliases: []
-summary: "Pure-Python HTTP/2 framing."
+summary: hyperframe is a pure-Python HTTP/2 framing library containing the framing code used in the hyper project, capable of decoding a binary stream.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -71,6 +71,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/python-hyper/hyperframe). README.rst heading: ''hyperframe: Pure-Python HTTP/2 framing'' and ''This library contains the HTTP/2 framing code used in the hyper project. It p…'
+    source_url: https://github.com/python-hyper/hyperframe
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

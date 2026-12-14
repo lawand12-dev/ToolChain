@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "karma"
 aliases: []
-summary: "Spectacular Test Runner for JavaScript."
+summary: Karma is a simple tool that allows you to execute JavaScript code in multiple real browsers, originally to make test-driven development easy, fast, and fun, though it is now deprecated.
 primary_category: "quality-security"
 subcategory: "testing-frameworks"
 tags: ["open-source"]
@@ -184,6 +184,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/karma). npm time: major 0 last published 2016-03-08; major 2 first published 2017-12-21; zero publishes since || npm time: major 1 last published…'
     source_url: https://registry.npmjs.org/karma
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-019
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/karma-runner/karma). README: ''A simple tool that allows you to execute JavaScript code in multiple real browsers.'' ''The main purpose of Karma is to make your test-driven…'
+    source_url: https://github.com/karma-runner/karma
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "Idb Keyval"
 aliases: []
-summary: "Tiny IndexedDB key-value store wrapper."
+summary: Idb Keyval is a super-simple promise-based key-value store implemented with IndexedDB, small and tree-shakeable at 295 bytes for get/set.
 primary_category: "data-systems"
 subcategory: "nosql-databases"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/idb-keyval). npm time: major 1 last published 2016-08-11; major 3 first published 2018-03-21; zero publishes since || npm time: major 2 last publ…'
     source_url: https://registry.npmjs.org/idb-keyval
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/jakearchibald/idb-keyval). README: ''This is a super-simple promise-based keyval store implemented with IndexedDB'' and ''It''s small and tree-shakeable. If you only use get…'
+    source_url: https://github.com/jakearchibald/idb-keyval
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

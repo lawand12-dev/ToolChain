@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "asgiref"
 aliases: []
-summary: "ASGI specs, helper code, and adapters."
+summary: asgiref includes ASGI base libraries for the standard that lets Python asynchronous web apps and servers communicate, positioned as an asynchronous successor to WSGI.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["python"]
@@ -104,6 +104,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/django/asgiref). README.rst: ''ASGI is a standard for Python asynchronous web apps and servers to communicate with each other, and positioned as an asynchronous successor…'
+    source_url: https://github.com/django/asgiref
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

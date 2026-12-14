@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "aiofiles"
 aliases: []
-summary: "File support for asyncio."
+summary: aiofiles is a library written in Python for handling local disk files in asyncio applications without blocking the executing thread.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -60,6 +60,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Tinche/aiofiles). README: ''aiofiles is an Apache2 licensed library, written in Python, for handling local disk files in asyncio applications.'' and ''which shouldn''t block…'
+    source_url: https://github.com/Tinche/aiofiles
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

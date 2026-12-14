@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "ECharts for React"
 aliases: []
-summary: "React wrapper for Apache ECharts."
+summary: ECharts for React is described as the simplest, and the best React wrapper for Apache ECharts.
 primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source"]
@@ -73,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/echarts-for-react). npm time: major 1 last published 2017-06-16; major 3 first published 2021-02-07; zero publishes since'
     source_url: https://registry.npmjs.org/echarts-for-react
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/hustcc/echarts-for-react). README: ''The simplest, and the best React wrapper for Apache ECharts.'''
+    source_url: https://github.com/hustcc/echarts-for-react
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

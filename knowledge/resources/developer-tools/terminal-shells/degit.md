@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "degit"
 aliases: []
-summary: "Straightforward project scaffolding."
+summary: degit provides straightforward project scaffolding by downloading a GitHub repo snapshot to the current directory or a new folder.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -76,6 +76,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Rich-Harris/degit). README: ''degit - straightforward project scaffolding'', ''downloads tar snapshots by default'', ''Download the default branch of a GitHub repo to the cur…'
+    source_url: https://github.com/Rich-Harris/degit
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "body-parser"
 aliases: []
-summary: "Node.js body parsing middleware."
+summary: body-parser is a Node.js body parsing middleware that parses incoming request bodies before handlers, available under the req.body property.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -73,6 +73,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/expressjs/body-parser). README: ''Node.js body parsing middleware.'' and ''Parse incoming request bodies in a middleware before your handlers, available under the req.body…'
+    source_url: https://github.com/expressjs/body-parser
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

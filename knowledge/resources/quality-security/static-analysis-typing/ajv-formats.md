@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "ajv-formats"
 aliases: []
-summary: "Format validation for Ajv v7+."
+summary: ajv-formats provides JSON Schema formats for Ajv, defining formats using regular expressions used for format validation.
 primary_category: "quality-security"
 subcategory: "static-analysis-typing"
 tags: ["open-source"]
@@ -61,6 +61,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/ajv-validator/ajv-formats). README for ajv-validator/ajv-formats describes “Format validation for Ajv v7+.” (heading: ajv-formats); install tokens seen: npm.'
+    source_url: https://github.com/ajv-validator/ajv-formats
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/ajv-validator/ajv-formats). README: ''JSON Schema formats for Ajv'' and ''See regular expressions used for format validation and the sources that were used in formats.ts.'''
     source_url: https://github.com/ajv-validator/ajv-formats
     source_tier: tier1_official_primary
     version_scope: null

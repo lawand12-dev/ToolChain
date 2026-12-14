@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@confluentinc/kafka-javascript"
 aliases: []
-summary: "Node.js bindings for librdkafka."
+summary: '@confluentinc/kafka-javascript is Confluent''s JavaScript client for Apache Kafka, aiming to be highly performant, reliable and easy to use while based on node-rdkafka and API compatible with KafkaJS.'
 primary_category: "data-systems"
 subcategory: "messaging-pipelines"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/confluentinc/confluent-kafka-javascript). README: ''Confluent''s JavaScript Client for Apache Kafka'' and ''The goal is to provide an highly performant, reliable and easy to…'
+    source_url: https://github.com/confluentinc/confluent-kafka-javascript
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

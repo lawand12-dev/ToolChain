@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "jest-extended"
 aliases: []
-summary: "Additional Jest matchers."
+summary: jest-extended adds additional matchers to Jest's default ones, making it easy to test everything with more specific assertions.
 primary_category: "quality-security"
 subcategory: "testing-frameworks"
 tags: ["open-source"]
@@ -84,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/jest-extended). npm time: major 0 last published 2020-01-27; major 1 first published 2021-10-11; zero publishes since || npm time: major 1 last p…'
     source_url: https://registry.npmjs.org/jest-extended
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/jest-community/jest-extended). README: ''having more specific matchers (assertions) would be far more convenient.'' and ''jest-extended aims to add additional matchers to J…'
+    source_url: https://github.com/jest-community/jest-extended
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

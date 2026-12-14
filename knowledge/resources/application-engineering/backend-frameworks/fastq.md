@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "fastq"
 aliases: []
-summary: "Fast, in memory work queue."
+summary: fastq is a fast, in-memory work queue offering both callback and promise APIs.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/mcollina/fastq). README: ''Fast, in memory work queue.'' and Usage headings ''(callback API)'' / ''(promise API)'''
+    source_url: https://github.com/mcollina/fastq
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "express-session"
 aliases: []
-summary: "Simple session middleware for Express."
+summary: express-session creates a session middleware with given options, storing session data server-side rather than in the cookie itself, which holds only the session ID.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -76,6 +76,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/expressjs/session). npm registry express-session@1.19.0 (main/types/exports inspected) plus README for expressjs/session describing “Simple session middleware for…'
+    source_url: https://github.com/expressjs/session
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/expressjs/session). README: ''Create a session middleware with the given options.'' ''Session data is not saved in the cookie itself, just the session ID. Session data is s…'
     source_url: https://github.com/expressjs/session
     source_tier: tier1_official_primary
     version_scope: null

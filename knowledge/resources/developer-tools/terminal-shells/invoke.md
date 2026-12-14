@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "invoke"
 aliases: []
-summary: "Pythonic task execution."
+summary: Invoke is a Python library for managing shell-oriented subprocesses and organizing executable Python code into CLI-invokable tasks.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -71,6 +71,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pyinvoke/invoke). README.rst: ''Invoke is a Python library for managing shell-oriented subprocesses and organizing executable Python code into CLI-invokable tasks.'''
+    source_url: https://github.com/pyinvoke/invoke
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

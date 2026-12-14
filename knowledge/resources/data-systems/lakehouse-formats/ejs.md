@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "ejs"
 aliases: []
-summary: "Embedded JavaScript templates."
+summary: EJS provides embedded JavaScript templates and supports both CommonJS and ES Modules.
 primary_category: "data-systems"
 subcategory: "lakehouse-formats"
 tags: ["open-source"]
@@ -133,6 +133,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ejs). npm time: major 0 last published 2014-03-24; major 3 first published 2019-11-24; zero publishes since || npm time: major 1 last published 2…'
     source_url: https://registry.npmjs.org/ejs
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-014
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/mde/ejs). README heading: ''Embedded JavaScript templates'' and ''Supports both CommonJS and ES Modules.'''
+    source_url: https://github.com/mde/ejs
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

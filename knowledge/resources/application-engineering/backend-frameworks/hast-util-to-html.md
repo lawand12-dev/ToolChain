@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "hast-util-to-html"
 aliases: []
-summary: "hast utility to serialize to HTML."
+summary: hast-util-to-html is a utility that turns a hast tree into a string of HTML, serializing hast as HTML.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -59,6 +59,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/hast-util-to-html). npm time: major 1 last published 2016-06-18; major 4 first published 2018-07-17; zero publishes since || npm time: major 2 la…'
     source_url: https://registry.npmjs.org/hast-util-to-html
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/syntax-tree/hast-util-to-html). README: ''utility to serialize hast as HTML'' and ''This package is a utility that turns a hast tree into a string of HTML.'''
+    source_url: https://github.com/syntax-tree/hast-util-to-html
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

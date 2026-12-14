@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "Eleventy"
 aliases: []
-summary: "A simpler static site generator."
+summary: Eleventy is a simpler static site generator and an alternative to Jekyll that transforms a directory of templates of varying types into HTML.
 primary_category: "developer-tools"
 subcategory: "docs-authoring"
 tags: ["open-source"]
@@ -151,6 +151,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-015
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/11ty/buildawesome). README for 11ty/buildawesome describes “A simpler static site generator.” (heading: Build Awesome (Eleventy) 🕚⚡️🎈🐀); install tokens seen: npm.'
+    source_url: https://github.com/11ty/buildawesome
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-016
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/11ty/buildawesome). README: ''A simpler static site generator. An alternative to Jekyll. Written in JavaScript. Transforms a directory of templates (of varying types) int…'
     source_url: https://github.com/11ty/buildawesome
     source_tier: tier1_official_primary
     version_scope: null

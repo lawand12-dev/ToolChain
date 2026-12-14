@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "cookie-parser"
 aliases: []
-summary: "Parse HTTP request cookies."
+summary: cookie-parser parses the Cookie header and populates req.cookies with an object keyed by the cookie names, with optional signed cookie support.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -66,6 +66,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/expressjs/cookie-parser). npm registry cookie-parser@1.4.7 (main/types/exports inspected) plus README for expressjs/cookie-parser describing “Parse HTTP request co…'
+    source_url: https://github.com/expressjs/cookie-parser
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/expressjs/cookie-parser). README: ''Parse Cookie header and populate req.cookies with an object keyed by the cookie names. Optionally you may enable signed cookie support…'
     source_url: https://github.com/expressjs/cookie-parser
     source_tier: tier1_official_primary
     version_scope: null

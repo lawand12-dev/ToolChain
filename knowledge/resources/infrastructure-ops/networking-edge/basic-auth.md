@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "basic-auth"
 aliases: []
-summary: "Basic auth parser (basic-auth package)."
+summary: basic-auth parses a basic auth authorization header string, returning an object with name and pass properties or undefined if the string is invalid.
 primary_category: "infrastructure-ops"
 subcategory: "networking-edge"
 tags: ["open-source"]
@@ -60,6 +60,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/jshttp/basic-auth). README: ''Generic basic auth Authorization header field parser for whatever.'' and ''Parse a basic auth authorization header string. This will return an…'
+    source_url: https://github.com/jshttp/basic-auth
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

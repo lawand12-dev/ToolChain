@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "bracex"
 aliases: []
-summary: "Bash style brace expander."
+summary: Bracex is a brace expanding library, a la Bash, for Python, used to generate arbitrary strings through brace expanding.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -71,6 +71,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/facelessuser/bracex). README: ''Bracex is a brace expanding library (a la Bash) for Python. Brace expanding is used to generate arbitrary strings.'''
+    source_url: https://github.com/facelessuser/bracex
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

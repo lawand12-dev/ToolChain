@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "CacheControl"
 aliases: []
-summary: "httplib2 caching for requests."
+summary: CacheControl is a port of the caching algorithms in httplib2 for use with requests, written because httplib2 caching support is mitigated by its lack of thread safety.
 primary_category: "data-systems"
 subcategory: "caching-kv"
 tags: ["open-source"]
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/psf/cachecontrol). README.rst: ''CacheControl is a port of the caching algorithms in httplib2 for use with requests session object.'' and ''It was written because httplib2''…'
+    source_url: https://github.com/psf/cachecontrol
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

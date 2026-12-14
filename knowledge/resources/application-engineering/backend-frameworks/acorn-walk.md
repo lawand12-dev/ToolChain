@@ -5,7 +5,7 @@ record_revision: 3
 kind: "library"
 name: "acorn-walk"
 aliases: []
-summary: "ECMAScript (ESTree) AST walker."
+summary: Acorn-walk is an abstract syntax tree walker for the ESTree format, part of the Acorn JavaScript parser project.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/acornjs/acorn/blob/master/acorn-walk/README.md). README at acorn-walk/README.md: heading ''Acorn AST walker'' and ''An abstract syntax tree walker for the ESTree format.'''
+    source_url: https://github.com/acornjs/acorn/blob/master/acorn-walk/README.md
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

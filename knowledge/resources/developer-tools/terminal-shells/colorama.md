@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "colorama"
 aliases: []
-summary: "Cross-platform colored terminal text."
+summary: colorama makes ANSI escape character sequences for producing colored terminal text and cursor positioning work under MS Windows.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/tartley/colorama). README.rst: ''Makes ANSI escape character sequences (for producing colored terminal text and cursor positioning) work under MS Windows.'''
+    source_url: https://github.com/tartley/colorama
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

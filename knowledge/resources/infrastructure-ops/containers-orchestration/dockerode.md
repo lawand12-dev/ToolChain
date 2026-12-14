@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "dockerode"
 aliases: []
-summary: "Docker Remote API module."
+summary: dockerode is a Node.js Docker Remote API module requiring Node.js 20.19.0 or later on the 20.x line, or 22.12.0 or later.
 primary_category: "infrastructure-ops"
 subcategory: "containers-orchestration"
 tags: ["open-source"]
@@ -83,6 +83,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/dockerode). npm time: major 0 last published 2013-12-17; major 3 first published 2019-09-23; zero publishes since || npm time: major 1 last publi…'
     source_url: https://registry.npmjs.org/dockerode
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/apocas/dockerode). README: ''Not another Node.js Docker Remote API module.'' and ''Requires Node.js 20.19.0 or later on the 20.x release line, or Node.js 22.12.0 or later.'''
+    source_url: https://github.com/apocas/dockerode
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "concurrently"
 aliases: []
-summary: "Run commands concurrently."
+summary: concurrently runs multiple commands concurrently, like npm run watch-js and watch-less scripts but in a single tool.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -114,6 +114,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/concurrently). npm time: major 0 last published 2015-05-27; major 3 first published 2016-09-18; zero publishes since || npm time: major 1 last pu…'
     source_url: https://registry.npmjs.org/concurrently
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-012
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/open-cli-tools/concurrently). README: ''Run multiple commands concurrently.'' and ''Like npm run watch-js & npm run watch-less but better.'''
+    source_url: https://github.com/open-cli-tools/concurrently
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

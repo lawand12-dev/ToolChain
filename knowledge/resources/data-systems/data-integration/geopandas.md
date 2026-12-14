@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "geopandas"
 aliases: []
-summary: "Geographic pandas extensions."
+summary: GeoPandas adds support for geographic data to pandas objects, implementing GeoSeries and GeoDataFrame types as subclasses of pandas.Series and pandas.DataFrame.
 primary_category: "data-systems"
 subcategory: "data-integration"
 tags: ["open-source"]
@@ -179,6 +179,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/geopandas/geopandas). README: ''GeoPandas is a project to add support for geographic data to pandas objects. It currently implements GeoSeries and GeoDataFrame types whic…'
+    source_url: https://github.com/geopandas/geopandas
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

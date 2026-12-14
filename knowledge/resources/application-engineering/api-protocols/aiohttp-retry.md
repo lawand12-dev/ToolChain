@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "aiohttp-retry"
 aliases: []
-summary: "Simple retry client for aiohttp."
+summary: aiohttp-retry is a simple retry client for aiohttp, requiring Python 3.9 or higher.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -60,6 +60,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/inyutin/aiohttp_retry). README heading: ''Simple aiohttp retry client'' and ''Python 3.9 or higher.'''
+    source_url: https://github.com/inyutin/aiohttp_retry
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

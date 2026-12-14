@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "deep-equal"
 aliases: []
-summary: "node's assert.deepEqual algorithm."
+summary: deep-equal provides Node's assert.deepEqual() algorithm as a standalone module for comparing objects, and also works in browser environments.
 primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source"]
@@ -53,6 +53,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/deep-equal). npm time: major 0 last published 2015-02-07; major 2 first published 2019-12-03; zero publishes since'
     source_url: https://registry.npmjs.org/deep-equal
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/inspect-js/node-deep-equal). readme.markdown: ''Node''s assert.deepEqual() algorithm as a standalone module, that also works in browser environments.'' and ''Compare objects…'
+    source_url: https://github.com/inspect-js/node-deep-equal
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

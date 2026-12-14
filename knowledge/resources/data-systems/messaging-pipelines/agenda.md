@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "agenda"
 aliases: []
-summary: "Light weight job scheduler for Node.js."
+summary: Agenda is a light-weight job scheduling library for Node.js that requires a working MongoDB database (v4+) to store jobs.
 primary_category: "data-systems"
 subcategory: "messaging-pipelines"
 tags: ["open-source"]
@@ -86,6 +86,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/agenda/agenda). README: ''A light-weight job scheduling library for Node.js'' and ''You will need a working MongoDB database (v4+).'''
+    source_url: https://github.com/agenda/agenda
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

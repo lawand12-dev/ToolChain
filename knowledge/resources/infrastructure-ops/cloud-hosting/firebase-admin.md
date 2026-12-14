@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "Firebase Admin SDK"
 aliases: []
-summary: "Firebase admin SDK for Node.js."
+summary: The Firebase Admin Node.js SDK enables access to Firebase services from privileged environments.
 primary_category: "infrastructure-ops"
 subcategory: "cloud-hosting"
 tags: ["open-source"]
@@ -83,6 +83,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/firebase-admin). npm time: major 1 last published 2014-09-10; major 3 first published 2016-02-22; zero publishes since || npm time: major 2 last…'
     source_url: https://registry.npmjs.org/firebase-admin
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/firebase/firebase-admin-node). README: ''The Firebase Admin Node.js SDK enables access to Firebase services from privileged environments'''
+    source_url: https://github.com/firebase/firebase-admin-node
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "importlib-metadata"
 aliases: []
-summary: "Read metadata from Python packages."
+summary: importlib-metadata is a library to access metadata for a Python package, supplying third-party access to functionality including improvements added to subsequent Python versions.
 primary_category: "foundations"
 subcategory: "package-managers"
 tags: ["open-source"]
@@ -109,6 +109,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/importlib-metadata/json). pypi releases: major 0 last published 2019-09-16; major 2 first published 2020-09-22; zero publishes since || pypi releases:…'
     source_url: https://pypi.org/pypi/importlib-metadata/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-012
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/python/importlib_metadata). README.rst: ''Library to access the metadata for a Python package.'' and ''This package supplies third-party access to the functionality of [imp…'
+    source_url: https://github.com/python/importlib_metadata
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

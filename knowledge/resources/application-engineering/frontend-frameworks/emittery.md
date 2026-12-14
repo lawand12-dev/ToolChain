@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "emittery"
 aliases: []
-summary: "Simple and modern async event emitter."
+summary: Emittery is a simple and modern async event emitter that works in Node.js and the browser using a bundler.
 primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/emittery). npm time: major 0 last published 2022-08-25; major 2 first published 2026-03-04; zero publishes since'
     source_url: https://registry.npmjs.org/emittery
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/emittery). README: ''Simple and modern async event emitter'' and ''It works in Node.js and the browser (using a bundler).'''
+    source_url: https://github.com/sindresorhus/emittery
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

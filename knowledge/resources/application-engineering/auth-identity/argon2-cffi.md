@@ -5,7 +5,7 @@ record_revision: 3
 kind: "library"
 name: "argon2-cffi"
 aliases: []
-summary: "Argon2 for Python package."
+summary: argon2-cffi is the simplest way to use Argon2, winner of the Password Hashing Competition, in Python.
 primary_category: "application-engineering"
 subcategory: "auth-identity"
 tags: ["open-source"]
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/hynek/argon2-cffi). README: ''Argon2 won the Password Hashing Competition and argon2-cffi is the simplest way to use it in Python:'''
+    source_url: https://github.com/hynek/argon2-cffi
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

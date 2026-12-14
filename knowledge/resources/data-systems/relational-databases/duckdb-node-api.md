@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@duckdb/node-api"
 aliases: []
-summary: "An API for using DuckDB in Node."
+summary: '@duckdb/node-api provides Node bindings to the DuckDB C API plus a friendly API for using DuckDB in Node applications.'
 primary_category: "data-systems"
 subcategory: "relational-databases"
 tags: ["open-source"]
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/duckdb/duckdb-node-neo). README: ''Node bindings to the DuckDB C API, plus a friendly API for using DuckDB in Node applications.'''
+    source_url: https://github.com/duckdb/duckdb-node-neo
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

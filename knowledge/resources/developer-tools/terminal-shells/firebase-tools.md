@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "Firebase Tools"
 aliases: []
-summary: "Command-Line Interface for Firebase."
+summary: The Firebase CLI Tools can be used to test, manage, and deploy your Firebase project from the command line, and the repository is also home of the official Firebase MCP Server.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -264,6 +264,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/firebase-tools). npm time: major 9 last published 2021-12-16; major 12 first published 2023-05-09; zero publishes since || npm time: major 10 las…'
     source_url: https://registry.npmjs.org/firebase-tools
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-027
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/firebase/firebase-tools). README: ''The Firebase Command Line Interface (CLI) Tools can be used to test, manage, and deploy your Firebase project from the command line. T…'
+    source_url: https://github.com/firebase/firebase-tools
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

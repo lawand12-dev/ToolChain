@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "aiocache"
 aliases: []
-summary: "Multi backend asyncio cache."
+summary: aiocache is an asyncio cache supporting multiple backends including memory, redis, and memcached, aiming for simplicity over specialization.
 primary_category: "data-systems"
 subcategory: "caching-kv"
 tags: ["python"]
@@ -68,6 +68,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/aio-libs/aiocache). README.rst: ''Asyncio cache supporting multiple backends (memory, redis, memcached, etc.).'' and ''This library aims for simplicity over specialization.'''
+    source_url: https://github.com/aio-libs/aiocache
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "citty"
 aliases: []
-summary: "Elegant CLI Builder."
+summary: citty is an elegant CLI builder with zero dependencies that is fast and lightweight, offering nested sub-commands with lazy and async loading.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/unjs/citty). README: ''Elegant CLI Builder'' and ''Zero dependency, fast and lightweight'' and ''Nested sub-commands with lazy and async loading'''
+    source_url: https://github.com/unjs/citty
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "depcheck"
 aliases: []
-summary: "Check dependencies in your node module."
+summary: depcheck analyzes project dependencies to see how each dependency is used, which dependencies are useless, and which are missing from package.json.
 primary_category: "quality-security"
 subcategory: "static-analysis-typing"
 tags: ["open-source"]
@@ -144,6 +144,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/depcheck/depcheck). GitHub repo archived (archived_at absent)'
     source_url: https://github.com/depcheck/depcheck
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-015
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/depcheck/depcheck). README: ''Depcheck is a tool for analyzing the dependencies in a project to see: how each dependency is used, which dependencies are useless, and whic…'
+    source_url: https://github.com/depcheck/depcheck
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

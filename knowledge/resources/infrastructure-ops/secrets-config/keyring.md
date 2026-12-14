@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "keyring"
 aliases: []
-summary: "Store and access your passwords safely."
+summary: The Python keyring library provides easy access to the system keyring service from Python for applications needing safe password storage.
 primary_category: "infrastructure-ops"
 subcategory: "secrets-config"
 tags: ["open-source"]
@@ -109,6 +109,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/keyring/json). pypi releases: major 0 last published 2012-11-29; major 4 first published 2014-07-31; zero publishes since || pypi releases: major 1 la…'
     source_url: https://pypi.org/pypi/keyring/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-012
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/jaraco/keyring). README.rst: ''The Python keyring library provides an easy way to access the system keyring service from python. It can be used in any application that ne…'
+    source_url: https://github.com/jaraco/keyring
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

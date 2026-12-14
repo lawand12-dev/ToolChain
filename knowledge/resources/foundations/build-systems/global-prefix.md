@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "global-prefix"
 aliases: []
-summary: "Get the npm global path prefix."
+summary: global-prefix gets the npm global path prefix, partially based on code used by npm internally to resolve the global prefix.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -73,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/global-prefix). npm time: major 0 last published 2016-11-30; major 3 first published 2018-12-15; zero publishes since || npm time: major 1 last p…'
     source_url: https://registry.npmjs.org/global-prefix
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/jonschlinkert/global-prefix). README: ''Get the npm global path prefix.'' and ''This is partially based on the code used by npm internally to resolve the global prefix.'''
+    source_url: https://github.com/jonschlinkert/global-prefix
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

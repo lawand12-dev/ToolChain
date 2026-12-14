@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "execnet"
 aliases: []
-summary: "execnet: rapid multi-Python deployment."
+summary: execnet provides a share-nothing model with channel-send/receive communication for distributing execution across many Python interpreters across version, platform and network barriers.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -73,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/execnet/json). pypi releases: major 1 last published 2021-06-13; major 2 first published 2023-07-07; zero publishes since'
     source_url: https://pypi.org/pypi/execnet/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://execnet.readthedocs.io/en/latest/). Official docs: ''execnet provides a share-nothing model with channel-send/receive communication for distributing execution across many Python int…'
+    source_url: https://execnet.readthedocs.io/en/latest/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

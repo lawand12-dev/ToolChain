@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "cssselect2"
 aliases: []
-summary: "CSS selectors for Python ElementTree."
+summary: cssselect2 is a straightforward implementation of CSS4 selectors for markup documents that can be read by ElementTree-like parsers including lxml and html5lib.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -95,6 +95,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Kozea/cssselect2). README.rst: ''cssselect2 is a straightforward implementation of CSS4 Selectors for markup documents (HTML, XML, etc.) that can be read by ElementTree-l…'
+    source_url: https://github.com/Kozea/cssselect2
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

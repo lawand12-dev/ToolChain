@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "google-cloud-aiplatform"
 aliases: []
-summary: "Vertex AI API client library."
+summary: google-cloud-aiplatform is the Google Gemini platform SDK for Python, where Gemini platform was formerly known as Vertex AI.
 primary_category: "infrastructure-ops"
 subcategory: "cloud-hosting"
 tags: ["python"]
@@ -441,6 +441,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/google-cloud-aiplatform/json). pypi releases: major 0 last published 2021-05-17; major 2 first published 2026-06-25; zero publishes since'
     source_url: https://pypi.org/pypi/google-cloud-aiplatform/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-046
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/googleapis/python-aiplatform). README.rst: ''Google Gemini platform SDK for Python'' and ''Gemini platform was formerly known as Vertex AI.'''
+    source_url: https://github.com/googleapis/python-aiplatform
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

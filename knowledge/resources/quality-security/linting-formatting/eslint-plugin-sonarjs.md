@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "eslint-plugin-sonarjs"
 aliases: []
-summary: "SonarJS rules for ESLint."
+summary: eslint-plugin-sonarjs is SonarSource's ESLint plugin from SonarJS, which inspects JavaScript, TypeScript, and CSS for bugs, vulnerabilities, and maintainability issues.
 primary_category: "quality-security"
 subcategory: "linting-formatting"
 tags: ["open-source"]
@@ -86,6 +86,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/SonarSource/SonarJS). README for SonarSource/SonarJS describes “SonarJS rules for ESLint.” (heading: SonarJS); install tokens seen: npm.'
+    source_url: https://github.com/SonarSource/SonarJS
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/SonarSource/SonarJS). README: ''SonarJS inspects JavaScript, TypeScript, and CSS for bugs, vulnerabilities, and maintainability issues.'' and ''This repository now hosts es…'
     source_url: https://github.com/SonarSource/SonarJS
     source_tier: tier1_official_primary
     version_scope: null

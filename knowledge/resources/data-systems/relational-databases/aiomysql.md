@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "aiomysql"
 aliases: []
-summary: "MySQL driver for asyncio."
+summary: aiomysql is a driver for accessing a MySQL database from the asyncio framework, reusing most parts of PyMySQL.
 primary_category: "data-systems"
 subcategory: "relational-databases"
 tags: ["open-source"]
@@ -70,6 +70,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/aio-libs/aiomysql). README.rst: ''aiomysql is a "driver" for accessing a MySQL database from the asyncio (PEP-3156/tulip) framework. It depends on and reuses most parts o…'
+    source_url: https://github.com/aio-libs/aiomysql
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

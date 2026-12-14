@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "katex"
 aliases: []
-summary: "Fast math typesetting for the web."
+summary: KaTeX is a fast, easy-to-use JavaScript library for TeX math rendering on the web, compatible with all major browsers.
 primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source"]
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/KaTeX/KaTeX). README: ''KaTeX is a fast, easy-to-use JavaScript library for TeX math rendering on the web.'' and ''KaTeX is compatible with all major browsers, including Ch…'
+    source_url: https://github.com/KaTeX/KaTeX
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

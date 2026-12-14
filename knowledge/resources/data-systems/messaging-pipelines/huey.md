@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "huey"
 aliases: []
-summary: "A little task queue."
+summary: Huey is a lightweight alternative task queue written in Python with a clean and simple API, supporting redis, postgres, sqlite, file-system, or in-memory storage.
 primary_category: "data-systems"
 subcategory: "messaging-pipelines"
 tags: ["python"]
@@ -87,6 +87,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/huey/json). pypi releases: major 0 last published 2015-09-26; major 2 first published 2019-04-01; zero publishes since || pypi releases: major 1 last…'
     source_url: https://pypi.org/pypi/huey/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-011
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://huey.readthedocs.io/en/latest/). Official docs: ''a lightweight alternative. huey is: a task queue written in python clean and simple API'' and ''support for redis (or valkey/redict),…'
+    source_url: https://huey.readthedocs.io/en/latest/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

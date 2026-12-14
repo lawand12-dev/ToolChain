@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "devtools-protocol"
 aliases: []
-summary: "The Chrome DevTools Protocol JSON."
+summary: This repository is related to the Chrome DevTools Protocol, providing TypeScript definitions for the protocol's types in types/protocol.d.ts.
 primary_category: "quality-security"
 subcategory: "browser-e2e-testing"
 tags: ["open-source"]
@@ -50,6 +50,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-004
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/ChromeDevTools/devtools-protocol). npm registry devtools-protocol@0.0.1770789 (main/types/exports inspected) plus README for ChromeDevTools/devtools-protocol descr…'
+    source_url: https://github.com/ChromeDevTools/devtools-protocol
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-005
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/ChromeDevTools/devtools-protocol). README: ''This repository is related to Chrome DevTools Protocol'' and ''TypeScript definitions for the protocol''s types are available in…'
     source_url: https://github.com/ChromeDevTools/devtools-protocol
     source_tier: tier1_official_primary
     version_scope: null

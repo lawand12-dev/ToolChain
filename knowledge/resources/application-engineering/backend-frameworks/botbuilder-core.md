@@ -5,7 +5,7 @@ record_revision: 1
 kind: "framework"
 name: "botbuilder-core"
 aliases: []
-summary: "Microsoft Bot Framework Bot Builder."
+summary: The Microsoft Bot Framework Python SDK enables developers to model conversation and build sophisticated bot applications as part of a comprehensive framework for enterprise-grade conversational AI.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -70,6 +70,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Microsoft/botbuilder-python). README: ''This repository contains code for the Python version of the Microsoft Bot Framework SDK, which is part of the Microsoft Bot Framew…'
+    source_url: https://github.com/Microsoft/botbuilder-python
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

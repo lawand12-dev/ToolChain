@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "aiofile"
 aliases: []
-summary: "Asynchronous file operations."
+summary: aiofile provides real asynchronous file operations with asyncio support, using io_uring or Linux AIO on Linux, IOCP on Windows, and a Rust thread pool on macOS.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -60,6 +60,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/mosquito/aiofile). README: ''Real asynchronous file operations with asyncio support.'' and ''Linux uses io_uring or Linux AIO. Windows uses IOCP. macOS uses the Rust thread…'
+    source_url: https://github.com/mosquito/aiofile
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

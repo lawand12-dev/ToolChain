@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "js-yaml"
 aliases: []
-summary: "YAML 1.2 parser and serializer."
+summary: js-yaml is a YAML 1.2 parser and serializer for JavaScript supporting YAML 1.2 and 1.1 specifications.
 primary_category: "data-systems"
 subcategory: "lakehouse-formats"
 tags: ["open-source"]
@@ -55,6 +55,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/js-yaml). npm time: major 0 last published 2012-02-28; major 3 first published 2013-12-16; zero publishes since || npm time: major 1 last publish…'
     source_url: https://registry.npmjs.org/js-yaml
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/nodeca/js-yaml). README: ''YAML 1.2 parser and serializer for JavaScript.'' and ''Supports the YAML 1.2 and YAML 1.1 specifications.'''
+    source_url: https://github.com/nodeca/js-yaml
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

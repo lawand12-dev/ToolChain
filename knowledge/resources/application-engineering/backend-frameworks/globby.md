@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "globby"
 aliases: []
-summary: "User-friendly glob matching."
+summary: globby provides user-friendly glob matching based on fast-glob with added features including a Promise API and multiple patterns.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -83,6 +83,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/globby). npm time: major 0 last published 2014-06-21; major 3 first published 2015-08-30; zero publishes since || npm time: major 1 last publishe…'
     source_url: https://registry.npmjs.org/globby
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/globby). README: ''User-friendly glob matching'' ''Based on fast-glob but adds a bunch of useful features.'' Features list includes ''Promise API'' and ''Multiple…'
+    source_url: https://github.com/sindresorhus/globby
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

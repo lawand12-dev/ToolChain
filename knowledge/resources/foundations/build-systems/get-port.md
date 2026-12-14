@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "get-port"
 aliases: []
-summary: "Get an available port."
+summary: get-port gets an available TCP port, returning a Promise for a port number, with helpers for preferred ports and ranges.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -53,6 +53,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/get-port). npm time: major 0 last published 2014-04-06; major 2 first published 2015-10-26; zero publishes since || npm time: major 1 last publis…'
     source_url: https://registry.npmjs.org/get-port
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/get-port). README: ''Get an available TCP port.'' ''Returns a Promise for a port number.'' ''Use the portNumbers() helper in case you need a port in a certain ra…'
+    source_url: https://github.com/sindresorhus/get-port
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

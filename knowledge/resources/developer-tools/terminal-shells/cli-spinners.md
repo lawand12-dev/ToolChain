@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "cli-spinners"
 aliases: []
-summary: "Spinners for use in the terminal."
+summary: cli-spinners provides 70+ spinners for use in the terminal, with the list of spinners available as a JSON file that can be used wherever.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/cli-spinners). npm time: major 0 last published 2016-09-06; major 2 first published 2019-02-28; zero publishes since || npm time: major 1 last pu…'
     source_url: https://registry.npmjs.org/cli-spinners
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/cli-spinners). README: ''70+ spinners for use in the terminal'' and ''The list of spinners is just a JSON file and can be used wherever.'''
+    source_url: https://github.com/sindresorhus/cli-spinners
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

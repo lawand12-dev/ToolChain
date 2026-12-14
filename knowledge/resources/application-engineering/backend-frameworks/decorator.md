@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "decorator"
 aliases: []
-summary: "Decorators for Humans."
+summary: The decorator module makes it easy to define signature-preserving function decorators and decorator factories.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["python"]
@@ -67,6 +67,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/decorator/json). pypi releases: major 3 last published 2015-03-22; major 5 first published 2021-04-02; zero publishes since || pypi releases: major 4…'
     source_url: https://pypi.org/pypi/decorator/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/micheles/decorator). README.rst: ''The goal of the decorator module is to make it easy to define signature-preserving function decorators and decorator factories.'''
+    source_url: https://github.com/micheles/decorator
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

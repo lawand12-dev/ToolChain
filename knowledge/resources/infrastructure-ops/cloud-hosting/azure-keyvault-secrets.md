@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@azure/keyvault-secrets"
 aliases: []
-summary: "Azure Key Vault Secrets."
+summary: The Azure Key Vault Secrets client library for Node.js lets applications securely store and tightly control access to tokens, passwords, certificates, and API keys.
 primary_category: "infrastructure-ops"
 subcategory: "cloud-hosting"
 tags: ["open-source"]
@@ -69,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/keyvault/keyvault-secrets/README.md). README: ''Azure Key Vault Secrets management allows you to securely store and tightly control a…'
+    source_url: https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/keyvault/keyvault-secrets/README.md
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

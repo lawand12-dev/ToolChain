@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "filelock"
 aliases: []
-summary: "A platform independent file lock."
+summary: filelock is a platform-independent file locking library for Python, providing inter-process synchronization.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -59,6 +59,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/filelock/json). pypi releases: major 0 last published 2015-03-25; major 3 first published 2018-01-05; zero publishes since || pypi releases: major 1 l…'
     source_url: https://pypi.org/pypi/filelock/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://py-filelock.readthedocs.io/en/latest/). Official docs: ''A platform-independent file locking library for Python, providing inter-process synchronization:'''
+    source_url: https://py-filelock.readthedocs.io/en/latest/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

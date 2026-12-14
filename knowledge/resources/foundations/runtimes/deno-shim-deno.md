@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@deno/shim-deno"
 aliases: []
-summary: "Deno namespace shim for Node.js."
+summary: '@deno/shim-deno is a Deno namespace shim for Node.js, part of the node_deno_shims packages.'
 primary_category: "foundations"
 subcategory: "runtimes"
 tags: ["open-source"]
@@ -62,6 +62,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/denoland/node_deno_shims). README: ''Deno shims for Node.js'' and Packages list ''- [@deno/shim-deno](packages/shim-deno) - Deno namespace shim.'''
+    source_url: https://github.com/denoland/node_deno_shims
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "Cassandra Driver (Node)"
 aliases: []
-summary: "Apache Cassandra Node.js Driver."
+summary: The Cassandra Node.js driver is a modern, feature-rich and highly tunable client library for Apache Cassandra using exclusively Cassandra's binary protocol and Cassandra Query Language.
 primary_category: "data-systems"
 subcategory: "nosql-databases"
 tags: ["open-source"]
@@ -60,6 +60,12 @@ evidence:
     observed_at: "2026-12-14"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/apache/cassandra-nodejs-driver). npm registry cassandra-driver@4.10.0 (main/types/exports inspected) plus README for apache/cassandra-nodejs-driver describing “Apa…'
+    source_url: https://github.com/apache/cassandra-nodejs-driver
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/apache/cassandra-nodejs-driver). README: ''A modern, feature-rich and highly tunable Node.js client library for Apache Cassandra, [DSE], [HCD], and [Astra DB] using exclu…'
     source_url: https://github.com/apache/cassandra-nodejs-driver
     source_tier: tier1_official_primary
     version_scope: null

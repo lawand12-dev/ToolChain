@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@azure/service-bus"
 aliases: []
-summary: "Azure Service Bus SDK for JavaScript."
+summary: The @azure/service-bus client library lets Node.js applications use Azure Service Bus, a highly-reliable cloud messaging service from Microsoft.
 primary_category: "infrastructure-ops"
 subcategory: "cloud-hosting"
 tags: ["open-source"]
@@ -69,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/servicebus/service-bus/README.md). README: ''Azure Service Bus is a highly-reliable cloud messaging service from Microsoft.'' and ''Use…'
+    source_url: https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/servicebus/service-bus/README.md
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

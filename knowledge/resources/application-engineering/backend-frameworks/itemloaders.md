@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "itemloaders"
 aliases: []
-summary: "Base library for scrapy's ItemLoader."
+summary: itemloaders is a library that helps collect data from HTML and XML sources, supporting data extraction using CSS and XPath selectors.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/scrapy/itemloaders). README.rst: ''itemloaders is a library that helps you collect data from HTML and XML sources.'' and ''it supports data extraction using CSS and XPath S…'
+    source_url: https://github.com/scrapy/itemloaders
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

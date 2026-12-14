@@ -5,7 +5,7 @@ record_revision: 2
 kind: "developer_tool"
 name: "babel-loader"
 aliases: []
-summary: "babel module loader for webpack."
+summary: babel-loader allows transpiling JavaScript files using Babel together with webpack or Rspack.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -52,6 +52,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/babel/babel-loader). README for babel/babel-loader describes “babel module loader for webpack.” (heading: Options); install tokens seen: npm; config files named in…'
+    source_url: https://github.com/babel/babel-loader
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/babel/babel-loader). README: ''This package allows transpiling JavaScript files using Babel together with webpack or Rspack.'''
     source_url: https://github.com/babel/babel-loader
     source_tier: tier1_official_primary
     version_scope: null

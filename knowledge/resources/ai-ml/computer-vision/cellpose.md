@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "cellpose"
 aliases: []
-summary: "Anatomical segmentation algorithm."
+summary: Cellpose provides cell and nucleus segmentation with superhuman generalization via Cellpose-SAM, and can be optimized for your own data and applied in 3D.
 primary_category: "ai-ml"
 subcategory: "computer-vision"
 tags: ["open-source"]
@@ -149,6 +149,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/cellpose/json). pypi releases: major 0 last published 2022-01-19; major 3 first published 2024-02-14; zero publishes since || pypi releases: major 1 l…'
     source_url: https://pypi.org/pypi/cellpose/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-016
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/MouseLand/cellpose). README: ''Cellpose-SAM: cell and nucleus segmentation with superhuman generalization. It can be optimized for your own data, applied in 3D,'''
+    source_url: https://github.com/MouseLand/cellpose
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

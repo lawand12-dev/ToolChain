@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "eslint-plugin-security"
 aliases: []
-summary: "Security rules for eslint."
+summary: eslint-plugin-security provides ESLint rules for Node security to help identify potential security hotspots, though findings need human triage for false positives.
 primary_category: "quality-security"
 subcategory: "linting-formatting"
 tags: ["open-source"]
@@ -74,6 +74,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/eslint-plugin-security). npm time: major 1 last published 2023-02-02; major 3 first published 2024-04-10; zero publishes since'
     source_url: https://registry.npmjs.org/eslint-plugin-security
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/eslint-community/eslint-plugin-security). README: ''ESLint rules for Node Security'' and ''This project will help identify potential security hotspots, but finds a lot of f…'
+    source_url: https://github.com/eslint-community/eslint-plugin-security
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

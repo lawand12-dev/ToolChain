@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "jmespath"
 aliases: []
-summary: "JSON Matching Expressions."
+summary: JMESPath allows you to declaratively specify how to extract elements from a JSON document.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/jmespath/jmespath.py). README.rst: ''JMESPath (pronounced "james path") allows you to declaratively specify how to extract elements from a JSON document.'''
+    source_url: https://github.com/jmespath/jmespath.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

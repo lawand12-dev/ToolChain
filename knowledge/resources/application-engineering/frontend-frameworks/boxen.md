@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "boxen"
 aliases: []
-summary: "Create boxes in the terminal."
+summary: boxen creates boxes in the terminal, with a configurable border whose color can be set via options.
 primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source"]
@@ -93,6 +93,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/boxen). npm time: major 0 last published 2016-09-10; major 2 first published 2018-09-10; zero publishes since || npm time: major 1 last published…'
     source_url: https://registry.npmjs.org/boxen
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/boxen). README: ''Create boxes in the terminal'' and API ''Color of the box border.'''
+    source_url: https://github.com/sindresorhus/boxen
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

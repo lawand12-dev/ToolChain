@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "distlib"
 aliases: []
-summary: "Distribution utilities."
+summary: distlib is a library implementing low-level functions relating to packaging and distribution of Python software, intended as the basis for third-party packaging tools.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pypa/distlib). README.rst: ''Distlib is a library which implements low-level functions that relate to packaging and distribution of Python software. It is intended to be…'
+    source_url: https://github.com/pypa/distlib
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

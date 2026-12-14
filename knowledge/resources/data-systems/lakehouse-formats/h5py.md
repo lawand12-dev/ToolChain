@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "h5py"
 aliases: []
-summary: "Read and write HDF5 files from Python."
+summary: h5py is a thin, pythonic wrapper around HDF5 that runs on Python 3.11+.
 primary_category: "data-systems"
 subcategory: "lakehouse-formats"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/h5py/h5py). README.rst: ''h5py is a thin, pythonic wrapper around HDF5, which runs on Python 3 (3.11+).'''
+    source_url: https://github.com/h5py/h5py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

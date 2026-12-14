@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "escape-html"
 aliases: []
-summary: "Escape string for use in HTML."
+summary: escape-html exports a single function, escapeHtml, used to escape a string of content so it can be interpolated in HTML content.
 primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source"]
@@ -52,6 +52,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/component/escape-html). npm registry escape-html@1.0.3 (main/types/exports inspected) plus README for component/escape-html describing “Escape string for use in HT…'
+    source_url: https://github.com/component/escape-html
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/component/escape-html). README: ''Escape string for use in HTML'' and ''This module exports a single function, escapeHtml, that is used to escape a string of content such t…'
     source_url: https://github.com/component/escape-html
     source_tier: tier1_official_primary
     version_scope: null

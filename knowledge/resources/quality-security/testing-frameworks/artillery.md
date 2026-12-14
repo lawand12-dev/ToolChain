@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "artillery"
 aliases: []
-summary: "Cloud-scale load testing."
+summary: Artillery provides load testing, scalable Playwright E2E testing, and production monitoring in one toolkit to keep apps fast and reliable.
 primary_category: "quality-security"
 subcategory: "testing-frameworks"
 tags: ["open-source"]
@@ -252,6 +252,12 @@ evidence:
   - id: ev-025
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/artilleryio/artillery). README for artilleryio/artillery describes “Cloud-scale load testing.” (heading: Features); install tokens seen: npm.'
     source_url: https://github.com/artilleryio/artillery
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-026
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://www.artillery.io). Official site: ''Keep your apps fast & reliable - load testing, scalable Playwright E2E testing, and production monitoring in one toolkit.'''
+    source_url: https://www.artillery.io
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

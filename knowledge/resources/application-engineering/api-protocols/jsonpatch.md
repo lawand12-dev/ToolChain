@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "jsonpatch"
 aliases: []
-summary: "Apply JSON-Patches (RFC 6902)."
+summary: jsonpatch is a Python library for applying JSON Patches, including a drop-in JsonPatchWithAppend replacement with a non-RFC string append operation.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/stefankoegl/python-json-patch). README: ''Applying JSON Patches in Python'' ''Library to apply JSON Patches according to'' and ''JsonPatchWithAppend is a drop-in replacement…'
+    source_url: https://github.com/stefankoegl/python-json-patch
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

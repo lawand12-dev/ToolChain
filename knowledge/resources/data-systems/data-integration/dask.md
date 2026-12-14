@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "dask"
 aliases: []
-summary: "Parallel PyData with Task Scheduling."
+summary: Dask is a flexible parallel computing library for analytics, with documentation at dask.org.
 primary_category: "data-systems"
 subcategory: "data-integration"
 tags: ["open-source"]
@@ -229,6 +229,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/dask/json). pypi releases: major 0 last published 2018-11-15; major 2020 first published 2020-12-11; zero publishes since || pypi releases: major 1 la…'
     source_url: https://pypi.org/pypi/dask/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-024
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/dask/dask). README.rst: ''Dask is a flexible parallel computing library for analytics.'' documentation link https://dask.org'
+    source_url: https://github.com/dask/dask
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

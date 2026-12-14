@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "asyncpg"
 aliases: []
-summary: "An asyncio PostgreSQL driver."
+summary: asyncpg is a database interface library designed specifically for PostgreSQL and Python/asyncio, implementing the PostgreSQL server binary protocol efficiently.
 primary_category: "data-systems"
 subcategory: "relational-databases"
 tags: ["open-source"]
@@ -60,6 +60,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/MagicStack/asyncpg). README.rst: ''asyncpg is a database interface library designed specifically for PostgreSQL and Python/asyncio.'' and ''asyncpg is an efficient, clean i…'
+    source_url: https://github.com/MagicStack/asyncpg
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

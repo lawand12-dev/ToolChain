@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "fonttools"
 aliases: []
-summary: "Tools to manipulate font files."
+summary: fontTools is a library for manipulating fonts, written in Python, including the TTX tool that converts TrueType and OpenType fonts to and from an XML text format.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["python"]
@@ -121,6 +121,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/fonttools/json). pypi releases: major 2 last published 2015-08-18; major 4 first published 2019-08-22; zero publishes since'
     source_url: https://pypi.org/pypi/fonttools/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-014
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/fonttools/fonttools). README.rst: ''fontTools is a library for manipulating fonts, written in Python. The project includes the TTX tool, that can convert TrueType and Ope…'
+    source_url: https://github.com/fonttools/fonttools
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "google-api-python-client"
 aliases: []
-summary: "Google API Client Library for Python."
+summary: The Google API Python client library is for Google's discovery based APIs and is considered complete and in maintenance mode.
 primary_category: "infrastructure-ops"
 subcategory: "cloud-hosting"
 tags: ["open-source"]
@@ -85,6 +85,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/googleapis/google-api-python-client). README: ''This is the Google API Python client library for Google''s discovery based APIs.'' and ''This library is considered complete…'
+    source_url: https://github.com/googleapis/google-api-python-client
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

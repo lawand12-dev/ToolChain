@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "htmlparser2"
 aliases: []
-summary: "Fast & forgiving HTML/XML parser."
+summary: htmlparser2 is a fast and forgiving HTML/XML parser, described as the fastest HTML parser, with a callback interface for consuming documents.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/htmlparser2). npm time: major 1 last published 2011-11-27; major 3 first published 2013-03-31; zero publishes since || npm time: major 2 last pub…'
     source_url: https://registry.npmjs.org/htmlparser2
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/fb55/htmlparser2). README: ''The fast & forgiving HTML/XML parser.'' ''htmlparser2 is the fastest HTML parser'' ''htmlparser2 itself provides a callback interface that allows…'
+    source_url: https://github.com/fb55/htmlparser2
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

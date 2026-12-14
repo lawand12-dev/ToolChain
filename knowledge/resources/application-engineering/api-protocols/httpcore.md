@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "httpcore"
 aliases: []
-summary: "A minimal low-level HTTP client."
+summary: The HTTP Core package provides a minimal low-level HTTP client that only sends HTTP requests, without high-level abstractions, redirects, multipart uploads, or transparent HTTP caching.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -99,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/encode/httpcore). README: ''The HTTP Core package provides a minimal low-level HTTP client, which does one thing only. Sending HTTP requests.'' and ''It does not provide an…'
+    source_url: https://github.com/encode/httpcore
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

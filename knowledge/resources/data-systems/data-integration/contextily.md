@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "contextily"
 aliases: []
-summary: "Context geo-tiles in Python."
+summary: contextily is a small Python package to retrieve tile maps from the internet, adding them as basemap to matplotlib figures or writing them to geospatial raster files.
 primary_category: "data-systems"
 subcategory: "data-integration"
 tags: ["open-source"]
@@ -105,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/geopandas/contextily). README: ''contextily is a small Python 3 (3.10 and above) package to retrieve tile maps from the internet. It can add those tiles as basemap to mat…'
+    source_url: https://github.com/geopandas/contextily
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

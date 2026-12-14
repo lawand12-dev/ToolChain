@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "dill"
 aliases: []
-summary: "serialize all of Python."
+summary: dill extends Python's pickle module for serializing and de-serializing Python objects to most built-in Python types, aiming to serialize all of Python.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/uqfoundation/dill). README: ''serialize all of Python'' and ''dill extends Python''s pickle module for serializing and de-serializing Python objects to the majority of the b…'
+    source_url: https://github.com/uqfoundation/dill
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

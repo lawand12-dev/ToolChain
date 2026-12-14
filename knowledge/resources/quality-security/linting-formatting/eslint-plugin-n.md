@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "eslint-plugin-n"
 aliases: []
-summary: "Additional ESLint's rules for Node.js."
+summary: eslint-plugin-n provides additional ESLint rules for Node.js and is forked from eslint-plugin-node v11.1.0.
 primary_category: "quality-security"
 subcategory: "linting-formatting"
 tags: ["open-source"]
@@ -104,6 +104,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/eslint-plugin-n). npm time: major 14 last published 2021-12-17; major 16 first published 2023-05-10; zero publishes since || npm time: major 15 l…'
     source_url: https://registry.npmjs.org/eslint-plugin-n
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-011
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/eslint-community/eslint-plugin-n). README: ''Additional ESLint rules for Node.js'' and ''forked from eslint-plugin-node v11.1.0.'''
+    source_url: https://github.com/eslint-community/eslint-plugin-n
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

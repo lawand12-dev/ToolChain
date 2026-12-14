@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@hono/zod-validator"
 aliases: []
-summary: "Validator middleware using Zod."
+summary: The Zod validator middleware for Hono validates incoming values using a Zod schema, by default with .safeParseAsync.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/honojs/middleware). packages/zod-validator/README.md: ''The validator middleware using Zod for Hono applications. You can write a schema with Zod and validate the incomin…'
+    source_url: https://github.com/honojs/middleware
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

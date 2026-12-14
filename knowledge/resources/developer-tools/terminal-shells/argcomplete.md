@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "argcomplete"
 aliases: []
-summary: "Bash tab completion for argparse."
+summary: Argcomplete provides easy, extensible command line tab completion of arguments, including Bash/zsh tab completion for argparse, for Python applications.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -100,6 +100,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/kislyuk/argcomplete). README.rst heading: ''argcomplete - Bash/zsh tab completion for argparse'' and ''Argcomplete provides easy, extensible command line tab completion of…'
+    source_url: https://github.com/kislyuk/argcomplete
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "Google APIs Node.js Client"
 aliases: []
-summary: "Google APIs Client Library for Node.js."
+summary: The Google APIs Node.js Client is a client library for using Google APIs, with support for authorization and authentication with OAuth 2.0, API Keys and JWT tokens.
 primary_category: "infrastructure-ops"
 subcategory: "cloud-hosting"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/googleapis). npm time: major 0 last published 2014-06-30; major 3 first published 2016-03-15; zero publishes since || npm time: major 1 last publ…'
     source_url: https://registry.npmjs.org/googleapis
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/googleapis/google-api-nodejs-client). README: ''Google APIs Node.js Client'' ''[Node.js] client library for using Google APIs. Support for authorization and authentication…'
+    source_url: https://github.com/googleapis/google-api-nodejs-client
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

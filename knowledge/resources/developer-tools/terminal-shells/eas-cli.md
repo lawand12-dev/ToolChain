@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "EAS CLI"
 aliases: []
-summary: "EAS command line tool."
+summary: EAS CLI is the command-line interface for Expo Application Services, letting you build, submit, update, deploy and automate Expo and React Native apps from your terminal.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -264,6 +264,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/eas-cli). npm time: major 3 last published 2023-08-03; major 11 first published 2024-08-26; zero publishes since || npm time: major 4 last publis…'
     source_url: https://registry.npmjs.org/eas-cli
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-027
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/expo/eas-cli). README: ''Ship Expo and React Native apps from your terminal: build, submit, update, deploy, and automate with EAS.'' and ''EAS CLI is the command-line inter…'
+    source_url: https://github.com/expo/eas-cli
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

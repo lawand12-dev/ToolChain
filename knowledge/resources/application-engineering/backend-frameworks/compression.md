@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "compression"
 aliases: []
-summary: "Node.js compression middleware."
+summary: compression is a Node.js compression middleware supporting deflate, gzip, and br (brotli) compression codings.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -66,6 +66,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/expressjs/compression). npm registry compression@1.8.2 (main/types/exports inspected) plus README for expressjs/compression describing “Node.js compression middlew…'
+    source_url: https://github.com/expressjs/compression
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/expressjs/compression). README: ''Node.js compression middleware.'' and ''The following compression codings are supported:'' deflate, gzip, br (brotli).'
     source_url: https://github.com/expressjs/compression
     source_tier: tier1_official_primary
     version_scope: null

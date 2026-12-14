@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "Angular CLI"
 aliases: []
-summary: "CLI tool for Angular."
+summary: Angular CLI is a command-line interface tool used to initialize, develop, scaffold, and maintain Angular applications directly from a command shell.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -101,6 +101,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-010
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/angular/angular-cli). README for angular/angular-cli describes “CLI tool for Angular.” (heading: Documentation); install tokens seen: npm.'
+    source_url: https://github.com/angular/angular-cli
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-011
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/angular/angular-cli). README: ''The Angular CLI is a command-line interface tool that you use to initialize, develop, scaffold, and maintain Angular applications directly…'
     source_url: https://github.com/angular/angular-cli
     source_tier: tier1_official_primary
     version_scope: null

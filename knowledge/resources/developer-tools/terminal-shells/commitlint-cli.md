@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "commitlint CLI"
 aliases: []
-summary: "Lint your commit messages."
+summary: The commitlint CLI checks if your commit messages meet the conventional commit format.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -74,6 +74,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40commitlint%2Fcli). npm time: major 3 last published 2017-09-05; major 8 first published 2019-05-24; zero publishes since || npm time: major 4…'
     source_url: https://registry.npmjs.org/%40commitlint%2Fcli
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/conventional-changelog/commitlint). README: ''commitlint checks if your commit messages meet the conventional commit format.'''
+    source_url: https://github.com/conventional-changelog/commitlint
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

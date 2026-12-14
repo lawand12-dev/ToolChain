@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "css-loader"
 aliases: []
-summary: "css loader module for webpack."
+summary: css-loader interprets @import and url() like import/require() and resolves them for webpack.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -84,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/webpack/css-loader). GitHub repo archived (archived_at absent)'
     source_url: https://github.com/webpack/css-loader
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack/css-loader). README: ''The css-loader interprets @import and url() like import/require() and resolves them.'' and ''add the loader to your webpack configuration.'''
+    source_url: https://github.com/webpack/css-loader
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

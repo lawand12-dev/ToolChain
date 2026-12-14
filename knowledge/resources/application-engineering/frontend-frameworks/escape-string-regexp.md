@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "escape-string-regexp"
 aliases: []
-summary: "Escape RegExp special characters."
+summary: escape-string-regexp escapes RegExp special characters and can escape a string inserted into the middle of a regex, for example into a character class.
 primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source"]
@@ -55,6 +55,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/escape-string-regexp). npm time: major 1 last published 2016-02-21; major 2 first published 2019-04-17; zero publishes since || npm time: major 2…'
     source_url: https://registry.npmjs.org/escape-string-regexp
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/escape-string-regexp). README: ''Escape RegExp special characters'' and ''You can also use this to escape a string that is inserted into the middle of a regex,…'
+    source_url: https://github.com/sindresorhus/escape-string-regexp
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

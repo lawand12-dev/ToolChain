@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "importlib-resources"
 aliases: []
-summary: "Read resources from Python packages."
+summary: importlib-resources is a backport of the Python standard library importlib.resources module for older Pythons, making reading resources included in packages easier.
 primary_category: "foundations"
 subcategory: "package-managers"
 tags: ["open-source"]
@@ -89,6 +89,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/importlib-resources/json). pypi releases: major 0 last published 2018-05-17; major 2 first published 2020-06-08; zero publishes since || pypi releases…'
     source_url: https://pypi.org/pypi/importlib-resources/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/python/importlib_resources). README.rst: ''importlib_resources is a backport of Python standard library module for older Pythons.'' and ''making reading resources included…'
+    source_url: https://github.com/python/importlib_resources
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

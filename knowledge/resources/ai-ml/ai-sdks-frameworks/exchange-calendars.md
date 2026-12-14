@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "exchange_calendars"
 aliases: []
-summary: "Calendars for securities exchanges."
+summary: exchange_calendars is a Python library for defining and querying calendars for security exchanges, with calendars for more than 50 exchanges available out of the box.
 primary_category: "ai-ml"
 subcategory: "ai-sdks-frameworks"
 tags: ["open-source"]
@@ -89,6 +89,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/gerrymanoim/exchange_calendars). README: ''A Python library for defining and querying calendars for security exchanges.'' and ''Calendars for more than 50 exchanges availab…'
+    source_url: https://github.com/gerrymanoim/exchange_calendars
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

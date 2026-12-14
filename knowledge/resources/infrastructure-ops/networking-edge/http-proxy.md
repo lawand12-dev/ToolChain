@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "http-proxy"
 aliases: []
-summary: "HTTP proxying for the masses."
+summary: http-proxy is an HTTP programmable proxying library that supports websockets, suitable for implementing reverse proxies and load balancers.
 primary_category: "infrastructure-ops"
 subcategory: "networking-edge"
 tags: ["open-source"]
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/http-party/node-http-proxy). README: ''node-http-proxy is an HTTP programmable proxying library that supports websockets. It is suitable for implementing components such…'
+    source_url: https://github.com/http-party/node-http-proxy
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

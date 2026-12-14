@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "kafka-python"
 aliases: []
-summary: "Pure Python client for Apache Kafka."
+summary: kafka-python is a pure-python client library for Apache Kafka, the distributed stream processing engine, with no external dependencies and high-level consumer, producer, and admin components.
 primary_category: "data-systems"
 subcategory: "messaging-pipelines"
 tags: ["open-source"]
@@ -109,6 +109,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/kafka-python/json). pypi releases: major 0 last published 2015-12-07; major 2 first published 2020-02-11; zero publishes since || pypi releases: major…'
     source_url: https://pypi.org/pypi/kafka-python/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-012
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/dpkp/kafka-python). README.rst: ''kafka-python is a pure-python client library for Apache Kafka, the distributed stream processing engine. It has no external dependencies…'
+    source_url: https://github.com/dpkp/kafka-python
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

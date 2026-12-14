@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "gevent"
 aliases: []
-summary: "Coroutine-based network library."
+summary: gevent is a coroutine-based Python networking library that uses greenlet to provide a high-level synchronous API on top of the libev or libuv event loop.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["python"]
@@ -121,6 +121,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/gevent/json). pypi releases: major 0 last published 2012-09-06; major 1 first published 2013-11-26; zero publishes since || pypi releases: major 1 las…'
     source_url: https://pypi.org/pypi/gevent/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-014
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/gevent/gevent/blob/master/docs/_about.rst). README.rst includes docs/_about.rst: ''gevent is a coroutine-based Python networking library that uses greenlet to provide a h…'
+    source_url: https://github.com/gevent/gevent/blob/master/docs/_about.rst
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

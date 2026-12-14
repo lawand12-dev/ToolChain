@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "chardet"
 aliases: []
-summary: "Universal character encoding detector."
+summary: chardet is a universal character encoding detector; version 7 is a ground-up rewrite with the same package name and public API, much faster and more accurate than 5.x/6.x.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/chardet/chardet). README: ''Universal character encoding detector.'' and ''Same package name, same public API - drop-in replacement for chardet 5.x/6.x, just much faster an…'
+    source_url: https://github.com/chardet/chardet
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

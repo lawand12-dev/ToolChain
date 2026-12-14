@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@fastify/multipart"
 aliases: []
-summary: "Multipart plugin for Fastify."
+summary: '@fastify/multipart is a Fastify plugin to parse the multipart content-type, using @fastify/busboy under the hood.'
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -55,6 +55,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40fastify%2Fmultipart). npm time: major 6 last published 2023-02-14; major 9 first published 2024-07-17; zero publishes since || npm time: major…'
     source_url: https://registry.npmjs.org/%40fastify%2Fmultipart
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/fastify/fastify-multipart). README: ''Fastify plugin to parse the multipart content-type.'' and ''Under the hood, it uses @fastify/busboy.'''
+    source_url: https://github.com/fastify/fastify-multipart
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "discord.py"
 aliases: []
-summary: "A Python wrapper for the Discord API."
+summary: discord.py is a modern, easy to use, feature-rich, and async ready API wrapper for Discord written in Python.
 primary_category: "application-engineering"
 subcategory: "realtime-communication"
 tags: ["open-source"]
@@ -173,6 +173,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/discord.py/json). pypi releases: major 0 last published 2017-10-01; major 1 first published 2019-04-08; zero publishes since || pypi releases: major 1…'
     source_url: https://pypi.org/pypi/discord.py/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-018
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Rapptz/discord.py). README.rst: ''A modern, easy to use, feature-rich, and async ready API wrapper for Discord written in Python.'''
+    source_url: https://github.com/Rapptz/discord.py
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

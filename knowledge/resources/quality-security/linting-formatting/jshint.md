@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "jshint"
 aliases: []
-summary: "Static analysis tool for JavaScript."
+summary: JSHint is a community-driven static code analysis tool for JavaScript that detects errors and potential problems in code.
 primary_category: "quality-security"
 subcategory: "linting-formatting"
 tags: ["open-source"]
@@ -86,6 +86,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jshint/jshint). README for jshint/jshint describes “Static analysis tool for JavaScript.” (heading: JSHint, A Static Code Analysis Tool for JavaScript); install to…'
+    source_url: https://github.com/jshint/jshint
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/jshint/jshint). README: ''JSHint, A Static Code Analysis Tool for JavaScript'' and ''JSHint is a community-driven tool that detects errors and potential problems in JavaScr…'
     source_url: https://github.com/jshint/jshint
     source_tier: tier1_official_primary
     version_scope: null

@@ -5,7 +5,7 @@ record_revision: 1
 kind: "runtime_toolchain"
 name: "copy-webpack-plugin"
 aliases: []
-summary: "Copy files && directories with webpack."
+summary: copy-webpack-plugin copies existing individual files or entire directories to the webpack build directory.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -84,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/webpack/copy-webpack-plugin). GitHub repo archived (archived_at absent)'
     source_url: https://github.com/webpack/copy-webpack-plugin
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack/copy-webpack-plugin). README: ''Copies existing individual files or entire directories to the build directory.'''
+    source_url: https://github.com/webpack/copy-webpack-plugin
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

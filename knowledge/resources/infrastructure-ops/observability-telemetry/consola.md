@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "consola"
 aliases: []
-summary: "Elegant Console Wrapper."
+summary: consola is an elegant console wrapper that is easy to use, with fancy output fallback for minimal environments and a consistent command line interface experience.
 primary_category: "infrastructure-ops"
 subcategory: "observability-telemetry"
 tags: ["open-source"]
@@ -53,6 +53,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/consola). npm time: major 0 last published 2018-03-31; major 3 first published 2023-03-28; zero publishes since || npm time: major 1 last publish…'
     source_url: https://registry.npmjs.org/consola
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/unjs/consola). README: ''Elegant Console Wrapper'' and ''Easy to use'' ''Fancy output with fallback for minimal environments'' ''Consistent command line interface (CLI) experie…'
+    source_url: https://github.com/unjs/consola
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

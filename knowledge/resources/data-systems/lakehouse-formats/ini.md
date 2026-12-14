@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "ini"
 aliases: []
-summary: "An ini encoder/decoder for node."
+summary: ini is an INI format parser and serializer that can read, modify and write INI files as nested data objects.
 primary_category: "data-systems"
 subcategory: "lakehouse-formats"
 tags: ["open-source"]
@@ -55,6 +55,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ini). npm time: major 1 last published 2020-12-11; major 3 first published 2022-04-05; zero publishes since || npm time: major 2 last published 2…'
     source_url: https://registry.npmjs.org/ini
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/npm/ini). README: ''An INI format parser & serializer.'' ''You can read, modify and write it like so'' ''Attempts to turn the given INI string into a nested data object.'''
+    source_url: https://github.com/npm/ini
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

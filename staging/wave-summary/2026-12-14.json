@@ -1,0 +1,1434 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "wave-summary official_site (Context.dev web-scrape) and GitHub README (MCP get_file_contents) evidence",
+  "drafts": [
+    {
+      "record_id": "tech:11ty-eleventy",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/11ty/buildawesome",
+      "fields": {
+        "summary": {
+          "before": "A simpler static site generator.",
+          "draft_after": "Eleventy is a simpler static site generator and an alternative to Jekyll that transforms a directory of templates of varying types into HTML.",
+          "evidence_note": "README: 'A simpler static site generator. An alternative to Jekyll. Written in JavaScript. Transforms a directory of templates (of varying types) into HTML.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:acorn",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/acornjs/acorn",
+      "fields": {
+        "summary": {
+          "before": "ECMAScript parser (acorn package).",
+          "draft_after": "Acorn is a tiny, fast JavaScript parser written completely in JavaScript.",
+          "evidence_note": "README: 'A tiny, fast JavaScript parser, written completely in JavaScript.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:acorn-walk",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/acornjs/acorn/blob/master/acorn-walk/README.md",
+      "fields": {
+        "summary": {
+          "before": "ECMAScript (ESTree) AST walker.",
+          "draft_after": "Acorn-walk is an abstract syntax tree walker for the ESTree format, part of the Acorn JavaScript parser project.",
+          "evidence_note": "README at acorn-walk/README.md: heading 'Acorn AST walker' and 'An abstract syntax tree walker for the ESTree format.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:agenda",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/agenda/agenda",
+      "fields": {
+        "summary": {
+          "before": "Light weight job scheduler for Node.js.",
+          "draft_after": "Agenda is a light-weight job scheduling library for Node.js that requires a working MongoDB database (v4+) to store jobs.",
+          "evidence_note": "README: 'A light-weight job scheduling library for Node.js' and 'You will need a working MongoDB database (v4+).'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiocache",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/aio-libs/aiocache",
+      "fields": {
+        "summary": {
+          "before": "Multi backend asyncio cache.",
+          "draft_after": "aiocache is an asyncio cache supporting multiple backends including memory, redis, and memcached, aiming for simplicity over specialization.",
+          "evidence_note": "README.rst: 'Asyncio cache supporting multiple backends (memory, redis, memcached, etc.).' and 'This library aims for simplicity over specialization.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiofile",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/mosquito/aiofile",
+      "fields": {
+        "summary": {
+          "before": "Asynchronous file operations.",
+          "draft_after": "aiofile provides real asynchronous file operations with asyncio support, using io_uring or Linux AIO on Linux, IOCP on Windows, and a Rust thread pool on macOS.",
+          "evidence_note": "README: 'Real asynchronous file operations with asyncio support.' and 'Linux uses io_uring or Linux AIO. Windows uses IOCP. macOS uses the Rust thread pool.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiofiles",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Tinche/aiofiles",
+      "fields": {
+        "summary": {
+          "before": "File support for asyncio.",
+          "draft_after": "aiofiles is a library written in Python for handling local disk files in asyncio applications without blocking the executing thread.",
+          "evidence_note": "README: 'aiofiles is an Apache2 licensed library, written in Python, for handling local disk files in asyncio applications.' and 'which shouldn't block the executing thread.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiohttp-retry",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/inyutin/aiohttp_retry",
+      "fields": {
+        "summary": {
+          "before": "Simple retry client for aiohttp.",
+          "draft_after": "aiohttp-retry is a simple retry client for aiohttp, requiring Python 3.9 or higher.",
+          "evidence_note": "README heading: 'Simple aiohttp retry client' and 'Python 3.9 or higher.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:aiomysql",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/aio-libs/aiomysql",
+      "fields": {
+        "summary": {
+          "before": "MySQL driver for asyncio.",
+          "draft_after": "aiomysql is a driver for accessing a MySQL database from the asyncio framework, reusing most parts of PyMySQL.",
+          "evidence_note": "README.rst: 'aiomysql is a \"driver\" for accessing a MySQL database from the asyncio (PEP-3156/tulip) framework. It depends on and reuses most parts of PyMySQL.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ajv-formats",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ajv-validator/ajv-formats",
+      "fields": {
+        "summary": {
+          "before": "Format validation for Ajv v7+.",
+          "draft_after": "ajv-formats provides JSON Schema formats for Ajv, defining formats using regular expressions used for format validation.",
+          "evidence_note": "README: 'JSON Schema formats for Ajv' and 'See regular expressions used for format validation and the sources that were used in formats.ts.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:angular-cli",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/angular/angular-cli",
+      "fields": {
+        "summary": {
+          "before": "CLI tool for Angular.",
+          "draft_after": "Angular CLI is a command-line interface tool used to initialize, develop, scaffold, and maintain Angular applications directly from a command shell.",
+          "evidence_note": "README: 'The Angular CLI is a command-line interface tool that you use to initialize, develop, scaffold, and maintain Angular applications directly from a command shell.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:anndata",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/scverse/anndata",
+      "fields": {
+        "summary": {
+          "before": "Annotated data package.",
+          "draft_after": "anndata is a Python package for handling annotated data matrices in memory and on disk, positioned between pandas and xarray, with sparse data support and lazy operations.",
+          "evidence_note": "README: 'anndata is a Python package for handling annotated data matrices in memory and on disk, positioned between pandas and xarray. anndata offers a broad range of computationally efficient features including, among others, sparse data support, and lazy operations.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:argcomplete",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/kislyuk/argcomplete",
+      "fields": {
+        "summary": {
+          "before": "Bash tab completion for argparse.",
+          "draft_after": "Argcomplete provides easy, extensible command line tab completion of arguments, including Bash/zsh tab completion for argparse, for Python applications.",
+          "evidence_note": "README.rst heading: 'argcomplete - Bash/zsh tab completion for argparse' and 'Argcomplete provides easy, extensible command line tab completion of arguments for your Python application.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:argon2-cffi",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/hynek/argon2-cffi",
+      "fields": {
+        "summary": {
+          "before": "Argon2 for Python package.",
+          "draft_after": "argon2-cffi is the simplest way to use Argon2, winner of the Password Hashing Competition, in Python.",
+          "evidence_note": "README: 'Argon2 won the Password Hashing Competition and argon2-cffi is the simplest way to use it in Python:'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:artillery",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.artillery.io",
+      "fields": {
+        "summary": {
+          "before": "Cloud-scale load testing.",
+          "draft_after": "Artillery provides load testing, scalable Playwright E2E testing, and production monitoring in one toolkit to keep apps fast and reliable.",
+          "evidence_note": "Official site: 'Keep your apps fast & reliable - load testing, scalable Playwright E2E testing, and production monitoring in one toolkit.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:asgiref",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/django/asgiref",
+      "fields": {
+        "summary": {
+          "before": "ASGI specs, helper code, and adapters.",
+          "draft_after": "asgiref includes ASGI base libraries for the standard that lets Python asynchronous web apps and servers communicate, positioned as an asynchronous successor to WSGI.",
+          "evidence_note": "README.rst: 'ASGI is a standard for Python asynchronous web apps and servers to communicate with each other, and positioned as an asynchronous successor to WSGI.' and 'This package includes ASGI base libraries, such as:'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:asyncpg",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/MagicStack/asyncpg",
+      "fields": {
+        "summary": {
+          "before": "An asyncio PostgreSQL driver.",
+          "draft_after": "asyncpg is a database interface library designed specifically for PostgreSQL and Python/asyncio, implementing the PostgreSQL server binary protocol efficiently.",
+          "evidence_note": "README.rst: 'asyncpg is a database interface library designed specifically for PostgreSQL and Python/asyncio.' and 'asyncpg is an efficient, clean implementation of PostgreSQL server binary protocol'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:attrs",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.attrs.org/en/stable/",
+      "fields": {
+        "summary": {
+          "before": "Classes Without Boilerplate.",
+          "draft_after": "attrs is the Python package that brings back the joy of writing classes by relieving you from implementing object protocols, helping you write concise and correct software.",
+          "evidence_note": "Official site: 'attrs is the Python package that will bring back the joy of writing classes by relieving you from the drudgery of implementing object protocols' and 'Its main goal is to help you to write concise and correct software without slowing down your code.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:azure-keyvault-secrets",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/keyvault/keyvault-secrets/README.md",
+      "fields": {
+        "summary": {
+          "before": "Azure Key Vault Secrets.",
+          "draft_after": "The Azure Key Vault Secrets client library for Node.js lets applications securely store and tightly control access to tokens, passwords, certificates, and API keys.",
+          "evidence_note": "README: 'Azure Key Vault Secrets management allows you to securely store and tightly control access to tokens, passwords, certificates, API keys,'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:azure-service-bus",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/servicebus/service-bus/README.md",
+      "fields": {
+        "summary": {
+          "before": "Azure Service Bus SDK for JavaScript.",
+          "draft_after": "The @azure/service-bus client library lets Node.js applications use Azure Service Bus, a highly-reliable cloud messaging service from Microsoft.",
+          "evidence_note": "README: 'Azure Service Bus is a highly-reliable cloud messaging service from Microsoft.' and 'Use the client library @azure/service-bus in your application to'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:babel-loader",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/babel/babel-loader",
+      "fields": {
+        "summary": {
+          "before": "babel module loader for webpack.",
+          "draft_after": "babel-loader allows transpiling JavaScript files using Babel together with webpack or Rspack.",
+          "evidence_note": "README: 'This package allows transpiling JavaScript files using Babel together with webpack or Rspack.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:basic-auth",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jshttp/basic-auth",
+      "fields": {
+        "summary": {
+          "before": "Basic auth parser (basic-auth package).",
+          "draft_after": "basic-auth parses a basic auth authorization header string, returning an object with name and pass properties or undefined if the string is invalid.",
+          "evidence_note": "README: 'Generic basic auth Authorization header field parser for whatever.' and 'Parse a basic auth authorization header string. This will return an object with name and pass properties, or undefined if the string is invalid.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:body-parser",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/expressjs/body-parser",
+      "fields": {
+        "summary": {
+          "before": "Node.js body parsing middleware.",
+          "draft_after": "body-parser is a Node.js body parsing middleware that parses incoming request bodies before handlers, available under the req.body property.",
+          "evidence_note": "README: 'Node.js body parsing middleware.' and 'Parse incoming request bodies in a middleware before your handlers, available under the req.body property.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:botbuilder-core",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Microsoft/botbuilder-python",
+      "fields": {
+        "summary": {
+          "before": "Microsoft Bot Framework Bot Builder.",
+          "draft_after": "The Microsoft Bot Framework Python SDK enables developers to model conversation and build sophisticated bot applications as part of a comprehensive framework for enterprise-grade conversational AI.",
+          "evidence_note": "README: 'This repository contains code for the Python version of the Microsoft Bot Framework SDK, which is part of the Microsoft Bot Framework - a comprehensive framework for building enterprise-grade conversational AI experiences.' and 'This SDK enables developers to model conversation and build sophisticated bot applications using Python.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:boxen",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/boxen",
+      "fields": {
+        "summary": {
+          "before": "Create boxes in the terminal.",
+          "draft_after": "boxen creates boxes in the terminal, with a configurable border whose color can be set via options.",
+          "evidence_note": "README: 'Create boxes in the terminal' and API 'Color of the box border.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:bracex",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/facelessuser/bracex",
+      "fields": {
+        "summary": {
+          "before": "Bash style brace expander.",
+          "draft_after": "Bracex is a brace expanding library, a la Bash, for Python, used to generate arbitrary strings through brace expanding.",
+          "evidence_note": "README: 'Bracex is a brace expanding library (a la Bash) for Python. Brace expanding is used to generate arbitrary strings.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cachecontrol",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/psf/cachecontrol",
+      "fields": {
+        "summary": {
+          "before": "httplib2 caching for requests.",
+          "draft_after": "CacheControl is a port of the caching algorithms in httplib2 for use with requests, written because httplib2 caching support is mitigated by its lack of thread safety.",
+          "evidence_note": "README.rst: 'CacheControl is a port of the caching algorithms in httplib2 for use with requests session object.' and 'It was written because httplib2's better support for caching is often mitigated by its lack of thread safety.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cassandra-driver",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/apache/cassandra-nodejs-driver",
+      "fields": {
+        "summary": {
+          "before": "Apache Cassandra Node.js Driver.",
+          "draft_after": "The Cassandra Node.js driver is a modern, feature-rich and highly tunable client library for Apache Cassandra using exclusively Cassandra's binary protocol and Cassandra Query Language.",
+          "evidence_note": "README: 'A modern, feature-rich and highly tunable Node.js client library for Apache Cassandra, [DSE], [HCD], and [Astra DB] using exclusively Cassandra's binary protocol and Cassandra Query Language.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cellpose",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/MouseLand/cellpose",
+      "fields": {
+        "summary": {
+          "before": "Anatomical segmentation algorithm.",
+          "draft_after": "Cellpose provides cell and nucleus segmentation with superhuman generalization via Cellpose-SAM, and can be optimized for your own data and applied in 3D.",
+          "evidence_note": "README: 'Cellpose-SAM: cell and nucleus segmentation with superhuman generalization. It can be optimized for your own data, applied in 3D,'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:chardet",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/chardet/chardet",
+      "fields": {
+        "summary": {
+          "before": "Universal character encoding detector.",
+          "draft_after": "chardet is a universal character encoding detector; version 7 is a ground-up rewrite with the same package name and public API, much faster and more accurate than 5.x/6.x.",
+          "evidence_note": "README: 'Universal character encoding detector.' and 'Same package name, same public API - drop-in replacement for chardet 5.x/6.x, just much faster and more accurate.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:citty",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/unjs/citty",
+      "fields": {
+        "summary": {
+          "before": "Elegant CLI Builder.",
+          "draft_after": "citty is an elegant CLI builder with zero dependencies that is fast and lightweight, offering nested sub-commands with lazy and async loading.",
+          "evidence_note": "README: 'Elegant CLI Builder' and 'Zero dependency, fast and lightweight' and 'Nested sub-commands with lazy and async loading'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cli-spinners",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/cli-spinners",
+      "fields": {
+        "summary": {
+          "before": "Spinners for use in the terminal.",
+          "draft_after": "cli-spinners provides 70+ spinners for use in the terminal, with the list of spinners available as a JSON file that can be used wherever.",
+          "evidence_note": "README: '70+ spinners for use in the terminal' and 'The list of spinners is just a JSON file and can be used wherever.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:colorama",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/tartley/colorama",
+      "fields": {
+        "summary": {
+          "before": "Cross-platform colored terminal text.",
+          "draft_after": "colorama makes ANSI escape character sequences for producing colored terminal text and cursor positioning work under MS Windows.",
+          "evidence_note": "README.rst: 'Makes ANSI escape character sequences (for producing colored terminal text and cursor positioning) work under MS Windows.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:commitlint-cli",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/conventional-changelog/commitlint",
+      "fields": {
+        "summary": {
+          "before": "Lint your commit messages.",
+          "draft_after": "The commitlint CLI checks if your commit messages meet the conventional commit format.",
+          "evidence_note": "README: 'commitlint checks if your commit messages meet the conventional commit format.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:compression",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/expressjs/compression",
+      "fields": {
+        "summary": {
+          "before": "Node.js compression middleware.",
+          "draft_after": "compression is a Node.js compression middleware supporting deflate, gzip, and br (brotli) compression codings.",
+          "evidence_note": "README: 'Node.js compression middleware.' and 'The following compression codings are supported:' deflate, gzip, br (brotli)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:concurrently",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/open-cli-tools/concurrently",
+      "fields": {
+        "summary": {
+          "before": "Run commands concurrently.",
+          "draft_after": "concurrently runs multiple commands concurrently, like npm run watch-js and watch-less scripts but in a single tool.",
+          "evidence_note": "README: 'Run multiple commands concurrently.' and 'Like npm run watch-js & npm run watch-less but better.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:confluentinc-kafka-javascript",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/confluentinc/confluent-kafka-javascript",
+      "fields": {
+        "summary": {
+          "before": "Node.js bindings for librdkafka.",
+          "draft_after": "@confluentinc/kafka-javascript is Confluent's JavaScript client for Apache Kafka, aiming to be highly performant, reliable and easy to use while based on node-rdkafka and API compatible with KafkaJS.",
+          "evidence_note": "README: 'Confluent's JavaScript Client for Apache Kafka' and 'The goal is to provide an highly performant, reliable and easy to use JavaScript client that is based on node-rdkafka yet also API compatible with KafkaJS'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:consola",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/unjs/consola",
+      "fields": {
+        "summary": {
+          "before": "Elegant Console Wrapper.",
+          "draft_after": "consola is an elegant console wrapper that is easy to use, with fancy output fallback for minimal environments and a consistent command line interface experience.",
+          "evidence_note": "README: 'Elegant Console Wrapper' and 'Easy to use' 'Fancy output with fallback for minimal environments' 'Consistent command line interface (CLI) experience'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:contextily",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/geopandas/contextily",
+      "fields": {
+        "summary": {
+          "before": "Context geo-tiles in Python.",
+          "draft_after": "contextily is a small Python package to retrieve tile maps from the internet, adding them as basemap to matplotlib figures or writing them to geospatial raster files.",
+          "evidence_note": "README: 'contextily is a small Python 3 (3.10 and above) package to retrieve tile maps from the internet. It can add those tiles as basemap to matplotlib figures or write tile maps to disk into geospatial raster files.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cookie-parser",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/expressjs/cookie-parser",
+      "fields": {
+        "summary": {
+          "before": "Parse HTTP request cookies.",
+          "draft_after": "cookie-parser parses the Cookie header and populates req.cookies with an object keyed by the cookie names, with optional signed cookie support.",
+          "evidence_note": "README: 'Parse Cookie header and populate req.cookies with an object keyed by the cookie names. Optionally you may enable signed cookie support by passing a secret string'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:copy-webpack-plugin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/copy-webpack-plugin",
+      "fields": {
+        "summary": {
+          "before": "Copy files && directories with webpack.",
+          "draft_after": "copy-webpack-plugin copies existing individual files or entire directories to the webpack build directory.",
+          "evidence_note": "README: 'Copies existing individual files or entire directories to the build directory.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cors",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/expressjs/cors",
+      "fields": {
+        "summary": {
+          "before": "Node.js CORS middleware.",
+          "draft_after": "cors is a Node.js middleware for Express/Connect that sets CORS response headers telling browsers which origins can read responses from your server.",
+          "evidence_note": "README: 'CORS is a Node.js middleware for Express/Connect that sets CORS response headers. These headers tell browsers which origins can read responses from your server.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:crawlee",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/apify/crawlee-python",
+      "fields": {
+        "summary": {
+          "before": "Crawlee for Python package.",
+          "draft_after": "Crawlee for Python is a web scraping and browser automation library that covers crawling and scraping end-to-end to help build reliable scrapers.",
+          "evidence_note": "README: 'A web scraping and browser automation library' and 'Crawlee covers your crawling and scraping end-to-end and helps you build reliable scrapers. Fast.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cspell",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/streetsidesoftware/cspell",
+      "fields": {
+        "summary": {
+          "before": "A Spelling Checker for Code!.",
+          "draft_after": "cspell is a spell checker for code, maintained in the CSpell mono-repo.",
+          "evidence_note": "README: 'The CSpell mono-repo, a spell checker for code.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:css-loader",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/css-loader",
+      "fields": {
+        "summary": {
+          "before": "css loader module for webpack.",
+          "draft_after": "css-loader interprets @import and url() like import/require() and resolves them for webpack.",
+          "evidence_note": "README: 'The css-loader interprets @import and url() like import/require() and resolves them.' and 'add the loader to your webpack configuration.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:cssselect2",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Kozea/cssselect2",
+      "fields": {
+        "summary": {
+          "before": "CSS selectors for Python ElementTree.",
+          "draft_after": "cssselect2 is a straightforward implementation of CSS4 selectors for markup documents that can be read by ElementTree-like parsers including lxml and html5lib.",
+          "evidence_note": "README.rst: 'cssselect2 is a straightforward implementation of CSS4 Selectors for markup documents (HTML, XML, etc.) that can be read by ElementTree-like parsers (including cElementTree, lxml, html5lib, etc.)'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:dask",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/dask/dask",
+      "fields": {
+        "summary": {
+          "before": "Parallel PyData with Task Scheduling.",
+          "draft_after": "Dask is a flexible parallel computing library for analytics, with documentation at dask.org.",
+          "evidence_note": "README.rst: 'Dask is a flexible parallel computing library for analytics.' documentation link https://dask.org"
+        }
+      }
+    },
+    {
+      "record_id": "tech:databricks-sdk",
+      "observed_at": "2026-12-14",
+      "source_url": "https://databricks-sdk-py.readthedocs.io/en/latest/",
+      "fields": {
+        "summary": {
+          "before": "Databricks SDK for Python (Beta).",
+          "draft_after": "The Databricks SDK for Python includes functionality to accelerate development with Python for the Databricks Lakehouse and covers all public Databricks REST API operations.",
+          "evidence_note": "Official docs: 'The Databricks SDK for Python includes functionality to accelerate development with Python for the Databricks Lakehouse. It covers all public Databricks REST API operations.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:decorator",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/micheles/decorator",
+      "fields": {
+        "summary": {
+          "before": "Decorators for Humans.",
+          "draft_after": "The decorator module makes it easy to define signature-preserving function decorators and decorator factories.",
+          "evidence_note": "README.rst: 'The goal of the decorator module is to make it easy to define signature-preserving function decorators and decorator factories.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:deep-equal",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/inspect-js/node-deep-equal",
+      "fields": {
+        "summary": {
+          "before": "node's assert.deepEqual algorithm.",
+          "draft_after": "deep-equal provides Node's assert.deepEqual() algorithm as a standalone module for comparing objects, and also works in browser environments.",
+          "evidence_note": "readme.markdown: 'Node's assert.deepEqual() algorithm as a standalone module, that also works in browser environments.' and 'Compare objects a and b, returning whether they are equal according to a recursive equality algorithm.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:default-browser",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/default-browser",
+      "fields": {
+        "summary": {
+          "before": "Get the default browser.",
+          "draft_after": "default-browser gets the default browser and works on macOS, Linux, and Windows.",
+          "evidence_note": "README: 'Get the default browser' and 'Works on macOS, Linux, and Windows.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:degit",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Rich-Harris/degit",
+      "fields": {
+        "summary": {
+          "before": "Straightforward project scaffolding.",
+          "draft_after": "degit provides straightforward project scaffolding by downloading a GitHub repo snapshot to the current directory or a new folder.",
+          "evidence_note": "README: 'degit - straightforward project scaffolding', 'downloads tar snapshots by default', 'Download the default branch of a GitHub repo to the current directory' / 'Download to a new folder'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:deno-shim-deno",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/denoland/node_deno_shims",
+      "fields": {
+        "summary": {
+          "before": "Deno namespace shim for Node.js.",
+          "draft_after": "@deno/shim-deno is a Deno namespace shim for Node.js, part of the node_deno_shims packages.",
+          "evidence_note": "README: 'Deno shims for Node.js' and Packages list '- [@deno/shim-deno](packages/shim-deno) - Deno namespace shim.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:depcheck",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/depcheck/depcheck",
+      "fields": {
+        "summary": {
+          "before": "Check dependencies in your node module.",
+          "draft_after": "depcheck analyzes project dependencies to see how each dependency is used, which dependencies are useless, and which are missing from package.json.",
+          "evidence_note": "README: 'Depcheck is a tool for analyzing the dependencies in a project to see: how each dependency is used, which dependencies are useless, and which dependencies are missing from package.json.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:devtools-protocol",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ChromeDevTools/devtools-protocol",
+      "fields": {
+        "summary": {
+          "before": "The Chrome DevTools Protocol JSON.",
+          "draft_after": "This repository is related to the Chrome DevTools Protocol, providing TypeScript definitions for the protocol's types in types/protocol.d.ts.",
+          "evidence_note": "README: 'This repository is related to Chrome DevTools Protocol' and 'TypeScript definitions for the protocol's types are available in types/protocol.d.ts.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:dill",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/uqfoundation/dill",
+      "fields": {
+        "summary": {
+          "before": "serialize all of Python.",
+          "draft_after": "dill extends Python's pickle module for serializing and de-serializing Python objects to most built-in Python types, aiming to serialize all of Python.",
+          "evidence_note": "README: 'serialize all of Python' and 'dill extends Python's pickle module for serializing and de-serializing Python objects to the majority of the built-in Python types.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:discord-py",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Rapptz/discord.py",
+      "fields": {
+        "summary": {
+          "before": "A Python wrapper for the Discord API.",
+          "draft_after": "discord.py is a modern, easy to use, feature-rich, and async ready API wrapper for Discord written in Python.",
+          "evidence_note": "README.rst: 'A modern, easy to use, feature-rich, and async ready API wrapper for Discord written in Python.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:distlib",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pypa/distlib",
+      "fields": {
+        "summary": {
+          "before": "Distribution utilities.",
+          "draft_after": "distlib is a library implementing low-level functions relating to packaging and distribution of Python software, intended as the basis for third-party packaging tools.",
+          "evidence_note": "README.rst: 'Distlib is a library which implements low-level functions that relate to packaging and distribution of Python software. It is intended to be used as the basis for third-party packaging tools.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:dockerode",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/apocas/dockerode",
+      "fields": {
+        "summary": {
+          "before": "Docker Remote API module.",
+          "draft_after": "dockerode is a Node.js Docker Remote API module requiring Node.js 20.19.0 or later on the 20.x line, or 22.12.0 or later.",
+          "evidence_note": "README: 'Not another Node.js Docker Remote API module.' and 'Requires Node.js 20.19.0 or later on the 20.x release line, or Node.js 22.12.0 or later.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:duckdb-node-api",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/duckdb/duckdb-node-neo",
+      "fields": {
+        "summary": {
+          "before": "An API for using DuckDB in Node.",
+          "draft_after": "@duckdb/node-api provides Node bindings to the DuckDB C API plus a friendly API for using DuckDB in Node applications.",
+          "evidence_note": "README: 'Node bindings to the DuckDB C API, plus a friendly API for using DuckDB in Node applications.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eas-cli",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/expo/eas-cli",
+      "fields": {
+        "summary": {
+          "before": "EAS command line tool.",
+          "draft_after": "EAS CLI is the command-line interface for Expo Application Services, letting you build, submit, update, deploy and automate Expo and React Native apps from your terminal.",
+          "evidence_note": "README: 'Ship Expo and React Native apps from your terminal: build, submit, update, deploy, and automate with EAS.' and 'EAS CLI is the command-line interface for Expo Application Services (EAS): deeply integrated cloud services for Expo and React Native apps'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:echarts-for-react",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/hustcc/echarts-for-react",
+      "fields": {
+        "summary": {
+          "before": "React wrapper for Apache ECharts.",
+          "draft_after": "ECharts for React is described as the simplest, and the best React wrapper for Apache ECharts.",
+          "evidence_note": "README: 'The simplest, and the best React wrapper for Apache ECharts.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ejs",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/mde/ejs",
+      "fields": {
+        "summary": {
+          "before": "Embedded JavaScript templates.",
+          "draft_after": "EJS provides embedded JavaScript templates and supports both CommonJS and ES Modules.",
+          "evidence_note": "README heading: 'Embedded JavaScript templates' and 'Supports both CommonJS and ES Modules.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:emittery",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/emittery",
+      "fields": {
+        "summary": {
+          "before": "Simple and modern async event emitter.",
+          "draft_after": "Emittery is a simple and modern async event emitter that works in Node.js and the browser using a bundler.",
+          "evidence_note": "README: 'Simple and modern async event emitter' and 'It works in Node.js and the browser (using a bundler).'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:escape-html",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/component/escape-html",
+      "fields": {
+        "summary": {
+          "before": "Escape string for use in HTML.",
+          "draft_after": "escape-html exports a single function, escapeHtml, used to escape a string of content so it can be interpolated in HTML content.",
+          "evidence_note": "README: 'Escape string for use in HTML' and 'This module exports a single function, escapeHtml, that is used to escape a string of content such that it can be interpolated in HTML content.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:escape-string-regexp",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/escape-string-regexp",
+      "fields": {
+        "summary": {
+          "before": "Escape RegExp special characters.",
+          "draft_after": "escape-string-regexp escapes RegExp special characters and can escape a string inserted into the middle of a regex, for example into a character class.",
+          "evidence_note": "README: 'Escape RegExp special characters' and 'You can also use this to escape a string that is inserted into the middle of a regex, for example, into a character class.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:escodegen",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/estools/escodegen",
+      "fields": {
+        "summary": {
+          "before": "ECMAScript code generator.",
+          "draft_after": "escodegen is an ECMAScript code generator from Mozilla's Parser API AST for JavaScript.",
+          "evidence_note": "README: 'Escodegen (escodegen) is an [ECMAScript] (also popularly known as JavaScript) code generator from Mozilla's Parser API AST.' (link text stripped in fetch)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-n",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/eslint-community/eslint-plugin-n",
+      "fields": {
+        "summary": {
+          "before": "Additional ESLint's rules for Node.js.",
+          "draft_after": "eslint-plugin-n provides additional ESLint rules for Node.js and is forked from eslint-plugin-node v11.1.0.",
+          "evidence_note": "README: 'Additional ESLint rules for Node.js' and 'forked from eslint-plugin-node v11.1.0.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-security",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/eslint-community/eslint-plugin-security",
+      "fields": {
+        "summary": {
+          "before": "Security rules for eslint.",
+          "draft_after": "eslint-plugin-security provides ESLint rules for Node security to help identify potential security hotspots, though findings need human triage for false positives.",
+          "evidence_note": "README: 'ESLint rules for Node Security' and 'This project will help identify potential security hotspots, but finds a lot of false positives which need triage by a human.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-sonarjs",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/SonarSource/SonarJS",
+      "fields": {
+        "summary": {
+          "before": "SonarJS rules for ESLint.",
+          "draft_after": "eslint-plugin-sonarjs is SonarSource's ESLint plugin from SonarJS, which inspects JavaScript, TypeScript, and CSS for bugs, vulnerabilities, and maintainability issues.",
+          "evidence_note": "README: 'SonarJS inspects JavaScript, TypeScript, and CSS for bugs, vulnerabilities, and maintainability issues.' and 'This repository now hosts eslint-plugin-sonarjs, our plugin for ESLint.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-svelte",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sveltejs/eslint-plugin-svelte",
+      "fields": {
+        "summary": {
+          "before": "ESLint plugin for Svelte using AST.",
+          "draft_after": "eslint-plugin-svelte is the official ESLint plugin for Svelte, leveraging the AST generated by svelte-eslint-parser to provide custom linting for Svelte.",
+          "evidence_note": "README: 'eslint-plugin-svelte is the official ESLint plugin for Svelte.' and 'It leverages the AST generated by svelte-eslint-parser to provide custom linting for Svelte.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-unicorn",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/eslint-plugin-unicorn",
+      "fields": {
+        "summary": {
+          "before": "More than 300 powerful ESLint rules.",
+          "draft_after": "eslint-plugin-unicorn provides more than 300 powerful ESLint rules, most targeting JavaScript and TypeScript.",
+          "evidence_note": "README: 'More than 300 powerful ESLint rules' and 'Most rules target JavaScript and TypeScript'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-plugin-vue",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/vuejs/eslint-plugin-vue",
+      "fields": {
+        "summary": {
+          "before": "Official ESLint plugin for Vue.js.",
+          "draft_after": "eslint-plugin-vue is the official ESLint plugin for Vue.js, with documentation on its official website.",
+          "evidence_note": "README: 'Official ESLint plugin for Vue.js' and Documentation 'Please refer to the official website.' (eslint.vuejs.org)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:exchange-calendars",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/gerrymanoim/exchange_calendars",
+      "fields": {
+        "summary": {
+          "before": "Calendars for securities exchanges.",
+          "draft_after": "exchange_calendars is a Python library for defining and querying calendars for security exchanges, with calendars for more than 50 exchanges available out of the box.",
+          "evidence_note": "README: 'A Python library for defining and querying calendars for security exchanges.' and 'Calendars for more than 50 exchanges available out-the-box!'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:execnet",
+      "observed_at": "2026-12-14",
+      "source_url": "https://execnet.readthedocs.io/en/latest/",
+      "fields": {
+        "summary": {
+          "before": "execnet: rapid multi-Python deployment.",
+          "draft_after": "execnet provides a share-nothing model with channel-send/receive communication for distributing execution across many Python interpreters across version, platform and network barriers.",
+          "evidence_note": "Official docs: 'execnet provides a share-nothing model with channel-send/receive communication for distributing execution across many Python interpreters across version, platform and network barriers.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:express-session",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/expressjs/session",
+      "fields": {
+        "summary": {
+          "before": "Simple session middleware for Express.",
+          "draft_after": "express-session creates a session middleware with given options, storing session data server-side rather than in the cookie itself, which holds only the session ID.",
+          "evidence_note": "README: 'Create a session middleware with the given options.' 'Session data is not saved in the cookie itself, just the session ID. Session data is stored server-side.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fast-csv",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/C2FO/fast-csv",
+      "fields": {
+        "summary": {
+          "before": "CSV parser and writer.",
+          "draft_after": "Fast-csv is a library for parsing and formatting CSVs or any other delimited value file in Node.",
+          "evidence_note": "README: 'Fast-csv is library for parsing and formatting CSVs or any other delimited value file in node.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fastify-cors",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/fastify/fastify-cors",
+      "fields": {
+        "summary": {
+          "before": "Fastify CORS (@fastify/cors package).",
+          "draft_after": "@fastify/cors enables the use of CORS in a Fastify application, registering as a plugin with an onRequest hook and wildcard options route.",
+          "evidence_note": "README: '@fastify/cors enables the use of CORS in a Fastify application.' and 'It adds an onRequest hook and a wildcard options route.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fastify-multipart",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/fastify/fastify-multipart",
+      "fields": {
+        "summary": {
+          "before": "Multipart plugin for Fastify.",
+          "draft_after": "@fastify/multipart is a Fastify plugin to parse the multipart content-type, using @fastify/busboy under the hood.",
+          "evidence_note": "README: 'Fastify plugin to parse the multipart content-type.' and 'Under the hood, it uses @fastify/busboy.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fastq",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/mcollina/fastq",
+      "fields": {
+        "summary": {
+          "before": "Fast, in memory work queue.",
+          "draft_after": "fastq is a fast, in-memory work queue offering both callback and promise APIs.",
+          "evidence_note": "README: 'Fast, in memory work queue.' and Usage headings '(callback API)' / '(promise API)'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:filelock",
+      "observed_at": "2026-12-14",
+      "source_url": "https://py-filelock.readthedocs.io/en/latest/",
+      "fields": {
+        "summary": {
+          "before": "A platform independent file lock.",
+          "draft_after": "filelock is a platform-independent file locking library for Python, providing inter-process synchronization.",
+          "evidence_note": "Official docs: 'A platform-independent file locking library for Python, providing inter-process synchronization:'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:firebase-admin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/firebase/firebase-admin-node",
+      "fields": {
+        "summary": {
+          "before": "Firebase admin SDK for Node.js.",
+          "draft_after": "The Firebase Admin Node.js SDK enables access to Firebase services from privileged environments.",
+          "evidence_note": "README: 'The Firebase Admin Node.js SDK enables access to Firebase services from privileged environments'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:firebase-tools",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/firebase/firebase-tools",
+      "fields": {
+        "summary": {
+          "before": "Command-Line Interface for Firebase.",
+          "draft_after": "The Firebase CLI Tools can be used to test, manage, and deploy your Firebase project from the command line, and the repository is also home of the official Firebase MCP Server.",
+          "evidence_note": "README: 'The Firebase Command Line Interface (CLI) Tools can be used to test, manage, and deploy your Firebase project from the command line. This repository is also the home of the official Firebase MCP Server.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fonttools",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/fonttools/fonttools",
+      "fields": {
+        "summary": {
+          "before": "Tools to manipulate font files.",
+          "draft_after": "fontTools is a library for manipulating fonts, written in Python, including the TTX tool that converts TrueType and OpenType fonts to and from an XML text format.",
+          "evidence_note": "README.rst: 'fontTools is a library for manipulating fonts, written in Python. The project includes the TTX tool, that can convert TrueType and OpenType fonts to and from an XML text format, which is also called TTX.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:geopandas",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/geopandas/geopandas",
+      "fields": {
+        "summary": {
+          "before": "Geographic pandas extensions.",
+          "draft_after": "GeoPandas adds support for geographic data to pandas objects, implementing GeoSeries and GeoDataFrame types as subclasses of pandas.Series and pandas.DataFrame.",
+          "evidence_note": "README: 'GeoPandas is a project to add support for geographic data to pandas objects. It currently implements GeoSeries and GeoDataFrame types which are subclasses of pandas.Series and pandas.DataFrame respectively.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:get-port",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/get-port",
+      "fields": {
+        "summary": {
+          "before": "Get an available port.",
+          "draft_after": "get-port gets an available TCP port, returning a Promise for a port number, with helpers for preferred ports and ranges.",
+          "evidence_note": "README: 'Get an available TCP port.' 'Returns a Promise for a port number.' 'Use the portNumbers() helper in case you need a port in a certain range'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:gevent",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/gevent/gevent/blob/master/docs/_about.rst",
+      "fields": {
+        "summary": {
+          "before": "Coroutine-based network library.",
+          "draft_after": "gevent is a coroutine-based Python networking library that uses greenlet to provide a high-level synchronous API on top of the libev or libuv event loop.",
+          "evidence_note": "README.rst includes docs/_about.rst: 'gevent is a coroutine-based Python networking library that uses greenlet to provide a high-level synchronous API on top of the libev or libuv event loop.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:global-prefix",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jonschlinkert/global-prefix",
+      "fields": {
+        "summary": {
+          "before": "Get the npm global path prefix.",
+          "draft_after": "global-prefix gets the npm global path prefix, partially based on code used by npm internally to resolve the global prefix.",
+          "evidence_note": "README: 'Get the npm global path prefix.' and 'This is partially based on the code used by npm internally to resolve the global prefix.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:globby",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/globby",
+      "fields": {
+        "summary": {
+          "before": "User-friendly glob matching.",
+          "draft_after": "globby provides user-friendly glob matching based on fast-glob with added features including a Promise API and multiple patterns.",
+          "evidence_note": "README: 'User-friendly glob matching' 'Based on fast-glob but adds a bunch of useful features.' Features list includes 'Promise API' and 'Multiple patterns'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:google-api-python-client",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/googleapis/google-api-python-client",
+      "fields": {
+        "summary": {
+          "before": "Google API Client Library for Python.",
+          "draft_after": "The Google API Python client library is for Google's discovery based APIs and is considered complete and in maintenance mode.",
+          "evidence_note": "README: 'This is the Google API Python client library for Google's discovery based APIs.' and 'This library is considered complete and in maintenance mode.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:google-cloud-aiplatform",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/googleapis/python-aiplatform",
+      "fields": {
+        "summary": {
+          "before": "Vertex AI API client library.",
+          "draft_after": "google-cloud-aiplatform is the Google Gemini platform SDK for Python, where Gemini platform was formerly known as Vertex AI.",
+          "evidence_note": "README.rst: 'Google Gemini platform SDK for Python' and 'Gemini platform was formerly known as Vertex AI.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:googleapis",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/googleapis/google-api-nodejs-client",
+      "fields": {
+        "summary": {
+          "before": "Google APIs Client Library for Node.js.",
+          "draft_after": "The Google APIs Node.js Client is a client library for using Google APIs, with support for authorization and authentication with OAuth 2.0, API Keys and JWT tokens.",
+          "evidence_note": "README: 'Google APIs Node.js Client' '[Node.js] client library for using Google APIs. Support for authorization and authentication with OAuth 2.0, API Keys and JWT tokens is included.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:griffelib",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/mkdocstrings/griffe",
+      "fields": {
+        "summary": {
+          "before": "Signatures for entire Python programs.",
+          "draft_after": "Griffe extracts signatures for entire Python programs, generating API documentation or finding breaking changes in your API from the structure, frame and skeleton of a project.",
+          "evidence_note": "README: 'Signatures for entire Python programs. Extract the structure, the frame, the skeleton of your project, to generate API documentation or find breaking changes in your API.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:h5py",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/h5py/h5py",
+      "fields": {
+        "summary": {
+          "before": "Read and write HDF5 files from Python.",
+          "draft_after": "h5py is a thin, pythonic wrapper around HDF5 that runs on Python 3.11+.",
+          "evidence_note": "README.rst: 'h5py is a thin, pythonic wrapper around HDF5, which runs on Python 3 (3.11+).'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hast-util-to-html",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/syntax-tree/hast-util-to-html",
+      "fields": {
+        "summary": {
+          "before": "hast utility to serialize to HTML.",
+          "draft_after": "hast-util-to-html is a utility that turns a hast tree into a string of HTML, serializing hast as HTML.",
+          "evidence_note": "README: 'utility to serialize hast as HTML' and 'This package is a utility that turns a hast tree into a string of HTML.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hono-node-server",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/honojs/node-server",
+      "fields": {
+        "summary": {
+          "before": "Node.js Adapter for Hono.",
+          "draft_after": "The Hono Node Server adapter allows you to run your Hono application on Node.js using web standard APIs implemented in Node.js.",
+          "evidence_note": "README: 'This adapter @hono/node-server allows you to run your Hono application on Node.js.' and 'It utilizes web standard APIs implemented in Node.js.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hono-zod-validator",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/honojs/middleware",
+      "fields": {
+        "summary": {
+          "before": "Validator middleware using Zod.",
+          "draft_after": "The Zod validator middleware for Hono validates incoming values using a Zod schema, by default with .safeParseAsync.",
+          "evidence_note": "packages/zod-validator/README.md: 'The validator middleware using Zod for Hono applications. You can write a schema with Zod and validate the incoming values.' and 'By default, this Validator validates values using .safeParseAsync.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hpack",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/python-hyper/hpack",
+      "fields": {
+        "summary": {
+          "before": "Pure-Python HPACK header encoding.",
+          "draft_after": "hpack is a pure-Python HTTP/2 header encoding (HPACK) logic module for use in Python programs that implement HTTP/2.",
+          "evidence_note": "README.rst heading: 'hpack: HTTP/2 Header Encoding for Python' and 'This module contains a pure-Python HTTP/2 header encoding (HPACK) logic for use in Python programs that implement HTTP/2.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:htmlparser2",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/fb55/htmlparser2",
+      "fields": {
+        "summary": {
+          "before": "Fast & forgiving HTML/XML parser.",
+          "draft_after": "htmlparser2 is a fast and forgiving HTML/XML parser, described as the fastest HTML parser, with a callback interface for consuming documents.",
+          "evidence_note": "README: 'The fast & forgiving HTML/XML parser.' 'htmlparser2 is the fastest HTML parser' 'htmlparser2 itself provides a callback interface that allows consumption of documents'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:http-proxy",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/http-party/node-http-proxy",
+      "fields": {
+        "summary": {
+          "before": "HTTP proxying for the masses.",
+          "draft_after": "http-proxy is an HTTP programmable proxying library that supports websockets, suitable for implementing reverse proxies and load balancers.",
+          "evidence_note": "README: 'node-http-proxy is an HTTP programmable proxying library that supports websockets. It is suitable for implementing components such as reverse proxies and load balancers.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:httpcore",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/encode/httpcore",
+      "fields": {
+        "summary": {
+          "before": "A minimal low-level HTTP client.",
+          "draft_after": "The HTTP Core package provides a minimal low-level HTTP client that only sends HTTP requests, without high-level abstractions, redirects, multipart uploads, or transparent HTTP caching.",
+          "evidence_note": "README: 'The HTTP Core package provides a minimal low-level HTTP client, which does one thing only. Sending HTTP requests.' and 'It does not provide any high level model abstractions over the API, does not handle redirects, multipart uploads, building authentication headers, transparent HTTP caching,'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:httplib2",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/httplib2/httplib2",
+      "fields": {
+        "summary": {
+          "before": "A comprehensive HTTP client library.",
+          "draft_after": "httplib2 is a comprehensive HTTP client library whose Python module supports many features left out of other HTTP libraries.",
+          "evidence_note": "README: 'httplib2 is a comprehensive HTTP client library, httplib2.py supports many features left out of other HTTP libraries.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:huey",
+      "observed_at": "2026-12-14",
+      "source_url": "https://huey.readthedocs.io/en/latest/",
+      "fields": {
+        "summary": {
+          "before": "A little task queue.",
+          "draft_after": "Huey is a lightweight alternative task queue written in Python with a clean and simple API, supporting redis, postgres, sqlite, file-system, or in-memory storage.",
+          "evidence_note": "Official docs: 'a lightweight alternative. huey is: a task queue written in python clean and simple API' and 'support for redis (or valkey/redict), postgres, sqlite, file-system, or in-memory storage'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:hyperframe",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/python-hyper/hyperframe",
+      "fields": {
+        "summary": {
+          "before": "Pure-Python HTTP/2 framing.",
+          "draft_after": "hyperframe is a pure-Python HTTP/2 framing library containing the framing code used in the hyper project, capable of decoding a binary stream.",
+          "evidence_note": "README.rst heading: 'hyperframe: Pure-Python HTTP/2 framing' and 'This library contains the HTTP/2 framing code used in the hyper project. It provides a pure-Python codebase that is capable of decoding a binary stream'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:idb-keyval",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jakearchibald/idb-keyval",
+      "fields": {
+        "summary": {
+          "before": "Tiny IndexedDB key-value store wrapper.",
+          "draft_after": "Idb Keyval is a super-simple promise-based key-value store implemented with IndexedDB, small and tree-shakeable at 295 bytes for get/set.",
+          "evidence_note": "README: 'This is a super-simple promise-based keyval store implemented with IndexedDB' and 'It's small and tree-shakeable. If you only use get/set, the library is 295 bytes (brotli'd)'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:importlib-metadata",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/python/importlib_metadata",
+      "fields": {
+        "summary": {
+          "before": "Read metadata from Python packages.",
+          "draft_after": "importlib-metadata is a library to access metadata for a Python package, supplying third-party access to functionality including improvements added to subsequent Python versions.",
+          "evidence_note": "README.rst: 'Library to access the metadata for a Python package.' and 'This package supplies third-party access to the functionality of [importlib.metadata] including improvements added to subsequent Python versions.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:importlib-resources",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/python/importlib_resources",
+      "fields": {
+        "summary": {
+          "before": "Read resources from Python packages.",
+          "draft_after": "importlib-resources is a backport of the Python standard library importlib.resources module for older Pythons, making reading resources included in packages easier.",
+          "evidence_note": "README.rst: 'importlib_resources is a backport of Python standard library module for older Pythons.' and 'making reading resources included in packages easier'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ini",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/npm/ini",
+      "fields": {
+        "summary": {
+          "before": "An ini encoder/decoder for node.",
+          "draft_after": "ini is an INI format parser and serializer that can read, modify and write INI files as nested data objects.",
+          "evidence_note": "README: 'An INI format parser & serializer.' 'You can read, modify and write it like so' 'Attempts to turn the given INI string into a nested data object.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:invoke",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pyinvoke/invoke",
+      "fields": {
+        "summary": {
+          "before": "Pythonic task execution.",
+          "draft_after": "Invoke is a Python library for managing shell-oriented subprocesses and organizing executable Python code into CLI-invokable tasks.",
+          "evidence_note": "README.rst: 'Invoke is a Python library for managing shell-oriented subprocesses and organizing executable Python code into CLI-invokable tasks.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:itemloaders",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/scrapy/itemloaders",
+      "fields": {
+        "summary": {
+          "before": "Base library for scrapy's ItemLoader.",
+          "draft_after": "itemloaders is a library that helps collect data from HTML and XML sources, supporting data extraction using CSS and XPath selectors.",
+          "evidence_note": "README.rst: 'itemloaders is a library that helps you collect data from HTML and XML sources.' and 'it supports data extraction using CSS and XPath Selectors.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jest-extended",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jest-community/jest-extended",
+      "fields": {
+        "summary": {
+          "before": "Additional Jest matchers.",
+          "draft_after": "jest-extended adds additional matchers to Jest's default ones, making it easy to test everything with more specific assertions.",
+          "evidence_note": "README: 'having more specific matchers (assertions) would be far more convenient.' and 'jest-extended aims to add additional matchers to Jest's default ones making it easy to test everything'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jmespath",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jmespath/jmespath.py",
+      "fields": {
+        "summary": {
+          "before": "JSON Matching Expressions.",
+          "draft_after": "JMESPath allows you to declaratively specify how to extract elements from a JSON document.",
+          "evidence_note": "README.rst: 'JMESPath (pronounced \"james path\") allows you to declaratively specify how to extract elements from a JSON document.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:js-yaml",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/nodeca/js-yaml",
+      "fields": {
+        "summary": {
+          "before": "YAML 1.2 parser and serializer.",
+          "draft_after": "js-yaml is a YAML 1.2 parser and serializer for JavaScript supporting YAML 1.2 and 1.1 specifications.",
+          "evidence_note": "README: 'YAML 1.2 parser and serializer for JavaScript.' and 'Supports the YAML 1.2 and YAML 1.1 specifications.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jshint",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jshint/jshint",
+      "fields": {
+        "summary": {
+          "before": "Static analysis tool for JavaScript.",
+          "draft_after": "JSHint is a community-driven static code analysis tool for JavaScript that detects errors and potential problems in code.",
+          "evidence_note": "README: 'JSHint, A Static Code Analysis Tool for JavaScript' and 'JSHint is a community-driven tool that detects errors and potential problems in JavaScript code.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:jsonpatch",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/stefankoegl/python-json-patch",
+      "fields": {
+        "summary": {
+          "before": "Apply JSON-Patches (RFC 6902).",
+          "draft_after": "jsonpatch is a Python library for applying JSON Patches, including a drop-in JsonPatchWithAppend replacement with a non-RFC string append operation.",
+          "evidence_note": "README: 'Applying JSON Patches in Python' 'Library to apply JSON Patches according to' and 'JsonPatchWithAppend is a drop-in replacement for JsonPatch with a non-RFC string append operation.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:kafka-python",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/dpkp/kafka-python",
+      "fields": {
+        "summary": {
+          "before": "Pure Python client for Apache Kafka.",
+          "draft_after": "kafka-python is a pure-python client library for Apache Kafka, the distributed stream processing engine, with no external dependencies and high-level consumer, producer, and admin components.",
+          "evidence_note": "README.rst: 'kafka-python is a pure-python client library for Apache Kafka, the distributed stream processing engine. It has no external dependencies' and 'It provides high-level class components for consumer, producer, and admin clients'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:karma",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/karma-runner/karma",
+      "fields": {
+        "summary": {
+          "before": "Spectacular Test Runner for JavaScript.",
+          "draft_after": "Karma is a simple tool that allows you to execute JavaScript code in multiple real browsers, originally to make test-driven development easy, fast, and fun, though it is now deprecated.",
+          "evidence_note": "README: 'A simple tool that allows you to execute JavaScript code in multiple real browsers.' 'The main purpose of Karma is to make your test-driven development easy, fast, and fun.' 'Karma is deprecated'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:katex",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/KaTeX/KaTeX",
+      "fields": {
+        "summary": {
+          "before": "Fast math typesetting for the web.",
+          "draft_after": "KaTeX is a fast, easy-to-use JavaScript library for TeX math rendering on the web, compatible with all major browsers.",
+          "evidence_note": "README: 'KaTeX is a fast, easy-to-use JavaScript library for TeX math rendering on the web.' and 'KaTeX is compatible with all major browsers, including Chrome, Safari, Firefox, Opera, and Edge.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:keyring",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jaraco/keyring",
+      "fields": {
+        "summary": {
+          "before": "Store and access your passwords safely.",
+          "draft_after": "The Python keyring library provides easy access to the system keyring service from Python for applications needing safe password storage.",
+          "evidence_note": "README.rst: 'The Python keyring library provides an easy way to access the system keyring service from python. It can be used in any application that needs safe password storage.'"
+        }
+      }
+    }
+  ]
+}

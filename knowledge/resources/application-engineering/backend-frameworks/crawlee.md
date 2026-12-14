@@ -5,7 +5,7 @@ record_revision: 1
 kind: "framework"
 name: "crawlee"
 aliases: []
-summary: "Crawlee for Python package."
+summary: Crawlee for Python is a web scraping and browser automation library that covers crawling and scraping end-to-end to help build reliable scrapers.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -266,6 +266,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-026
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/apify/crawlee-python). README for apify/crawlee-python describes “Crawlee for Python package.”; model/capabilities taken from README feature descriptions and insta…'
+    source_url: https://github.com/apify/crawlee-python
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-027
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/apify/crawlee-python). README: ''A web scraping and browser automation library'' and ''Crawlee covers your crawling and scraping end-to-end and helps you build reliable scr…'
     source_url: https://github.com/apify/crawlee-python
     source_tier: tier1_official_primary
     version_scope: null

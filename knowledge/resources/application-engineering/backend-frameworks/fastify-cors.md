@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@fastify/cors"
 aliases: []
-summary: "Fastify CORS (@fastify/cors package)."
+summary: '@fastify/cors enables the use of CORS in a Fastify application, registering as a plugin with an onRequest hook and wildcard options route.'
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -55,6 +55,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40fastify%2Fcors). npm time: major 7 last published 2022-04-27; major 9 first published 2024-01-26; zero publishes since'
     source_url: https://registry.npmjs.org/%40fastify%2Fcors
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/fastify/fastify-cors). README: ''@fastify/cors enables the use of CORS in a Fastify application.'' and ''It adds an onRequest hook and a wildcard options route.'''
+    source_url: https://github.com/fastify/fastify-cors
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

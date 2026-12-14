@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "cors"
 aliases: []
-summary: "Node.js CORS middleware."
+summary: cors is a Node.js middleware for Express/Connect that sets CORS response headers telling browsers which origins can read responses from your server.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/expressjs/cors). README: ''CORS is a Node.js middleware for Express/Connect that sets CORS response headers. These headers tell browsers which origins can read responses…'
+    source_url: https://github.com/expressjs/cors
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

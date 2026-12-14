@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "fast-csv"
 aliases: []
-summary: "CSV parser and writer."
+summary: Fast-csv is a library for parsing and formatting CSVs or any other delimited value file in Node.
 primary_category: "data-systems"
 subcategory: "data-integration"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/fast-csv). npm time: major 0 last published 2015-03-13; major 2 first published 2016-04-28; zero publishes since || npm time: major 1 last publis…'
     source_url: https://registry.npmjs.org/fast-csv
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/C2FO/fast-csv). README: ''Fast-csv is library for parsing and formatting CSVs or any other delimited value file in node.'''
+    source_url: https://github.com/C2FO/fast-csv
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:
