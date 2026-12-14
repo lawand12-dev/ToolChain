@@ -1,0 +1,18 @@
+{
+ "observed_at": "2026-12-14",
+ "source": "license.spdx tier2_registry pass on the 48 residuals in staging/wave-license6/residual.json: package-registry metadata fetched 2026-12-14 via shell (Python urllib) — npm registry GET https://registry.npmjs.org/<pkg>, PyPI GET https://pypi.org/pypi/<name>/json, crates.io GET https://crates.io/api/v1/crates/<name> (per-version license), and Hugging Face API GET /api/datasets/<id> or /api/models/<id> (cardData.license) plus HF README license frontmatter. Identity guard enforced: a registry package/id was drafted only where its identity matches the record (stated HF id in links/evidence, or author+source-URL identity stated in evidence_note); slug-guessed and monorepo sub-packages rejected. tech:openssh skipped per pass instruction (no registry package; wave-license6 mixed BSD/ISC residual stands). Drafted only where the fetched registry metadata states a single plain SPDX license verbatim.",
+ "drafts": [
+  {
+   "record_id": "resource:mnist",
+   "observed_at": "2026-12-14",
+   "source_url": "https://huggingface.co/api/datasets/ylecun/mnist",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "MIT",
+     "evidence_note": "tier2_registry channel: Hugging Face datasets API GET https://huggingface.co/api/datasets/ylecun/mnist fetched this session (HTTP 200; GET https://huggingface.co/api/datasets/mnist redirects to the same record) returns verbatim '\"id\":\"ylecun/mnist\",\"author\":\"ylecun\"' and cardData '\"license\":[\"mit\"]' (single entry; tags include 'license:mit'). The HF README at https://huggingface.co/datasets/ylecun/mnist/raw/main/README.md fetched this session states frontmatter verbatim 'license: - mit', lists Dataset Curators verbatim 'Chris Burges, Corinna Cortes and Yann LeCun', states verbatim 'Licensing Information MIT Licence', and cites verbatim 'journal={ATT Labs [Online]. Available: http://yann.lecun.com/exdb/mnist}' — that URL matches this record's official_site https://yann.lecun.com/exdb/mnist/ and its standard_body 'Yann LeCun (LeCun et al.)'. Honest identity basis: the HF id ylecun/mnist is NOT stated in the record's spec.package_name or external_ids (external_ids is {}); identity rests on the ylecun author org plus the README citation URL exact-matching the record official_site. This is a tier2 maintainer-declared (HF dataset maintainers) license, not terms stated on the original yann.lecun.com site (wave-license6 fetched no terms there). Drafted MIT, the canonical SPDX case of HF's verbatim 'mit'."
+    }
+   }
+  }
+ ]
+}

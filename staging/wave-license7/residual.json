@@ -1,0 +1,284 @@
+[
+ {
+  "record_id": "resource:chatbot-arena",
+  "reason_code": "hf-license-nonspdx-cc",
+  "reason": "tier2_registry channel: Hugging Face datasets API GET https://huggingface.co/api/datasets/lmsys/chatbot_arena_conversations fetched this session (HTTP 200; found via HF search this session, author lmsys matches record standard_body LMSYS Organization) returns cardData license verbatim '\"cc\"' (tag 'license:cc') — not a plain SPDX identifier/expression. The HF id is not stated in this record. Not drafted.",
+  "source_url": "https://huggingface.co/api/datasets/lmsys/chatbot_arena_conversations"
+ },
+ {
+  "record_id": "resource:cifar-10",
+  "reason_code": "hf-license-unknown",
+  "reason": "tier2_registry channel: Hugging Face datasets API GET https://huggingface.co/api/datasets/cifar10 fetched this session (HTTP 200) redirects to id verbatim '\"id\":\"uoft-cs/cifar10\",\"author\":\"uoft-cs\"' with cardData license verbatim '[\"unknown\"]' (tag 'license:unknown'); uft-cs/cifar100 returns HTTP 401 verbatim '{\"error\":\"Invalid username or password.\"}'. No SPDX license declared, and no HF id is stated in this record. Not drafted.",
+  "source_url": "https://huggingface.co/api/datasets/cifar10"
+ },
+ {
+  "record_id": "resource:claude-md",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "record_id": "resource:continue-rules",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://continue.dev"
+ },
+ {
+  "record_id": "resource:copilot-instructions",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://docs.github.com/en/copilot/customizing-copilot/adding-custom-instructions-for-github-copilot"
+ },
+ {
+  "record_id": "resource:cursor-rules",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://docs.cursor.com/context/rules"
+ },
+ {
+  "record_id": "resource:exercism",
+  "reason_code": "registry-identity-mismatch",
+  "reason": "tier2_registry retry: npm GET https://registry.npmjs.org/exercism fetched this session returns HTTP 404 verbatim '{\"error\":\"Not found\"}'; PyPI GET https://pypi.org/pypi/exercism/json returns HTTP 404 verbatim '{\"message\": \"Not Found\"}'. crates.io GET https://crates.io/api/v1/crates/exercism returns crate verbatim '\"name\":\"exercism\"' version 0.2.1 license 'MIT OR Apache-2.0', but description 'My exercism' and repository 'https://github.com/vhgcuong/exercism.git' — a personal crate, not the Exercism platform in this record, which states no package_name/external registry id. Wave-license6 also found mixed per-content-class licenses on exercism.org (MIT exercises / CC BY-NC-SA contributions). Not drafted.",
+  "source_url": "https://crates.io/api/v1/crates/exercism"
+ },
+ {
+  "record_id": "resource:glue",
+  "reason_code": "hf-license-other",
+  "reason": "tier2_registry channel: Hugging Face datasets API GET https://huggingface.co/api/datasets/nyu-mll/glue fetched this session (HTTP 200) returns cardData license verbatim '[\"other\"]' (tag 'license:other') — maintainer-declared non-SPDX, consistent with wave-license6 ('We refer users to the original licenses accompanying each dataset'). The HF id nyu-mll/glue is also not stated in this record (external_ids gives only github_repo nyu-mll/glue-baselines). Not drafted.",
+  "source_url": "https://huggingface.co/api/datasets/nyu-mll/glue"
+ },
+ {
+  "record_id": "resource:imagenet",
+  "reason_code": "hf-license-other-gated",
+  "reason": "tier2_registry channel: Hugging Face datasets API GET https://huggingface.co/api/datasets/imagenet-1k fetched this session (HTTP 200) redirects to id verbatim '\"id\":\"ILSVRC/imagenet-1k\",\"author\":\"ILSVRC\"' with cardData license verbatim '[\"other\"]' and '\"license_details\": \"imagenet-agreement\"' (gated; GET ilsvc/imagenet-1k returns HTTP 401 '{\"error\":\"Invalid username or password.\"}'). Custom gated agreement, not SPDX; no HF id stated in this record. Not drafted.",
+  "source_url": "https://huggingface.co/api/datasets/imagenet-1k"
+ },
+ {
+  "record_id": "resource:javascript30",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://github.com/wesbos/JavaScript30"
+ },
+ {
+  "record_id": "resource:kiro-steering",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://kiro.dev/license/"
+ },
+ {
+  "record_id": "resource:oauth-2-specification",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://datatracker.ietf.org/doc/html/rfc6749"
+ },
+ {
+  "record_id": "resource:openid-connect-specification",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://openid.net/specs/openid-connect-core-1_0.html"
+ },
+ {
+  "record_id": "resource:roo-rules",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://roocode.com"
+ },
+ {
+  "record_id": "resource:teach-yourself-cs",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://teachyourselfcs.com/"
+ },
+ {
+  "record_id": "resource:trae-rules",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://www.trae.ai"
+ },
+ {
+  "record_id": "resource:wikitext",
+  "reason_code": "hf-conflicting-multi-license-and-readme-mismatch",
+  "reason": "tier2_registry channel: Hugging Face datasets API GET https://huggingface.co/api/datasets/Salesforce/wikitext fetched this session (HTTP 200; this HF id IS stated in the record documentation/evidence) returns cardData verbatim '\"license\":[\"cc-by-sa-3.0\",\"gfdl\"]' with tags 'license:cc-by-sa-3.0' and 'license:gfdl' — two entries, not a single clear license. The HF README fetched this session states verbatim 'The dataset is available under the [Creative Commons Attribution-ShareAlike License (CC BY-SA 4.0)]' — CC BY-SA 4.0 conflicts with the cardData cc-by-sa-3.0 entry, and 'gfdl' is not a plain SPDX identifier as declared. Conflicting fields; residual with both quoted per pass rules. Not drafted.",
+  "source_url": "https://huggingface.co/api/datasets/Salesforce/wikitext"
+ },
+ {
+  "record_id": "resource:windsurf-rules",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://docs.windsurf.com/windsurf/cascade/memories"
+ },
+ {
+  "record_id": "resource:wmt",
+  "reason_code": "hf-license-unknown-edition-mismatch",
+  "reason": "tier2_registry channel: Hugging Face datasets API GET https://huggingface.co/api/datasets/wmt/wmt14 fetched this session (HTTP 200) returns cardData license verbatim '[\"unknown\"]'. WMT14 is also not the record subject (record spec_version 'WMT23 example edition'; links statmt.org/wmt23) and Helsinki-NLP/opus-100 likewise returns license unknown. No SPDX declared for WMT itself. Not drafted.",
+  "source_url": "https://huggingface.co/api/datasets/wmt/wmt14"
+ },
+ {
+  "record_id": "skill:travisvn-awesome-claude-skills",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://raw.githubusercontent.com/travisvn/awesome-claude-skills/main/README.md"
+ },
+ {
+  "record_id": "tech:arm-gnu",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://developer.arm.com/tools-and-software/gnu-toolchain"
+ },
+ {
+  "record_id": "tech:assembly",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://sourceware.org/binutils/docs/as/"
+ },
+ {
+  "record_id": "tech:balena",
+  "reason_code": "registry-identity-mismatch",
+  "reason": "tier2_registry channel: npm GET https://registry.npmjs.org/balena fetched this session returns HTTP 404 verbatim '{\"error\":\"Not found\"}'; crates.io balena returns HTTP 404 verbatim '{\"errors\":[{\"detail\":\"crate `balena` does not exist\"}]}'; PyPI balena exists but is an unrelated personal project (author Ryan Balfanz), not balenaOS/balena platform in this record, which states no package_name (external_ids gives only github_repo balena-os/balenaos, whose repo wave-license6 found gone). Sub-packages such as balena-sdk are forbidden by the identity guard. Not drafted.",
+  "source_url": "https://registry.npmjs.org/balena"
+ },
+ {
+  "record_id": "tech:c",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://www.open-std.org/jtc1/sc22/wg14/"
+ },
+ {
+  "record_id": "tech:cobol",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://www.cobol.org/"
+ },
+ {
+  "record_id": "tech:cpp",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://www.open-std.org/jtc1/sc22/wg21/"
+ },
+ {
+  "record_id": "tech:dtrace",
+  "reason_code": "registry-identity-unproven",
+  "reason": "tier2_registry channel: npm GET https://registry.npmjs.org/dtrace fetched this session (HTTP 200) returns verbatim license 'ISC' with empty description and no repository field — identity with the DTrace tool recorded here cannot be established from the registry metadata, and this record states no package_name/external registry id. Not drafted.",
+  "source_url": "https://registry.npmjs.org/dtrace"
+ },
+ {
+  "record_id": "tech:fortran",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://fortran-lang.org"
+ },
+ {
+  "record_id": "tech:gcloud",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://docs.cloud.google.com/sdk/terms"
+ },
+ {
+  "record_id": "tech:gluon",
+  "reason_code": "registry-identity-mismatch",
+  "reason": "tier2_registry channel: PyPI GET https://pypi.org/pypi/gluon/json fetched this session (HTTP 200) returns info license field '' (empty) with classifier 'License :: OSI Approved :: Apache Software License' and summary verbatim 'OpenStack Gluon acts as a port arbiter between Nova and port-provider such as neutron' — OpenStack Gluon, not Gluon Mobile (Java) in this record, whose spec install_command is 'mvn com.gluonhq:gluonfx-maven-plugin:compile' (Maven, outside npm/PyPI/crates/HF channels) and which states no package_name. Not drafted.",
+  "source_url": "https://pypi.org/pypi/gluon/json"
+ },
+ {
+  "record_id": "tech:hack",
+  "reason_code": "registry-identity-mismatch",
+  "reason": "tier2_registry retry: npm GET https://registry.npmjs.org/hack fetched this session (HTTP 200) returns verbatim '\"name\":\"hack\",\"license\":\"MIT\"' with description 'Dead simple CSS framework.' and repository 'git+https://github.com/egoist/hack.git' — an unrelated CSS package, not the Hack language/HHVM. crates.io GET https://crates.io/api/v1/crates/hack returns version 0.1.0 license 'MIT' with description verbatim '......' and no repository (unrelated). PyPI hack and hhvm, npm hhvm, and crates hhvm all return 404 this session (crates verbatim '{\"errors\":[{\"detail\":\"crate `hhvm` does not exist\"}]}'). This record states no package_name/external registry id, so no probed package may be drafted for it. Prior wave-license6 finding stands: hhvm LICENSE.PHP covers the PHP component only. Not drafted.",
+  "source_url": "https://registry.npmjs.org/hack"
+ },
+ {
+  "record_id": "tech:internlm2",
+  "reason_code": "hf-license-other-custom-weights-terms",
+  "reason": "tier2_registry channel: Hugging Face models API GET https://huggingface.co/api/models/internlm/internlm2-chat-7b fetched this session (HTTP 200; this HF id IS the record repository) returns cardData verbatim '{\"pipeline_tag\": \"text-generation\", \"license\": \"other\"}' (tag 'license:other'). The model-card README fetched this session (frontmatter 'license: other') states verbatim 'The code is licensed under Apache-2.0, while model weights are fully open for academic research and also allow free commercial usage. To apply for a commercial license, please fill in the application form' — a code/weights split with custom weight terms, not a single SPDX license for the model. Not drafted.",
+  "source_url": "https://huggingface.co/api/models/internlm/internlm2-chat-7b"
+ },
+ {
+  "record_id": "tech:lepton",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://www.lepton.ai"
+ },
+ {
+  "record_id": "tech:lisp",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://common-lisp.net/"
+ },
+ {
+  "record_id": "tech:mqtt",
+  "reason_code": "registry-identity-mismatch-spec-vs-library",
+  "reason": "tier2_registry channel: npm GET https://registry.npmjs.org/mqtt fetched this session (HTTP 200) returns verbatim license 'MIT', description 'A library for the MQTT protocol', repository 'git://github.com/mqttjs/MQTT.js.git' — the MQTT.js client library, not the MQTT OASIS specification recorded here (record official_site mqtt.org, standard_body OASIS Open). PyPI mqtt returns license 'MIT' with summary 'frp NAT.' (unrelated). This record states no package_name/external registry id; a client library's license may not be drafted as the protocol specification's license. Not drafted.",
+  "source_url": "https://registry.npmjs.org/mqtt"
+ },
+ {
+  "record_id": "tech:objective-c",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://developer.apple.com/documentation/objective-c"
+ },
+ {
+  "record_id": "tech:odata",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://www.odata.org"
+ },
+ {
+  "record_id": "tech:openbmc",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://raw.githubusercontent.com/openbmc/openbmc/master/LICENSE"
+ },
+ {
+  "record_id": "tech:openssh",
+  "reason_code": "no-registry-channel-skip",
+  "reason": "Per pass instruction (no registry standalone package for OpenSSH; skip, already residual): no npm/PyPI/crates/HF probe was used to draft this record, and the record states no package_name/external registry id. Wave-license6 residual stands: official homepage states 'OpenSSH is developed by a few developers of the OpenBSD Project and made available under a BSD-style license' while the recorded repo LICENCE summarizes component texts under mixed BSD/ISC-style terms — a conglomerate with no single SPDX statement. Not drafted.",
+  "source_url": "https://raw.githubusercontent.com/openssh/openssh-portable/master/LICENCE"
+ },
+ {
+  "record_id": "tech:pascal",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://www.freepascal.org/docs/faq/general/"
+ },
+ {
+  "record_id": "tech:raml",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://raml.org/legal"
+ },
+ {
+  "record_id": "tech:scheme",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://schemers.org/"
+ },
+ {
+  "record_id": "tech:sql",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://www.iso.org/standard/63555.html"
+ },
+ {
+  "record_id": "tech:verilog",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://standards.ieee.org/standard/1364-2005.html"
+ },
+ {
+  "record_id": "tech:vhdl",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://www.accellera.org/"
+ },
+ {
+  "record_id": "tech:visual-basic",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/"
+ },
+ {
+  "record_id": "tech:jsonrpc",
+  "reason_code": "tier2-registry-no-stated-package-identity",
+  "reason": "tier2_registry channel: this record in generated/catalog.json (inspected this session) states no spec.package_name and no registry id in external_ids, and the record subject is not itself an npm/PyPI/crates package or an HF dataset/model id stated in the record. Under the identity guard (package name must match spec.package_name/external_ids; monorepo sub-packages forbidden), guessing a slug-named registry package is forbidden, so no registry license was drafted. The wave-license6 official-source residual for this record stands unchanged; not drafted.",
+  "source_url": "https://www.jsonrpc.org/specification"
+ }
+]

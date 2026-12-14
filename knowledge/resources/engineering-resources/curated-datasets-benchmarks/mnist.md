@@ -20,7 +20,7 @@ links:
   repository: null
   changelog: null
 license:
-  spdx: null
+  spdx: MIT
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -59,6 +59,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official MNIST page by Yann LeCun presents the handwritten-digit dataset with 60,000 training and 10,000 test examples of 28x28 grayscale images.", source_url: "https://yann.lecun.com/exdb/mnist/", source_tier: "tier1_official_primary", version_scope: "current dataset page", observed_at: "2026-12-11"}
   - {"id": "ev-002", "claim": "Official pricing page states: Authorized CVDF mirror page states Prof. Yann LeCun allowed CVDF to host a copy of MNIST (60k train/10k test) and links the original yann.lecun.com site, per mirror repo page. (accessed 2026-12-12).", "source_url": "https://github.com/cvdfoundation/mnist", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to resource:mnist: license.spdx (source: https://huggingface.co/api/datasets/ylecun/mnist).'
+    source_url: https://huggingface.co/api/datasets/ylecun/mnist
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "A single licence expression covering the images, labels, and page files was not verified for this record on 2026-12-11; confirm terms on the official page before redistributing a derived copy."
   - "Variants such as EMNIST, Fashion-MNIST, and KMNIST are different datasets; cite MNIST specifically and do not mix its splits with variant splits."
