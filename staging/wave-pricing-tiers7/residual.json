@@ -1,0 +1,107 @@
+[
+  {
+    "record_id": "plugin:tabnine",
+    "reason": "New PDF angle tried this session: site-scoped search \"site:tabnine.com pricing pdf\" returned no official pricing PDF/datasheet with numeric tiers (hub/docs/console pages only); tiers6 evidence stands — tabnine.com/pricing redirects to Tricentis contact-us quoting \"our sales team is here to help\" and official docs subscription-plans page lists plan names with no prices.",
+    "url": "https://www.tricentis.com/contact-us?utm_source=www.tabnine.com&utm_medium=referral&utm_campaign=redirect"
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "New PDF angle tried this session: site-scoped search \"site:aquasec.com pricing pdf datasheet\" returned no official pricing PDF with USD rates (case-study/trust/vulnerability-db pages only); tiers6 evidence stands — official Unit Calculator shows unit counts only (\"0 Units\") with no USD rates, and aquasec.com/pricing states only \"Pricing is based on the number of code repositories.\"",
+    "url": "https://www.aquasec.com/pricing/"
+  },
+  {
+    "record_id": "tech:equinix-metal",
+    "reason": "defunct (1 verification fetch this session): official Equinix docs shutdown page fetched this session states \"Equinix Metal was sunset on June 30, 2026\" and \"June 30, 2026 was the last day to access Metal instances\"; no pricing tiers (product shut down, successor pricing not drafted onto old record).",
+    "url": "https://docs.equinix.com/goodbye-metal/"
+  },
+  {
+    "record_id": "tech:hazelcast",
+    "reason": "New PDF angle tried this session: site-scoped search \"site:hazelcast.com pricing pdf\" found only 2019 IMDG/IMCP/Jet product brochures (www2.hazelcast.com) and a features page — no current official pricing PDF with numeric rates; tiers6 evidence stands — hazelcast.com/pricing states \"Reach out to us for pricing details on the Hazelcast platform.\"",
+    "url": "https://hazelcast.com/pricing/"
+  },
+  {
+    "record_id": "tech:marqo",
+    "reason": "New PDF angle tried this session: site-scoped search \"site:marqo.ai pricing pdf\" returned no official pricing PDF (product-search/faq/docs pages only); tiers6 evidence stands — marqo.ai/pricing redirects to /book-demo (\"Book a 30-minute demo\") with no numeric tiers.",
+    "url": "https://www.marqo.ai/book-demo"
+  },
+  {
+    "record_id": "tech:patronus",
+    "reason": "defunct (1 verification fetch this session): official Patronus docs page fetched this session states \"The LLM evaluation platform documented on this site is retired and no longer offered. Its evaluation API, SDKs, evaluators, Lynx, GLIDER and Percival are all retired.\"; no pricing tiers fetched (retired product, not drafted).",
+    "url": "https://docs.patronus.ai/docs?redirect_uri=/docs/usage-based-pricing"
+  },
+  {
+    "record_id": "tech:picovoice",
+    "reason": "New PDF angle tried this session: site-scoped search \"site:picovoice.ai pricing pdf\" returned no official pricing PDF (a Deepgram-comparison blog page and console pages only); tiers6 evidence stands — picovoice.ai/pricing redirects to /contact/ quoting \"Contact our sales experts about on-device AI SDKs\" with no numeric prices.",
+    "url": "https://picovoice.ai/contact/"
+  },
+  {
+    "record_id": "tech:prisma-cloud",
+    "reason": "PDF channel worked this session but states no USD price: official Prisma Cloud Enterprise Credit Guide PDF fetched this session (via Palo Alto downloadResource) describes modules \"consumed via credits, a universal capacity unit that all the modules use\" with credit requirements (e.g. Cloud Security Foundations \"2 credits\" per VM, Advanced \"5 credits\"; Visibility \"1 per VM\"), purchasable \"from us, our channel partners, and various marketplaces, such as AWS Marketplace\" — no $/credit stated anywhere in the fetched PDF, and the Compute Credit Guide PDF fetched this session likewise lists credits per defender with no USD price; per rules credits were not converted to dollars, so no Usage tier drafted.",
+    "url": "https://www.paloaltonetworks.com/resources/guides/prisma-cloud-enterprise-edition-licensing-guide"
+  },
+  {
+    "record_id": "tech:superglue",
+    "reason": "New PDF/store angles tried this session: site-scoped search \"site:superglue.ai pricing pdf\" found no official pricing PDF (FAQ repeats quote-only terms \"We agree the price with each firm, based on the number of seats and the expected usage, with an annual license\"); shop.superglue.ai found via search is a merch shop (\"Like the Merch? Maybe you'll also like our product!\"), not product plan pricing — not used; no numeric prices.",
+    "url": "https://superglue.ai/pricing/"
+  },
+  {
+    "record_id": "tech:wiz",
+    "reason": "New PDF angle tried this session: site-scoped search \"site:wiz.io pricing pdf datasheet\" returned no official pricing PDF/datasheet with numeric tiers (solution/academy pages only); tiers6 evidence stands — wiz.io/pricing is custom-quote only (\"get a custom quote\"), no numeric prices for Wiz One/Go/a la carte.",
+    "url": "https://www.wiz.io/pricing"
+  },
+  {
+    "record_id": "tech:iar",
+    "reason": "New direct buy-page angle tried this session: official iar.com/embedded-development-tools/how-to-buy fetched this session shows only \"Request pricing\" for the IAR Platform subscription (mix of \"Named users\" seats and \"Build capacity\") with no USD figures; site-scoped PDF search found only an old JTAG emulator comparison PDF; tiers6 e-shop.iar.com was an Eclipse-plugin download page, not a price store. No official shop page selling plans at stated prices fetched.",
+    "url": "https://www.iar.com/embedded-development-tools/how-to-buy"
+  },
+  {
+    "record_id": "tech:pachyderm",
+    "reason": "1 verification fetch this session (pachyderm.com/pricing scrape) failed again with decisive error \"WEBSITE_ACCESS_ERROR: The page could not be retrieved or had no usable content. Check that the URL is publicly reachable, then retry.\"; no official pricing page/PDF fetched, so no verified tiers.",
+    "url": "https://www.pachyderm.com/pricing"
+  },
+  {
+    "record_id": "tech:chronosphere",
+    "reason": "defunct/renamed (1 verification fetch this session): chronosphere.io/pricing scrape returned decisive error \"NOT_FOUND: The page returned HTTP 404.\"; tiers6 successor evidence stands — official Palo Alto Cortex XCOR page states a \"flexible, credit-based consumption model\" with no numeric USD rates, and successor pricing is not drafted onto the old Chronosphere record.",
+    "url": "https://www.chronosphere.io/pricing"
+  },
+  {
+    "record_id": "tech:keeper",
+    "reason": "New store/add-ons angles tried this session: official Keeper business add-ons pricing page fetched this session returned only the header line \"Add extra security for as low as $10/user/year\" (BreachWatch/File Storage/Advanced Reporting) with empty highlights (JS-rendered pricing not in fetched excerpts) and no Secrets Manager rate; official Secrets Manager page (found via site-scoped search this session) states it \"is licensed on a per-user, per-year basis\" as an add-on with no numeric rate; only third-party reseller listings (CDW/Insight) for Secrets Manager were found — not official, not used.",
+    "url": "https://www.keepersecurity.com/pricing/business-add-ons/"
+  },
+  {
+    "record_id": "tech:sora",
+    "reason": "defunct (1 verification fetch this session): official OpenAI video-generation guide fetched this session states \"The Sora 2 models and Videos API were shut down on September 24, 2026 and are no longer available. No one-to-one replacement API is available.\"; no pricing tiers fetched.",
+    "url": "https://developers.openai.com/api/docs/guides/video-generation"
+  },
+  {
+    "record_id": "tech:devto",
+    "reason": "New Pro page angle tried this session: official dev.to/organizations/pro fetched this session shows the comparison table \"Standard Organization Free on DEV\" vs \"Pro Organization Early access\", states Pro is \"Rolling out with select early partners\" via \"Request early access\", with no numeric Pro price anywhere on the page; free tier alone was not drafted (consistent with tiers6).",
+    "url": "https://dev.to/organizations/pro"
+  },
+  {
+    "record_id": "tech:multion",
+    "reason": "New PDF angle tried this session: site-scoped search \"site:multion.io pricing pdf OR site:theagi.company pricing pdf\" returned 0 results; tiers6 evidence stands — successor theagi.company shows only \"Talk to us\"/\"Book a call\", and official shop.theagi.company is a merch shop (\"buy merch\"), not product pricing; no numeric tiers fetched.",
+    "url": "https://theagi.company/"
+  },
+  {
+    "record_id": "tech:orca-security",
+    "reason": "New PDF angle tried this session: site-scoped search \"site:orca.security pricing pdf\" found only a 2021 FAQ PDF, a 2025 AppSec brief and a 2026 AI Security solution brief — no official pricing PDF with USD rates; tiers6 evidence stands — official pricing-model blog states \"simple, predictable pricing based on the number of cloud workloads you need to protect\" with no numeric per-workload USD rate.",
+    "url": "https://orca.security/resources/blog/cloud-security-simple-pricing/"
+  },
+  {
+    "record_id": "tech:bytewax",
+    "reason": "DNS-dead (1 verification fetch this session): bytewax.io/pricing scrape failed with decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; no official pricing page fetched.",
+    "url": "https://bytewax.io/pricing"
+  },
+  {
+    "record_id": "tech:lepton",
+    "reason": "DNS-dead (1 verification fetch this session): www.lepton.ai/pricing scrape failed with decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; no official Lepton pricing page fetched.",
+    "url": "https://www.lepton.ai/pricing"
+  },
+  {
+    "record_id": "tech:ultralight",
+    "reason": "DNS-dead (1 verification fetch this session): ultralightjs.com/pricing scrape failed with decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; no official pricing page fetched.",
+    "url": "https://ultralightjs.com/pricing"
+  }
+]
