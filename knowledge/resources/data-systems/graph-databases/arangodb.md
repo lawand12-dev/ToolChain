@@ -27,6 +27,13 @@ pricing:
   summary: "ArangoDB Community Edition is Apache-2.0; enterprise edition and managed service are commercial."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Community Edition
+      price_usd_month: 0
+      summary: Open source; free for evaluation and non-commercial use.
+    - name: Enterprise Edition
+      price_usd_month: null
+      summary: Advanced features, governance, SLAs, lifecycle support; pricing on request (Request Pricing).
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["AQL", "C++", "JavaScript"]
 software_status:
@@ -69,6 +76,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:arangodb: versions.latest_stable (source: https://arango.ai/downloads/).'
     source_url: https://arango.ai/downloads/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:arangodb: pricing.tiers (source: https://arango.ai/pricing/).'
+    source_url: https://arango.ai/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

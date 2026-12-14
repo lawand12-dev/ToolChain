@@ -26,6 +26,10 @@ pricing:
   summary: "IBM Cloudant is a proprietary IBM Cloud managed service billed by usage; pricing tiers were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Based on provisioned throughput capacity and storage, pro-rated hourly; first 20 GB storage free with Standard plan, overage /bin/bash.0014 per GB per hour (approx. /GB/month).
 platforms: ["cloud"]
 languages: ["REST", "JSON"]
 software_status:
@@ -68,6 +72,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:cloudant: license.spdx (source: https://www.ibm.com/products/cloudant).'
     source_url: https://www.ibm.com/products/cloudant
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:cloudant: pricing.tiers (source: https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-pricing&locale=en).'
+    source_url: https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-pricing&locale=en
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

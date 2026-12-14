@@ -20,6 +20,10 @@ pricing:
   summary: "Usage-based cloud communications pricing; confirm channel and country rates for your traffic before launch."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Pay-as-you-go per SMS message; e.g. 10DLC /bin/bash.0078 per outbound message (carrier fees apply), SMS-enabled number .00/month.
 platforms: ["cloud"]
 languages: []
 software_status:
@@ -59,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:sinch: license.spdx (source: https://sinch.com).'
     source_url: https://sinch.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:sinch: pricing.tiers (source: https://sinch.com/pricing/sms/).'
+    source_url: https://sinch.com/pricing/sms/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

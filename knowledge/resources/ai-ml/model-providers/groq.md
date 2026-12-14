@@ -29,6 +29,10 @@ pricing:
   summary: "Usage-based per-token billing for hosted inference; free developer-tier usage is documented in the console docs."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Per-1M-token usage pricing varies by model; e.g. GPT OSS 120B /bin/bash.33 input / /bin/bash.71 output, GPT OSS 20B /bin/bash.17 input / /bin/bash.36 output.
 platforms: ["cloud"]
 languages: ["Python", "TypeScript", "HTTP/JSON"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:groq: license.spdx (source: https://console.groq.com/docs/pricing).'
     source_url: https://console.groq.com/docs/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:groq: pricing.tiers (source: https://console.groq.com/docs/models).'
+    source_url: https://console.groq.com/docs/models
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns: ["Currently hosted model slugs, per-token prices, and rate limits change frequently and were not pinned in this entry.", "Groq's throughput claims must be benchmarked on your own prompt lengths."]

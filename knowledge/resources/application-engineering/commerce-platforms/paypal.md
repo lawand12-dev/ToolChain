@@ -23,6 +23,10 @@ pricing:
   summary: "SDK use is free; PayPal charges merchant processing fees per transaction (rates vary by country/product). Verify on paypal.com business pricing."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Standard All Other Commercial Transactions rate: 3.49% + 0.49 USD fixed fee per transaction.'
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "Official server-side SDK for PayPal Checkout; the payment service itself is hosted by PayPal."}
@@ -60,6 +64,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:paypal: license.spdx (source: https://raw.githubusercontent.com/paypal/PayPal-TypeScript-Server-SDK/HEAD/LICENSE).'
     source_url: https://raw.githubusercontent.com/paypal/PayPal-TypeScript-Server-SDK/HEAD/LICENSE
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:paypal: pricing.tiers (source: https://www.paypal.com/us/business/paypal-business-fees).'
+    source_url: https://www.paypal.com/us/business/paypal-business-fees
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

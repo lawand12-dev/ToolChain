@@ -22,6 +22,19 @@ pricing:
   summary: "Commercial proprietary licence with paid plans (personal/commercial/enterprise); free evaluation terms apply. Verify current tiers on highcharts.com/pricing."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Internal Use Licence, annual — Core
+      price_usd_month: null
+      summary: Annual license; 85.00 per developer seat (Core only; other module combinations cost more).
+    - name: Internal Use Licence, perpetual — Core
+      price_usd_month: null
+      summary: Perpetual license; 25.00 per developer seat (Core only).
+    - name: SaaS / External Use Licence, annual — Core
+      price_usd_month: null
+      summary: Annual SaaS/external license; 66.00 per developer seat (Core only).
+    - name: SaaS / External Use Licence, perpetual — Core
+      price_usd_month: null
+      summary: Perpetual SaaS/external license; 39.00 per developer seat (Core only).
 platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Proprietary null licence in this record: Highcharts JS is commercially licensed (non-commercial/free tiers exist) — verify terms before production use."}
@@ -66,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:highcharts: pricing.tiers (source: https://shop.highcharts.com/).'
+    source_url: https://shop.highcharts.com/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Current per-developer pricing tiers and OEM terms were not pinned; check the official pricing page."
   - "Rangeserver/export-server deployment terms were not pinned in this revision."

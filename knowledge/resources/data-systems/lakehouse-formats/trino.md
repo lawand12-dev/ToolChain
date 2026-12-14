@@ -28,6 +28,10 @@ pricing:
   summary: "Trino is Apache-2.0 open source; managed Trino offerings are billed by their providers."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Trino (Apache License 2.0)
+      price_usd_month: 0
+      summary: Open-source software licensed under the Apache License 2.0.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Java", "SQL"]
 software_status:
@@ -97,6 +101,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:trino: pricing.tiers (source: https://trino.io/).'
+    source_url: https://trino.io/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Connector feature support and managed Trino pricing were not verified in this record."

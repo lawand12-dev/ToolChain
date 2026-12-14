@@ -43,6 +43,16 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+  tiers:
+    - name: Pay-as-You-Go (PAYG)
+      price_usd_month: null
+      summary: On-demand, usage-based billing with no long-term commitment and a $500 credit to get you started.
+    - name: Flex
+      price_usd_month: null
+      summary: Single and multi-year plans available with preferred pricing for maximum ROI.
+    - name: Enterprise Self Managed
+      price_usd_month: null
+      summary: Fully customizable plans for maximum control.
 platforms:
   - linux
   - macos
@@ -160,6 +170,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:hashicorp-vault: pricing.tiers (source: https://www.hashicorp.com/en/pricing?tab=vault).'
+    source_url: https://www.hashicorp.com/en/pricing?tab=vault
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - Exact HCP Vault hourly cluster pricing and Enterprise namespace licensing require current HashiCorp quotes.
 spec:

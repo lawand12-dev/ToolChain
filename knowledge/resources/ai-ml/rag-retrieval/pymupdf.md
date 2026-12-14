@@ -25,6 +25,13 @@ pricing:
   model: "freemium"
   summary: "Licensing section: open source GNU AGPL v3 free for open-source projects, and separate commercial licences available for proprietary applications; no amount stated."
   status: verified
+  tiers:
+    - name: AGPL license
+      price_usd_month: 0
+      summary: Open-source AGPL license agreement; read COPYING/GNU text to ensure AGPL compliance.
+    - name: Commercial license
+      price_usd_month: null
+      summary: Commercial license via Artifex (exclusive commercial licensing agent); contact Artifex for information.
 platforms: []
 languages: []
 software_status:
@@ -123,6 +130,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: context draft applied to tech:pymupdf: pricing.tiers (source: https://pymupdf.readthedocs.io/en/latest/about.html).'
+    source_url: https://pymupdf.readthedocs.io/en/latest/about.html
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

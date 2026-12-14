@@ -29,6 +29,10 @@ pricing:
   summary: "Hosted usage/pricing tiers were not pinned in this record; verify current plans at adoption."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Agent Observability usage pricing: .50 per 10k spans/month; starting at 00 per month per 1.2 million spans annually, billed annually.'
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:galileo: license.spdx (source: https://www.galileo.ai).'
     source_url: https://www.galileo.ai
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:galileo: pricing.tiers (source: https://www.splunk.com/en_us/products/pricing.html#agent-observability).'
+    source_url: https://www.splunk.com/en_us/products/pricing.html#agent-observability
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

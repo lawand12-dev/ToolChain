@@ -43,6 +43,13 @@ pricing:
   status: verified
   evidence_ids:
     - ev-001
+  tiers:
+    - name: Unsloth (open-source framework)
+      price_usd_month: 0
+      summary: Open-source framework for running and training LLMs on your own local hardware.
+    - name: Unsloth Desktop
+      price_usd_month: 0
+      summary: Free, open-source app for Mac, Windows and Linux.
 platforms:
   - linux
   - windows
@@ -397,6 +404,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-032
+    claim: 'Staging draft evidence: context draft applied to tech:unsloth: pricing.tiers (source: https://unsloth.ai/docs).'
+    source_url: https://unsloth.ai/docs
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - Exact speedup and VRAM savings depend on model architecture, sequence length, and CUDA/PyTorch driver pairings.
 spec:

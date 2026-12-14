@@ -31,6 +31,16 @@ pricing:
   summary: "Hosted Highlight is a proprietary SaaS with free/usage plans; self-hosting the open-core stack is free apart from your infrastructure."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Developer
+      price_usd_month: 0
+      summary: Free every month, never billed; includes 5,000 session replays, 5,000 errors and 10M log lines/month.
+    - name: Foundation
+      price_usd_month: null
+      summary: 'Pay as you go past free limits: 0 per service connection and .33 per 1,000 client-side MAU/month billed yearly (2/0 monthly).'
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing, sized in your contract.
 platforms: ["browser", "cloud", "linux"]
 software_status:
   state: "active"
@@ -95,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:highlight: pricing.tiers (source: https://launchdarkly.com/pricing/).'
+    source_url: https://launchdarkly.com/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact hosted plan limits/prices and per-directory repo licence boundaries change over time; check official Highlight pricing/docs and repo LICENSE files."
 spec:

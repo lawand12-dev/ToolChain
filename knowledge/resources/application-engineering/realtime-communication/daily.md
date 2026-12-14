@@ -20,6 +20,10 @@ pricing:
   summary: "Hosted Daily pricing is usage based with free tiers; current rates and limits were not verified in this revision."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Usage-based per participant-minute: first 10,000 free/month, then /bin/bash.0040/min for 10,001-100,000 video+audio minutes, decreasing with volume to /bin/bash.0015 at 50,000,000+.'
 platforms: ["cloud", "browser", "ios", "android"]
 software_status:
   state: "active"
@@ -59,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:daily: license.spdx (source: https://www.daily.co).'
     source_url: https://www.daily.co
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:daily: pricing.tiers (source: https://www.daily.co/pricing/video-sdk/).'
+    source_url: https://www.daily.co/pricing/video-sdk/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

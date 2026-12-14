@@ -28,6 +28,16 @@ pricing:
   model: "freemium"
   summary: "Community Edition is Apache-2.0 free and open source; PRO/Enterprise editions add commercial features."
   status: "verified"
+  tiers:
+    - name: Lite
+      price_usd_month: 12
+      summary: 13/year; 2/month.
+    - name: Enterprise
+      price_usd_month: 26
+      summary: 55/year; 6/month; all features of Lite plus development and DBA tools.
+    - name: Ultimate
+      price_usd_month: null
+      summary: 10/year; all features of Enterprise plus Cloud Explorer and AWS/GCP/Azure support; no monthly subscription.
 platforms: ["linux", "macos", "windows"]
 languages: ["Java"]
 software_status:
@@ -100,6 +110,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:dbeaver: pricing.tiers (source: https://dbeaver.com/edition/).'
+    source_url: https://dbeaver.com/edition/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Community versus PRO driver and feature boundaries change over time; verify current terms before standardising on PRO features."

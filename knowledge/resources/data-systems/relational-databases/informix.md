@@ -20,6 +20,25 @@ pricing:
   summary: "IBM Informix is proprietary commercial software under IBM program licence terms; edition pricing and licence metrics were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Informix Developer Edition
+      price_usd_month: 0
+      summary: No-cost database server for individual application development, testing and prototyping.
+    - name: Informix Innovator-C Edition
+      price_usd_month: 0
+      summary: Free database solution for development, testing, and small production use.
+    - name: Informix Express Edition
+      price_usd_month: null
+      summary: For third-party developers who want to embed a database within their applications.
+    - name: Informix Workgroup Edition
+      price_usd_month: null
+      summary: Targeted for midsize companies or departments looking for a turnkey server for production workloads.
+    - name: Informix Enterprise Edition
+      price_usd_month: null
+      summary: Includes all Informix features on all supported platforms except for Informix Warehouse Accelerator.
+    - name: Informix Advanced Enterprise Edition
+      price_usd_month: null
+      summary: Provides the complete suite of Informix features, including Informix Warehouse Accelerator.
 platforms: ["linux", "windows", "cloud"]
 languages: ["SQL"]
 software_status:

@@ -23,6 +23,10 @@ pricing:
   summary: "SDK use is free; Braintree charges per-transaction processing fees. Verify current interchange-plus rates on the official product page."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Standard merchants: 2.89% + 0.29 USD per card/third-party digital wallet transaction; additional 1% for non-USD or foreign-issued cards.'
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Official server SDK for the Braintree gateway (a PayPal service); hosted processing terms govern transactions."}
@@ -72,6 +76,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:braintree: pricing.tiers (source: https://www.paypal.com/us/enterprise/paypal-braintree-fees).'
+    source_url: https://www.paypal.com/us/enterprise/paypal-braintree-fees
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact SDK licence text in the repository was not pinned in this revision; hosted Braintree terms govern processing."
   - "Current per-transaction and gateway fee schedules were not pinned; verify on the official Braintree site."

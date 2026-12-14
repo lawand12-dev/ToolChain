@@ -24,6 +24,13 @@ pricing:
   model: "paid"
   summary: "Proprietary editor sold under a personal licence with an indefinite free evaluation; exact current terms were not verified for this record."
   status: "unknown"
+  tiers:
+    - name: Personal license
+      price_usd_month: null
+      summary: For individuals; 9 USD one-time purchase (Total on buy page) with 3 years of updates; one key covers all computers/OS.
+    - name: Business license
+      price_usd_month: null
+      summary: For businesses or organizations; no business-form total shown in fetched page excerpts.
 platforms: ["linux", "macos", "windows"]
 languages: ["C++", "Python"]
 software_status:
@@ -62,6 +69,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:sublime-text: license.spdx (source: https://www.sublimetext.com/download).'
     source_url: https://www.sublimetext.com/download
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:sublime-text: pricing.tiers (source: https://www.sublimehq.com/store/text).'
+    source_url: https://www.sublimehq.com/store/text
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

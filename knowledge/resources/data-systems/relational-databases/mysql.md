@@ -42,6 +42,10 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  tiers:
+    - name: MySQL Community Edition
+      price_usd_month: 0
+      summary: Freely downloadable version of MySQL, available under the GPL license.
 platforms:
 - linux
 - macos

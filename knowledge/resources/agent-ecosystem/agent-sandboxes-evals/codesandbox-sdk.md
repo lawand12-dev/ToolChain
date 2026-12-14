@@ -37,6 +37,16 @@ pricing:
   model: "usage_based"
   summary: "MIT SDK in record programs CodeSandbox sandboxes; underlying cloud sandboxes are billed via CodeSandbox paid workspace/VM unit pricing on official pricing page (SDK code vs sandbox usage ambiguity)."
   status: verified
+  tiers:
+    - name: Build
+      price_usd_month: 0
+      summary: Free to learn and experiment; $0.
+    - name: Scale
+      price_usd_month: 170
+      summary: From $170 per month per workspace, pay as you go with a monthly subscription; VM credits priced at $0.15 per hour.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom deployment; contact sales for pricing.
 platforms:
 - cloud
 languages:

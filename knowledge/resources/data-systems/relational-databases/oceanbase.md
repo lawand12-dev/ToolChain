@@ -28,6 +28,13 @@ pricing:
   summary: "OceanBase community edition is Apache-2.0 open source; commercial cloud and enterprise offerings are billed by their providers."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: OceanBase Database Community Edition
+      price_usd_month: 0
+      summary: Open-source database management system; GUI/O&M/migration tools downloadable for free.
+    - name: OceanBase Database Enterprise Edition
+      price_usd_month: null
+      summary: Enterprise-level distributed database; commercial expert team support, no USD price stated.
 platforms: ["linux", "cloud"]
 languages: ["SQL", "MySQL dialect"]
 software_status:
@@ -67,6 +74,12 @@ evidence:
   - {id: ev-001, claim: "OceanBase GitHub repository publishes the distributed database under the Apache License 2.0.", source_url: "https://github.com/oceanbase/oceanbase", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official OceanBase documentation covers deployment, tenants, SQL compatibility, and distributed transactions.", source_url: "https://docs.oceanbase.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms oceanbase/oceanbase latest stable version 4.6.0_CE_BP1 (accessed 2026-12-12).","source_url":"https://github.com/oceanbase/oceanbase/releases/tag/v4.6.0_CE_BP1","source_tier":"tier2_registry_advisory","version_scope":"4.6.0_CE_BP1","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:oceanbase: pricing.tiers (source: https://docs.oceanbase.com/oceanbase-database/V4.3.1-differences-between-enterprise-edition-and-community-edition).'
+    source_url: https://docs.oceanbase.com/oceanbase-database/V4.3.1-differences-between-enterprise-edition-and-community-edition
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "OceanBase cloud pricing, supported platform matrix, and edition differences were not verified in this record."

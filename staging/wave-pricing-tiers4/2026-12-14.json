@@ -1,0 +1,785 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:amazon-ec2",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/ec2/pricing/",
+      "context_request_id": "b06eb693-91d3-4858-88b8-c4b0d8c35801",
+      "evidence_note": "Official EC2 pricing page fetched this session: \"On-Demand Instances offer pay-as-you-go compute capacity by the hour or second.\" and \"Try Amazon EC2 at no cost with AWS Free Tier\"; no fixed monthly prices, so monthly prices are null except Free $0.",
+      "tiers_draft": [
+        {
+          "name": "On-Demand Instances",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go compute capacity by the hour or second; no upfront payment or long-term commitment."
+        },
+        {
+          "name": "Savings Plan",
+          "price_usd_month": null,
+          "summary": "Savings Plans can reduce your bill by up to 72% compared to On-Demand prices in exchange for a usage commitment."
+        },
+        {
+          "name": "Spot Instances",
+          "price_usd_month": null,
+          "summary": "Uses spare Amazon EC2 capacity; available at a discount of up to 90% compared to On-Demand prices."
+        },
+        {
+          "name": "AWS Free Tier",
+          "price_usd_month": 0,
+          "summary": "Try Amazon EC2 at no cost with AWS Free Tier."
+        }
+      ],
+      "review_note": "Official EC2 pricing page fetched this session: \"On-Demand Instances offer pay-as-you-go compute capacity by the hour or second.\" and \"Try Amazon EC2 at no cost with AWS Free Tier\"; no fixed monthly prices, so monthly prices are null except Free $0."
+    },
+    {
+      "record_id": "tech:arangodb",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://arango.ai/pricing/",
+      "context_request_id": "ff310cf7-8a0d-4cdd-9309-a4f6805f4729",
+      "evidence_note": "arangodb.com/pricing redirects to official arango.ai/pricing fetched this session: \"Community Edition: open source, free for evaluation and non-commercial use\" and \"Enterprise Edition: advanced features, governance, SLAs, lifecycle support\"; paid products show Request Pricing, so price is null.",
+      "tiers_draft": [
+        {
+          "name": "Community Edition",
+          "price_usd_month": 0,
+          "summary": "Open source; free for evaluation and non-commercial use."
+        },
+        {
+          "name": "Enterprise Edition",
+          "price_usd_month": null,
+          "summary": "Advanced features, governance, SLAs, lifecycle support; pricing on request (Request Pricing)."
+        }
+      ],
+      "review_note": "arangodb.com/pricing redirects to official arango.ai/pricing fetched this session: \"Community Edition: open source, free for evaluation and non-commercial use\" and \"Enterprise Edition: advanced features, governance, SLAs, lifecycle support\"; paid products show Request Pricing, so price is null."
+    },
+    {
+      "record_id": "tech:codesandbox-sdk",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://codesandbox.io/pricing",
+      "context_request_id": "45c2bb1b-06b7-49e5-aae0-3b4f9487fdb7",
+      "evidence_note": "Official CodeSandbox pricing page fetched this session: Build \"$0\" (\"For learning and experimenting\"), Scale \"From $170 per month per workspace\", Enterprise \"Custom\" with Contact Sales; on-demand VM credits \"$0.15 per hour\" noted in summary.",
+      "tiers_draft": [
+        {
+          "name": "Build",
+          "price_usd_month": 0,
+          "summary": "Free to learn and experiment; $0."
+        },
+        {
+          "name": "Scale",
+          "price_usd_month": 170,
+          "summary": "From $170 per month per workspace, pay as you go with a monthly subscription; VM credits priced at $0.15 per hour."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom deployment; contact sales for pricing."
+        }
+      ],
+      "review_note": "Official CodeSandbox pricing page fetched this session: Build \"$0\" (\"For learning and experimenting\"), Scale \"From $170 per month per workspace\", Enterprise \"Custom\" with Contact Sales; on-demand VM credits \"$0.15 per hour\" noted in summary."
+    },
+    {
+      "record_id": "tech:hashicorp-vault",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.hashicorp.com/en/pricing?tab=vault",
+      "context_request_id": "cf0a199c-03e5-4609-9646-0ae1251fb27e",
+      "evidence_note": "Official HashiCorp pricing page (Vault tab) fetched this session: \"Pay-as-You-Go (PAYG) On-demand, usage-based billing with no long-term commitment and a $500 credit to get you started.\", \"Flex Single and multi-year plans available with preferred pricing for maximum ROI\", \"Enterprise Self Managed Fully customizable plans for maximum control\"; no USD monthly plan prices stated, so prices are null.",
+      "tiers_draft": [
+        {
+          "name": "Pay-as-You-Go (PAYG)",
+          "price_usd_month": null,
+          "summary": "On-demand, usage-based billing with no long-term commitment and a $500 credit to get you started."
+        },
+        {
+          "name": "Flex",
+          "price_usd_month": null,
+          "summary": "Single and multi-year plans available with preferred pricing for maximum ROI."
+        },
+        {
+          "name": "Enterprise Self Managed",
+          "price_usd_month": null,
+          "summary": "Fully customizable plans for maximum control."
+        }
+      ],
+      "review_note": "Official HashiCorp pricing page (Vault tab) fetched this session: \"Pay-as-You-Go (PAYG) On-demand, usage-based billing with no long-term commitment and a $500 credit to get you started.\", \"Flex Single and multi-year plans available with preferred pricing for maximum ROI\", \"Enterprise Self Managed Fully customizable plans for maximum control\"; no USD monthly plan prices stated, so prices are null."
+    },
+    {
+      "record_id": "tech:informix",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://www.ibm.com/products/informix",
+      "context_request_id": "81a42179-535d-44cd-b93e-699ecce500c3",
+      "evidence_note": "Official IBM Informix page fetched this session: \"A no-cost IBM Informix database server for individual application development, testing and prototyping.\" (Developer Edition), \"A free database solution for development, testing, and small production use.\" (Innovator-C Edition), plus named Express/Workgroup/Enterprise/Advanced Enterprise editions with no monthly prices stated, so their prices are null.",
+      "tiers_draft": [
+        {
+          "name": "Informix Developer Edition",
+          "price_usd_month": 0,
+          "summary": "No-cost database server for individual application development, testing and prototyping."
+        },
+        {
+          "name": "Informix Innovator-C Edition",
+          "price_usd_month": 0,
+          "summary": "Free database solution for development, testing, and small production use."
+        },
+        {
+          "name": "Informix Express Edition",
+          "price_usd_month": null,
+          "summary": "For third-party developers who want to embed a database within their applications."
+        },
+        {
+          "name": "Informix Workgroup Edition",
+          "price_usd_month": null,
+          "summary": "Targeted for midsize companies or departments looking for a turnkey server for production workloads."
+        },
+        {
+          "name": "Informix Enterprise Edition",
+          "price_usd_month": null,
+          "summary": "Includes all Informix features on all supported platforms except for Informix Warehouse Accelerator."
+        },
+        {
+          "name": "Informix Advanced Enterprise Edition",
+          "price_usd_month": null,
+          "summary": "Provides the complete suite of Informix features, including Informix Warehouse Accelerator."
+        }
+      ],
+      "review_note": "Official IBM Informix page fetched this session: \"A no-cost IBM Informix database server for individual application development, testing and prototyping.\" (Developer Edition), \"A free database solution for development, testing, and small production use.\" (Innovator-C Edition), plus named Express/Workgroup/Enterprise/Advanced Enterprise editions with no monthly prices stated, so their prices are null."
+    },
+    {
+      "record_id": "tech:mysql",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.mysql.com/products/community/",
+      "context_request_id": "b3ec0432-5238-4bcf-9cb6-9b53ed446b19",
+      "evidence_note": "Official MySQL Community page fetched this session: \"MySQL Community Edition is the freely downloadable version of the world's most popular open source database. It is available under the GPL license\"; only the free Community tier is confirmed on this page.",
+      "tiers_draft": [
+        {
+          "name": "MySQL Community Edition",
+          "price_usd_month": 0,
+          "summary": "Freely downloadable version of MySQL, available under the GPL license."
+        }
+      ],
+      "review_note": "Official MySQL Community page fetched this session: \"MySQL Community Edition is the freely downloadable version of the world's most popular open source database. It is available under the GPL license\"; only the free Community tier is confirmed on this page."
+    },
+    {
+      "record_id": "tech:oci",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.oracle.com/cloud/pricing/",
+      "context_request_id": "6e6f38e9-3087-4527-a37f-5a5a383e6435",
+      "evidence_note": "Official OCI pricing page fetched this session lists usage examples: \"Virtual machine instance (AMD, 4 vCPUs, 16 GB RAM, monthly) $54\" and \"Block storage (1x1 TB, 15K IOPS, 125 MB/sec, monthly) $43\"; services are usage-based, so single Usage tier with monthly price null.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Usage-based OCI services; page examples include VM instance (AMD, 4 vCPUs, 16 GB RAM, monthly) $54 and Block storage (1 TB, monthly) $43."
+        }
+      ],
+      "review_note": "Official OCI pricing page fetched this session lists usage examples: \"Virtual machine instance (AMD, 4 vCPUs, 16 GB RAM, monthly) $54\" and \"Block storage (1x1 TB, 15K IOPS, 125 MB/sec, monthly) $43\"; services are usage-based, so single Usage tier with monthly price null."
+    },
+    {
+      "record_id": "tech:terminusdb",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://terminusdb.com/pricing/",
+      "context_request_id": "5abbd85c-84fb-4ae5-83a4-c906da5d1bfd",
+      "evidence_note": "Official TerminusDB pricing page fetched this session: \"Enterprise pricing depends on deployment shape, operational risk, support expectations and the work required.\" and open-source self-hosting is free (\"Is self-hosting free?\"), so Enterprise price is null.",
+      "tiers_draft": [
+        {
+          "name": "Open source self-host",
+          "price_usd_month": 0,
+          "summary": "Free open-source self-hosting under its open-source license."
+        },
+        {
+          "name": "Enterprise self-managed",
+          "price_usd_month": null,
+          "summary": "Enterprise pricing depends on deployment shape, operational risk, support expectations and the work required."
+        }
+      ],
+      "review_note": "Official TerminusDB pricing page fetched this session: \"Enterprise pricing depends on deployment shape, operational risk, support expectations and the work required.\" and open-source self-hosting is free (\"Is self-hosting free?\"), so Enterprise price is null."
+    },
+    {
+      "record_id": "tech:traefik",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://traefik.io/pricing",
+      "context_request_id": "31bc593c-fb09-48dd-8397-a7e0f2b6e185",
+      "evidence_note": "Official Traefik pricing page fetched this session: Traefik Proxy listed as \"Open Source\"; Traefik Hub API Gateway and API Management show \"GET PRICING\" with no USD monthly prices, so their prices are null.",
+      "tiers_draft": [
+        {
+          "name": "Traefik Proxy",
+          "price_usd_month": 0,
+          "summary": "Open Source ingress controller, reverse proxy and load balancer."
+        },
+        {
+          "name": "Traefik Hub API Gateway",
+          "price_usd_month": null,
+          "summary": "Pricing on request (GET PRICING)."
+        },
+        {
+          "name": "Traefik Hub API Management",
+          "price_usd_month": null,
+          "summary": "Includes all Traefik Proxy & API Gateway capabilities; pricing on request (GET PRICING)."
+        }
+      ],
+      "review_note": "Official Traefik pricing page fetched this session: Traefik Proxy listed as \"Open Source\"; Traefik Hub API Gateway and API Management show \"GET PRICING\" with no USD monthly prices, so their prices are null."
+    },
+    {
+      "record_id": "tech:sendgrid",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.twilio.com/en-us/products/email-api/pricing",
+      "context_request_id": "8becc0c1-68a0-446d-a1c4-7a16ca3f8f7b",
+      "evidence_note": "Channel-2 answer verified by re-scrape this session of official Twilio SendGrid Email API pricing: \"Free Trial /bin/bash/mo for 60 days\", \"Essentials starting at 9.95/mo\", \"Pro starting at 9.95/mo\", \"Premier custom pricing\"; \"Free trial lets you send 100 emails/day for 60 days\".",
+      "tiers_draft": [
+        {
+          "name": "Free Trial",
+          "price_usd_month": 0,
+          "summary": "/bin/bash/mo for 60 days; lets you send 100 emails/day for 60 days."
+        },
+        {
+          "name": "Essentials",
+          "price_usd_month": 19.95,
+          "summary": "Starting at 9.95/mo; exact pricing depends on email send volume and features."
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 89.95,
+          "summary": "Starting at 9.95/mo; includes dedicated IPs, with option to purchase more."
+        },
+        {
+          "name": "Premier",
+          "price_usd_month": null,
+          "summary": "Custom pricing; includes dedicated IPs, with option to purchase more."
+        }
+      ],
+      "review_note": "Channel-2 answer verified by re-scrape this session of official Twilio SendGrid Email API pricing: \"Free Trial /bin/bash/mo for 60 days\", \"Essentials starting at 9.95/mo\", \"Pro starting at 9.95/mo\", \"Premier custom pricing\"; \"Free trial lets you send 100 emails/day for 60 days\"."
+    },
+    {
+      "record_id": "tech:groq",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://console.groq.com/docs/models",
+      "context_request_id": "24ae4815-aad6-4bcf-945b-ac9c226dda97",
+      "evidence_note": "Channel-2 answer verified by re-scrape this session of official Groq models page (PRICE PER 1M TOKENS): \"GPT OSS 120B ... /bin/bash.33 input/bin/bash.71 output\" and \"GPT OSS 20B ... /bin/bash.17 input/bin/bash.36 output\"; usage-only, single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Per-1M-token usage pricing varies by model; e.g. GPT OSS 120B /bin/bash.33 input / /bin/bash.71 output, GPT OSS 20B /bin/bash.17 input / /bin/bash.36 output."
+        }
+      ],
+      "review_note": "Channel-2 answer verified by re-scrape this session of official Groq models page (PRICE PER 1M TOKENS): \"GPT OSS 120B ... /bin/bash.33 input/bin/bash.71 output\" and \"GPT OSS 20B ... /bin/bash.17 input/bin/bash.36 output\"; usage-only, single Usage tier."
+    },
+    {
+      "record_id": "tech:daily",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.daily.co/pricing/video-sdk/",
+      "context_request_id": "05f59866-81fc-4844-b17c-5bb38cb864da",
+      "evidence_note": "Channel-2 answer verified by re-scrape this session of official Daily Video SDK pricing: \"10,000 free minutes every month\" and rate table \"First 10,000 free | Free\", \"10,001 - 100,000 | /bin/bash.0040\" (video and audio calls, per participant-minute); usage-only, single Usage tier. Pipecat Cloud pricing not in verified scrape, omitted.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Usage-based per participant-minute: first 10,000 free/month, then /bin/bash.0040/min for 10,001-100,000 video+audio minutes, decreasing with volume to /bin/bash.0015 at 50,000,000+."
+        }
+      ],
+      "review_note": "Channel-2 answer verified by re-scrape this session of official Daily Video SDK pricing: \"10,000 free minutes every month\" and rate table \"First 10,000 free | Free\", \"10,001 - 100,000 | /bin/bash.0040\" (video and audio calls, per participant-minute); usage-only, single Usage tier. Pipecat Cloud pricing not in verified scrape, omitted."
+    },
+    {
+      "record_id": "tech:braintree",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.paypal.com/us/enterprise/paypal-braintree-fees",
+      "context_request_id": "e26ba11d-7420-434e-8f97-40e4ee8ad9f6",
+      "evidence_note": "Channel-2 answer verified by re-scrape this session (braintreepayments.com/pricing redirects to official PayPal Braintree Fees): \"Cards and third-party digital wallet transactions | For standard merchants | 2.89% + 0.29 USD\"; usage-only, single Usage tier. Note the answers source bb-fee-table did not contain the Braintree row on re-scrape, so this verified redirect source is used instead.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Standard merchants: 2.89% + 0.29 USD per card/third-party digital wallet transaction; additional 1% for non-USD or foreign-issued cards."
+        }
+      ],
+      "review_note": "Channel-2 answer verified by re-scrape this session (braintreepayments.com/pricing redirects to official PayPal Braintree Fees): \"Cards and third-party digital wallet transactions | For standard merchants | 2.89% + 0.29 USD\"; usage-only, single Usage tier. Note the answers source bb-fee-table did not contain the Braintree row on re-scrape, so this verified redirect source is used instead."
+    },
+    {
+      "record_id": "tech:dbeaver",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://dbeaver.com/edition/",
+      "context_request_id": "01e87679-b242-47a4-baf7-9ab236dcc5dc",
+      "evidence_note": "Channel-2 answer verified by re-scrape this session of official DBeaver editions page: \"Lite — $ 113 / year 2 / month\", \"Enterprise — $ 255 / year 6 / month\", \"Ultimate — $ 510 / year\" (Ultimate: \"No monthly subscription\"). Community tier line from the answer was not confirmed verbatim in re-scrape highlights, so it is omitted.",
+      "tiers_draft": [
+        {
+          "name": "Lite",
+          "price_usd_month": 12,
+          "summary": "13/year; 2/month."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": 26,
+          "summary": "55/year; 6/month; all features of Lite plus development and DBA tools."
+        },
+        {
+          "name": "Ultimate",
+          "price_usd_month": null,
+          "summary": "10/year; all features of Enterprise plus Cloud Explorer and AWS/GCP/Azure support; no monthly subscription."
+        }
+      ],
+      "review_note": "Channel-2 answer verified by re-scrape this session of official DBeaver editions page: \"Lite — $ 113 / year 2 / month\", \"Enterprise — $ 255 / year 6 / month\", \"Ultimate — $ 510 / year\" (Ultimate: \"No monthly subscription\"). Community tier line from the answer was not confirmed verbatim in re-scrape highlights, so it is omitted."
+    },
+    {
+      "record_id": "tech:cirrusci",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://raw.githubusercontent.com/cirruslabs/cirrus-ci-docs/master/docs/pricing.md",
+      "context_request_id": "88e8e3b8-3a54-4cfe-840d-74b5c3326a43",
+      "evidence_note": "Channel-1 scrape of cirrus-ci.org/pricing failed (WEBSITE_ACCESS_ERROR); channel-2 answer verified by re-scrape this session of official Cirrus Labs docs pricing.md: \"Cirrus CI is free for Open Source projects\", \"a very affordable 0 a month plan\" for private personal repositories, \"pay 0/seat/month\" for your own infrastructure.",
+      "tiers_draft": [
+        {
+          "name": "Free (Open Source)",
+          "price_usd_month": 0,
+          "summary": "Free for Open Source projects, with some limitations."
+        },
+        {
+          "name": "Personal Private",
+          "price_usd_month": 10,
+          "summary": "0 a month plan for private personal repositories with access to Cirrus Cloud Clusters."
+        },
+        {
+          "name": "Own infrastructure (per seat)",
+          "price_usd_month": 10,
+          "summary": "Pay 0/seat/month to configure access to your own infrastructure for private repositories."
+        }
+      ],
+      "review_note": "Channel-1 scrape of cirrus-ci.org/pricing failed (WEBSITE_ACCESS_ERROR); channel-2 answer verified by re-scrape this session of official Cirrus Labs docs pricing.md: \"Cirrus CI is free for Open Source projects\", \"a very affordable 0 a month plan\" for private personal repositories, \"pay 0/seat/month\" for your own infrastructure."
+    },
+    {
+      "record_id": "tech:cloudant",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-pricing&locale=en",
+      "context_request_id": "ef4b47fa-de57-42d0-8167-bf6d5be5df88",
+      "evidence_note": "Channel-2 answer verified by re-scrape this session of official IBM Cloudant pricing FAQ: \"pricing is based on the provisioned throughput capacity that you set for your instance, and the amount of data storage you use\" and \"Any storage over the 20 GB limit costs /bin/bash.0014 per GB per hour, which is approximately  per GB per month\"; usage-only, single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Based on provisioned throughput capacity and storage, pro-rated hourly; first 20 GB storage free with Standard plan, overage /bin/bash.0014 per GB per hour (approx. /GB/month)."
+        }
+      ],
+      "review_note": "Channel-2 answer verified by re-scrape this session of official IBM Cloudant pricing FAQ: \"pricing is based on the provisioned throughput capacity that you set for your instance, and the amount of data storage you use\" and \"Any storage over the 20 GB limit costs /bin/bash.0014 per GB per hour, which is approximately  per GB per month\"; usage-only, single Usage tier."
+    },
+    {
+      "record_id": "tech:sublime-text",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://www.sublimehq.com/store/text",
+      "context_request_id": "7e8491f8-27a0-41d0-95ac-2e559f715440",
+      "evidence_note": "Official Sublime Text buy page fetched this session: \"Sublime Text may be downloaded and evaluated for free, however a license must be purchased for continued use.\", \"Personal licenses are a once off purchase, and come with 3 years of updates.\", \"Total: 9 USD\"; named Personal/Business license forms on same page. One-time price, so monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Personal license",
+          "price_usd_month": null,
+          "summary": "For individuals; 9 USD one-time purchase (Total on buy page) with 3 years of updates; one key covers all computers/OS."
+        },
+        {
+          "name": "Business license",
+          "price_usd_month": null,
+          "summary": "For businesses or organizations; no business-form total shown in fetched page excerpts."
+        }
+      ],
+      "review_note": "Official Sublime Text buy page fetched this session: \"Sublime Text may be downloaded and evaluated for free, however a license must be purchased for continued use.\", \"Personal licenses are a once off purchase, and come with 3 years of updates.\", \"Total: 9 USD\"; named Personal/Business license forms on same page. One-time price, so monthly prices null."
+    },
+    {
+      "record_id": "tech:galileo",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.splunk.com/en_us/products/pricing.html#agent-observability",
+      "context_request_id": "a80c601c-ccd8-449c-9d0f-a1a91ce3811d",
+      "evidence_note": "galileo.ai/pricing redirects to official Splunk Agent Observability pricing fetched this session: \"Agent Observability .50 /10k spans/month\" and \"Starting at just 00 per month per 1.2 million spans annually, billed annually\"; usage-only, single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Agent Observability usage pricing: .50 per 10k spans/month; starting at 00 per month per 1.2 million spans annually, billed annually."
+        }
+      ],
+      "review_note": "galileo.ai/pricing redirects to official Splunk Agent Observability pricing fetched this session: \"Agent Observability .50 /10k spans/month\" and \"Starting at just 00 per month per 1.2 million spans annually, billed annually\"; usage-only, single Usage tier."
+    },
+    {
+      "record_id": "tech:highcharts",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://shop.highcharts.com/",
+      "context_request_id": "54d2a62c-e6f2-48ca-9f62-38aee3bf7863",
+      "evidence_note": "Channel-3 search found official Highcharts shop; scrape this session extracted license matrix lines such as \"Highcharts Internal Use Licence, annual — Core\" — \"185.00\" and \"Highcharts Internal Use Licence, perpetual — Core\" — \"425.00\", \"Highcharts SaaS / External Use Licence, annual — Core\" — \"366.00\"; FAQ: \"Our annual plans are available for the Internal and SaaS licenses.\" Representative Core-only tiers drafted; full matrix varies by module combination, so other module combos are not enumerated.",
+      "tiers_draft": [
+        {
+          "name": "Internal Use Licence, annual — Core",
+          "price_usd_month": null,
+          "summary": "Annual license; 85.00 per developer seat (Core only; other module combinations cost more)."
+        },
+        {
+          "name": "Internal Use Licence, perpetual — Core",
+          "price_usd_month": null,
+          "summary": "Perpetual license; 25.00 per developer seat (Core only)."
+        },
+        {
+          "name": "SaaS / External Use Licence, annual — Core",
+          "price_usd_month": null,
+          "summary": "Annual SaaS/external license; 66.00 per developer seat (Core only)."
+        },
+        {
+          "name": "SaaS / External Use Licence, perpetual — Core",
+          "price_usd_month": null,
+          "summary": "Perpetual SaaS/external license; 39.00 per developer seat (Core only)."
+        }
+      ],
+      "review_note": "Channel-3 search found official Highcharts shop; scrape this session extracted license matrix lines such as \"Highcharts Internal Use Licence, annual — Core\" — \"185.00\" and \"Highcharts Internal Use Licence, perpetual — Core\" — \"425.00\", \"Highcharts SaaS / External Use Licence, annual — Core\" — \"366.00\"; FAQ: \"Our annual plans are available for the Internal and SaaS licenses.\" Representative Core-only tiers drafted; full matrix varies by module combination, so other module combos are not enumerated."
+    },
+    {
+      "record_id": "tech:ovh",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://us.ovhcloud.com/public-cloud/prices/",
+      "context_request_id": "195db337-5015-4f38-89df-692a02419511",
+      "evidence_note": "Channel-3 search found official OVHcloud US Public Cloud prices; scrape this session: \"All Public Cloud services are billed based on usage: you only pay for the resources you consume, for the time you actually use them.\" Example rows: b2-7 \"/bin/bash.0879 | 1.19\" per hour/month and Block Storage Classic \"/bin/bash.000066 | ~/bin/bash.04818\" per GB/hour/month; monthly figures are usage estimates (730h), so single Usage tier with price null.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Billed based on usage (hourly); e.g. General Purpose b2-7 /bin/bash.0879/hour (~1.19/month at 730h) and Block Storage Classic /bin/bash.000066/GB/hour (~/bin/bash.04818/GB/month)."
+        }
+      ],
+      "review_note": "Channel-3 search found official OVHcloud US Public Cloud prices; scrape this session: \"All Public Cloud services are billed based on usage: you only pay for the resources you consume, for the time you actually use them.\" Example rows: b2-7 \"/bin/bash.0879 | 1.19\" per hour/month and Block Storage Classic \"/bin/bash.000066 | ~/bin/bash.04818\" per GB/hour/month; monthly figures are usage estimates (730h), so single Usage tier with price null."
+    },
+    {
+      "record_id": "tech:soapui",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://smartbear.com/product/ready-api/pricing/",
+      "context_request_id": "420faf81-0135-422f-8c00-b3927ab721b9",
+      "evidence_note": "soapui.org/pricing scrape returned HTTP 404; channel-3 search found official SmartBear ReadyAPI pricing (commercial successor to SoapUI Pro), scraped this session: \"ReadyAPI Test Essentials STARTING AT ,985 / license (billed annually)\" and \"ReadyAPI Test Advanced STARTING AT Custom Pricing / license\"; monthlies null (annual/per-license).",
+      "tiers_draft": [
+        {
+          "name": "ReadyAPI Test Essentials",
+          "price_usd_month": null,
+          "summary": "Starting at ,985 per license, billed annually."
+        },
+        {
+          "name": "ReadyAPI Test Advanced",
+          "price_usd_month": null,
+          "summary": "Custom pricing per license."
+        }
+      ],
+      "review_note": "soapui.org/pricing scrape returned HTTP 404; channel-3 search found official SmartBear ReadyAPI pricing (commercial successor to SoapUI Pro), scraped this session: \"ReadyAPI Test Essentials STARTING AT ,985 / license (billed annually)\" and \"ReadyAPI Test Advanced STARTING AT Custom Pricing / license\"; monthlies null (annual/per-license)."
+    },
+    {
+      "record_id": "tech:starrocks",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.starrocks.io/",
+      "context_request_id": "e4055c73-4029-443e-bcc2-c573b4346733",
+      "evidence_note": "Official StarRocks homepage fetched this session (starrocks.io/pricing returned HTTP 404): \"Open Source High-Performance Data Warehouse\" and \"Get Started for Free!\"; only the free open-source tier is confirmed on fetched pages, so a single /bin/bash tier is drafted.",
+      "tiers_draft": [
+        {
+          "name": "Open Source",
+          "price_usd_month": 0,
+          "summary": "Open Source high-performance data warehouse; Get Started for Free."
+        }
+      ],
+      "review_note": "Official StarRocks homepage fetched this session (starrocks.io/pricing returned HTTP 404): \"Open Source High-Performance Data Warehouse\" and \"Get Started for Free!\"; only the free open-source tier is confirmed on fetched pages, so a single /bin/bash tier is drafted."
+    },
+    {
+      "record_id": "tech:s3-vectors",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/s3/pricing/",
+      "context_request_id": "862dd9f9-94c2-4d8b-ad1a-7feb421f3b37",
+      "evidence_note": "Official S3 pricing page fetched this session: \"Queries are charged based on a per-query request fee (.50/MM queries), a data processed charge (/bin/bash.004/TB for the first 100K vectors, /bin/bash.002/TB for 100K–10M vectors, /bin/bash.0004/TB for 10M+ vectors), and a data returned charge (/bin/bash.01/GB)\" and \"Total monthly storage cost = 59 GB * /bin/bash.06/GB per month\"; usage-only, single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Usage-based: storage /bin/bash.06/GB/month, PUT /bin/bash.20/GB, queries .50/MM plus /bin/bash.004-/bin/bash.0004/TB processed by vector tier and /bin/bash.01/GB returned."
+        }
+      ],
+      "review_note": "Official S3 pricing page fetched this session: \"Queries are charged based on a per-query request fee (.50/MM queries), a data processed charge (/bin/bash.004/TB for the first 100K vectors, /bin/bash.002/TB for 100K–10M vectors, /bin/bash.0004/TB for 10M+ vectors), and a data returned charge (/bin/bash.01/GB)\" and \"Total monthly storage cost = 59 GB * /bin/bash.06/GB per month\"; usage-only, single Usage tier."
+    },
+    {
+      "record_id": "tech:sinch",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://sinch.com/pricing/sms/",
+      "context_request_id": "2a97de0f-31b7-4500-a72e-0686a362312c",
+      "evidence_note": "Official Sinch SMS pricing page fetched this session (found via channel-3 search): pay-as-you-go per-message rates extracted as \"Send /bin/bash.0078 Per outbound message. Carrier fees apply.\" for 10DLC; usage-only, single Usage tier. Other messaging products (voice/RCS) rates not in this verified scrape.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go per SMS message; e.g. 10DLC /bin/bash.0078 per outbound message (carrier fees apply), SMS-enabled number .00/month."
+        }
+      ],
+      "review_note": "Official Sinch SMS pricing page fetched this session (found via channel-3 search): pay-as-you-go per-message rates extracted as \"Send /bin/bash.0078 Per outbound message. Carrier fees apply.\" for 10DLC; usage-only, single Usage tier. Other messaging products (voice/RCS) rates not in this verified scrape."
+    },
+    {
+      "record_id": "tech:paypal",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.paypal.com/us/business/paypal-business-fees",
+      "context_request_id": "68392a9c-0678-4c87-9ea2-d0123e3626c9",
+      "evidence_note": "Official PayPal Merchant Fees page fetched this session: \"All Other Commercial Transactions | 3.49% + [fixed fee]\" with fixed-fee table \"US dollar | 0.49 USD\"; usage-only, single Usage tier with the All Other Commercial Transactions standard rate.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Standard All Other Commercial Transactions rate: 3.49% + 0.49 USD fixed fee per transaction."
+        }
+      ],
+      "review_note": "Official PayPal Merchant Fees page fetched this session: \"All Other Commercial Transactions | 3.49% + [fixed fee]\" with fixed-fee table \"US dollar | 0.49 USD\"; usage-only, single Usage tier with the All Other Commercial Transactions standard rate."
+    },
+    {
+      "record_id": "tech:berkeley-db",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://docs.oracle.com/database/bdb181/html/installation/license_change.html",
+      "context_request_id": "fc18c8e9-35fb-48fc-b21c-7b2b6082abb1",
+      "evidence_note": "Channel-2 answer verified by re-scrape this session of official Oracle Berkeley DB 18.1 license page: \"Packages downloaded from the Oracle Technology Network (OTN) are licensed under the GNU AFFERO GENERAL PUBLIC LICENSE (AGPL), version 3\" and \"Packages downloaded from the Oracle Software Data Cloud (OSDC) are licensed under the Oracle Master Agreement (OMA)\"; no monthly prices stated.",
+      "tiers_draft": [
+        {
+          "name": "AGPL v3 (OTN packages)",
+          "price_usd_month": 0,
+          "summary": "Licensed under GNU AGPL version 3; approved by the Open Source Initiative."
+        },
+        {
+          "name": "Oracle Master Agreement (OSDC packages)",
+          "price_usd_month": null,
+          "summary": "Licensed under the Oracle Master Agreement; commercial terms, no monthly price stated."
+        }
+      ],
+      "review_note": "Channel-2 answer verified by re-scrape this session of official Oracle Berkeley DB 18.1 license page: \"Packages downloaded from the Oracle Technology Network (OTN) are licensed under the GNU AFFERO GENERAL PUBLIC LICENSE (AGPL), version 3\" and \"Packages downloaded from the Oracle Software Data Cloud (OSDC) are licensed under the Oracle Master Agreement (OMA)\"; no monthly prices stated."
+    },
+    {
+      "record_id": "tech:oceanbase",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://docs.oceanbase.com/oceanbase-database/V4.3.1-differences-between-enterprise-edition-and-community-edition",
+      "context_request_id": "9c77882a-4bd9-4b94-82b1-06324e2e6bb7",
+      "evidence_note": "Channel-3 search found official OceanBase docs (oceanbase.com/pricing scrape showed a not-exists page in Chinese); scrape this session: \"OceanBase Database is available in two forms: OceanBase Database Enterprise Edition and OceanBase Database Community Edition\", Community Edition \"is an open-source database management system\" and tools \"You can download these tools for free\"; Enterprise service acquisition is \"Commercial expert team\". No USD prices stated, so Enterprise price is null.",
+      "tiers_draft": [
+        {
+          "name": "OceanBase Database Community Edition",
+          "price_usd_month": 0,
+          "summary": "Open-source database management system; GUI/O&M/migration tools downloadable for free."
+        },
+        {
+          "name": "OceanBase Database Enterprise Edition",
+          "price_usd_month": null,
+          "summary": "Enterprise-level distributed database; commercial expert team support, no USD price stated."
+        }
+      ],
+      "review_note": "Channel-3 search found official OceanBase docs (oceanbase.com/pricing scrape showed a not-exists page in Chinese); scrape this session: \"OceanBase Database is available in two forms: OceanBase Database Enterprise Edition and OceanBase Database Community Edition\", Community Edition \"is an open-source database management system\" and tools \"You can download these tools for free\"; Enterprise service acquisition is \"Commercial expert team\". No USD prices stated, so Enterprise price is null."
+    },
+    {
+      "record_id": "tech:oracle",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://www.oracle.com/database/base-database-service/pricing/",
+      "context_request_id": "448f578f-f25c-41ee-93b3-d768cb72531e",
+      "evidence_note": "Official Oracle Base Database Service pricing page fetched this session lists Oracle Database editions (x86 ECPU metric): \"Oracle Base Database Service - Standard - x86 - ECPU | /bin/bash.0538 | ECPU per hour\", Enterprise \"/bin/bash.1075\", High Performance \"/bin/bash.2218\", BYOL \"/bin/bash.0484\"; per-hour unit pricing, so monthly prices are null.",
+      "tiers_draft": [
+        {
+          "name": "Base Database Service - Standard (x86 ECPU)",
+          "price_usd_month": null,
+          "summary": "/bin/bash.0538 per ECPU per hour."
+        },
+        {
+          "name": "Base Database Service - Enterprise (x86 ECPU)",
+          "price_usd_month": null,
+          "summary": "/bin/bash.1075 per ECPU per hour."
+        },
+        {
+          "name": "Base Database Service - High Performance (x86 ECPU)",
+          "price_usd_month": null,
+          "summary": "/bin/bash.2218 per ECPU per hour."
+        },
+        {
+          "name": "Base Database Service - BYOL (x86 ECPU)",
+          "price_usd_month": null,
+          "summary": "/bin/bash.0484 per ECPU per hour, bring-your-own-license."
+        }
+      ],
+      "review_note": "Official Oracle Base Database Service pricing page fetched this session lists Oracle Database editions (x86 ECPU metric): \"Oracle Base Database Service - Standard - x86 - ECPU | /bin/bash.0538 | ECPU per hour\", Enterprise \"/bin/bash.1075\", High Performance \"/bin/bash.2218\", BYOL \"/bin/bash.0484\"; per-hour unit pricing, so monthly prices are null."
+    },
+    {
+      "record_id": "tech:grav",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://getgrav.org/",
+      "context_request_id": "ed318369-a4dd-442e-8184-4835be6c5e82",
+      "evidence_note": "Official Grav homepage fetched this session (getgrav.org/pricing returned HTTP 404): \"Grav is an open-source, API-first flat-file CMS.\" Only the free core CMS tier is confirmed as a product tier on fetched pages; premium plugin/theme bundles on the homepage are add-ons, not CMS plans, and are not enumerated.",
+      "tiers_draft": [
+        {
+          "name": "Grav CMS",
+          "price_usd_month": 0,
+          "summary": "Open-source, API-first flat-file CMS."
+        }
+      ],
+      "review_note": "Official Grav homepage fetched this session (getgrav.org/pricing returned HTTP 404): \"Grav is an open-source, API-first flat-file CMS.\" Only the free core CMS tier is confirmed as a product tier on fetched pages; premium plugin/theme bundles on the homepage are add-ons, not CMS plans, and are not enumerated."
+    },
+    {
+      "record_id": "tech:dgraph",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://docs.dgraph.io/",
+      "context_request_id": "aa13290e-936c-4600-bfe3-2d11fa468af4",
+      "evidence_note": "Official Dgraph site redirects to docs.dgraph.io fetched this session: \"It is open-source, scalable, distributed, highly available and lightning fast.\" dgraph.io/pricing redirected to the same docs landing with no pricing tiers; only the free open-source tier is confirmed, so a single /bin/bash tier is drafted.",
+      "tiers_draft": [
+        {
+          "name": "Dgraph (open-source)",
+          "price_usd_month": 0,
+          "summary": "Open-source graph database."
+        }
+      ],
+      "review_note": "Official Dgraph site redirects to docs.dgraph.io fetched this session: \"It is open-source, scalable, distributed, highly available and lightning fast.\" dgraph.io/pricing redirected to the same docs landing with no pricing tiers; only the free open-source tier is confirmed, so a single /bin/bash tier is drafted."
+    },
+    {
+      "record_id": "tech:highlight",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://launchdarkly.com/pricing/",
+      "context_request_id": "e85f15dd-30ba-433b-8f2b-68045f3013fb",
+      "evidence_note": "highlight.io redirects to launchdarkly.com; official LaunchDarkly pricing page fetched this session includes observability: \"Errors captured ... 5K free / month\" and FAQ \"LaunchDarkly has three plans. Developer is free every month. Foundation includes the same free usage, then charges 0 per service connection and .33 per 1,000 client-side monthly active users (MAU) a month billed yearly, or 2 and 0 billed monthly. Enterprise pricing is custom\"; Developer \"/bin/bashper mo, forever\".",
+      "tiers_draft": [
+        {
+          "name": "Developer",
+          "price_usd_month": 0,
+          "summary": "Free every month, never billed; includes 5,000 session replays, 5,000 errors and 10M log lines/month."
+        },
+        {
+          "name": "Foundation",
+          "price_usd_month": null,
+          "summary": "Pay as you go past free limits: 0 per service connection and .33 per 1,000 client-side MAU/month billed yearly (2/0 monthly)."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing, sized in your contract."
+        }
+      ],
+      "review_note": "highlight.io redirects to launchdarkly.com; official LaunchDarkly pricing page fetched this session includes observability: \"Errors captured ... 5K free / month\" and FAQ \"LaunchDarkly has three plans. Developer is free every month. Foundation includes the same free usage, then charges 0 per service connection and .33 per 1,000 client-side monthly active users (MAU) a month billed yearly, or 2 and 0 billed monthly. Enterprise pricing is custom\"; Developer \"/bin/bashper mo, forever\"."
+    },
+    {
+      "record_id": "tech:trino",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://trino.io/",
+      "context_request_id": "0bd993e7-7786-4229-8f3d-d27355a2d049",
+      "evidence_note": "Official Trino homepage fetched this session (trino.io/pricing returned HTTP 404): \"Trino is open source software licensed under the Apache License 2.0\"; only the free open-source tier is confirmed on fetched official pages, so a single /bin/bash tier is drafted. Commercial distributions are separate vendors and not enumerated.",
+      "tiers_draft": [
+        {
+          "name": "Trino (Apache License 2.0)",
+          "price_usd_month": 0,
+          "summary": "Open-source software licensed under the Apache License 2.0."
+        }
+      ],
+      "review_note": "Official Trino homepage fetched this session (trino.io/pricing returned HTTP 404): \"Trino is open source software licensed under the Apache License 2.0\"; only the free open-source tier is confirmed on fetched official pages, so a single /bin/bash tier is drafted. Commercial distributions are separate vendors and not enumerated."
+    },
+    {
+      "record_id": "tech:pymupdf",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://pymupdf.readthedocs.io/en/latest/about.html",
+      "context_request_id": "a4f301ff-612f-4c4c-bf08-60138a37b293",
+      "evidence_note": "Official PyMuPDF docs About/License page fetched this session: \"PyMuPDF and MuPDF are now available under both, open-source AGPL and commercial license agreements\" and \"please contact Artifex for more information regarding a commercial license\"; no monthly prices stated.",
+      "tiers_draft": [
+        {
+          "name": "AGPL license",
+          "price_usd_month": 0,
+          "summary": "Open-source AGPL license agreement; read COPYING/GNU text to ensure AGPL compliance."
+        },
+        {
+          "name": "Commercial license",
+          "price_usd_month": null,
+          "summary": "Commercial license via Artifex (exclusive commercial licensing agent); contact Artifex for information."
+        }
+      ],
+      "review_note": "Official PyMuPDF docs About/License page fetched this session: \"PyMuPDF and MuPDF are now available under both, open-source AGPL and commercial license agreements\" and \"please contact Artifex for more information regarding a commercial license\"; no monthly prices stated."
+    },
+    {
+      "record_id": "tech:unsloth",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://unsloth.ai/docs",
+      "context_request_id": "88819a5b-c761-492d-bb8d-4ebdca081015",
+      "evidence_note": "unsloth.ai/pricing scrape returned HTTP 404; official Unsloth docs fetched this session: \"Unsloth is an open-source framework for running and training LLMs\" and \"Unsloth Desktop is a free, open-source app for Mac, Windows and Linux\"; only free open-source tiers confirmed on fetched pages.",
+      "tiers_draft": [
+        {
+          "name": "Unsloth (open-source framework)",
+          "price_usd_month": 0,
+          "summary": "Open-source framework for running and training LLMs on your own local hardware."
+        },
+        {
+          "name": "Unsloth Desktop",
+          "price_usd_month": 0,
+          "summary": "Free, open-source app for Mac, Windows and Linux."
+        }
+      ],
+      "review_note": "unsloth.ai/pricing scrape returned HTTP 404; official Unsloth docs fetched this session: \"Unsloth is an open-source framework for running and training LLMs\" and \"Unsloth Desktop is a free, open-source app for Mac, Windows and Linux\"; only free open-source tiers confirmed on fetched pages."
+    },
+    {
+      "record_id": "tech:quickwit",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://quickwit.io/",
+      "context_request_id": "a375bd61-215c-421b-b5eb-181585880f1d",
+      "evidence_note": "quickwit.io/pricing scrape returned HTTP 404; official Quickwit homepage fetched this session: \"build and deliver community-based software that is open and free\" (heading \"Open and Free Community Based Software\"); only the free community tier is confirmed on fetched official pages, so a single /bin/bash tier is drafted.",
+      "tiers_draft": [
+        {
+          "name": "Quickwit (community, open and free)",
+          "price_usd_month": 0,
+          "summary": "Community-based open and free search software for logs and traces."
+        }
+      ],
+      "review_note": "quickwit.io/pricing scrape returned HTTP 404; official Quickwit homepage fetched this session: \"build and deliver community-based software that is open and free\" (heading \"Open and Free Community Based Software\"); only the free community tier is confirmed on fetched official pages, so a single /bin/bash tier is drafted."
+    }
+  ]
+}

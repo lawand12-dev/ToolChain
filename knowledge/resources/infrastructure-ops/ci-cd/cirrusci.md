@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary SaaS billed by compute/plan (with free tiers for open source); current prices belong on official Cirrus CI pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free (Open Source)
+      price_usd_month: 0
+      summary: Free for Open Source projects, with some limitations.
+    - name: Personal Private
+      price_usd_month: 10
+      summary: 0 a month plan for private personal repositories with access to Cirrus Cloud Clusters.
+    - name: Own infrastructure (per seat)
+      price_usd_month: 10
+      summary: Pay 0/seat/month to configure access to your own infrastructure for private repositories.
 platforms: ["linux", "macos", "windows", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +101,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:cirrusci: license.spdx (source: https://cirrus-ci.org/pricing).'
     source_url: https://cirrus-ci.org/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:cirrusci: pricing.tiers (source: https://raw.githubusercontent.com/cirruslabs/cirrus-ci-docs/master/docs/pricing.md).'
+    source_url: https://raw.githubusercontent.com/cirruslabs/cirrus-ci-docs/master/docs/pricing.md
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

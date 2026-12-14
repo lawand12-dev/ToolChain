@@ -32,6 +32,10 @@ pricing:
   summary: "Apache-2.0 open-source core for self-hosting; Dgraph Cloud and enterprise support are separate paid offerings."
   status: "verified"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Dgraph (open-source)
+      price_usd_month: 0
+      summary: Open-source graph database.
 platforms: ["linux", "cloud"]
 languages: ["Go"]
 software_status:
@@ -101,6 +105,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "25.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: context draft applied to tech:dgraph: pricing.tiers (source: https://docs.dgraph.io/).'
+    source_url: https://docs.dgraph.io/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Enterprise feature gating versus Apache-2.0 core capabilities should be confirmed against current install licensing docs before production clustering."
 spec:

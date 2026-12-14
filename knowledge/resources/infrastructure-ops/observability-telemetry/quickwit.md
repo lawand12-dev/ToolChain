@@ -31,6 +31,10 @@ pricing:
   summary: "Apache-2.0 open-source engine free to self-host; Quickwit Cloud/commercial tiers are separate offerings with their own pricing."
   status: "verified"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Quickwit (community, open and free)
+      price_usd_month: 0
+      summary: Community-based open and free search software for logs and traces.
 platforms: ["linux", "macos", "windows"]
 languages: ["Rust"]
 software_status:
@@ -96,6 +100,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "0.9.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:quickwit: pricing.tiers (source: https://quickwit.io/).'
+    source_url: https://quickwit.io/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable Quickwit release number is not pinned here; check quickwit/quickwit releases before pinning images/binaries."
 spec:

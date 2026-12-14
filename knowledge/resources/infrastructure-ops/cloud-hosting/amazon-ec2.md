@@ -21,6 +21,19 @@ pricing:
   summary: "Pay-per-use instance, storage and network pricing varies by type and Region; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: On-Demand Instances
+      price_usd_month: null
+      summary: Pay-as-you-go compute capacity by the hour or second; no upfront payment or long-term commitment.
+    - name: Savings Plan
+      price_usd_month: null
+      summary: Savings Plans can reduce your bill by up to 72% compared to On-Demand prices in exchange for a usage commitment.
+    - name: Spot Instances
+      price_usd_month: null
+      summary: Uses spare Amazon EC2 capacity; available at a discount of up to 90% compared to On-Demand prices.
+    - name: AWS Free Tier
+      price_usd_month: 0
+      summary: Try Amazon EC2 at no cost with AWS Free Tier.
 platforms: ["cloud"]
 languages: []
 software_status:

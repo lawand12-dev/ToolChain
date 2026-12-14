@@ -27,6 +27,10 @@ pricing:
   summary: "StarRocks core is Apache-2.0 open source; StarRocks managed cloud offerings are commercial."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Open Source
+      price_usd_month: 0
+      summary: Open Source high-performance data warehouse; Get Started for Free.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["SQL", "C++"]
 software_status:
@@ -84,6 +88,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:starrocks: pricing.tiers (source: https://www.starrocks.io/).'
+    source_url: https://www.starrocks.io/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "StarRocks managed cloud pricing and feature limits were not verified in this record."

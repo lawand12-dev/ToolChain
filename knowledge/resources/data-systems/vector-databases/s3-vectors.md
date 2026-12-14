@@ -26,6 +26,10 @@ pricing:
   summary: "Amazon S3 Vectors is a paid AWS service billed by usage; pricing tiers and quotas were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Usage-based: storage /bin/bash.06/GB/month, PUT /bin/bash.20/GB, queries .50/MM plus /bin/bash.004-/bin/bash.0004/TB processed by vector tier and /bin/bash.01/GB returned.'
 platforms: ["cloud"]
 languages: ["Python", "REST API"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:s3-vectors: license.spdx (source: https://aws.amazon.com/s3/features/vectors/).'
     source_url: https://aws.amazon.com/s3/features/vectors/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:s3-vectors: pricing.tiers (source: https://aws.amazon.com/s3/pricing/).'
+    source_url: https://aws.amazon.com/s3/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

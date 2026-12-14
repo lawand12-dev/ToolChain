@@ -42,6 +42,16 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+  tiers:
+    - name: Traefik Proxy
+      price_usd_month: 0
+      summary: Open Source ingress controller, reverse proxy and load balancer.
+    - name: Traefik Hub API Gateway
+      price_usd_month: null
+      summary: Pricing on request (GET PRICING).
+    - name: Traefik Hub API Management
+      price_usd_month: null
+      summary: Includes all Traefik Proxy & API Gateway capabilities; pricing on request (GET PRICING).
 platforms:
   - linux
   - macos
@@ -145,6 +155,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 3.x
     observed_at: '2026-12-11'
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:traefik: pricing.tiers (source: https://traefik.io/pricing).'
+    source_url: https://traefik.io/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - Commercial Traefik Hub API gateway / MCP governance tier pricing requires direct vendor confirmation.
 spec:

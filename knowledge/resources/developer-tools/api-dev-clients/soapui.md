@@ -27,6 +27,13 @@ pricing:
   model: "freemium"
   summary: "Commercial product with free downloads and paid editions; exact licence and tier terms were not pinned as one SPDX record here."
   status: "unknown"
+  tiers:
+    - name: ReadyAPI Test Essentials
+      price_usd_month: null
+      summary: Starting at ,985 per license, billed annually.
+    - name: ReadyAPI Test Advanced
+      price_usd_month: null
+      summary: Custom pricing per license.
 platforms: ["linux", "macos", "windows"]
 languages: ["Java"]
 software_status:
@@ -73,6 +80,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:soapui: license.spdx (source: https://raw.githubusercontent.com/SmartBear/soapui/HEAD/LICENSE.md).'
     source_url: https://raw.githubusercontent.com/SmartBear/soapui/HEAD/LICENSE.md
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:soapui: pricing.tiers (source: https://smartbear.com/product/ready-api/pricing/).'
+    source_url: https://smartbear.com/product/ready-api/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -1,0 +1,162 @@
+[
+  {
+    "record_id": "mcp:oracle-mcp",
+    "reason": "Successful scrape of official Autonomous AI Database pricing page this session: unit-price tables list units such as \"ECPU per hour\" and \"Gigabyte storage capacity per month\" but fetched excerpts contain no numeric unit prices, so no Usage tier price can be quoted.",
+    "url": "https://www.oracle.com/autonomous-database/pricing/"
+  },
+  {
+    "record_id": "plugin:tabnine",
+    "reason": "Successful scrape: tabnine.com/pricing redirects to Tricentis contact-us page; contact-sales only, quoting \"our sales team is here to help\" under \"Talk with a sales expert\"; no Tabnine plan names or prices fetched.",
+    "url": "https://www.tricentis.com/contact-us?utm_source=www.tabnine.com&utm_medium=referral&utm_campaign=redirect"
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "Successful scrape of official Aqua Platform Pricing this session: \"Pricing is based on the number of workloads, such as AWS EC2 instances, Fargate containers, Lambda functions, etc.\" and \"Pricing is based on the number of code repositories.\" No numeric rates or named price tiers; actions are Request a Trial / Get a Demo.",
+    "url": "https://www.aquasec.com/pricing/"
+  },
+  {
+    "record_id": "tech:aws",
+    "reason": "Successful scrape of official AWS pricing overview this session confirms pay-as-you-go/flat-rate/Savings Plans billing (\"you pay only for the individual services you need, for as long as you use them\") but the overview states no specific service prices or numeric unit prices, so no Usage tier price can be quoted.",
+    "url": "https://aws.amazon.com/pricing/"
+  },
+  {
+    "record_id": "tech:equinix-metal",
+    "reason": "Successful scrape: metal.equinix.com/pricing/ redirects to docs.equinix.com/goodbye-metal/ (Metal shutdown). Quoting \"If you have questions, refer to the Metal Shutdown FAQ or contact your account team.\" No pricing tiers fetched.",
+    "url": "https://docs.equinix.com/goodbye-metal/"
+  },
+  {
+    "record_id": "tech:hazelcast",
+    "reason": "Successful scrape of official Hazelcast pricing page this session: contact-sales only for pricing, quoting \"Let's discuss your requirements. Reach out to us for pricing details on the Hazelcast platform.\" No numeric prices fetched.",
+    "url": "https://hazelcast.com/pricing/"
+  },
+  {
+    "record_id": "tech:marqo",
+    "reason": "Successful scrape: marqo.ai/pricing redirects to /book-demo; demo/contact only with no pricing tiers or numeric prices fetched (page headline \"Drive growth with Marqo\").",
+    "url": "https://www.marqo.ai/book-demo"
+  },
+  {
+    "record_id": "tech:patronus",
+    "reason": "Successful scrape: patronus.ai/pricing redirects to /contact; contact only, quoting \"contact@patronus.ai\"; no pricing tiers or numeric prices fetched.",
+    "url": "https://www.patronus.ai/contact"
+  },
+  {
+    "record_id": "tech:picovoice",
+    "reason": "Successful scrape: picovoice.ai/pricing redirects to /contact/ (\"Contact Picovoice Sales\"); contact-sales only, quoting \"Contact our sales experts about on-device AI SDKs for real-time voice, language, and vision understanding.\" No numeric prices fetched.",
+    "url": "https://picovoice.ai/contact/"
+  },
+  {
+    "record_id": "tech:segment",
+    "reason": "Successful scrape of official Twilio Segment pricing (segment.com/pricing redirects to twilio.com/en-us/pricing/customer-data): contact-sales/custom-volume only, quoting \"Contact sales for a custom quote.\" and \"CDP plans use custom volume pricing billed by invoice.\" No numeric prices fetched.",
+    "url": "https://www.twilio.com/en-us/pricing/customer-data"
+  },
+  {
+    "record_id": "tech:gcp",
+    "reason": "Successful scrape of official Google Cloud pricing page this session confirms pay-as-you-go (\"you only pay for the services you use\"; \"Pricing varies by product and usage\") and \"00 in free credits\" for new customers, but no numeric per-unit prices, so no Usage tier price can be quoted.",
+    "url": "https://cloud.google.com/pricing"
+  },
+  {
+    "record_id": "tech:prisma-cloud",
+    "reason": "Successful scrape of official Prisma Cloud page this session: \"Prisma Cloud uses a credit-based licensing module\" and editions are deployment models (\"SaaS (Prisma Cloud Enterprise Edition) and Self-Hosted (Prisma Cloud Compute Edition)\") with no numeric prices fetched.",
+    "url": "https://www.paloaltonetworks.com/prisma/cloud"
+  },
+  {
+    "record_id": "tech:superglue",
+    "reason": "Successful scrape of official superglue pricing page this session: quote-only, quoting \"We agree the price with each firm, based on the number of seats and the expected usage, with an annual license. Talk to us and we put a quote together\"; no numeric prices.",
+    "url": "https://superglue.ai/pricing/"
+  },
+  {
+    "record_id": "tech:tencent",
+    "reason": "Successful scrape of official Tencent Cloud pricing page this session: tiered pay-as-you-go (\"The greater the usuage, the lower the unite price\") with free-trial offers but no USD monthly or numeric unit prices fetched.",
+    "url": "https://www.tencentcloud.com/pricing"
+  },
+  {
+    "record_id": "tech:teradata",
+    "reason": "Successful scrape of official Teradata pricing page this session: quote/variable pricing only, quoting \"Teradata pricing varies based on deployment, workload, capacity, usage, and selected package.\"; currency is Teradata Units, no USD numeric prices fetched.",
+    "url": "https://www.teradata.com/pricing"
+  },
+  {
+    "record_id": "tech:wiz",
+    "reason": "Successful scrape of official Wiz Platform Pricing page this session: custom-quote only, quoting \"we'll get you a customized quote ASAP\" and \"Wiz licensing is designed to be simple and flexible\"; no numeric prices fetched.",
+    "url": "https://www.wiz.io/pricing"
+  },
+  {
+    "record_id": "tech:typesense",
+    "reason": "Successful scrape of official Typesense Cloud pricing calculator this session plus channel-2 answers returned no tiers/rates (contact_sales_only=true in answers payload); fetched excerpts show only \"Transparent Pricing to Meet your Precise Needs\" with hourly pricing varying by configured cluster and no numeric rates in excerpts.",
+    "url": "https://cloud.typesense.org/pricing/calculator"
+  },
+  {
+    "record_id": "tech:qt",
+    "reason": "Channel-2 answers returned annual Qt tier prices, but re-scrape this session of official qt.io/pricing extracted tiers=[] and fetched excerpts contain only FAQ lines (e.g. \"Qt for Small Business license subscriptions are always term-based for 12 months\") with no tier prices, so no draft (unverified).",
+    "url": "https://www.qt.io/pricing"
+  },
+  {
+    "record_id": "tech:qmake",
+    "reason": "Same official qt.io/pricing page as tech:qt: re-scrape extracted tiers=[] with no tier prices in fetched excerpts (FAQ only, e.g. \"Qt for Small Business license subscriptions are always term-based for 12 months\"), so no draft (unverified channel-2 prices not used).",
+    "url": "https://www.qt.io/pricing"
+  },
+  {
+    "record_id": "tech:iar",
+    "reason": "Successful scrape of official IAR how-to-buy page this session (found via channel-3 search): named \"User license — built for developers\" and \"Capacity license — built for CI/CD and automated builds\" but pricing is not published on the page; contact-sales only, no numeric prices fetched.",
+    "url": "https://www.iar.com/embedded-development-tools/how-to-buy"
+  },
+  {
+    "record_id": "tech:pachyderm",
+    "reason": "Official pachyderm.com/pricing scrape failed twice this session with decisive error \"WEBSITE_ACCESS_ERROR: The page could not be retrieved or had no usable content.\"; channel-3 site: searches found no official Pachyderm pricing page (only fact-sheet PDFs/third-party listings), so no verified tiers.",
+    "url": "https://www.pachyderm.com/pricing"
+  },
+  {
+    "record_id": "tech:scaleway",
+    "reason": "Successful scrapes this session of official Scaleway pricing hub and Instances pricing docs confirm hourly billing but no numeric rates in fetched excerpts: \"Instances are billed per hour, with pricing varying based on the Instance type. You can check the latest prices through:\" (docs) and savings plans \"discounts of up to 25% compared to on-demand pricing\"; scaleway.com/en/instances/ returned HTTP 404.",
+    "url": "https://www.scaleway.com/en/docs/instances/reference-content/understanding-instance-pricing/"
+  },
+  {
+    "record_id": "tech:chronosphere",
+    "reason": "No official pricing page fetched this session: chronosphere.io/pricing returned HTTP 404 and chronosphere.io/faqs returned \"410 Gone\" with \"This page has been retired. Visit Cortex XCOR.\"; channel-2 answers returned only a third-party pricing listing with tiers=[] contact_sales_only=true, so no verified official tiers.",
+    "url": "https://chronosphere.io/pricing"
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "reason": "Successful scrape of official Huawei Cloud GaussDB pricing page this session (found via channel-3 search; huawei.com product page returned HTTP 404): page is in Chinese and shows billing modes (annual/monthly package, on-demand hourly, spot) with only a CNY example \"0.68*1=0.68元\" per hour; no USD prices or named USD tiers in fetched excerpts.",
+    "url": "https://www.huaweicloud.com/product/gaussdb/pricing.html"
+  },
+  {
+    "record_id": "tech:keeper",
+    "reason": "No pricing fetched this session: keepersecurity.com/secrets-manager.html and /pricing/business-and-enterprise.html scrapes returned empty highlights/no pricing tiers (JS pricing content not in fetched excerpts); channel-3 search found official Keeper pricing/product pages but no numeric Secrets Manager rates in fetched text. Keeper Secrets Manager product page under /keeper-secrets-manager/ returned HTTP 404.",
+    "url": "https://www.keepersecurity.com/pricing/business-and-enterprise.html"
+  },
+  {
+    "record_id": "tech:sora",
+    "reason": "No Sora-specific pricing fetched this session: openai.com/sora/pricing returned HTTP 404; official developers.openai.com/api/docs/pricing highlights show token/tool rates with no Sora video-generation per-second rates in fetched excerpts, and developers.openai.com/learn/videogen lists Sora guides with no pricing; channel-2 answers returned tiers=[] contact_sales_only=true.",
+    "url": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+    "record_id": "tech:devto",
+    "reason": "No official DEV pricing tiers fetched this session: dev.to homepage scrape returned tiers=[] (\"No pricing tiers or prices are provided on this page\") and dev.to/pricing redirected to a profile page titled \"(Free Forever) — DEV Community Profile\" with no plan/price details.",
+    "url": "https://dev.to/"
+  },
+  {
+    "record_id": "tech:multion",
+    "reason": "No pricing fetched this session: multion.ai/pricing redirects to theagi.company/pricing which returned HTTP 404; successor homepage theagi.company states \"AGI, Inc. builds fast, private action AI for your phone or computer\" with \"Talk to us\" / \"Request Documentation\" actions and no pricing tiers or prices.",
+    "url": "https://theagi.company/"
+  },
+  {
+    "record_id": "tech:orca-security",
+    "reason": "Successful scrape of official Orca Security homepage this session (orca.security/pricing returned HTTP 404): demo/contact only, quoting repeated \"Get a Demo\" actions; extractor tiers=[] contact_sales_only=true, no plan names or numeric prices fetched.",
+    "url": "https://orca.security/"
+  },
+  {
+    "record_id": "tech:bytewax",
+    "reason": "Official site unreachable via Context scrape this session: bytewax.io/pricing returned decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; channel-3 searches found only third-party pricing listings, no official Bytewax pricing page fetched.",
+    "url": "https://www.bytewax.io/pricing"
+  },
+  {
+    "record_id": "tech:lepton",
+    "reason": "Official site unreachable via Context scrape this session: lepton.ai/pricing returned decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; searches surfaced an NVIDIA DGX Cloud Lepton product page but no official Lepton AI pricing tiers were fetched/verified this session.",
+    "url": "https://www.lepton.ai/pricing"
+  },
+  {
+    "record_id": "tech:ultralight",
+    "reason": "Official site unreachable via Context scrape this session: ultralightjs.com/pricing returned decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; no official Ultralight pricing page fetched.",
+    "url": "https://ultralightjs.com/pricing"
+  }
+]

@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary cloud billed per VM, server, storage, and add-on; current prices belong on official OVHcloud pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Billed based on usage (hourly); e.g. General Purpose b2-7 /bin/bash.0879/hour (~1.19/month at 730h) and Block Storage Classic /bin/bash.000066/GB/hour (~/bin/bash.04818/GB/month).
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +95,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:ovh: license.spdx (source: https://www.ovhcloud.com/en/pricing/).'
     source_url: https://www.ovhcloud.com/en/pricing/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:ovh: pricing.tiers (source: https://us.ovhcloud.com/public-cloud/prices/).'
+    source_url: https://us.ovhcloud.com/public-cloud/prices/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

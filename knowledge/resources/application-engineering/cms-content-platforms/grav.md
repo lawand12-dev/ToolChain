@@ -21,6 +21,10 @@ pricing:
   summary: "MIT-licensed open-source core; optional Grav Premium themes and plugins are paid separately, with current pricing not verified here."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Grav CMS
+      price_usd_month: 0
+      summary: Open-source, API-first flat-file CMS.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["PHP"]
 software_status:
@@ -70,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:grav: pricing.tiers (source: https://getgrav.org/).'
+    source_url: https://getgrav.org/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Grav version was not verified in this revision; check the official Grav releases."
   - "Grav Premium pricing and plugin availability were not verified in this revision."

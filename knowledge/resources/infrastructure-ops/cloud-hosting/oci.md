@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary cloud billed per resource and consumption, with negotiated enterprise pricing common; current rates belong on official Oracle pricing docs."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Usage-based OCI services; page examples include VM instance (AMD, 4 vCPUs, 16 GB RAM, monthly) $54 and Block storage (1 TB, monthly) $43.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"

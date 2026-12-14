@@ -23,6 +23,19 @@ pricing:
   summary: "Hosted email API with a free daily send tier and paid volume/marketing plans; verify current quotas on the official pricing page."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free Trial
+      price_usd_month: 0
+      summary: /bin/bash/mo for 60 days; lets you send 100 emails/day for 60 days.
+    - name: Essentials
+      price_usd_month: 19.95
+      summary: Starting at 9.95/mo; exact pricing depends on email send volume and features.
+    - name: Pro
+      price_usd_month: 89.95
+      summary: Starting at 9.95/mo; includes dedicated IPs, with option to purchase more.
+    - name: Premier
+      price_usd_month: null
+      summary: Custom pricing; includes dedicated IPs, with option to purchase more.
 platforms: ["cloud", "linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript", "Python", "Go", "PHP", "Ruby", "Java", "C#"]
 software_status: {state: "active", replaced_by: null, note: "Cloud email API; official SDKs are client libraries for the hosted service, not a self-hostable mail server."}
@@ -54,6 +67,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:sendgrid: versions.latest_stable (source: https://github.com/sendgrid/sendgrid-nodejs/releases/tag/8.1.6).'
     source_url: https://github.com/sendgrid/sendgrid-nodejs/releases/tag/8.1.6
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:sendgrid: pricing.tiers (source: https://www.twilio.com/en-us/products/email-api/pricing).'
+    source_url: https://www.twilio.com/en-us/products/email-api/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

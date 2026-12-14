@@ -28,6 +28,13 @@ pricing:
   summary: "TerminusDB edition and licensing terms were not verified in this record; confirm terms before production adoption."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Open source self-host
+      price_usd_month: 0
+      summary: Free open-source self-hosting under its open-source license.
+    - name: Enterprise self-managed
+      price_usd_month: null
+      summary: Enterprise pricing depends on deployment shape, operational risk, support expectations and the work required.
 platforms: ["linux", "macos", "cloud"]
 languages: ["GraphQL", "WOQL", "JavaScript"]
 software_status:
@@ -95,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:terminusdb: pricing.tiers (source: https://terminusdb.com/pricing/).'
+    source_url: https://terminusdb.com/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TerminusDB license terms, edition limits, and hosted options were not verified in this record."

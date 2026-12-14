@@ -20,6 +20,13 @@ pricing:
   summary: "Licensing varies by package source and release: from 18.1, Oracle Technology Network packages are AGPL v3 while Oracle Software Data Cloud packages use the Oracle Master Agreement. SPDX left null."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: AGPL v3 (OTN packages)
+      price_usd_month: 0
+      summary: Licensed under GNU AGPL version 3; approved by the Open Source Initiative.
+    - name: Oracle Master Agreement (OSDC packages)
+      price_usd_month: null
+      summary: Licensed under the Oracle Master Agreement; commercial terms, no monthly price stated.
 platforms: ["linux", "macos", "windows"]
 languages: ["C", "C++", "Java"]
 software_status:
@@ -64,6 +71,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:berkeley-db: license.spdx (source: https://raw.githubusercontent.com/berkeleydb/libdb/master/LICENSE).'
     source_url: https://raw.githubusercontent.com/berkeleydb/libdb/master/LICENSE
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:berkeley-db: pricing.tiers (source: https://docs.oracle.com/database/bdb181/html/installation/license_change.html).'
+    source_url: https://docs.oracle.com/database/bdb181/html/installation/license_change.html
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:
