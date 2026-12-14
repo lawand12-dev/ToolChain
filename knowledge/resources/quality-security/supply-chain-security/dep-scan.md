@@ -47,23 +47,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2020-10-04"
+      status: eol
+      released_at: '2020-10-04'
     - major: '2'
-      status: unknown
-      released_at: "2021-05-24"
+      status: eol
+      released_at: '2021-05-24'
     - major: '3'
-      status: unknown
-      released_at: "2022-11-17"
+      status: eol
+      released_at: '2022-11-17'
     - major: '4'
-      status: unknown
-      released_at: "2023-03-01"
+      status: eol
+      released_at: '2023-03-01'
     - major: '5'
       status: unknown
-      released_at: "2023-12-04"
+      released_at: '2023-12-04'
     - major: '6'
       status: current
-      released_at: "2025-12-12"
+      released_at: '2025-12-12'
 fit:
   use_when:
     - statement: "CI/release pipelines needing OSS dependency + image + SBOM scanning without a hosted service."
@@ -120,6 +120,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/owasp-dep-scan/dep-scan/releases?per_page=100&page=1). github releases owasp-dep-scan/dep-scan: major 1 last tag v1.13.0 published 2021-03-19;…'
+    source_url: https://api.github.com/repos/owasp-dep-scan/dep-scan/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable dep-scan version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

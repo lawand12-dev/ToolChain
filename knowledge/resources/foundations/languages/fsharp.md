@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Developed openly with the .NET ecosystem; runs cross-platform on .NET.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "13.9.201", lts: null, tracked_majors: [{major: "11", status: "unknown", released_at: "2020-04-03"}, {major: "12", status: "unknown", released_at: "2022-05-10"}, {major: "13", status: "current", released_at: "2025-02-11"}]}
+versions: {"scheme":"semver","latest_stable":"13.9.201","lts":null,"tracked_majors":[{"major":"11","status":"eol","released_at":"2020-04-03"},{"major":"12","status":"unknown","released_at":"2022-05-10"},{"major":"13","status":"current","released_at":"2025-02-11"}]}
 fit:
   use_when:
     - statement: You model domains with types and pipelines on .NET and want ML-style inference with full CLR interop.
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dotnet/fsharp/releases?per_page=100&page=1). github releases dotnet/fsharp: major 11 last tag v11.4.2 published 2021-07-13; major 13 first tag…'
+    source_url: https://api.github.com/repos/dotnet/fsharp/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - The exact latest stable F# release bundled with a given .NET SDK was not recorded; check learn.microsoft.com/dotnet/fsharp before pinning.
 spec:

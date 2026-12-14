@@ -41,17 +41,17 @@ versions:
   latest_stable: "4.150.0"
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2019-03-04"
+      status: eol
+      released_at: '2019-03-04'
     - major: '2'
-      status: unknown
-      released_at: "2020-01-18"
+      status: eol
+      released_at: '2020-01-18'
     - major: '3'
       status: unknown
-      released_at: "2020-03-25"
+      released_at: '2020-03-25'
     - major: '4'
       status: current
-      released_at: "2021-12-10"
+      released_at: '2021-12-10'
 fit:
   use_when:
     - {statement: "You want VS Code-quality editing in a browser tab from a Chromebook, tablet, or locked-down client machine.", evidence_ids: ["ev-002"]}
@@ -78,6 +78,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/coder/code-server/releases?per_page=100&page=1). github releases coder/code-server: major 1 last tag 1.31.0 published 2019-03-04; major 3 first…'
+    source_url: https://api.github.com/repos/coder/code-server/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check Coder docs or GitHub releases before citing one."
   - "Extension marketplace availability differs from Microsoft builds; check which extensions your code-server build permits."

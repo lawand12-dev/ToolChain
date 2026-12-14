@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Vendor SDK for ESP32/ESP32-S3/C3-class chips; built on FreeRTOS with CMake/Ninja.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "6.1.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-09-30"}, {major: "1", status: "unknown", released_at: "2016-12-02"}, {major: "2", status: "unknown", released_at: "2017-04-06"}, {major: "3", status: "unknown", released_at: "2018-04-24"}, {major: "4", status: "unknown", released_at: "2020-02-11"}, {major: "5", status: "current", released_at: "2022-12-02"}, {major: "6", status: "unknown", released_at: "2026-03-20"}]}
+versions: {"scheme":"semver","latest_stable":"6.1.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-09-30"},{"major":"1","status":"eol","released_at":"2016-12-02"},{"major":"2","status":"eol","released_at":"2017-04-06"},{"major":"3","status":"eol","released_at":"2018-04-24"},{"major":"4","status":"unknown","released_at":"2020-02-11"},{"major":"5","status":"current","released_at":"2022-12-02"},{"major":"6","status":"unknown","released_at":"2026-03-20"}]}
 fit:
   use_when:
     - statement: You develop firmware for ESP32-family chips and want Espressif's drivers, Wi-Fi/BLE stacks, and idf.py workflow.
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1). github releases espressif/esp-idf: major 0 last tag v0.9 published 2016-09-30; major 3 first t…'
+    source_url: https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - Component-level licence variations inside ESP-IDF were not fully enumerated; check per-component LICENSE/COPYING files.
   - The exact latest stable ESP-IDF minor was not recorded; check Espressif releases before pinning.

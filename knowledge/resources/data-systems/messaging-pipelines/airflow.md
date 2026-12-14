@@ -44,13 +44,13 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
+      status: eol
       released_at: '2015-08-18'
     - major: '2'
       status: eol
       released_at: '2020-12-18'
-      snapshot_path: "knowledge/versions/tech-airflow/2.md"
-      migration_url: "https://endoflife.date/api/v1/products/apache-airflow/releases/2"
+      snapshot_path: knowledge/versions/tech-airflow/2.md
+      migration_url: https://endoflife.date/api/v1/products/apache-airflow/releases/2
       eol_at: '2026-04-22'
     - major: '3'
       status: current
@@ -88,6 +88,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/apache-airflow/releases/2). endoflife.date product ''apache-airflow'' (https://endoflife.date/api/v1/products/apache-airflow), latest c…'
     source_url: https://endoflife.date/api/v1/products/apache-airflow/releases/2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/apache/airflow/releases?per_page=100&page=1). github releases apache/airflow: major 1 last tag 1.10.15 published 2021-03-17; major 3 first tag…'
+    source_url: https://api.github.com/repos/apache/airflow/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

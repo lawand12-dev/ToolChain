@@ -37,23 +37,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '6'
-      status: unknown
-      released_at: "2022-05-23"
+      status: eol
+      released_at: '2022-05-23'
     - major: '7'
-      status: unknown
-      released_at: "2022-11-07"
+      status: eol
+      released_at: '2022-11-07'
     - major: '8'
       status: unknown
-      released_at: "2023-11-14"
+      released_at: '2023-11-14'
     - major: '9'
       status: unknown
-      released_at: "2024-11-12"
+      released_at: '2024-11-12'
     - major: '10'
       status: unknown
-      released_at: "2025-11-11"
+      released_at: '2025-11-11'
     - major: '11'
       status: current
-      released_at: "2026-11-10"
+      released_at: '2026-11-10'
 fit:
   use_when:
     - {statement: "Your team writes C# and wants native iOS, Android, macOS, and Windows apps from one project.", evidence_ids: ["ev-002"]}
@@ -82,6 +82,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dotnet/maui/releases?per_page=100&page=1). github releases dotnet/maui: major 6 last tag 6.0.553 published 2023-04-26; major 9 first tag 9.0.0…'
+    source_url: https://api.github.com/repos/dotnet/maui/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable .NET MAUI version was not verified in this revision; check official .NET MAUI releases."
   - "Exact workload versions per .NET release were not pinned; install workloads for the .NET SDK you use."

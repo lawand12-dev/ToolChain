@@ -41,20 +41,20 @@ versions:
   latest_stable: "26.11.0"
   tracked_majors:
     - major: '22'
-      status: unknown
-      released_at: "2022-11-24"
+      status: eol
+      released_at: '2022-11-24'
     - major: '23'
-      status: unknown
-      released_at: "2023-01-01"
+      status: eol
+      released_at: '2023-01-01'
     - major: '24'
       status: unknown
-      released_at: "2024-01-01"
+      released_at: '2024-01-01'
     - major: '25'
       status: unknown
-      released_at: "2025-01-01"
+      released_at: '2025-01-01'
     - major: '26'
       status: current
-      released_at: "2026-01-01"
+      released_at: '2026-01-01'
 fit:
   use_when:
     - {statement: "You use zsh and fzf daily and want fuzzy selection for git commits, branches, stashes, and hunks during interactive work.", evidence_ids: ["ev-002"]}
@@ -81,6 +81,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/wfxr/forgit/releases?per_page=100&page=1). github releases wfxr/forgit: major 22 last tag 22.12.0 published 2022-12-06; major 24 first tag 24.0…'
+    source_url: https://api.github.com/repos/wfxr/forgit/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "forgit requires zsh and fzf; confirm the exact command set and keybindings against your installed version."

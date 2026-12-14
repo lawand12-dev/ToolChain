@@ -52,38 +52,38 @@ versions:
   latest_stable: "26.3.0"
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2015-10-26"
+      status: eol
+      released_at: '2015-10-26'
     - major: '4'
-      status: unknown
-      released_at: "2017-02-20"
+      status: eol
+      released_at: '2017-02-20'
     - major: '5'
-      status: unknown
-      released_at: "2018-03-05"
+      status: eol
+      released_at: '2018-03-05'
     - major: '6'
-      status: unknown
-      released_at: "2019-03-10"
+      status: eol
+      released_at: '2019-03-10'
     - major: '7'
-      status: unknown
-      released_at: "2020-03-02"
+      status: eol
+      released_at: '2020-03-02'
     - major: '21'
-      status: unknown
-      released_at: "2021-02-28"
+      status: eol
+      released_at: '2021-02-28'
     - major: '22'
-      status: unknown
-      released_at: "2022-03-06"
+      status: eol
+      released_at: '2022-03-06'
     - major: '23'
       status: unknown
-      released_at: "2023-03-05"
+      released_at: '2023-03-05'
     - major: '24'
       status: unknown
-      released_at: "2024-03-09"
+      released_at: '2024-03-09'
     - major: '25'
       status: unknown
-      released_at: "2025-03-02"
+      released_at: '2025-03-02'
     - major: '26'
       status: current
-      released_at: "2026-03-01"
+      released_at: '2026-03-01'
 fit:
   use_when:
     - {statement: "You need one free GUI that connects to many relational and NoSQL databases through JDBC or ODBC drivers.", evidence_ids: ["ev-002"]}
@@ -116,6 +116,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dbeaver/dbeaver/releases?per_page=100&page=1). github releases dbeaver/dbeaver: major 3 last tag 3.8.5 published 2017-01-30; major 5 first tag…'
+    source_url: https://api.github.com/repos/dbeaver/dbeaver/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Community versus PRO driver and feature boundaries change over time; verify current terms before standardising on PRO features."

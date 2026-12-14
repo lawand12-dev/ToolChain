@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Browserify is a mature, widely cached tool; development is slow as webpack/esbuild dominate new builds."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "17.0.1", "lts": null, "tracked_majors": [{major: "13", status: "unknown", released_at: "2016-05-06"}, {major: "15", status: "unknown", released_at: "2018-01-11"}, {major: "16", status: "unknown", released_at: "2018-04-11"}, {major: "17", status: "current", released_at: "2020-10-10"}]}
+versions: {"scheme":"semver","latest_stable":"17.0.1","lts":null,"tracked_majors":[{"major":"13","status":"eol","released_at":"2016-05-06"},{"major":"15","status":"eol","released_at":"2018-01-11"},{"major":"16","status":"unknown","released_at":"2018-04-11"},{"major":"17","status":"current","released_at":"2020-10-10"}]}
 fit:
   use_when:
     - statement: "You maintain a legacy browser bundle built on Browserify transforms and the CommonJS require graph."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/browserify/browserify/releases?per_page=100&page=1). github releases browserify/browserify: major 13 last tag 13.0.1 published 2016-05-06; majo…'
+    source_url: https://api.github.com/repos/browserify/browserify/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Browserify release was not recorded; check browserify.org before pinning transforms."
   - "Which Browserify transforms your legacy bundle depends on was not recorded."

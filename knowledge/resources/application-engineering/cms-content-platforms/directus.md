@@ -50,20 +50,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '8'
-      status: unknown
-      released_at: "2019-12-12"
+      status: eol
+      released_at: '2019-12-12'
     - major: '9'
-      status: unknown
-      released_at: "2021-11-05"
+      status: eol
+      released_at: '2021-11-05'
     - major: '10'
       status: unknown
-      released_at: "2023-04-26"
+      released_at: '2023-04-26'
     - major: '11'
       status: unknown
-      released_at: "2024-08-06"
+      released_at: '2024-08-06'
     - major: '12'
       status: current
-      released_at: "2026-06-10"
+      released_at: '2026-06-10'
 fit:
   use_when:
     - {statement: "You have SQL data (Postgres, MySQL, or SQLite) and want an instant admin app plus REST and GraphQL APIs over it.", evidence_ids: ["ev-002"]}
@@ -104,6 +104,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/directus/directus/releases?per_page=100&page=1). github releases directus/directus: major 8 last tag v8.8.1 published 2020-08-03; major 9 first…'
+    source_url: https://api.github.com/repos/directus/directus/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Directus releases."
   - "Exact licence expression per Directus version and Directus Cloud pricing were not verified in this revision."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.2.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.2.3", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2017-06-28"}, {major: "4", status: "unknown", released_at: "2017-12-18"}, {major: "5", status: "unknown", released_at: "2018-10-04"}, {major: "6", status: "unknown", released_at: "2019-11-15"}, {major: "7", status: "unknown", released_at: "2020-12-04"}, {major: "8", status: "unknown", released_at: "2021-06-07"}, {major: "9", status: "unknown", released_at: "2022-03-08"}, {major: "10", status: "unknown", released_at: "2023-02-10"}, {major: "11", status: "unknown", released_at: "2025-07-07"}, {major: "12", status: "unknown", released_at: "2026-02-20"}, {major: "13", status: "unknown", released_at: "2026-06-19"}, {major: "14", status: "current", released_at: "2026-09-25"}]}
+versions: {"scheme":"semver","latest_stable":"4.2.3","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2017-06-28"},{"major":"4","status":"eol","released_at":"2017-12-18"},{"major":"5","status":"eol","released_at":"2018-10-04"},{"major":"6","status":"eol","released_at":"2019-11-15"},{"major":"7","status":"eol","released_at":"2020-12-04"},{"major":"8","status":"eol","released_at":"2021-06-07"},{"major":"9","status":"eol","released_at":"2022-03-08"},{"major":"10","status":"unknown","released_at":"2023-02-10"},{"major":"11","status":"unknown","released_at":"2025-07-07"},{"major":"12","status":"unknown","released_at":"2026-02-20"},{"major":"13","status":"unknown","released_at":"2026-06-19"},{"major":"14","status":"current","released_at":"2026-09-25"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: SonarJS rules for ESLint."
@@ -94,6 +94,12 @@ evidence:
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/SonarSource/SonarJS). README: ''SonarJS inspects JavaScript, TypeScript, and CSS for bugs, vulnerabilities, and maintainability issues.'' and ''This repository now hosts es…'
     source_url: https://github.com/SonarSource/SonarJS
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-010
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/SonarSource/SonarJS/releases?per_page=100&page=1). github releases SonarSource/SonarJS: major 3 last tag 3.3.0.5702 published 2017-11-22; major…'
+    source_url: https://api.github.com/repos/SonarSource/SonarJS/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

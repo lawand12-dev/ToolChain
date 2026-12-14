@@ -37,7 +37,7 @@ verification:
   status: "partially_verified"
   last_verified_at: '2026-12-12'
   review_interval_days: 180
-versions: {"scheme": "semver", "latest_stable": "4.11.0", "lts": null, "tracked_majors": [{major: "1", status: "unknown", released_at: "2016-06-18"}, {major: "2", status: "unknown", released_at: "2017-09-22"}, {major: "3", status: "unknown", released_at: "2021-02-03"}, {major: "4", status: "current", released_at: "2023-03-03"}]}
+versions: {"scheme":"semver","latest_stable":"4.11.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-06-18"},{"major":"2","status":"eol","released_at":"2017-09-22"},{"major":"3","status":"unknown","released_at":"2021-02-03"},{"major":"4","status":"current","released_at":"2023-03-03"}]}
 fit:
   use_when:
     - {statement: "You need code whose correctness against explicit pre/postconditions and loop invariants is machine-checked before compilation, not only tested.", evidence_ids: ["ev-002"]}
@@ -67,6 +67,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dafny-lang/dafny/releases?per_page=100&page=1). github releases dafny-lang/dafny: major 1 last tag v1.9.9 published 2017-04-16; major 3 first t…'
+    source_url: https://api.github.com/repos/dafny-lang/dafny/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Dafny release minor was not pinned in this record; check the official releases before pinning a toolchain version."
   - "Which compile targets are fully supported varies by release; confirm the target list for your pinned Dafny version."

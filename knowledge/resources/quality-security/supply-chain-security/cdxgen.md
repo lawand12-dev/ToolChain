@@ -37,32 +37,32 @@ versions:
   lts: null
   tracked_majors:
     - major: '5'
-      status: unknown
-      released_at: "2022-11-18"
+      status: eol
+      released_at: '2022-11-18'
     - major: '6'
-      status: unknown
-      released_at: "2022-12-23"
+      status: eol
+      released_at: '2022-12-23'
     - major: '7'
-      status: unknown
-      released_at: "2023-01-26"
+      status: eol
+      released_at: '2023-01-26'
     - major: '8'
       status: unknown
-      released_at: "2023-02-07"
+      released_at: '2023-02-07'
     - major: '9'
       status: unknown
-      released_at: "2023-06-26"
+      released_at: '2023-06-26'
     - major: '10'
       status: unknown
-      released_at: "2024-01-29"
+      released_at: '2024-01-29'
     - major: '11'
       status: unknown
-      released_at: "2024-11-15"
+      released_at: '2024-11-15'
     - major: '12'
       status: unknown
-      released_at: "2025-11-26"
+      released_at: '2025-11-26'
     - major: '13'
       status: current
-      released_at: "2026-08-13"
+      released_at: '2026-08-13'
 fit:
   use_when:
     - statement: "CI pipelines and release processes generating CycloneDX SBOMs from source trees, container images, or OS packages for scanners and compliance."
@@ -92,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/CycloneDX/cdxgen/releases?per_page=100&page=1). github releases CycloneDX/cdxgen: major 5 last tag v5.5.6 published 2022-12-20; major 10 first…'
+    source_url: https://api.github.com/repos/CycloneDX/cdxgen/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable CDXGen version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Ecosystem parsers and output details change between releases; verify flags/output schema for the pinned version."

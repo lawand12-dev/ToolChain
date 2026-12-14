@@ -41,17 +41,17 @@ versions:
   latest_stable: "3.1.8"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-01-09"
+      status: eol
+      released_at: '2018-01-09'
     - major: '1'
-      status: unknown
-      released_at: "2022-01-10"
+      status: eol
+      released_at: '2022-01-10'
     - major: '2'
-      status: unknown
-      released_at: "2023-02-08"
+      status: eol
+      released_at: '2023-02-08'
     - major: '3'
       status: current
-      released_at: "2024-10-01"
+      released_at: '2024-10-01'
 fit:
   use_when:
     - {statement: "You want a static site or docs project built from templates and data files without adopting a full framework runtime.", evidence_ids: ["ev-002"]}
@@ -78,6 +78,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/11ty/eleventy/releases?per_page=100&page=1). github releases 11ty/eleventy: major 0 last tag v0.12.1 published 2021-03-19; major 2 first tag v2…'
+    source_url: https://api.github.com/repos/11ty/eleventy/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check 11ty.dev or GitHub releases before citing one."
   - "Asset pipelines (images, CSS) are plugin territory; confirm current official plugins rather than assuming Hugo/Astro equivalents."

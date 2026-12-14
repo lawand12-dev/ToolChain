@@ -42,17 +42,17 @@ versions:
   latest_stable: "3.1.0"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2017-11-09"
+      status: eol
+      released_at: '2017-11-09'
     - major: '1'
-      status: unknown
-      released_at: "2020-11-23"
+      status: eol
+      released_at: '2020-11-23'
     - major: '2'
       status: unknown
-      released_at: "2023-05-10"
+      released_at: '2023-05-10'
     - major: '3'
       status: current
-      released_at: "2024-05-14"
+      released_at: '2024-05-14'
 fit:
   use_when:
     - {statement: "Your delivery pipeline must prove which materials went into an artifact and which authorized step produced it.", evidence_ids: ["ev-002"]}
@@ -80,6 +80,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/in-toto/in-toto/releases?per_page=100&page=1). github releases in-toto/in-toto: major 0 last tag v0.5.0 published 2020-07-13; major 2 first tag…'
+    source_url: https://api.github.com/repos/in-toto/in-toto/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact licence expression for specification and implementation was not pinned for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable specification/framework version was not pinned for this record; declare the in-toto version your producers/verifiers implement."

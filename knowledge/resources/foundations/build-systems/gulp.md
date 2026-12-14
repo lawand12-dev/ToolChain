@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Gulp 5 line; still widely used in legacy asset pipelines while newer projects favour bundlers and npm scripts."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "5.0.1", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2014-01-17"}, {major: "4", status: "unknown", released_at: "2018-01-01"}, {major: "5", status: "current", released_at: "2024-03-29"}]}
+versions: {"scheme":"semver","latest_stable":"5.0.1","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2014-01-17"},{"major":"4","status":"eol","released_at":"2018-01-01"},{"major":"5","status":"current","released_at":"2024-03-29"}]}
 fit:
   use_when:
     - statement: "You automate asset copying, transpilation, or multi-step file pipelines in Node.js with streaming transforms."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/gulpjs/gulp/releases?per_page=100&page=1). github releases gulpjs/gulp: major 3 last tag v3.9.1 published 2019-04-21; major 5 first tag v5.0.0…'
+    source_url: https://api.github.com/repos/gulpjs/gulp/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Gulp minor was not recorded; check gulpjs.com docs before pinning plugins."
   - "Compatibility of older gulp plugins with current Node.js LTS was not recorded."

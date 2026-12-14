@@ -37,23 +37,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '18'
-      status: unknown
-      released_at: "2018-02-26"
+      status: eol
+      released_at: '2018-02-26'
     - major: '19'
-      status: unknown
-      released_at: "2019-08-07"
+      status: eol
+      released_at: '2019-08-07'
     - major: '20'
-      status: unknown
-      released_at: "2020-01-03"
+      status: eol
+      released_at: '2020-01-03'
     - major: '21'
-      status: unknown
-      released_at: "2021-10-04"
+      status: eol
+      released_at: '2021-10-04'
     - major: '23'
-      status: unknown
-      released_at: "2023-08-14"
+      status: eol
+      released_at: '2023-08-14'
     - major: '26'
       status: current
-      released_at: "2026-09-03"
+      released_at: '2026-09-03'
 fit:
   use_when:
     - {statement: "You author scenes in Blender and want Armory exports to Krom, HTML5, or native targets.", evidence_ids: ["ev-002"]}
@@ -82,6 +82,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/armory3d/armory/releases?per_page=100&page=1). github releases armory3d/armory: major 18 last tag 18.11 published 2018-11-07; major 20 first ta…'
+    source_url: https://api.github.com/repos/armory3d/armory/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Armory3D version was not verified in this revision; check official Armory3D releases."
   - "Exact latest stable Armory3D SDK release was not verified in this revision; check armory3d.org downloads."

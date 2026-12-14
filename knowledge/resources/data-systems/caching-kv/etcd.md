@@ -43,14 +43,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2013-08-19"
+      status: eol
+      released_at: '2013-08-19'
     - major: '2'
       status: unknown
-      released_at: "2015-01-28"
+      released_at: '2015-01-28'
     - major: '3'
       status: current
-      released_at: "2016-06-30"
+      released_at: '2016-06-30'
 fit:
   use_when:
     - {statement: "Control-plane systems need consistent configuration, locks, and leader election across nodes.", evidence_ids: ["ev-002"]}
@@ -84,6 +84,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/etcd-io/etcd/releases?per_page=100&page=1). github releases etcd-io/etcd: major 0 last tag v0.4.9 published 2015-03-31; major 3 first tag v3.0.…'
+    source_url: https://api.github.com/repos/etcd-io/etcd/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed etcd service offerings and pricing were not verified in this record."

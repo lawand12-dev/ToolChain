@@ -40,14 +40,14 @@ versions:
   latest_stable: "3.7.0"
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2020-02-22"
+      status: eol
+      released_at: '2020-02-22'
     - major: '2'
       status: unknown
-      released_at: "2020-09-14"
+      released_at: '2020-09-14'
     - major: '3'
       status: current
-      released_at: "2026-02-02"
+      released_at: '2026-02-02'
 fit:
   use_when:
     - {statement: "You are building Go HTTP APIs and want an Express-style router and middleware chain on top of Fasthttp performance.", evidence_ids: ["ev-002"]}
@@ -89,6 +89,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/gofiber/fiber/releases?per_page=100&page=1). github releases gofiber/fiber: major 1 last tag v1.14.6 published 2020-09-11; major 3 first tag v3…'
+    source_url: https://api.github.com/repos/gofiber/fiber/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns: []
 spec:
   domain: "http_web_backend"

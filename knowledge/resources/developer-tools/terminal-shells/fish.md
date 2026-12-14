@@ -41,14 +41,14 @@ versions:
   latest_stable: "4.9.3"
   tracked_majors:
     - major: '2'
-      status: unknown
-      released_at: "2013-09-01"
+      status: eol
+      released_at: '2013-09-01'
     - major: '3'
       status: unknown
-      released_at: "2018-12-28"
+      released_at: '2018-12-28'
     - major: '4'
       status: current
-      released_at: "2025-02-27"
+      released_at: '2025-02-27'
 fit:
   use_when:
     - {statement: "You want a pleasant interactive shell with autosuggestions and highlighting out of the box and minimal dotfile tuning.", evidence_ids: ["ev-002"]}
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/fish-shell/fish-shell/releases?per_page=100&page=1). github releases fish-shell/fish-shell: major 2 last tag 2.7.1 published 2017-12-22; major…'
+    source_url: https://api.github.com/repos/fish-shell/fish-shell/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Third-party Fisher plugins carry their own licences and maintenance status; vet them separately."

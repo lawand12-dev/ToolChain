@@ -47,13 +47,13 @@ versions:
   lts: null
   tracked_majors:
     - major: '2'
-      status: unknown
+      status: eol
       released_at: '2020-07-02'
     - major: '3'
       status: eol
       released_at: '2021-03-30'
-      snapshot_path: "knowledge/versions/tech-argo-workflows/3.md"
-      migration_url: "https://endoflife.date/api/v1/products/argo-workflows/releases/3.7"
+      snapshot_path: knowledge/versions/tech-argo-workflows/3.md
+      migration_url: https://endoflife.date/api/v1/products/argo-workflows/releases/3.7
       eol_at: '2026-08-14'
     - major: '4'
       status: current
@@ -117,6 +117,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/argo-workflows/releases/3.7). endoflife.date product ''argo-workflows'' (https://endoflife.date/api/v1/products/argo-workflows), latest…'
     source_url: https://endoflife.date/api/v1/products/argo-workflows/releases/3.7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/argoproj/argo-workflows/releases?per_page=100&page=1). github releases argoproj/argo-workflows: major 2 last tag v2.12.13 published 2021-08-18;…'
+    source_url: https://api.github.com/repos/argoproj/argo-workflows/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

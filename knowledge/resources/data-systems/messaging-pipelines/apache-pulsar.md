@@ -45,25 +45,25 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
+      status: eol
       released_at: '2016-08-31'
     - major: '2'
       status: eol
       released_at: '2018-10-26'
-      snapshot_path: "knowledge/versions/tech-apache-pulsar/2.md"
-      migration_url: "https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11"
+      snapshot_path: knowledge/versions/tech-apache-pulsar/2.md
+      migration_url: https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11
       eol_at: '2024-01-11'
     - major: '3'
       status: eol
       released_at: '2023-05-03'
-      snapshot_path: "knowledge/versions/tech-apache-pulsar/3.md"
-      migration_url: "https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11"
+      snapshot_path: knowledge/versions/tech-apache-pulsar/3.md
+      migration_url: https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11
       eol_at: '2024-12-05'
     - major: '4'
       status: eol
       released_at: '2024-10-21'
-      snapshot_path: "knowledge/versions/tech-apache-pulsar/4.md"
-      migration_url: "https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11"
+      snapshot_path: knowledge/versions/tech-apache-pulsar/4.md
+      migration_url: https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11
       eol_at: '2026-09-24'
     - major: '5'
       status: current
@@ -101,6 +101,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11). endoflife.date product ''apache-pulsar'' (https://endoflife.date/api/v1/products/apache-pulsar), latest c…'
     source_url: https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/apache/pulsar/releases?per_page=100&page=1). github releases apache/pulsar: major 1 last tag v1.18 published 2017-06-17; major 2 first tag v2.2…'
+    source_url: https://api.github.com/repos/apache/pulsar/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

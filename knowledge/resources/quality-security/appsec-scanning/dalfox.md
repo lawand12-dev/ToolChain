@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2020-05-03"
+      status: eol
+      released_at: '2020-05-03'
     - major: '2'
       status: current
-      released_at: "2020-08-09"
+      released_at: '2020-08-09'
     - major: '3'
       status: unknown
-      released_at: "2026-05-25"
+      released_at: '2026-05-25'
 fit:
   use_when:
     - statement: "Authorised DAST/XSS testing of staging web apps where reflected parameter handling needs systematic payload testing."
@@ -74,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/hahwul/dalfox/releases?per_page=100&page=1). github releases hahwul/dalfox: major 1 last tag v1.2.1 published 2020-08-02; major 3 first tag v3.…'
+    source_url: https://api.github.com/repos/hahwul/dalfox/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Dalfox version was not pinned in this entry; check GitHub releases before pinning."
   - "Payload sets, DOM-XSS coverage, and flags vary by major; verify modes for the pinned version."

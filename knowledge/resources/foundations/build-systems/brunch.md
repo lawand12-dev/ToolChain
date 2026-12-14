@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Brunch is a mature tool whose development pace is slow compared with webpack and Vite."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "5.0.1", "lts": null, "tracked_majors": [{major: "3", status: "unknown", released_at: "2019-12-16"}, {major: "4", status: "current", released_at: "2021-02-18"}]}
+versions: {"scheme":"semver","latest_stable":"5.0.1","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2019-12-16"},{"major":"4","status":"current","released_at":"2021-02-18"}]}
 fit:
   use_when:
     - statement: "You maintain a Brunch-based front end and value its fast watch-and-rebuild loop with minimal configuration."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/brunch/brunch/releases?per_page=100&page=1). github releases brunch/brunch: major 3 last tag 3.0.0 published 2019-12-16; major 4 first tag 4.0.…'
+    source_url: https://api.github.com/repos/brunch/brunch/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Brunch release was not recorded; check brunch.io before pinning a plugin set."
   - "Which brunch plugins your legacy build needs was not recorded."

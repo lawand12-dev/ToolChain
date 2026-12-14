@@ -62,32 +62,32 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-02-06"
+      status: eol
+      released_at: '2018-02-06'
     - major: '1'
-      status: unknown
-      released_at: "2018-07-21"
+      status: eol
+      released_at: '2018-07-21'
     - major: '2'
-      status: unknown
-      released_at: "2019-04-17"
+      status: eol
+      released_at: '2019-04-17'
     - major: '3'
-      status: unknown
-      released_at: "2019-11-15"
+      status: eol
+      released_at: '2019-11-15'
     - major: '4'
-      status: unknown
-      released_at: "2020-02-27"
+      status: eol
+      released_at: '2020-02-27'
     - major: '5'
-      status: unknown
-      released_at: "2020-07-24"
+      status: eol
+      released_at: '2020-07-24'
     - major: '6'
-      status: unknown
-      released_at: "2020-08-12"
+      status: eol
+      released_at: '2020-08-12'
     - major: '7'
       status: unknown
-      released_at: "2020-12-02"
+      released_at: '2020-12-02'
     - major: '8'
       status: current
-      released_at: "2021-11-22"
+      released_at: '2021-11-22'
 fit:
   use_when:
     - statement: You want a fast zero-dependency Go binary in pre-commit hooks and CI pipelines to block leaked API keys, JWTs, and PEM private keys before they reach GitHub.
@@ -167,6 +167,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/gitleaks/gitleaks/releases?per_page=100&page=1). github releases gitleaks/gitleaks: major 0 last tag v0.4.0 published 2018-03-10; major 2 first…'
+    source_url: https://api.github.com/repos/gitleaks/gitleaks/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - Enterprise GitHub Action licensing applies specifically to gitleaks/gitleaks-action on private organization repos; running the MIT CLI binary directly in CI remains free.
 spec:

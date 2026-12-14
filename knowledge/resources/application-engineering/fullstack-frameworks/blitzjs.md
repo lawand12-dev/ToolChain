@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2020-04-24"
+      status: eol
+      released_at: '2020-04-24'
     - major: '2'
       status: unknown
-      released_at: "2024-01-04"
+      released_at: '2024-01-04'
     - major: '3'
       status: current
-      released_at: "2025-02-21"
+      released_at: '2025-02-21'
 fit:
   use_when:
     - {statement: "You maintain an existing Blitz.js application using its auth, sessions, and Prisma-oriented data-layer conventions.", evidence_ids: ["ev-002"]}
@@ -274,6 +274,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/blitz-js/blitz/releases?per_page=100&page=1). github releases blitz-js/blitz: major 0 last tag v0.45.5 published 2022-07-15; major 2 first tag…'
+    source_url: https://api.github.com/repos/blitz-js/blitz/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Blitz.js releases."
   - "The maintenance support horizon and migration path from Blitz.js were not pinned in this revision."

@@ -37,31 +37,31 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
+      status: eol
       released_at: '2015-03-06'
     - major: '1'
       status: eol
       released_at: '2016-07-27'
-      snapshot_path: "knowledge/versions/tech-dropwizard/1.md"
-      migration_url: "https://endoflife.date/api/v1/products/dropwizard/releases/1.3"
+      snapshot_path: knowledge/versions/tech-dropwizard/1.md
+      migration_url: https://endoflife.date/api/v1/products/dropwizard/releases/1.3
       eol_at: '2020-12-31'
     - major: '2'
       status: eol
       released_at: '2019-12-10'
-      snapshot_path: "knowledge/versions/tech-dropwizard/2.md"
-      migration_url: "https://endoflife.date/api/v1/products/dropwizard/releases/1.3"
+      snapshot_path: knowledge/versions/tech-dropwizard/2.md
+      migration_url: https://endoflife.date/api/v1/products/dropwizard/releases/1.3
       eol_at: '2024-01-31'
     - major: '3'
       status: eol
       released_at: '2023-03-30'
-      snapshot_path: "knowledge/versions/tech-dropwizard/3.md"
-      migration_url: "https://endoflife.date/api/v1/products/dropwizard/releases/1.3"
+      snapshot_path: knowledge/versions/tech-dropwizard/3.md
+      migration_url: https://endoflife.date/api/v1/products/dropwizard/releases/1.3
       eol_at: '2026-01-31'
     - major: '4'
       status: eol
       released_at: '2023-03-30'
-      snapshot_path: "knowledge/versions/tech-dropwizard/4.md"
-      migration_url: "https://endoflife.date/api/v1/products/dropwizard/releases/1.3"
+      snapshot_path: knowledge/versions/tech-dropwizard/4.md
+      migration_url: https://endoflife.date/api/v1/products/dropwizard/releases/1.3
       eol_at: '2026-01-31'
     - major: '5'
       status: current
@@ -98,6 +98,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/dropwizard/releases/1.3). endoflife.date product ''dropwizard'' (https://endoflife.date/api/v1/products/dropwizard), latest cycle ''5.0''…'
     source_url: https://endoflife.date/api/v1/products/dropwizard/releases/1.3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dropwizard/dropwizard/releases?per_page=100&page=1). github releases dropwizard/dropwizard: major 0 last tag v0.9.3 published 2016-06-22; major…'
+    source_url: https://api.github.com/repos/dropwizard/dropwizard/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

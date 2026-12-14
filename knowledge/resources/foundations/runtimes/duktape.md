@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Mature 2.x line targeting ECMAScript E5/E5.1 with partial newer features; development is slow."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "2.7.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-10-17"}, {major: "1", status: "unknown", released_at: "2014-10-26"}, {major: "2", status: "current", released_at: "2017-01-02"}]}
+versions: {"scheme":"semver","latest_stable":"2.7.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-10-17"},{"major":"1","status":"unknown","released_at":"2014-10-26"},{"major":"2","status":"current","released_at":"2017-01-02"}]}
 fit:
   use_when:
     - statement: "You embed a small portable JavaScript engine in a C/C++ product or constrained device where V8 is too heavy."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/svaarala/duktape/releases?per_page=100&page=1). github releases svaarala/duktape: major 0 last tag v0.12.0 published 2014-10-17; major 2 first…'
+    source_url: https://api.github.com/repos/svaarala/duktape/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Duktape 2.x minor was not recorded; check duktape.org before pinning."
   - "Which modern ECMAScript features your workload needs beyond E5/E5.1 was not recorded."

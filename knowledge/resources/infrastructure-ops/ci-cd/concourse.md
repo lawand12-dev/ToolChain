@@ -47,32 +47,32 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-01-27"
+      status: eol
+      released_at: '2015-01-27'
     - major: '1'
-      status: unknown
-      released_at: "2016-03-29"
+      status: eol
+      released_at: '2016-03-29'
     - major: '2'
-      status: unknown
-      released_at: "2016-08-27"
+      status: eol
+      released_at: '2016-08-27'
     - major: '3'
-      status: unknown
-      released_at: "2017-05-15"
+      status: eol
+      released_at: '2017-05-15'
     - major: '4'
-      status: unknown
-      released_at: "2018-07-26"
+      status: eol
+      released_at: '2018-07-26'
     - major: '5'
-      status: unknown
-      released_at: "2019-03-06"
+      status: eol
+      released_at: '2019-03-06'
     - major: '6'
-      status: unknown
-      released_at: "2020-03-25"
+      status: eol
+      released_at: '2020-03-25'
     - major: '7'
       status: unknown
-      released_at: "2021-02-16"
+      released_at: '2021-02-16'
     - major: '8'
       status: current
-      released_at: "2026-01-15"
+      released_at: '2026-01-15'
 fit:
   use_when:
     - statement: "You want strictly containerised, reproducible pipelines modelled as versioned resources flowing between jobs, with a clear graph UI."
@@ -129,6 +129,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/concourse/concourse/releases?per_page=100&page=1). github releases concourse/concourse: major 0 last tag v0.76.0 published 2016-03-23; major 3…'
+    source_url: https://api.github.com/repos/concourse/concourse/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Concourse release number is not pinned in this entry; check concourse/concourse releases before pinning."
 spec:

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Miniconda/Miniforge installers; environment.yml captures channels and dependencies incl. compiled libraries."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "26.11.0", "lts": null, "tracked_majors": [{major: "4", status: "unknown", released_at: "2016-06-03"}, {major: "22", status: "unknown", released_at: "2022-09-20"}, {major: "23", status: "unknown", released_at: "2023-01-18"}, {major: "24", status: "unknown", released_at: "2024-01-31"}, {major: "25", status: "unknown", released_at: "2025-01-17"}, {major: "26", status: "current", released_at: "2026-01-30"}]}
+versions: {"scheme":"semver","latest_stable":"26.11.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2016-06-03"},{"major":"22","status":"eol","released_at":"2022-09-20"},{"major":"23","status":"eol","released_at":"2023-01-18"},{"major":"24","status":"unknown","released_at":"2024-01-31"},{"major":"25","status":"unknown","released_at":"2025-01-17"},{"major":"26","status":"current","released_at":"2026-01-30"}]}
 fit:
   use_when:
     - statement: "You need reproducible scientific/Python environments with compiled binary dependencies (BLAS, GDAL, CUDA-adjacent libs) across OSes."
@@ -53,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/conda/conda/releases?per_page=100&page=1). github releases conda/conda: major 4 last tag 4.14.0 published 2022-08-03; major 24 first tag 24.1.0…'
+    source_url: https://api.github.com/repos/conda/conda/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Conda release minor was not recorded; check docs.conda.io releases before pinning a conda version."
 spec:

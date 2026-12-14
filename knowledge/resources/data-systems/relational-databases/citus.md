@@ -44,35 +44,35 @@ versions:
   lts: null
   tracked_majors:
     - major: '5'
-      status: unknown
-      released_at: "2016-03-24"
+      status: eol
+      released_at: '2016-03-24'
     - major: '6'
-      status: unknown
-      released_at: "2016-11-10"
+      status: eol
+      released_at: '2016-11-10'
     - major: '7'
-      status: unknown
-      released_at: "2017-08-28"
+      status: eol
+      released_at: '2017-08-28'
     - major: '8'
-      status: unknown
-      released_at: "2018-10-31"
+      status: eol
+      released_at: '2018-10-31'
     - major: '9'
-      status: unknown
-      released_at: "2019-10-10"
+      status: eol
+      released_at: '2019-10-10'
     - major: '10'
-      status: unknown
-      released_at: "2021-02-16"
+      status: eol
+      released_at: '2021-02-16'
     - major: '11'
-      status: unknown
-      released_at: "2022-06-16"
+      status: eol
+      released_at: '2022-06-16'
     - major: '12'
       status: unknown
-      released_at: "2023-07-18"
+      released_at: '2023-07-18'
     - major: '13'
       status: current
-      released_at: "2025-02-06"
+      released_at: '2025-02-06'
     - major: '14'
       status: unknown
-      released_at: "2026-02-17"
+      released_at: '2026-02-17'
 fit:
   use_when:
     - {statement: "PostgreSQL tables have outgrown one node and need distributed tables with sharding by a tenant or key column.", evidence_ids: ["ev-002"]}
@@ -103,6 +103,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/citusdata/citus/releases?per_page=100&page=1). github releases citusdata/citus: major 5 last tag v5.2.2 published 2016-11-07; major 8 first tag…'
+    source_url: https://api.github.com/repos/citusdata/citus/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Citus enterprise and managed service feature boundaries were not verified in this record."

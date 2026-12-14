@@ -37,7 +37,7 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
+      status: eol
       released_at: '2018-07-02'
     - major: '1'
       status: eol
@@ -101,6 +101,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/grails/releases/1). endoflife.date product ''grails'' (https://endoflife.date/api/v1/products/grails), latest cycle ''8.0'', observed 202…'
     source_url: https://endoflife.date/api/v1/products/grails/releases/1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/apache/grails-core/releases?per_page=100&page=1). github releases apache/grails-core: major 0 last tag v0.6 published 2018-07-02; major 4 first…'
+    source_url: https://api.github.com/repos/apache/grails-core/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

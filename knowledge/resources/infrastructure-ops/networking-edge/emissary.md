@@ -47,20 +47,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-07-18"
+      status: eol
+      released_at: '2018-07-18'
     - major: '1'
-      status: unknown
-      released_at: "2020-01-15"
+      status: eol
+      released_at: '2020-01-15'
     - major: '2'
-      status: unknown
-      released_at: "2021-10-19"
+      status: eol
+      released_at: '2021-10-19'
     - major: '3'
       status: unknown
-      released_at: "2022-06-28"
+      released_at: '2022-06-28'
     - major: '4'
       status: current
-      released_at: "2026-03-26"
+      released_at: '2026-03-26'
 fit:
   use_when:
     - statement: "You run microservices on Kubernetes and want Envoy-backed ingress/API-gateway routing (mappings/CRDs, TLS, auth, ratelimit, canary headers) declared from the cluster itself."
@@ -117,6 +117,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/emissary-ingress/emissary/releases?per_page=100&page=1). github releases emissary-ingress/emissary: major 0 last tag v0.86.0 published 2019-12-…'
+    source_url: https://api.github.com/repos/emissary-ingress/emissary/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Emissary-ingress release, supported Kubernetes/Envoy versions, and OSS-vs-Ambassador-commercial feature boundaries are not pinned here; check official docs/releases."
 spec:

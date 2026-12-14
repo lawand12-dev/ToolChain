@@ -57,14 +57,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2019-09-03"
+      status: eol
+      released_at: '2019-09-03'
     - major: '1'
       status: unknown
-      released_at: "2022-09-14"
+      released_at: '2022-09-14'
     - major: '2'
       status: current
-      released_at: "2026-09-04"
+      released_at: '2026-09-04'
 fit:
   use_when:
     - statement: "You want a bundled backend (auth, database, storage, functions, realtime) through hosted or self-hosted APIs/SDKs instead of assembling separate services."
@@ -127,6 +127,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/appwrite/appwrite/releases?per_page=100&page=1). github releases appwrite/appwrite: major 0 last tag 0.15.3 published 2022-07-26; major 2 first…'
+    source_url: https://api.github.com/repos/appwrite/appwrite/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest Appwrite release and current Cloud free/paid tier limits are not pinned here; check appwrite/appwrite releases and official pricing before committing."
 spec:

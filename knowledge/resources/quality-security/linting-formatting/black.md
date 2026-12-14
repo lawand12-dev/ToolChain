@@ -37,20 +37,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '22'
-      status: unknown
-      released_at: "2022-01-29"
+      status: eol
+      released_at: '2022-01-29'
     - major: '23'
       status: unknown
-      released_at: "2023-02-01"
+      released_at: '2023-02-01'
     - major: '24'
       status: unknown
-      released_at: "2024-01-26"
+      released_at: '2024-01-26'
     - major: '25'
       status: unknown
-      released_at: "2025-01-29"
+      released_at: '2025-01-29'
     - major: '26'
       status: current
-      released_at: "2026-01-18"
+      released_at: '2026-01-18'
 fit:
   use_when:
     - statement: "Python projects wanting one deterministic format with no style debates, enforced by a CI check."
@@ -80,6 +80,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/psf/black/releases?per_page=100&page=1). github releases psf/black: major 22 last tag 22.12.0 published 2022-12-09; major 24 first tag 24.1.0 p…'
+    source_url: https://api.github.com/repos/psf/black/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Black version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Preview-style changes between releases can reformat code; pin versions and run a full-format commit on upgrade."

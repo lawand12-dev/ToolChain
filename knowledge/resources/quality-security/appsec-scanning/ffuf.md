@@ -47,14 +47,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-11-08"
+      status: eol
+      released_at: '2018-11-08'
     - major: '1'
       status: unknown
-      released_at: "2020-01-29"
+      released_at: '2020-01-29'
     - major: '2'
       status: current
-      released_at: "2023-02-06"
+      released_at: '2023-02-06'
 fit:
   use_when:
     - statement: "An authorised web assessment needs fast content/parameter/subdomain discovery against staging targets with response filtering."
@@ -111,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/ffuf/ffuf/releases?per_page=100&page=1). github releases ffuf/ffuf: major 0 last tag v0.12 published 2019-11-16; major 2 first tag v2.0.0 publi…'
+    source_url: https://api.github.com/repos/ffuf/ffuf/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable ffuf version was not pinned in this entry; check GitHub releases before pinning."
   - "Wordlist quality/coverage is project-supplied (e.g. SecLists) and was not pinned here."

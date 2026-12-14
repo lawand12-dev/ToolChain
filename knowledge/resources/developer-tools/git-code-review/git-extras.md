@@ -41,23 +41,23 @@ versions:
   latest_stable: "7.5.0"
   tracked_majors:
     - major: '2'
-      status: unknown
-      released_at: "2014-09-20"
+      status: eol
+      released_at: '2014-09-20'
     - major: '3'
-      status: unknown
-      released_at: "2015-04-27"
+      status: eol
+      released_at: '2015-04-27'
     - major: '4'
-      status: unknown
-      released_at: "2015-12-29"
+      status: eol
+      released_at: '2015-12-29'
     - major: '5'
-      status: unknown
-      released_at: "2019-08-16"
+      status: eol
+      released_at: '2019-08-16'
     - major: '6'
       status: unknown
-      released_at: "2020-06-22"
+      released_at: '2020-06-22'
     - major: '7'
       status: current
-      released_at: "2023-04-24"
+      released_at: '2023-04-24'
 fit:
   use_when:
     - {statement: "You repeatedly run report and housekeeping Git tasks — effort stats, changelog drafts, squash, ignore scaffolding — and want small composable commands.", evidence_ids: ["ev-002"]}
@@ -83,6 +83,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/tj/git-extras/releases?per_page=100&page=1). github releases tj/git-extras: major 2 last tag 2.2.0 published 2014-11-18; major 4 first tag 4.0.…'
+    source_url: https://api.github.com/repos/tj/git-extras/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Individual commands vary in maturity and flags; check the installed command help before scripting them in CI."

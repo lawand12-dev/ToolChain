@@ -37,29 +37,29 @@ versions:
   lts: null
   tracked_majors:
     - major: '16'
-      status: unknown
-      released_at: "2023-07-07"
+      status: eol
+      released_at: '2023-07-07'
     - major: '18'
       status: unknown
-      released_at: "2023-05-23"
+      released_at: '2023-05-23'
     - major: '19'
-      status: unknown
-      released_at: "2023-07-07"
+      status: eol
+      released_at: '2023-07-07'
     - major: '20'
       status: unknown
-      released_at: "2023-05-23"
+      released_at: '2023-05-23'
     - major: '21'
       status: unknown
-      released_at: "2023-10-18"
+      released_at: '2023-10-18'
     - major: '22'
       status: unknown
-      released_at: "2024-10-17"
+      released_at: '2024-10-17'
     - major: '23'
       status: unknown
-      released_at: "2025-10-15"
+      released_at: '2025-10-15'
     - major: '24'
       status: current
-      released_at: "2026-11-05"
+      released_at: '2026-11-05'
 fit:
   use_when:
     - {statement: "You build PBX or communications applications with dialplans, channels, queues, and SIP/WebRTC/PSTN bridges.", evidence_ids: ["ev-002"]}
@@ -88,6 +88,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/asterisk/asterisk/releases?per_page=100&page=1). github releases asterisk/asterisk: major 16 last tag 16.30.1 published 2023-07-07; major 22 fi…'
+    source_url: https://api.github.com/repos/asterisk/asterisk/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Asterisk releases."
   - "Certified Asterisk versus community Asterisk support boundaries were not pinned in this revision."

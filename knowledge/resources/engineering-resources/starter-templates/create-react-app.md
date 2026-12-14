@@ -44,23 +44,23 @@ versions:
   latest_stable: "5.0.1"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-07-22"
+      status: eol
+      released_at: '2016-07-22'
     - major: '1'
-      status: unknown
-      released_at: "2017-05-19"
+      status: eol
+      released_at: '2017-05-19'
     - major: '2'
-      status: unknown
-      released_at: "2018-10-02"
+      status: eol
+      released_at: '2018-10-02'
     - major: '3'
-      status: unknown
-      released_at: "2019-04-22"
+      status: eol
+      released_at: '2019-04-22'
     - major: '4'
       status: unknown
-      released_at: "2020-10-23"
+      released_at: '2020-10-23'
     - major: '5'
       status: current
-      released_at: "2021-12-14"
+      released_at: '2021-12-14'
 fit:
   use_when:
     - {statement: "You maintain an existing Create React App project or follow a tutorial built on its conventions and generated layout.", evidence_ids: ["ev-001", "ev-002"]}
@@ -87,6 +87,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/react/create-react-app/releases?per_page=100&page=1). github releases react/create-react-app: major 0 last tag v0.9.5 published 2017-03-09; maj…'
+    source_url: https://api.github.com/repos/react/create-react-app/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable release number was not pinned for this record; pin the exact CRA version when maintaining a legacy project."
   - "Exact migration path (framework vs Vite/Parcel/Rsbuild) depends on the app; follow current React installation guidance for new projects."

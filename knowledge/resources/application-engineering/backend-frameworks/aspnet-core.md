@@ -40,32 +40,32 @@ versions:
   latest_stable: "10.0.16"
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2016-06-27"
+      status: eol
+      released_at: '2016-06-27'
     - major: '2'
-      status: unknown
-      released_at: "2017-08-14"
+      status: eol
+      released_at: '2017-08-14'
     - major: '3'
-      status: unknown
-      released_at: "2019-09-23"
+      status: eol
+      released_at: '2019-09-23'
     - major: '5'
-      status: unknown
-      released_at: "2020-11-10"
+      status: eol
+      released_at: '2020-11-10'
     - major: '6'
       status: unknown
-      released_at: "2021-11-08"
+      released_at: '2021-11-08'
     - major: '7'
       status: unknown
-      released_at: "2022-11-08"
+      released_at: '2022-11-08'
     - major: '8'
       status: unknown
-      released_at: "2023-11-14"
+      released_at: '2023-11-14'
     - major: '9'
       status: unknown
-      released_at: "2024-11-12"
+      released_at: '2024-11-12'
     - major: '10'
       status: current
-      released_at: "2025-11-11"
+      released_at: '2025-11-11'
 fit:
   use_when:
     - {statement: "You are building ASP.NET Core Web APIs, Minimal APIs, or Blazor/server-rendered .NET applications inside the Microsoft ecosystem.", evidence_ids: ["ev-002"]}
@@ -106,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dotnet/aspnetcore/releases?per_page=100&page=1). github releases dotnet/aspnetcore: major 1 last tag 1.1.5 published 2017-11-15; major 3 first…'
+    source_url: https://api.github.com/repos/dotnet/aspnetcore/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns: []
 spec:
   domain: "http_web_backend"

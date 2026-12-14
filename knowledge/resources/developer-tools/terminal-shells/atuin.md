@@ -41,32 +41,32 @@ versions:
   latest_stable: "18.28.0"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2021-04-26"
+      status: eol
+      released_at: '2021-04-26'
     - major: '11'
-      status: unknown
-      released_at: "2022-09-13"
+      status: eol
+      released_at: '2022-09-13'
     - major: '12'
-      status: unknown
-      released_at: "2022-11-06"
+      status: eol
+      released_at: '2022-11-06'
     - major: '13'
       status: unknown
-      released_at: "2023-02-26"
+      released_at: '2023-02-26'
     - major: '14'
       status: unknown
-      released_at: "2023-04-01"
+      released_at: '2023-04-01'
     - major: '15'
       status: unknown
-      released_at: "2023-05-28"
+      released_at: '2023-05-28'
     - major: '16'
       status: unknown
-      released_at: "2023-08-07"
+      released_at: '2023-08-07'
     - major: '17'
       status: unknown
-      released_at: "2023-10-26"
+      released_at: '2023-10-26'
     - major: '18'
       status: current
-      released_at: "2024-02-09"
+      released_at: '2024-02-09'
 fit:
   use_when:
     - {statement: "You want searchable, structured shell history across shells and machines instead of per-shell history files.", evidence_ids: ["ev-002"]}
@@ -93,6 +93,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/atuinsh/atuin/releases?per_page=100&page=1). github releases atuinsh/atuin: major 0 last tag v0.10.0 published 2022-06-06; major 16 first tag v…'
+    source_url: https://api.github.com/repos/atuinsh/atuin/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check atuin.sh or GitHub releases before citing one."
   - "Sync server terms (hosted Atuin Sync vs self-hosted) vary; confirm encryption and retention before enabling sync."

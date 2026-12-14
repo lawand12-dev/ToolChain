@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Fork of MicroPython with Adafruit-Blinka-compatible libraries, USB mass-storage code deployment, and bundle ecosystem."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "11.0.0", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2017-01-09"}, {major: "1", status: "unknown", released_at: "2017-07-19"}, {major: "2", status: "unknown", released_at: "2017-09-12"}, {major: "3", status: "unknown", released_at: "2018-07-09"}, {major: "4", status: "unknown", released_at: "2019-05-20"}, {major: "5", status: "unknown", released_at: "2020-03-02"}, {major: "6", status: "unknown", released_at: "2020-11-16"}, {major: "7", status: "unknown", released_at: "2021-09-20"}, {major: "8", status: "unknown", released_at: "2023-02-06"}, {major: "9", status: "unknown", released_at: "2024-03-18"}, {major: "10", status: "unknown", released_at: "2025-10-01"}, {major: "11", status: "current", released_at: "2026-12-08"}]}
+versions: {"scheme":"semver","latest_stable":"11.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-01-09"},{"major":"1","status":"eol","released_at":"2017-07-19"},{"major":"2","status":"eol","released_at":"2017-09-12"},{"major":"3","status":"eol","released_at":"2018-07-09"},{"major":"4","status":"eol","released_at":"2019-05-20"},{"major":"5","status":"eol","released_at":"2020-03-02"},{"major":"6","status":"eol","released_at":"2020-11-16"},{"major":"7","status":"eol","released_at":"2021-09-20"},{"major":"8","status":"unknown","released_at":"2023-02-06"},{"major":"9","status":"unknown","released_at":"2024-03-18"},{"major":"10","status":"unknown","released_at":"2025-10-01"},{"major":"11","status":"current","released_at":"2026-12-08"}]}
 fit:
   use_when:
     - statement: "You teach embedded Python or ship maker/education devices where drag-and-drop deployment and friendly libraries matter."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/adafruit/circuitpython/releases?per_page=100&page=1). github releases adafruit/circuitpython: major 0 last tag 0.10.1 published 2017-05-22; maj…'
+    source_url: https://api.github.com/repos/adafruit/circuitpython/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable CircuitPython release per board was not recorded; check circuitpython.org/downloads before flashing fleets."
 spec:

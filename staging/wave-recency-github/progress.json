@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-12-14",
+  "pool_records": 464,
+  "pool_unknown_released_entries": 1504,
+  "pool_strict_no_package_name_records": 457,
+  "pool_distinct_github_slugs": 459,
+  "processed_records": 161,
+  "drafted_records": 74,
+  "drafted_entries": 186,
+  "residual_records": 87,
+  "residual_by_reason": {
+    "rule-not-met": 87
+  },
+  "fetches_used": 300,
+  "fetches_cap": 300,
+  "cache_hits": 2,
+  "cached_slugs": 159,
+  "next_unprocessed_record_id": "tech:gvisor",
+  "stop_reason": "cap-reached"
+}

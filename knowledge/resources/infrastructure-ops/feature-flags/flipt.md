@@ -53,14 +53,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2019-02-16"
+      status: eol
+      released_at: '2019-02-16'
     - major: '1'
       status: unknown
-      released_at: "2020-10-31"
+      released_at: '2020-10-31'
     - major: '2'
       status: current
-      released_at: "2025-08-12"
+      released_at: '2025-08-12'
 fit:
   use_when:
     - statement: "You want feature flags as Git-managed code with REST/gRPC evaluation and real-time updates, self-hosted or on the hosted Pro tier."
@@ -116,6 +116,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/flipt-io/flipt/releases?per_page=100&page=1). github releases flipt-io/flipt: major 0 last tag v0.18.1 published 2020-09-30; major 2 first tag…'
+    source_url: https://api.github.com/repos/flipt-io/flipt/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Hosted Pro plan limits beyond the pricing-page summary were not pinned here."
   - "Only-vs-or-later GPL grant wording beyond the GPLv3 LICENSE text was not pinned here."

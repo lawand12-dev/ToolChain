@@ -43,17 +43,17 @@ versions:
   latest_stable: "8.0.1"
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2017-05-17"
+      status: eol
+      released_at: '2017-05-17'
     - major: '6'
-      status: unknown
-      released_at: "2022-11-02"
+      status: eol
+      released_at: '2022-11-02'
     - major: '7'
       status: unknown
-      released_at: "2023-11-15"
+      released_at: '2023-11-15'
     - major: '8'
       status: current
-      released_at: "2026-09-29"
+      released_at: '2026-09-29'
 fit:
   use_when:
     - {statement: "You start a new Electron desktop app and want an official starter template already wired for packaging and publishing.", evidence_ids: ["ev-002"]}
@@ -86,6 +86,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/electron/forge/releases?per_page=100&page=1). github releases electron/forge: major 3 last tag v3.0.0 published 2017-05-17; major 6 first tag v…'
+    source_url: https://api.github.com/repos/electron/forge/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable release number was not pinned for this record; pin the Forge and template versions used to scaffold each project."
   - "Exact starter template and maker/publisher list varies by Forge version; confirm against the docs for your pinned version."

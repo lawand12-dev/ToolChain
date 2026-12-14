@@ -47,20 +47,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-01-02"
+      status: eol
+      released_at: '2018-01-02'
     - major: '1'
-      status: unknown
-      released_at: "2018-02-11"
+      status: eol
+      released_at: '2018-02-11'
     - major: '2'
-      status: unknown
-      released_at: "2019-02-02"
+      status: eol
+      released_at: '2019-02-02'
     - major: '3'
       status: unknown
-      released_at: "2021-03-08"
+      released_at: '2021-03-08'
     - major: '4'
       status: current
-      released_at: "2024-06-24"
+      released_at: '2024-06-24'
 fit:
   use_when:
     - statement: "You want a self-hosted, programmable (Python) CI master/worker system for complex build/test/release matrices across machines you operate."
@@ -117,6 +117,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/buildbot/buildbot/releases?per_page=100&page=1). github releases buildbot/buildbot: major 0 last tag v0.9.15 published 2018-01-02; major 2 firs…'
+    source_url: https://api.github.com/repos/buildbot/buildbot/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Buildbot release numbers are not pinned here; check buildbot/buildbot releases and pin master/worker versions together."
 spec:

@@ -47,17 +47,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2014-03-03"
+      status: eol
+      released_at: '2014-03-03'
     - major: '1'
-      status: unknown
-      released_at: "2014-10-16"
+      status: eol
+      released_at: '2014-10-16'
     - major: '2'
       status: unknown
-      released_at: "2021-09-28"
+      released_at: '2021-09-28'
     - major: '5'
       status: current
-      released_at: "2025-12-02"
+      released_at: '2025-12-02'
 fit:
   use_when:
     - {statement: "You need to run a multi-service app (app plus database or cache) locally or in CI from one declarative compose.yaml.", evidence_ids: ["ev-002"]}
@@ -86,6 +86,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/docker/compose/releases?per_page=100&page=1). github releases docker/compose: major 0 last tag 0.5.2 published 2014-07-31; major 2 first tag v2…'
+    source_url: https://api.github.com/repos/docker/compose/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Compose release was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Profile, override-file, and Compose Spec feature behaviour varies by plugin version; pin the version in CI."

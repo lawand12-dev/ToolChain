@@ -58,26 +58,26 @@ versions:
   latest_stable: "6.3.5"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2020-03-27"
+      status: eol
+      released_at: '2020-03-27'
     - major: '1'
-      status: unknown
-      released_at: "2020-04-11"
+      status: eol
+      released_at: '2020-04-11'
     - major: '2'
-      status: unknown
-      released_at: "2021-08-30"
+      status: eol
+      released_at: '2021-08-30'
     - major: '3'
-      status: unknown
-      released_at: "2022-01-03"
+      status: eol
+      released_at: '2022-01-03'
     - major: '4'
       status: unknown
-      released_at: "2023-09-28"
+      released_at: '2023-09-28'
     - major: '5'
       status: unknown
-      released_at: "2024-12-10"
+      released_at: '2024-12-10'
     - major: '6'
       status: current
-      released_at: "2026-08-11"
+      released_at: '2026-08-11'
 fit:
   use_when:
     - {statement: "You want a modern, simple SQL/table GUI with a free GPL community edition for everyday database work.", evidence_ids: ["ev-002"]}
@@ -110,6 +110,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/beekeeper-studio/beekeeper-studio/releases?per_page=100&page=1). github releases beekeeper-studio/beekeeper-studio: major 0 last tag v0.1.3 pub…'
+    source_url: https://api.github.com/repos/beekeeper-studio/beekeeper-studio/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Community versus Ultimate feature boundaries change over time; verify current terms before standardising on Ultimate features."

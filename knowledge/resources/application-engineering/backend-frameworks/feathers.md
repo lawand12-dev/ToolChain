@@ -37,20 +37,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2014-01-06"
+      status: eol
+      released_at: '2014-01-06'
     - major: '1'
-      status: unknown
-      released_at: "2014-10-03"
+      status: eol
+      released_at: '2014-10-03'
     - major: '2'
-      status: unknown
-      released_at: "2016-03-19"
+      status: eol
+      released_at: '2016-03-19'
     - major: '4'
       status: unknown
-      released_at: "2019-10-26"
+      released_at: '2019-10-26'
     - major: '5'
       status: current
-      released_at: "2023-02-24"
+      released_at: '2023-02-24'
 fit:
   use_when:
     - {statement: "You are building a Node.js API that needs REST plus realtime events from the same services.", evidence_ids: ["ev-002"]}
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/feathersjs/feathers/releases?per_page=100&page=1). github releases feathersjs/feathers: major 0 last tag 0.4.0 published 2014-04-08; major 2 fi…'
+    source_url: https://api.github.com/repos/feathersjs/feathers/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official FeathersJS releases."
 spec:

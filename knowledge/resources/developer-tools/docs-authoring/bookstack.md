@@ -41,26 +41,26 @@ versions:
   latest_stable: "26.12"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-01-31"
+      status: eol
+      released_at: '2016-01-31'
     - major: '21'
-      status: unknown
-      released_at: "2021-04-09"
+      status: eol
+      released_at: '2021-04-09'
     - major: '22'
-      status: unknown
-      released_at: "2022-02-26"
+      status: eol
+      released_at: '2022-02-26'
     - major: '23'
       status: unknown
-      released_at: "2023-01-31"
+      released_at: '2023-01-31'
     - major: '24'
       status: unknown
-      released_at: "2024-02-28"
+      released_at: '2024-02-28'
     - major: '25'
       status: unknown
-      released_at: "2025-02-26"
+      released_at: '2025-02-26'
     - major: '26'
       status: current
-      released_at: "2026-03-15"
+      released_at: '2026-03-15'
 fit:
   use_when:
     - {statement: "You want a browsable internal wiki with books, chapters, page hierarchy, and role-based permissions on your own server.", evidence_ids: ["ev-002"]}
@@ -92,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/BookStackApp/BookStack/releases?per_page=100&page=1). github releases BookStackApp/BookStack: major 0 last tag v0.31.8 published 2021-03-13; ma…'
+    source_url: https://api.github.com/repos/BookStackApp/BookStack/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check bookstackapp.com before citing one."
   - "Self-hosting needs PHP, Composer, and MariaDB/MySQL operations; confirm supported versions for your upgrade path."

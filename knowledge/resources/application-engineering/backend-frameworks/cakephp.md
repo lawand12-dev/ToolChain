@@ -37,7 +37,7 @@ versions:
   lts: null
   tracked_majors:
     - major: '2'
-      status: unknown
+      status: eol
       released_at: '2017-03-01'
     - major: '3'
       status: unknown
@@ -80,6 +80,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/cakephp/releases/5.4). endoflife.date product ''cakephp'' (https://endoflife.date/api/v1/products/cakephp), latest cycle ''5.4'', observe…'
     source_url: https://endoflife.date/api/v1/products/cakephp/releases/5.4
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/cakephp/cakephp/releases?per_page=100&page=1). github releases cakephp/cakephp: major 2 last tag 2.10.24 published 2020-12-16; major 5 first ta…'
+    source_url: https://api.github.com/repos/cakephp/cakephp/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

@@ -47,23 +47,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '4'
-      status: unknown
-      released_at: "2020-08-18"
+      status: eol
+      released_at: '2020-08-18'
     - major: '5'
-      status: unknown
-      released_at: "2021-02-09"
+      status: eol
+      released_at: '2021-02-09'
     - major: '6'
       status: unknown
-      released_at: "2022-03-15"
+      released_at: '2022-03-15'
     - major: '24'
       status: unknown
-      released_at: "2024-02-07"
+      released_at: '2024-02-07'
     - major: '25'
       status: unknown
-      released_at: "2025-01-20"
+      released_at: '2025-01-20'
     - major: '26'
       status: current
-      released_at: "2026-01-08"
+      released_at: '2026-01-08'
 fit:
   use_when:
     - statement: "CI gates for playbooks/roles/collections where naming, handler, and structure rules must fail review."
@@ -113,6 +113,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/ansible/ansible-lint/releases?per_page=100&page=1). github releases ansible/ansible-lint: major 4 last tag v4.3.7 published 2020-11-03; major 6…'
+    source_url: https://api.github.com/repos/ansible/ansible-lint/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable ansible-lint version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

@@ -63,23 +63,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2016-10-07"
+      status: eol
+      released_at: '2016-10-07'
     - major: '2022'
-      status: unknown
-      released_at: "2022-06-01"
+      status: eol
+      released_at: '2022-06-01'
     - major: '2023'
       status: unknown
-      released_at: "2023-01-10"
+      released_at: '2023-01-10'
     - major: '2024'
       status: unknown
-      released_at: "2024-01-09"
+      released_at: '2024-01-09'
     - major: '2025'
       status: unknown
-      released_at: "2025-01-08"
+      released_at: '2025-01-08'
     - major: '2026'
       status: current
-      released_at: "2026-01-22"
+      released_at: '2026-01-22'
 fit:
   use_when:
     - statement: "You want encrypted vault/secrets storage for people and applications (Secrets Manager projects, access policies, CLI/API retrieval) in hosted cloud or self-hosted form."
@@ -142,6 +142,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/bitwarden/server/releases?per_page=100&page=1). github releases bitwarden/server: major 1 last tag v1.48.1 published 2022-04-20; major 2024 fir…'
+    source_url: https://api.github.com/repos/bitwarden/server/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact current plan pricing/limits per product (Passwords, Secrets Manager, enterprise) and latest server release are not pinned here; check official Bitwarden pricing/help and bitwarden/server releases."
 spec:

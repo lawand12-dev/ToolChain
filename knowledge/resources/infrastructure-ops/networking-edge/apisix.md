@@ -47,16 +47,16 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
+      status: eol
       released_at: '2019-06-04'
     - major: '1'
-      status: unknown
+      status: eol
       released_at: '2020-01-15'
     - major: '2'
       status: eol
       released_at: '2020-10-28'
-      snapshot_path: "knowledge/versions/tech-apisix/2.md"
-      migration_url: "https://endoflife.date/api/v1/products/apache-apisix/releases/2.15"
+      snapshot_path: knowledge/versions/tech-apisix/2.md
+      migration_url: https://endoflife.date/api/v1/products/apache-apisix/releases/2.15
       eol_at: '2023-03-03'
     - major: '3'
       status: current
@@ -120,6 +120,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/apache-apisix/releases/2.15). endoflife.date product ''apache-apisix'' (https://endoflife.date/api/v1/products/apache-apisix), latest c…'
     source_url: https://endoflife.date/api/v1/products/apache-apisix/releases/2.15
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/apache/apisix/releases?per_page=100&page=1). github releases apache/apisix: major 0 last tag v0.9 published 2019-11-15; major 3 first tag 3.0.0…'
+    source_url: https://api.github.com/repos/apache/apisix/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

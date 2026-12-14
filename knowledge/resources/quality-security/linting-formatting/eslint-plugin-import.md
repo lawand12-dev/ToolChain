@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.32.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.32.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-03-17"}, {major: "1", status: "unknown", released_at: "2016-02-25"}, {major: "2", status: "current", released_at: "2021-02-10"}]}
+versions: {"scheme":"semver","latest_stable":"2.32.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-03-17"},{"major":"1","status":"eol","released_at":"2016-02-25"},{"major":"2","status":"current","released_at":"2021-02-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Import with sanity (eslint-plugin-import package)."
@@ -88,6 +88,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/import-js/eslint-plugin-import). README for import-js/eslint-plugin-import describes “Import with sanity (eslint-plugin-import package).” (heading: eslint-plugin-i…'
     source_url: https://github.com/import-js/eslint-plugin-import
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/import-js/eslint-plugin-import/releases?per_page=100&page=1). github releases import-js/eslint-plugin-import: major 0 last tag v0.12.2 publishe…'
+    source_url: https://api.github.com/repos/import-js/eslint-plugin-import/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

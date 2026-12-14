@@ -41,14 +41,14 @@ versions:
   latest_stable: "2.14.2"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2021-08-12"
+      status: eol
+      released_at: '2021-08-12'
     - major: '1'
       status: unknown
-      released_at: "2022-12-25"
+      released_at: '2022-12-25'
     - major: '2'
       status: current
-      released_at: "2024-02-19"
+      released_at: '2024-02-19'
 fit:
   use_when:
     - {statement: "Your commits follow Conventional Commits and you want release notes generated from history instead of hand-written.", evidence_ids: ["ev-002"]}
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/orhun/git-cliff/releases?per_page=100&page=1). github releases orhun/git-cliff: major 0 last tag v0.10.0 published 2022-11-20; major 2 first ta…'
+    source_url: https://api.github.com/repos/orhun/git-cliff/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check git-cliff.org or GitHub releases before citing one."
   - "Output fidelity depends on Conventional Commits adoption; nonconforming commits land in fallback/uncategorised sections."

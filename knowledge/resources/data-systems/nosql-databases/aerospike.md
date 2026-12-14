@@ -44,20 +44,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '4'
-      status: unknown
-      released_at: "2022-04-05"
+      status: eol
+      released_at: '2022-04-05'
     - major: '5'
-      status: unknown
-      released_at: "2022-03-31"
+      status: eol
+      released_at: '2022-03-31'
     - major: '6'
       status: unknown
-      released_at: "2022-04-27"
+      released_at: '2022-04-27'
     - major: '7'
       status: unknown
-      released_at: "2023-11-15"
+      released_at: '2023-11-15'
     - major: '8'
       status: current
-      released_at: "2025-01-23"
+      released_at: '2025-01-23'
 fit:
   use_when:
     - {statement: "Applications need sub-millisecond key-value reads and writes replicated across a cluster with predictable latency.", evidence_ids: ["ev-002"]}
@@ -88,6 +88,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/aerospike/aerospike-server/releases?per_page=100&page=1). github releases aerospike/aerospike-server: major 4 last tag 4.9.0.37 published 2022-…'
+    source_url: https://api.github.com/repos/aerospike/aerospike-server/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Aerospike enterprise feature boundaries and managed pricing were not verified in this record."

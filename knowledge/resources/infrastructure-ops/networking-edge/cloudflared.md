@@ -63,26 +63,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '2020'
-      status: unknown
-      released_at: "2020-06-30"
+      status: eol
+      released_at: '2020-06-30'
     - major: '2021'
-      status: unknown
-      released_at: "2021-01-13"
+      status: eol
+      released_at: '2021-01-13'
     - major: '2022'
-      status: unknown
-      released_at: "2022-01-06"
+      status: eol
+      released_at: '2022-01-06'
     - major: '2023'
-      status: unknown
-      released_at: "2023-01-16"
+      status: eol
+      released_at: '2023-01-16'
     - major: '2024'
       status: unknown
-      released_at: "2024-01-10"
+      released_at: '2024-01-10'
     - major: '2025'
       status: unknown
-      released_at: "2025-01-07"
+      released_at: '2025-01-07'
     - major: '2026'
       status: current
-      released_at: "2026-01-20"
+      released_at: '2026-01-20'
 fit:
   use_when:
     - statement: "You must expose a local/on-prem service (HTTP, TCP, SSH) on a Cloudflare hostname without opening inbound firewall ports or exposing the origin IP."
@@ -145,6 +145,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/cloudflare/cloudflared/releases?per_page=100&page=1). github releases cloudflare/cloudflared: major 2020 last tag 2020.11.11 published 2020-11-…'
+    source_url: https://api.github.com/repos/cloudflare/cloudflared/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest cloudflared release and current Zero Trust/Tunnel plan limits are not pinned here; check cloudflare/cloudflared releases and official Cloudflare docs/pricing before production exposure."
 spec:

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Conan 2.x is the current line; recipes build from source or consume prebuilt binaries.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "2.35.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2017-09-20"}, {major: "1", status: "unknown", released_at: "2018-01-10"}, {major: "2", status: "current", released_at: "2023-02-22"}]}
+versions: {"scheme":"semver","latest_stable":"2.35.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-09-20"},{"major":"1","status":"unknown","released_at":"2018-01-10"},{"major":"2","status":"current","released_at":"2023-02-22"}]}
 fit:
   use_when:
     - statement: You manage C/C++ dependencies reproducibly across compilers and configurations with recipes and binary caching.
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/conan-io/conan/releases?per_page=100&page=1). github releases conan-io/conan: major 0 last tag 0.30.3 published 2017-12-15; major 2 first tag 2…'
+    source_url: https://api.github.com/repos/conan-io/conan/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - The exact latest stable Conan 2.x minor was not recorded; check docs.conan.io or GitHub releases before pinning.
 spec:

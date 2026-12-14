@@ -37,26 +37,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-05-23"
+      status: eol
+      released_at: '2015-05-23'
     - major: '1'
-      status: unknown
-      released_at: "2015-10-27"
+      status: eol
+      released_at: '2015-10-27'
     - major: '2'
-      status: unknown
-      released_at: "2018-09-18"
+      status: eol
+      released_at: '2018-09-18'
     - major: '3'
-      status: unknown
-      released_at: "2021-09-01"
+      status: eol
+      released_at: '2021-09-01'
     - major: '4'
-      status: unknown
-      released_at: "2022-07-20"
+      status: eol
+      released_at: '2022-07-20'
     - major: '5'
       status: unknown
-      released_at: "2023-06-29"
+      released_at: '2023-06-29'
     - major: '6'
       status: current
-      released_at: "2025-01-16"
+      released_at: '2025-01-16'
 fit:
   use_when:
     - {statement: "You want a self-hosted, language-agnostic pub/sub server with WebSocket, SSE, and HTTP-streaming transports.", evidence_ids: ["ev-002"]}
@@ -91,6 +91,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/centrifugal/centrifugo/releases?per_page=100&page=1). github releases centrifugal/centrifugo: major 0 last tag v0.3.0 published 2015-09-20; maj…'
+    source_url: https://api.github.com/repos/centrifugal/centrifugo/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Centrifugo version was not verified in this revision; check the official Centrifugo releases."
   - "Centrifugo Cloud pricing and feature boundaries were not verified in this revision."
