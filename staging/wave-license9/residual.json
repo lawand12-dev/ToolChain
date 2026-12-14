@@ -1,0 +1,254 @@
+[
+ {
+  "record_id": "resource:chatbot-arena",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official homepage https://lmarena.ai/ fetched this session (HTTP 200, final URL https://arena.ai/) contains no license-grant statement in its extracted text, which opens verbatim 'Arena AI: The Official AI Ranking & LLM Leaderboard'. No multi-license statement and no named grant for the Chatbot Arena dataset. Not drafted.",
+  "source_url": "https://lmarena.ai/"
+ },
+ {
+  "record_id": "resource:cifar-10",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official dataset page https://www.cs.toronto.edu/~kriz/cifar.html fetched this session (HTTP 200, final URL https://cave.cs.toronto.edu/kriz/cifar.html) returned no license/copyright-grant contexts in its extracted text, which opens verbatim 'CIFAR-10 and CIFAR-100 datasets The CIFAR-10 and CIFAR-100 datasets are labeled subsets of the 80 million tiny images dataset.' No named grant and no multi-license statement. Not drafted.",
+  "source_url": "https://www.cs.toronto.edu/~kriz/cifar.html"
+ },
+ {
+  "record_id": "resource:claude-md",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official docs page https://code.claude.com/docs/en/memory fetched this session (HTTP 200) returned no license-grant contexts in its extracted text, which opens verbatim 'How Claude remembers your project - Claude Code Docs'. No license/copyright grant for the CLAUDE.md convention is stated. Not drafted.",
+  "source_url": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "record_id": "resource:continue-rules",
+  "reason_code": "unnamed-free-open-claim",
+  "reason": "Official homepage https://continue.dev/ fetched this session (HTTP 200) states only verbatim 'our open-source codebase remains freely available as a foundation for others' and the FAQ heading verbatim 'Is the open source still available?' — an unnamed open-source claim with no named license and no grant stated for Continue rules files. Not drafted.",
+  "source_url": "https://continue.dev/"
+ },
+ {
+  "record_id": "resource:copilot-instructions",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official GitHub docs page fetched this session (HTTP 200, final URL https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) returned only navigation/billing license-word hits in its extracted text, e.g. verbatim 'View license usage' and 'License changes Azure billing'. No license/copyright grant for copilot instruction files. Not drafted.",
+  "source_url": "https://docs.github.com/en/copilot/customizing-copilot/adding-custom-instructions-for-github-copilot"
+ },
+ {
+  "record_id": "resource:cursor-rules",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official docs URL https://docs.cursor.com/context/rules fetched this session (HTTP 200) redirects to https://docs.grok.com/build and its extracted text, opening verbatim 'Agents Window overview | SpaceXSI Docs', contains no license-grant statement for Cursor rules. Not drafted.",
+  "source_url": "https://docs.cursor.com/context/rules"
+ },
+ {
+  "record_id": "resource:exercism",
+  "reason_code": "mixed-per-class-licenses-no-single-grant",
+  "reason": "Official Terms of Service https://exercism.org/docs/using/legal/terms-of-service fetched this session (HTTP 200) states per-class terms verbatim 'many of the resources on our Platform are licensed under an open source license. You are free to re-use such content subject to that respective license', 'All of the exercises delivered through the platform have been built by a community of volunteers and are licensed mainly under the MIT License', and 'we will distribute your User Contributed Content under the terms of the Creative Commons BY-NC-SA license' (no version in that sentence). The separate official licenses page https://exercism.org/docs/using/licenses fetched this session (HTTP 200) states verbatim 'Exercism uses various licenses for different repositories and content' and lists verbatim 'MIT AGPL 3.0 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International' — licenses for different repositories/content classes, with the exercises class only 'mainly' MIT. No one license (or honest single AND/OR expression) is stated for the Exercism platform record as a whole. Not drafted.",
+  "source_url": "https://exercism.org/docs/using/licenses"
+ },
+ {
+  "record_id": "resource:glue",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official homepage https://gluebenchmark.com/ fetched this session (HTTP 200) returned only the script-shell extracted text verbatim 'GLUE Benchmark GLUE Benchmark You need to enable JavaScript to run this app.' No license/copyright/permission statement and no named grant for GLUE. Not drafted.",
+  "source_url": "https://gluebenchmark.com/"
+ },
+ {
+  "record_id": "resource:imagenet",
+  "reason_code": "official-page-unreachable-this-session",
+  "reason": "Official download page https://www.image-net.org/download.php could not be fetched this session: shell fetch error verbatim 'URLError(ConnectionResetError(104, 'Connection reset by peer'))'. No grant text was obtained from the official page this session, so nothing may be drafted.",
+  "source_url": "https://www.image-net.org/download.php"
+ },
+ {
+  "record_id": "resource:javascript30",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official repository page https://github.com/wesbos/JavaScript30 fetched this session (HTTP 200) returned no license-grant contexts in its extracted text, which opens verbatim 'GitHub - wesbos/JavaScript30: 30 Day Vanilla JS Challenge'. No named license grant for the course materials and no multi-license statement. Not drafted.",
+  "source_url": "https://github.com/wesbos/JavaScript30"
+ },
+ {
+  "record_id": "resource:kiro-steering",
+  "reason_code": "scope-mismatch-product-license",
+  "reason": "Official license page https://kiro.dev/license/ fetched this session (HTTP 200) states verbatim 'The Kiro IDE and Kiro CLI are each licensed to you as “AWS Content” under the AWS Customer Agreement or other written agreement with us governing your use of AWS services, and the AWS Intellectual Property License' — product terms for the IDE/CLI. No license grant for Kiro steering files/the steering convention, this record's subject, is stated. Product license may not be drafted as the format's license. Not drafted.",
+  "source_url": "https://kiro.dev/license/"
+ },
+ {
+  "record_id": "resource:roo-rules",
+  "reason_code": "unnamed-free-open-claim",
+  "reason": "Official site https://roocode.com/ fetched this session (HTTP 200, final URL https://roomote.dev/) states only unnamed open-source claims verbatim 'Single-tenant by design, open source, and portable' and 'Open source Read it, run it, modify it, trust it.' No named license/grant, and none stated for Roo rules files. Not drafted.",
+  "source_url": "https://roocode.com/"
+ },
+ {
+  "record_id": "resource:teach-yourself-cs",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official homepage https://teachyourselfcs.com/ fetched this session (HTTP 200) returned only unrelated open-source-word contexts in its extracted text, e.g. verbatim 'breakthrough open-source projects, technical leadership or high-quality individual contributions' and 'How does this compare to Open Source Society or freeCodeCamp curricula?' No named license grant for the teach-yourself-cs guide itself. Not drafted.",
+  "source_url": "https://teachyourselfcs.com/"
+ },
+ {
+  "record_id": "resource:trae-rules",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official homepage https://www.trae.ai/ fetched this session (HTTP 200) returned only the extracted opening verbatim 'TRAE - Collaborate with Intelligence Ship Faster with TRAE Download TRAE TRAE Web -->' with no license-grant statement. No named grant for Trae rules. Not drafted.",
+  "source_url": "https://www.trae.ai/"
+ },
+ {
+  "record_id": "resource:wikitext",
+  "reason_code": "conflicting-multi-license-statements",
+  "reason": "Official HF sources fetched this session conflict. HF API https://huggingface.co/api/datasets/Salesforce/wikitext (HTTP 200) returns cardData license verbatim '['cc-by-sa-3.0', 'gfdl']', and the README https://huggingface.co/datasets/Salesforce/wikitext/raw/main/README.md (HTTP 200) frontmatter lists verbatim 'license: - cc-by-sa-3.0 - gfdl' (a bare list: no AND/OR operator stated, and no GFDL version stated), while the same README's Licensing Information section states verbatim 'The dataset is available under the [Creative Commons Attribution-ShareAlike License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).' and its Dataset Summary states only the unversioned verbatim 'available under the Creative Commons Attribution-ShareAlike License'. The official blog homepage named in the record was unreachable this session (shell verbatim \"URLError(gaierror(-2, 'Name or service not known'))\"). CC-BY-SA 3.0 in frontmatter/API vs CC BY-SA 4.0 in body, plus a versionless GFDL entry with no stated operator, cannot be drafted as one SPDX expression without inventing a version and operator. Not drafted.",
+  "source_url": "https://huggingface.co/datasets/Salesforce/wikitext"
+ },
+ {
+  "record_id": "resource:windsurf-rules",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official docs URL https://docs.windsurf.com/windsurf/cascade/memories fetched this session (HTTP 200) redirects to https://docs.devin.ai/desktop/devin-local/customizations and returned only embedded SDK type-name license-word hits in its extracted text, e.g. verbatim 'AuthInstallLicenseParams' and 'AuthInstallLicenseResponse'. No license grant for Windsurf rules files. Not drafted.",
+  "source_url": "https://docs.windsurf.com/windsurf/cascade/memories"
+ },
+ {
+  "record_id": "resource:wmt",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official WMT23 page https://www.statmt.org/wmt23/ fetched this session (HTTP 200, final URL http://www2.statmt.org/wmt23/) returned no license-grant contexts in its extracted text, which opens verbatim 'WMT 2023 Home Table of Contents IMPORTANT DATES OVERVIEW'. No named grant for the WMT datasets. Not drafted.",
+  "source_url": "https://www.statmt.org/wmt23/"
+ },
+ {
+  "record_id": "skill:travisvn-awesome-claude-skills",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official README https://raw.githubusercontent.com/travisvn/awesome-claude-skills/main/README.md fetched this session (HTTP 200) states only the unnamed free-use claim verbatim 'Community and custom skills are free to use, though some may require external services (APIs, databases, etc.) that have their own costs.' No named license grant for this curated list and no multi-license statement. Not drafted.",
+  "source_url": "https://raw.githubusercontent.com/travisvn/awesome-claude-skills/main/README.md"
+ },
+ {
+  "record_id": "tech:arm-gnu",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official Arm page https://developer.arm.com/tools-and-software/gnu-toolchain fetched this session contains only navigation and the footer verbatim 'Copyright © 1995-2026 Arm Limited (or its affiliates). All rights reserved.' (webfetch HTTP 200; the shell fetch in the same screen returned verbatim \"<HTTPError 403: 'Forbidden'>\"). No license grant for the Arm GNU Toolchain and no multi-license statement is stated on the fetched page. Not drafted.",
+  "source_url": "https://developer.arm.com/tools-and-software/gnu-toolchain"
+ },
+ {
+  "record_id": "tech:assembly",
+  "reason_code": "scope-mismatch-manual-only-license",
+  "reason": "Official GNU assembler manual https://sourceware.org/binutils/docs/as/ fetched this session (HTTP 200) states verbatim 'This file is a user guide to the GNU assembler as (GNU Binutils) version 2.47. This document is distributed under the terms of the GNU Free Documentation License.' That GFDL grant covers the manual document only; this record is the assembly language, not the as manual. Manual license may not be drafted as the language's license. Not drafted.",
+  "source_url": "https://sourceware.org/binutils/docs/as/"
+ },
+ {
+  "record_id": "tech:balena",
+  "reason_code": "unnamed-open-source-claim-no-single-grant",
+  "reason": "Official homepage https://www.balena.io/ fetched this session (HTTP 200) shows only the navigation item verbatim 'Open source' among its extracted license-word contexts, with no license name stated for the balena platform. No single named grant and no multi-license statement for this record. Not drafted.",
+  "source_url": "https://www.balena.io/"
+ },
+ {
+  "record_id": "tech:c",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official WG14 page https://www.open-std.org/jtc1/sc22/wg14/ fetched this session (HTTP 200) returned no license/copyright-grant contexts in its extracted text, which opens verbatim 'ISO/IEC JTC1/SC22/WG14 - C Welcome to the official home of JTC1/SC22/WG14 - C'. No named grant for the C standard/language. Not drafted.",
+  "source_url": "https://www.open-std.org/jtc1/sc22/wg14/"
+ },
+ {
+  "record_id": "tech:cobol",
+  "reason_code": "official-page-unreachable-this-session",
+  "reason": "Official homepage https://www.cobol.org/ could not be fetched this session: shell fetch error verbatim 'URLError(ConnectionResetError(104, 'Connection reset by peer'))'. No grant text was obtained from the official page this session. Not drafted.",
+  "source_url": "https://www.cobol.org/"
+ },
+ {
+  "record_id": "tech:cpp",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official WG21 page https://www.open-std.org/jtc1/sc22/wg21/ fetched this session (HTTP 200) returned no license/copyright-grant contexts in its extracted text, which opens verbatim 'ISO/IEC JTC1/SC22/WG21 - The C++ Standards Committee - ISOCPP'. No named grant for the C++ standard/language. Not drafted.",
+  "source_url": "https://www.open-std.org/jtc1/sc22/wg21/"
+ },
+ {
+  "record_id": "tech:dtrace",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official site https://dtrace.org/ fetched this session (HTTP 200) describes the tool verbatim 'DTrace is a performance analysis and troubleshooting tool that is included by default with various operating systems, including Solaris, Mac OS X and FreeBSD' — no CDDL or any other license grant is stated on the fetched page. Not drafted.",
+  "source_url": "https://dtrace.org/"
+ },
+ {
+  "record_id": "tech:fortran",
+  "reason_code": "unnamed-open-source-claim",
+  "reason": "Official homepage https://fortran-lang.org/ fetched this session (HTTP 200) states no license grant for the Fortran language; its open-source claims are about implementations verbatim 'There are over a dozen open source and proprietary Fortran compilers'. Unnamed implementations claim, no named grant for the language. Not drafted.",
+  "source_url": "https://fortran-lang.org/"
+ },
+ {
+  "record_id": "tech:gcloud",
+  "reason_code": "scope-mismatch-docs-license",
+  "reason": "Official gcloud docs page https://docs.cloud.google.com/sdk/gcloud fetched this session (HTTP 200) states the two-license docs footer verbatim 'Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License.' Those grants cover the page content and its code samples, not the gcloud CLI tool that is this record's subject. Docs license may not be drafted for the tool. Not drafted.",
+  "source_url": "https://docs.cloud.google.com/sdk/gcloud"
+ },
+ {
+  "record_id": "tech:gluon",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official Gluon Mobile page https://gluonhq.com/products/mobile/ fetched this session (HTTP 200) returned no license-grant contexts in its extracted text, which opens verbatim 'Gluon Mobile — Gluon Skip to content JavaFX Consulting Tools Lab News Contact us'. No named license grant for Gluon Mobile/JavaFX tooling. Not drafted.",
+  "source_url": "https://gluonhq.com/products/mobile/"
+ },
+ {
+  "record_id": "tech:hack",
+  "reason_code": "scope-mismatch-component-license-only",
+  "reason": "Official Hack site https://hacklang.org/ fetched this session (HTTP 200) states only the footer verbatim 'Copyright © 2026 Meta Platforms, Inc.' with no license grant for the Hack language (its unnamed openness claim is verbatim 'Hack was open-sourced in March, 2014'). The HHVM repository contents API fetched this session (HTTP 200) lists only the component license files LICENSE.PHP and LICENSE.ZEND at the repo root, and LICENSE.PHP fetched this session (HTTP 200) states verbatim 'The PHP License, version 3.01 Copyright (c) 1999 - 2010 The PHP Group. All rights reserved.' — the PHP component's license for the HHVM runtime component, not a grant for the Hack language record; https://docs.hhvm.com/hack/ fetched this session returned verbatim \"<HTTPError 404: 'Not Found'>\". Component license may not be drafted for the language. Not drafted.",
+  "source_url": "https://hacklang.org/"
+ },
+ {
+  "record_id": "tech:internlm2",
+  "reason_code": "custom-weights-split-unnamed-grant",
+  "reason": "Official HF model sources fetched this session split terms by component. The HF API https://huggingface.co/api/models/internlm/internlm2-chat-7b (HTTP 200) returns cardData verbatim \"{'pipeline_tag': 'text-generation', 'license': 'other'}\", and the model README https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md (HTTP 200) states verbatim 'The code is licensed under Apache-2.0, while model weights are fully open for academic research and also allow **free** commercial usage. To apply for a commercial license, please fill in the [application form (English)](https://wj.qq.com/s2/12727483/5dba/)/[申请表（中文）](https://wj.qq.com/s2/12725412/f7c1/).' This record is the model (its weights); Apache-2.0 is stated for the code only, and the weights terms are unnamed descriptive terms with a commercial-application route, not a named weights license that a LicenseRef could name. Not drafted.",
+  "source_url": "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md"
+ },
+ {
+  "record_id": "tech:lepton",
+  "reason_code": "official-page-unreachable-this-session",
+  "reason": "Official homepage https://www.lepton.ai/ could not be fetched this session: shell fetch error verbatim \"URLError(gaierror(-2, 'Name or service not known'))\". No grant text was obtained from the official page this session. Not drafted.",
+  "source_url": "https://www.lepton.ai/"
+ },
+ {
+  "record_id": "tech:lisp",
+  "reason_code": "scope-mismatch-website-license",
+  "reason": "Official common-lisp.net homepage fetched this session (HTTP 200) footer states verbatim 'Content under CC BY 4.0, program under AGPL-3.0+ (which is which)' — that licenses the website's content and programs, not the Lisp/ANSI language that is this record's subject (the page's other license context is a specific demo, miricl, used under GNU LGPL v3 with GNU GPL v3). Website license may not be drafted as the language's license. Not drafted.",
+  "source_url": "https://common-lisp.net/"
+ },
+ {
+  "record_id": "tech:objective-c",
+  "reason_code": "official-page-unreachable-this-session",
+  "reason": "Official documentation URL https://developer.apple.com/documentation/objective-c fetched this session returned verbatim \"<HTTPError 404: 'Not Found'>\". No grant text was obtained from an official page this session. Not drafted.",
+  "source_url": "https://developer.apple.com/documentation/objective-c"
+ },
+ {
+  "record_id": "tech:openbmc",
+  "reason_code": "no-named-grant-pointer-license-file",
+  "reason": "Official repository LICENSE file https://raw.githubusercontent.com/openbmc/openbmc/master/LICENSE fetched this session (HTTP 200) contains only the pointer text verbatim 'upstream-layers/openembedded-core/LICENSE' — no license grant in the file itself and no single named (multi-)license for the OpenBMC project/meta-repository stated on the fetched official file. Not drafted.",
+  "source_url": "https://raw.githubusercontent.com/openbmc/openbmc/master/LICENSE"
+ },
+ {
+  "record_id": "tech:openssh",
+  "reason_code": "mixed-component-licenses-no-single-grant",
+  "reason": "Official LICENCE file https://raw.githubusercontent.com/openssh/openssh-portable/master/LICENCE fetched this session (HTTP 200) is a per-component list, not a single named license: it summarizes verbatim 'all components are under a BSD licence, or a licence more free than that' and 'OpenSSH contains no GPL code', then states e.g. verbatim 'One component of the ssh source code is under a 3-clause BSD license', 'Remaining components of the software are provided under a standard 2-term BSD licence', of the Rijndael component verbatim 'This code is hereby placed in the public domain', and 'Some code is licensed under an ISC-style license'. The umbrella wording names no SPDX license (BSD is unspecified) and the components fall under differing BSD/public-domain/ISC-style (and further MIT-style) terms for different parts, so no single named umbrella license exists to draft and no one AND/OR expression over the whole record is stated. Not drafted.",
+  "source_url": "https://raw.githubusercontent.com/openssh/openssh-portable/master/LICENCE"
+ },
+ {
+  "record_id": "tech:pascal",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official Free Pascal FAQ https://www.freepascal.org/docs/faq/general/ fetched this session (HTTP 200) returned only site-navigation license-word contexts in its extracted text, e.g. verbatim 'Download Binaries AMD64/Intel 64/x86_64 Windows 64-bit Linux Mac OS X/OS X/macOS FreeBSD Solaris'. No license grant for the Pascal language is stated. Not drafted.",
+  "source_url": "https://www.freepascal.org/docs/faq/general/"
+ },
+ {
+  "record_id": "tech:raml",
+  "reason_code": "free-without-license-and-docs-cc-unversioned",
+  "reason": "Official legal page https://raml.org/legal fetched this session (HTTP 200) states the scope split verbatim 'The RAML language can be used freely without a license; in other words, you can describe APIs in RAML without restriction.' and verbatim 'The documentation for RAML is provided under the Creative Commons BY-SA license.' (no version stated on the fetched page), while the Apache claim is scoped to different software verbatim 'The Apache 2.0 license gives you the right to use, copy, distribute and modify the RAML language parser software.' The language itself is expressly license-free, the CC BY-SA grant covers documentation with no version (a version may not be invented), and the Apache grant covers the parser software, not the RAML language/specification record. Not drafted.",
+  "source_url": "https://raml.org/legal"
+ },
+ {
+  "record_id": "tech:scheme",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official page https://schemers.org/ fetched this session (HTTP 200, final URL https://www.scheme.org/schemers/) returned no license-grant contexts in its extracted text, which opens verbatim 'The Scheme Programming Language Home Docs Community Standards Implementations Scheme'. No named grant for the Scheme language/specification. Not drafted.",
+  "source_url": "https://schemers.org/"
+ },
+ {
+  "record_id": "tech:sql",
+  "reason_code": "official-page-unreachable-this-session",
+  "reason": "Official ISO standard page https://www.iso.org/standard/63555.html fetched this session returned verbatim \"<HTTPError 403: 'Forbidden'>\". No grant text was obtained from the official page this session. Not drafted.",
+  "source_url": "https://www.iso.org/standard/63555.html"
+ },
+ {
+  "record_id": "tech:verilog",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official IEEE page https://standards.ieee.org/standard/1364-2005.html fetched this session (HTTP 200, final URL https://standards.ieee.org/ieee/1364/3641/) returned no license-grant contexts in its extracted text, which opens verbatim 'IEEE SA - IEEE 1364-2005'. No open license grant for Verilog is stated on the fetched page. Not drafted.",
+  "source_url": "https://standards.ieee.org/standard/1364-2005.html"
+ },
+ {
+  "record_id": "tech:vhdl",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official Accellera homepage https://www.accellera.org/ fetched this session (HTTP 200) returned no license-grant contexts in its extracted text, which opens verbatim 'Home - Accellera Systems Initiative - Accellera Systems Initiative'. No license grant for VHDL/the standard. Not drafted.",
+  "source_url": "https://www.accellera.org/"
+ },
+ {
+  "record_id": "tech:visual-basic",
+  "reason_code": "no-named-grant-on-official-page",
+  "reason": "Official Microsoft Learn page https://learn.microsoft.com/en-us/dotnet/visual-basic/ fetched this session (HTTP 200) returned no license-grant contexts in its extracted text, which opens verbatim 'Visual Basic docs - get started, tutorials, reference. - Visual Basic | Microsoft Learn'. No named license grant for Visual Basic. Not drafted.",
+  "source_url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/"
+ }
+]
