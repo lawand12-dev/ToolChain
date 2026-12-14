@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 1.4.7 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.4.7", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-09-20"}, {major: "1", status: "current", released_at: "2020-07-05"}]}
+versions: {"scheme":"semver","latest_stable":"1.4.7","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-09-20"},{"major":"1","status":"current","released_at":"2020-07-05"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Check dependencies in your node module."
@@ -138,6 +138,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/depcheck/depcheck). README for depcheck/depcheck describes “Check dependencies in your node module.” (heading: depcheck); install tokens seen: npm, npx.'
     source_url: https://github.com/depcheck/depcheck
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-014
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/depcheck/depcheck). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/depcheck/depcheck
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

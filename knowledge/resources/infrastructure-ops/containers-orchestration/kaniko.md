@@ -47,11 +47,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-05-17"
+      status: eol
+      released_at: '2018-05-17'
     - major: '1'
       status: current
-      released_at: "2020-08-18"
+      released_at: '2020-08-18'
 fit:
   use_when:
     - statement: "CI must build images in unprivileged containers or Kubernetes jobs where a Docker daemon/socket is unavailable or forbidden."
@@ -108,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/GoogleContainerTools/kaniko). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/GoogleContainerTools/kaniko
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Kaniko executor release/digest is not pinned in this entry; pin gcr.io/kaniko-project/executor by digest in production."
 spec:

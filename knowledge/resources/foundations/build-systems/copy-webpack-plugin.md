@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 14.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "14.0.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2016-10-23"}, {major: "2", status: "unknown", released_at: "2016-10-23"}, {major: "3", status: "unknown", released_at: "2016-10-23"}, {major: "4", status: "unknown", released_at: "2016-10-23"}, {major: "5", status: "unknown", released_at: "2019-02-20"}, {major: "6", status: "unknown", released_at: "2020-05-15"}, {major: "7", status: "unknown", released_at: "2020-12-10"}, {major: "8", status: "unknown", released_at: "2021-03-04"}, {major: "9", status: "unknown", released_at: "2021-05-21"}, {major: "10", status: "unknown", released_at: "2021-11-17"}, {major: "11", status: "unknown", released_at: "2022-05-17"}, {major: "12", status: "unknown", released_at: "2024-01-10"}, {major: "13", status: "unknown", released_at: "2025-02-27"}, {major: "14", status: "current", released_at: "2026-03-02"}]}
+versions: {"scheme":"semver","latest_stable":"14.0.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-10-23"},{"major":"2","status":"eol","released_at":"2016-10-23"},{"major":"3","status":"eol","released_at":"2016-10-23"},{"major":"4","status":"eol","released_at":"2016-10-23"},{"major":"5","status":"eol","released_at":"2019-02-20"},{"major":"6","status":"eol","released_at":"2020-05-15"},{"major":"7","status":"eol","released_at":"2020-12-10"},{"major":"8","status":"eol","released_at":"2021-03-04"},{"major":"9","status":"eol","released_at":"2021-05-21"},{"major":"10","status":"eol","released_at":"2021-11-17"},{"major":"11","status":"eol","released_at":"2022-05-17"},{"major":"12","status":"eol","released_at":"2024-01-10"},{"major":"13","status":"eol","released_at":"2025-02-27"},{"major":"14","status":"current","released_at":"2026-03-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Copy files && directories with webpack."
@@ -78,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/copy-webpack-plugin). README for webpack/copy-webpack-plugin describes “Copy files && directories with webpack.”; install tokens seen: npm, yarn, pnpm.'
     source_url: https://github.com/webpack/copy-webpack-plugin
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/webpack/copy-webpack-plugin). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/webpack/copy-webpack-plugin
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -37,11 +37,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2023-10-15"
+      status: eol
+      released_at: '2023-10-15'
     - major: '1'
       status: current
-      released_at: "2024-01-25"
+      released_at: '2024-01-25'
 fit:
   use_when:
     - {statement: "Building your own server-side auth primitives (OAuth/OIDC clients, hashing, encryption, encodings) with small runtime-agnostic TypeScript utilities.", evidence_ids: ["ev-002"]}
@@ -81,6 +81,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/pilcrowonpaper/oslo). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/pilcrowonpaper/oslo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Oslo releases."
   - "Current Oslo package split/version alignment across @oslojs subpackages was not pinned here."

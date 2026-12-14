@@ -1,0 +1,509 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "mcp:sqlite-mcp",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/modelcontextprotocol/servers-archived",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2024-11-21"
+        },
+        {
+          "major": "2025",
+          "status": "current",
+          "released_at": "2025-01-14"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:bleach",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/mozilla/bleach",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2010-02-23"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2011-02-06"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2017-03-08"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2018-10-03"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2021-08-03"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2022-04-07"
+        },
+        {
+          "major": "6",
+          "status": "current",
+          "released_at": "2023-01-23"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:botbuilder-core",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/microsoft/botbuilder-python",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2023-12-11"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2019-12-18"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:copy-webpack-plugin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/copy-webpack-plugin",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2016-10-23"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2016-10-23"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2016-10-23"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2016-10-23"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2019-02-20"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2020-05-15"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2020-12-10"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2021-03-04"
+        },
+        {
+          "major": "9",
+          "status": "eol",
+          "released_at": "2021-05-21"
+        },
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2021-11-17"
+        },
+        {
+          "major": "11",
+          "status": "eol",
+          "released_at": "2022-05-17"
+        },
+        {
+          "major": "12",
+          "status": "eol",
+          "released_at": "2024-01-10"
+        },
+        {
+          "major": "13",
+          "status": "eol",
+          "released_at": "2025-02-27"
+        },
+        {
+          "major": "14",
+          "status": "current",
+          "released_at": "2026-03-02"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:cross-env",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/kentcdodds/cross-env",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2015-10-01"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2016-07-13"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2016-09-24"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2017-03-31"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2017-05-11"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-09-17"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2020-01-25"
+        },
+        {
+          "major": "10",
+          "status": "current",
+          "released_at": "2025-07-25"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:css-loader",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/css-loader",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2016-11-17"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2018-07-06"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2018-12-07"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2019-06-11"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2020-07-25"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2020-10-13"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2021-07-15"
+        },
+        {
+          "major": "7",
+          "status": "current",
+          "released_at": "2024-04-04"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:depcheck",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/depcheck/depcheck",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2013-09-20"
+        },
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2020-07-05"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:fake-useragent",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/fake-useragent/fake-useragent",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2013-03-04"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2022-11-18"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2024-12-04"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hydra",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/vanhauser-thc/thc-hydra",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2016-06-17"
+        },
+        {
+          "major": "9",
+          "status": "current",
+          "released_at": "2019-05-17"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hyper",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/vercel/hyper",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2016-10-06"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2016-12-12"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2018-04-16"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2019-05-06"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:kaboom",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/replit/kaboom",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2021-05-11"
+        },
+        {
+          "major": "2000",
+          "status": "eol",
+          "released_at": "2021-10-20"
+        },
+        {
+          "major": "2001",
+          "status": "eol",
+          "released_at": "2022-01-23"
+        },
+        {
+          "major": "3000",
+          "status": "current",
+          "released_at": "2023-05-25"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:kaniko",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/GoogleContainerTools/kaniko",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-05-17"
+        },
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2020-08-18"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:marqo",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/marqo-ai/marqo",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2022-10-10"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2023-07-24"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2024-01-16"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mini-css-extract-plugin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/mini-css-extract-plugin",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-03-07"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2020-10-09"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2021-06-30"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mxnet",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/apache/mxnet",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2017-05-02"
+        },
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2017-12-04"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:nest-asyncio",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/erdewit/nest_asyncio",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2018-09-07"
+        },
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2019-02-02"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:oslo",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pilcrowonpaper/oslo",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2023-10-15"
+        },
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2024-01-25"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:prosemirror-state",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ProseMirror/prosemirror-state",
+      "evidence_note": "GitHub repo archived (archived_at absent)",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2016-09-21"
+        },
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2017-10-13"
+        }
+      ]
+    }
+  ]
+}

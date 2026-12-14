@@ -1,0 +1,3434 @@
+[
+  {
+    "record_id": "mcp:aws-mcp",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "mcp:fetch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "mcp:git",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "mcp:time",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "resource:asyncapi-specification",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "resource:create-react-app",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "resource:electron-forge",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "resource:in-toto",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "resource:opentelemetry-demo",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:actix-web",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:aerospike",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:aiohttp",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:airbyte",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:allegro",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ansible-lint",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:apache-phoenix",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:apache-pulsar",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:apache-superset",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:apisix",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:appium",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:apptainer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:appwrite",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:argo-rollouts",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:argo-workflows",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:armory3d",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:arrow",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:asciidoctor",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:aspnet-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:asterisk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:async-std",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:atuin",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:authelia",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:aws-cdk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:axe-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bandit-server",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:beanie",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:beego",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:beekeeper-studio",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:better-sqlite3",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:big-js",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:bignumber-js",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:billiard",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bip32",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bip39",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bitcoinjs-lib",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bitwarden",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:black",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:blinker",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:blitzjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bloodhound",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bludit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:body-parser",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:boltcms",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bookshelf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bookstack",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:boolean-py",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:boto3",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bottleneck",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:boxen",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bracex",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:braintree",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:braintree-web",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:brotli",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:browser-image-compression",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:browserify",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:brunch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:buf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bufbuild-protobuf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bufbuild-protoc-gen-es",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:build",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:buildah",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:buildbot",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bull",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bullmq",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bundle-name",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:bunyan",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:byobu",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cac",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cacheable",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cachetools",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cactus-compute",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:caffeine",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:camera-controls",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:capybara",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:carbon",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:casdoor",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:catboost",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cattrs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cbor2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ccxt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cdxgen",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:celery",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cellpose",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:centrifuge",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:centrifugo",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:chai",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:chalk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:changesets",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:chaos-mesh",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:chaosblade",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:chapel",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:chardet",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:chart-js",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cheerio",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cherrypy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:chocolatey",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:chokidar",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:chroma-js",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:chromatic",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:circuitpython",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:citus",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cjs-module-lexer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cleanlab",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:clearml",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cli-spinners",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:click",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:clickhouse-connect",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cliui",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:clone-deep",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cloudflare-sandbox",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cloudflared",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cloudpickle",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cobe",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cocoapods",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:code-server",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:codeceptjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:codecov",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:codenameone",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cognee",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cohere-ai",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:coinbase-wallet-sdk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:colord",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:colorette",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:colorlog",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:commander",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:commitizen",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:commix",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:compare-versions",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:conan",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:concourse",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:concurrently",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:conda",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:conf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:confluent-kafka",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:confluentinc-kafka-javascript",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:conjur",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:connectrpc-connect",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:connectrpc-connect-node",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:consola",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:constructs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:contentful-management",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:contextily",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cookie",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:coq",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cors",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cosmiconfig",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:coverage",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cowboy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:crawlee",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cron",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cron-parser",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:croniter",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cropperjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cross-spawn",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:crossplane",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:crypto-js",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cryptography",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:crystal",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cspell",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cssnano",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:csv-parse",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ctranslate2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cucumber",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:culori",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:currency-js",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:cyclejs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cyclopts",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cython",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:cytoscape",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:d3",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:d3-dsv",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dacite",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dafny",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dagster",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dalfox",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dask",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:datadog-browser-logs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:datadog-browser-rum",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:datasets",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:date-fns",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:date-fns-tz",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dayjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dbeaver",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dbgate",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dbt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dd-trace",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:debounce",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:debug",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:decimal-js",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:deck-gl-core",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:deck-gl-layers",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:decorator",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dedent",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:deep-equal",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:deepdiff",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:deepgram-sdk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:deepmerge",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:default-browser",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:degit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:delta-lake",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:deltalake",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dendropy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dep-scan",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:deprecated",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:deprecation",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:detox",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:devalue",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:devise",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dexie",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:diesel",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dify",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:directus",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:discord-py",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:distro",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dj-database-url",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:djangorestframework",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dlt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dnd-kit-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dnd-kit-sortable",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dnf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dnspython",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:docker-compose",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dockerode",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:docsify",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:doctest",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:doctrine",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:docx",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:doris",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dot-prop",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dotenv-expand",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dotnet-maui",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dramatiq",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:drone",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:dropwizard",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:duckdb-node-api",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:duktape",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eas-cli",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:echarts",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:echarts-for-react",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:echo",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ecto",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:effect",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ejs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:elastic-elasticsearch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:electron-builder",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:element-plus",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eleventy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:elf-state",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:elixir",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:elysia",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:email-validator",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:emissary",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:emittery",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:empathic",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:emscripten",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:enhanced-resolve",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:enquirer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:entities",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:env-paths",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:es-module-lexer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:escape-string-regexp",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:escodegen",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eslint-plugin-import",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eslint-plugin-n",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eslint-plugin-promise",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eslint-plugin-react",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eslint-plugin-security",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eslint-plugin-sonarjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eslint-plugin-svelte",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eslint-plugin-tailwindcss",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eslint-plugin-unicorn",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:eslint-plugin-vue",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:esp-idf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:espnet",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:espree",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:esprima",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:etcd",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ethers",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:eventemitter3",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:evergreen",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:excalibur",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:exceljs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:exchange-calendars",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:execa",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:expo-vector-icons",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:express-rate-limit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:express-validator",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fabric",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:faker",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:faker-js-faker",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:falcon",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fast-csv",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fast-deep-equal",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fast-xml-parser",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fastify-cors",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fastify-multipart",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fastify-rate-limit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fastify-static",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fastify-swagger",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fastjsonschema",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fastmcp",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:feathers",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ffuf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fiber",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fiftyone",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:figures",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:file-saver",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:filelock",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:final-form",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fiona",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:firebase-admin",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:firebase-tools",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:firebird",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fish",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flagger",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flags",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flame",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flaml",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flash-attention",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flask-sqlalchemy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flatbuffers",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flatpickr",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flatted",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flipt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flowbite",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fluentui",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fluxcd",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:flyte",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:foal",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:folium",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fonttools",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:forgit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:formatjs-intl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:formik",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:foundation-sites",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:foundationdb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:framework7",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:freertos",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fs-extra",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fsharp",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fsspec",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fullcalendar-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fullcalendar-react",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fuse-js",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:fusionjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:garnet",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gatsby",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gel",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:geopandas",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:get-port",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gevent",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gh-cli",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gh-pages",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ghost",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:giget",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:giskard",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:git-cliff",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:git-extras",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gitleaks",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gitpython",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:global-modules",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:global-prefix",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:globby",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:golangci-lint",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:google-api-python-client",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:google-auth",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:google-auth-library",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:google-cloud-aiplatform",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:google-cloud-storage",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:google-cloud-vertexai",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:google-genai",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:googleapis",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:googlemaps-js-api-loader",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gosec",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:got",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:graceful-fs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:granian",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:grape",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:graphql-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:graphql-http",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:graphql-tag",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:graphql-yoga",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:grav",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:great-expectations",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:greenlet",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:groq-sdk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:grpc-gateway",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:grpc-grpc-js",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gsap",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:guac",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:guarddog",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:guava",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gulp",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gunicorn",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:gvisor",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:h2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:h3",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:h3-js",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:h5py",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hadolint",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:handlebars",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:happy-dom",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hast-util-to-html",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hasura",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hatchling",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hazelcast",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:he",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:heaps",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:heidisql",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:helidon",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:helix",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:helm",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:helmet",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:helmfile",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:heroui",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hex",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:highcharts",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:highlight-js",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:honggfuzz",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hono-node-server",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hosted-git-info",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hot-shots",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:howler",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:hpack",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:htmlhint",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:htmlparser2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:htop",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:http-proxy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:http-proxy-middleware",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:httpcore",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:httpx-toolkit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:huey",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:huggingface-hub",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:huggingface-transformers",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hummingbird",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:husky",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hydra-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hygen",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hyperapp",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hyperframe",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:hypothesis",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:i18next",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:idb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:idb-keyval",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ignore",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:immer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:immich",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:import-meta-resolve",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:importlib-metadata",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:importlib-resources",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:inertia",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:infer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:inferno",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ini",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:inngest",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:inquirer",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:insightface",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:instructor",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:invoke",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:io-ts",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ioredis",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ipython",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:is-installed-globally",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:isomorphic-git",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:isort",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:itemloaders",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:itsdangerous",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jasmine",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jest-axe",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jest-extended",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jinja2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jmespath",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:joblib",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:joi",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:joplin",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jose",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:joserfc",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:js-cookie",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:js-joda-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:js-yaml",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jsbarcode",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jsdom",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:json-schema-traverse",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:json-stringify-safe",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:json2csv",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jsonpatch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jsonpointer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jsonref",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jsonschema",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jsonwebtoken",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jspdf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:jsx-a11y",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:julia",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:just",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:k3d",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:k6",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kafka-python",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kafkajs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kamal",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:karma",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kedro",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:keras",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:keydb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:keyring",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:keyv",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kitura",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kivy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kleur",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:koa",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kombu",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kong",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:konva",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kotest",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kpt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:krkn",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ktlint",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kubeflow",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kubernetes-client-node",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kubescape",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:kubevirt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ky",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:langchain-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:langchain-openai",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:langchain4j",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:langflow",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:langwatch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lark",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:launchdarkly-js-client-sdk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:launchdarkly-node-server-sdk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:leaflet",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:legend-state",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lens",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:less",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:less-loader",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:libgdx",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:librosa",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lighthouse",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lightning",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lightweight-charts",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lilconfig",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lingui-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:linkify-it-py",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lint-staged",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lite-xl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:litellm",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:litmuschaos",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:livekit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:livekit-agents",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:livekit-client",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:livekit-components-react",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:llama-stack",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:localai",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:localforage",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:loco",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:locust",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lodash",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:log-symbols",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:log4js",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:logseq",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:loki",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lottie-react-native",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:love2d",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lru-cache",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:luarocks",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lucia",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lucide-react",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:luigi",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lunr",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:luxon",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lvgl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:lz4",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:magic-string",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:magit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:make-dir",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mako",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mamba",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:manticoresearch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:maplibre-gl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:marionette",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:markdown",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:markdown-it",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:markdown-it-py",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:markdownify",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:marker",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:marko",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:markupsafe",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:marshmallow",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:martini",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mashumaro",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:materialize",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:matplotlib",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mcp",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mcp-proxy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mdast-util-from-markdown",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mdxeditor-editor",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mediasoup",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:medusa",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:melonjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:meltano",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mem0",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:memgraph",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:memoize-one",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:meow",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mermaid",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:meshoptimizer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:meson",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:metabase",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:micro-editor",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:micromark",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:micromatch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:minikube",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:minimatch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:minimist",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:minisearch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:minitest",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mistralai",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mistralai-mistralai",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mistune",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:mithril",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mitmproxy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mitt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mjml",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mkdirp",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mlrun",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mmdetection",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mmh3",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mobx",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mockoon",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:modelcontextprotocol-sdk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:moderngl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:moderngl-window",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mongodb-memory-server",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mongoose",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mongoose-c",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:more-itertools",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:motion",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:motor",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mqtt-packet",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ms-swift",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:msal",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:msgpack",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:msgpackr",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:msw",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mui-x-data-grid",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:multiformats",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mybatis",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mysql-connector-python",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mysql2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:mysten-sui",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:naive-ui",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nanoid",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nanostores",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:napi-rs-canvas",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:narwhals",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nativescript",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nativewind",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nebulagraph",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nemo-framework",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:neo4j-driver",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:neondatabase-serverless",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nerdctl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nestjs-cli",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nestjs-swagger",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:netbeans",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:netlify-blobs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:netlify-functions",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:networkx",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:next-intl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nextcord",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ngxs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nock",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:node-cache",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:node-cron",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:node-fetch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:node-forge",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:node-rs-bcrypt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nodeenv",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nodemailer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nodemon",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:normalize-package-data",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:npm-normalize-package-bin",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:npm-package-arg",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:npm-run-all",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:nsq",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:numeral",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:oauth2-proxy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:oauth4webapi",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:oauthlib",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:objection",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ocaml",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:octobercms",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:octokit-core",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:octokit-plugin-paginate-rest",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:octokit-rest",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:ofetch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:oh-my-posh",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:okta-okta-auth-js",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:okteto",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ol",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:omegaconf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:omi",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:onefetch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:onlook",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:onsen-ui",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:opam",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:open",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:openapi-typescript",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:openbmc",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:opencart",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:opencode",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:openebs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:openfeature",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:openid-client",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:openobserve",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:openssf-scorecard",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:opentelemetry-api",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:openvas",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:openvino",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:opik",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ora",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:oracledb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:orc",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:orchardcore",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:orientdb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:orjson",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:orleans",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ormsgpack",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:orval",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ory",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:oss-review-toolkit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:otplib",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:outlines",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:overmind",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:p-limit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:p-map",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:p-queue",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:p-retry",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:p-timeout",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pa11y",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:packaging",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pact",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:paddle-paddle-node-sdk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:paddlepaddle",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pagefind",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:papaparse",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:paralleldrive-cuid2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:paramiko",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:parlant",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:parse5",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:parseable",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:parsel",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:passbolt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:passport-facebook",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:passport-github",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:passport-google-oauth20",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:passport-jwt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:passport-local",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:path-to-regexp",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pathspec",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:payload",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:paypal-paypal-server-sdk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:paypal-react-paypal-js",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pdf-lib",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pdfjs-dist",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:pdfminer-six",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:peewee",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pendulum",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:perfetto",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:petals",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pexpect",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pg-mem",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pg-promise",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:phalcon",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:phoenix",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:phonenumbers",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:phpcs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:phpstan",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:phpunit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pico-sdk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:picocolors",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pillow",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pinecone-database-pinecone",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pino",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pino-pretty",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pipecat",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pipenv",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pkgroll",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:planetscale-database",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:platformdirs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:platformio",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:play-framework",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:playcanvas",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:playwright-stealth",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:please",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:plop",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:plotly",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:plotly-js",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:plug",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:plumbum",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:poem",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:poetry",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:poetry-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:polars",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:polymer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:portkey-ai",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:postcss",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:postcss-import",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:postcss-load-config",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:postcss-loader",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:postcss-nested",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:postgraphile",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:posthog-node",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:postprocessing",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:powershell",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pptxgenjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:praisonai",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:pre-commit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:prefect",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:preline",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:prestashop",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:prettytable",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:primer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:primevue",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:prism",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:prismjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:procrastinate",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:prompt-toolkit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:prompts",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:protobufjs",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:prowler",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:psalm",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:psutil",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pulumi-aws",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pulumi-docker",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pulumi-gcp",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pulumi-kubernetes",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:purecss",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pycryptodome",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pydantic-settings",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pyfiglet",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pygments",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pyinstrument",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pyjwt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pylint",
+    "reason": "repo active"
+  }
+]

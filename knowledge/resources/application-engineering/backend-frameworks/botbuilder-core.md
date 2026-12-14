@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.17.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.17.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-12-11"}, {major: "4", status: "current", released_at: "2019-12-18"}]}
+versions: {"scheme":"semver","latest_stable":"4.17.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2023-12-11"},{"major":"4","status":"current","released_at":"2019-12-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Microsoft Bot Framework Bot Builder."
@@ -52,6 +52,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/Microsoft/botbuilder-python). README for Microsoft/botbuilder-python describes “Microsoft Bot Framework Bot Builder.”; model/capabilities taken from README feature…'
     source_url: https://github.com/Microsoft/botbuilder-python
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/microsoft/botbuilder-python). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/microsoft/botbuilder-python
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -60,11 +60,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2024-11-21"
+      status: eol
+      released_at: '2024-11-21'
     - major: '2025'
       status: current
-      released_at: "2025-01-14"
+      released_at: '2025-01-14'
 fit:
   use_when:
   - statement: Your agent needs to query, describe, and create/write SQLite tables in a local database file.
@@ -106,6 +106,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/modelcontextprotocol/servers-archived). GitHub repo archived (archived_at absent)'
+  source_url: https://github.com/modelcontextprotocol/servers-archived
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - 'Archived/unmaintained: resides in servers-archived; exact published PyPI freshness beyond the archived 0.6.2 source was not pinned here.'
 spec:

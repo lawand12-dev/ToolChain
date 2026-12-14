@@ -44,17 +44,17 @@ versions:
   latest_stable: "3.4.1"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-10-06"
+      status: eol
+      released_at: '2016-10-06'
     - major: '1'
-      status: unknown
-      released_at: "2016-12-12"
+      status: eol
+      released_at: '2016-12-12'
     - major: '2'
-      status: unknown
-      released_at: "2018-04-16"
+      status: eol
+      released_at: '2018-04-16'
     - major: '3'
       status: current
-      released_at: "2019-05-06"
+      released_at: '2019-05-06'
 fit:
   use_when:
     - {statement: "You want a beautiful, extensible terminal experience built on open web standards with plugins and themes from npm.", evidence_ids: ["ev-001"]}
@@ -82,6 +82,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/vercel/hyper). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/vercel/hyper
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check hyper.is downloads or GitHub releases before citing one."
   - "Individual Hyper plugins and themes are third-party npm packages; their maintenance and trust must be checked per plugin before installation."

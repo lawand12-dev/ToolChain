@@ -37,17 +37,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2021-05-11"
+      status: eol
+      released_at: '2021-05-11'
     - major: '2000'
-      status: unknown
-      released_at: "2021-10-20"
+      status: eol
+      released_at: '2021-10-20'
     - major: '2001'
-      status: unknown
-      released_at: "2022-01-23"
+      status: eol
+      released_at: '2022-01-23'
     - major: '3000'
       status: current
-      released_at: "2023-05-25"
+      released_at: '2023-05-25'
 fit:
   use_when:
     - {statement: "You maintain an existing Kaboom game/jam prototype and need its kaboom() API, scenes, and components preserved.", evidence_ids: ["ev-002"]}
@@ -76,6 +76,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/replit/kaboom). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/replit/kaboom
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Kaboom releases."
   - "Any successor maintenance fork's status was not pinned in this revision."

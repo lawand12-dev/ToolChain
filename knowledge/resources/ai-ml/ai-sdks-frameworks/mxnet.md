@@ -49,11 +49,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2017-05-02"
+      status: eol
+      released_at: '2017-05-02'
     - major: '1'
       status: current
-      released_at: "2017-12-04"
+      released_at: '2017-12-04'
 fit:
   use_when:
     - {"statement": "You must run, audit, or migrate an existing MXNet/Gluon codebase or .params artefact.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -102,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/apache/mxnet). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/apache/mxnet
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Java/Scala and mobile bindings, wheel availability, and Python/CUDA compatibility are frozen at archival; verify before any reuse."
   - "Latest stable version is not asserted here; pin the final archived release/wheel from the official releases page if you must run it."

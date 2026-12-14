@@ -47,11 +47,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '8'
-      status: unknown
-      released_at: "2016-06-17"
+      status: eol
+      released_at: '2016-06-17'
     - major: '9'
       status: current
-      released_at: "2019-05-17"
+      released_at: '2019-05-17'
 fit:
   use_when:
     - statement: "An authorised assessment explicitly includes credential-strength testing of in-scope services with controlled wordlists."
@@ -108,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/vanhauser-thc/thc-hydra). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/vanhauser-thc/thc-hydra
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Hydra release and licence terms were not pinned here; check the GitHub repository before pinning/distributing."
   - "Per-protocol module support/options vary by build; verify the pinned build's module list."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.1.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-10-01"}, {major: "2", status: "unknown", released_at: "2016-07-13"}, {major: "3", status: "unknown", released_at: "2016-09-24"}, {major: "4", status: "unknown", released_at: "2017-03-31"}, {major: "5", status: "unknown", released_at: "2017-05-11"}, {major: "6", status: "unknown", released_at: "2019-09-17"}, {major: "7", status: "unknown", released_at: "2020-01-25"}, {major: "10", status: "current", released_at: "2025-07-25"}]}
+versions: {"scheme":"semver","latest_stable":"10.1.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-10-01"},{"major":"2","status":"eol","released_at":"2016-07-13"},{"major":"3","status":"eol","released_at":"2016-09-24"},{"major":"4","status":"eol","released_at":"2017-03-31"},{"major":"5","status":"eol","released_at":"2017-05-11"},{"major":"6","status":"eol","released_at":"2019-09-17"},{"major":"7","status":"eol","released_at":"2020-01-25"},{"major":"10","status":"current","released_at":"2025-07-25"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Run scripts that set and use environment variables across platforms."
@@ -68,6 +68,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/kentcdodds/cross-env). README for kentcdodds/cross-env describes “Run scripts that set and use environment variables across platforms.” (heading: The problem); ins…'
     source_url: https://github.com/kentcdodds/cross-env
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/kentcdodds/cross-env). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/kentcdodds/cross-env
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:
