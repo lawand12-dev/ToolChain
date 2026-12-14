@@ -1,0 +1,250 @@
+[
+  {
+    "record_id": "resource:arc-agi",
+    "reason": "Wave8 target-side: lm-evaluation-harness has no catalog record and its ARC task is AI2 ARC science questions, not ARC-AGI ('The ARC dataset consists of 7,787 science exam questions'); no catalog Y fetched naming ARC-AGI + Y."
+  },
+  {
+    "record_id": "resource:javascript-info",
+    "reason": "Wave8 target-side/ecosystem: incoming records javascript30/you-dont-know-js give no official sentence pairing JavaScript.info with a catalog record; no MDN/other catalog ecosystem page fetched pairs both products in a relationship row."
+  },
+  {
+    "record_id": "resource:webauthn-specification",
+    "reason": "Wave8 target-side: SimpleWebAuthn homepage sentence 'SimpleWebAuthn makes it as easy as possible to add WebAuthn-powered passkeys' names the project + WebAuthn but does not distinguish simplewebauthn-server vs simplewebauthn-browser records (both already verified incoming); server page fetched has only code type imports (WebAuthnCredential from @simplewebauthn/server) - rejected as ambiguous/code-only."
+  },
+  {
+    "record_id": "tech:backoff",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:apache-superset, tech:langfuse, tech:litellm, tech:whylogs] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README explicitly: requests 'is in no way required by the backoff module' - rejected negation"
+  },
+  {
+    "record_id": "tech:big-js",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: no sentence naming Big.js + catalog target; Node/Deno sections are headings+install snippets only, JavaScript has no language record"
+  },
+  {
+    "record_id": "tech:brotli",
+    "reason": "Wave8 target-side: pypdf docs fetched name no brotli prose; NGINX core docs have no ngx_brotli module page (brotli support is third-party ngx_brotli) - no official sentence naming Brotli + a catalog record fetched."
+  },
+  {
+    "record_id": "tech:citty",
+    "reason": "Wave8 target-side: Nitro/Nuxt official docs fetched name no citty prose (incoming nitropack/unbuild are dependency metadata only, excluded)."
+  },
+  {
+    "record_id": "tech:clone-deep",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [plugin:cline, tech:webpack-merge] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: quoted tagline names JavaScript only; no JS language record"
+  },
+  {
+    "record_id": "tech:cobe",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: no catalog-target sentence in README"
+  },
+  {
+    "record_id": "tech:compressorjs",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: tagline 'JavaScript image compressor'; no JS language record"
+  },
+  {
+    "record_id": "tech:crypto-js",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: Node.js install section is heading+list only; discontinued note points to native crypto with no fitting enum direction"
+  },
+  {
+    "record_id": "tech:culori",
+    "reason": "Wave8 target-side: D3 docs name no culori; culori colophon (own site) 'inspired by D3.js' is inspiration, not a works_with/integrates statement - rejected."
+  },
+  {
+    "record_id": "tech:currency-js",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README fetch failed: 'The path does not point to a file or directory' for README.md in scurker/currency.js; catalog link scurker/currency 404"
+  },
+  {
+    "record_id": "tech:debounce",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: no catalog-target sentence; Related list only"
+  },
+  {
+    "record_id": "tech:decorator",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:datasets, tech:librosa] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: no sentence naming decorator + Python"
+  },
+  {
+    "record_id": "tech:dedent",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:commitizen, tech:promptfoo, tech:shadcn-ui, tech:typeorm] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: only TypeScript badge; no integration sentence"
+  },
+  {
+    "record_id": "tech:deep-equal",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README fetch failed: 'The path does not point to a file or directory, or the file does not exist in the repository' for inspect-js/node-deep-equal README.md"
+  },
+  {
+    "record_id": "tech:deepmerge",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:adonisjs-lucid, tech:gatsby, tech:react-native-community-cli, tech:shadcn-ui] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: browser sentence has no catalog target; Webpack mention is a bug note, not integration"
+  },
+  {
+    "record_id": "tech:env-paths",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:conf, tech:cosmiconfig, tech:eas-cli, tech:typespec] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: only default 'nodejs' suffix examples; no explicit env-paths+Node.js sentence"
+  },
+  {
+    "record_id": "tech:ete3",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README now 'ETE/ete4' naming drift vs ete3 record; Python sentence names ETE not ete3"
+  },
+  {
+    "record_id": "tech:fast-xml-parser",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:google-cloud-storage] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: 'Common JS, ESM, and browser compatible' bullet has no catalog target record"
+  },
+  {
+    "record_id": "tech:figures",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:ava, tech:codeceptjs, tech:cucumber, tech:eas-cli] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: Windows Console Host sentence lacks figures token in same excerpt"
+  },
+  {
+    "record_id": "tech:file-saver",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: browser table names Firefox/Chrome/etc with no matching catalog records"
+  },
+  {
+    "record_id": "tech:filelock",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [mcp:oraios-serena, tech:cachecontrol, tech:cognee, tech:datasets] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README.md is stub pointing to docs; no integration sentence fetched"
+  },
+  {
+    "record_id": "tech:get-port",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:bull, tech:parcel, tech:testcontainers] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: nodejs.org link in OS-interfaces sentence lacks get-port token"
+  },
+  {
+    "record_id": "tech:googlemaps-js-api-loader",
+    "reason": "Wave8 target-side: @googlemaps/react-wrapper sentence 'This wrapper uses @googlemaps/js-api-loader to load the Google Maps JavaScript API' names both, but react-wrapper has no catalog record (only distinct react-google-maps-api) - no target exists."
+  },
+  {
+    "record_id": "tech:hast-util-to-html",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:astro-starlight] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: Node.js/Deno install lines lack hast-util-to-html token in same sentence"
+  },
+  {
+    "record_id": "tech:howler",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: fetched goldfire/howler.js README (catalog link goldfire/howler 404): 'howler.js is an audio library for the modern web. It defaults to Web Audio API and falls back to HTML5 Audio' - neither target has a catalog record"
+  },
+  {
+    "record_id": "tech:interactjs",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: GitHub MCP get_file_contents failed for all README paths in taye/interact; official interactjs.io (via Context web-search) says 'JavaScript drag and drop, resizing, and multi-touch gestures for modern browsers' - JavaScript/browsers have no catalog records"
+  },
+  {
+    "record_id": "tech:io-ts",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: rejected near-miss: README '**Note**. [`fp-ts`](https://github.com/gcanti/fp-ts) is a peer dependency for `io-ts`' names both products explicitly, but fp-ts has no record in generated/catalog.json, so no target exists"
+  },
+  {
+    "record_id": "tech:is-installed-globally",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:cucumber, tech:cypress, tech:dependency-cruiser] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: no prose sentence naming is-installed-globally + Node.js/npm; only '# is-installed-globally' heading, npm install code block, and JS usage code"
+  },
+  {
+    "record_id": "tech:js-cookie",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:okta-okta-auth-js, tech:segment-analytics-next] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README tagline 'A simple, lightweight JavaScript API for handling cookies, client-side.' names JavaScript only; no plain JavaScript language record in catalog; npm install snippets only"
+  },
+  {
+    "record_id": "tech:js-joda-core",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: rejected near-misses: 'js-joda is a port of the threeten backport... Java SE 8 java.time package' is port origin, not a runtime integration with Java; 'Immutability aligns well with... React and Flux' lacks the js-joda token in that sentence; JavaScript tagline has no JS language"
+  },
+  {
+    "record_id": "tech:json-stringify-safe",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:inngest] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README 'Like JSON.stringify, but doesn't throw on circular references.' - JSON.stringify has no catalog record; no Node.js prose sentence naming the package"
+  },
+  {
+    "record_id": "tech:kill-port",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README has no sentence naming both kill-port and a catalog target (lsof sentence lacks source name)"
+  },
+  {
+    "record_id": "tech:libsodium-wrappers",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:firebase-tools] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: rejected near-miss: libsodium.js README '``libsodium-wrappers`` is the module your application should load, which will in turn automatically load `libsodium` as a dependency.' names both, but libsodium has no catalog record (only libsodium-wrappers itself); NodeJS compatibility b"
+  },
+  {
+    "record_id": "tech:lightweight-charts",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README brand phrase 'TradingView Lightweight Charts are one of the smallest and fastest financial HTML5 charts.' is a product/brand name, not an integration sentence; TradingView has no catalog record"
+  },
+  {
+    "record_id": "tech:lottie-web",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: rejected near-miss: README 'Lottie is a mobile library for Web, and iOS that parses [Adobe After Effects] animations exported as json with [Bodymovin]' names both, but neither Adobe After Effects nor Bodymovin has a catalog record"
+  },
+  {
+    "record_id": "tech:meow",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:yo] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: no prose sentence naming meow + Node.js; only '#!/usr/bin/env node' shebang and JS usage code with import meow"
+  },
+  {
+    "record_id": "tech:multiformats",
+    "reason": "Wave8 target-side: IPFS docs fetched name it ('JavaScript users can also leverage the toV1() method provided by the multiformats library' on docs.ipfs.tech) but IPFS has no catalog record - no target exists."
+  },
+  {
+    "record_id": "tech:npm-normalize-package-bin",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README has no prose sentence naming npm-normalize-package-bin + npm/Node.js; only heading, 'Turn any flavor of allowable package.json bin into a normalized object.' and JS code"
+  },
+  {
+    "record_id": "tech:numeral",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README 'A javascript library for formatting and manipulating numbers.' names JavaScript only; no JS language record; npm/CDN snippets only"
+  },
+  {
+    "record_id": "tech:p-map",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:ava, tech:docusaurus] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README prose names Promise/JavaScript engine only ('may not be in your JavaScript engine yet'); no sentence naming p-map + Node.js"
+  },
+  {
+    "record_id": "tech:p-retry",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:uppy-core, tech:webpack-dev-server] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: GitHub MCP get_file_contents failed for all README paths in sindresorhus/p-retry; official README via Context web-search highlights only 'Retry a promise-returning or async function' with no Node.js sentence naming p-retry (Node.js mention came only from third-party DeepWiki)"
+  },
+  {
+    "record_id": "tech:p-timeout",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [plugin:cline] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: no prose sentence naming p-timeout + Node.js; only JS usage code importing 'node:timers/promises'; AbortSignal alternative section rejected - AbortSignal has no catalog record"
+  },
+  {
+    "record_id": "tech:prosemirror-model",
+    "reason": "Wave8 target-side: ProseMirror guide lists prosemirror-model/prosemirror-state/prosemirror-view as separate module bullets and a PR comment co-mentions state+model in passing ('if I want to use prosemirror-state and prosemirror-model') - co-listing/co-use, no dependency sentence naming both."
+  },
+  {
+    "record_id": "tech:rfdc",
+    "reason": "Wave8 target-side: Fastify official docs fetched name no rfdc prose; only package.json devDependency metadata (excluded per registry-metadata rule)."
+  },
+  {
+    "record_id": "tech:run-applescript",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:bundle-name] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: rejected near-miss: README heading '# run-applescript' + 'Run AppleScript and get the result' names both fragments, but AppleScript has no catalog record (only tech:run-applescript itself)"
+  },
+  {
+    "record_id": "tech:runware",
+    "reason": "Wave8 target-side/ecosystem: Runware docs fetched state 'Runware's ComfyUI integration turns every model on the platform into its own node' but ComfyUI has no catalog record - no target exists."
+  },
+  {
+    "record_id": "tech:safe-stable-stringify",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:pino, tech:winston] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README 'Safe, deterministic and fast serialization alternative to [JSON.stringify].' - JSON.stringify has no catalog record; Node v26 mention appears only in Performance/Benchmarks parenthetical without the package token"
+  },
+  {
+    "record_id": "tech:serialize-javascript",
+    "reason": "Wave8 target-side: only dependency-tree mentions via webpack plugins (terser/copy-webpack-plugin issues) - no official docs prose sentence naming serialize-javascript + a catalog record."
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "reason": "Wave8: no serialport catalog record exists (only tech:serialport-parser-readline itself); serialport.io examples pair ReadlineParser with SerialPort code only - no target."
+  },
+  {
+    "record_id": "tech:short-unique-id",
+    "reason": "Wave8 ecosystem: search hits were a different repo (nodejs-short-uid 'replacement for UUID (v4)'); this record's own site/README name UUID the format only - tech:uuid target-side docs name no short-unique-id."
+  },
+  {
+    "record_id": "tech:sigma",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README/official site: '[Sigma.js](https://www.sigmajs.org) is an open-source JavaScript library aimed at visualizing graphs of hundreds of thousands of nodes and edges using WebGL, and built on top of [graphology](https://graphology.github.io/).' - graphology and JavaScript both "
+  },
+  {
+    "record_id": "tech:slugify",
+    "reason": "Wave8 target-side rejected wrong-package near-miss: Eleventy docs now use '@sindresorhus/slugify npm package' ('Uses the @sindresorhus/slugify npm package to convert a string into a URL slug. Eleventy 3.0 memoizes this filter.') - a different package from this record (simov/slugify); pre-1.0 Eleventy slug filter named generic 'slugify npm package' without Eleventy token in sentence."
+  },
+  {
+    "record_id": "tech:smol-toml",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:astro, tech:knip, tech:nx] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README: '# smol-toml' + 'A small, fast, and correct TOML parser and serializer. smol-toml is fully spec-compliant with TOML v1.1.0' - TOML is a format/spec with no catalog record (tech:toml is a Python library, not the spec); Node.js not named in README"
+  },
+  {
+    "record_id": "tech:speakeasy",
+    "reason": "Wave8 target-side: otplib official docs/repo fetched name no speakeasy (only third-party compare sites pair otplib vs speakeasy) - no official both-products sentence."
+  },
+  {
+    "record_id": "tech:stringify-object",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:shadcn-ui] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README heading '# stringify-object' + '> Stringify an object/array like JSON.stringify just without all the double-quotes' - JSON.stringify/JSON has no catalog record"
+  },
+  {
+    "record_id": "tech:terminal-link",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README: '# terminal-link' + '> Create clickable links in the terminal' + '[Supported terminals.](https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda)' - terminal emulators named only via external gist, no catalog target named in a sentence"
+  },
+  {
+    "record_id": "tech:text-table",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [none (no catalog record points to this record)] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: GitHub MCP repo substack/text-table failed: 'failed to get repository info: GET https://api.github.com/repos/substack/text-table: 404 Not Found'; npm README: '# text-table' + 'generate borderless text table strings suitable for printing to stdout' - Node.js/stdout only, no catalo"
+  },
+  {
+    "record_id": "tech:tinycolor2",
+    "reason": "Wave8 different-angle attempt: target-side check of incoming catalog record(s) [tech:chroma-js] official docs/README plus ecosystem/integrations index searches fetched this session yielded no verbatim both-products relationship sentence (only dependency metadata, code, install snippets or bare co-lists - excluded). Prior passes rejected: README heading '# TinyColor' + 'TinyColor is a small, fast library for color manipulation and conversion in JavaScript.' - JavaScript has no record; rejected near-miss: '## Including in node' heading + 'var tinycolor = require(\"tinycolor2\")' code only"
+  },
+  {
+    "record_id": "tech:tree-kill",
+    "reason": "Wave8 target-side: nodemon fetched uses psTree not tree-kill; concurrently references are lockfile/commit metadata only - no official docs sentence naming tree-kill + a catalog record."
+  }
+]

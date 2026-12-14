@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:ajv
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists json-schema version 0.4.0 under license (AFL-2.1 OR BSD-3-Clause) (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/json-schema", "source_tier": "tier2_registry_advisory", "version_scope": "0.4.0", "observed_at": "2026-12-12"}
@@ -49,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:ajv for tech:json-schema: Target-side (Ajv docs): ''You can use JSON Schema draft-06 schemas with Ajv v7/8.'' (source: https://ajv.js.org/json-schema.html).'
+    source_url: https://ajv.js.org/json-schema.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -49,7 +49,11 @@ fit:
     - {statement: "You need production-task evidence where domain benchmarks or private evals represent your workload.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Broad, standardised academic accuracy from one dataset, traded against contamination risk and multiple-choice format limits.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: resource:mmlu-pro
+    relation: alternative_to
+    status: verified
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "static_reference"
   permissions_required: ["filesystem_read", "dataset_download"]
@@ -65,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship alternative_to resource:mmlu-pro for resource:mmlu: Target-side (MMLU-Pro paper abstract): ''This paper introduces MMLU-Pro, an enhanced dataset designed to extend the mostly knowledge-driven MMLU benchmark by integrating…'
+    source_url: https://arxiv.org/abs/2406.01574
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "A single licence expression covering questions, answer keys, and code was not verified for this record on 2026-12-11; confirm terms in the repository before redistributing data."
   - "The repository hosts several benchmarks besides MMLU; pin the exact dataset revision your scores cite."

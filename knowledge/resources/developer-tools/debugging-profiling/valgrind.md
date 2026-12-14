@@ -47,7 +47,11 @@ fit:
     - {statement: "Your platform is Windows-native, where Valgrind support is not the primary target.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Exhaustive memory-error detection on unmodified binaries, traded against very large slowdowns and false-positive annotations.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: tech:heaptrack
+    relation: alternative_to
+    status: verified
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   permissions_required: ["target_process_execution", "filesystem_read"]
@@ -56,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "The official valgrind.org site describes Valgrind's tools; the framework is distributed under GPLv2 terms (GPL-2.0-only for the core).", source_url: "https://valgrind.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Valgrind manual documents Memcheck, Cachegrind, Callgrind, Helgrind, and suppression files.", source_url: "https://valgrind.org/docs/manual/manual.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 3.28.1 confirmed via Official Valgrind current releases page: 'Valgrind 3.28.1 ... 12 Dec 2026'. (accessed 2026-12-12).", "source_url": "https://valgrind.org/downloads/current.html", "source_tier": "tier1_official_primary", "version_scope": "3.28.1", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship alternative_to tech:heaptrack for tech:valgrind: Target-side (Heaptrack README): heading ''Comparison to Valgrind''s massif'' + ''The idea to build heaptrack was born out of the pain in working with Valgrind''s massif.''…'
+    source_url: https://github.com/KDE/heaptrack/blob/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check valgrind.org/downloads before citing one."
   - "macOS support varies by OS/architecture version; verify on the target machine before standardising."

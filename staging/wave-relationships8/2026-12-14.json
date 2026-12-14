@@ -1,0 +1,205 @@
+{
+  "observed_at": "2026-12-14",
+  "edges": [
+    {
+      "source_id": "tech:itsdangerous",
+      "target_id": "tech:flask",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://flask.palletsprojects.com/en/stable/tutorial/next/",
+      "evidence_note": "Target-side (Flask tutorial): 'Flask uses Jinja, Click, Werkzeug, and ItsDangerous behind the scenes, and they all have their own documentation too.'",
+      "record_id": "tech:itsdangerous",
+      "source_url": "https://flask.palletsprojects.com/en/stable/tutorial/next/"
+    },
+    {
+      "source_id": "tech:markupsafe",
+      "target_id": "tech:jinja2",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://jinja.palletsprojects.com/en/stable/faq/",
+      "evidence_note": "Target-side (Jinja2 FAQ): 'Jinja uses MarkupSafe for escaping, which provides optimized C code for speed'",
+      "record_id": "tech:markupsafe",
+      "source_url": "https://jinja.palletsprojects.com/en/stable/faq/"
+    },
+    {
+      "source_id": "tech:final-form",
+      "target_id": "tech:react-final-form",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://final-form.org/docs/react-final-form/getting-started",
+      "evidence_note": "Target-side (React Final Form docs): 'React Final Form is a thin React wrapper for Final Form, which is a subscriptions-based form state management library'",
+      "record_id": "tech:final-form",
+      "source_url": "https://final-form.org/docs/react-final-form/getting-started"
+    },
+    {
+      "source_id": "tech:devalue",
+      "target_id": "tech:svelte",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://svelte.dev/docs/svelte/hydratable",
+      "evidence_note": "Target-side (Svelte docs): 'Svelte uses devalue, which can serialize all sorts of things including Map, Set, URL, and BigInt.'",
+      "record_id": "tech:devalue",
+      "source_url": "https://svelte.dev/docs/svelte/hydratable"
+    },
+    {
+      "source_id": "tech:defusedxml",
+      "target_id": "tech:openpyxl",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://openpyxl.readthedocs.io/",
+      "evidence_note": "Target-side (openpyxl docs, Security): 'By default openpyxl does not guard against quadratic blowup or billion laughs xml attacks. To guard against these attacks install defusedxml.'",
+      "record_id": "tech:defusedxml",
+      "source_url": "https://openpyxl.readthedocs.io/"
+    },
+    {
+      "source_id": "tech:json-schema",
+      "target_id": "tech:ajv",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://ajv.js.org/json-schema.html",
+      "evidence_note": "Target-side (Ajv docs): 'You can use JSON Schema draft-06 schemas with Ajv v7/8.'",
+      "record_id": "tech:json-schema",
+      "source_url": "https://ajv.js.org/json-schema.html"
+    },
+    {
+      "source_id": "tech:flatbuffers",
+      "target_id": "tech:protobuf",
+      "relation": "alternative_to",
+      "status": "verified",
+      "evidence_url": "https://flatbuffers.dev/",
+      "evidence_note": "Target-side/ecosystem (FlatBuffers docs, Why not use...): 'Protocol Buffers is indeed relatively similar to FlatBuffers, with the primary difference being that FlatBuffers does not need a parsing/unpacking step'",
+      "record_id": "tech:flatbuffers",
+      "source_url": "https://flatbuffers.dev/"
+    },
+    {
+      "source_id": "tech:devtools-protocol",
+      "target_id": "tech:puppeteer",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://pptr.dev/guides/what-is-puppeteer",
+      "evidence_note": "Target-side (Puppeteer docs): 'Puppeteer is a JavaScript library which provides a high-level API to control Chrome or Firefox over the DevTools Protocol or WebDriver BiDi.'",
+      "record_id": "tech:devtools-protocol",
+      "source_url": "https://pptr.dev/guides/what-is-puppeteer"
+    },
+    {
+      "source_id": "tech:php",
+      "target_id": "tech:symfony",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://symfony.com/doc/current/migration.html",
+      "evidence_note": "Target-side (Symfony docs): 'when the Symfony release you aim to use requires PHP 7.1 and your existing application does not yet support this PHP version'",
+      "record_id": "tech:php",
+      "source_url": "https://symfony.com/doc/current/migration.html"
+    },
+    {
+      "source_id": "tech:validator",
+      "target_id": "tech:express-validator",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://express-validator.github.io/docs/",
+      "evidence_note": "Target-side (express-validator docs): 'express-validator is a set of express.js middlewares that wraps the extensive collection of validators and sanitizers offered by validator.js.'",
+      "record_id": "tech:validator",
+      "source_url": "https://express-validator.github.io/docs/"
+    },
+    {
+      "source_id": "tech:faker-js-faker",
+      "target_id": "tech:vitest",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://fakerjs.dev/guide/frameworks",
+      "evidence_note": "Ecosystem index (Faker Frameworks page, angle 2): section heading 'Vitest and Jest' with examples importing { faker } from '@faker-js/faker/locale/en' alongside import from 'vitest'",
+      "record_id": "tech:faker-js-faker",
+      "source_url": "https://fakerjs.dev/guide/frameworks"
+    },
+    {
+      "source_id": "tech:faker-js-faker",
+      "target_id": "tech:jest",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://fakerjs.dev/guide/frameworks",
+      "evidence_note": "Ecosystem index (Faker Frameworks page, angle 2): section heading 'Vitest and Jest' + 'Simply crop that line out for a Jest integration.' on Faker's Frameworks page with faker import examples",
+      "record_id": "tech:faker-js-faker",
+      "source_url": "https://fakerjs.dev/guide/frameworks"
+    },
+    {
+      "source_id": "tech:consola",
+      "target_id": "tech:nuxt",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://nuxt.com/docs/4.x/api/kit/logging",
+      "evidence_note": "Target-side (Nuxt Kit logging docs): 'Nuxt provides a logger instance that you can use to log messages with extra features.' + 'Returns a logger instance. It uses consola under the hood.'",
+      "record_id": "tech:consola",
+      "source_url": "https://nuxt.com/docs/4.x/api/kit/logging"
+    },
+    {
+      "source_id": "tech:formatjs-intl",
+      "target_id": "tech:react-intl",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://formatjs.github.io/docs/react-intl/",
+      "evidence_note": "Target-side (FormatJS React Intl docs): heading 'React Intl | FormatJS > Runtime Requirements' + 'React Intl relies on these Intl APIs:'",
+      "record_id": "tech:formatjs-intl",
+      "source_url": "https://formatjs.github.io/docs/react-intl/"
+    },
+    {
+      "source_id": "tech:valgrind",
+      "target_id": "tech:heaptrack",
+      "relation": "alternative_to",
+      "status": "verified",
+      "evidence_url": "https://github.com/KDE/heaptrack/blob/master/README.md",
+      "evidence_note": "Target-side (Heaptrack README): heading 'Comparison to Valgrind's massif' + 'The idea to build heaptrack was born out of the pain in working with Valgrind's massif.'",
+      "record_id": "tech:valgrind",
+      "source_url": "https://github.com/KDE/heaptrack/blob/master/README.md"
+    },
+    {
+      "source_id": "tech:xlrd",
+      "target_id": "tech:pandas",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_excel.html",
+      "evidence_note": "Target-side (pandas docs): 'pandas.read_excel' engine list + 'xlrd supports old-style Excel files (.xls).'",
+      "record_id": "tech:xlrd",
+      "source_url": "https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_excel.html"
+    },
+    {
+      "source_id": "tech:idb",
+      "target_id": "tech:idb-keyval",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://github.com/jakearchibald/idb-keyval/blob/main/README.md",
+      "evidence_note": "Target-side (idb-keyval README): heading 'IDB-Keyval' + 'If you need to do more complex things like iteration & indexing, check out IDB on NPM (a little heavier at 1k).'",
+      "record_id": "tech:idb",
+      "source_url": "https://github.com/jakearchibald/idb-keyval/blob/main/README.md"
+    },
+    {
+      "source_id": "resource:mmlu",
+      "target_id": "resource:mmlu-pro",
+      "relation": "alternative_to",
+      "status": "verified",
+      "evidence_url": "https://arxiv.org/abs/2406.01574",
+      "evidence_note": "Target-side (MMLU-Pro paper abstract): 'This paper introduces MMLU-Pro, an enhanced dataset designed to extend the mostly knowledge-driven MMLU benchmark by integrating more challenging, reasoning-focused questions and expanding the choice set from four to ten options.'",
+      "record_id": "resource:mmlu",
+      "source_url": "https://arxiv.org/abs/2406.01574"
+    },
+    {
+      "source_id": "tech:decimal-js",
+      "target_id": "tech:bignumber-js",
+      "relation": "alternative_to",
+      "status": "conditional",
+      "evidence_url": "https://github.com/MikeMcl/bignumber.js/",
+      "evidence_note": "Target-side (bignumber.js README): 'See also decimal.js, which among other things adds support for non-integer powers, and performs all operations to a specified number of significant digits.'",
+      "record_id": "tech:decimal-js",
+      "source_url": "https://github.com/MikeMcl/bignumber.js/"
+    },
+    {
+      "source_id": "tech:ptyprocess",
+      "target_id": "tech:pexpect",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://pexpect.readthedocs.io/en/stable/api/pexpect.html",
+      "evidence_note": "Target-side (Pexpect API docs): spawn class heading 'pexpect.spawn' + 'The dimensions attribute specifies the size of the pseudo-terminal as seen by the subprocess... the defaults in ptyprocess will apply.'",
+      "record_id": "tech:ptyprocess",
+      "source_url": "https://pexpect.readthedocs.io/en/stable/api/pexpect.html"
+    }
+  ]
+}

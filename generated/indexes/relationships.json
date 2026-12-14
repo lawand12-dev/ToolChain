@@ -5712,7 +5712,16 @@
     "incoming": []
   },
   "resource:mmlu": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "resource:mmlu-pro",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "resource:glue",
@@ -5758,7 +5767,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "resource:mmlu",
+        "target_id": "resource:mmlu-pro",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "resource:mnist": {
     "outgoing": [
@@ -11805,6 +11824,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:json-schema",
+        "target_id": "tech:ajv",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -24398,6 +24426,15 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:decimal-js",
+        "target_id": "tech:bignumber-js",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
       {
         "source_id": "tech:paralleldrive-cuid2",
         "target_id": "tech:bignumber-js",
@@ -39334,7 +39371,16 @@
     "incoming": []
   },
   "tech:consola": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nuxt",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:nitropack",
@@ -47606,7 +47652,16 @@
     ]
   },
   "tech:decimal-js": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bignumber-js",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:bignumber-js",
@@ -49109,7 +49164,16 @@
     ]
   },
   "tech:defusedxml": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:openpyxl",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:httpie",
@@ -50190,7 +50254,16 @@
     ]
   },
   "tech:devalue": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:svelte",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:astro",
@@ -50357,7 +50430,16 @@
     "incoming": []
   },
   "tech:devtools-protocol": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:puppeteer",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:cloudflare-workers",
@@ -61873,7 +61955,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:validator",
+        "target_id": "tech:express-validator",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:extend": {
     "outgoing": [
@@ -62330,7 +62422,24 @@
     ]
   },
   "tech:faker-js-faker": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:vitest",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:jest",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:adonisjs-lucid",
@@ -65023,7 +65132,16 @@
     ]
   },
   "tech:final-form": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react-final-form",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:react-final-form",
@@ -66441,6 +66559,15 @@
         ]
       },
       {
+        "source_id": "tech:itsdangerous",
+        "target_id": "tech:flask",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:jinja2",
         "target_id": "tech:flask",
         "relation": "works_with",
@@ -66571,7 +66698,16 @@
     "incoming": []
   },
   "tech:flatbuffers": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:protobuf",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:mediapipe",
@@ -67905,7 +68041,16 @@
     "incoming": []
   },
   "tech:formatjs-intl": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react-intl",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:react-intl",
@@ -80401,7 +80546,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:valgrind",
+        "target_id": "tech:heaptrack",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:hedra": {
     "outgoing": [
@@ -84615,7 +84770,16 @@
     "incoming": []
   },
   "tech:idb": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:idb-keyval",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:idb-keyval",
@@ -84648,7 +84812,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:idb",
+        "target_id": "tech:idb-keyval",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:idris": {
     "outgoing": [
@@ -87003,7 +87177,16 @@
     "incoming": []
   },
   "tech:itsdangerous": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:flask",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:fastapi",
@@ -88283,6 +88466,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:faker-js-faker",
+        "target_id": "tech:jest",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:jasmine",
         "target_id": "tech:jest",
         "relation": "alternative_to",
@@ -88691,6 +88883,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-017"
+        ]
+      },
+      {
+        "source_id": "tech:markupsafe",
+        "target_id": "tech:jinja2",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -89889,7 +90090,16 @@
     "incoming": []
   },
   "tech:json-schema": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:ajv",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:json-schema-traverse": {
@@ -104637,7 +104847,16 @@
     "incoming": []
   },
   "tech:markupsafe": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:jinja2",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:flask",
@@ -122244,6 +122463,15 @@
         ]
       },
       {
+        "source_id": "tech:consola",
+        "target_id": "tech:nuxt",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:localforage",
         "target_id": "tech:nuxt",
         "relation": "works_with",
@@ -126611,6 +126839,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-012"
+        ]
+      },
+      {
+        "source_id": "tech:defusedxml",
+        "target_id": "tech:openpyxl",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -132448,6 +132685,15 @@
         ]
       },
       {
+        "source_id": "tech:xlrd",
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:xlsxwriter",
         "target_id": "tech:pandas",
         "relation": "integrates_with",
@@ -134696,6 +134942,15 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:ptyprocess",
+        "target_id": "tech:pexpect",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ]
   },
@@ -135204,7 +135459,16 @@
     ]
   },
   "tech:php": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:symfony",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:adobe-commerce",
@@ -143602,6 +143866,15 @@
         ]
       },
       {
+        "source_id": "tech:flatbuffers",
+        "target_id": "tech:protobuf",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
         "source_id": "tech:flyte",
         "target_id": "tech:protobuf",
         "relation": "requires",
@@ -144761,7 +145034,16 @@
     ]
   },
   "tech:ptyprocess": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:pexpect",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:pexpect",
@@ -145288,6 +145570,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:devtools-protocol",
+        "target_id": "tech:puppeteer",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -161118,7 +161409,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:final-form",
+        "target_id": "tech:react-final-form",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:react-google-maps-api": {
     "outgoing": [
@@ -161237,7 +161538,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:formatjs-intl",
+        "target_id": "tech:react-intl",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:react-konva": {
     "outgoing": [
@@ -185607,6 +185918,15 @@
         ]
       },
       {
+        "source_id": "tech:devalue",
+        "target_id": "tech:svelte",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:konva",
         "target_id": "tech:svelte",
         "relation": "integrates_with",
@@ -186530,6 +186850,15 @@
         "conditions": "Symfony and Laminas both offer PHP components; Symfony is a full framework distribution while Laminas is component-first.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:php",
+        "target_id": "tech:symfony",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -203596,7 +203925,16 @@
     "incoming": []
   },
   "tech:valgrind": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:heaptrack",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:gperftools",
@@ -203713,7 +204051,16 @@
     ]
   },
   "tech:validator": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:express-validator",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:class-validator",
@@ -206285,6 +206632,15 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:faker-js-faker",
+        "target_id": "tech:vitest",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -213015,7 +213371,16 @@
     "incoming": []
   },
   "tech:xlrd": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:pandas",

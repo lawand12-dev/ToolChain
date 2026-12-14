@@ -44,6 +44,12 @@ evidence:
   - {"id": "ev-001", "claim": "The php/php-src repository LICENSE states PHP is licensed under the PHP License version 3.01.", "source_url": "https://github.com/php/php-src/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official PHP manual documents PHP as a server-side scripting language embedded in HTML and run on the web server.", "source_url": "https://www.php.net/docs.php", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "The official php.net releases page lists PHP 8.6.0 (released 19 Nov 2026) as the latest stable PHP release.", "source_url": "https://www.php.net/releases/", "source_tier": "tier1_official_primary", "version_scope": "8.6.0", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship works_with tech:symfony for tech:php: Target-side (Symfony docs): ''when the Symfony release you aim to use requires PHP 7.1 and your existing application does not yet support this PHP version'' (source:…'
+    source_url: https://symfony.com/doc/current/migration.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns: []
 spec:
   paradigms: ["imperative", "object-oriented", "functional", "procedural"]
@@ -54,6 +60,11 @@ spec:
   package_ecosystems: ["Packagist (Composer)"]
   interop_targets: ["C extensions", "FFI", "databases via PDO"]
   edition_or_spec: null
+relationships:
+  - target_id: tech:symfony
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-004"]
 ---
 
 # PHP
