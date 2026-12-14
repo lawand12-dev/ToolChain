@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:10:33.000Z",
+  "generated_at": "2026-12-14T18:12:14.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -18596,7 +18596,7 @@
         "cross-platform"
       ],
       "summary": "Open-source real-time operating system for embedded systems providing a configurable kernel, networking, and hardware abstraction.",
-      "latest_stable": null,
+      "latest_stable": "3.0",
       "license_spdx": "GPL-2.0-only",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
@@ -23659,7 +23659,7 @@
         "frontend"
       ],
       "summary": "Java and JavaFX framework for building native iOS and Android applications from a single Java codebase, using the GluonFX Maven plugin for ahead-of-time native builds.",
-      "latest_stable": null,
+      "latest_stable": "6.1.0",
       "license_spdx": null,
       "software_status": "maintenance",
       "verification_status": "partially_verified",
@@ -27694,7 +27694,7 @@
         "self-hosted"
       ],
       "summary": "IBM proprietary relational database engine for long-lived OLTP estates needing ACID SQL, mature administration tooling, and supported releases for existing Informix applications.",
-      "latest_stable": null,
+      "latest_stable": "15.0.2.0",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -28609,7 +28609,7 @@
         "frontend"
       ],
       "summary": "AndroidX declarative UI toolkit for native Android apps, building interfaces from Kotlin composable functions with state, theming, and previews.",
-      "latest_stable": null,
+      "latest_stable": "1.13",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -34424,7 +34424,7 @@
         "local-first"
       ],
       "summary": "Metasploit Framework is Rapid7's exploitation and post-exploitation framework providing msfconsole, exploit/auxiliary modules, payloads, and encoders for authorised penetration testing.",
-      "latest_stable": null,
+      "latest_stable": "6.5.14",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -49710,7 +49710,7 @@
         "managed-saas"
       ],
       "summary": "SAP in-memory relational database combining row and column storage, SQL execution, and ACID transactions for SAP and analytic workloads.",
-      "latest_stable": null,
+      "latest_stable": "2.0 SPS 08",
       "license_spdx": "EPL-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",

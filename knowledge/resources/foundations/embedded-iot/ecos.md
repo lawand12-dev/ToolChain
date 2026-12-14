@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "eCos development continues on Sourceware at a slow, mature pace."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You build embedded firmware needing a mature configurable RTOS with networking on supported microcontrollers."
@@ -48,6 +48,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:ecos: license.spdx (source: https://ecos.sourceware.org/legal.html).'
     source_url: https://ecos.sourceware.org/legal.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:ecos: versions.latest_stable (source: https://ecos.sourceware.org/getstart.html).'
+    source_url: https://ecos.sourceware.org/getstart.html
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

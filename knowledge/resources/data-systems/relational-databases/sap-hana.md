@@ -45,7 +45,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 2.0 SPS 08
   lts: null
   tracked_majors: []
 fit:
@@ -81,6 +81,12 @@ evidence:
     claim: 'Staging draft evidence: context draft applied to tech:sap-hana: pricing.tiers (source: https://www.sap.com/products/data-cloud/hana/pricing.html).'
     source_url: https://www.sap.com/products/data-cloud/hana/pricing.html
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:sap-hana: versions.latest_stable (source: https://help.sap.com/docs/SAP_HANA_PLATFORM).'
+    source_url: https://help.sap.com/docs/SAP_HANA_PLATFORM
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

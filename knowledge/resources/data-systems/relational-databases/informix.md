@@ -51,7 +51,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 15.0.2.0
   lts: null
   tracked_majors: []
 fit:
@@ -80,6 +80,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:informix: license.spdx (source: https://www.ibm.com/products/informix).'
     source_url: https://www.ibm.com/products/informix
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:informix: versions.latest_stable (source: https://www.ibm.com/support/pages/recommended-fixes-informix-server-products).'
+    source_url: https://www.ibm.com/support/pages/recommended-fixes-informix-server-products
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

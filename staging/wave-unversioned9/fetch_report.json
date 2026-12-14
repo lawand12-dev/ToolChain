@@ -1,0 +1,1477 @@
+{
+ "mcp:slack-mcp": {
+  "pages": {
+   "https://docs.slack.dev/ai/slack-mcp-server/": {
+    "status": 200,
+    "final": "https://docs.slack.dev/ai/slack-mcp-server/",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://docs.slack.dev/changelog/2026/02/17/slack-mcp/": {
+    "status": 200,
+    "final": "https://docs.slack.dev/changelog/2026/02/17/slack-mcp/",
+    "error": null,
+    "feeds_found": [
+     "https://docs.slack.dev/atom.xml",
+     "https://docs.slack.dev/blog/feed",
+     "https://docs.slack.dev/changelog/feed",
+     "https://docs.slack.dev/feed",
+     "https://docs.slack.dev/feed.xml",
+     "https://docs.slack.dev/releases.atom",
+     "https://docs.slack.dev/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {}
+ },
+ "resource:clickbench": {
+  "pages": {
+   "https://clickbench.clickhouse.com": {
+    "status": 200,
+    "final": "https://benchmark.clickhouse.com/",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://github.com/ClickHouse/ClickBench/blob/main/README.md": {
+    "status": 200,
+    "final": "https://github.com/ClickHouse/ClickBench/blob/main/README.md",
+    "error": null,
+    "feeds_found": [
+     "https://benchmark.clickhouse.com/atom.xml",
+     "https://benchmark.clickhouse.com/blog/feed",
+     "https://benchmark.clickhouse.com/changelog/feed",
+     "https://benchmark.clickhouse.com/feed",
+     "https://benchmark.clickhouse.com/feed.xml",
+     "https://benchmark.clickhouse.com/releases.atom",
+     "https://benchmark.clickhouse.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/ClickHouse/ClickBench/releases.atom": {
+    "status": 200,
+    "entries": []
+   }
+  }
+ },
+ "resource:eshoponweb": {
+  "pages": {
+   "https://learn.microsoft.com/dotnet/architecture/e-shop-on-web/": {
+    "status": 404,
+    "final": null,
+    "error": "HTTP Error 404: Not Found",
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://github.com/dotnet-architecture/eShopOnWeb/releases": {
+    "status": 200,
+    "final": "https://github.com/dotnet-architecture/eShopOnWeb/releases",
+    "error": null,
+    "feeds_found": [
+     "https://github.com/dotnet-architecture/eShopOnWeb/releases.atom",
+     "https://github.com/dotnet-architecture/eShopOnWeb/tags.atom",
+     "https://learn.microsoft.com/atom.xml",
+     "https://learn.microsoft.com/blog/feed",
+     "https://learn.microsoft.com/changelog/feed",
+     "https://learn.microsoft.com/feed",
+     "https://learn.microsoft.com/feed.xml",
+     "https://learn.microsoft.com/releases.atom",
+     "https://learn.microsoft.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/dotnet-architecture/eShopOnWeb/releases.atom": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "netcore2.2: Merge pull request #322 from KonradMasalski/master",
+      "date": "2019-10-29T14:14:25Z"
+     },
+     {
+      "title": "netcore2.1",
+      "date": "2018-05-31T16:35:57Z"
+     },
+     {
+      "title": "netcore1.1",
+      "date": "2017-08-23T19:15:54Z"
+     },
+     {
+      "title": "eShopOnWeb-1.0",
+      "date": "2017-08-23T19:15:54Z"
+     }
+    ]
+   },
+   "https://github.com/dotnet-architecture/eShopOnWeb/tags.atom": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "netcore2.2: Merge pull request #322 from KonradMasalski/master",
+      "date": "2019-10-29T14:14:25Z"
+     },
+     {
+      "title": "netcore2.1",
+      "date": "2018-05-31T16:35:57Z"
+     },
+     {
+      "title": "netcore1.1",
+      "date": "2017-08-23T19:15:54Z"
+     },
+     {
+      "title": "eShopOnWeb-1.0",
+      "date": "2017-08-23T19:15:54Z"
+     }
+    ]
+   }
+  }
+ },
+ "resource:spiffe-specification": {
+  "pages": {
+   "https://spiffe.io/": {
+    "status": 200,
+    "final": "https://spiffe.io/",
+    "error": null,
+    "feeds_found": [
+     "https://spiffe.io/blog/index.xml"
+    ],
+    "hits": []
+   },
+   "https://spiffe.io/docs/latest/try/": {
+    "status": 200,
+    "final": "https://spiffe.io/docs/latest/try/",
+    "error": null,
+    "feeds_found": [
+     "https://spiffe.io/atom.xml",
+     "https://spiffe.io/blog/feed",
+     "https://spiffe.io/blog/index.xml",
+     "https://spiffe.io/changelog/feed",
+     "https://spiffe.io/feed",
+     "https://spiffe.io/feed.xml",
+     "https://spiffe.io/releases.atom",
+     "https://spiffe.io/rss.xml"
+    ],
+    "hits": []
+   },
+   "https://github.com/spiffe/spiffe/releases": {
+    "status": 200,
+    "final": "https://github.com/spiffe/spiffe/releases",
+    "error": null,
+    "feeds_found": [
+     "https://github.com/spiffe/spiffe/releases.atom",
+     "https://github.com/spiffe/spiffe/tags.atom",
+     "https://spiffe.io/atom.xml",
+     "https://spiffe.io/blog/feed",
+     "https://spiffe.io/blog/index.xml",
+     "https://spiffe.io/changelog/feed",
+     "https://spiffe.io/feed",
+     "https://spiffe.io/feed.xml",
+     "https://spiffe.io/releases.atom",
+     "https://spiffe.io/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/spiffe/spiffe/releases.atom": {
+    "status": 200,
+    "entries": []
+   },
+   "https://github.com/spiffe/spiffe/tags.atom": {
+    "status": 200,
+    "entries": []
+   },
+   "https://spiffe.io/blog/index.xml": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "Bottom Turtle Kubernetes - SPIRE Under Kubernetes, Not Just On Top of It",
+      "date": "Thu, 03 Sep 2026 00:00:00 GMT"
+     },
+     {
+      "title": "The Bottom Turtle That Heals Itself - Deployment from Scratch",
+      "date": "Sun, 23 Aug 2026 00:00:00 GMT"
+     },
+     {
+      "title": "The SPIFFE Standard Roadmap",
+      "date": "Tue, 18 Aug 2026 00:00:00 GMT"
+     },
+     {
+      "title": "The Bottom Turtle That Heals Itself - Design",
+      "date": "Sun, 19 Jul 2026 00:00:00 GMT"
+     },
+     {
+      "title": "Hardening Istio security with SPIRE",
+      "date": "Thu, 16 Jun 2022 00:00:00 GMT"
+     }
+    ]
+   }
+  }
+ },
+ "resource:spring-petclinic": {
+  "pages": {
+   "https://github.com/spring-projects/spring-petclinic/blob/main/README.md": {
+    "status": 200,
+    "final": "https://github.com/spring-projects/spring-petclinic/blob/main/README.md",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://github.com/spring-projects/spring-petclinic/releases": {
+    "status": 200,
+    "final": "https://github.com/spring-projects/spring-petclinic/releases",
+    "error": null,
+    "feeds_found": [
+     "https://github.com/atom.xml",
+     "https://github.com/blog/feed",
+     "https://github.com/changelog/feed",
+     "https://github.com/feed",
+     "https://github.com/feed.xml",
+     "https://github.com/releases.atom",
+     "https://github.com/rss.xml",
+     "https://github.com/spring-projects/spring-petclinic/releases.atom",
+     "https://github.com/spring-projects/spring-petclinic/tags.atom"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/spring-projects/spring-petclinic/releases.atom": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "1.5.x: Use leading / in app URL",
+      "date": "2017-11-03T14:17:56Z"
+     }
+    ]
+   },
+   "https://github.com/spring-projects/spring-petclinic/tags.atom": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "1.5.x: Use leading / in app URL",
+      "date": "2017-11-03T14:17:56Z"
+     }
+    ]
+   }
+  }
+ },
+ "resource:swe-smith": {
+  "pages": {
+   "https://github.com/SWE-smith/SWE-smith/blob/main/README.md": {
+    "status": 404,
+    "final": null,
+    "error": "HTTP Error 404: Not Found",
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://github.com/SWE-smith/SWE-smith/releases": {
+    "status": 404,
+    "final": null,
+    "error": "HTTP Error 404: Not Found",
+    "feeds_found": [
+     "https://github.com/atom.xml",
+     "https://github.com/blog/feed",
+     "https://github.com/changelog/feed",
+     "https://github.com/feed",
+     "https://github.com/feed.xml",
+     "https://github.com/releases.atom",
+     "https://github.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {}
+ },
+ "tech:amazon-s3": {
+  "pages": {
+   "https://aws.amazon.com/s3/": {
+    "status": 200,
+    "final": "https://aws.amazon.com/s3/",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://docs.aws.amazon.com/s3/index.html": {
+    "status": 200,
+    "final": "https://docs.aws.amazon.com/s3/",
+    "error": null,
+    "feeds_found": [
+     "https://aws.amazon.com/atom.xml",
+     "https://aws.amazon.com/blog/feed",
+     "https://aws.amazon.com/changelog/feed",
+     "https://aws.amazon.com/feed",
+     "https://aws.amazon.com/feed.xml",
+     "https://aws.amazon.com/releases.atom",
+     "https://aws.amazon.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {}
+ },
+ "tech:aqua-security": {
+  "pages": {
+   "https://www.aquasec.com/": {
+    "status": 200,
+    "final": "https://www.aquasec.com/",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://www.aquasec.com/feed": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "Integrate Aquasec and JFrog Artifactory for Automated Container Image Security",
+      "date": "Fri, 11 Dec 2026 14:19:42 +0000"
+     },
+     {
+      "title": "How Is Aquasec Expanding AI Agent Security with Governance, Visibility and Runtime Control?",
+      "date": "Thu, 10 Dec 2026 13:20:59 +0000"
+     },
+     {
+      "title": "Post-Quantum Cryptography: How Do You Know Where Your Cloud Workloads Are Exposed?",
+      "date": "Tue, 08 Dec 2026 14:05:16 +0000"
+     },
+     {
+      "title": "How Can Aqua Assist Help You Find Product Guidance and Open Support Cases?",
+      "date": "Fri, 04 Dec 2026 14:34:28 +0000"
+     },
+     {
+      "title": "What Do ARTEX Attacks Reveal About the Need for Runtime Security?",
+      "date": "Mon, 30 Nov 2026 16:00:41 +0000"
+     }
+    ]
+   }
+  }
+ },
+ "tech:artichoke": {
+  "pages": {
+   "https://artichoke.dev/": {
+    "status": 404,
+    "final": null,
+    "error": "HTTP Error 404: Not Found",
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://www.artichokeruby.org/": {
+    "status": 200,
+    "final": "https://www.artichokeruby.org/",
+    "error": null,
+    "feeds_found": [
+     "https://artichoke.dev/atom.xml",
+     "https://artichoke.dev/blog/feed",
+     "https://artichoke.dev/changelog/feed",
+     "https://artichoke.dev/feed",
+     "https://artichoke.dev/feed.xml",
+     "https://artichoke.dev/releases.atom",
+     "https://artichoke.dev/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/artichoke/artichoke/releases.atom": {
+    "status": 200,
+    "entries": []
+   }
+  }
+ },
+ "tech:augment-code": {
+  "pages": {
+   "https://www.augmentcode.com": {
+    "status": 200,
+    "final": "https://www.augmentcode.com",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://docs.augmentcode.com": {
+    "status": 200,
+    "final": "https://docs.augmentcode.com/introduction",
+    "error": null,
+    "feeds_found": [
+     "https://www.augmentcode.com/atom.xml",
+     "https://www.augmentcode.com/blog/feed",
+     "https://www.augmentcode.com/changelog/feed",
+     "https://www.augmentcode.com/feed",
+     "https://www.augmentcode.com/feed.xml",
+     "https://www.augmentcode.com/releases.atom",
+     "https://www.augmentcode.com/rss.xml"
+    ],
+    "hits": []
+   },
+   "https://www.augmentcode.com/changelog": {
+    "status": 200,
+    "final": "https://www.augmentcode.com/changelog",
+    "error": null,
+    "feeds_found": [
+     "https://docs.augmentcode.com/atom.xml",
+     "https://docs.augmentcode.com/blog/feed",
+     "https://docs.augmentcode.com/changelog/feed",
+     "https://docs.augmentcode.com/feed",
+     "https://docs.augmentcode.com/feed.xml",
+     "https://docs.augmentcode.com/releases.atom",
+     "https://docs.augmentcode.com/rss.xml",
+     "https://www.augmentcode.com/atom.xml",
+     "https://www.augmentcode.com/blog/feed",
+     "https://www.augmentcode.com/changelog/feed",
+     "https://www.augmentcode.com/feed",
+     "https://www.augmentcode.com/feed.xml",
+     "https://www.augmentcode.com/releases.atom",
+     "https://www.augmentcode.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {}
+ },
+ "tech:composio": {
+  "pages": {
+   "https://composio.dev": {
+    "status": 200,
+    "final": "https://composio.dev",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://docs.composio.dev": {
+    "status": 200,
+    "final": "https://docs.composio.dev/docs",
+    "error": null,
+    "feeds_found": [
+     "https://composio.dev/atom.xml",
+     "https://composio.dev/blog/feed",
+     "https://composio.dev/changelog/feed",
+     "https://composio.dev/feed",
+     "https://composio.dev/feed.xml",
+     "https://composio.dev/releases.atom",
+     "https://composio.dev/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/ComposioHQ/composio/releases.atom": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "CLI Beta @composio/cli@0.6.8-beta.636",
+      "date": "2026-12-14T15:59:05Z"
+     },
+     {
+      "title": "CLI @composio/cli@0.6.7",
+      "date": "2026-12-14T14:56:51Z"
+     },
+     {
+      "title": "CLI Beta @composio/cli@0.6.7-beta.634",
+      "date": "2026-12-13T23:26:58Z"
+     },
+     {
+      "title": "CLI Beta @composio/cli@0.6.7-beta.633",
+      "date": "2026-12-13T22:07:46Z"
+     },
+     {
+      "title": "CLI Beta @composio/cli@0.6.7-beta.632",
+      "date": "2026-12-13T15:37:00Z"
+     }
+    ]
+   }
+  }
+ },
+ "tech:datomic": {
+  "pages": {
+   "https://www.datomic.com/": {
+    "status": 200,
+    "final": "https://www.datomic.com/",
+    "error": null,
+    "feeds_found": [
+     "https://www.datomic.com/css/datomic.css",
+     "https://www.datomic.com/css/highlight.css",
+     "https://www.datomic.com/feed.xml",
+     "https://www.datomic.com/fonts/open-sans/open-sans-latin-wght-normal.woff2"
+    ],
+    "hits": []
+   },
+   "https://docs.datomic.com/": {
+    "status": 200,
+    "final": "https://docs.datomic.com/",
+    "error": null,
+    "feeds_found": [
+     "https://www.datomic.com/atom.xml",
+     "https://www.datomic.com/blog/feed",
+     "https://www.datomic.com/changelog/feed",
+     "https://www.datomic.com/css/datomic.css",
+     "https://www.datomic.com/css/highlight.css",
+     "https://www.datomic.com/feed",
+     "https://www.datomic.com/feed.xml",
+     "https://www.datomic.com/fonts/open-sans/open-sans-latin-wght-normal.woff2",
+     "https://www.datomic.com/releases.atom",
+     "https://www.datomic.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://www.datomic.com/feed.xml": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "The Pull Newsletter (Nov 30, 2026)",
+      "date": "Mon, 30 Nov 2026 00:00:00 +0100"
+     },
+     {
+      "title": "The Pull Newsletter (Nov 5, 2026)",
+      "date": "Thu, 5 Nov 2026 00:00:00 +0100"
+     },
+     {
+      "title": "The Pull Newsletter (Oct 5, 2026)",
+      "date": "Mon, 5 Oct 2026 00:00:00 +0200"
+     },
+     {
+      "title": "Announcing DatomicConf 2026",
+      "date": "Wed, 2 Sep 2026 00:00:00 +0200"
+     },
+     {
+      "title": "Datomic at Clojure/Conj 2025",
+      "date": "Wed, 21 Jan 2026 00:00:00 +0100"
+     }
+    ]
+   }
+  }
+ },
+ "tech:electric": {
+  "pages": {
+   "https://electric-sql.com": {
+    "status": 200,
+    "final": "https://electric.ax/",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://electric-sql.com/docs": {
+    "status": 200,
+    "final": "https://electric.ax/docs/sync",
+    "error": null,
+    "feeds_found": [
+     "https://electric.ax/atom.xml",
+     "https://electric.ax/blog/feed",
+     "https://electric.ax/changelog/feed",
+     "https://electric.ax/feed",
+     "https://electric.ax/feed.xml",
+     "https://electric.ax/releases.atom",
+     "https://electric.ax/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/electric-sql/electric/releases.atom": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "Electric Agents Desktop Canary",
+      "date": "2026-09-28T13:39:35Z"
+     },
+     {
+      "title": "expo-db-electric-starter@1.0.29",
+      "date": "2026-09-09T11:28:17Z"
+     },
+     {
+      "title": "@electric-sql/y-electric@0.1.54",
+      "date": "2026-09-09T11:28:29Z"
+     },
+     {
+      "title": "@electric-sql/react@1.0.57",
+      "date": "2026-09-09T11:28:20Z"
+     },
+     {
+      "title": "@electric-sql/experimental@6.0.28",
+      "date": "2026-09-09T11:28:26Z"
+     }
+    ]
+   }
+  }
+ },
+ "tech:electrode": {
+  "pages": {
+   "https://www.electrode.io": {
+    "status": 200,
+    "final": "https://www.electrode.io",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://www.electrode.io/docs": {
+    "status": 404,
+    "final": null,
+    "error": "HTTP Error 404: Not Found",
+    "feeds_found": [
+     "https://www.electrode.io/atom.xml",
+     "https://www.electrode.io/blog/feed",
+     "https://www.electrode.io/changelog/feed",
+     "https://www.electrode.io/feed",
+     "https://www.electrode.io/feed.xml",
+     "https://www.electrode.io/releases.atom",
+     "https://www.electrode.io/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/electrode-io/electrode/releases.atom": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "@xarc/webpack@13.0.1: Fix/ceecore 7072 subapp webpack5 loc null safe (#2076)",
+      "date": "2026-07-28T04:59:20Z"
+     },
+     {
+      "title": "@xarc/app-dev@13.3.0: Fix/ceecore 7072 subapp webpack5 loc null safe (#2076)",
+      "date": "2026-07-28T04:59:20Z"
+     },
+     {
+      "title": "@xarc/app@13.3.0: Fix/ceecore 7072 subapp webpack5 loc null safe (#2076)",
+      "date": "2026-07-28T04:59:20Z"
+     },
+     {
+      "title": "@xarc/app-dev@13.1.0",
+      "date": "2025-11-18T05:00:32Z"
+     },
+     {
+      "title": "@xarc/app@13.1.0",
+      "date": "2025-11-18T05:00:21Z"
+     }
+    ]
+   },
+   "https://www.electrode.io/feed": {
+    "status": 200,
+    "entries": []
+   },
+   "https://www.electrode.io/feed.xml": {
+    "status": 200,
+    "entries": []
+   }
+  }
+ },
+ "tech:fusionjs": {
+  "pages": {
+   "https://fusionjs.com": {
+    "status": 200,
+    "final": "https://fusionjs.com",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://fusionjs.com/docs": {
+    "status": 200,
+    "final": "https://fusionjs.com/docs/",
+    "error": null,
+    "feeds_found": [
+     "https://fusionjs.com/atom.xml",
+     "https://fusionjs.com/blog/feed",
+     "https://fusionjs.com/changelog/feed",
+     "https://fusionjs.com/feed",
+     "https://fusionjs.com/feed.xml",
+     "https://fusionjs.com/releases.atom",
+     "https://fusionjs.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/fusionjs/fusionjs/releases.atom": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "2022-10-25 \"autumn-hill\"",
+      "date": "2022-10-26T21:38:42Z"
+     },
+     {
+      "title": "2022-10-14 \"autumn-river\"",
+      "date": "2022-10-26T21:38:41Z"
+     },
+     {
+      "title": "2022-10-13 \"gaudy-mountain\"",
+      "date": "2022-10-26T21:38:39Z"
+     },
+     {
+      "title": "2022-10-04 \"dry-heart\"",
+      "date": "2022-10-26T21:38:37Z"
+     },
+     {
+      "title": "2022-09-06 \"lively-meadow\"",
+      "date": "2022-10-26T21:38:36Z"
+     }
+    ]
+   }
+  }
+ },
+ "tech:gaussdb": {
+  "pages": {
+   "https://www.huawei.com/en/products/database/gaussdb": {
+    "status": 404,
+    "final": null,
+    "error": "HTTP Error 404: Not Found",
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://support.huaweicloud.com/gaussdb/index.html": {
+    "status": 200,
+    "final": "https://support.huaweicloud.com/gaussdb/index.html",
+    "error": null,
+    "feeds_found": [
+     "https://www.huawei.com/atom.xml",
+     "https://www.huawei.com/blog/feed",
+     "https://www.huawei.com/changelog/feed",
+     "https://www.huawei.com/feed",
+     "https://www.huawei.com/feed.xml",
+     "https://www.huawei.com/releases.atom",
+     "https://www.huawei.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {}
+ },
+ "tech:github-copilot": {
+  "pages": {
+   "https://github.com/features/copilot": {
+    "status": 200,
+    "final": "https://github.com/features/copilot",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://docs.github.com/en/copilot/get-started/plans": {
+    "status": 200,
+    "final": "https://docs.github.com/en/copilot/get-started/plans",
+    "error": null,
+    "feeds_found": [
+     "https://github.com/atom.xml",
+     "https://github.com/blog/feed",
+     "https://github.com/changelog/feed",
+     "https://github.com/feed",
+     "https://github.com/feed.xml",
+     "https://github.com/releases.atom",
+     "https://github.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {}
+ },
+ "tech:go-fuzz": {
+  "pages": {},
+  "feeds": {
+   "https://github.com/dvyukov/go-fuzz/releases.atom": {
+    "status": 200,
+    "entries": []
+   }
+  }
+ },
+ "tech:iar": {
+  "pages": {
+   "https://www.iar.com/": {
+    "status": 200,
+    "final": "https://www.iar.com/",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://docs.iar.com/": {
+    "status": 200,
+    "final": "https://docs.iar.com/",
+    "error": null,
+    "feeds_found": [
+     "https://www.iar.com/atom.xml",
+     "https://www.iar.com/blog/feed",
+     "https://www.iar.com/changelog/feed",
+     "https://www.iar.com/feed",
+     "https://www.iar.com/feed.xml",
+     "https://www.iar.com/releases.atom",
+     "https://www.iar.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {}
+ },
+ "tech:javascriptcore": {
+  "pages": {
+   "https://webkit.org/": {
+    "status": 200,
+    "final": "https://webkit.org/",
+    "error": null,
+    "feeds_found": [
+     "https://webkit.org/feed/",
+     "https://webkit.org/feed/atom/",
+     "https://webkit.org/feed/rss/"
+    ],
+    "hits": []
+   },
+   "https://docs.webkit.org/Deep%20Dive/JSC/JavaScriptCore.html": {
+    "status": 200,
+    "final": "https://docs.webkit.org/Deep%20Dive/JSC/JavaScriptCore.html",
+    "error": null,
+    "feeds_found": [
+     "https://webkit.org/atom.xml",
+     "https://webkit.org/blog/feed",
+     "https://webkit.org/changelog/feed",
+     "https://webkit.org/feed",
+     "https://webkit.org/feed.xml",
+     "https://webkit.org/feed/",
+     "https://webkit.org/feed/atom/",
+     "https://webkit.org/feed/rss/",
+     "https://webkit.org/releases.atom",
+     "https://webkit.org/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://webkit.org/blog/feed": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "Release Notes for Safari Technology Preview 258",
+      "date": "Thu, 10 Dec 2026 23:18:13 +0000"
+     },
+     {
+      "title": "Global Privacy Control (GPC) WebKit API",
+      "date": "Wed, 18 Nov 2026 23:25:25 +0000"
+     },
+     {
+      "title": "Release Notes for Safari Technology Preview 257",
+      "date": "Wed, 18 Nov 2026 22:31:35 +0000"
+     },
+     {
+      "title": "Introducing spatial CSS: A developer preview",
+      "date": "Mon, 16 Nov 2026 23:45:44 +0000"
+     },
+     {
+      "title": "Safari on Apple HomeView",
+      "date": "Fri, 13 Nov 2026 21:00:25 +0000"
+     }
+    ]
+   },
+   "https://webkit.org/changelog/feed": {
+    "status": 200,
+    "entries": []
+   },
+   "https://webkit.org/feed": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "Release Notes for Safari Technology Preview 258",
+      "date": "Thu, 10 Dec 2026 23:18:13 +0000"
+     },
+     {
+      "title": "Global Privacy Control (GPC) WebKit API",
+      "date": "Wed, 18 Nov 2026 23:25:25 +0000"
+     },
+     {
+      "title": "Release Notes for Safari Technology Preview 257",
+      "date": "Wed, 18 Nov 2026 22:31:35 +0000"
+     },
+     {
+      "title": "Introducing spatial CSS: A developer preview",
+      "date": "Mon, 16 Nov 2026 23:45:44 +0000"
+     },
+     {
+      "title": "Safari on Apple HomeView",
+      "date": "Fri, 13 Nov 2026 21:00:25 +0000"
+     }
+    ]
+   },
+   "https://webkit.org/feed/": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "Release Notes for Safari Technology Preview 258",
+      "date": "Thu, 10 Dec 2026 23:18:13 +0000"
+     },
+     {
+      "title": "Global Privacy Control (GPC) WebKit API",
+      "date": "Wed, 18 Nov 2026 23:25:25 +0000"
+     },
+     {
+      "title": "Release Notes for Safari Technology Preview 257",
+      "date": "Wed, 18 Nov 2026 22:31:35 +0000"
+     },
+     {
+      "title": "Introducing spatial CSS: A developer preview",
+      "date": "Mon, 16 Nov 2026 23:45:44 +0000"
+     },
+     {
+      "title": "Safari on Apple HomeView",
+      "date": "Fri, 13 Nov 2026 21:00:25 +0000"
+     }
+    ]
+   },
+   "https://webkit.org/feed/atom/": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "",
+      "date": "2026-12-10T23:18:13Z"
+     },
+     {
+      "title": "",
+      "date": "2026-11-18T23:25:25Z"
+     },
+     {
+      "title": "",
+      "date": "2026-11-19T23:13:52Z"
+     },
+     {
+      "title": "",
+      "date": "2026-12-01T17:49:00Z"
+     },
+     {
+      "title": "",
+      "date": "2026-11-13T23:37:36Z"
+     }
+    ]
+   },
+   "https://webkit.org/feed/rss/": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "Release Notes for Safari Technology Preview 258",
+      "date": "Thu, 10 Dec 2026 23:18:13 +0000"
+     },
+     {
+      "title": "Global Privacy Control (GPC) WebKit API",
+      "date": "Wed, 18 Nov 2026 23:25:25 +0000"
+     },
+     {
+      "title": "Release Notes for Safari Technology Preview 257",
+      "date": "Wed, 18 Nov 2026 22:31:35 +0000"
+     },
+     {
+      "title": "Introducing spatial CSS: A developer preview",
+      "date": "Mon, 16 Nov 2026 23:45:44 +0000"
+     },
+     {
+      "title": "Safari on Apple HomeView",
+      "date": "Fri, 13 Nov 2026 21:00:25 +0000"
+     }
+    ]
+   }
+  }
+ },
+ "tech:jetpack-compose": {
+  "pages": {
+   "https://developer.android.com/compose": {
+    "status": 200,
+    "final": "https://developer.android.com/compose",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://developer.android.com/develop/ui/compose": {
+    "status": 200,
+    "final": "https://developer.android.com/compose",
+    "error": null,
+    "feeds_found": [
+     "https://developer.android.com/atom.xml",
+     "https://developer.android.com/blog/feed",
+     "https://developer.android.com/changelog/feed",
+     "https://developer.android.com/feed",
+     "https://developer.android.com/feed.xml",
+     "https://developer.android.com/releases.atom",
+     "https://developer.android.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://developer.android.com/blog/feed": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "",
+      "date": "2026-12-10T19:57:28.440Z"
+     },
+     {
+      "title": "",
+      "date": "2026-12-09T19:22:59.804Z"
+     },
+     {
+      "title": "",
+      "date": "2026-12-09T15:59:12.073Z"
+     },
+     {
+      "title": "",
+      "date": "2026-12-08T18:33:37.625Z"
+     },
+     {
+      "title": "",
+      "date": "2026-12-07T15:20:01.638Z"
+     }
+    ]
+   }
+  }
+ },
+ "tech:keystone": {
+  "pages": {
+   "https://keystonejs.com": {
+    "status": 200,
+    "final": "https://keystonejs.com",
+    "error": null,
+    "feeds_found": [
+     "https://keystonejs.com/feed.xml"
+    ],
+    "hits": []
+   },
+   "https://keystonejs.com/docs": {
+    "status": 200,
+    "final": "https://keystonejs.com/docs/",
+    "error": null,
+    "feeds_found": [
+     "https://keystonejs.com/atom.xml",
+     "https://keystonejs.com/blog/feed",
+     "https://keystonejs.com/changelog/feed",
+     "https://keystonejs.com/feed",
+     "https://keystonejs.com/feed.xml",
+     "https://keystonejs.com/releases.atom",
+     "https://keystonejs.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/keystonejs/keystone/releases.atom": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "26 November 2026",
+      "date": "2026-11-25T23:22:44Z"
+     },
+     {
+      "title": "@keystone-6/fields-media-multipart@1.0.0: Version Packages (#10091)",
+      "date": "2026-11-25T23:12:09Z"
+     },
+     {
+      "title": "@keystone-6/fields-document@12.0.0: Version Packages (#10091)",
+      "date": "2026-11-25T23:12:09Z"
+     },
+     {
+      "title": "@keystone-6/core@9.0.0: Version Packages (#10091)",
+      "date": "2026-11-25T23:12:09Z"
+     },
+     {
+      "title": "@keystone-6/cloudinary@11.0.0: Version Packages (#10091)",
+      "date": "2026-11-25T23:12:09Z"
+     }
+    ]
+   }
+  }
+ },
+ "tech:laminas": {
+  "pages": {
+   "https://getlaminas.org": {
+    "status": 200,
+    "final": "https://getlaminas.org",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://docs.laminas.dev/": {
+    "status": 200,
+    "final": "https://docs.laminas.dev/",
+    "error": null,
+    "feeds_found": [
+     "https://getlaminas.org/atom.xml",
+     "https://getlaminas.org/blog/feed",
+     "https://getlaminas.org/changelog/feed",
+     "https://getlaminas.org/feed",
+     "https://getlaminas.org/feed.xml",
+     "https://getlaminas.org/releases.atom",
+     "https://getlaminas.org/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {}
+ },
+ "tech:lldb": {
+  "pages": {
+   "https://lldb.llvm.org/": {
+    "status": 200,
+    "final": "https://lldb.llvm.org/",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://lldb.llvm.org/use/tutorial.html": {
+    "status": 200,
+    "final": "https://lldb.llvm.org/use/tutorial.html",
+    "error": null,
+    "feeds_found": [
+     "https://lldb.llvm.org/atom.xml",
+     "https://lldb.llvm.org/blog/feed",
+     "https://lldb.llvm.org/changelog/feed",
+     "https://lldb.llvm.org/feed",
+     "https://lldb.llvm.org/feed.xml",
+     "https://lldb.llvm.org/releases.atom",
+     "https://lldb.llvm.org/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {}
+ },
+ "tech:metasploit": {
+  "pages": {
+   "https://www.metasploit.com": {
+    "status": 200,
+    "final": "https://www.metasploit.com",
+    "error": null,
+    "feeds_found": [],
+    "hits": [
+     "n Testing Security | Metasploit Your IE browser is out of date - Upgrade to the latest version of IE or Chrome for an optimal website experience. Upgrade IE Now This site use"
+    ]
+   },
+   "https://docs.metasploit.com/": {
+    "status": 200,
+    "final": "https://docs.metasploit.com/",
+    "error": null,
+    "feeds_found": [
+     "https://www.metasploit.com/atom.xml",
+     "https://www.metasploit.com/blog/feed",
+     "https://www.metasploit.com/changelog/feed",
+     "https://www.metasploit.com/feed",
+     "https://www.metasploit.com/feed.xml",
+     "https://www.metasploit.com/releases.atom",
+     "https://www.metasploit.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/rapid7/metasploit-framework/releases.atom": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "6.5.14",
+      "date": "2026-12-03T12:44:16Z"
+     },
+     {
+      "title": "6.5.13",
+      "date": "2026-11-26T15:05:16Z"
+     },
+     {
+      "title": "6.5.12",
+      "date": "2026-11-23T14:39:22Z"
+     },
+     {
+      "title": "6.5.11",
+      "date": "2026-11-18T13:01:57Z"
+     },
+     {
+      "title": "6.5.10",
+      "date": "2026-11-13T16:04:49Z"
+     }
+    ]
+   }
+  }
+ },
+ "tech:openai-swarm": {
+  "pages": {
+   "https://github.com/openai/swarm/blob/main/README.md": {
+    "status": 200,
+    "final": "https://github.com/openai/swarm/blob/main/README.md",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/openai/swarm/releases.atom": {
+    "status": 200,
+    "entries": []
+   }
+  }
+ },
+ "tech:polardb": {
+  "pages": {
+   "https://www.alibabacloud.com/product/polardb": {
+    "status": 200,
+    "final": "https://www.alibabacloud.com/en/product/polardb?_p_lc=1",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://www.alibabacloud.com/help/en/polardb/": {
+    "status": 200,
+    "final": "https://www.alibabacloud.com/help/en/polardb/",
+    "error": null,
+    "feeds_found": [
+     "https://www.alibabacloud.com/atom.xml",
+     "https://www.alibabacloud.com/blog/feed",
+     "https://www.alibabacloud.com/changelog/feed",
+     "https://www.alibabacloud.com/feed",
+     "https://www.alibabacloud.com/feed.xml",
+     "https://www.alibabacloud.com/releases.atom",
+     "https://www.alibabacloud.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {}
+ },
+ "tech:pub": {
+  "pages": {
+   "https://dart.dev/tools/pub": {
+    "status": 200,
+    "final": "https://dart.dev/tools/pub/packages",
+    "error": null,
+    "feeds_found": [],
+    "hits": [
+     "y # The first time you get a new dependency for your package, pub downloads the latest version of it that's compatible with your other dependencies. It then locks your packag",
+     "rade: $ dart pub upgrade transmogrify That command upgrades transmogrify to the latest version but leaves everything else the same. The dart pub upgrade command can't always",
+     "upgrade every package to its latest version, due to conflicting version constraints in the pubspec. To identify out-of-date"
+    ]
+   },
+   "https://dart.dev/tools/pub/cmd/pub-get": {
+    "status": 200,
+    "final": "https://dart.dev/tools/pub/cmd/pub-get",
+    "error": null,
+    "feeds_found": [
+     "https://dart.dev/atom.xml",
+     "https://dart.dev/blog/feed",
+     "https://dart.dev/changelog/feed",
+     "https://dart.dev/feed",
+     "https://dart.dev/feed.xml",
+     "https://dart.dev/releases.atom",
+     "https://dart.dev/rss.xml"
+    ],
+    "hits": [
+     "pendencies locked in it if possible. If a dependency isn't locked, pub gets the latest version of that dependency that satisfies all the --> version constraints Version const"
+    ]
+   }
+  },
+  "feeds": {
+   "https://github.com/dart-lang/pub/releases.atom": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "SDK-3.15.0-235.0.dev",
+      "date": "2026-12-09T09:46:58Z"
+     },
+     {
+      "title": "SDK-3.15.0-234.0.dev",
+      "date": "2026-12-09T09:46:54Z"
+     },
+     {
+      "title": "SDK-3.15.0-233.0.dev",
+      "date": "2026-12-09T09:46:50Z"
+     },
+     {
+      "title": "SDK-3.15.0-232.0.dev",
+      "date": "2026-12-09T09:46:47Z"
+     },
+     {
+      "title": "SDK-3.15.0-231.0.dev",
+      "date": "2026-12-09T09:46:43Z"
+     }
+    ]
+   }
+  }
+ },
+ "tech:sciter": {
+  "pages": {
+   "https://sciter.com": {
+    "status": 202,
+    "final": "https://sciter.com",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://github.com/c-smile/sciter-sdk/releases.atom": {
+    "status": 200,
+    "entries": []
+   }
+  }
+ },
+ "tech:sinch": {
+  "pages": {
+   "https://sinch.com": {
+    "status": 200,
+    "final": "https://sinch.com",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://developers.sinch.com/": {
+    "status": 200,
+    "final": "https://developers.sinch.com/",
+    "error": null,
+    "feeds_found": [
+     "https://sinch.com/atom.xml",
+     "https://sinch.com/blog/feed",
+     "https://sinch.com/changelog/feed",
+     "https://sinch.com/feed",
+     "https://sinch.com/feed.xml",
+     "https://sinch.com/releases.atom",
+     "https://sinch.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://sinch.com/blog/feed": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "Behind the small everyday notifications that make your customers\u2019 day",
+      "date": "Mon, 14 Dec 2026 08:36:40 +0000"
+     },
+     {
+      "title": "How I built a multilingual ElevenLabs voice agent on Sinch numbers",
+      "date": "Mon, 14 Dec 2026 07:14:27 +0000"
+     },
+     {
+      "title": "Add a human handoff to an ElevenLabs voice agent on Sinch",
+      "date": "Mon, 14 Dec 2026 07:14:08 +0000"
+     }
+    ]
+   },
+   "https://sinch.com/feed": {
+    "status": 200,
+    "entries": []
+   }
+  }
+ },
+ "tech:sonarcloud": {
+  "pages": {
+   "https://www.sonarsource.com/products/sonarcloud/": {
+    "status": 200,
+    "final": "https://www.sonarsource.com/products/sonarqube/cloud/",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://docs.sonarsource.com/sonarcloud": {
+    "status": 200,
+    "final": "https://docs.sonarsource.com/sonarqube-cloud",
+    "error": null,
+    "feeds_found": [
+     "https://docs.sonarsource.com/~gitbook/image?url=https%3A%2F%2F169666612-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Forganizations%252F2ibCvzwZt86Nlk2zloB7%252Fsites%252Fsite_LyjAs%252Ficon%252F7W7Jwd8PDg8PeRSsqAEL%252Ffavicon%25201.png%3Falt%3Dmedia%26token%3D0ed6aae1-431e-4231-a7c9-3e3a98b450dc&width=180&height=180&sign=85bfb921a37a841411fab14ad4577d05&sv=3",
+     "https://docs.sonarsource.com/~gitbook/image?url=https%3A%2F%2F169666612-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Forganizations%252F2ibCvzwZt86Nlk2zloB7%252Fsites%252Fsite_LyjAs%252Ficon%252F7W7Jwd8PDg8PeRSsqAEL%252Ffavicon%25201.png%3Falt%3Dmedia%26token%3D0ed6aae1-431e-4231-a7c9-3e3a98b450dc&width=48&height=48&sign=85bfb921a37a841411fab14ad4577d05&sv=3",
+     "https://www.sonarsource.com/atom.xml",
+     "https://www.sonarsource.com/blog/feed",
+     "https://www.sonarsource.com/changelog/feed",
+     "https://www.sonarsource.com/feed",
+     "https://www.sonarsource.com/feed.xml",
+     "https://www.sonarsource.com/releases.atom",
+     "https://www.sonarsource.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://www.sonarsource.com/rss.xml": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "",
+      "date": "Mon, 14 Dec 2026 14:00:00 GMT"
+     },
+     {
+      "title": "",
+      "date": "Mon, 14 Dec 2026 14:00:00 GMT"
+     },
+     {
+      "title": "",
+      "date": "Fri, 11 Dec 2026 14:00:00 GMT"
+     },
+     {
+      "title": "",
+      "date": "Wed, 09 Dec 2026 14:00:00 GMT"
+     },
+     {
+      "title": "",
+      "date": "Wed, 09 Dec 2026 14:00:00 GMT"
+     }
+    ]
+   }
+  }
+ },
+ "tech:turbopack": {
+  "pages": {
+   "https://turbopack.com": {
+    "status": null,
+    "final": null,
+    "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+    "feeds_found": [],
+    "hits": []
+   },
+   "https://nextjs.org/docs/app/api-reference/turbopack": {
+    "status": 200,
+    "final": "https://nextjs.org/docs/app/api-reference/turbopack",
+    "error": null,
+    "feeds_found": [
+     "https://turbopack.com/atom.xml",
+     "https://turbopack.com/blog/feed",
+     "https://turbopack.com/changelog/feed",
+     "https://turbopack.com/feed",
+     "https://turbopack.com/feed.xml",
+     "https://turbopack.com/releases.atom",
+     "https://turbopack.com/rss.xml"
+    ],
+    "hits": []
+   }
+  },
+  "feeds": {
+   "https://nextjs.org/feed.xml": {
+    "status": 200,
+    "entries": [
+     {
+      "title": "",
+      "date": "Thu, 10 Dec 2026 18:00:00 GMT"
+     },
+     {
+      "title": "",
+      "date": "Wed, 02 Dec 2026 18:00:01 GMT"
+     },
+     {
+      "title": "",
+      "date": "Wed, 02 Dec 2026 18:00:00 GMT"
+     },
+     {
+      "title": "",
+      "date": "Tue, 01 Dec 2026 18:00:00 GMT"
+     },
+     {
+      "title": "",
+      "date": "Tue, 17 Nov 2026 20:00:00 GMT"
+     }
+    ]
+   }
+  }
+ },
+ "tech:wiz": {
+  "pages": {
+   "https://www.wiz.io/": {
+    "status": 200,
+    "final": "https://www.wiz.io/",
+    "error": null,
+    "feeds_found": [],
+    "hits": []
+   }
+  },
+  "feeds": {}
+ }
+}

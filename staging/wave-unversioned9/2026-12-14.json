@@ -1,0 +1,77 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:informix",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.ibm.com/support/pages/recommended-fixes-informix-server-products",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "15.0.2.0",
+          "evidence_note": "IBM official support 'Recommended Fixes for Informix Server Products' (fetched this session): under 'Informix Server Version 15.0' table (Version|Type|Status|Released) first row '| 15.0.2.0 | Fix Pack | Recommended | Oct 28, 2026 |', followed by '| 15.0.1.21 | Fix Pack | Superseded | Oct 28, 2026 |', '| 15.0.1.20 | Fix Pack | Superseded |', '| 15.0.1.19 | Fix Pack | Superseded | Oct 15, 2026 |'. Newest/recommended fixpack in 15.0 line carries exact version 15.0.2.0. Channel: vendor support 'latest/recommended' page."
+        }
+      }
+    },
+    {
+      "record_id": "tech:ecos",
+      "observed_at": "2026-12-14",
+      "source_url": "https://ecos.sourceware.org/getstart.html",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.0",
+          "evidence_note": "eCos official site 'Downloading and Installation' (fetched this session): 'The most recent eCos release (eCos 3.0) may be installed using an installation tool'; same page 'Downloading and installation of the latest version of eCos using the eCos installer described above is recommended' and previous public releases incl. eCos 1.3.1. Explicit 'most recent ... (eCos 3.0)' labels 3.0 newest. Channel: vendor help/download page stating latest."
+        }
+      }
+    },
+    {
+      "record_id": "tech:gluon",
+      "observed_at": "2026-12-14",
+      "source_url": "https://docs.gluonhq.com/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "6.1.0",
+          "evidence_note": "Official Gluon docs (docs.gluonhq.com, fetched this session) Release Notes section 6.3 lists version headings newest-first: '6.1.0', then '6.0.0', then '5.0.0'; 6.1.0 section text 'Glisten 6.1.0 deprecates MobileApplication...'. Corroborated official Gluon news (gluonhq.com/news/gluon-mobile-next-iteration/, fetched): 'Gluon is proud to announce the release of Gluon Mobile 6.1.0' (Oct 26, 2021) and javadoc index titled 'Gluon Mobile 6.1.0 API'. No newer Gluon Mobile version heading/page found this session; docs root notes legacy status. Newest version heading carries 6.1.0."
+        }
+      }
+    },
+    {
+      "record_id": "tech:sap-hana",
+      "observed_at": "2026-12-14",
+      "source_url": "https://help.sap.com/docs/SAP_HANA_PLATFORM",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.0 SPS 08",
+          "evidence_note": "SAP Help Portal product landing (help.sap.com/docs/SAP_HANA_PLATFORM, no version param = current doc set, fetched this session via Context scrape highlights): 'Version: 2.0 SPS 08' and metadata description 'SAP HANA Platform 2.0 Support Package Stack 08 (April 22, 2025)'; highlights also cite 'SAP HANA Platform 2.0 SPS 08 Release Note 3411133' / 'The central SAP Note for the SAP HANA Platform 2.0 SPS 08 shipment'. Current help-portal version page carries 2.0 SPS 08 as the shipped version. Channel: vendor help-center version page."
+        }
+      }
+    },
+    {
+      "record_id": "tech:metasploit",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/rapid7/metasploit-framework/releases.atom",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "6.5.14",
+          "evidence_note": "Record repository official Atom release feed (github.com/rapid7/metasploit-framework/releases.atom, fetched this session): feed <title>Release notes from metasploit-framework</title>, newest entry '<title>6.5.14</title>' <updated>2026-12-03T12:44:16Z</updated> with link .../releases/tag/6.5.14, followed descending '<title>6.5.13</title>' 2026-11-26, '<title>6.5.12</title>' 2026-11-23, '<title>6.5.11</title>' 2026-11-18, '<title>6.5.10</title>' 2026-11-13. Dated version-heading sequence where newest entry carries the number 6.5.14 (postman standard). Channel: official Atom release feed; resolves wave8 block (root-manifest-only channel excluded the non-root framework.rb version)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:jetpack-compose",
+      "observed_at": "2026-12-14",
+      "source_url": "https://developer.android.com/blog/posts/jetpack-compose-november-2026-release",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.13",
+          "evidence_note": "Official Android Developers blog 'What's new in the Jetpack Compose November '26 release' (18 Nov 2026, fetched this session): 'The Jetpack Compose November '26 release is stable! This release brings version 1.13 across core Compose modules (see the full BOM mapping)' and 'upgrade your Compose BOM version to 2026.11.01'; body repeatedly scopes features to 'Compose 1.13' / 'Jetpack Compose 1.13'. Prior monthly posts descend 1.13 (Nov) > 1.12 (Aug '26) > 1.11 (Apr '26); no December '26 Compose release post found in targeted search this session. Draft_after is the verbatim core-modules version 1.13 (BOM 2026.11.01 noted; satellite modules such as Material3 version separately within the same BOM). Channel: official vendor release blog/help page stating stable version."
+        }
+      }
+    }
+  ]
+}

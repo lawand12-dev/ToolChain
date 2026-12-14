@@ -1,0 +1,162 @@
+[
+  {
+    "record_id": "mcp:slack-mcp",
+    "reason": "Wave9: docs.slack.dev overview + changelog/2026/02/17/slack-mcp fetched/searched this session - announcement prose ('announce the release of not one, but two, major components') with no version number; sweep found no parseable official feed entries. Record scheme unversioned, hosted rolling MCP. No explicit newest version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:clickbench",
+    "reason": "Wave9: official_site redirects to benchmark.clickhouse.com; github.com/ClickHouse/ClickBench/releases.atom fetched 200 with entries [] (no releases). Benchmark dataset carries no product version; carried guard/sample caveat stands.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:eshoponweb",
+    "reason": "Wave9: github releases.atom newest entries are commit/tag labels, e.g. title 'netcore2.2: Merge pull request #322 from KonradMasalski/master' 2019-10-29, then 'netcore2.1' 2018-05-31 - not a product version for the sample. learn.microsoft.com doc link 404 in sweep ('HTTP Error 404: Not Found').",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:spiffe-specification",
+    "reason": "Wave9: spiffe.io/blog/index.xml fetched - entries are blog titles/dates ('The SPIFFE Standard Roadmap' Tue, 18 Aug 2026 etc.) with no version numbers; github spiffe/spiffe releases.atom entries []. Specs carry stability levels, no numeric version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:spring-petclinic",
+    "reason": "Wave9: github releases.atom fetched - single entry title '1.5.x: Use leading / in app URL' 2017-11-03 (commit message, not own release version). Wave8 root pom own version 4.0.0-SNAPSHOT prerelease stands.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:swe-smith",
+    "reason": "Wave9: sweep fetches of record README and /releases both 'HTTP Error 404: Not Found'. Record repository does not resolve; no feed/page to draft from.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:amazon-s3",
+    "reason": "Wave9: aws.amazon.com/s3 and docs.aws.amazon.com/s3 fetched (200), sweep latest/current-version hits none. Rolling cloud service, record scheme unversioned; no version page/feed stating a number.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "Wave9 help-center attempt: docs.aquasec.com redirects to /login/ - fetched text '# Sign In Email Address Password Sign In' (sign-in wall). aquasec.com/feed fetched - newest entries are blog titles/dates ('Integrate Aquasec and JFrog Artifactory...' Fri, 11 Dec 2026) with no version numbers; title/date alone insufficient per rule.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:artichoke",
+    "reason": "Wave9: artichoke.dev fetch 'HTTP Error 404: Not Found'; github releases.atom 200 entries []. Wave8 root manifests 0.1.0-pre.0 prerelease stands; no stable feed version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:augment-code",
+    "reason": "Wave9: augmentcode.com/changelog + docs searched/fetched - numbered releases are component-scoped ('Auggie CLI 1.2.0 Release Notes'; docs 'requires Auggie 1.2.3 or later'). Record covers multi-component Augment Code, scheme rolling; no single product version stated.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:composio",
+    "reason": "Wave9: github releases.atom fetched - newest 'CLI Beta @composio/cli@0.6.8-beta.636' 2026-12-14, then 'CLI @composio/cli@0.6.7' - CLI subpackage releases with beta on top. No platform/product version; wave8 monorepo-root/alpha guards stand.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:datomic",
+    "reason": "Wave9: datomic.com/feed.xml fetched - newest entries newsletter titles/dates only ('The Pull Newsletter (Nov 30, 2026)'). docs.datomic.com/releases.html states separate tracks ('Pro releases: the current Datomic Pro releases', 'Cloud releases: the current Datomic Cloud Releases'); fetched tables version editions independently (Pro Datomic Pro/Peer 1.0.7745 2026/10/16; Cloud Current Releases Client API 1.0.138, ion-dev 1.0.361, datomic-local 1.0.301). No generic 'current version' statement found; a Pro-only pin would be edition-only (confluence trap).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:electric",
+    "reason": "Wave9: github releases.atom fetched - entries are component titles at differing versions ('Electric Agents Desktop Canary' 2026-09-28, '@electric-sql/react@1.0.57', '@electric-sql/experimental@6.0.28', '@electric-sql/y-electric@0.1.54'). No single ElectricSQL product version; wave8 placeholder monorepo root stands.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:electrode",
+    "reason": "Wave9: github releases.atom entries '@xarc/webpack@13.0.1', '@xarc/app@13.3.0', '@xarc/app-dev@13.3.0' (2026-07-28) - subpackage-scoped; electrode.io/docs fetch 'HTTP Error 404: Not Found'. No whole-product version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:fusionjs",
+    "reason": "Wave9: github releases.atom fetched - newest titles are dated codenames ('2022-10-25 \"autumn-hill\"', '2022-10-14 \"autumn-river\"') with no numeric version in titles; fusionjs.com/docs fetched no latest-version hits. Title/date alone insufficient.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "reason": "Wave9: support.huaweicloud.com/gaussdb/index.html fetched 200, sweep latest/current-version hits none; official product link 404 in sweep. Carried: multiple concurrent GaussDB version lines, no single latest_stable stated.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:github-copilot",
+    "reason": "Wave9: github.com/features/copilot and docs.github.com/en/copilot fetched 200, sweep hits none. Rolling SaaS/editor feature, record scheme unversioned; no product version string.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:go-fuzz",
+    "reason": "Wave9: github dvyukov/go-fuzz releases.atom fetched 200 entries [] (no releases/tags). No version anywhere in feed channel.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:iar",
+    "reason": "Wave9: record read - name 'IAR Embedded Workbench', generic, NOT scoped to one architecture track. docs.iar.com fetched lists per-arch tracks at different versions: 'IAR Embedded Workbench for Arm' ewarm/10.1x, RH850 3.2x, RISC-V 3.4x, RL78 5.2x, RX 5.2x (x-labels, not exact). Per instruction, draft only if record scopes to one arch - it does not. Residual.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:javascriptcore",
+    "reason": "Wave9: webkit.org/feed fetched - newest entries 'Release Notes for Safari Technology Preview 258' (Thu, 10 Dec 2026), '...Preview 257' - Safari Technology Preview numbers, not a JavaScriptCore version. JSC rolls with WebKit/Safari trunk; record scheme rolling.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:keystone",
+    "reason": "Wave9: github releases.atom fetched - same-release component titles '@keystone-6/core@9.0.0: Version Packages (#10091)', '@keystone-6/fields-document@12.0.0', '@keystone-6/fields-media-multipart@1.0.0' (2026-11-25), title '26 November 2026'. keystonejs.com/feed.xml via Context scrape verbatim 'The page returned HTTP 404.' Subpackage versions differ; no single Keystone version (wave8 monorepo guard stands).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:laminas",
+    "reason": "Wave9: docs.laminas.dev fetched - 'Overview of the documentation for Laminas subprojects'; subproject doc versions differ (e.g. laminas-di v3 migration). Carried: separately versioned components, record repo 404 wave8.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:lldb",
+    "reason": "Wave9: lldb.llvm.org + tutorial fetched/searched - no version number statement on own docs (man page only describes '--version' option: 'Prints out the current version number of the LLDB debugger'). Parent LLVM version not named for LLDB.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:openai-swarm",
+    "reason": "Wave9: github openai/swarm releases.atom fetched 200 entries []. Wave8 root pyproject has no [project] version; no feed version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:polardb",
+    "reason": "Wave9: alibabacloud.com/help/en/polardb fetched - 'Select a sub-service' with branded products 'PolarDB for MySQL', 'PolarDB for Xscale', 'PolarDB for PostgreSQL', 'PolarDB for PostgreSQL(Compatible with Oracle)' - per-engine products/versions, no single PolarDB version stated.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:pub",
+    "reason": "Wave9: dart.dev/tools/pub fetched - 'latest version' hits refer to dependencies ('pub downloads the latest version of it that's compatible...'); github dart-lang/pub releases.atom newest titles 'SDK-3.15.0-235.0.dev' etc (2026-12-09) are Dart SDK dev prereleases, not pub stable. No pub version stated.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:sciter",
+    "reason": "Wave9: sciter.com/download fetched - page splits '# Sciter ( a.k.a Sciter.JS)' ('Sciter.JS is now mainstream version of former Sciter', GitLab SDK) vs '# Sciter.TIS' ('its script feature set is frozen') with no version number on page. Official logs RSS (sciter.com/category/logs/feed/, via Context scrape) newest entry '4.4.7.3 Published: Tue, 04 May 2021' then 4.4.7.1/4.4.7.0 - legacy line predating 5.0.x Sciter.JS; direct curl to the feed is captcha-walled ('<meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/'). Two lines, no single current version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:sinch",
+    "reason": "Wave9: sinch.com/blog/feed fetched - newest entries blog titles/dates (14 Dec 2026) no version numbers; developers.sinch.com fetched no version hits. Carried: multi-product API portal, per-API versions, record scheme unversioned.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:sonarcloud",
+    "reason": "Wave9: docs.sonarsource.com/sonarcloud link redirects to /sonarqube-cloud; sonarsource.com/rss.xml fetched entries titles parsed empty (dates only). Rolling SaaS, record scheme unversioned; no version string.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:turbopack",
+    "reason": "Wave9: turbopack.com fetch error verbatim 'URLError: <urlopen error [Errno -5] No address associated with hostname>'; nextjs.org/feed.xml entries titles parsed empty (dates only); docs page is Next.js parent documentation. No standalone Turbopack version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:wiz",
+    "reason": "Wave9 help-center attempt: support.wiz.io redirects to app.wiz.io/login - fetched '# Sign in Email Continue' (sign-in wall, verbatim decisive); www.wiz.io fetched no version hits; Context web-search for wiz.io/support/docs latest version returned no version page. Rolling SaaS, docs sign-in walled.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:confluence",
+    "reason": "Wave9: NOT attempted - leader REJECTED prior DC-only pin (11.1 Data Center only; record covers Cloud + Data Center). Excluded from re-draft per instruction; remains residual.",
+    "pkgs": []
+  }
+]

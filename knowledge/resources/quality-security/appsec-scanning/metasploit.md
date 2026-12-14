@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 6.5.14
   lts: null
   tracked_majors: []
 fit:
@@ -96,6 +96,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:metasploit: versions.latest_stable (source: https://github.com/rapid7/metasploit-framework/releases.atom).'
+    source_url: https://github.com/rapid7/metasploit-framework/releases.atom
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Metasploit Framework release was not pinned in this entry; check GitHub releases before pinning."
   - "Module licences/contributions vary per module; verify per-module terms before redistribution."

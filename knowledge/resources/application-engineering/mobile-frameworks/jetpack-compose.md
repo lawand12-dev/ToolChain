@@ -32,7 +32,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: '1.13'
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "AndroidX sources including Jetpack Compose are distributed under the Apache License 2.0 in the androidx/androidx repository.", source_url: "https://github.com/androidx/androidx", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Android Developers documentation presents Jetpack Compose as the modern declarative toolkit for native Android UI in Kotlin.", source_url: "https://developer.android.com/develop/ui/compose", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:jetpack-compose: versions.latest_stable (source: https://developer.android.com/blog/posts/jetpack-compose-november-2026-release).'
+    source_url: https://developer.android.com/blog/posts/jetpack-compose-november-2026-release
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current Compose BOM version was not pinned in this revision; check Android Developers Compose release notes."
   - "Exact per-library versions behind the BOM were not pinned; always resolve libraries through the BOM in Gradle."
