@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: PowerShell 7+ is cross-platform on .NET; Windows PowerShell 5.1 is the legacy in-box edition.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "7.7.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-02-24"}, {major: "6", status: "unknown", released_at: "2018-01-20"}, {major: "7", status: "current", released_at: "2020-03-04"}]}
+versions: {"scheme":"semver","latest_stable":"7.7.1","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2016-02-24"},{"major":"6","status":"eol","released_at":"2018-01-20","eol_at":"2020-09-04"},{"major":"7","status":"current","released_at":"2020-03-04"}]}
 fit:
   use_when:
     - statement: You administer Windows, Azure, or Microsoft 365 estates, or automate object pipelines across operating systems.
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/powershell/releases/6.2). endoflife.date product ''powershell'' (https://endoflife.date/api/v1/products/powershell), latest cycle ''7.7''…'
+    source_url: https://endoflife.date/api/v1/products/powershell/releases/6.2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - The exact latest stable PowerShell 7.x minor was not recorded; check the GitHub releases before pinning.
 spec:

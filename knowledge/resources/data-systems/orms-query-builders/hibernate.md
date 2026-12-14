@@ -45,14 +45,16 @@ versions:
   lts: null
   tracked_majors:
     - major: '5'
-      status: unknown
-      released_at: "2015-10-28"
+      status: eol
+      released_at: '2015-10-28'
+      eol_at: '2023-02-06'
     - major: '6'
-      status: unknown
-      released_at: "2023-10-05"
+      status: eol
+      released_at: '2023-10-05'
+      eol_at: '2026-06-09'
     - major: '7'
       status: current
-      released_at: "2025-05-19"
+      released_at: '2025-05-19'
 fit:
   use_when:
     - {statement: "Java applications need a mature JPA provider with annotations or XML mappings for relational persistence.", evidence_ids: ["ev-002"]}
@@ -83,6 +85,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/hibernate-orm/releases/5.6). endoflife.date product ''hibernate-orm'' (https://endoflife.date/api/v1/products/hibernate-orm), latest cy…'
+    source_url: https://endoflife.date/api/v1/products/hibernate-orm/releases/5.6
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Hibernate version support windows for specific Jakarta Persistence releases were not verified in this record."

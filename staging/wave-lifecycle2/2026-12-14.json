@@ -1,0 +1,658 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:apache-pulsar",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11",
+      "evidence_note": "endoflife.date product 'apache-pulsar' (https://endoflife.date/api/v1/products/apache-pulsar), latest cycle '5.0', observed 2026-12-14. match_reason: alias 'Pulsar' == product alias 'pulsar' (normalized 'pulsar', hyphen/hyphen, exact_normalized); github_owner_repo 'apache-pulsar' == product slug_name 'apache-pulsar' (normalized 'apachepulsar', hyphenless/hyphenless, github_owner_repo_equals_slug); github_owner_repo_slash 'apache/pulsar' == product slug_name 'apache-pulsar' (normalized 'apachepulsar', hyphen/hyphenless, github_owner_repo_equals_slug); github_repo_part 'pulsar' == product alias 'pulsar' (normalized 'pulsar', hyphen/hyphen, exact_normalized); id_tail 'apache-pulsar' == product label 'Apache Pulsar' (normalized 'apachepulsar', hyphenless/hyphenless, exact_normalized); id_tail 'apache-pulsar' == product slug_name 'apache-pulsar' (normalized 'apachepulsar', hyphenless/hyphenless, exact_normalized); name 'Apache Pulsar' == product label 'Apache Pulsar' (normalized 'apachepulsar', hyphenless/hyphenless, exact_normalized); name 'Apache Pulsar' == product slug_name 'apache-pulsar' (normalized 'apachepulsar', hyphenless/hyphenless, exact_normalized). major '2' -> cycle '2.11' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['2.11', '2.10', '2.9', '2.8', '2.7', '2.6', '2.5']; first in releases order chosen] (https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11): isEol=True eolFrom=2024-01-11 eoasFrom=None isMaintained=False => 'eol' eol_at=2024-01-11. major '3' -> cycle '3.3' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['3.3', '3.2', '3.1', '3.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/apache-pulsar/releases/3.3): isEol=True eolFrom=2024-12-05 eoasFrom=None isMaintained=False => 'eol' eol_at=2024-12-05. major '4' -> cycle '4.2' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['4.2', '4.1', '4.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/apache-pulsar/releases/4.2): isEol=True eolFrom=2026-09-24 eoasFrom=None isMaintained=False => 'eol' eol_at=2026-09-24.",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2016-08-31"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2018-10-26",
+          "eol_at": "2024-01-11"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2023-05-03",
+          "eol_at": "2024-12-05"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2024-10-21",
+          "eol_at": "2026-09-24"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2026-10-05"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:apisix",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/apache-apisix/releases/2.15",
+      "evidence_note": "endoflife.date product 'apache-apisix' (https://endoflife.date/api/v1/products/apache-apisix), latest cycle '3.21', observed 2026-12-14. match_reason: alias 'APISIX' == product alias 'apisix' (normalized 'apisix', hyphen/hyphen, exact_normalized); github_owner_repo 'apache-apisix' == product slug_name 'apache-apisix' (normalized 'apacheapisix', hyphenless/hyphenless, github_owner_repo_equals_slug); github_owner_repo_slash 'apache/apisix' == product slug_name 'apache-apisix' (normalized 'apacheapisix', hyphen/hyphenless, github_owner_repo_equals_slug); github_repo_part 'apisix' == product alias 'apisix' (normalized 'apisix', hyphen/hyphen, exact_normalized); id_tail 'apisix' == product alias 'apisix' (normalized 'apisix', hyphen/hyphen, exact_normalized); name 'Apache APISIX' == product label 'Apache APISIX' (normalized 'apacheapisix', hyphenless/hyphenless, exact_normalized); name 'Apache APISIX' == product slug_name 'apache-apisix' (normalized 'apacheapisix', hyphenless/hyphenless, exact_normalized). major '2' -> cycle '2.15' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['2.15', '2.14', '2.13', '2.12', '2.11', '2.10']; first in releases order chosen] (https://endoflife.date/api/v1/products/apache-apisix/releases/2.15): isEol=True eolFrom=2023-03-03 eoasFrom=None isMaintained=False => 'eol' eol_at=2023-03-03.",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2019-06-04"
+        },
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2020-01-15"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2020-10-28",
+          "eol_at": "2023-03-03"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2022-11-02"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:argo-cd",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/argo-cd/releases/2.14",
+      "evidence_note": "endoflife.date product 'argo-cd' (https://endoflife.date/api/v1/products/argo-cd), latest cycle '3.6', observed 2026-12-14. match_reason: github_repo_part 'argo-cd' == product alias 'argocd' (normalized 'argocd', hyphenless/hyphen, exact_normalized); github_repo_part 'argo-cd' == product label 'Argo CD' (normalized 'argocd', hyphenless/hyphenless, exact_normalized); github_repo_part 'argo-cd' == product slug_name 'argo-cd' (normalized 'argocd', hyphenless/hyphenless, exact_normalized); id_tail 'argo-cd' == product alias 'argocd' (normalized 'argocd', hyphenless/hyphen, exact_normalized); id_tail 'argo-cd' == product label 'Argo CD' (normalized 'argocd', hyphenless/hyphenless, exact_normalized); id_tail 'argo-cd' == product slug_name 'argo-cd' (normalized 'argocd', hyphenless/hyphenless, exact_normalized); name 'Argo CD' == product alias 'argocd' (normalized 'argocd', hyphenless/hyphen, exact_normalized); name 'Argo CD' == product label 'Argo CD' (normalized 'argocd', hyphenless/hyphenless, exact_normalized); name 'Argo CD' == product slug_name 'argo-cd' (normalized 'argocd', hyphenless/hyphenless, exact_normalized). major '2' -> cycle '2.14' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['2.14', '2.13', '2.12', '2.11', '2.10', '2.9', '2.8', '2.7', '2.6', '2.5', '2.4', '2.3', '2.2', '2.1', '2.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/argo-cd/releases/2.14): isEol=True eolFrom=2025-11-04 eoasFrom=None isMaintained=False => 'eol' eol_at=2025-11-04.",
+      "after_tracked_majors": [
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2023-08-07",
+          "eol_at": "2025-11-04"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2025-05-06"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:argo-workflows",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/argo-workflows/releases/3.7",
+      "evidence_note": "endoflife.date product 'argo-workflows' (https://endoflife.date/api/v1/products/argo-workflows), latest cycle '4.1', observed 2026-12-14. match_reason: github_repo_part 'argo-workflows' == product label 'Argo Workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized); github_repo_part 'argo-workflows' == product slug_name 'argo-workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized); id_tail 'argo-workflows' == product label 'Argo Workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized); id_tail 'argo-workflows' == product slug_name 'argo-workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized); name 'Argo Workflows' == product label 'Argo Workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized); name 'Argo Workflows' == product slug_name 'argo-workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized). major '3' -> cycle '3.7' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['3.7', '3.6', '3.5', '3.4', '3.3']; first in releases order chosen] (https://endoflife.date/api/v1/products/argo-workflows/releases/3.7): isEol=True eolFrom=2026-08-14 eoasFrom=None isMaintained=False => 'eol' eol_at=2026-08-14.",
+      "after_tracked_majors": [
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2020-07-02"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2021-03-30",
+          "eol_at": "2026-08-14"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2026-02-04"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:consul",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/consul/releases/1.22",
+      "evidence_note": "endoflife.date product 'consul' (https://endoflife.date/api/v1/products/consul), latest cycle '2.1', observed 2026-12-14. match_reason: alias 'Consul' == product slug_name 'consul' (normalized 'consul', hyphen/hyphen, exact_normalized); github_owner_repo 'hashicorp-consul' == product label 'Hashicorp Consul' (normalized 'hashicorpconsul', hyphenless/hyphenless, github_owner_repo_vendor); github_owner_repo_slash 'hashicorp/consul' == product label 'Hashicorp Consul' (normalized 'hashicorpconsul', hyphen/hyphenless, github_owner_repo_vendor); github_repo_part 'consul' == product slug_name 'consul' (normalized 'consul', hyphen/hyphen, exact_normalized); id_tail 'consul' == product slug_name 'consul' (normalized 'consul', hyphen/hyphen, exact_normalized); name 'HashiCorp Consul' == product label 'Hashicorp Consul' (normalized 'hashicorpconsul', hyphenless/hyphenless, exact_normalized). major '1' -> cycle '1.22' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['1.22', '1.21', '1.20', '1.19', '1.18', '1.17', '1.16', '1.15', '1.14', '1.13', '1.12', '1.11', '1.10', '1.9', '1.8', '1.7', '1.6']; first in releases order chosen] (https://endoflife.date/api/v1/products/consul/releases/1.22): isEol=True eolFrom=2026-10-31 eoasFrom=None isMaintained=False => 'eol' eol_at=2026-10-31.",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2020-06-10",
+          "eol_at": "2026-10-31"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2026-05-24"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:dropwizard",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/dropwizard/releases/1.3",
+      "evidence_note": "endoflife.date product 'dropwizard' (https://endoflife.date/api/v1/products/dropwizard), latest cycle '5.0', observed 2026-12-14. match_reason: github_repo_part 'dropwizard' == product label 'Dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized); github_repo_part 'dropwizard' == product slug_name 'dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized); id_tail 'dropwizard' == product label 'Dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized); id_tail 'dropwizard' == product slug_name 'dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized); name 'Dropwizard' == product label 'Dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized); name 'Dropwizard' == product slug_name 'dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized). major '1' -> cycle '1.3' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['1.3', '1.2', '1.1', '1.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/dropwizard/releases/1.3): isEol=True eolFrom=2020-12-31 eoasFrom=None isMaintained=False => 'eol' eol_at=2020-12-31. major '2' -> cycle '2.1' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['2.1', '2.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/dropwizard/releases/2.1): isEol=True eolFrom=2024-01-31 eoasFrom=None isMaintained=False => 'eol' eol_at=2024-01-31. major '3' -> cycle '3.0' via cycle prefix/first-component (first matching cycle in releases order) (https://endoflife.date/api/v1/products/dropwizard/releases/3.0): isEol=True eolFrom=2026-01-31 eoasFrom=None isMaintained=False => 'eol' eol_at=2026-01-31. major '4' -> cycle '4.0' via cycle prefix/first-component (first matching cycle in releases order) (https://endoflife.date/api/v1/products/dropwizard/releases/4.0): isEol=True eolFrom=2026-01-31 eoasFrom=None isMaintained=False => 'eol' eol_at=2026-01-31.",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2015-03-06"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2016-07-27",
+          "eol_at": "2020-12-31"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2019-12-10",
+          "eol_at": "2024-01-31"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2023-03-30",
+          "eol_at": "2026-01-31"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2023-03-30",
+          "eol_at": "2026-01-31"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2025-09-16"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:elastic-elasticsearch",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/elasticsearch/releases/6",
+      "evidence_note": "endoflife.date product 'elasticsearch' (https://endoflife.date/api/v1/products/elasticsearch), latest cycle '9.6', observed 2026-12-14. match_reason: npm_package '@elastic/elasticsearch' == product label 'Elasticsearch' (normalized 'elasticsearch', hyphen/hyphen, scoped_stripped_vendor); npm_package '@elastic/elasticsearch' == product slug_name 'elasticsearch' (normalized 'elasticsearch', hyphen/hyphen, scoped_stripped_vendor); spec_package '@elastic/elasticsearch' == product label 'Elasticsearch' (normalized 'elasticsearch', hyphen/hyphen, scoped_stripped_vendor); spec_package '@elastic/elasticsearch' == product slug_name 'elasticsearch' (normalized 'elasticsearch', hyphen/hyphen, scoped_stripped_vendor). major '6' -> cycle '6' via exact cycle name (https://endoflife.date/api/v1/products/elasticsearch/releases/6): isEol=True eolFrom=2022-02-10 eoasFrom=None isMaintained=False => 'eol' eol_at=2022-02-10. major '7' -> cycle '7' via exact cycle name (https://endoflife.date/api/v1/products/elasticsearch/releases/7): isEol=True eolFrom=2026-01-15 eoasFrom=None isMaintained=False => 'eol' eol_at=2026-01-15. major '8' -> cycle '8.19' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['8.19', '8.18', '8.17', '8.16']; first in releases order chosen] (https://endoflife.date/api/v1/products/elasticsearch/releases/8.19): isEol=False eolFrom=2027-07-15 eoasFrom=None isMaintained=True => 'supported'.",
+      "after_tracked_majors": [
+        {
+          "major": "5",
+          "status": "unknown",
+          "released_at": "2019-05-09"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-05-09",
+          "eol_at": "2022-02-10"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2019-05-09",
+          "eol_at": "2026-01-15"
+        },
+        {
+          "major": "8",
+          "status": "supported",
+          "released_at": "2022-02-11"
+        },
+        {
+          "major": "9",
+          "status": "current",
+          "released_at": "2025-04-15"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:foundationdb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/foundationdb/releases/6.3",
+      "evidence_note": "endoflife.date product 'foundationdb' (https://endoflife.date/api/v1/products/foundationdb), latest cycle '7.4', observed 2026-12-14. match_reason: github_repo_part 'foundationdb' == product label 'FoundationDB' (normalized 'foundationdb', hyphen/hyphen, exact_normalized); github_repo_part 'foundationdb' == product slug_name 'foundationdb' (normalized 'foundationdb', hyphen/hyphen, exact_normalized); id_tail 'foundationdb' == product label 'FoundationDB' (normalized 'foundationdb', hyphen/hyphen, exact_normalized); id_tail 'foundationdb' == product slug_name 'foundationdb' (normalized 'foundationdb', hyphen/hyphen, exact_normalized); name 'FoundationDB' == product label 'FoundationDB' (normalized 'foundationdb', hyphen/hyphen, exact_normalized); name 'FoundationDB' == product slug_name 'foundationdb' (normalized 'foundationdb', hyphen/hyphen, exact_normalized). major '6' -> cycle '6.3' via cycle prefix/first-component (first matching cycle in releases order) (https://endoflife.date/api/v1/products/foundationdb/releases/6.3): isEol=True eolFrom=2022-11-02 eoasFrom=2022-09-19 isMaintained=False => 'eol' eol_at=2022-11-02.",
+      "after_tracked_majors": [
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2018-08-02",
+          "eol_at": "2022-11-02"
+        },
+        {
+          "major": "7",
+          "status": "current",
+          "released_at": "2021-12-07"
+        },
+        {
+          "major": "8",
+          "status": "unknown",
+          "released_at": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:grafana",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/grafana/releases/9.5",
+      "evidence_note": "endoflife.date product 'grafana' (https://endoflife.date/api/v1/products/grafana), latest cycle '13.4', observed 2026-12-14. match_reason: github_repo_part 'grafana' == product label 'Grafana' (normalized 'grafana', hyphen/hyphen, exact_normalized); github_repo_part 'grafana' == product slug_name 'grafana' (normalized 'grafana', hyphen/hyphen, exact_normalized); id_tail 'grafana' == product label 'Grafana' (normalized 'grafana', hyphen/hyphen, exact_normalized); id_tail 'grafana' == product slug_name 'grafana' (normalized 'grafana', hyphen/hyphen, exact_normalized); name 'Grafana' == product label 'Grafana' (normalized 'grafana', hyphen/hyphen, exact_normalized); name 'Grafana' == product slug_name 'grafana' (normalized 'grafana', hyphen/hyphen, exact_normalized). major '9' -> cycle '9.5' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['9.5', '9.4', '9.3', '9.2', '9.1', '9.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/grafana/releases/9.5): isEol=True eolFrom=2024-05-14 eoasFrom=2023-06-09 isMaintained=False => 'eol' eol_at=2024-05-14. major '10' -> cycle '10.4' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['10.4', '10.3', '10.2', '10.1', '10.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/grafana/releases/10.4): isEol=True eolFrom=2025-06-05 eoasFrom=2024-05-13 isMaintained=False => 'eol' eol_at=2025-06-05. major '11' -> cycle '11.6' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['11.6', '11.5', '11.4', '11.3', '11.2', '11.1', '11.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/grafana/releases/11.6): isEol=True eolFrom=2026-06-25 eoasFrom=2025-05-05 isMaintained=False => 'eol' eol_at=2026-06-25. major '12' -> cycle '12.4' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['12.4', '12.3', '12.2', '12.1', '12.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/grafana/releases/12.4): isEol=False eolFrom=2027-05-24 eoasFrom=2026-04-17 isMaintained=True => 'maintenance'.",
+      "after_tracked_majors": [
+        {
+          "major": "9",
+          "status": "eol",
+          "released_at": "2023-09-05",
+          "eol_at": "2024-05-14"
+        },
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2023-08-31",
+          "eol_at": "2025-06-05"
+        },
+        {
+          "major": "11",
+          "status": "eol",
+          "released_at": "2024-05-14",
+          "eol_at": "2026-06-25"
+        },
+        {
+          "major": "12",
+          "status": "maintenance",
+          "released_at": "2025-05-05"
+        },
+        {
+          "major": "13",
+          "status": "current",
+          "released_at": "2026-04-17"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hashicorp-vault",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/hashicorp-vault/releases/1.21",
+      "evidence_note": "endoflife.date product 'hashicorp-vault' (https://endoflife.date/api/v1/products/hashicorp-vault), latest cycle '2.2', observed 2026-12-14. match_reason: alias 'Vault' == product alias 'vault' (normalized 'vault', hyphen/hyphen, exact_normalized); github_owner_repo 'hashicorp-vault' == product slug_name 'hashicorp-vault' (normalized 'hashicorpvault', hyphenless/hyphenless, github_owner_repo_equals_slug); github_owner_repo_slash 'hashicorp/vault' == product slug_name 'hashicorp-vault' (normalized 'hashicorpvault', hyphen/hyphenless, github_owner_repo_equals_slug); github_repo_part 'vault' == product alias 'vault' (normalized 'vault', hyphen/hyphen, exact_normalized); id_tail 'hashicorp-vault' == product label 'Hashicorp Vault' (normalized 'hashicorpvault', hyphenless/hyphenless, exact_normalized); id_tail 'hashicorp-vault' == product slug_name 'hashicorp-vault' (normalized 'hashicorpvault', hyphenless/hyphenless, exact_normalized); name 'HashiCorp Vault' == product label 'Hashicorp Vault' (normalized 'hashicorpvault', hyphenless/hyphenless, exact_normalized); name 'HashiCorp Vault' == product slug_name 'hashicorp-vault' (normalized 'hashicorpvault', hyphenless/hyphenless, exact_normalized). major '1' -> cycle '1.21' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['1.21', '1.20', '1.19', '1.18', '1.17', '1.16', '1.15', '1.14', '1.13', '1.12', '1.11', '1.10', '1.9']; first in releases order chosen] (https://endoflife.date/api/v1/products/hashicorp-vault/releases/1.21): isEol=True eolFrom=2026-04-13 eoasFrom=None isMaintained=False => 'eol' eol_at=2026-04-13.",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2020-11-11",
+          "eol_at": "2026-04-13"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2026-04-14"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hibernate",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/hibernate-orm/releases/5.6",
+      "evidence_note": "endoflife.date product 'hibernate-orm' (https://endoflife.date/api/v1/products/hibernate-orm), latest cycle '7.4', observed 2026-12-14. match_reason: alias 'Hibernate' == product alias 'hibernate' (normalized 'hibernate', hyphen/hyphen, exact_normalized); github_repo_part 'hibernate-orm' == product label 'Hibernate ORM' (normalized 'hibernateorm', hyphenless/hyphenless, exact_normalized); github_repo_part 'hibernate-orm' == product slug_name 'hibernate-orm' (normalized 'hibernateorm', hyphenless/hyphenless, exact_normalized); id_tail 'hibernate' == product alias 'hibernate' (normalized 'hibernate', hyphen/hyphen, exact_normalized); name 'Hibernate ORM' == product label 'Hibernate ORM' (normalized 'hibernateorm', hyphenless/hyphenless, exact_normalized); name 'Hibernate ORM' == product slug_name 'hibernate-orm' (normalized 'hibernateorm', hyphenless/hyphenless, exact_normalized). major '5' -> cycle '5.6' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['5.6', '5.5', '5.4', '5.3']; first in releases order chosen] (https://endoflife.date/api/v1/products/hibernate-orm/releases/5.6): isEol=True eolFrom=2023-02-06 eoasFrom=None isMaintained=False => 'eol' eol_at=2023-02-06. major '6' -> cycle '6.6' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['6.6', '6.5', '6.4', '6.3', '6.2', '6.1', '6.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/hibernate-orm/releases/6.6): isEol=True eolFrom=2026-06-09 eoasFrom=None isMaintained=True => 'eol' eol_at=2026-06-09.",
+      "after_tracked_majors": [
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2015-10-28",
+          "eol_at": "2023-02-06"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2023-10-05",
+          "eol_at": "2026-06-09"
+        },
+        {
+          "major": "7",
+          "status": "current",
+          "released_at": "2025-05-19"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:jruby",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/jruby/releases/9.4",
+      "evidence_note": "endoflife.date product 'jruby' (https://endoflife.date/api/v1/products/jruby), latest cycle '10.1', observed 2026-12-14. match_reason: github_repo_part 'jruby' == product label 'JRuby' (normalized 'jruby', hyphen/hyphen, exact_normalized); github_repo_part 'jruby' == product slug_name 'jruby' (normalized 'jruby', hyphen/hyphen, exact_normalized); id_tail 'jruby' == product label 'JRuby' (normalized 'jruby', hyphen/hyphen, exact_normalized); id_tail 'jruby' == product slug_name 'jruby' (normalized 'jruby', hyphen/hyphen, exact_normalized); name 'JRuby' == product label 'JRuby' (normalized 'jruby', hyphen/hyphen, exact_normalized); name 'JRuby' == product slug_name 'jruby' (normalized 'jruby', hyphen/hyphen, exact_normalized). major '9' -> cycle '9.4' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['9.4', '9.3', '9.2', '9.1', '9.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/jruby/releases/9.4): isEol=False eolFrom=None eoasFrom=None isMaintained=True => 'supported'.",
+      "after_tracked_majors": [
+        {
+          "major": "9",
+          "status": "supported",
+          "released_at": "2016-01-30"
+        },
+        {
+          "major": "10",
+          "status": "current",
+          "released_at": "2025-04-14"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:kong",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/kong-gateway/releases/2.8",
+      "evidence_note": "endoflife.date product 'kong-gateway' (https://endoflife.date/api/v1/products/kong-gateway), latest cycle '3.9', observed 2026-12-14. match_reason: alias 'Kong' == product alias 'kong' (normalized 'kong', hyphen/hyphen, exact_normalized); github_repo_part 'kong' == product alias 'kong' (normalized 'kong', hyphen/hyphen, exact_normalized); id_tail 'kong' == product alias 'kong' (normalized 'kong', hyphen/hyphen, exact_normalized); name 'Kong Gateway' == product label 'Kong Gateway' (normalized 'konggateway', hyphenless/hyphenless, exact_normalized); name 'Kong Gateway' == product slug_name 'kong-gateway' (normalized 'konggateway', hyphenless/hyphenless, exact_normalized). major '2' -> cycle '2.8' via cycle prefix/first-component (first matching cycle in releases order) (https://endoflife.date/api/v1/products/kong-gateway/releases/2.8): isEol=True eolFrom=2024-06-24 eoasFrom=None isMaintained=False => 'eol' eol_at=2024-06-24.",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2015-06-05"
+        },
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2018-12-19"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2020-02-27",
+          "eol_at": "2024-06-24"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2022-09-12"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:kotlin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/kotlin/releases/1.9",
+      "evidence_note": "endoflife.date product 'kotlin' (https://endoflife.date/api/v1/products/kotlin), latest cycle '2.5', observed 2026-12-14. match_reason: github_repo_part 'kotlin' == product label 'Kotlin' (normalized 'kotlin', hyphen/hyphen, exact_normalized); github_repo_part 'kotlin' == product slug_name 'kotlin' (normalized 'kotlin', hyphen/hyphen, exact_normalized); id_tail 'kotlin' == product label 'Kotlin' (normalized 'kotlin', hyphen/hyphen, exact_normalized); id_tail 'kotlin' == product slug_name 'kotlin' (normalized 'kotlin', hyphen/hyphen, exact_normalized); name 'Kotlin' == product label 'Kotlin' (normalized 'kotlin', hyphen/hyphen, exact_normalized); name 'Kotlin' == product slug_name 'kotlin' (normalized 'kotlin', hyphen/hyphen, exact_normalized). major '1' -> cycle '1.9' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['1.9', '1.8', '1.7', '1.6', '1.5', '1.4', '1.3']; first in releases order chosen] (https://endoflife.date/api/v1/products/kotlin/releases/1.9): isEol=True eolFrom=2024-05-21 eoasFrom=None isMaintained=False => 'eol' eol_at=2024-05-21.",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2016-03-17",
+          "eol_at": "2024-05-21"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2024-05-21"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:loki",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/grafana-loki/releases/1.6",
+      "evidence_note": "endoflife.date product 'grafana-loki' (https://endoflife.date/api/v1/products/grafana-loki), latest cycle '3.7', observed 2026-12-14. match_reason: github_owner_repo 'grafana-loki' == product slug_name 'grafana-loki' (normalized 'grafanaloki', hyphenless/hyphenless, github_owner_repo_equals_slug); github_owner_repo_slash 'grafana/loki' == product slug_name 'grafana-loki' (normalized 'grafanaloki', hyphen/hyphenless, github_owner_repo_equals_slug); github_repo_part 'loki' == product alias 'loki' (normalized 'loki', hyphen/hyphen, exact_normalized); id_tail 'loki' == product alias 'loki' (normalized 'loki', hyphen/hyphen, exact_normalized); name 'Grafana Loki' == product label 'Grafana Loki' (normalized 'grafanaloki', hyphenless/hyphenless, exact_normalized); name 'Grafana Loki' == product slug_name 'grafana-loki' (normalized 'grafanaloki', hyphenless/hyphenless, exact_normalized). major '1' -> cycle '1.6' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['1.6', '1.5', '1.4', '1.3', '1.2', '1.1', '1.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/grafana-loki/releases/1.6): isEol=True eolFrom=2020-10-26 eoasFrom=None isMaintained=False => 'eol' eol_at=2020-10-26. major '2' -> cycle '2.9' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['2.9', '2.8', '2.7', '2.6', '2.5', '2.4', '2.3', '2.2', '2.1', '2.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/grafana-loki/releases/2.9): isEol=True eolFrom=2025-11-07 eoasFrom=None isMaintained=False => 'eol' eol_at=2025-11-07.",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2019-06-03"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2019-11-20",
+          "eol_at": "2020-10-26"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2020-10-26",
+          "eol_at": "2025-11-07"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2024-04-08"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:neo4j",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/neo4j/releases/1.9",
+      "evidence_note": "endoflife.date product 'neo4j' (https://endoflife.date/api/v1/products/neo4j), latest cycle '2026.11', observed 2026-12-14. match_reason: github_repo_part 'neo4j' == product label 'Neo4j' (normalized 'neo4j', hyphen/hyphen, exact_normalized); github_repo_part 'neo4j' == product slug_name 'neo4j' (normalized 'neo4j', hyphen/hyphen, exact_normalized); id_tail 'neo4j' == product label 'Neo4j' (normalized 'neo4j', hyphen/hyphen, exact_normalized); id_tail 'neo4j' == product slug_name 'neo4j' (normalized 'neo4j', hyphen/hyphen, exact_normalized); name 'Neo4j' == product label 'Neo4j' (normalized 'neo4j', hyphen/hyphen, exact_normalized); name 'Neo4j' == product slug_name 'neo4j' (normalized 'neo4j', hyphen/hyphen, exact_normalized). major '1' -> cycle '1.9' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['1.9', '1.8', '1.7', '1.6', '1.5', '1.4', '1.3', '1.2', '1.1', '1.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/neo4j/releases/1.9): isEol=True eolFrom=2014-11-21 eoasFrom=None isMaintained=False => 'eol' eol_at=2014-11-21. major '2' -> cycle '2.3' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['2.3', '2.2', '2.1', '2.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/neo4j/releases/2.3): isEol=True eolFrom=2017-04-21 eoasFrom=None isMaintained=False => 'eol' eol_at=2017-04-21.",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2013-09-01",
+          "eol_at": "2014-11-21"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2014-02-03",
+          "eol_at": "2017-04-21"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2016-10-22"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:nomad",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/nomad/releases/0.12",
+      "evidence_note": "endoflife.date product 'nomad' (https://endoflife.date/api/v1/products/nomad), latest cycle '2.1', observed 2026-12-14. match_reason: github_repo_part 'nomad' == product label 'Nomad' (normalized 'nomad', hyphen/hyphen, exact_normalized); github_repo_part 'nomad' == product slug_name 'nomad' (normalized 'nomad', hyphen/hyphen, exact_normalized); id_tail 'nomad' == product label 'Nomad' (normalized 'nomad', hyphen/hyphen, exact_normalized); id_tail 'nomad' == product slug_name 'nomad' (normalized 'nomad', hyphen/hyphen, exact_normalized). major '0' -> cycle '0.12' via cycle prefix/first-component (first matching cycle in releases order) (https://endoflife.date/api/v1/products/nomad/releases/0.12): isEol=True eolFrom=2021-11-15 eoasFrom=None isMaintained=False => 'eol' eol_at=2021-11-15. major '1' -> cycle '1.11' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['1.11', '1.10', '1.9', '1.8', '1.7', '1.6', '1.5', '1.4', '1.3', '1.2', '1.1', '1.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/nomad/releases/1.11): isEol=True eolFrom=2026-10-31 eoasFrom=None isMaintained=False => 'eol' eol_at=2026-10-31.",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2019-08-22",
+          "eol_at": "2021-11-15"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2020-12-08",
+          "eol_at": "2026-10-31"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2026-04-21"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:notepad-plus-plus",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/notepad-plus-plus/releases/6.9",
+      "evidence_note": "endoflife.date product 'notepad-plus-plus' (https://endoflife.date/api/v1/products/notepad-plus-plus), latest cycle '8.9', observed 2026-12-14. match_reason: alias 'Notepad Plus Plus' == product slug_name 'notepad-plus-plus' (normalized 'notepadplusplus', hyphenless/hyphenless, exact_normalized); github_repo_part 'notepad-plus-plus' == product slug_name 'notepad-plus-plus' (normalized 'notepadplusplus', hyphenless/hyphenless, exact_normalized); id_tail 'notepad-plus-plus' == product slug_name 'notepad-plus-plus' (normalized 'notepadplusplus', hyphenless/hyphenless, exact_normalized); name 'Notepad++' == product label 'Notepad++' (normalized 'notepad', hyphen/hyphen, exact_normalized). major '6' -> cycle '6.9' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['6.9', '6.8', '6.7', '6.6', '6.5', '6.4', '6.3', '6.2', '6.1', '6.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/notepad-plus-plus/releases/6.9): isEol=True eolFrom=2016-09-21 eoasFrom=None isMaintained=False => 'eol' eol_at=2016-09-21. major '7' -> cycle '7.9' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['7.9', '7.8', '7.7', '7.6', '7.5', '7.4', '7.3', '7.2', '7.1', '7.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/notepad-plus-plus/releases/7.9): isEol=True eolFrom=2021-06-07 eoasFrom=None isMaintained=False => 'eol' eol_at=2021-06-07.",
+      "after_tracked_majors": [
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2015-06-12",
+          "eol_at": "2016-09-21"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2016-09-22",
+          "eol_at": "2021-06-07"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2021-06-06"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:opensearch-project-opensearch",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/opensearch/releases/1",
+      "evidence_note": "endoflife.date product 'opensearch' (https://endoflife.date/api/v1/products/opensearch), latest cycle '3', observed 2026-12-14. match_reason: npm_package '@opensearch-project/opensearch' == product label 'OpenSearch' (normalized 'opensearch', hyphen/hyphen, scoped_stripped_vendor); npm_package '@opensearch-project/opensearch' == product slug_name 'opensearch' (normalized 'opensearch', hyphen/hyphen, scoped_stripped_vendor); spec_package '@opensearch-project/opensearch' == product label 'OpenSearch' (normalized 'opensearch', hyphen/hyphen, scoped_stripped_vendor); spec_package '@opensearch-project/opensearch' == product slug_name 'opensearch' (normalized 'opensearch', hyphen/hyphen, scoped_stripped_vendor). major '1' -> cycle '1' via exact cycle name (https://endoflife.date/api/v1/products/opensearch/releases/1): isEol=True eolFrom=2025-05-06 eoasFrom=2022-05-26 isMaintained=False => 'eol' eol_at=2025-05-06. major '2' -> cycle '2' via exact cycle name (https://endoflife.date/api/v1/products/opensearch/releases/2): isEol=False eolFrom=None eoasFrom=2025-05-06 isMaintained=True => 'maintenance'.",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2021-09-30",
+          "eol_at": "2025-05-06"
+        },
+        {
+          "major": "2",
+          "status": "maintenance",
+          "released_at": "2022-06-01"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2025-01-07"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:openwrt",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/openwrt/releases/21.02",
+      "evidence_note": "endoflife.date product 'openwrt' (https://endoflife.date/api/v1/products/openwrt), latest cycle '25.12', observed 2026-12-14. match_reason: github_repo_part 'openwrt' == product alias 'open-wrt' (normalized 'openwrt', hyphen/hyphenless, exact_normalized); github_repo_part 'openwrt' == product label 'OpenWrt' (normalized 'openwrt', hyphen/hyphen, exact_normalized); github_repo_part 'openwrt' == product slug_name 'openwrt' (normalized 'openwrt', hyphen/hyphen, exact_normalized); id_tail 'openwrt' == product alias 'open-wrt' (normalized 'openwrt', hyphen/hyphenless, exact_normalized); id_tail 'openwrt' == product label 'OpenWrt' (normalized 'openwrt', hyphen/hyphen, exact_normalized); id_tail 'openwrt' == product slug_name 'openwrt' (normalized 'openwrt', hyphen/hyphen, exact_normalized); name 'OpenWrt' == product alias 'open-wrt' (normalized 'openwrt', hyphen/hyphenless, exact_normalized); name 'OpenWrt' == product label 'OpenWrt' (normalized 'openwrt', hyphen/hyphen, exact_normalized); name 'OpenWrt' == product slug_name 'openwrt' (normalized 'openwrt', hyphen/hyphen, exact_normalized). major '21' -> cycle '21.02' via cycle prefix/first-component (first matching cycle in releases order) (https://endoflife.date/api/v1/products/openwrt/releases/21.02): isEol=True eolFrom=2023-05-31 eoasFrom=2022-09-03 isMaintained=False => 'eol' eol_at=2023-05-31. major '22' -> cycle '22.03' via cycle prefix/first-component (first matching cycle in releases order) (https://endoflife.date/api/v1/products/openwrt/releases/22.03): isEol=True eolFrom=2024-07-31 eoasFrom=2023-10-11 isMaintained=False => 'eol' eol_at=2024-07-31. major '23' -> cycle '23.05' via cycle prefix/first-component (first matching cycle in releases order) (https://endoflife.date/api/v1/products/openwrt/releases/23.05): isEol=True eolFrom=2025-08-31 eoasFrom=2025-02-04 isMaintained=False => 'eol' eol_at=2025-08-31. major '24' -> cycle '24.10' via cycle prefix/first-component (first matching cycle in releases order) (https://endoflife.date/api/v1/products/openwrt/releases/24.10): isEol=True eolFrom=2026-09-30 eoasFrom=2026-03-05 isMaintained=False => 'eol' eol_at=2026-09-30.",
+      "after_tracked_majors": [
+        {
+          "major": "21",
+          "status": "eol",
+          "released_at": "2022-02-28",
+          "eol_at": "2023-05-31"
+        },
+        {
+          "major": "22",
+          "status": "eol",
+          "released_at": "2022-09-06",
+          "eol_at": "2024-07-31"
+        },
+        {
+          "major": "23",
+          "status": "eol",
+          "released_at": "2023-10-19",
+          "eol_at": "2025-08-31"
+        },
+        {
+          "major": "24",
+          "status": "eol",
+          "released_at": "2025-02-06",
+          "eol_at": "2026-09-30"
+        },
+        {
+          "major": "25",
+          "status": "current",
+          "released_at": "2026-03-05"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:powershell",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/powershell/releases/6.2",
+      "evidence_note": "endoflife.date product 'powershell' (https://endoflife.date/api/v1/products/powershell), latest cycle '7.7', observed 2026-12-14. match_reason: github_repo_part 'PowerShell' == product slug_name 'powershell' (normalized 'powershell', hyphen/hyphen, exact_normalized); id_tail 'powershell' == product slug_name 'powershell' (normalized 'powershell', hyphen/hyphen, exact_normalized); name 'PowerShell' == product slug_name 'powershell' (normalized 'powershell', hyphen/hyphen, exact_normalized). major '6' -> cycle '6.2' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['6.2', '6.1', '6.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/powershell/releases/6.2): isEol=True eolFrom=2020-09-04 eoasFrom=None isMaintained=False => 'eol' eol_at=2020-09-04.",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2016-02-24"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2018-01-20",
+          "eol_at": "2020-09-04"
+        },
+        {
+          "major": "7",
+          "status": "current",
+          "released_at": "2020-03-04"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:quarkus",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/quarkus-framework/releases/3.40",
+      "evidence_note": "endoflife.date product 'quarkus-framework' (https://endoflife.date/api/v1/products/quarkus-framework), latest cycle '4.0', observed 2026-12-14. match_reason: github_repo_part 'quarkus' == product alias 'quarkus' (normalized 'quarkus', hyphen/hyphen, exact_normalized); github_repo_part 'quarkus' == product label 'Quarkus' (normalized 'quarkus', hyphen/hyphen, exact_normalized); id_tail 'quarkus' == product alias 'quarkus' (normalized 'quarkus', hyphen/hyphen, exact_normalized); id_tail 'quarkus' == product label 'Quarkus' (normalized 'quarkus', hyphen/hyphen, exact_normalized); name 'Quarkus' == product alias 'quarkus' (normalized 'quarkus', hyphen/hyphen, exact_normalized); name 'Quarkus' == product label 'Quarkus' (normalized 'quarkus', hyphen/hyphen, exact_normalized). major '3' -> cycle '3.40' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['3.40', '3.39', '3.38', '3.37', '3.36', '3.35', '3.34', '3.33', '3.32', '3.31', '3.30', '3.29', '3.28', '3.27', '3.26', '3.25', '3.24', '3.23', '3.22', '3.21', '3.20', '3.19', '3.18', '3.17', '3.16', '3.15', '3.14', '3.13', '3.12', '3.11', '3.10', '3.9', '3.8', '3.7', '3.6', '3.5', '3.4', '3.3', '3.2', '3.1', '3.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/quarkus-framework/releases/3.40): isEol=False eolFrom=2027-09-30 eoasFrom=None isMaintained=True => 'supported'.",
+      "after_tracked_majors": [
+        {
+          "major": "3",
+          "status": "supported",
+          "released_at": "2023-08-23"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ruby-on-rails",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/rails/releases/4.2",
+      "evidence_note": "endoflife.date product 'rails' (https://endoflife.date/api/v1/products/rails), latest cycle '8.1', observed 2026-12-14. match_reason: alias 'Rails' == product slug_name 'rails' (normalized 'rails', hyphen/hyphen, exact_normalized); github_repo_part 'rails' == product slug_name 'rails' (normalized 'rails', hyphen/hyphen, exact_normalized); id_tail 'ruby-on-rails' == product alias 'rubyonrails' (normalized 'rubyonrails', hyphenless/hyphen, exact_normalized); id_tail 'ruby-on-rails' == product label 'Ruby on Rails' (normalized 'rubyonrails', hyphenless/hyphenless, exact_normalized); name 'Ruby on Rails' == product alias 'rubyonrails' (normalized 'rubyonrails', hyphenless/hyphen, exact_normalized); name 'Ruby on Rails' == product label 'Ruby on Rails' (normalized 'rubyonrails', hyphenless/hyphenless, exact_normalized). major '4' -> cycle '4.2' via cycle prefix/first-component (first matching cycle in releases order) (https://endoflife.date/api/v1/products/rails/releases/4.2): isEol=True eolFrom=2017-04-27 eoasFrom=2016-06-30 isMaintained=False => 'eol' eol_at=2017-04-27. major '5' -> cycle '5.2' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['5.2', '5.1', '5.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/rails/releases/5.2): isEol=True eolFrom=2022-06-01 eoasFrom=2021-12-15 isMaintained=False => 'eol' eol_at=2022-06-01. major '6' -> cycle '6.1' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['6.1', '6.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/rails/releases/6.1): isEol=True eolFrom=2024-10-01 eoasFrom=2021-12-15 isMaintained=False => 'eol' eol_at=2024-10-01. major '7' -> cycle '7.2' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['7.2', '7.1', '7.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/rails/releases/7.2): isEol=True eolFrom=2026-08-09 eoasFrom=2025-08-09 isMaintained=False => 'eol' eol_at=2026-08-09.",
+      "after_tracked_majors": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2020-06-16",
+          "eol_at": "2017-04-27"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2018-12-04",
+          "eol_at": "2022-06-01"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-11-05",
+          "eol_at": "2024-10-01"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2021-12-16",
+          "eol_at": "2026-08-09"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2024-11-07"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:symfony",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/symfony/releases/4.4",
+      "evidence_note": "endoflife.date product 'symfony' (https://endoflife.date/api/v1/products/symfony), latest cycle '8.2', observed 2026-12-14. match_reason: github_repo_part 'symfony' == product label 'Symfony' (normalized 'symfony', hyphen/hyphen, exact_normalized); github_repo_part 'symfony' == product slug_name 'symfony' (normalized 'symfony', hyphen/hyphen, exact_normalized); id_tail 'symfony' == product label 'Symfony' (normalized 'symfony', hyphen/hyphen, exact_normalized); id_tail 'symfony' == product slug_name 'symfony' (normalized 'symfony', hyphen/hyphen, exact_normalized); name 'Symfony' == product label 'Symfony' (normalized 'symfony', hyphen/hyphen, exact_normalized); name 'Symfony' == product slug_name 'symfony' (normalized 'symfony', hyphen/hyphen, exact_normalized). major '4' -> cycle '4.4' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['4.4', '4.3', '4.2', '4.1', '4.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/symfony/releases/4.4): isEol=True eolFrom=2023-11-21 eoasFrom=2022-11-21 isMaintained=False => 'eol' eol_at=2023-11-21. major '5' -> cycle '5.4' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['5.4', '5.3', '5.2', '5.1', '5.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/symfony/releases/5.4): isEol=False eolFrom=2029-02-28 eoasFrom=2024-11-30 isMaintained=True => 'maintenance'. major '6' -> cycle '6.4' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['6.4', '6.3', '6.2', '6.1', '6.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/symfony/releases/6.4): isEol=False eolFrom=2027-11-30 eoasFrom=2026-11-30 isMaintained=True => 'maintenance'. major '7' -> cycle '7.4' via cycle prefix/first-component (first matching cycle in releases order) [prefix matched cycles ['7.4', '7.3', '7.2', '7.1', '7.0']; first in releases order chosen] (https://endoflife.date/api/v1/products/symfony/releases/7.4): isEol=False eolFrom=2029-11-30 eoasFrom=2028-11-30 isMaintained=True => 'supported'.",
+      "after_tracked_majors": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2022-09-30",
+          "eol_at": "2023-11-21"
+        },
+        {
+          "major": "5",
+          "status": "maintenance",
+          "released_at": "2022-09-30"
+        },
+        {
+          "major": "6",
+          "status": "maintenance",
+          "released_at": "2022-09-30"
+        },
+        {
+          "major": "7",
+          "status": "supported",
+          "released_at": "2023-11-29"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2025-11-27"
+        }
+      ]
+    }
+  ]
+}

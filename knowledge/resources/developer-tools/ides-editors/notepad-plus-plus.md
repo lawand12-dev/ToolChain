@@ -41,14 +41,16 @@ versions:
   latest_stable: "8.9.9.1"
   tracked_majors:
     - major: '6'
-      status: unknown
-      released_at: "2015-06-12"
+      status: eol
+      released_at: '2015-06-12'
+      eol_at: '2016-09-21'
     - major: '7'
-      status: unknown
-      released_at: "2016-09-22"
+      status: eol
+      released_at: '2016-09-22'
+      eol_at: '2021-06-07'
     - major: '8'
       status: current
-      released_at: "2021-06-06"
+      released_at: '2021-06-06'
 fit:
   use_when:
     - {statement: "You are on Windows and want a free, fast editor for quick edits, log inspection, encoding fixes, and search and replace.", evidence_ids: ["ev-002"]}
@@ -75,6 +77,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/notepad-plus-plus/releases/6.9). endoflife.date product ''notepad-plus-plus'' (https://endoflife.date/api/v1/products/notepad-plus-plus…'
+    source_url: https://endoflife.date/api/v1/products/notepad-plus-plus/releases/6.9
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check notepad-plus-plus.org downloads before citing one."
   - "Plug-in licences and maintenance vary per plug-in; confirm terms for any plug-in you standardise on."

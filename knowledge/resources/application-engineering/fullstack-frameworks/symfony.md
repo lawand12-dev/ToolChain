@@ -37,20 +37,21 @@ versions:
   lts: null
   tracked_majors:
     - major: '4'
-      status: unknown
-      released_at: "2022-09-30"
+      status: eol
+      released_at: '2022-09-30'
+      eol_at: '2023-11-21'
     - major: '5'
-      status: unknown
-      released_at: "2022-09-30"
+      status: maintenance
+      released_at: '2022-09-30'
     - major: '6'
-      status: unknown
-      released_at: "2022-09-30"
+      status: maintenance
+      released_at: '2022-09-30'
     - major: '7'
-      status: unknown
-      released_at: "2023-11-29"
+      status: supported
+      released_at: '2023-11-29'
     - major: '8'
       status: current
-      released_at: "2025-11-27"
+      released_at: '2025-11-27'
 fit:
   use_when:
     - {statement: "You build PHP web apps/APIs needing routing, security, forms/templates, and Doctrine ORM integration.", evidence_ids: ["ev-002"]}
@@ -79,6 +80,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/symfony/releases/4.4). endoflife.date product ''symfony'' (https://endoflife.date/api/v1/products/symfony), latest cycle ''8.2'', observe…'
+    source_url: https://endoflife.date/api/v1/products/symfony/releases/4.4
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Symfony releases."
   - "Exact current LTS version support window was not pinned in this revision."

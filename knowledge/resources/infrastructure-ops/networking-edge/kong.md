@@ -48,16 +48,17 @@ versions:
   tracked_majors:
     - major: '0'
       status: unknown
-      released_at: "2015-06-05"
+      released_at: '2015-06-05'
     - major: '1'
       status: unknown
-      released_at: "2018-12-19"
+      released_at: '2018-12-19'
     - major: '2'
-      status: unknown
-      released_at: "2020-02-27"
+      status: eol
+      released_at: '2020-02-27'
+      eol_at: '2024-06-24'
     - major: '3'
       status: current
-      released_at: "2022-09-12"
+      released_at: '2022-09-12'
 fit:
   use_when:
     - statement: "You need an API gateway with declarative routing, consumer/auth plugins, rate limiting, and an Admin API or DB-less config."
@@ -114,6 +115,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/kong-gateway/releases/2.8). endoflife.date product ''kong-gateway'' (https://endoflife.date/api/v1/products/kong-gateway), latest cycle…'
+    source_url: https://endoflife.date/api/v1/products/kong-gateway/releases/2.8
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Kong Gateway release number is not pinned in this entry; check Kong/kong releases before pinning."
 spec:

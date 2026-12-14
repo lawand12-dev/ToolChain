@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Runs on the JVM, compiles natively, and targets JavaScript/WebAssembly via multiplatform tooling."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.5.0", "lts": null, "tracked_majors": [{major: "1", status: "unknown", released_at: "2016-03-17"}, {major: "2", status: "current", released_at: "2024-05-21"}]}
+versions: {"scheme":"semver","latest_stable":"2.5.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-03-17","eol_at":"2024-05-21"},{"major":"2","status":"current","released_at":"2024-05-21"}]}
 fit:
   use_when:
     - statement: "You build Android apps or JVM backend services and want concise, null-safe code with full Java library interoperability."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/kotlin/releases/1.9). endoflife.date product ''kotlin'' (https://endoflife.date/api/v1/products/kotlin), latest cycle ''2.5'', observed 2…'
+    source_url: https://endoflife.date/api/v1/products/kotlin/releases/1.9
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Kotlin release minor version was not recorded; check kotlinlang.org/releases before pinning."
 spec:

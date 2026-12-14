@@ -37,11 +37,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2023-08-23"
+      status: supported
+      released_at: '2023-08-23'
     - major: '4'
       status: current
-      released_at: "2026-11-25"
+      released_at: '2026-11-25'
 fit:
   use_when:
     - {statement: "You build Java microservices for Kubernetes/serverless and need fast startup and small memory footprints.", evidence_ids: ["ev-002"]}
@@ -70,6 +70,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/quarkus-framework/releases/3.40). endoflife.date product ''quarkus-framework'' (https://endoflife.date/api/v1/products/quarkus-framewor…'
+    source_url: https://endoflife.date/api/v1/products/quarkus-framework/releases/3.40
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable platform version was not verified in this revision; check the official Quarkus releases."
   - "Exact LTS/support policy for the adopted platform release was not pinned in this revision."

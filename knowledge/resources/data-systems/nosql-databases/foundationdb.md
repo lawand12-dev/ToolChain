@@ -44,14 +44,15 @@ versions:
   lts: null
   tracked_majors:
     - major: '6'
-      status: unknown
-      released_at: "2018-08-02"
+      status: eol
+      released_at: '2018-08-02'
+      eol_at: '2022-11-02'
     - major: '7'
       status: current
-      released_at: "2021-12-07"
+      released_at: '2021-12-07'
     - major: '8'
       status: unknown
-      released_at: "2026-10-02"
+      released_at: '2026-10-02'
 fit:
   use_when:
     - {statement: "Your system needs a distributed ACID key-value foundation to build a custom data model on top of.", evidence_ids: ["ev-002"]}
@@ -82,6 +83,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/foundationdb/releases/6.3). endoflife.date product ''foundationdb'' (https://endoflife.date/api/v1/products/foundationdb), latest cycle…'
+    source_url: https://endoflife.date/api/v1/products/foundationdb/releases/6.3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed FoundationDB cloud offerings and support terms were not verified in this record."

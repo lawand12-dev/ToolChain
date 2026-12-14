@@ -46,19 +46,22 @@ versions:
   tracked_majors:
     - major: '1'
       status: unknown
-      released_at: "2016-08-31"
+      released_at: '2016-08-31'
     - major: '2'
-      status: unknown
-      released_at: "2018-10-26"
+      status: eol
+      released_at: '2018-10-26'
+      eol_at: '2024-01-11'
     - major: '3'
-      status: unknown
-      released_at: "2023-05-03"
+      status: eol
+      released_at: '2023-05-03'
+      eol_at: '2024-12-05'
     - major: '4'
-      status: unknown
-      released_at: "2024-10-21"
+      status: eol
+      released_at: '2024-10-21'
+      eol_at: '2026-09-24'
     - major: '5'
       status: current
-      released_at: "2026-10-05"
+      released_at: '2026-10-05'
 fit:
   use_when:
     - {statement: "You need pub/sub plus queueing semantics with per-message acknowledgement and multi-tenancy.", evidence_ids: ["ev-002"]}
@@ -89,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11). endoflife.date product ''apache-pulsar'' (https://endoflife.date/api/v1/products/apache-pulsar), latest c…'
+    source_url: https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Pulsar standalone image tags and managed service versions should be confirmed at install time."

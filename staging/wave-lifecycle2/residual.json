@@ -1,0 +1,2859 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "https://endoflife.date/api/v1/products",
+  "method": {
+    "pool": "all_excl: records in generated/resources with tracked_majors entry status=unknown AND released_at present AND no snapshot_path, excluding 21 pass1 drafted ids and tech:sonarqube/tech:sentry-nextjs",
+    "candidate_generation": "per record: name, aliases, id-tail (after ':'), external_ids github_repo repo part + owner-repo combined (hyphen and slash forms), npm_package, pypi_package, crates_crate, purl package name (+namespace-name combined), spec.package_name only when spec.package_ecosystem normalized in {npm,pypi,crates.io,crates,cargo}; scoped @scope/name candidates yield scope-name combined variants plus a scope-stripped variant group guarded by vendor-token check (see matching). Normalization: lowercase, unquote, strip separated version suffixes, underscore/space->hyphen, retain dot in base form; variants hyphen/dotless/hyphenless/alnum-only generated for both candidate and product forms.",
+    "matching": "accept ONLY when a normalized candidate variant equals a product normalized form variant (product name==slug, aliases, or label), OR github combined candidate where repo variant equals product slug variant AND owner variant is a vendor token of that product (slug/label/alias/tag tokens). Any scope-stripped form (scoped @scope/name from name/alias/npm/spec/purl-namespace candidates, incl. purl package name whose namespace was stripped) additionally requires a scope/namespace token to be a vendor token of the product, else vetoed (see vetoed). Record-level vetoes: (a) github repo-part alias-only match with owner not vendor and no corroborating source; (b) parenthetical qualifier in record name disjoint from vendor tokens with alias-only product match; (c) id_tail-only match where full name is a wrapper-token superset (mcp/server/sdk/client/js/library/testing/plugin/wrapper/adapter/driver/tool/cli/for) of id-tail. Multiple distinct product slugs for a record -> ambiguous residual, no draft. match_reason recorded per record in evidence_note and residual.",
+    "cycle_mapping": "exact cycle.name==major first; else cycles where cycle starts with major+'.' or major==cycle.split('.')[0], choosing first matching cycle in product releases[] order (all prefix-matched cycle names noted in evidence when >1). No record latest_stable shortcut.",
+    "status_precedence": "per-cycle payload authority (bulk product releases[] compared, mismatches recorded): isEol true or eolFrom<=2026-12-14 -> eol (+eol_at=eolFrom if string non-null); else cycle==releases[0] -> current; else eoasFrom>2026-12-14 -> supported, eoasFrom<= -> maintenance; else no eoasFrom: isMaintained true->supported, false->maintenance, absent->supported.",
+    "scope_stripped_veto": "scope-stripped candidates whose scope/namespace is not a vendor token of the would-be product are vetoed and listed (vetoed_scope_stripped_sample, all veto kinds); they do not create a match alone. This is the sentry-nextjs pattern (@sentry/nextjs -> nextjs) applied generically."
+  },
+  "counts": {
+    "pool_records": 1353,
+    "pool_entries": 6379,
+    "pool_mode": "all_excl",
+    "products_total_in_index": 490,
+    "products_index_generated_at": "2026-12-14T13:02:31+00:00",
+    "matched_unique_records": 32,
+    "matched_entries": 69,
+    "ambiguous_match_records": 0,
+    "ambiguous_match_entries": 0,
+    "unmatched_records": 1321,
+    "unmatched_entries": 6310,
+    "drafted_records": 24,
+    "classified_entries": 49,
+    "classified_by_status": {
+      "eol": 41,
+      "supported": 4,
+      "maintenance": 4
+    },
+    "match_reason_primary_breakdown": {
+      "name:exact_normalized": 29,
+      "npm_package:scoped_stripped_vendor": 2,
+      "id_tail:exact_normalized": 1
+    },
+    "matched_entries_unmapped": 20,
+    "matched_records_fully_unclassifiable": 8,
+    "matched_records_partially_unclassifiable": 9,
+    "per_cycle_vs_product_list_status_mismatches_count": 0,
+    "pass1_drafted_ids_excluded": [
+      "tech:airflow",
+      "tech:cakephp",
+      "tech:composer",
+      "tech:craft",
+      "tech:elasticsearch",
+      "tech:gradle",
+      "tech:grails",
+      "tech:influxdb",
+      "tech:jaeger",
+      "tech:joomla",
+      "tech:kibana",
+      "tech:kirby",
+      "tech:laravel",
+      "tech:livewire",
+      "tech:logstash",
+      "tech:lucene",
+      "tech:renovate",
+      "tech:statamic",
+      "tech:strapi",
+      "tech:tarantool",
+      "tech:vitess"
+    ],
+    "explicit_excluded_ids": [
+      "tech:sonarqube",
+      "tech:sentry-nextjs"
+    ],
+    "pool_pass1_unmatched_records": 1323,
+    "pool_pass1_matched_not_drafted_records": 30,
+    "drafted_from_pass1_unmatched_pool": [
+      "tech:elastic-elasticsearch",
+      "tech:opensearch-project-opensearch"
+    ],
+    "drafted_from_pass1_matched_not_drafted_pool_count": 22,
+    "vetoed_match_records": 18,
+    "vetoed_match_entries": 85
+  },
+  "matched_but_unclassifiable": [
+    {
+      "record_id": "tech:apache-pulsar",
+      "name": "Apache Pulsar",
+      "slug": "apache-pulsar",
+      "latest_cycle": "5.0",
+      "match_reason": "alias 'Pulsar' == product alias 'pulsar' (normalized 'pulsar', hyphen/hyphen, exact_normalized); github_owner_repo 'apache-pulsar' == product slug_name 'apache-pulsar' (normalized 'apachepulsar', hyphenless/hyphenless, github_owner_repo_equals_slug); github_owner_repo_slash 'apache/pulsar' == product slug_name 'apache-pulsar' (normalized 'apachepulsar', hyphen/hyphenless, github_owner_repo_equals_slug); github_repo_part 'pulsar' == product alias 'pulsar' (normalized 'pulsar', hyphen/hyphen, exact_normalized); id_tail 'apache-pulsar' == product label 'Apache Pulsar' (normalized 'apachepulsar', hyphenless/hyphenless, exact_normalized); id_tail 'apache-pulsar' == product slug_name 'apache-pulsar' (normalized 'apachepulsar', hyphenless/hyphenless, exact_normalized); name 'Apache Pulsar' == product label 'Apache Pulsar' (normalized 'apachepulsar', hyphenless/hyphenless, exact_normalized); name 'Apache Pulsar' == product slug_name 'apache-pulsar' (normalized 'apachepulsar', hyphenless/hyphenless, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "1",
+          "reason": "no cycle matching major '1' in product 'apache-pulsar' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:apisix",
+      "name": "Apache APISIX",
+      "slug": "apache-apisix",
+      "latest_cycle": "3.21",
+      "match_reason": "alias 'APISIX' == product alias 'apisix' (normalized 'apisix', hyphen/hyphen, exact_normalized); github_owner_repo 'apache-apisix' == product slug_name 'apache-apisix' (normalized 'apacheapisix', hyphenless/hyphenless, github_owner_repo_equals_slug); github_owner_repo_slash 'apache/apisix' == product slug_name 'apache-apisix' (normalized 'apacheapisix', hyphen/hyphenless, github_owner_repo_equals_slug); github_repo_part 'apisix' == product alias 'apisix' (normalized 'apisix', hyphen/hyphen, exact_normalized); id_tail 'apisix' == product alias 'apisix' (normalized 'apisix', hyphen/hyphen, exact_normalized); name 'Apache APISIX' == product label 'Apache APISIX' (normalized 'apacheapisix', hyphenless/hyphenless, exact_normalized); name 'Apache APISIX' == product slug_name 'apache-apisix' (normalized 'apacheapisix', hyphenless/hyphenless, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'apache-apisix' releases (exact/prefix/first-component)"
+        },
+        {
+          "major": "1",
+          "reason": "no cycle matching major '1' in product 'apache-apisix' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:argo-workflows",
+      "name": "Argo Workflows",
+      "slug": "argo-workflows",
+      "latest_cycle": "4.1",
+      "match_reason": "github_repo_part 'argo-workflows' == product label 'Argo Workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized); github_repo_part 'argo-workflows' == product slug_name 'argo-workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized); id_tail 'argo-workflows' == product label 'Argo Workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized); id_tail 'argo-workflows' == product slug_name 'argo-workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized); name 'Argo Workflows' == product label 'Argo Workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized); name 'Argo Workflows' == product slug_name 'argo-workflows' (normalized 'argoworkflows', hyphenless/hyphenless, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "2",
+          "reason": "no cycle matching major '2' in product 'argo-workflows' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:dbt",
+      "name": "dbt",
+      "slug": "dbt-core",
+      "latest_cycle": "2.0",
+      "match_reason": "github_repo_part 'dbt-core' == product label 'dbt Core' (normalized 'dbtcore', hyphenless/hyphenless, exact_normalized); github_repo_part 'dbt-core' == product slug_name 'dbt-core' (normalized 'dbtcore', hyphenless/hyphenless, exact_normalized); id_tail 'dbt' == product alias 'dbt' (normalized 'dbt', hyphen/hyphen, exact_normalized); name 'dbt' == product alias 'dbt' (normalized 'dbt', hyphen/hyphen, exact_normalized); spec_package 'dbt-core' == product label 'dbt Core' (normalized 'dbtcore', hyphenless/hyphenless, exact_normalized); spec_package 'dbt-core' == product slug_name 'dbt-core' (normalized 'dbtcore', hyphenless/hyphenless, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'dbt-core' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:dropwizard",
+      "name": "Dropwizard",
+      "slug": "dropwizard",
+      "latest_cycle": "5.0",
+      "match_reason": "github_repo_part 'dropwizard' == product label 'Dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized); github_repo_part 'dropwizard' == product slug_name 'dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized); id_tail 'dropwizard' == product label 'Dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized); id_tail 'dropwizard' == product slug_name 'dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized); name 'Dropwizard' == product label 'Dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized); name 'Dropwizard' == product slug_name 'dropwizard' (normalized 'dropwizard', hyphen/hyphen, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'dropwizard' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:elastic-elasticsearch",
+      "name": "Elasticsearch JS Client",
+      "slug": "elasticsearch",
+      "latest_cycle": "9.6",
+      "match_reason": "npm_package '@elastic/elasticsearch' == product label 'Elasticsearch' (normalized 'elasticsearch', hyphen/hyphen, scoped_stripped_vendor); npm_package '@elastic/elasticsearch' == product slug_name 'elasticsearch' (normalized 'elasticsearch', hyphen/hyphen, scoped_stripped_vendor); spec_package '@elastic/elasticsearch' == product label 'Elasticsearch' (normalized 'elasticsearch', hyphen/hyphen, scoped_stripped_vendor); spec_package '@elastic/elasticsearch' == product slug_name 'elasticsearch' (normalized 'elasticsearch', hyphen/hyphen, scoped_stripped_vendor)",
+      "unmapped_majors": [
+        {
+          "major": "5",
+          "reason": "no cycle matching major '5' in product 'elasticsearch' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_unmatched"
+    },
+    {
+      "record_id": "tech:elixir",
+      "name": "Elixir",
+      "slug": "elixir",
+      "latest_cycle": "1.20",
+      "match_reason": "github_repo_part 'elixir' == product label 'Elixir' (normalized 'elixir', hyphen/hyphen, exact_normalized); github_repo_part 'elixir' == product slug_name 'elixir' (normalized 'elixir', hyphen/hyphen, exact_normalized); id_tail 'elixir' == product label 'Elixir' (normalized 'elixir', hyphen/hyphen, exact_normalized); id_tail 'elixir' == product slug_name 'elixir' (normalized 'elixir', hyphen/hyphen, exact_normalized); name 'Elixir' == product label 'Elixir' (normalized 'elixir', hyphen/hyphen, exact_normalized); name 'Elixir' == product slug_name 'elixir' (normalized 'elixir', hyphen/hyphen, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'elixir' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:etcd",
+      "name": "etcd",
+      "slug": "etcd",
+      "latest_cycle": "3.7",
+      "match_reason": "github_repo_part 'etcd' == product label 'etcd' (normalized 'etcd', hyphen/hyphen, exact_normalized); github_repo_part 'etcd' == product slug_name 'etcd' (normalized 'etcd', hyphen/hyphen, exact_normalized); id_tail 'etcd' == product label 'etcd' (normalized 'etcd', hyphen/hyphen, exact_normalized); id_tail 'etcd' == product slug_name 'etcd' (normalized 'etcd', hyphen/hyphen, exact_normalized); name 'etcd' == product label 'etcd' (normalized 'etcd', hyphen/hyphen, exact_normalized); name 'etcd' == product slug_name 'etcd' (normalized 'etcd', hyphen/hyphen, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'etcd' releases (exact/prefix/first-component)"
+        },
+        {
+          "major": "2",
+          "reason": "no cycle matching major '2' in product 'etcd' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:fluxcd",
+      "name": "Flux CD",
+      "slug": "flux",
+      "latest_cycle": "2.10",
+      "match_reason": "github_repo_part 'flux2' == product alias 'flux2' (normalized 'flux2', hyphen/hyphen, exact_normalized); id_tail 'fluxcd' == product alias 'fluxcd' (normalized 'fluxcd', hyphen/hyphen, exact_normalized); name 'Flux CD' == product alias 'fluxcd' (normalized 'fluxcd', hyphenless/hyphen, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'flux' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:foundationdb",
+      "name": "FoundationDB",
+      "slug": "foundationdb",
+      "latest_cycle": "7.4",
+      "match_reason": "github_repo_part 'foundationdb' == product label 'FoundationDB' (normalized 'foundationdb', hyphen/hyphen, exact_normalized); github_repo_part 'foundationdb' == product slug_name 'foundationdb' (normalized 'foundationdb', hyphen/hyphen, exact_normalized); id_tail 'foundationdb' == product label 'FoundationDB' (normalized 'foundationdb', hyphen/hyphen, exact_normalized); id_tail 'foundationdb' == product slug_name 'foundationdb' (normalized 'foundationdb', hyphen/hyphen, exact_normalized); name 'FoundationDB' == product label 'FoundationDB' (normalized 'foundationdb', hyphen/hyphen, exact_normalized); name 'FoundationDB' == product slug_name 'foundationdb' (normalized 'foundationdb', hyphen/hyphen, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "8",
+          "reason": "no cycle matching major '8' in product 'foundationdb' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:julia",
+      "name": "Julia",
+      "slug": "julia",
+      "latest_cycle": "1.13",
+      "match_reason": "github_repo_part 'julia' == product label 'Julia' (normalized 'julia', hyphen/hyphen, exact_normalized); github_repo_part 'julia' == product slug_name 'julia' (normalized 'julia', hyphen/hyphen, exact_normalized); id_tail 'julia' == product label 'Julia' (normalized 'julia', hyphen/hyphen, exact_normalized); id_tail 'julia' == product slug_name 'julia' (normalized 'julia', hyphen/hyphen, exact_normalized); name 'Julia' == product label 'Julia' (normalized 'julia', hyphen/hyphen, exact_normalized); name 'Julia' == product slug_name 'julia' (normalized 'julia', hyphen/hyphen, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'julia' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:kong",
+      "name": "Kong Gateway",
+      "slug": "kong-gateway",
+      "latest_cycle": "3.9",
+      "match_reason": "alias 'Kong' == product alias 'kong' (normalized 'kong', hyphen/hyphen, exact_normalized); github_repo_part 'kong' == product alias 'kong' (normalized 'kong', hyphen/hyphen, exact_normalized); id_tail 'kong' == product alias 'kong' (normalized 'kong', hyphen/hyphen, exact_normalized); name 'Kong Gateway' == product label 'Kong Gateway' (normalized 'konggateway', hyphenless/hyphenless, exact_normalized); name 'Kong Gateway' == product slug_name 'kong-gateway' (normalized 'konggateway', hyphenless/hyphenless, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'kong-gateway' releases (exact/prefix/first-component)"
+        },
+        {
+          "major": "1",
+          "reason": "no cycle matching major '1' in product 'kong-gateway' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:loki",
+      "name": "Grafana Loki",
+      "slug": "grafana-loki",
+      "latest_cycle": "3.7",
+      "match_reason": "github_owner_repo 'grafana-loki' == product slug_name 'grafana-loki' (normalized 'grafanaloki', hyphenless/hyphenless, github_owner_repo_equals_slug); github_owner_repo_slash 'grafana/loki' == product slug_name 'grafana-loki' (normalized 'grafanaloki', hyphen/hyphenless, github_owner_repo_equals_slug); github_repo_part 'loki' == product alias 'loki' (normalized 'loki', hyphen/hyphen, exact_normalized); id_tail 'loki' == product alias 'loki' (normalized 'loki', hyphen/hyphen, exact_normalized); name 'Grafana Loki' == product label 'Grafana Loki' (normalized 'grafanaloki', hyphenless/hyphenless, exact_normalized); name 'Grafana Loki' == product slug_name 'grafana-loki' (normalized 'grafanaloki', hyphenless/hyphenless, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'grafana-loki' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:metabase",
+      "name": "Metabase",
+      "slug": "metabase",
+      "latest_cycle": "0.65",
+      "match_reason": "github_repo_part 'metabase' == product label 'Metabase' (normalized 'metabase', hyphen/hyphen, exact_normalized); github_repo_part 'metabase' == product slug_name 'metabase' (normalized 'metabase', hyphen/hyphen, exact_normalized); id_tail 'metabase' == product label 'Metabase' (normalized 'metabase', hyphen/hyphen, exact_normalized); id_tail 'metabase' == product slug_name 'metabase' (normalized 'metabase', hyphen/hyphen, exact_normalized); name 'Metabase' == product label 'Metabase' (normalized 'metabase', hyphen/hyphen, exact_normalized); name 'Metabase' == product slug_name 'metabase' (normalized 'metabase', hyphen/hyphen, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "1",
+          "reason": "no cycle matching major '1' in product 'metabase' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:phoenix",
+      "name": "Phoenix",
+      "slug": "phoenix-framework",
+      "latest_cycle": "1.8",
+      "match_reason": "alias 'Phoenix Framework' == product alias 'phoenixframework' (normalized 'phoenixframework', hyphenless/hyphen, exact_normalized); alias 'Phoenix Framework' == product label 'Phoenix Framework' (normalized 'phoenixframework', hyphenless/hyphenless, exact_normalized); alias 'Phoenix Framework' == product slug_name 'phoenix-framework' (normalized 'phoenixframework', hyphenless/hyphenless, exact_normalized); github_repo_part 'phoenix' == product alias 'phoenix' (normalized 'phoenix', hyphen/hyphen, exact_normalized); id_tail 'phoenix' == product alias 'phoenix' (normalized 'phoenix', hyphen/hyphen, exact_normalized); name 'Phoenix' == product alias 'phoenix' (normalized 'phoenix', hyphen/hyphen, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'phoenix-framework' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:powershell",
+      "name": "PowerShell",
+      "slug": "powershell",
+      "latest_cycle": "7.7",
+      "match_reason": "github_repo_part 'PowerShell' == product slug_name 'powershell' (normalized 'powershell', hyphen/hyphen, exact_normalized); id_tail 'powershell' == product slug_name 'powershell' (normalized 'powershell', hyphen/hyphen, exact_normalized); name 'PowerShell' == product slug_name 'powershell' (normalized 'powershell', hyphen/hyphen, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'powershell' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    },
+    {
+      "record_id": "tech:rust",
+      "name": "Rust",
+      "slug": "rust",
+      "latest_cycle": "1.100",
+      "match_reason": "alias 'rust-lang' == product alias 'rustlang' (normalized 'rustlang', hyphenless/hyphen, exact_normalized); github_repo_part 'rust' == product label 'Rust' (normalized 'rust', hyphen/hyphen, exact_normalized); github_repo_part 'rust' == product slug_name 'rust' (normalized 'rust', hyphen/hyphen, exact_normalized); id_tail 'rust' == product label 'Rust' (normalized 'rust', hyphen/hyphen, exact_normalized); id_tail 'rust' == product slug_name 'rust' (normalized 'rust', hyphen/hyphen, exact_normalized); name 'Rust' == product label 'Rust' (normalized 'rust', hyphen/hyphen, exact_normalized); name 'Rust' == product slug_name 'rust' (normalized 'rust', hyphen/hyphen, exact_normalized)",
+      "unmapped_majors": [
+        {
+          "major": "0",
+          "reason": "no cycle matching major '0' in product 'rust' releases (exact/prefix/first-component)"
+        }
+      ],
+      "pool": "pass1_matched"
+    }
+  ],
+  "ambiguous_match": [],
+  "vetoed_match": [
+    {
+      "record_id": "mcp:git",
+      "name": "Git MCP Server",
+      "vetoed": [
+        {
+          "slug": "git",
+          "reason": "id_tail_only_wrapper_superset_name",
+          "extra_name_tokens": [
+            "mcp",
+            "server"
+          ]
+        }
+      ],
+      "target_majors": [
+        "0",
+        "2025"
+      ]
+    },
+    {
+      "record_id": "tech:apache-phoenix",
+      "name": "Apache Phoenix",
+      "vetoed": [
+        {
+          "slug": "phoenix-framework",
+          "reason": "github_repo_part_alias_only_owner_not_vendor_no_corroboration",
+          "owner": "apache"
+        }
+      ],
+      "target_majors": [
+        "4"
+      ]
+    },
+    {
+      "record_id": "tech:carbon",
+      "name": "Carbon Design System",
+      "vetoed": [
+        {
+          "candidate": "@carbon/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@carbon/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "react",
+          "source": "purl_name",
+          "kind": "purl_ns_stripped",
+          "scope_or_namespace": "@carbon",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "react",
+          "source": "purl_name",
+          "kind": "purl_ns_stripped",
+          "scope_or_namespace": "@carbon",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@carbon/react",
+          "source": "purl_namespace_name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@carbon/react",
+          "source": "purl_namespace_name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@carbon/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@carbon/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "0",
+        "2"
+      ]
+    },
+    {
+      "record_id": "tech:fullcalendar-react",
+      "name": "FullCalendar React",
+      "vetoed": [
+        {
+          "candidate": "@fullcalendar/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "fullcalendar",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@fullcalendar/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "fullcalendar",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@fullcalendar/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "fullcalendar",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@fullcalendar/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "fullcalendar",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "record_id": "tech:heroui",
+      "name": "HeroUI (NextUI)",
+      "vetoed": [
+        {
+          "candidate": "@heroui/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@heroui/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "react",
+          "source": "purl_name",
+          "kind": "purl_ns_stripped",
+          "scope_or_namespace": "@heroui",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "react",
+          "source": "purl_name",
+          "kind": "purl_ns_stripped",
+          "scope_or_namespace": "@heroui",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@heroui/react",
+          "source": "purl_namespace_name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@heroui/react",
+          "source": "purl_namespace_name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@heroui/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@heroui/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "0",
+        "2"
+      ]
+    },
+    {
+      "record_id": "tech:inertia",
+      "name": "Inertia.js",
+      "vetoed": [
+        {
+          "candidate": "@inertiajs/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "inertiajs",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@inertiajs/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "inertiajs",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "record_id": "tech:langchain-openai",
+      "name": "@langchain/openai",
+      "vetoed": [
+        {
+          "candidate": "@langchain/openai",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "langchain",
+          "candidate_product_slug": "openai-api-models",
+          "product_form": "alias",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@langchain/openai",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "langchain",
+          "candidate_product_slug": "openai-api-models",
+          "product_form": "alias",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@langchain/openai",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "langchain",
+          "candidate_product_slug": "openai-api-models",
+          "product_form": "alias",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "0"
+      ]
+    },
+    {
+      "record_id": "tech:prism",
+      "name": "Prism (Stoplight)",
+      "vetoed": [
+        {
+          "slug": "nutanix-prism",
+          "reason": "parenthetical_qualifier_not_vendor_alias_only",
+          "qualifier": "Stoplight",
+          "qualifier_tokens": [
+            "stoplight"
+          ]
+        }
+      ],
+      "target_majors": [
+        "0",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "record_id": "tech:prismjs",
+      "name": "prismjs",
+      "vetoed": [
+        {
+          "slug": "nutanix-prism",
+          "reason": "github_repo_part_alias_only_owner_not_vendor_no_corroboration",
+          "owner": "PrismJS"
+        }
+      ],
+      "target_majors": [
+        "0"
+      ]
+    },
+    {
+      "record_id": "tech:pulumi-kubernetes",
+      "name": "@pulumi/kubernetes",
+      "vetoed": [
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "record_id": "tech:sentry-react",
+      "name": "Sentry React SDK",
+      "vetoed": [
+        {
+          "candidate": "@sentry/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "sentry",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@sentry/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "sentry",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@sentry/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "sentry",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@sentry/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "sentry",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "record_id": "tech:testcontainers-postgresql",
+      "name": "@testcontainers/postgresql",
+      "vetoed": [
+        {
+          "candidate": "@testcontainers/postgresql",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testcontainers",
+          "candidate_product_slug": "postgresql",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testcontainers/postgresql",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testcontainers",
+          "candidate_product_slug": "postgresql",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testcontainers/postgresql",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testcontainers",
+          "candidate_product_slug": "postgresql",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testcontainers/postgresql",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testcontainers",
+          "candidate_product_slug": "postgresql",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-angular",
+      "name": "@testing-library/angular",
+      "vetoed": [
+        {
+          "candidate": "@testing-library/angular",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "angular",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/angular",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "angular",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/angular",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "angular",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/angular",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "angular",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-react",
+      "name": "Testing Library React",
+      "vetoed": [
+        {
+          "candidate": "@testing-library/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-svelte",
+      "name": "@testing-library/svelte",
+      "vetoed": [
+        {
+          "candidate": "@testing-library/svelte",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "svelte",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/svelte",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "svelte",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/svelte",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "svelte",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/svelte",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "svelte",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "1",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-vue",
+      "name": "@testing-library/vue",
+      "vetoed": [
+        {
+          "candidate": "@testing-library/vue",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "vue",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/vue",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "vue",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/vue",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "vue",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/vue",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "vue",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "record_id": "tech:upstash-redis",
+      "name": "Upstash Redis",
+      "vetoed": [
+        {
+          "candidate": "@upstash/redis",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "upstash",
+          "candidate_product_slug": "redis",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@upstash/redis",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "upstash",
+          "candidate_product_slug": "redis",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@upstash/redis",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "upstash",
+          "candidate_product_slug": "redis",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@upstash/redis",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "upstash",
+          "candidate_product_slug": "redis",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "0"
+      ]
+    },
+    {
+      "record_id": "tech:xyflow-react",
+      "name": "React Flow",
+      "vetoed": [
+        {
+          "candidate": "@xyflow/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "xyflow",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@xyflow/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "xyflow",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@xyflow/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "xyflow",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@xyflow/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "xyflow",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ],
+      "target_majors": [
+        "12"
+      ]
+    }
+  ],
+  "vetoed_scope_stripped_sample": [
+    {
+      "record_id": "mcp:git",
+      "vetoed": [
+        {
+          "slug": "git",
+          "reason": "id_tail_only_wrapper_superset_name",
+          "extra_name_tokens": [
+            "mcp",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "tech:apache-phoenix",
+      "vetoed": [
+        {
+          "slug": "phoenix-framework",
+          "reason": "github_repo_part_alias_only_owner_not_vendor_no_corroboration",
+          "owner": "apache"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:carbon",
+      "vetoed": [
+        {
+          "candidate": "@carbon/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@carbon/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "react",
+          "source": "purl_name",
+          "kind": "purl_ns_stripped",
+          "scope_or_namespace": "@carbon",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "react",
+          "source": "purl_name",
+          "kind": "purl_ns_stripped",
+          "scope_or_namespace": "@carbon",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@carbon/react",
+          "source": "purl_namespace_name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@carbon/react",
+          "source": "purl_namespace_name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@carbon/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@carbon/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "carbon",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:fullcalendar-react",
+      "vetoed": [
+        {
+          "candidate": "@fullcalendar/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "fullcalendar",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@fullcalendar/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "fullcalendar",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@fullcalendar/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "fullcalendar",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@fullcalendar/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "fullcalendar",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:heroui",
+      "vetoed": [
+        {
+          "candidate": "@heroui/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@heroui/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "react",
+          "source": "purl_name",
+          "kind": "purl_ns_stripped",
+          "scope_or_namespace": "@heroui",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "react",
+          "source": "purl_name",
+          "kind": "purl_ns_stripped",
+          "scope_or_namespace": "@heroui",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@heroui/react",
+          "source": "purl_namespace_name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@heroui/react",
+          "source": "purl_namespace_name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@heroui/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@heroui/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "heroui",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:inertia",
+      "vetoed": [
+        {
+          "candidate": "@inertiajs/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "inertiajs",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@inertiajs/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "inertiajs",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:langchain-openai",
+      "vetoed": [
+        {
+          "candidate": "@langchain/openai",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "langchain",
+          "candidate_product_slug": "openai-api-models",
+          "product_form": "alias",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@langchain/openai",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "langchain",
+          "candidate_product_slug": "openai-api-models",
+          "product_form": "alias",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@langchain/openai",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "langchain",
+          "candidate_product_slug": "openai-api-models",
+          "product_form": "alias",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:prism",
+      "vetoed": [
+        {
+          "slug": "nutanix-prism",
+          "reason": "parenthetical_qualifier_not_vendor_alias_only",
+          "qualifier": "Stoplight",
+          "qualifier_tokens": [
+            "stoplight"
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "tech:prismjs",
+      "vetoed": [
+        {
+          "slug": "nutanix-prism",
+          "reason": "github_repo_part_alias_only_owner_not_vendor_no_corroboration",
+          "owner": "PrismJS"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:pulumi-kubernetes",
+      "vetoed": [
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@pulumi/kubernetes",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "pulumi",
+          "candidate_product_slug": "kubernetes",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sentry-react",
+      "vetoed": [
+        {
+          "candidate": "@sentry/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "sentry",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@sentry/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "sentry",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@sentry/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "sentry",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@sentry/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "sentry",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testcontainers-postgresql",
+      "vetoed": [
+        {
+          "candidate": "@testcontainers/postgresql",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testcontainers",
+          "candidate_product_slug": "postgresql",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testcontainers/postgresql",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testcontainers",
+          "candidate_product_slug": "postgresql",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testcontainers/postgresql",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testcontainers",
+          "candidate_product_slug": "postgresql",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testcontainers/postgresql",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testcontainers",
+          "candidate_product_slug": "postgresql",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-angular",
+      "vetoed": [
+        {
+          "candidate": "@testing-library/angular",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "angular",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/angular",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "angular",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/angular",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "angular",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/angular",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "angular",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-react",
+      "vetoed": [
+        {
+          "candidate": "@testing-library/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-svelte",
+      "vetoed": [
+        {
+          "candidate": "@testing-library/svelte",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "svelte",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/svelte",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "svelte",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/svelte",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "svelte",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/svelte",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "svelte",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testing-library-vue",
+      "vetoed": [
+        {
+          "candidate": "@testing-library/vue",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "vue",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/vue",
+          "source": "name",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "vue",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/vue",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "vue",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@testing-library/vue",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "testing-library",
+          "candidate_product_slug": "vue",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:upstash-redis",
+      "vetoed": [
+        {
+          "candidate": "@upstash/redis",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "upstash",
+          "candidate_product_slug": "redis",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@upstash/redis",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "upstash",
+          "candidate_product_slug": "redis",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@upstash/redis",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "upstash",
+          "candidate_product_slug": "redis",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@upstash/redis",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "upstash",
+          "candidate_product_slug": "redis",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:xyflow-react",
+      "vetoed": [
+        {
+          "candidate": "@xyflow/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "xyflow",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@xyflow/react",
+          "source": "npm_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "xyflow",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@xyflow/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "xyflow",
+          "candidate_product_slug": "react",
+          "product_form": "slug_name",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        },
+        {
+          "candidate": "@xyflow/react",
+          "source": "spec_package",
+          "kind": "scoped_stripped",
+          "scope_or_namespace": "xyflow",
+          "candidate_product_slug": "react",
+          "product_form": "label",
+          "reason": "scoped_stripped_scope_not_vendor_token"
+        }
+      ]
+    }
+  ],
+  "vetoed_scope_stripped_records_count": 18,
+  "per_cycle_vs_product_list_status_mismatches": [],
+  "products_cycles_fetched": {
+    "apache-apisix": [
+      "3.21",
+      "3.20",
+      "3.19",
+      "3.18",
+      "3.17",
+      "3.16",
+      "3.15",
+      "3.14",
+      "3.13",
+      "3.12",
+      "3.11",
+      "3.10",
+      "3.9",
+      "3.8",
+      "3.7",
+      "3.6",
+      "3.5",
+      "3.4",
+      "3.3",
+      "3.2",
+      "3.1",
+      "3.0",
+      "2.15",
+      "2.14",
+      "2.13",
+      "2.12",
+      "2.11",
+      "2.10"
+    ],
+    "apache-pulsar": [
+      "5.0",
+      "4.2",
+      "4.1",
+      "4.0",
+      "3.3",
+      "3.2",
+      "3.1",
+      "3.0",
+      "2.11",
+      "2.10",
+      "2.9",
+      "2.8",
+      "2.7",
+      "2.6",
+      "2.5"
+    ],
+    "argo-cd": [
+      "3.6",
+      "3.5",
+      "3.4",
+      "3.3",
+      "3.2",
+      "3.1",
+      "3.0",
+      "2.14",
+      "2.13",
+      "2.12",
+      "2.11",
+      "2.10",
+      "2.9",
+      "2.8",
+      "2.7",
+      "2.6",
+      "2.5",
+      "2.4",
+      "2.3",
+      "2.2",
+      "2.1",
+      "2.0",
+      "1.8",
+      "1.7",
+      "1.6",
+      "1.5",
+      "1.4",
+      "1.3",
+      "1.2",
+      "1.1",
+      "1.0"
+    ],
+    "argo-workflows": [
+      "4.1",
+      "4.0",
+      "3.7",
+      "3.6",
+      "3.5",
+      "3.4",
+      "3.3"
+    ],
+    "consul": [
+      "2.1",
+      "2.0",
+      "1.22",
+      "1.21",
+      "1.20",
+      "1.19",
+      "1.18",
+      "1.17",
+      "1.16",
+      "1.15",
+      "1.14",
+      "1.13",
+      "1.12",
+      "1.11",
+      "1.10",
+      "1.9",
+      "1.8",
+      "1.7",
+      "1.6"
+    ],
+    "dbt-core": [
+      "2.0",
+      "1.12",
+      "1.11",
+      "1.10",
+      "1.9",
+      "1.8",
+      "1.7",
+      "1.6",
+      "1.5",
+      "1.4",
+      "1.3",
+      "1.2",
+      "1.1",
+      "1.0"
+    ],
+    "dropwizard": [
+      "5.0",
+      "4.0",
+      "3.0",
+      "2.1",
+      "2.0",
+      "1.3",
+      "1.2",
+      "1.1",
+      "1.0"
+    ],
+    "elasticsearch": [
+      "9.6",
+      "9.5",
+      "9.4",
+      "9.3",
+      "9.2",
+      "9.1",
+      "8.19",
+      "8.18",
+      "9.0",
+      "8.17",
+      "8.16",
+      "7",
+      "6"
+    ],
+    "elixir": [
+      "1.20",
+      "1.19",
+      "1.18",
+      "1.17",
+      "1.16",
+      "1.15",
+      "1.14",
+      "1.13",
+      "1.12",
+      "1.11",
+      "1.10",
+      "1.9",
+      "1.8",
+      "1.7",
+      "1.6",
+      "1.5",
+      "1.4"
+    ],
+    "etcd": [
+      "3.7",
+      "3.6",
+      "3.5",
+      "3.4",
+      "3.3",
+      "3.2",
+      "3.1",
+      "3.0"
+    ],
+    "flux": [
+      "2.10",
+      "2.9",
+      "2.8",
+      "2.7",
+      "2.6",
+      "2.5",
+      "2.4",
+      "2.3",
+      "2.2",
+      "2.1",
+      "2.0",
+      "1.25"
+    ],
+    "foundationdb": [
+      "7.4",
+      "7.3",
+      "7.1",
+      "6.3"
+    ],
+    "grafana": [
+      "13.4",
+      "13.3",
+      "13.2",
+      "13.1",
+      "13.0",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0",
+      "11.6",
+      "11.5",
+      "11.4",
+      "11.3",
+      "11.2",
+      "11.1",
+      "11.0",
+      "10.4",
+      "10.3",
+      "10.2",
+      "10.1",
+      "10.0",
+      "9.5",
+      "9.4",
+      "9.3",
+      "9.2",
+      "9.1",
+      "9.0",
+      "8",
+      "7",
+      "6"
+    ],
+    "grafana-loki": [
+      "3.7",
+      "3.6",
+      "3.5",
+      "3.4",
+      "3.3",
+      "3.2",
+      "3.1",
+      "3.0",
+      "2.9",
+      "2.8",
+      "2.7",
+      "2.6",
+      "2.5",
+      "2.4",
+      "2.3",
+      "2.2",
+      "2.1",
+      "2.0",
+      "1.6",
+      "1.5",
+      "1.4",
+      "1.3",
+      "1.2",
+      "1.1",
+      "1.0"
+    ],
+    "hashicorp-vault": [
+      "2.2",
+      "2.1",
+      "2.0",
+      "1.21",
+      "1.20",
+      "1.19",
+      "1.18",
+      "1.17",
+      "1.16",
+      "1.15",
+      "1.14",
+      "1.13",
+      "1.12",
+      "1.11",
+      "1.10",
+      "1.9"
+    ],
+    "hibernate-orm": [
+      "7.4",
+      "7.3",
+      "7.2",
+      "7.1",
+      "7.0",
+      "6.6",
+      "6.5",
+      "6.4",
+      "6.3",
+      "6.2",
+      "6.1",
+      "6.0",
+      "5.6",
+      "5.5",
+      "5.4",
+      "5.3"
+    ],
+    "jruby": [
+      "10.1",
+      "10.0",
+      "9.4",
+      "9.3",
+      "9.2",
+      "9.1",
+      "9.0"
+    ],
+    "julia": [
+      "1.13",
+      "1.12",
+      "1.11",
+      "1.10",
+      "1.6",
+      "1.0"
+    ],
+    "kong-gateway": [
+      "3.9",
+      "3.8",
+      "3.7",
+      "3.6",
+      "3.5",
+      "3.4",
+      "3.3",
+      "3.2",
+      "3.1",
+      "3.0",
+      "2.8"
+    ],
+    "kotlin": [
+      "2.5",
+      "2.4",
+      "2.3",
+      "2.2",
+      "2.1",
+      "2.0",
+      "1.9",
+      "1.8",
+      "1.7",
+      "1.6",
+      "1.5",
+      "1.4",
+      "1.3"
+    ],
+    "metabase": [
+      "0.65",
+      "0.64",
+      "0.63",
+      "0.62",
+      "0.61",
+      "0.60",
+      "0.59",
+      "0.58",
+      "0.57",
+      "0.56",
+      "0.55",
+      "0.54",
+      "0.53",
+      "0.52",
+      "0.51",
+      "0.50",
+      "0.49",
+      "0.48",
+      "0.47",
+      "0.46",
+      "0.45",
+      "0.44",
+      "0.43",
+      "0.42",
+      "0.41",
+      "0.40",
+      "0.39",
+      "0.38",
+      "0.37",
+      "0.36",
+      "0.35",
+      "0.34",
+      "0.33",
+      "0.32",
+      "0.31",
+      "0.30",
+      "0.29",
+      "0.28",
+      "0.27",
+      "0.26",
+      "0.25",
+      "0.24",
+      "0.23",
+      "0.22",
+      "0.21",
+      "0.20",
+      "0.19",
+      "0.18",
+      "0.17",
+      "0.16",
+      "0.15",
+      "0.14",
+      "0.13",
+      "0.12",
+      "0.11",
+      "0.10",
+      "0.9"
+    ],
+    "neo4j": [
+      "2026.11",
+      "2026.10",
+      "2026.09",
+      "2026.08",
+      "2026.07",
+      "2026.06",
+      "2026.05",
+      "2026.04",
+      "2026.03",
+      "2026.02",
+      "2026.01",
+      "2025.12",
+      "2025.11",
+      "2025.10",
+      "2025.09",
+      "2025.08",
+      "2025.07",
+      "2025.06",
+      "2025.05",
+      "2025.04",
+      "2025.03",
+      "2025.02",
+      "2025.01",
+      "5.26",
+      "5.25",
+      "5.24",
+      "5.23",
+      "5.22",
+      "5.21",
+      "5.20",
+      "5.19",
+      "5.18",
+      "5.17",
+      "5.16",
+      "5.15",
+      "5.14",
+      "5.13",
+      "5.12",
+      "5.11",
+      "5.10",
+      "5.9",
+      "5.8",
+      "5.7",
+      "5.6",
+      "5.5",
+      "5.4",
+      "5.3",
+      "5.2",
+      "5.1",
+      "4.4",
+      "4.3",
+      "4.2",
+      "4.1",
+      "4.0",
+      "3.5",
+      "3.4",
+      "3.3",
+      "3.2",
+      "3.1",
+      "3.0",
+      "2.3",
+      "2.2",
+      "2.1",
+      "2.0",
+      "1.9",
+      "1.8",
+      "1.7",
+      "1.6",
+      "1.5",
+      "1.4",
+      "1.3",
+      "1.2",
+      "1.1",
+      "1.0"
+    ],
+    "nomad": [
+      "2.1",
+      "2.0",
+      "1.11",
+      "1.10",
+      "1.9",
+      "1.8",
+      "1.7",
+      "1.6",
+      "1.5",
+      "1.4",
+      "1.3",
+      "1.2",
+      "1.1",
+      "1.0",
+      "0.12"
+    ],
+    "notepad-plus-plus": [
+      "8.9",
+      "8.8",
+      "8.7",
+      "8.6",
+      "8.5",
+      "8.4",
+      "8.3",
+      "8.2",
+      "8.1",
+      "8.0",
+      "7.9",
+      "7.8",
+      "7.7",
+      "7.6",
+      "7.5",
+      "7.4",
+      "7.3",
+      "7.2",
+      "7.1",
+      "7.0",
+      "6.9",
+      "6.8",
+      "6.7",
+      "6.6",
+      "6.5",
+      "6.4",
+      "6.3",
+      "6.2",
+      "6.1",
+      "6.0",
+      "5.9",
+      "5.8",
+      "5.7",
+      "5.6",
+      "5.5",
+      "5.4",
+      "5.3",
+      "5.2",
+      "5.1",
+      "5.0"
+    ],
+    "opensearch": [
+      "3",
+      "2",
+      "1"
+    ],
+    "openwrt": [
+      "25.12",
+      "24.10",
+      "23.05",
+      "22.03",
+      "21.02",
+      "19.07",
+      "18.06",
+      "17.01"
+    ],
+    "phoenix-framework": [
+      "1.8",
+      "1.7",
+      "1.6",
+      "1.5",
+      "1.4",
+      "1.3",
+      "1.2",
+      "1.1",
+      "1.0"
+    ],
+    "powershell": [
+      "7.7",
+      "7.6",
+      "7.5",
+      "7.4",
+      "7.3",
+      "7.2",
+      "7.1",
+      "7.0",
+      "6.2",
+      "6.1",
+      "6.0"
+    ],
+    "quarkus-framework": [
+      "4.0",
+      "3.40",
+      "3.39",
+      "3.38",
+      "3.37",
+      "3.36",
+      "3.35",
+      "3.34",
+      "3.33",
+      "3.32",
+      "3.31",
+      "3.30",
+      "3.29",
+      "3.28",
+      "3.27",
+      "3.26",
+      "3.25",
+      "3.24",
+      "3.23",
+      "3.22",
+      "3.21",
+      "3.20",
+      "3.19",
+      "3.18",
+      "3.17",
+      "3.16",
+      "3.15",
+      "3.14",
+      "3.13",
+      "3.12",
+      "3.11",
+      "3.10",
+      "3.9",
+      "3.8",
+      "3.7",
+      "3.6",
+      "3.5",
+      "3.4",
+      "3.3",
+      "3.2",
+      "3.1",
+      "3.0",
+      "2.16",
+      "2.15",
+      "2.14",
+      "2.13",
+      "2.12",
+      "2.11",
+      "2.10",
+      "2.9",
+      "2.8",
+      "2.7",
+      "2.6",
+      "2.5",
+      "2.4",
+      "2.3",
+      "2.2",
+      "2.1",
+      "2.0",
+      "1",
+      "0"
+    ],
+    "rails": [
+      "8.1",
+      "8.0",
+      "7.2",
+      "7.1",
+      "7.0",
+      "6.1",
+      "6.0",
+      "5.2",
+      "5.1",
+      "5.0",
+      "4.2"
+    ],
+    "rust": [
+      "1.100",
+      "1.99",
+      "1.98",
+      "1.97",
+      "1.96",
+      "1.95",
+      "1.94",
+      "1.93",
+      "1.92",
+      "1.91",
+      "1.90",
+      "1.89",
+      "1.88",
+      "1.87",
+      "1.86",
+      "1.85",
+      "1.84",
+      "1.83",
+      "1.82",
+      "1.81",
+      "1.80",
+      "1.79",
+      "1.78",
+      "1.77",
+      "1.76",
+      "1.75",
+      "1.74",
+      "1.73",
+      "1.72",
+      "1.71",
+      "1.70",
+      "1.69",
+      "1.68",
+      "1.67",
+      "1.66",
+      "1.65",
+      "1.64",
+      "1.63",
+      "1.62",
+      "1.61",
+      "1.60",
+      "1.59",
+      "1.58",
+      "1.57",
+      "1.56",
+      "1.55",
+      "1.54",
+      "1.53",
+      "1.52",
+      "1.51",
+      "1.50",
+      "1.49",
+      "1.48",
+      "1.47",
+      "1.46",
+      "1.45",
+      "1.44",
+      "1.43",
+      "1.42",
+      "1.41",
+      "1.40",
+      "1.39",
+      "1.38",
+      "1.37",
+      "1.36",
+      "1.35",
+      "1.34",
+      "1.33",
+      "1.32",
+      "1.31",
+      "1.30",
+      "1.29"
+    ],
+    "symfony": [
+      "8.2",
+      "8.1",
+      "8.0",
+      "7.4",
+      "7.3",
+      "7.2",
+      "7.1",
+      "7.0",
+      "6.4",
+      "6.3",
+      "6.2",
+      "6.1",
+      "6.0",
+      "5.4",
+      "5.3",
+      "5.2",
+      "5.1",
+      "5.0",
+      "4.4",
+      "4.3",
+      "4.2",
+      "4.1",
+      "4.0",
+      "3.4",
+      "3.3",
+      "3.2",
+      "3.1",
+      "3.0",
+      "2.8",
+      "2.7",
+      "2.3"
+    ]
+  },
+  "unmatched_records_count": 1321,
+  "unmatched_entries_count": 6310,
+  "unmatched_sample_first_25": [
+    {
+      "record_id": "mcp:aws-mcp",
+      "name": "AWS MCP Servers (awslabs)",
+      "latest_stable": "2026.12.20261209191324",
+      "target_majors": [
+        "0",
+        "2025"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "mcp:fetch",
+      "name": "Fetch MCP Server",
+      "latest_stable": "2026.12.11",
+      "target_majors": [
+        "0",
+        "2025"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "mcp:git",
+      "name": "Git MCP Server",
+      "latest_stable": "2026.12.11",
+      "target_majors": [
+        "0",
+        "2025"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "mcp:sqlite-mcp",
+      "name": "SQLite MCP Server",
+      "latest_stable": "0.6.2",
+      "target_majors": [
+        "0"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "mcp:time",
+      "name": "Time MCP Server",
+      "latest_stable": "2026.12.5",
+      "target_majors": [
+        "0",
+        "2025"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "resource:asyncapi-specification",
+      "name": "AsyncAPI specification",
+      "latest_stable": "3.1.0",
+      "target_majors": [
+        "2"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "resource:create-react-app",
+      "name": "create-react-app",
+      "latest_stable": "5.0.1",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "target_entries": 5
+    },
+    {
+      "record_id": "resource:electron-forge",
+      "name": "Electron Forge",
+      "latest_stable": "8.0.1",
+      "target_majors": [
+        "3",
+        "6",
+        "7"
+      ],
+      "target_entries": 3
+    },
+    {
+      "record_id": "resource:in-toto",
+      "name": "in-toto attestation framework",
+      "latest_stable": "3.1.0",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "target_entries": 3
+    },
+    {
+      "record_id": "resource:opentelemetry-demo",
+      "name": "OpenTelemetry Astronomy Shop Demo",
+      "latest_stable": "3.1.0",
+      "target_majors": [
+        "1",
+        "2"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "tech:actix-web",
+      "name": "Actix Web",
+      "latest_stable": "4.22.0",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "target_entries": 4
+    },
+    {
+      "record_id": "tech:aerospike",
+      "name": "Aerospike",
+      "latest_stable": "8.2.0.1",
+      "target_majors": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "target_entries": 4
+    },
+    {
+      "record_id": "tech:aiohttp",
+      "name": "aiohttp",
+      "latest_stable": "3.14.5",
+      "target_majors": [
+        "0",
+        "1",
+        "2"
+      ],
+      "target_entries": 3
+    },
+    {
+      "record_id": "tech:airbyte",
+      "name": "Airbyte",
+      "latest_stable": "2.0.0",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "tech:allegro",
+      "name": "Allegro",
+      "latest_stable": "5.2.11.3",
+      "target_majors": [
+        "4"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "tech:ansible-lint",
+      "name": "ansible-lint",
+      "latest_stable": "26.11.1",
+      "target_majors": [
+        "4",
+        "5",
+        "6",
+        "24",
+        "25"
+      ],
+      "target_entries": 5
+    },
+    {
+      "record_id": "tech:apache-phoenix",
+      "name": "Apache Phoenix",
+      "latest_stable": "5.3.2",
+      "target_majors": [
+        "4"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "tech:apache-superset",
+      "name": "Apache Superset",
+      "latest_stable": "6.1.0",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "target_entries": 6
+    },
+    {
+      "record_id": "tech:appium",
+      "name": "Appium",
+      "latest_stable": "4.1.0",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "target_entries": 4
+    },
+    {
+      "record_id": "tech:apptainer",
+      "name": "Apptainer",
+      "latest_stable": "1.6.0",
+      "target_majors": [
+        "0"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "tech:appwrite",
+      "name": "Appwrite",
+      "latest_stable": "2.8.0",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "target_entries": 2
+    },
+    {
+      "record_id": "tech:argo-rollouts",
+      "name": "Argo Rollouts",
+      "latest_stable": "1.11.0",
+      "target_majors": [
+        "0"
+      ],
+      "target_entries": 1
+    },
+    {
+      "record_id": "tech:armory3d",
+      "name": "Armory3D",
+      "latest_stable": "26.11",
+      "target_majors": [
+        "18",
+        "19",
+        "20",
+        "21",
+        "23"
+      ],
+      "target_entries": 5
+    },
+    {
+      "record_id": "tech:arrow",
+      "name": "Apache Arrow",
+      "latest_stable": "26.0.1",
+      "target_majors": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "target_entries": 26
+    },
+    {
+      "record_id": "tech:asciidoctor",
+      "name": "Asciidoctor",
+      "latest_stable": "2.0.26",
+      "target_majors": [
+        "0",
+        "1"
+      ],
+      "target_entries": 2
+    }
+  ]
+}

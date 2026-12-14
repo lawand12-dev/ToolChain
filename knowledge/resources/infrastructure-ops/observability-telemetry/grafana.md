@@ -47,20 +47,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '9'
-      status: unknown
-      released_at: "2023-09-05"
+      status: eol
+      released_at: '2023-09-05'
+      eol_at: '2024-05-14'
     - major: '10'
-      status: unknown
-      released_at: "2023-08-31"
+      status: eol
+      released_at: '2023-08-31'
+      eol_at: '2025-06-05'
     - major: '11'
-      status: unknown
-      released_at: "2024-05-14"
+      status: eol
+      released_at: '2024-05-14'
+      eol_at: '2026-06-25'
     - major: '12'
-      status: unknown
-      released_at: "2025-05-05"
+      status: maintenance
+      released_at: '2025-05-05'
     - major: '13'
       status: current
-      released_at: "2026-04-17"
+      released_at: '2026-04-17'
 fit:
   use_when:
     - statement: "You need dashboards and alerting over Prometheus metrics, Loki logs, and traces from many sources in one queryable UI."
@@ -110,6 +113,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/grafana/releases/9.5). endoflife.date product ''grafana'' (https://endoflife.date/api/v1/products/grafana), latest cycle ''13.4'', observ…'
+    source_url: https://endoflife.date/api/v1/products/grafana/releases/9.5
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Grafana release number is not pinned in this entry; check grafana/grafana releases before pinning."
 spec:

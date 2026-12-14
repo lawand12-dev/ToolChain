@@ -48,13 +48,14 @@ versions:
   tracked_majors:
     - major: '2'
       status: unknown
-      released_at: "2020-07-02"
+      released_at: '2020-07-02'
     - major: '3'
-      status: unknown
-      released_at: "2021-03-30"
+      status: eol
+      released_at: '2021-03-30'
+      eol_at: '2026-08-14'
     - major: '4'
       status: current
-      released_at: "2026-02-04"
+      released_at: '2026-02-04'
 fit:
   use_when:
     - statement: "You run data/ML/batch pipelines on Kubernetes and want DAG retries, artifacts, cron schedules, and a visual execution UI."
@@ -111,6 +112,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/argo-workflows/releases/3.7). endoflife.date product ''argo-workflows'' (https://endoflife.date/api/v1/products/argo-workflows), latest…'
+    source_url: https://endoflife.date/api/v1/products/argo-workflows/releases/3.7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Argo Workflows release number is not pinned in this entry; check argoproj/argo-workflows releases before pinning."
 spec:

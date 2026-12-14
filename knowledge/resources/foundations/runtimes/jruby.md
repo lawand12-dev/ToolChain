@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "JRuby runs Ruby programs on the JVM, giving direct access to Java libraries and true OS threads for Ruby code."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.1.3.1", lts: null, tracked_majors: [{major: "9", status: "unknown", released_at: "2016-01-30"}, {major: "10", status: "current", released_at: "2025-04-14"}]}
+versions: {"scheme":"semver","latest_stable":"10.1.3.1","lts":null,"tracked_majors":[{"major":"9","status":"supported","released_at":"2016-01-30"},{"major":"10","status":"current","released_at":"2025-04-14"}]}
 fit:
   use_when:
     - statement: "You run Ruby code that must call Java libraries from the same process, or need JVM threading/GC behaviour for Ruby workloads."
@@ -54,6 +54,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/jruby/releases/9.4). endoflife.date product ''jruby'' (https://endoflife.date/api/v1/products/jruby), latest cycle ''10.1'', observed 202…'
+    source_url: https://endoflife.date/api/v1/products/jruby/releases/9.4
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "No SPDX identifier was recorded: JRuby uses a triple EPL-2.0/GPL-2.0/LGPL-2.1 choice at the recipient's option."
   - "The exact latest stable JRuby minor was not recorded; check jruby.org downloads before pinning."

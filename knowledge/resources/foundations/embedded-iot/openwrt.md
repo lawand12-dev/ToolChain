@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Community firmware OS for routers and network appliances, built from source or flashed from prebuilt images."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "25.12.6", lts: null, tracked_majors: [{major: "21", status: "unknown", released_at: "2022-02-28"}, {major: "22", status: "unknown", released_at: "2022-09-06"}, {major: "23", status: "unknown", released_at: "2023-10-19"}, {major: "24", status: "unknown", released_at: "2025-02-06"}, {major: "25", status: "current", released_at: "2026-03-05"}]}
+versions: {"scheme":"semver","latest_stable":"25.12.6","lts":null,"tracked_majors":[{"major":"21","status":"eol","released_at":"2022-02-28","eol_at":"2023-05-31"},{"major":"22","status":"eol","released_at":"2022-09-06","eol_at":"2024-07-31"},{"major":"23","status":"eol","released_at":"2023-10-19","eol_at":"2025-08-31"},{"major":"24","status":"eol","released_at":"2025-02-06","eol_at":"2026-09-30"},{"major":"25","status":"current","released_at":"2026-03-05"}]}
 fit:
   use_when:
     - statement: "You run or build firmware for routers/network devices needing a hackable Linux with opkg packages and UCI config."
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/openwrt/releases/21.02). endoflife.date product ''openwrt'' (https://endoflife.date/api/v1/products/openwrt), latest cycle ''25.12'', obs…'
+    source_url: https://endoflife.date/api/v1/products/openwrt/releases/21.02
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable OpenWrt release was not recorded; check openwrt.org releases before flashing devices."
   - "Hardware support status for a specific router model was not recorded."

@@ -65,11 +65,12 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2020-11-11"
+      status: eol
+      released_at: '2020-11-11'
+      eol_at: '2026-04-13'
     - major: '2'
       status: current
-      released_at: "2026-04-14"
+      released_at: '2026-04-14'
 fit:
   use_when:
     - statement: You need dynamic short-lived database credentials, Transit encryption-as-a-service, PKI certificate issuance, and cloud IAM auth across large multi-cloud estates.
@@ -153,6 +154,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/hashicorp-vault/releases/1.21). endoflife.date product ''hashicorp-vault'' (https://endoflife.date/api/v1/products/hashicorp-vault), la…'
+    source_url: https://endoflife.date/api/v1/products/hashicorp-vault/releases/1.21
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - Exact HCP Vault hourly cluster pricing and Enterprise namespace licensing require current HashiCorp quotes.
 spec:

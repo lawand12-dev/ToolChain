@@ -40,20 +40,24 @@ versions:
   latest_stable: "8.1.4.1"
   tracked_majors:
     - major: '4'
-      status: unknown
-      released_at: "2020-06-16"
+      status: eol
+      released_at: '2020-06-16'
+      eol_at: '2017-04-27'
     - major: '5'
-      status: unknown
-      released_at: "2018-12-04"
+      status: eol
+      released_at: '2018-12-04'
+      eol_at: '2022-06-01'
     - major: '6'
-      status: unknown
-      released_at: "2019-11-05"
+      status: eol
+      released_at: '2019-11-05'
+      eol_at: '2024-10-01'
     - major: '7'
-      status: unknown
-      released_at: "2021-12-16"
+      status: eol
+      released_at: '2021-12-16'
+      eol_at: '2026-08-09'
     - major: '8'
       status: current
-      released_at: "2024-11-07"
+      released_at: '2024-11-07'
 fit:
   use_when:
     - {statement: "You are building a database-backed Ruby web application that benefits from Active Record, migrations, generators, and server-rendered views.", evidence_ids: ["ev-002"]}
@@ -97,6 +101,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/rails/releases/4.2). endoflife.date product ''rails'' (https://endoflife.date/api/v1/products/rails), latest cycle ''8.1'', observed 2026…'
+    source_url: https://endoflife.date/api/v1/products/rails/releases/4.2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns: []
 spec:
   domain: "fullstack_web"

@@ -79,14 +79,16 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2013-09-01"
+      status: eol
+      released_at: '2013-09-01'
+      eol_at: '2014-11-21'
     - major: '2'
-      status: unknown
-      released_at: "2014-02-03"
+      status: eol
+      released_at: '2014-02-03'
+      eol_at: '2017-04-21'
     - major: '3'
       status: current
-      released_at: "2016-10-22"
+      released_at: '2016-10-22'
 fit:
   use_when:
     - statement: Queries traverse variable-length multi-hop relationships (fraud detection, IAM permission graphs, supply chains, GraphRAG knowledge graphs).
@@ -176,6 +178,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/neo4j/releases/1.9). endoflife.date product ''neo4j'' (https://endoflife.date/api/v1/products/neo4j), latest cycle ''2026.11'', observed…'
+    source_url: https://endoflife.date/api/v1/products/neo4j/releases/1.9
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - Exact Enterprise clustering license pricing and AuraDB memory/storage unit rates require vendor quote or current pricing lookup.
 spec:
