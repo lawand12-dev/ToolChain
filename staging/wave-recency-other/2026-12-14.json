@@ -1,0 +1,464 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:caffeine",
+      "observed_at": "2026-12-14",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:com.github.ben-manes.caffeine+AND+a:caffeine&core=gav&rows=200&wt=json",
+      "evidence_note": "maven versions: major 1 last published 2015-09-26; major 3 first published 2021-02-21; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2015-03-24"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2015-11-09"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2021-02-21"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:capybara",
+      "observed_at": "2026-12-14",
+      "source_url": "https://rubygems.org/api/v1/versions/capybara.json",
+      "evidence_note": "rubygems versions: major 0 last published 2011-02-10; major 2 first published 2012-11-14; zero publishes since || rubygems versions: major 1 last published 2012-11-28; major 3 first published 2018-04-05; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2009-11-19"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2011-06-14"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2012-11-14"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2018-04-05"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:devise",
+      "observed_at": "2026-12-14",
+      "source_url": "https://rubygems.org/api/v1/versions/devise.json",
+      "evidence_note": "rubygems versions: major 0 last published 2010-02-05; major 2 first published 2012-01-26; zero publishes since || rubygems versions: major 1 last published 2013-01-28; major 4 first published 2016-04-18; zero publishes since || rubygems versions: major 2 last published 2013-11-13; major 4 first published 2016-04-18; zero publishes since || rubygems versions: major 3 last published 2016-05-15; major 5 first published 2026-01-23; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2009-10-21"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2010-02-09"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2012-01-26"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2013-07-14"
+        },
+        {
+          "major": "4",
+          "status": "unknown",
+          "released_at": "2016-04-18"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2026-01-23"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:diesel",
+      "observed_at": "2026-12-14",
+      "source_url": "https://crates.io/api/v1/crates/diesel/versions",
+      "evidence_note": "crates.io versions: major 0 last published 2017-11-28; major 2 first published 2022-04-22; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2015-11-29"
+        },
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2018-01-02"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2022-08-29"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ecto",
+      "observed_at": "2026-12-14",
+      "source_url": "https://hex.pm/api/packages/ecto",
+      "evidence_note": "hex releases: major 0 last published 2015-08-15; major 3 first published 2018-10-15; zero publishes since || hex releases: major 1 last published 2016-07-14; major 3 first published 2018-10-15; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2014-05-01"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2015-08-25"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2016-06-21"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2018-10-29"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:grape",
+      "observed_at": "2026-12-14",
+      "source_url": "https://rubygems.org/api/v1/versions/grape.json",
+      "evidence_note": "rubygems versions: major 0 last published 2017-04-12; major 2 first published 2023-11-11; zero publishes since || rubygems versions: major 1 last published 2023-08-30; major 3 first published 2025-11-15; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2010-11-13"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2017-07-03"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2023-11-11"
+        },
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2025-11-15"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2026-09-07"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:guava",
+      "observed_at": "2026-12-14",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json",
+      "evidence_note": "maven versions: major 10 last published 2011-10-10; major 14 first published 2012-12-14; zero publishes since || maven versions: major 11 last published 2012-02-22; major 15 first published 2013-08-26; zero publishes since || maven versions: major 12 last published 2012-07-10; major 15 first published 2013-08-26; zero publishes since || maven versions: major 13 last published 2012-08-28; major 16 first published 2013-12-19; zero publishes since || maven versions: major 14 last published 2013-03-14; major 17 first published 2014-04-08; zero publishes since || maven versions: major 15 last published 2013-09-06; major 19 first published 2015-07-23; zero publishes since || maven versions: major 16 last published 2014-02-03; major 19 first published 2015-07-23; zero publishes since || maven versions: major 17 last published 2014-04-22; major 19 first published 2015-07-23; zero publishes since || maven versions: major 18 last published 2014-08-25; major 20 first published 2016-10-06; zero publishes since || maven versions: major 19 last published 2015-12-09; major 21 first published 2016-12-19; zero publishes since || maven versions: major 20 last published 2016-10-28; major 24 first published 2018-02-01; zero publishes since || maven versions: major 21 last published 2017-01-12; major 24 first published 2018-02-01; zero publishes since || maven versions: major 22 last published 2017-05-22; major 26 first published 2018-08-01; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2011-09-28"
+        },
+        {
+          "major": "11",
+          "status": "eol",
+          "released_at": "2011-12-18"
+        },
+        {
+          "major": "12",
+          "status": "eol",
+          "released_at": "2012-04-30"
+        },
+        {
+          "major": "13",
+          "status": "eol",
+          "released_at": "2012-08-02"
+        },
+        {
+          "major": "14",
+          "status": "eol",
+          "released_at": "2013-02-25"
+        },
+        {
+          "major": "15",
+          "status": "eol",
+          "released_at": "2013-09-06"
+        },
+        {
+          "major": "16",
+          "status": "eol",
+          "released_at": "2014-01-17"
+        },
+        {
+          "major": "17",
+          "status": "eol",
+          "released_at": "2014-04-22"
+        },
+        {
+          "major": "18",
+          "status": "eol",
+          "released_at": "2014-08-25"
+        },
+        {
+          "major": "19",
+          "status": "eol",
+          "released_at": "2015-12-09"
+        },
+        {
+          "major": "20",
+          "status": "eol",
+          "released_at": "2016-10-28"
+        },
+        {
+          "major": "21",
+          "status": "eol",
+          "released_at": "2017-01-12"
+        },
+        {
+          "major": "22",
+          "status": "eol",
+          "released_at": "2017-05-22"
+        },
+        {
+          "major": "23",
+          "status": "current",
+          "released_at": "2017-08-04"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:kotest",
+      "observed_at": "2026-12-14",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:io.kotest+AND+a:kotest-runner-junit5&core=gav&rows=200&wt=json",
+      "evidence_note": "maven versions: major 2 last published 2020-08-26; major 5 first published 2021-11-24; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2020-08-26"
+        },
+        {
+          "major": "4",
+          "status": "unknown",
+          "released_at": "2020-03-22"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2021-11-24"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:livewire",
+      "observed_at": "2026-12-14",
+      "source_url": "https://repo.packagist.org/p2/livewire/livewire.json",
+      "evidence_note": "packagist versions: major 0 last published 2020-02-10; major 3 first published 2023-07-20; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2019-04-15"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2020-02-26",
+          "eol_at": "2020-09-08"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2020-09-07",
+          "eol_at": "2023-08-20"
+        },
+        {
+          "major": "3",
+          "status": "supported",
+          "released_at": "2023-08-24"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2026-01-14"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:lucene",
+      "observed_at": "2026-12-14",
+      "source_url": "https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json",
+      "evidence_note": "maven versions: major 1 last published 2006-06-11; major 3 first published 2009-11-25; zero publishes since || maven versions: major 2 last published 2010-12-01; major 4 first published 2012-06-29; zero publishes since || maven versions: major 3 last published 2012-12-24; major 5 first published 2015-02-19; zero publishes since || maven versions: major 4 last published 2015-03-03; major 6 first published 2016-04-07; zero publishes since || maven versions: major 5 last published 2017-10-23; major 8 first published 2019-03-13; zero publishes since || maven versions: major 6 last published 2019-04-01; major 9 first published 2021-12-07; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2006-06-11"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2006-06-11"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2009-11-25"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2012-10-11"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2015-02-19"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2016-04-07"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2017-09-19"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2019-03-13",
+          "eol_at": "2024-10-14"
+        },
+        {
+          "major": "9",
+          "status": "supported",
+          "released_at": "2021-12-07"
+        },
+        {
+          "major": "10",
+          "status": "current",
+          "released_at": "2024-10-14"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:minitest",
+      "observed_at": "2026-12-14",
+      "source_url": "https://rubygems.org/api/v1/versions/minitest.json",
+      "evidence_note": "rubygems versions: major 1 last published 2010-09-23; major 3 first published 2012-05-09; zero publishes since || rubygems versions: major 2 last published 2012-04-11; major 5 first published 2013-05-10; zero publishes since || rubygems versions: major 3 last published 2012-09-21; major 6 first published 2025-12-17; zero publishes since || rubygems versions: major 4 last published 2013-06-22; major 6 first published 2025-12-17; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2009-07-25"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2010-11-11"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2012-05-09"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2012-09-29"
+        },
+        {
+          "major": "5",
+          "status": "unknown",
+          "released_at": "2013-05-10"
+        },
+        {
+          "major": "6",
+          "status": "current",
+          "released_at": "2025-12-17"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:sidekiq",
+      "observed_at": "2026-12-14",
+      "source_url": "https://rubygems.org/api/v1/versions/sidekiq.json",
+      "evidence_note": "rubygems versions: major 0 last published 2012-04-07; major 3 first published 2014-03-28; zero publishes since || rubygems versions: major 1 last published 2012-05-16; major 3 first published 2014-03-28; zero publishes since || rubygems versions: major 2 last published 2014-09-11; major 4 first published 2015-11-16; zero publishes since || rubygems versions: major 3 last published 2016-01-13; major 5 first published 2017-04-25; zero publishes since || rubygems versions: major 4 last published 2017-03-17; major 6 first published 2019-08-30; zero publishes since || rubygems versions: major 5 last published 2022-02-02; major 8 first published 2025-03-05; zero publishes since || rubygems versions: major 6 last published 2023-10-10; major 8 first published 2025-03-05; zero publishes since",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2012-02-05"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2012-04-10"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2012-06-01"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2014-03-28"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2015-11-16"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2017-04-25"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-08-30"
+        },
+        {
+          "major": "7",
+          "status": "unknown",
+          "released_at": "2022-10-27"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2025-03-05"
+        }
+      ]
+    }
+  ]
+}

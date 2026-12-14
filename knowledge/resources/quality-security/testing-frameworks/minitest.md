@@ -47,23 +47,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2009-07-25"
+      status: eol
+      released_at: '2009-07-25'
     - major: '2'
-      status: unknown
-      released_at: "2010-11-11"
+      status: eol
+      released_at: '2010-11-11'
     - major: '3'
-      status: unknown
-      released_at: "2012-05-09"
+      status: eol
+      released_at: '2012-05-09'
     - major: '4'
-      status: unknown
-      released_at: "2012-09-29"
+      status: eol
+      released_at: '2012-09-29'
     - major: '5'
       status: unknown
-      released_at: "2013-05-10"
+      released_at: '2013-05-10'
     - major: '6'
       status: current
-      released_at: "2025-12-17"
+      released_at: '2025-12-17'
 fit:
   use_when:
     - statement: "A Ruby project wants a zero-config standard test library with assertions, spec expectations, mocks, and benchmarks, runnable via ruby -Itest."
@@ -126,6 +126,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://rubygems.org/api/v1/versions/minitest.json). rubygems versions: major 1 last published 2010-09-23; major 3 first published 2012-05-09; zero publishes since || rubyg…'
+    source_url: https://rubygems.org/api/v1/versions/minitest.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Minitest version was not pinned in this entry; check RubyGems/GitHub releases before pinning."
   - "Plugin gem splits (minitest-spec, minitest-mock, minitest-autorun) vary by major; verify the pinned major's gems."

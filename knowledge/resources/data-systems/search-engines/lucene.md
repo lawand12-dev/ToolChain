@@ -45,22 +45,22 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
+      status: eol
       released_at: '2006-06-11'
     - major: '2'
-      status: unknown
+      status: eol
       released_at: '2006-06-11'
     - major: '3'
-      status: unknown
+      status: eol
       released_at: '2009-11-25'
     - major: '4'
-      status: unknown
+      status: eol
       released_at: '2012-10-11'
     - major: '5'
-      status: unknown
+      status: eol
       released_at: '2015-02-19'
     - major: '6'
-      status: unknown
+      status: eol
       released_at: '2016-04-07'
     - major: '7'
       status: eol
@@ -109,6 +109,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/apache-lucene/releases/7). endoflife.date product ''apache-lucene'' (https://endoflife.date/api/v1/products/apache-lucene), latest cycl…'
     source_url: https://endoflife.date/api/v1/products/apache-lucene/releases/7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json). maven versions: major 1 last published 2006-06-11; major 3 fi…'
+    source_url: https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

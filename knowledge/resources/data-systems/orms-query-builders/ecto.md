@@ -44,17 +44,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2014-05-01"
+      status: eol
+      released_at: '2014-05-01'
     - major: '1'
-      status: unknown
-      released_at: "2015-08-25"
+      status: eol
+      released_at: '2015-08-25'
     - major: '2'
       status: unknown
-      released_at: "2016-06-21"
+      released_at: '2016-06-21'
     - major: '3'
       status: current
-      released_at: "2018-10-29"
+      released_at: '2018-10-29'
 fit:
   use_when:
     - {statement: "Elixir services need schemas, changesets, and a Repo pattern with composable type-aware queries.", evidence_ids: ["ev-002"]}
@@ -87,6 +87,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://hex.pm/api/packages/ecto). hex releases: major 0 last published 2015-08-15; major 3 first published 2018-10-15; zero publishes since || hex releases: major 1 last p…'
+    source_url: https://hex.pm/api/packages/ecto
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "ecto_sql and per-database adapter version compatibility were not verified in this record."

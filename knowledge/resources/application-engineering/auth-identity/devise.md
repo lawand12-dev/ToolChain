@@ -45,23 +45,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2009-10-21"
+      status: eol
+      released_at: '2009-10-21'
     - major: '1'
-      status: unknown
-      released_at: "2010-02-09"
+      status: eol
+      released_at: '2010-02-09'
     - major: '2'
-      status: unknown
-      released_at: "2012-01-26"
+      status: eol
+      released_at: '2012-01-26'
     - major: '3'
-      status: unknown
-      released_at: "2013-07-14"
+      status: eol
+      released_at: '2013-07-14'
     - major: '4'
       status: unknown
-      released_at: "2016-04-18"
+      released_at: '2016-04-18'
     - major: '5'
       status: current
-      released_at: "2026-01-23"
+      released_at: '2026-01-23'
 fit:
   use_when:
     - {statement: "You are building a Rails app and need database-backed registration, login, password recovery, confirmation, and remember-me without assembling auth from scratch.", evidence_ids: ["ev-002"]}
@@ -93,6 +93,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://rubygems.org/api/v1/versions/devise.json). rubygems versions: major 0 last published 2010-02-05; major 2 first published 2012-01-26; zero publishes since || rubygem…'
+    source_url: https://rubygems.org/api/v1/versions/devise.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Devise version and current Ruby/Rails support matrix were not verified in this revision; versions.latest_stable is intentionally null."
   - "Per-deployment OmniAuth strategy maintenance and provider behaviour were not verified in this record."

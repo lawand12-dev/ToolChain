@@ -47,14 +47,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '2'
-      status: unknown
-      released_at: "2020-08-26"
+      status: eol
+      released_at: '2020-08-26'
     - major: '4'
       status: unknown
-      released_at: "2020-03-22"
+      released_at: '2020-03-22'
     - major: '5'
       status: current
-      released_at: "2021-11-24"
+      released_at: '2021-11-24'
 fit:
   use_when:
     - statement: "Kotlin/JVM services and libraries wanting spec-style tests plus property-based testing in one framework."
@@ -111,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://search.maven.org/solrsearch/select?q=g:io.kotest+AND+a:kotest-runner-junit5&core=gav&rows=200&wt=json). maven versions: major 2 last published 2020-08-26; major 5 f…'
+    source_url: https://search.maven.org/solrsearch/select?q=g:io.kotest+AND+a:kotest-runner-junit5&core=gav&rows=200&wt=json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Kotest version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "Kotest module layout (runner, property, assertions) varies by major; verify artifacts for the pinned version."

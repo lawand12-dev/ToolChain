@@ -44,32 +44,32 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2012-02-05"
+      status: eol
+      released_at: '2012-02-05'
     - major: '1'
-      status: unknown
-      released_at: "2012-04-10"
+      status: eol
+      released_at: '2012-04-10'
     - major: '2'
-      status: unknown
-      released_at: "2012-06-01"
+      status: eol
+      released_at: '2012-06-01'
     - major: '3'
-      status: unknown
-      released_at: "2014-03-28"
+      status: eol
+      released_at: '2014-03-28'
     - major: '4'
-      status: unknown
-      released_at: "2015-11-16"
+      status: eol
+      released_at: '2015-11-16'
     - major: '5'
-      status: unknown
-      released_at: "2017-04-25"
+      status: eol
+      released_at: '2017-04-25'
     - major: '6'
-      status: unknown
-      released_at: "2019-08-30"
+      status: eol
+      released_at: '2019-08-30'
     - major: '7'
       status: unknown
-      released_at: "2022-10-27"
+      released_at: '2022-10-27'
     - major: '8'
       status: current
-      released_at: "2025-03-05"
+      released_at: '2025-03-05'
 fit:
   use_when:
     - {statement: "Ruby applications need background jobs on Redis with retries, scheduling, uniqueness, and batching middleware.", evidence_ids: ["ev-002"]}
@@ -99,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://rubygems.org/api/v1/versions/sidekiq.json). rubygems versions: major 0 last published 2012-04-07; major 3 first published 2014-03-28; zero publishes since || rubyge…'
+    source_url: https://rubygems.org/api/v1/versions/sidekiq.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Sidekiq Pro and Enterprise feature boundaries and pricing were not verified in this record."

@@ -37,7 +37,7 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
+      status: eol
       released_at: '2019-04-15'
     - major: '1'
       status: eol
@@ -84,6 +84,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/livewire/releases/1). endoflife.date product ''livewire'' (https://endoflife.date/api/v1/products/livewire), latest cycle ''4'', observed…'
     source_url: https://endoflife.date/api/v1/products/livewire/releases/1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://repo.packagist.org/p2/livewire/livewire.json). packagist versions: major 0 last published 2020-02-10; major 3 first published 2023-07-20; zero publishes since'
+    source_url: https://repo.packagist.org/p2/livewire/livewire.json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

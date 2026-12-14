@@ -37,47 +37,47 @@ versions:
   lts: null
   tracked_majors:
     - major: '10'
-      status: unknown
-      released_at: "2011-09-28"
+      status: eol
+      released_at: '2011-09-28'
     - major: '11'
-      status: unknown
-      released_at: "2011-12-18"
+      status: eol
+      released_at: '2011-12-18'
     - major: '12'
-      status: unknown
-      released_at: "2012-04-30"
+      status: eol
+      released_at: '2012-04-30'
     - major: '13'
-      status: unknown
-      released_at: "2012-08-02"
+      status: eol
+      released_at: '2012-08-02'
     - major: '14'
-      status: unknown
-      released_at: "2013-02-25"
+      status: eol
+      released_at: '2013-02-25'
     - major: '15'
-      status: unknown
-      released_at: "2013-09-06"
+      status: eol
+      released_at: '2013-09-06'
     - major: '16'
-      status: unknown
-      released_at: "2014-01-17"
+      status: eol
+      released_at: '2014-01-17'
     - major: '17'
-      status: unknown
-      released_at: "2014-04-22"
+      status: eol
+      released_at: '2014-04-22'
     - major: '18'
-      status: unknown
-      released_at: "2014-08-25"
+      status: eol
+      released_at: '2014-08-25'
     - major: '19'
-      status: unknown
-      released_at: "2015-12-09"
+      status: eol
+      released_at: '2015-12-09'
     - major: '20'
-      status: unknown
-      released_at: "2016-10-28"
+      status: eol
+      released_at: '2016-10-28'
     - major: '21'
-      status: unknown
-      released_at: "2017-01-12"
+      status: eol
+      released_at: '2017-01-12'
     - major: '22'
-      status: unknown
-      released_at: "2017-05-22"
+      status: eol
+      released_at: '2017-05-22'
     - major: '23'
       status: current
-      released_at: "2017-08-04"
+      released_at: '2017-08-04'
 fit:
   use_when:
     - {statement: "You need battle-tested Java collections (immutable, multimap, ranges), caching, or concurrency utilities beyond the JDK.", evidence_ids: ["ev-002"]}
@@ -106,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json). maven versions: major 10 last published 2011-10-10; major 14 first p…'
+    source_url: https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Guava releases on Maven Central."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

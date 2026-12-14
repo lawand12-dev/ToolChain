@@ -45,14 +45,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-11-29"
+      status: eol
+      released_at: '2015-11-29'
     - major: '1'
       status: unknown
-      released_at: "2018-01-02"
+      released_at: '2018-01-02'
     - major: '2'
       status: current
-      released_at: "2022-08-29"
+      released_at: '2022-08-29'
 fit:
   use_when:
     - {statement: "Rust applications need a type-safe query DSL over schema-defined PostgreSQL, MySQL, or SQLite tables.", evidence_ids: ["ev-002"]}
@@ -84,6 +84,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://crates.io/api/v1/crates/diesel/versions). crates.io versions: major 0 last published 2017-11-28; major 2 first published 2022-04-22; zero publishes since'
+    source_url: https://crates.io/api/v1/crates/diesel/versions
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Diesel backend feature parity across PostgreSQL, MySQL, and SQLite was not verified in this record."

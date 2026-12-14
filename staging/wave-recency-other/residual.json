@@ -1,0 +1,172 @@
+[
+  {
+    "record_id": "tech:bandit-server",
+    "reason": "rule-not-met",
+    "detail": "hex bandit: cutoff 2023-12-14; major 0: last=2023-04-11 higher_major=None higher_first=None fails=no higher major first published on/after 2024-04-11 (b)",
+    "registry": "hex",
+    "package_name": "bandit",
+    "source_url": "https://hex.pm/api/packages/bandit",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2020-11-05",
+        "registry_last_published": "2023-04-11",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2024-04-11",
+        "fails": [
+          "no higher major first published on/after 2024-04-11 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:cowboy",
+    "reason": "rule-not-met",
+    "detail": "hex cowboy: cutoff 2023-12-14; major 1: last=2017-02-06 higher_major=None higher_first=None fails=no higher major first published on/after 2018-02-06 (b)",
+    "registry": "hex",
+    "package_name": "cowboy",
+    "source_url": "https://hex.pm/api/packages/cowboy",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2014-08-01",
+        "registry_last_published": "2017-02-06",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2018-02-06",
+        "fails": [
+          "no higher major first published on/after 2018-02-06 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:doctrine",
+    "reason": "rule-not-met",
+    "detail": "packagist doctrine/orm: cutoff 2023-12-14; major 2: last=2026-09-12 higher_major=None higher_first=None fails=last-publish 2026-09-12 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-09-12 (b)",
+    "registry": "packagist",
+    "package_name": "doctrine/orm",
+    "source_url": "https://repo.packagist.org/p2/doctrine/orm.json",
+    "majors": [
+      {
+        "major": "2",
+        "registry_first_published": "2011-11-21",
+        "registry_last_published": "2026-09-12",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-09-12",
+        "fails": [
+          "last-publish 2026-09-12 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-09-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:langchain4j",
+    "reason": "rule-not-met",
+    "detail": "maven dev.langchain4j:langchain4j: cutoff 2023-12-14; major 0: last=2024-11-21 higher_major=None higher_first=None fails=last-publish 2024-11-21 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-11-21 (b); maven numFound=44 docs_seen=44",
+    "registry": "maven",
+    "package_name": "dev.langchain4j:langchain4j",
+    "source_url": "https://search.maven.org/solrsearch/select?q=g:dev.langchain4j+AND+a:langchain4j&core=gav&rows=200&wt=json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2023-06-20",
+        "registry_last_published": "2024-11-21",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-11-21",
+        "fails": [
+          "last-publish 2024-11-21 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-11-21 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:mybatis",
+    "reason": "rule-not-met",
+    "detail": "maven org.mybatis:mybatis: cutoff 2023-12-14; major 2: last=2010-07-27 higher_major=None higher_first=None fails=no higher major first published on/after 2011-07-27 (b); maven numFound=47 docs_seen=47",
+    "registry": "maven",
+    "package_name": "org.mybatis:mybatis",
+    "source_url": "https://search.maven.org/solrsearch/select?q=g:org.mybatis+AND+a:mybatis&core=gav&rows=200&wt=json",
+    "majors": [
+      {
+        "major": "2",
+        "registry_first_published": "2010-07-27",
+        "registry_last_published": "2010-07-27",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2011-07-27",
+        "fails": [
+          "no higher major first published on/after 2011-07-27 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:plug",
+    "reason": "rule-not-met",
+    "detail": "hex plug: cutoff 2023-12-14; major 0: last=2015-07-29 higher_major=None higher_first=None fails=no higher major first published on/after 2016-07-29 (b)",
+    "registry": "hex",
+    "package_name": "plug",
+    "source_url": "https://hex.pm/api/packages/plug",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2014-04-23",
+        "registry_last_published": "2015-07-29",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2016-07-29",
+        "fails": [
+          "no higher major first published on/after 2016-07-29 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:quartz-scheduler",
+    "reason": "rule-not-met",
+    "detail": "maven org.quartz-scheduler:quartz: cutoff 2023-12-14; major 1: last=2012-01-12 higher_major=None higher_first=None fails=no higher major first published on/after 2013-01-12 (b); maven numFound=34 docs_seen=34",
+    "registry": "maven",
+    "package_name": "org.quartz-scheduler:quartz",
+    "source_url": "https://search.maven.org/solrsearch/select?q=g:org.quartz-scheduler+AND+a:quartz&core=gav&rows=200&wt=json",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2010-02-10",
+        "registry_last_published": "2012-01-12",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2013-01-12",
+        "fails": [
+          "no higher major first published on/after 2013-01-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:serde",
+    "reason": "rule-not-met",
+    "detail": "crates serde: cutoff 2023-12-14; major 0: last=2017-04-23 higher_major=None higher_first=None fails=no higher major first published on/after 2018-04-23 (b); crates versions_seen=317 total=317",
+    "registry": "crates",
+    "package_name": "serde",
+    "source_url": "https://crates.io/api/v1/crates/serde/versions",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2014-12-05",
+        "registry_last_published": "2017-04-23",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2018-04-23",
+        "fails": [
+          "no higher major first published on/after 2018-04-23 (b)"
+        ]
+      }
+    ]
+  }
+]

@@ -37,20 +37,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2010-11-13"
+      status: eol
+      released_at: '2010-11-13'
     - major: '1'
-      status: unknown
-      released_at: "2017-07-03"
+      status: eol
+      released_at: '2017-07-03'
     - major: '2'
       status: unknown
-      released_at: "2023-11-11"
+      released_at: '2023-11-11'
     - major: '3'
       status: unknown
-      released_at: "2025-11-15"
+      released_at: '2025-11-15'
     - major: '4'
       status: current
-      released_at: "2026-09-07"
+      released_at: '2026-09-07'
 fit:
   use_when:
     - {statement: "You build a REST-like Ruby API and want a DSL for routing, declared params, validation, versioning, and content negotiation.", evidence_ids: ["ev-002"]}
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://rubygems.org/api/v1/versions/grape.json). rubygems versions: major 0 last published 2017-04-12; major 2 first published 2023-11-11; zero publishes since || rubygems…'
+    source_url: https://rubygems.org/api/v1/versions/grape.json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Grape version for a new application was not pinned in this revision; check the official Grape releases and minimum Ruby."
   - "Exact compatible Rack and host-framework (for example Rails) versions for the adopted Grape line were not pinned in this revision."

@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-12-14",
+  "population_records": 20,
+  "population_unknown_released_entries": 62,
+  "processed_records": 20,
+  "drafted_records": 12,
+  "drafted_entries": 44,
+  "residual_records": 8,
+  "residual_by_reason": {
+    "rule-not-met": 8
+  },
+  "processed_by_ecosystem": {
+    "crates": 2,
+    "hex": 4,
+    "maven": 7,
+    "packagist": 2,
+    "rubygems": 5
+  },
+  "drafted_by_ecosystem": {
+    "crates": 1,
+    "hex": 1,
+    "maven": 4,
+    "packagist": 1,
+    "rubygems": 5
+  },
+  "fetches_used": 20,
+  "fetches_cap": 250,
+  "next_unprocessed_record_id": null,
+  "stop_reason": "population-exhausted"
+}
