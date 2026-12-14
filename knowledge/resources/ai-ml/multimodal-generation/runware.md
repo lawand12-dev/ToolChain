@@ -58,7 +58,19 @@ fit:
   tradeoffs:
     - statement: "One addressing/billing scheme for 400K+ models and preloaded routing traded against per-generation/per-second metering at provider-negotiated closed-model rates."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: resource:mcp-specification
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-005"]
+  - target_id: tech:cursor
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:codex
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -87,6 +99,24 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:runware: license.spdx (source: https://runware.ai/pricing).'
     source_url: https://runware.ai/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship integrates_with resource:mcp-specification for tech:runware: Search-driven official Runware MCP integration docs: ''Connect your AI agent to Runware over the Model Context Protocol.'' (source:…'
+    source_url: https://runware.ai/docs/tools/mcp
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:cursor for tech:runware: Search-driven official Runware MCP integration docs: ''Run any Runware task from inside Claude, Cursor, Codex, and other MCP clients.'' (source:…'
+    source_url: https://runware.ai/docs/tools/mcp
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:codex for tech:runware: Search-driven official Runware MCP integration docs: ''Run any Runware task from inside Claude, Cursor, Codex, and other MCP clients.'' (source: https://runware.ai/docs/tools/mcp).'
+    source_url: https://runware.ai/docs/tools/mcp
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

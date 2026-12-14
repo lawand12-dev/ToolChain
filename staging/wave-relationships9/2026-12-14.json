@@ -1,0 +1,215 @@
+{
+  "observed_at": "2026-12-14",
+  "edges": [
+    {
+      "source_id": "tech:sigma",
+      "record_id": "tech:sigma",
+      "target_id": "tech:react",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://www.sigmajs.org/how-to/technical/framework-integration/",
+      "source_url": "https://www.sigmajs.org/how-to/technical/framework-integration/",
+      "evidence_note": "Search-driven official framework-integration page: 'Sigma.js has no dependency on any UI framework, so it works with React, Vue, Angular, or any other component library.'"
+    },
+    {
+      "source_id": "tech:sigma",
+      "record_id": "tech:sigma",
+      "target_id": "tech:vue",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://www.sigmajs.org/how-to/technical/framework-integration/",
+      "source_url": "https://www.sigmajs.org/how-to/technical/framework-integration/",
+      "evidence_note": "Search-driven official framework-integration page: 'Sigma.js has no dependency on any UI framework, so it works with React, Vue, Angular, or any other component library.'"
+    },
+    {
+      "source_id": "tech:sigma",
+      "record_id": "tech:sigma",
+      "target_id": "tech:angular",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://www.sigmajs.org/how-to/technical/framework-integration/",
+      "source_url": "https://www.sigmajs.org/how-to/technical/framework-integration/",
+      "evidence_note": "Search-driven official framework-integration page: 'Sigma.js has no dependency on any UI framework, so it works with React, Vue, Angular, or any other component library.'"
+    },
+    {
+      "source_id": "resource:webauthn-specification",
+      "record_id": "resource:webauthn-specification",
+      "target_id": "tech:simplewebauthn-server",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://simplewebauthn.dev/docs/",
+      "source_url": "https://simplewebauthn.dev/docs/",
+      "evidence_note": "Search-driven official SimpleWebAuthn docs: 'The SimpleWebAuthn project contains two complimentary libraries to help reduce the amount of work needed to incorporate WebAuthn into a website. The following packages are maintained here: - @simplewebauthn/server - @simplewebauthn/browser'"
+    },
+    {
+      "source_id": "resource:webauthn-specification",
+      "record_id": "resource:webauthn-specification",
+      "target_id": "tech:simplewebauthn-browser",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://simplewebauthn.dev/docs/",
+      "source_url": "https://simplewebauthn.dev/docs/",
+      "evidence_note": "Search-driven official SimpleWebAuthn docs: 'The SimpleWebAuthn project contains two complimentary libraries to help reduce the amount of work needed to incorporate WebAuthn into a website. The following packages are maintained here: - @simplewebauthn/server - @simplewebauthn/browser'"
+    },
+    {
+      "source_id": "tech:backoff",
+      "record_id": "tech:backoff",
+      "target_id": "tech:python",
+      "relation": "requires",
+      "status": "verified",
+      "evidence_url": "https://backoff.readthedocs.io/en/latest/getting-started.html",
+      "source_url": "https://backoff.readthedocs.io/en/latest/getting-started.html",
+      "evidence_note": "Search-driven official backoff docs (Getting Started): 'backoff requires Python 3.10 or newer.'"
+    },
+    {
+      "source_id": "tech:big-js",
+      "record_id": "tech:big-js",
+      "target_id": "tech:bignumber-js",
+      "relation": "alternative_to",
+      "status": "conditional",
+      "evidence_url": "https://github.com/MikeMcl/bignumber.js/",
+      "source_url": "https://github.com/MikeMcl/bignumber.js/",
+      "evidence_note": "Target-side (bignumber.js README): 'If a smaller and simpler library is required see big.js. It's less than half the size but only works with decimal numbers and only has half the methods.'"
+    },
+    {
+      "source_id": "tech:brotli",
+      "record_id": "tech:brotli",
+      "target_id": "tech:nginx",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_url": "https://docs.nginx.com/nginx/admin-guide/dynamic-modules/brotli/",
+      "source_url": "https://docs.nginx.com/nginx/admin-guide/dynamic-modules/brotli/",
+      "evidence_note": "Target-side (NGINX docs): 'The ngx_brotli module enables Brotli compression in F5 NGINX Plus'"
+    },
+    {
+      "source_id": "tech:crypto-js",
+      "record_id": "tech:crypto-js",
+      "target_id": "tech:nodejs",
+      "relation": "alternative_to",
+      "status": "conditional",
+      "evidence_url": "https://github.com/brix/crypto-js",
+      "source_url": "https://github.com/brix/crypto-js",
+      "evidence_note": "Source-side README (Discontinued): 'Active development of CryptoJS has been discontinued.' + 'Nowadays, NodeJS and modern browsers have a native Crypto module.' + 'it is time to go for the native crypto module.'"
+    },
+    {
+      "source_id": "tech:ete3",
+      "record_id": "tech:ete3",
+      "target_id": "tech:python",
+      "relation": "requires",
+      "status": "conditional",
+      "evidence_url": "https://etetoolkit.org/docs/latest/index.html",
+      "source_url": "https://etetoolkit.org/docs/latest/index.html",
+      "evidence_note": "Search-driven official ETE Toolkit 3.0 docs: 'ETE is a Python programming toolkit that assists in the automated manipulation, analysis and visualization of phylogenetic trees.' Page is the ETE 3.0 documentation and cites 'ETE 3: Reconstruction, analysis and visualization of phylogenomic data.'"
+    },
+    {
+      "source_id": "tech:filelock",
+      "record_id": "tech:filelock",
+      "target_id": "tech:virtualenv",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://py-filelock.readthedocs.io/en/stable/tutorials.html",
+      "source_url": "https://py-filelock.readthedocs.io/en/stable/tutorials.html",
+      "evidence_note": "Search-driven official filelock tutorials: 'virtualenv leans on this directly: its util/lock.py wraps FileLock in a counted subclass so nested acquisitions of the same app-data entry are cheap.'"
+    },
+    {
+      "source_id": "tech:lightweight-charts",
+      "record_id": "tech:lightweight-charts",
+      "target_id": "tech:react",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_url": "https://tradingview.github.io/lightweight-charts/tutorials",
+      "source_url": "https://tradingview.github.io/lightweight-charts/tutorials",
+      "evidence_note": "Search-driven official Lightweight Charts tutorials Framework integrations: 'This section contains some tutorials how to use Lightweight Charts\u2122 with some popular frameworks.' followed by list item 'React - Integration guide for React'"
+    },
+    {
+      "source_id": "tech:lightweight-charts",
+      "record_id": "tech:lightweight-charts",
+      "target_id": "tech:vue",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_url": "https://tradingview.github.io/lightweight-charts/tutorials",
+      "source_url": "https://tradingview.github.io/lightweight-charts/tutorials",
+      "evidence_note": "Search-driven official Lightweight Charts tutorials Framework integrations: 'This section contains some tutorials how to use Lightweight Charts\u2122 with some popular frameworks.' followed by list item 'Vue.js - Integration guide for Vue.js'"
+    },
+    {
+      "source_id": "tech:cobe",
+      "record_id": "tech:cobe",
+      "target_id": "tech:react",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://cobe.vercel.app/",
+      "source_url": "https://cobe.vercel.app/",
+      "evidence_note": "Search-driven official COBE site (Usage, after 'import createGlobe from cobe' example): 'Works with any framework: React, Vue, Svelte, or vanilla JS.'"
+    },
+    {
+      "source_id": "tech:cobe",
+      "record_id": "tech:cobe",
+      "target_id": "tech:vue",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://cobe.vercel.app/",
+      "source_url": "https://cobe.vercel.app/",
+      "evidence_note": "Search-driven official COBE site (Usage, after 'import createGlobe from cobe' example): 'Works with any framework: React, Vue, Svelte, or vanilla JS.'"
+    },
+    {
+      "source_id": "tech:cobe",
+      "record_id": "tech:cobe",
+      "target_id": "tech:svelte",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://cobe.vercel.app/",
+      "source_url": "https://cobe.vercel.app/",
+      "evidence_note": "Search-driven official COBE site (Usage, after 'import createGlobe from cobe' example): 'Works with any framework: React, Vue, Svelte, or vanilla JS.'"
+    },
+    {
+      "source_id": "tech:hast-util-to-html",
+      "record_id": "tech:hast-util-to-html",
+      "target_id": "tech:nodejs",
+      "relation": "requires",
+      "status": "conditional",
+      "evidence_url": "https://github.com/syntax-tree/hast-util-to-html/blob/main/readme.md",
+      "source_url": "https://github.com/syntax-tree/hast-util-to-html/blob/main/readme.md",
+      "evidence_note": "Search-driven official README (Install section under 'hast-util-to-html' heading): 'This package is ESM only. In Node.js (version 16+), install with npm:'"
+    },
+    {
+      "source_id": "tech:clone-deep",
+      "record_id": "tech:clone-deep",
+      "target_id": "tech:superstruct",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://github.com/jonschlinkert/clone-deep",
+      "source_url": "https://github.com/jonschlinkert/clone-deep",
+      "evidence_note": "Search-driven official repo About (jonschlinkert/clone-deep): 'Used by superstruct, merge-deep, and many others!' following the clone-deep description 'Recursively (deep) clone JavaScript native types, like Object, Array, RegExp, Date as well as primitives.'"
+    },
+    {
+      "source_id": "tech:runware",
+      "record_id": "tech:runware",
+      "target_id": "resource:mcp-specification",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_url": "https://runware.ai/docs/tools/mcp",
+      "source_url": "https://runware.ai/docs/tools/mcp",
+      "evidence_note": "Search-driven official Runware MCP integration docs: 'Connect your AI agent to Runware over the Model Context Protocol.'"
+    },
+    {
+      "source_id": "tech:runware",
+      "record_id": "tech:runware",
+      "target_id": "tech:cursor",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_url": "https://runware.ai/docs/tools/mcp",
+      "source_url": "https://runware.ai/docs/tools/mcp",
+      "evidence_note": "Search-driven official Runware MCP integration docs: 'Run any Runware task from inside Claude, Cursor, Codex, and other MCP clients.'"
+    },
+    {
+      "source_id": "tech:runware",
+      "record_id": "tech:runware",
+      "target_id": "tech:codex",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_url": "https://runware.ai/docs/tools/mcp",
+      "source_url": "https://runware.ai/docs/tools/mcp",
+      "evidence_note": "Search-driven official Runware MCP integration docs: 'Run any Runware task from inside Claude, Cursor, Codex, and other MCP clients.'"
+    }
+  ]
+}

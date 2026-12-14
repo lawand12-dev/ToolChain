@@ -1,0 +1,198 @@
+[
+  {
+    "record_id": "resource:arc-agi",
+    "reason": "Wave9 search-driven: ARC-AGI leaderboard/GPT/Claude/Gemini queries + scrape of arcprize.org/results returned a scores table under 'Model performance across ARC-AGI benchmarks' (rows such as 'GoogleGemini 4 Neon98.5%'); tabular scores are not a relationship sentence and the specific GPT/Gemini model versions have no catalog records (only API-family records) - rejected."
+  },
+  {
+    "record_id": "resource:javascript-info",
+    "reason": "Wave9 search-driven: JavaScript.info/MDN queries found javascript.info 'Manuals and specifications' recommending that 'MDN (Mozilla) JavaScript Reference is the main manual...' - a manual recommendation on the tutorial site, not an integration/works-with sentence naming JavaScript.info + MDN; no other official pairing fetched."
+  },
+  {
+    "record_id": "tech:citty",
+    "reason": "Wave9 search-driven: citty Nuxt/Nitro/UnJS queries + scrape of unjs.io/packages/citty (install/usage/code only) and Nuxt docs hits naming Nitro, none naming citty + a catalog target in a sentence."
+  },
+  {
+    "record_id": "tech:compressorjs",
+    "reason": "Wave9 search-driven: Compressorjs/React queries returned only third-party React blogs (Medium/CSDN); official site sentence is 'JavaScript image compressor' with no catalog target named."
+  },
+  {
+    "record_id": "tech:culori",
+    "reason": "Wave9 search-driven: culori D3/Color.js queries + scrape of culorijs.org ('Culori is a JavaScript color library that supports the conversion and manipulation of all formats defined in the CSS Colors Level 4 specification...') name no D3/Color.js pairing; prior colophon 'inspired by D3.js' remains inspiration, not works_with."
+  },
+  {
+    "record_id": "tech:currency-js",
+    "reason": "Wave9 search-driven: Currency.js Intl.NumberFormat/accounting.js queries returned MDN Intl pages and accounting.js's own site, neither naming Currency.js; no official both-products sentence fetched."
+  },
+  {
+    "record_id": "tech:debounce",
+    "reason": "Wave9 search-driven: debounce lodash/p-debounce queries found sindresorhus/debounce repo and es-toolkit Lodash-compat page with no sentence pairing sindresorhus debounce to a catalog target; p-debounce has no catalog record."
+  },
+  {
+    "record_id": "tech:decorator",
+    "reason": "Wave9 search-driven: decorator Python/used-by queries found only 'The goal of the decorator module is to make it easy to define signature-preserving function decorators...' (micheles/decorator) - no fetched sentence naming decorator + Python or another catalog target together."
+  },
+  {
+    "record_id": "tech:dedent",
+    "reason": "Wave9 search-driven: dedent TypeScript/ts-dedent/strip-indent queries - ts-dedent and strip-indent's dedent export are namesakes/different packages with no catalog records; npm dedent description 'A string tag that strips indentation from multi-line strings.' names no catalog target."
+  },
+  {
+    "record_id": "tech:deep-equal",
+    "reason": "Wave9 search-driven: deep-equal lodash/fast-deep-equal queries returned Node assert.deepEqual docs, es-toolkit isEqual compat page and third-party npm-compare; no official sentence pairing deep-equal (inspect-js) with a catalog record."
+  },
+  {
+    "record_id": "tech:deepmerge",
+    "reason": "Wave9 search-driven: deepmerge webpack-merge/lodash.merge queries returned the official repo description with no catalog target and third-party forum/npm-compare comparisons only."
+  },
+  {
+    "record_id": "tech:env-paths",
+    "reason": "Wave9 search-driven: env-paths conf/cosmiconfig queries + scrape of sindresorhus/conf README - conf API/FAQ prose never names env-paths (dependency metadata only, excluded); env-paths README names no catalog target in a sentence."
+  },
+  {
+    "record_id": "tech:fast-xml-parser",
+    "reason": "Wave9 search-driven: fast-xml-parser xml2js/AWS queries - official docs sentence 'Validate XML, Parse XML to JS Object, or Build XML from JS Object...' names no catalog target; AWS pairing exists only in a GitHub issue ('Why is the fast-xml-parser dependency pinned in the AWS SDK?'), not official docs prose - rejected."
+  },
+  {
+    "record_id": "tech:figures",
+    "reason": "Wave9 search-driven: figures chalk/Node queries + scrape of npm figures page - fetched sentences ('Terminals such as Windows Console Host (and CMD) only support a limited character set.', API fallback sentences) name no catalog target (Chalk/Windows/terminal absent as products with records)."
+  },
+  {
+    "record_id": "tech:file-saver",
+    "reason": "Wave9 search-driven: FileSaver.js Blob/StreamSaver queries - official README suggests 'the more advanced StreamSaver.js' for large files, but StreamSaver has no catalog record; Blob/browsers have no records."
+  },
+  {
+    "record_id": "tech:get-port",
+    "reason": "Wave9 search-driven: get-port Bull/Parcel/Testcontainers/Node queries + scrape of sindresorhus/get-port README ('Get an available TCP port.' + usage code only) name no catalog target in a sentence."
+  },
+  {
+    "record_id": "tech:googlemaps-js-api-loader",
+    "reason": "Wave9 search-driven: js-api-loader queries + scrape of Google developers 'Load the Maps JavaScript API' and react-wrapper searches found perfect sentences ('The Google Maps JavaScript API can be loaded using ... the NPM js-api-loader package.'; 'This wrapper uses @googlemaps/js-api-loader to load the Google Maps JavaScript API.') but neither Google Maps JavaScript API nor @googlemaps/react-wrapper has a catalog record - no target exists."
+  },
+  {
+    "record_id": "tech:howler",
+    "reason": "Wave9 search-driven: Howler.js Phaser/Web Audio queries - official sentence 'howler.js is an audio library for the modern web. It defaults to Web Audio API and falls back to HTML5 Audio.' names only non-catalog targets; Phaser pairings are third-party blogs."
+  },
+  {
+    "record_id": "tech:interactjs",
+    "reason": "Wave9 search-driven: InteractJS React/Vue/Angular queries + official docs snippet ('interact.js is a JavaScript library for drag and drop, resizing and multi-touch gestures for modern browsers') - framework hits are third-party ports/blogs only, no official both-products sentence."
+  },
+  {
+    "record_id": "tech:io-ts",
+    "reason": "Wave9 search-driven: io-ts fp-ts/TypeScript queries - official docs sentence 'The Either type returned by decode is defined in fp-ts, a library containing implementations of common algebraic types in TypeScript.' fp-ts has no catalog record and the sentence does not pair io-ts with TypeScript as a product relationship."
+  },
+  {
+    "record_id": "tech:is-installed-globally",
+    "reason": "Wave9 search-driven: is-installed-globally npm/Node queries returned only 'Check if your package was installed globally.' and 'Can be useful if your CLI needs different behavior when installed globally and locally.' - no sentence naming the package + npm/Node.js."
+  },
+  {
+    "record_id": "tech:js-cookie",
+    "reason": "Wave9 search-driven: js-cookie React/universal-cookie queries - official tagline names JavaScript only (no JS language record); React/universal-cookie pairings are third-party articles/comparisons only."
+  },
+  {
+    "record_id": "tech:js-joda-core",
+    "reason": "Wave9 search-driven: js-joda Java/React/Moment queries - official 'js-joda is an immutable date and time library for JavaScript.'; prior rejected angles stand (Java port-origin sentence, React/Flux sentence lacking js-joda token) and no new official both-products sentence was fetched."
+  },
+  {
+    "record_id": "tech:json-stringify-safe",
+    "reason": "Wave9 search-driven: json-stringify-safe Node/JSON.stringify queries - official 'Like JSON.stringify, but doesn't throw on circular references.' JSON.stringify has no catalog record and no Node.js both-products sentence was fetched."
+  },
+  {
+    "record_id": "tech:kill-port",
+    "reason": "Wave9 search-driven: kill-port lsof/Node queries - official README sentence 'Kill any process running on a specified port.' names no catalog target; lsof has no catalog record."
+  },
+  {
+    "record_id": "tech:libsodium-wrappers",
+    "reason": "Wave9 search-driven: libsodium-wrappers libsodium/Node/Emscripten queries - official 'libsodium-wrappers is the module your application should load, which will in turn automatically load libsodium as a dependency.' libsodium itself has no catalog record."
+  },
+  {
+    "record_id": "tech:lottie-web",
+    "reason": "Wave9 search-driven: Lottie Web React/Vue/React Native/dotLottie queries - Airbnb docs list sibling platforms ('Lottie for Android, iOS, Web, React Native, and Windows...') with no pairing sentence between lottie-web and lottie-react-native; Adobe After Effects/Bodymovin have no records."
+  },
+  {
+    "record_id": "tech:meow",
+    "reason": "Wave9 search-driven: meow commander/yargs queries returned third-party comparison articles only; official README snippets name no commander/yargs/Node.js sentence pairing meow with a catalog target."
+  },
+  {
+    "record_id": "tech:multiformats",
+    "reason": "Wave9 search-driven: multiformats IPFS/Filecoin queries + official docs ('This library defines common interfaces and low level building blocks for various interrelated multiformat technologies (multicodec, multihash, multibase, and CID).') - IPFS/Filecoin have no catalog records and no other catalog target is named."
+  },
+  {
+    "record_id": "tech:npm-normalize-package-bin",
+    "reason": "Wave9 search-driven: npm-normalize-package-bin npm queries returned only 'Turn any flavor of allowable package.json bin into a normalized object.' - npm-org repo context names no npm/Node.js target in a sentence."
+  },
+  {
+    "record_id": "tech:numeral",
+    "reason": "Wave9 search-driven: Numeral.js moment/accounting/locales queries + official site snippet ('Numbers can be formatted to look like currency, percentages, times, or even plain old numbers...') name no catalog target."
+  },
+  {
+    "record_id": "tech:p-map",
+    "reason": "Wave9 search-driven: p-map Promise.all/Node queries - official 'Map over promises concurrently' and 'This is different from Promise.all()' name Promise.all (no catalog record); no p-map + Node.js sentence in fetched official text (DeepWiki excluded as third-party)."
+  },
+  {
+    "record_id": "tech:p-retry",
+    "reason": "Wave9 search-driven: p-retry got/p-timeout queries + scrape of sindresorhus/p-retry README (fetch usage example, API sentences) name no got or other catalog target in a sentence."
+  },
+  {
+    "record_id": "tech:p-timeout",
+    "reason": "Wave9 search-driven: p-timeout AbortSignal/Node queries + scrape of README - 'You may want to use AbortSignal.timeout() instead.' AbortSignal has no catalog record; no official both-products sentence pairing p-timeout with Node.js was present in fetched highlights."
+  },
+  {
+    "record_id": "tech:prosemirror-model",
+    "reason": "Wave9 search-driven: ProseMirror guide queries + scrape of prosemirror.net/docs/guide - bullets define prosemirror-model ('defines the editor's document model...'), prosemirror-state and prosemirror-view separately; co-listing with no dependency/works-with sentence naming model + view/state."
+  },
+  {
+    "record_id": "tech:rfdc",
+    "reason": "Wave9 search-driven: rfdc lodash/cloneDeep queries + scrape of davidmarkclements/rfdc README benchmarks - benchmark code labels (benchLodashCloneDeep, benchCloneDeep) are identifiers, not a prose both-products sentence."
+  },
+  {
+    "record_id": "tech:run-applescript",
+    "reason": "Wave9 search-driven: run-applescript AppleScript/macOS/Node queries - official 'Run AppleScript and get the result.' AppleScript/macOS have no catalog records; the Node.js wording ('from your Node.js applications') came only from third-party Context7."
+  },
+  {
+    "record_id": "tech:safe-stable-stringify",
+    "reason": "Wave9 search-driven: safe-stable-stringify JSON.stringify/Pino/Fastify queries - official 'Safe, deterministic and fast serialization alternative to JSON.stringify.' JSON.stringify has no catalog record; no Pino/Fastify official sentence fetched."
+  },
+  {
+    "record_id": "tech:serialize-javascript",
+    "reason": "Wave9 search-driven: serialize-javascript webpack/terser/Yahoo queries - official purpose sentence (serialize code embeddable in an HTML document) names no catalog target; webpack/terser hits are dependency-tree issue metadata only."
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "reason": "Wave9 search-driven: SerialPort/ReadlineParser queries + serialport.io snippet ('A transform stream that emits data after a newline delimiter is received.') - SerialPort has no catalog record (only this parser record itself exists)."
+  },
+  {
+    "record_id": "tech:short-unique-id",
+    "reason": "Wave9 search-driven: short-unique-id UUID queries + scrape of shortunique.id ('library for generating random or sequential UUID of any length', 'with a default UUID length of 6') - UUID here is the identifier format, not the tech:uuid package, and no explicit replacement sentence naming the uuid package was fetched."
+  },
+  {
+    "record_id": "tech:slugify",
+    "reason": "Wave9 search-driven: slugify Eleventy/Docusaurus queries + scrape of 11ty.dev/docs/filters/slugify/ - 'Uses the @sindresorhus/slugify npm package to convert a string into a URL slug.' is a different package from this simov/slugify record; no simov pairing with a catalog target fetched."
+  },
+  {
+    "record_id": "tech:smol-toml",
+    "reason": "Wave9 search-driven: smol-toml Node/frameworks queries + scrapes of npm/GitHub ('smol-toml is fully spec-compliant with TOML v1.1.0...') - TOML is a spec with no catalog record (tech:toml is a Python library) and performance-table library names have no records; no Node.js both-products sentence in fetched highlights."
+  },
+  {
+    "record_id": "tech:speakeasy",
+    "reason": "Wave9 search-driven: speakeasy otplib/Google Authenticator queries - official 'Speakeasy is a one-time passcode generator, ideal for use in two-factor authentication, that supports Google Authenticator and other two-factor devices.' Google Authenticator has no catalog record; otplib pairing exists only on third-party compare sites."
+  },
+  {
+    "record_id": "tech:stringify-object",
+    "reason": "Wave9 search-driven: stringify-object util.inspect/pretty-format queries - official 'Stringify an object/array like JSON.stringify just without all the double-quotes' JSON.stringify has no catalog record; Node util.inspect docs name no stringify-object."
+  },
+  {
+    "record_id": "tech:terminal-link",
+    "reason": "Wave9 search-driven: terminal-link iTerm2/WezTerm queries - official 'Create clickable links in the terminal.' with supported terminals only via external gist; WezTerm hyperlink docs name no terminal-link."
+  },
+  {
+    "record_id": "tech:text-table",
+    "reason": "Wave9 search-driven: text-table cli-table/browserify/Node queries - npm/README wording ('generate borderless text table strings suitable for printing to stdout') names no catalog target; hits are third-party tutorials."
+  },
+  {
+    "record_id": "tech:tinycolor2",
+    "reason": "Wave9 search-driven: TinyColor2 chroma.js queries + scrape of bgrins.github.io/TinyColor/ ('TinyColor is a micro framework for inputting colors and outputting colors as different formats.'; Credit list less.js/jQuery xColor) - JavaScript has no record and a credit acknowledgment is not an integration sentence; no chroma.js pairing fetched."
+  },
+  {
+    "record_id": "tech:tree-kill",
+    "reason": "Wave9 search-driven: tree-kill concurrently/nodemon queries - official 'Kill all processes in the process tree, including the root process.' and Windows taskkill sentence name no catalog target; concurrently/nodemon hits are lockfile/code only."
+  }
+]

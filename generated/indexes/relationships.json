@@ -5610,6 +5610,15 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:runware",
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ]
   },
@@ -7627,7 +7636,24 @@
     "incoming": []
   },
   "resource:webauthn-specification": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:simplewebauthn-server",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:simplewebauthn-browser",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:simplewebauthn-browser",
@@ -13091,6 +13117,15 @@
         "conditions": "Angular integrates RxJS Observables throughout HttpClient, forms, and router APIs.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sigma",
+        "target_id": "tech:angular",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -22304,7 +22339,16 @@
     "incoming": []
   },
   "tech:backoff": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:apache-superset",
@@ -24410,7 +24454,16 @@
     "incoming": []
   },
   "tech:big-js": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bignumber-js",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:bignumber-js": {
@@ -24426,6 +24479,15 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:big-js",
+        "target_id": "tech:bignumber-js",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
       {
         "source_id": "tech:decimal-js",
         "target_id": "tech:bignumber-js",
@@ -26395,7 +26457,16 @@
     ]
   },
   "tech:brotli": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nginx",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:aiohttp",
@@ -35002,7 +35073,16 @@
     ]
   },
   "tech:clone-deep": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:superstruct",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "plugin:cline",
@@ -36131,7 +36211,32 @@
     ]
   },
   "tech:cobe": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:svelte",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:cobol": {
@@ -37077,6 +37182,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:runware",
+        "target_id": "tech:codex",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
         ]
       }
     ]
@@ -42681,7 +42795,16 @@
     "incoming": []
   },
   "tech:crypto-js": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:cryptography": {
@@ -44092,6 +44215,15 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:runware",
+        "target_id": "tech:cursor",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -60402,7 +60534,16 @@
     ]
   },
   "tech:ete3": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:ethers": {
@@ -64947,7 +65088,16 @@
     "incoming": []
   },
   "tech:filelock": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:virtualenv",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "mcp:oraios-serena",
@@ -79951,7 +80101,16 @@
     ]
   },
   "tech:hast-util-to-html": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:astro-starlight",
@@ -98810,7 +98969,24 @@
     "incoming": []
   },
   "tech:lightweight-charts": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:lilconfig": {
@@ -116789,6 +116965,15 @@
         ]
       },
       {
+        "source_id": "tech:brotli",
+        "target_id": "tech:nginx",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:civetweb",
         "target_id": "tech:nginx",
         "relation": "alternative_to",
@@ -118403,6 +118588,15 @@
         ]
       },
       {
+        "source_id": "tech:crypto-js",
+        "target_id": "tech:nodejs",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:csv-parse",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -118745,6 +118939,15 @@
         "conditions": "@hapi/hapi is a Node.js web framework.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hast-util-to-html",
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -152226,6 +152429,15 @@
         ]
       },
       {
+        "source_id": "tech:backoff",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:bandit",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -152513,6 +152725,15 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:ete3",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -159889,6 +160110,15 @@
         ]
       },
       {
+        "source_id": "tech:cobe",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:cropperjs",
         "target_id": "tech:react",
         "relation": "works_with",
@@ -160246,6 +160476,15 @@
         "conditions": "Lexical provides @lexical/react composer/plugins used to build React rich-text editors.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:lightweight-charts",
+        "target_id": "tech:react",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -160833,6 +161072,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:sigma",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -169071,7 +169319,32 @@
     ]
   },
   "tech:runware": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:cursor",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:codex",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:runway": {
@@ -176685,7 +176958,32 @@
     "incoming": []
   },
   "tech:sigma": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:angular",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:signalr": {
@@ -176970,6 +177268,15 @@
     ],
     "incoming": [
       {
+        "source_id": "resource:webauthn-specification",
+        "target_id": "tech:simplewebauthn-browser",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:simplewebauthn-server",
         "target_id": "tech:simplewebauthn-browser",
         "relation": "works_with",
@@ -177000,6 +177307,15 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "resource:webauthn-specification",
+        "target_id": "tech:simplewebauthn-server",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
       {
         "source_id": "tech:simplewebauthn-browser",
         "target_id": "tech:simplewebauthn-server",
@@ -185499,6 +185815,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:clone-deep",
+        "target_id": "tech:superstruct",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:coral-xyz-anchor",
         "target_id": "tech:superstruct",
         "relation": "requires",
@@ -185915,6 +186240,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:cobe",
+        "target_id": "tech:svelte",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -205599,6 +205933,15 @@
         ]
       },
       {
+        "source_id": "tech:filelock",
+        "target_id": "tech:virtualenv",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:networkx",
         "target_id": "tech:virtualenv",
         "relation": "requires",
@@ -208184,6 +208527,15 @@
         ]
       },
       {
+        "source_id": "tech:cobe",
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:cropperjs",
         "target_id": "tech:vue",
         "relation": "works_with",
@@ -208256,6 +208608,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:lightweight-charts",
+        "target_id": "tech:vue",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -208384,6 +208745,15 @@
         "target_id": "tech:vue",
         "relation": "requires",
         "status": "unknown",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:sigma",
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "verified",
         "evidence_ids": [
           "ev-007"
         ]

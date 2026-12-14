@@ -54,7 +54,15 @@ fit:
     - {statement: "Your platform cannot rely on browser WebAuthn APIs or platform authenticators for the target users.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Phishing-resistant passwordless authentication standardised across browsers, traded against authenticator and attestation variance.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: tech:simplewebauthn-server
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-006"]
+  - target_id: tech:simplewebauthn-browser
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "static_reference"
   permissions_required: ["browser_credential_api"]
@@ -80,6 +88,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:simplewebauthn-server for resource:webauthn-specification: Search-driven official SimpleWebAuthn docs: ''The SimpleWebAuthn project contains two complimentary libraries to help reduce the amount of work…'
+    source_url: https://simplewebauthn.dev/docs/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:simplewebauthn-browser for resource:webauthn-specification: Search-driven official SimpleWebAuthn docs: ''The SimpleWebAuthn project contains two complimentary libraries to help reduce the amount of work…'
+    source_url: https://simplewebauthn.dev/docs/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow W3C document terms for reproduction."
   - "Level 2 versus Level 3 feature availability varies by browser release; check the TR status page for the revision you target."
