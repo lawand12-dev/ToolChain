@@ -42,6 +42,10 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: tech:ipython
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists traitlets version 5.16.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/traitlets/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.16.1", "observed_at": "2026-12-12"}
@@ -67,6 +71,12 @@ evidence:
     observed_at: '2026-12-14'
   - id: ev-007
     claim: 'Staging draft evidence: relationship works_with tech:python for tech:traitlets: README: ''Traitlets is a pure Python library enabling:'' (source: https://raw.githubusercontent.com/ipython/traitlets/HEAD/README.md).'
+    source_url: https://raw.githubusercontent.com/ipython/traitlets/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:ipython for tech:traitlets: README: ''Traitlets powers the configuration system of IPython and Jupyter and the declarative API of IPython interactive widgets.'' (source:…'
     source_url: https://raw.githubusercontent.com/ipython/traitlets/HEAD/README.md
     source_tier: tier2_registry_advisory
     version_scope: null

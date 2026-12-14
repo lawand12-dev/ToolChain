@@ -42,6 +42,10 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: tech:python
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists uvloop version 0.24.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/uvloop/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.24.0", "observed_at": "2026-12-12"}
@@ -62,6 +66,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: relationship works_with tech:python for tech:uvloop: Docs: ''uvloop and asyncio, combined with the power of async/await in Python 3.5, makes it easier than ever to write high-performance networking code in Python.'' (source:…'
     source_url: https://uvloop.readthedocs.io/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:python for tech:uvloop: README Installation: ''uvloop requires Python 3.9 or greater and is available on PyPI.'' (source: https://raw.githubusercontent.com/MagicStack/uvloop/HEAD/README.rst).'
+    source_url: https://raw.githubusercontent.com/MagicStack/uvloop/HEAD/README.rst
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

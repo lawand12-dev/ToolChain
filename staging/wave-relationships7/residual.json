@@ -1,0 +1,42 @@
+[
+  {
+    "record_id": "tech:speakeasy",
+    "reason": "README: 'Speakeasy is a one-time passcode generator, ideal for use in two-factor authentication, that supports Google Authenticator and other two-factor devices.' - Google Authenticator has no record in generated/catalog.json; no sentence naming Speakeasy + Node.js in full README (Node.js NOT-FOUND), npm install code only"
+  },
+  {
+    "record_id": "tech:stringify-object",
+    "reason": "README tagline 'Stringify an object/array like JSON.stringify just without all the double-quotes' names JSON.stringify only; no plain JSON/JavaScript language record in catalog; npm install and JS usage code only, no sentence naming stringify-object + Node.js"
+  },
+  {
+    "record_id": "tech:termcolor",
+    "reason": "no prose sentence naming termcolor + Python; README has only heading '# termcolor', badge alt 'Supported Python versions', 'python3 -m pip install --upgrade termcolor' install code and a python example code block"
+  },
+  {
+    "record_id": "tech:terminal-link",
+    "reason": "README heading '# terminal-link' + 'Create clickable links in the terminal' + npm install/JS usage code only; Related list bullets (terminal-link-cli, ink-link, chalk) are list items, not relationship sentences naming terminal-link; Ink has no catalog record"
+  },
+  {
+    "record_id": "tech:text-table",
+    "reason": "GitHub MCP get_file_contents failed: 'Error: failed to resolve git reference: failed to get repository info: GET https://api.github.com/repos/substack/text-table: 404 Not Found []'; README fetched via Context web-scrape of unpkg readme.markdown: '# text-table generate borderless text table strings suitable for printing to stdout' + JS require code only, no sentence naming text-table + a catalog target"
+  },
+  {
+    "record_id": "tech:tinycolor2",
+    "reason": "README: 'TinyColor is a small, fast library for color manipulation and conversion in JavaScript.' - no plain JavaScript language record in catalog; '## Including in node' heading + npm install code only (mirror wave-relationships5 js-cookie residual)"
+  },
+  {
+    "record_id": "tech:tree-kill",
+    "reason": "README heading 'Tree Kill' + 'Kill all processes in the process tree, including the root process.' + JS require code + 'npm install tree-kill' install code only; Linux/Darwin/Windows sentences name OS commands (ps/pgrep/taskkill), not catalog records; no sentence naming tree-kill + Node.js"
+  },
+  {
+    "record_id": "tech:validator",
+    "reason": "README heading '# validator.js' + 'A library of string validators and sanitizers.'; Server-side/Client-side usage headings with npm/yarn/pnpm install code only, no prose sentence naming validator.js + Node.js or another catalog target"
+  },
+  {
+    "record_id": "tech:xlrd",
+    "reason": "rejected near-miss: README and official docs (Context web-scrape) sentence 'xlrd is a library for reading data and formatting information from Excel files in the historical `.xls` format.' names Excel, which has no catalog record (tech:exceljs is the distinct ExcelJS library); no sentence naming xlrd + Python (Python only in pip/code snippets)"
+  },
+  {
+    "record_id": "tech:xlsx",
+    "reason": "SheetJS CE: README 'The SheetJS Community Edition offers battle-tested open-source solutions for extracting useful data from almost any complex spreadsheet' and docs.sheetjs.com (Context web-scrape) 'SheetJS presents a unified interface to every Excel file format as well as Lotus 1-2-3, Numbers, and Quattro Pro.' + 'Unlock the power of JavaScript to wrangle data' - Excel and JavaScript have no catalog records (tech:exceljs is ExcelJS, a different library); 'Scripts and NodeJS modules are available at <https://cdn.sheetjs.com>.' bullet does not name SheetJS in the sentence"
+  }
+]

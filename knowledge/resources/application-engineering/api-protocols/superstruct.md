@@ -42,6 +42,10 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: tech:typescript
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists superstruct version 2.0.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/superstruct", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.2", "observed_at": "2026-12-12"}
@@ -68,6 +72,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship works_with tech:typescript for tech:superstruct: Docs: ''And if you use TypeScript, Superstruct automatically ensures that your data has proper typings whenever you validate it:'' (source: https://docs.superstructjs.org/).'
     source_url: https://docs.superstructjs.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:typescript for tech:superstruct: Official docs (Context web-scrape): ''Superstruct is built with TypeScript, and is designed to integrate seamlessly with its guards and assertions.'' (source:…'
+    source_url: https://docs.superstructjs.org/guides/06-using-typescript
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

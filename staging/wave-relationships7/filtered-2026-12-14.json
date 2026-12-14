@@ -1,0 +1,82 @@
+{
+  "observed_at": "2026-12-14",
+  "edges": [
+    {
+      "source_id": "tech:stripe-stripe-js",
+      "record_id": "tech:stripe-stripe-js",
+      "target_id": "tech:nodejs",
+      "relation": "requires",
+      "status": "conditional",
+      "evidence_url": "https://raw.githubusercontent.com/stripe/stripe-js/HEAD/README.md",
+      "source_url": "https://raw.githubusercontent.com/stripe/stripe-js/HEAD/README.md",
+      "evidence_note": "README heading '# Stripe.js as a CommonJS module or ES module' + Minimum requirements bullet: 'Node.js: v12.16'",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "source_id": "tech:superstruct",
+      "record_id": "tech:superstruct",
+      "target_id": "tech:typescript",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_url": "https://docs.superstructjs.org/guides/06-using-typescript",
+      "source_url": "https://docs.superstructjs.org/guides/06-using-typescript",
+      "evidence_note": "Official docs (Context web-scrape): 'Superstruct is built with TypeScript, and is designed to integrate seamlessly with its guards and assertions.'",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "source_id": "tech:traitlets",
+      "record_id": "tech:traitlets",
+      "target_id": "tech:ipython",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://raw.githubusercontent.com/ipython/traitlets/HEAD/README.md",
+      "source_url": "https://raw.githubusercontent.com/ipython/traitlets/HEAD/README.md",
+      "evidence_note": "README: 'Traitlets powers the configuration system of IPython and Jupyter and the declarative API of IPython interactive widgets.'",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "source_id": "tech:ulid",
+      "record_id": "tech:ulid",
+      "target_id": "tech:react-native",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://raw.githubusercontent.com/ulid/javascript/HEAD/README.md",
+      "source_url": "https://raw.githubusercontent.com/ulid/javascript/HEAD/README.md",
+      "evidence_note": "README Compatibility: 'ULID supports the following environments:' + table '| Version   | NodeJS    | Browsers      | React-Native  | Web Workers   | Edge Functions    |' '| v3        | v18+      | Yes           | Yes           | Yes           | ?                 |'",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "source_id": "tech:uvloop",
+      "record_id": "tech:uvloop",
+      "target_id": "tech:python",
+      "relation": "requires",
+      "status": "verified",
+      "evidence_url": "https://raw.githubusercontent.com/MagicStack/uvloop/HEAD/README.rst",
+      "source_url": "https://raw.githubusercontent.com/MagicStack/uvloop/HEAD/README.rst",
+      "evidence_note": "README Installation: 'uvloop requires Python 3.9 or greater and is available on PyPI.'",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "source_id": "tech:vega",
+      "record_id": "tech:vega",
+      "target_id": "tech:vega-lite",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_url": "https://vega.github.io/vega-lite/",
+      "source_url": "https://vega.github.io/vega-lite/",
+      "evidence_note": "Official Vega-Lite site (Context web-scrape highlights): 'Compared to Vega, Vega-Lite provides a more concise and convenient form to author common visualizations. As Vega-Lite can compile its specifications to Vega specifications, users may use Vega-Lite as the *primary* visualization tool and, if needed, transition to use the lower-level Vega for advanced use cases.'",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "source_id": "tech:web-vitals",
+      "record_id": "tech:web-vitals",
+      "target_id": "tech:bigquery",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_url": "https://raw.githubusercontent.com/GoogleChrome/web-vitals/HEAD/README.md",
+      "source_url": "https://raw.githubusercontent.com/GoogleChrome/web-vitals/HEAD/README.md",
+      "evidence_note": "README '## Integrations' bullet: '- [**Web Vitals Connector**](https://goo.gle/web-vitals-connector): Data Studio connector to create dashboards from [Web Vitals data captured in BigQuery](https://web.dev/articles/vitals-ga4).' (connector-mediated, hence conditional)",
+      "observed_at": "2026-12-14"
+    }
+  ]
+}

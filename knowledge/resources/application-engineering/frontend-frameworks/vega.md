@@ -42,6 +42,10 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: tech:vega-lite
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists vega version 6.4.2 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/vega", "source_tier": "tier2_registry_advisory", "version_scope": "6.4.2", "observed_at": "2026-12-12"}
@@ -68,6 +72,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: relationship works_with tech:d3 for tech:vega: Official docs: ''Vega is one such tool, and Vega uses D3 heavily within its implementation.'' + ''Vega provides a higher-level visualization specification language on top of D3.'' (source:…'
     source_url: https://vega.github.io/vega/about/vega-and-d3/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:vega-lite for tech:vega: Official Vega-Lite site (Context web-scrape highlights): ''Compared to Vega, Vega-Lite provides a more concise and convenient form to author common visualizations. As Vega-Lite can…'
+    source_url: https://vega.github.io/vega-lite/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
