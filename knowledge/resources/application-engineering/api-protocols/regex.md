@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.12.10 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2026.12.10", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2010-02-17"}, {major: "2014", status: "unknown", released_at: "2014-01-10"}, {major: "2015", status: "unknown", released_at: "2015-03-18"}, {major: "2016", status: "unknown", released_at: "2016-01-10"}, {major: "2017", status: "unknown", released_at: "2017-01-13"}, {major: "2018", status: "unknown", released_at: "2018-01-10"}, {major: "2019", status: "unknown", released_at: "2019-01-23"}, {major: "2020", status: "unknown", released_at: "2020-01-07"}, {major: "2021", status: "unknown", released_at: "2021-03-17"}, {major: "2022", status: "unknown", released_at: "2022-01-18"}, {major: "2023", status: "unknown", released_at: "2023-03-22"}, {major: "2024", status: "unknown", released_at: "2024-04-16"}, {major: "2025", status: "unknown", released_at: "2025-07-29"}, {major: "2026", status: "current", released_at: "2026-01-14"}]}
+versions: {"scheme":"semver","latest_stable":"2026.12.10","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2010-02-17"},{"major":"2014","status":"eol","released_at":"2014-01-10"},{"major":"2015","status":"eol","released_at":"2015-03-18"},{"major":"2016","status":"eol","released_at":"2016-01-10"},{"major":"2017","status":"eol","released_at":"2017-01-13"},{"major":"2018","status":"eol","released_at":"2018-01-10"},{"major":"2019","status":"eol","released_at":"2019-01-23"},{"major":"2020","status":"eol","released_at":"2020-01-07"},{"major":"2021","status":"eol","released_at":"2021-03-17"},{"major":"2022","status":"eol","released_at":"2022-01-18"},{"major":"2023","status":"unknown","released_at":"2023-03-22"},{"major":"2024","status":"unknown","released_at":"2024-04-16"},{"major":"2025","status":"unknown","released_at":"2025-07-29"},{"major":"2026","status":"current","released_at":"2026-01-14"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Alternative regular expression module, to replace re."
@@ -55,6 +55,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/regex/json). pypi releases: major 0 last published 2013-01-25; major 2015 first published 2015-03-18; zero publishes since || pypi releases: major 201…'
+    source_url: https://pypi.org/pypi/regex/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

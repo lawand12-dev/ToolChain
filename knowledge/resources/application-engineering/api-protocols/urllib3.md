@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.8.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.8.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2009-12-11"}, {major: "1", status: "unknown", released_at: "2011-10-09"}, {major: "2", status: "current", released_at: "2023-04-26"}]}
+versions: {"scheme":"semver","latest_stable":"2.8.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2009-12-11"},{"major":"1","status":"unknown","released_at":"2011-10-09"},{"major":"2","status":"current","released_at":"2023-04-26"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: HTTP library with thread-safe connection pooling, file post, and more."
@@ -78,6 +78,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/urllib3/json). pypi releases: major 0 last published 2009-12-11; major 1 first published 2011-10-09; zero publishes since'
+    source_url: https://pypi.org/pypi/urllib3/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

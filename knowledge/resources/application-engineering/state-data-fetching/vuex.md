@@ -37,20 +37,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-12-06"
+      status: eol
+      released_at: '2015-12-06'
     - major: '1'
-      status: unknown
-      released_at: "2016-09-30"
+      status: eol
+      released_at: '2016-09-30'
     - major: '2'
-      status: unknown
-      released_at: "2016-09-30"
+      status: eol
+      released_at: '2016-09-30'
     - major: '3'
       status: unknown
-      released_at: "2017-10-11"
+      released_at: '2017-10-11'
     - major: '4'
       status: current
-      released_at: "2021-02-02"
+      released_at: '2021-02-02'
 fit:
   use_when:
     - {statement: "You maintain an existing Vue 2 or Vue 3 application whose store uses Vuex modules, mutations, and actions.", evidence_ids: ["ev-002"]}
@@ -80,6 +80,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/vuex). npm time: major 0 last published 2016-06-28; major 3 first published 2017-10-11; zero publishes since || npm time: major 1 last published…'
+    source_url: https://registry.npmjs.org/vuex
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Vuex releases."
   - "The end-of-support horizon for Vuex 3 and 4 maintenance was not pinned in this revision."

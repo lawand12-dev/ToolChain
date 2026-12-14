@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.1.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-03-24"}, {major: "4", status: "unknown", released_at: "2020-10-07"}, {major: "5", status: "unknown", released_at: "2021-05-14"}, {major: "6", status: "unknown", released_at: "2022-05-03"}, {major: "7", status: "unknown", released_at: "2023-06-02"}, {major: "8", status: "unknown", released_at: "2023-11-30"}, {major: "9", status: "unknown", released_at: "2025-05-13"}, {major: "10", status: "current", released_at: "2026-08-14"}]}
+versions: {"scheme":"semver","latest_stable":"10.1.1","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2016-03-24"},{"major":"4","status":"eol","released_at":"2020-10-07"},{"major":"5","status":"eol","released_at":"2021-05-14"},{"major":"6","status":"eol","released_at":"2022-05-03"},{"major":"7","status":"eol","released_at":"2023-06-02"},{"major":"8","status":"unknown","released_at":"2023-11-30"},{"major":"9","status":"unknown","released_at":"2025-05-13"},{"major":"10","status":"current","released_at":"2026-08-14"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The extendable JavaScript mutation testing framework."
@@ -148,6 +148,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/stryker-mutator/stryker-js). README for stryker-mutator/stryker-js describes “The extendable JavaScript mutation testing framework.” (heading: StrykerJS); install…'
     source_url: https://github.com/stryker-mutator/stryker-js
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-015
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40stryker-mutator%2Fcore). npm time: major 4 last published 2021-04-16; major 7 first published 2023-06-02; zero publishes since || npm time: ma…'
+    source_url: https://registry.npmjs.org/%40stryker-mutator%2Fcore
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

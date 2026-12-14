@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 22.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "22.1.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2010-12-20"}, {major: "1", status: "unknown", released_at: "2010-12-20"}, {major: "2", status: "unknown", released_at: "2017-03-15"}, {major: "3", status: "unknown", released_at: "2017-08-03"}, {major: "4", status: "unknown", released_at: "2017-09-26"}, {major: "5", status: "unknown", released_at: "2018-01-11"}, {major: "6", status: "unknown", released_at: "2018-06-11"}, {major: "7", status: "unknown", released_at: "2018-10-14"}, {major: "8", status: "unknown", released_at: "2019-12-22"}, {major: "9", status: "unknown", released_at: "2020-02-19"}, {major: "10", status: "unknown", released_at: "2021-03-22"}, {major: "11", status: "unknown", released_at: "2021-05-24"}, {major: "12", status: "unknown", released_at: "2021-11-03"}, {major: "13", status: "unknown", released_at: "2022-01-28"}, {major: "14", status: "unknown", released_at: "2022-05-07"}, {major: "15", status: "unknown", released_at: "2022-11-28"}, {major: "16", status: "unknown", released_at: "2023-09-13"}, {major: "17", status: "unknown", released_at: "2023-10-20"}, {major: "18", status: "unknown", released_at: "2024-05-15"}, {major: "19", status: "unknown", released_at: "2024-09-13"}, {major: "20", status: "unknown", released_at: "2025-03-24"}, {major: "21", status: "unknown", released_at: "2025-06-13"}, {major: "22", status: "current", released_at: "2026-05-05"}]}
+versions: {"scheme":"semver","latest_stable":"22.1.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2010-12-20"},{"major":"1","status":"eol","released_at":"2010-12-20"},{"major":"2","status":"eol","released_at":"2017-03-15"},{"major":"3","status":"eol","released_at":"2017-08-03"},{"major":"4","status":"eol","released_at":"2017-09-26"},{"major":"5","status":"eol","released_at":"2018-01-11"},{"major":"6","status":"eol","released_at":"2018-06-11"},{"major":"7","status":"eol","released_at":"2018-10-14"},{"major":"8","status":"eol","released_at":"2019-12-22"},{"major":"9","status":"eol","released_at":"2020-02-19"},{"major":"10","status":"eol","released_at":"2021-03-22"},{"major":"11","status":"eol","released_at":"2021-05-24"},{"major":"12","status":"eol","released_at":"2021-11-03"},{"major":"13","status":"eol","released_at":"2022-01-28"},{"major":"14","status":"eol","released_at":"2022-05-07"},{"major":"15","status":"eol","released_at":"2022-11-28"},{"major":"16","status":"eol","released_at":"2023-09-13"},{"major":"17","status":"unknown","released_at":"2023-10-20"},{"major":"18","status":"unknown","released_at":"2024-05-15"},{"major":"19","status":"unknown","released_at":"2024-09-13"},{"major":"20","status":"unknown","released_at":"2025-03-24"},{"major":"21","status":"unknown","released_at":"2025-06-13"},{"major":"22","status":"current","released_at":"2026-05-05"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Standalone test spies, stubs and mocks for JavaScript."
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/sinon). npm time: major 0 last published 2010-12-20; major 2 first published 2015-12-02; zero publishes since || npm time: major 1 last published…'
+    source_url: https://registry.npmjs.org/sinon
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -37,29 +37,29 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-07-12"
+      status: eol
+      released_at: '2016-07-12'
     - major: '1'
-      status: unknown
-      released_at: "2016-10-26"
+      status: eol
+      released_at: '2016-10-26'
     - major: '2'
-      status: unknown
-      released_at: "2017-10-22"
+      status: eol
+      released_at: '2017-10-22'
     - major: '3'
-      status: unknown
-      released_at: "2020-01-08"
+      status: eol
+      released_at: '2020-01-08'
     - major: '4'
-      status: unknown
-      released_at: "2022-04-29"
+      status: eol
+      released_at: '2022-04-29'
     - major: '5'
-      status: unknown
-      released_at: "2023-01-05"
+      status: eol
+      released_at: '2023-01-05'
     - major: '6'
       status: unknown
-      released_at: "2023-12-28"
+      released_at: '2023-12-28'
     - major: '7'
       status: unknown
-      released_at: "2025-12-14"
+      released_at: '2025-12-14'
 fit:
   use_when:
     - {statement: "You build a TypeScript Express API and want decorated controllers to generate OpenAPI specs and validated routes.", evidence_ids: ["ev-002"]}
@@ -89,6 +89,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/tsoa). npm time: major 0 last published 2016-10-14; major 2 first published 2017-10-22; zero publishes since || npm time: major 1 last published…'
+    source_url: https://registry.npmjs.org/tsoa
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Tsoa releases."
   - "No separate official site was verified, so links.official_site and links.documentation are null and the repository is primary."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 13.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "13.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2018-06-06"}, {major: "2", status: "unknown", released_at: "2018-08-25"}, {major: "3", status: "unknown", released_at: "2019-04-28"}, {major: "4", status: "unknown", released_at: "2019-05-04"}, {major: "5", status: "unknown", released_at: "2019-10-12"}, {major: "6", status: "unknown", released_at: "2020-03-15"}, {major: "7", status: "unknown", released_at: "2020-07-27"}, {major: "8", status: "unknown", released_at: "2021-01-21"}, {major: "9", status: "unknown", released_at: "2024-08-03"}, {major: "10", status: "unknown", released_at: "2024-09-26"}, {major: "11", status: "unknown", released_at: "2026-07-10"}, {major: "12", status: "unknown", released_at: "2026-11-03"}, {major: "13", status: "current", released_at: "2026-12-01"}]}
+versions: {"scheme":"semver","latest_stable":"13.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-06-06"},{"major":"2","status":"eol","released_at":"2018-08-25"},{"major":"3","status":"eol","released_at":"2019-04-28"},{"major":"4","status":"eol","released_at":"2019-05-04"},{"major":"5","status":"eol","released_at":"2019-10-12"},{"major":"6","status":"eol","released_at":"2020-03-15"},{"major":"7","status":"eol","released_at":"2020-07-27"},{"major":"8","status":"unknown","released_at":"2021-01-21"},{"major":"9","status":"unknown","released_at":"2024-08-03"},{"major":"10","status":"unknown","released_at":"2024-09-26"},{"major":"11","status":"unknown","released_at":"2026-07-10"},{"major":"12","status":"unknown","released_at":"2026-11-03"},{"major":"13","status":"current","released_at":"2026-12-01"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Wildcard/glob file name matcher."
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/wcmatch/json). pypi releases: major 1 last published 2018-06-18; major 5 first published 2019-10-12; zero publishes since || pypi releases: major 2 la…'
+    source_url: https://pypi.org/pypi/wcmatch/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

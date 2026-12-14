@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 14.6.15 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "14.6.15", lts: null, tracked_majors: [{major: "4", status: "unknown", released_at: "2019-06-06"}, {major: "5", status: "unknown", released_at: "2019-08-27"}, {major: "6", status: "unknown", released_at: "2019-08-27"}, {major: "7", status: "unknown", released_at: "2019-08-28"}, {major: "8", status: "unknown", released_at: "2019-12-19"}, {major: "9", status: "unknown", released_at: "2020-02-17"}, {major: "10", status: "unknown", released_at: "2020-02-17"}, {major: "11", status: "unknown", released_at: "2020-06-02"}, {major: "12", status: "unknown", released_at: "2020-06-15"}, {major: "13", status: "unknown", released_at: "2021-03-16"}, {major: "14", status: "current", released_at: "2022-03-29"}]}
+versions: {"scheme":"semver","latest_stable":"14.6.15","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2019-06-06"},{"major":"5","status":"eol","released_at":"2019-08-27"},{"major":"6","status":"eol","released_at":"2019-08-27"},{"major":"7","status":"eol","released_at":"2019-08-28"},{"major":"8","status":"eol","released_at":"2019-12-19"},{"major":"9","status":"eol","released_at":"2020-02-17"},{"major":"10","status":"eol","released_at":"2020-02-17"},{"major":"11","status":"eol","released_at":"2020-06-02"},{"major":"12","status":"unknown","released_at":"2020-06-15"},{"major":"13","status":"unknown","released_at":"2021-03-16"},{"major":"14","status":"current","released_at":"2022-03-29"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Fire events the same way the user does."
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40testing-library%2Fuser-event). npm time: major 4 last published 2019-07-29; major 13 first published 2021-03-16; zero publishes since || npm t…'
+    source_url: https://registry.npmjs.org/%40testing-library%2Fuser-event
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

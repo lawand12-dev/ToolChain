@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 13.6.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "13.6.0", lts: null, tracked_majors: [{major: "5", status: "unknown", released_at: "2019-09-27"}, {major: "6", status: "unknown", released_at: "2019-09-30"}, {major: "7", status: "unknown", released_at: "2020-04-22"}, {major: "8", status: "unknown", released_at: "2021-07-28"}, {major: "9", status: "unknown", released_at: "2021-09-22"}, {major: "10", status: "unknown", released_at: "2022-12-12"}, {major: "11", status: "unknown", released_at: "2023-03-27"}, {major: "12", status: "unknown", released_at: "2023-11-25"}, {major: "13", status: "current", released_at: "2025-12-22"}]}
+versions: {"scheme":"semver","latest_stable":"13.6.0","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2019-09-27"},{"major":"6","status":"eol","released_at":"2019-09-30"},{"major":"7","status":"eol","released_at":"2020-04-22"},{"major":"8","status":"eol","released_at":"2021-07-28"},{"major":"9","status":"eol","released_at":"2021-09-22"},{"major":"10","status":"unknown","released_at":"2022-12-12"},{"major":"11","status":"unknown","released_at":"2023-03-27"},{"major":"12","status":"unknown","released_at":"2023-11-25"},{"major":"13","status":"current","released_at":"2025-12-22"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Define Mongoose models using TypeScript classes."
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40typegoose%2Ftypegoose). npm time: major 5 last published 2019-09-27; major 8 first published 2021-03-03; zero publishes since || npm time: maj…'
+    source_url: https://registry.npmjs.org/%40typegoose%2Ftypegoose
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

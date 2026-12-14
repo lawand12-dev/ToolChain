@@ -49,29 +49,29 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-08-16"
+      status: eol
+      released_at: '2016-08-16'
     - major: '1'
-      status: unknown
-      released_at: "2016-10-13"
+      status: eol
+      released_at: '2016-10-13'
     - major: '2'
-      status: unknown
-      released_at: "2017-05-25"
+      status: eol
+      released_at: '2017-05-25'
     - major: '3'
-      status: unknown
-      released_at: "2018-01-22"
+      status: eol
+      released_at: '2018-01-22'
     - major: '4'
-      status: unknown
-      released_at: "2018-10-15"
+      status: eol
+      released_at: '2018-10-15'
     - major: '5'
-      status: unknown
-      released_at: "2020-01-13"
+      status: eol
+      released_at: '2020-01-13'
     - major: '6'
       status: current
-      released_at: "2023-06-28"
+      released_at: '2023-06-28'
     - major: '7'
       status: unknown
-      released_at: "2026-05-11"
+      released_at: '2026-05-11'
 fit:
   use_when:
     - {statement: "You are maintaining an existing React codebase built around styled-components and its component-scoped styling model.", evidence_ids: ["ev-002"]}
@@ -100,6 +100,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/styled-components). npm time: major 0 last published 2016-10-13; major 3 first published 2018-01-22; zero publishes since || npm time: major 1 la…'
+    source_url: https://registry.npmjs.org/styled-components
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

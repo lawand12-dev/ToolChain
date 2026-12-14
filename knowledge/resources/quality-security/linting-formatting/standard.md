@@ -37,56 +37,56 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2015-01-27"
+      status: eol
+      released_at: '2015-01-27'
     - major: '2'
-      status: unknown
-      released_at: "2015-01-29"
+      status: eol
+      released_at: '2015-01-29'
     - major: '3'
-      status: unknown
-      released_at: "2015-03-17"
+      status: eol
+      released_at: '2015-03-17'
     - major: '4'
-      status: unknown
-      released_at: "2015-05-30"
+      status: eol
+      released_at: '2015-05-30'
     - major: '5'
-      status: unknown
-      released_at: "2015-08-03"
+      status: eol
+      released_at: '2015-08-03'
     - major: '6'
-      status: unknown
-      released_at: "2016-02-06"
+      status: eol
+      released_at: '2016-02-06'
     - major: '7'
-      status: unknown
-      released_at: "2016-05-02"
+      status: eol
+      released_at: '2016-05-02'
     - major: '8'
-      status: unknown
-      released_at: "2016-08-24"
+      status: eol
+      released_at: '2016-08-24'
     - major: '9'
-      status: unknown
-      released_at: "2017-02-28"
+      status: eol
+      released_at: '2017-02-28'
     - major: '10'
-      status: unknown
-      released_at: "2017-04-05"
+      status: eol
+      released_at: '2017-04-05'
     - major: '11'
-      status: unknown
-      released_at: "2018-02-18"
+      status: eol
+      released_at: '2018-02-18'
     - major: '12'
-      status: unknown
-      released_at: "2018-08-29"
+      status: eol
+      released_at: '2018-08-29'
     - major: '13'
-      status: unknown
-      released_at: "2019-07-10"
+      status: eol
+      released_at: '2019-07-10'
     - major: '14'
-      status: unknown
-      released_at: "2019-08-19"
+      status: eol
+      released_at: '2019-08-19'
     - major: '15'
-      status: unknown
-      released_at: "2020-10-22"
+      status: eol
+      released_at: '2020-10-22'
     - major: '16'
       status: unknown
-      released_at: "2020-10-29"
+      released_at: '2020-10-29'
     - major: '17'
       status: current
-      released_at: "2022-04-20"
+      released_at: '2022-04-20'
 fit:
   use_when:
     - statement: "JavaScript projects wanting ESLint+Prettier-style hygiene with literally no configuration to maintain or argue over."
@@ -156,6 +156,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/standard). npm time: major 1 last published 2015-01-28; major 6 first published 2016-02-06; zero publishes since || npm time: major 2 last publis…'
+    source_url: https://registry.npmjs.org/standard
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable standard version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "TypeScript support relies on optional parsers/settings in the pinned version; verify coverage for your TS files."

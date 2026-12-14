@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 15.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-11-10"}, {major: "1", status: "unknown", released_at: "2020-05-03"}, {major: "2", status: "unknown", released_at: "2020-06-07"}, {major: "3", status: "unknown", released_at: "2020-06-28"}, {major: "4", status: "unknown", released_at: "2020-07-23"}, {major: "5", status: "unknown", released_at: "2020-08-02"}, {major: "6", status: "unknown", released_at: "2020-08-25"}, {major: "7", status: "unknown", released_at: "2020-09-18"}, {major: "8", status: "unknown", released_at: "2020-10-03"}, {major: "9", status: "unknown", released_at: "2020-10-18"}, {major: "10", status: "unknown", released_at: "2021-03-27"}, {major: "11", status: "unknown", released_at: "2022-01-09"}, {major: "12", status: "unknown", released_at: "2022-03-10"}, {major: "13", status: "unknown", released_at: "2022-12-30"}, {major: "14", status: "unknown", released_at: "2025-03-30"}, {major: "15", status: "current", released_at: "2026-04-12"}]}
+versions: {"scheme":"semver","latest_stable":"15.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2019-11-10"},{"major":"1","status":"eol","released_at":"2020-05-03"},{"major":"2","status":"eol","released_at":"2020-06-07"},{"major":"3","status":"eol","released_at":"2020-06-28"},{"major":"4","status":"eol","released_at":"2020-07-23"},{"major":"5","status":"eol","released_at":"2020-08-02"},{"major":"6","status":"eol","released_at":"2020-08-25"},{"major":"7","status":"eol","released_at":"2020-09-18"},{"major":"8","status":"eol","released_at":"2020-10-03"},{"major":"9","status":"eol","released_at":"2020-10-18"},{"major":"10","status":"eol","released_at":"2021-03-27"},{"major":"11","status":"eol","released_at":"2022-01-09"},{"major":"12","status":"eol","released_at":"2022-03-10"},{"major":"13","status":"unknown","released_at":"2022-12-30"},{"major":"14","status":"unknown","released_at":"2025-03-30"},{"major":"15","status":"current","released_at":"2026-04-12"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Rich text, tables, progress bars, syntax highlighting and Markdown rendering for terminals."
@@ -69,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/rich/json). pypi releases: major 0 last published 2020-04-28; major 11 first published 2022-01-09; zero publishes since || pypi releases: major 1 last…'
+    source_url: https://pypi.org/pypi/rich/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

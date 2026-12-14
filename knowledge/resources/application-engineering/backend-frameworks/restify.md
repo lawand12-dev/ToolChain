@@ -37,26 +37,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2015-03-11"
+      status: eol
+      released_at: '2015-03-11'
     - major: '4'
-      status: unknown
-      released_at: "2015-08-18"
+      status: eol
+      released_at: '2015-08-18'
     - major: '8'
-      status: unknown
-      released_at: "2020-07-10"
+      status: eol
+      released_at: '2020-07-10'
     - major: '9'
-      status: unknown
-      released_at: "2022-11-15"
+      status: eol
+      released_at: '2022-11-15'
     - major: '10'
-      status: unknown
-      released_at: "2022-11-29"
+      status: eol
+      released_at: '2022-11-29'
     - major: '11'
-      status: unknown
-      released_at: "2023-01-17"
+      status: eol
+      released_at: '2023-01-17'
     - major: '12'
       status: current
-      released_at: "2026-08-25"
+      released_at: '2026-08-25'
 fit:
   use_when:
     - {statement: "You maintain an existing Restify API and need its routing, serializers, and error handling semantics preserved.", evidence_ids: ["ev-002"]}
@@ -146,6 +146,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/restify). npm time: major 3 last published 2015-05-19; major 5 first published 2016-09-13; zero publishes since || npm time: major 4 last publish…'
+    source_url: https://registry.npmjs.org/restify
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Restify releases."
   - "The long-term maintenance horizon for Restify was not pinned in this revision."

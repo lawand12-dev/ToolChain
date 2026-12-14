@@ -39,80 +39,80 @@ versions:
   latest_stable: "24.1.0"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2020-01-29"
+      status: eol
+      released_at: '2020-01-29'
     - major: '1'
-      status: unknown
-      released_at: "2020-02-24"
+      status: eol
+      released_at: '2020-02-24'
     - major: '2'
-      status: unknown
-      released_at: "2020-05-04"
+      status: eol
+      released_at: '2020-05-04'
     - major: '3'
-      status: unknown
-      released_at: "2020-11-20"
+      status: eol
+      released_at: '2020-11-20'
     - major: '4'
-      status: unknown
-      released_at: "2021-02-18"
+      status: eol
+      released_at: '2021-02-18'
     - major: '5'
-      status: unknown
-      released_at: "2021-05-03"
+      status: eol
+      released_at: '2021-05-03'
     - major: '6'
-      status: unknown
-      released_at: "2021-06-17"
+      status: eol
+      released_at: '2021-06-17'
     - major: '7'
-      status: unknown
-      released_at: "2021-09-08"
+      status: eol
+      released_at: '2021-09-08'
     - major: '8'
-      status: unknown
-      released_at: "2021-10-22"
+      status: eol
+      released_at: '2021-10-22'
     - major: '9'
-      status: unknown
-      released_at: "2022-02-22"
+      status: eol
+      released_at: '2022-02-22'
     - major: '10'
-      status: unknown
-      released_at: "2022-06-25"
+      status: eol
+      released_at: '2022-06-25'
     - major: '11'
-      status: unknown
-      released_at: "2022-07-05"
+      status: eol
+      released_at: '2022-07-05'
     - major: '12'
-      status: unknown
-      released_at: "2022-09-20"
+      status: eol
+      released_at: '2022-09-20'
     - major: '13'
-      status: unknown
-      released_at: "2023-02-07"
+      status: eol
+      released_at: '2023-02-07'
     - major: '14'
-      status: unknown
-      released_at: "2023-05-09"
+      status: eol
+      released_at: '2023-05-09'
     - major: '15'
       status: unknown
-      released_at: "2023-07-21"
+      released_at: '2023-07-21'
     - major: '16'
       status: unknown
-      released_at: "2023-09-25"
+      released_at: '2023-09-25'
     - major: '17'
       status: unknown
-      released_at: "2024-03-18"
+      released_at: '2024-03-18'
     - major: '18'
       status: unknown
-      released_at: "2024-05-28"
+      released_at: '2024-05-28'
     - major: '19'
       status: unknown
-      released_at: "2024-07-16"
+      released_at: '2024-07-16'
     - major: '20'
       status: unknown
-      released_at: "2024-07-25"
+      released_at: '2024-07-25'
     - major: '21'
       status: unknown
-      released_at: "2024-10-31"
+      released_at: '2024-10-31'
     - major: '22'
       status: unknown
-      released_at: "2025-03-21"
+      released_at: '2025-03-21'
     - major: '23'
       status: unknown
-      released_at: "2025-07-23"
+      released_at: '2025-07-23'
     - major: '24'
       status: current
-      released_at: "2025-12-03"
+      released_at: '2025-12-03'
 fit:
   use_when:
     - {statement: "You want managed-from-library session/cookie auth with email-password, social, and third-party IdP recipes, self-hosted via a core service.", evidence_ids: ["ev-002"]}
@@ -216,6 +216,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/supertokens-node). npm time: major 0 last published 2020-02-08; major 4 first published 2021-02-18; zero publishes since || npm time: major 1 las…'
+    source_url: https://registry.npmjs.org/supertokens-node
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns: ["Exact latest core and supertokens-node versions were not verified in this revision; check the SDK docs for your framework pairing."]
 spec:
   package_ecosystem: "npm"

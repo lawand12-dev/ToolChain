@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.0.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2017-08-03"}, {major: "1", status: "unknown", released_at: "2017-11-27"}, {major: "2", status: "unknown", released_at: "2017-12-18"}, {major: "3", status: "unknown", released_at: "2018-01-12"}, {major: "4", status: "unknown", released_at: "2018-11-15"}, {major: "5", status: "unknown", released_at: "2019-05-15"}, {major: "6", status: "unknown", released_at: "2019-05-27"}, {major: "7", status: "current", released_at: "2025-06-07"}]}
+versions: {"scheme":"semver","latest_stable":"7.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-08-03"},{"major":"1","status":"eol","released_at":"2017-11-27"},{"major":"2","status":"eol","released_at":"2017-12-18"},{"major":"3","status":"eol","released_at":"2018-01-12"},{"major":"4","status":"eol","released_at":"2018-11-15"},{"major":"5","status":"eol","released_at":"2019-05-15"},{"major":"6","status":"eol","released_at":"2019-05-27"},{"major":"7","status":"current","released_at":"2025-06-07"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React Final Form subscription-based form state library."
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-final-form). npm time: major 0 last published 2017-11-27; major 5 first published 2019-05-15; zero publishes since || npm time: major 1 las…'
+    source_url: https://registry.npmjs.org/react-final-form
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -37,17 +37,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2011-05-30"
+      status: eol
+      released_at: '2011-05-30'
     - major: '1'
-      status: unknown
-      released_at: "2015-04-07"
+      status: eol
+      released_at: '2015-04-07'
     - major: '2'
       status: unknown
-      released_at: "2015-10-30"
+      released_at: '2015-10-30'
     - major: '3'
       status: current
-      released_at: "2018-06-12"
+      released_at: '2018-06-12'
 fit:
   use_when:
     - {statement: "You need a configurable Node.js logger with levels, formats, and transports writing to console, files, or streams.", evidence_ids: ["ev-002"]}
@@ -86,6 +86,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/winston). npm time: major 0 last published 2015-02-03; major 3 first published 2017-10-02; zero publishes since || npm time: major 1 last publish…'
+    source_url: https://registry.npmjs.org/winston
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Winston releases."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

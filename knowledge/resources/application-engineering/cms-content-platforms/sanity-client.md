@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.18.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "8.18.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-09-21"}, {major: "1", status: "unknown", released_at: "2020-02-12"}, {major: "2", status: "unknown", released_at: "2020-10-07"}, {major: "3", status: "unknown", released_at: "2022-01-27"}, {major: "4", status: "unknown", released_at: "2023-01-02"}, {major: "5", status: "unknown", released_at: "2023-02-02"}, {major: "6", status: "unknown", released_at: "2023-05-03"}, {major: "7", status: "unknown", released_at: "2025-04-30"}, {major: "8", status: "current", released_at: "2026-08-12"}]}
+versions: {"scheme":"semver","latest_stable":"8.18.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-09-21"},{"major":"1","status":"eol","released_at":"2020-02-12"},{"major":"2","status":"eol","released_at":"2020-10-07"},{"major":"3","status":"eol","released_at":"2022-01-27"},{"major":"4","status":"eol","released_at":"2023-01-02"},{"major":"5","status":"eol","released_at":"2023-02-02"},{"major":"6","status":"unknown","released_at":"2023-05-03"},{"major":"7","status":"unknown","released_at":"2025-04-30"},{"major":"8","status":"current","released_at":"2026-08-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Sanity JS client querying content from Sanity projects."
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40sanity%2Fclient). npm time: major 0 last published 2023-04-25; major 7 first published 2025-04-30; zero publishes since || npm time: major 1 l…'
+    source_url: https://registry.npmjs.org/%40sanity%2Fclient
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

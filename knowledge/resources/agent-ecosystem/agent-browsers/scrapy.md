@@ -48,14 +48,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2009-12-12"
+      status: eol
+      released_at: '2009-12-12'
     - major: '1'
       status: unknown
-      released_at: "2015-06-19"
+      released_at: '2015-06-19'
     - major: '2'
       status: current
-      released_at: "2020-03-03"
+      released_at: '2020-03-03'
 fit:
   use_when:
   - statement: Your agents or pipelines need a self-hosted Python crawler that extracts structured data from many pages efficiently.
@@ -110,6 +110,12 @@ evidence:
   source_tier: tier2_registry_advisory
   version_scope: "2.20.0"
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/Scrapy/json). pypi releases: major 0 last published 2015-04-20; major 2 first published 2020-03-03; zero publishes since'
+  source_url: https://pypi.org/pypi/Scrapy/json
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - JavaScript-rendering, proxy, and anti-blocking behaviour depends on extra middleware chosen by the operator.
 spec:

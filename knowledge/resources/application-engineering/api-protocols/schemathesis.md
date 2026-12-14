@@ -37,20 +37,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2019-08-26"
+      status: eol
+      released_at: '2019-08-26'
     - major: '1'
-      status: unknown
-      released_at: "2020-03-31"
+      status: eol
+      released_at: '2020-03-31'
     - major: '2'
-      status: unknown
-      released_at: "2020-07-01"
+      status: eol
+      released_at: '2020-07-01'
     - major: '3'
       status: unknown
-      released_at: "2021-01-14"
+      released_at: '2021-01-14'
     - major: '4'
       status: current
-      released_at: "2025-06-10"
+      released_at: '2025-06-10'
 fit:
   use_when:
     - {statement: "You have an OpenAPI or GraphQL schema and want generated property-based tests that hunt edge cases in a running API.", evidence_ids: ["ev-002"]}
@@ -320,6 +320,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/schemathesis/json). pypi releases: major 0 last published 2020-03-31; major 4 first published 2025-01-15; zero publishes since || pypi releases: major…'
+    source_url: https://pypi.org/pypi/schemathesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable schemathesis patch version was not verified in this revision; check official Schemathesis releases."
   - "Exact supported OpenAPI minor versions and gRPC scope in the current release were not pinned beyond official documentation."

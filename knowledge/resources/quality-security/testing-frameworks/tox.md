@@ -37,20 +37,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2010-07-12"
+      status: eol
+      released_at: '2010-07-12'
     - major: '1'
-      status: unknown
-      released_at: "2011-05-28"
+      status: eol
+      released_at: '2011-05-28'
     - major: '2'
-      status: unknown
-      released_at: "2015-05-12"
+      status: eol
+      released_at: '2015-05-12'
     - major: '3'
       status: unknown
-      released_at: "2018-04-02"
+      released_at: '2018-04-02'
     - major: '4'
       status: current
-      released_at: "2022-12-07"
+      released_at: '2022-12-07'
 fit:
   use_when:
     - statement: "Python projects needing reproducible test/lint/build matrices across several Python versions and environments, defined once in tox.ini or pyproject.toml and run identically in CI."
@@ -180,6 +180,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/tox/json). pypi releases: major 0 last published 2018-10-07; major 4 first published 2021-01-08; zero publishes since || pypi releases: major 1 last p…'
+    source_url: https://pypi.org/pypi/tox/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable tox version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Configuration keys and plugin APIs evolve between tox majors; verify testenv options for the pinned version."

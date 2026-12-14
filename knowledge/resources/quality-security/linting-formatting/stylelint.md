@@ -48,62 +48,62 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2014-12-11"
+      status: eol
+      released_at: '2014-12-11'
     - major: '1'
-      status: unknown
-      released_at: "2015-09-05"
+      status: eol
+      released_at: '2015-09-05'
     - major: '2'
-      status: unknown
-      released_at: "2015-10-16"
+      status: eol
+      released_at: '2015-10-16'
     - major: '3'
-      status: unknown
-      released_at: "2015-12-11"
+      status: eol
+      released_at: '2015-12-11'
     - major: '4'
-      status: unknown
-      released_at: "2016-01-20"
+      status: eol
+      released_at: '2016-01-20'
     - major: '5'
-      status: unknown
-      released_at: "2016-03-11"
+      status: eol
+      released_at: '2016-03-11'
     - major: '6'
-      status: unknown
-      released_at: "2016-04-19"
+      status: eol
+      released_at: '2016-04-19'
     - major: '7'
-      status: unknown
-      released_at: "2016-07-13"
+      status: eol
+      released_at: '2016-07-13'
     - major: '8'
-      status: unknown
-      released_at: "2017-07-16"
+      status: eol
+      released_at: '2017-07-16'
     - major: '9'
-      status: unknown
-      released_at: "2018-02-18"
+      status: eol
+      released_at: '2018-02-18'
     - major: '10'
-      status: unknown
-      released_at: "2019-04-13"
+      status: eol
+      released_at: '2019-04-13'
     - major: '11'
-      status: unknown
-      released_at: "2019-09-15"
+      status: eol
+      released_at: '2019-09-15'
     - major: '12'
-      status: unknown
-      released_at: "2019-11-16"
+      status: eol
+      released_at: '2019-11-16'
     - major: '13'
-      status: unknown
-      released_at: "2020-01-12"
+      status: eol
+      released_at: '2020-01-12'
     - major: '14'
-      status: unknown
-      released_at: "2021-10-21"
+      status: eol
+      released_at: '2021-10-21'
     - major: '15'
-      status: unknown
-      released_at: "2023-02-09"
+      status: eol
+      released_at: '2023-02-09'
     - major: '16'
       status: unknown
-      released_at: "2023-12-08"
+      released_at: '2023-12-08'
     - major: '17'
       status: unknown
-      released_at: "2026-01-15"
+      released_at: '2026-01-15'
     - major: '18'
       status: current
-      released_at: "2026-11-03"
+      released_at: '2026-11-03'
 fit:
   use_when:
     - statement: "A frontend codebase with CSS/SCSS wants enforced conventions (naming, ordering, no-duplicate rules) and error detection in CI."
@@ -216,6 +216,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/stylelint). npm time: major 0 last published 2015-09-02; major 8 first published 2017-07-16; zero publishes since || npm time: major 1 last publi…'
+    source_url: https://registry.npmjs.org/stylelint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable stylelint version was not pinned in this entry; check releases and config compatibility before upgrading."
   - "Shareable config compatibility (for example stylelint-config-standard majors) must match your stylelint major."

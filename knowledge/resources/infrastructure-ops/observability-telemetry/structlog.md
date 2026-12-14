@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.1.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-09-12"}, {major: "15", status: "unknown", released_at: "2015-01-23"}, {major: "16", status: "unknown", released_at: "2016-01-28"}, {major: "17", status: "unknown", released_at: "2017-04-24"}, {major: "18", status: "unknown", released_at: "2018-01-27"}, {major: "19", status: "unknown", released_at: "2019-02-02"}, {major: "20", status: "unknown", released_at: "2020-01-28"}, {major: "21", status: "unknown", released_at: "2021-02-18"}, {major: "22", status: "unknown", released_at: "2022-07-20"}, {major: "23", status: "unknown", released_at: "2023-04-06"}, {major: "24", status: "unknown", released_at: "2024-01-08"}, {major: "25", status: "unknown", released_at: "2025-01-16"}, {major: "26", status: "current", released_at: "2026-06-06"}]}
+versions: {"scheme":"semver","latest_stable":"26.1.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-09-12"},{"major":"15","status":"eol","released_at":"2015-01-23"},{"major":"16","status":"eol","released_at":"2016-01-28"},{"major":"17","status":"eol","released_at":"2017-04-24"},{"major":"18","status":"eol","released_at":"2018-01-27"},{"major":"19","status":"eol","released_at":"2019-02-02"},{"major":"20","status":"eol","released_at":"2020-01-28"},{"major":"21","status":"eol","released_at":"2021-02-18"},{"major":"22","status":"eol","released_at":"2022-07-20"},{"major":"23","status":"unknown","released_at":"2023-04-06"},{"major":"24","status":"unknown","released_at":"2024-01-08"},{"major":"25","status":"unknown","released_at":"2025-01-16"},{"major":"26","status":"current","released_at":"2026-06-06"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Structured logging for Python with processors, contextvars and lazy proxies."
@@ -55,6 +55,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/structlog/json). pypi releases: major 0 last published 2014-07-26; major 16 first published 2016-01-28; zero publishes since || pypi releases: major 1…'
+    source_url: https://pypi.org/pypi/structlog/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

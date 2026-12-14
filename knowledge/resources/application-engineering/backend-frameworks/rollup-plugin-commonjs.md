@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 29.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "29.1.1", lts: null, tracked_majors: [{major: "11", status: "unknown", released_at: "2019-12-21"}, {major: "12", status: "unknown", released_at: "2020-05-20"}, {major: "13", status: "unknown", released_at: "2020-06-05"}, {major: "14", status: "unknown", released_at: "2020-07-13"}, {major: "15", status: "unknown", released_at: "2020-08-13"}, {major: "16", status: "unknown", released_at: "2020-10-27"}, {major: "17", status: "unknown", released_at: "2020-11-30"}, {major: "18", status: "unknown", released_at: "2021-03-26"}, {major: "19", status: "unknown", released_at: "2021-05-07"}, {major: "20", status: "unknown", released_at: "2021-07-30"}, {major: "21", status: "unknown", released_at: "2021-10-01"}, {major: "22", status: "unknown", released_at: "2022-04-24"}, {major: "23", status: "unknown", released_at: "2022-10-09"}, {major: "24", status: "unknown", released_at: "2022-12-18"}, {major: "25", status: "unknown", released_at: "2023-05-12"}, {major: "26", status: "unknown", released_at: "2024-06-05"}, {major: "27", status: "unknown", released_at: "2024-09-23"}, {major: "28", status: "unknown", released_at: "2024-09-23"}, {major: "29", status: "current", released_at: "2025-10-30"}]}
+versions: {"scheme":"semver","latest_stable":"29.1.1","lts":null,"tracked_majors":[{"major":"11","status":"eol","released_at":"2019-12-21"},{"major":"12","status":"eol","released_at":"2020-05-20"},{"major":"13","status":"eol","released_at":"2020-06-05"},{"major":"14","status":"eol","released_at":"2020-07-13"},{"major":"15","status":"eol","released_at":"2020-08-13"},{"major":"16","status":"eol","released_at":"2020-10-27"},{"major":"17","status":"eol","released_at":"2020-11-30"},{"major":"18","status":"eol","released_at":"2021-03-26"},{"major":"19","status":"eol","released_at":"2021-05-07"},{"major":"20","status":"eol","released_at":"2021-07-30"},{"major":"21","status":"eol","released_at":"2021-10-01"},{"major":"22","status":"eol","released_at":"2022-04-24"},{"major":"23","status":"eol","released_at":"2022-10-09"},{"major":"24","status":"eol","released_at":"2022-12-18"},{"major":"25","status":"unknown","released_at":"2023-05-12"},{"major":"26","status":"unknown","released_at":"2024-06-05"},{"major":"27","status":"unknown","released_at":"2024-09-23"},{"major":"28","status":"unknown","released_at":"2024-09-23"},{"major":"29","status":"current","released_at":"2025-10-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Convert CommonJS modules to ES2015."
@@ -81,6 +81,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40rollup%2Fplugin-commonjs). npm time: major 11 last published 2020-04-12; major 19 first published 2021-05-07; zero publishes since || npm time…'
+    source_url: https://registry.npmjs.org/%40rollup%2Fplugin-commonjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

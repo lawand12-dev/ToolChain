@@ -50,26 +50,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2017-05-24"
+      status: eol
+      released_at: '2017-05-24'
     - major: '1'
-      status: unknown
-      released_at: "2017-08-24"
+      status: eol
+      released_at: '2017-08-24'
     - major: '2'
-      status: unknown
-      released_at: "2017-11-22"
+      status: eol
+      released_at: '2017-11-22'
     - major: '3'
-      status: unknown
-      released_at: "2017-12-23"
+      status: eol
+      released_at: '2017-12-23'
     - major: '4'
-      status: unknown
-      released_at: "2018-10-29"
+      status: eol
+      released_at: '2018-10-29'
     - major: '5'
       status: current
-      released_at: "2023-12-01"
+      released_at: '2023-12-01'
     - major: '6'
       status: unknown
-      released_at: "2026-06-20"
+      released_at: '2026-06-20'
 fit:
   use_when:
     - {statement: "Your UI or backend workflow has explicit states and transitions, such as checkout, media players, or request lifecycles.", evidence_ids: ["ev-002"]}
@@ -98,6 +98,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/xstate). npm time: major 0 last published 2017-05-24; major 4 first published 2018-08-31; zero publishes since || npm time: major 1 last publishe…'
+    source_url: https://registry.npmjs.org/xstate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

@@ -37,32 +37,32 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-07-26"
+      status: eol
+      released_at: '2018-07-26'
     - major: '1'
-      status: unknown
-      released_at: "2020-06-04"
+      status: eol
+      released_at: '2020-06-04'
     - major: '2'
-      status: unknown
-      released_at: "2020-09-05"
+      status: eol
+      released_at: '2020-09-05'
     - major: '3'
-      status: unknown
-      released_at: "2020-12-17"
+      status: eol
+      released_at: '2020-12-17'
     - major: '4'
-      status: unknown
-      released_at: "2021-06-16"
+      status: eol
+      released_at: '2021-06-16'
     - major: '5'
       status: unknown
-      released_at: "2022-03-29"
+      released_at: '2022-03-29'
     - major: '6'
       status: unknown
-      released_at: "2023-12-05"
+      released_at: '2023-12-05'
     - major: '7'
       status: unknown
-      released_at: "2024-11-27"
+      released_at: '2024-11-27'
     - major: '8'
       status: current
-      released_at: "2026-04-02"
+      released_at: '2026-04-02'
 fit:
   use_when:
     - {statement: "You build Node.js HTTP clients and need standards-based fetch plus direct request APIs with connection pooling and HTTP/2 support.", evidence_ids: ["ev-002"]}
@@ -90,6 +90,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/undici). npm time: major 0 last published 2020-01-17; major 4 first published 2021-04-11; zero publishes since || npm time: major 1 last publishe…'
+    source_url: https://registry.npmjs.org/undici
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Undici releases."
   - "The Undici version bundled with a given Node.js release (process.versions.undici) was not pinned in this revision."

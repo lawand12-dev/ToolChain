@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.27.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "11.27.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2017-12-07"}, {major: "4", status: "unknown", released_at: "2018-09-18"}, {major: "5", status: "unknown", released_at: "2019-04-01"}, {major: "6", status: "unknown", released_at: "2021-01-19"}, {major: "7", status: "unknown", released_at: "2022-05-30"}, {major: "8", status: "unknown", released_at: "2024-05-13"}, {major: "9", status: "unknown", released_at: "2025-02-10"}, {major: "10", status: "unknown", released_at: "2025-07-31"}, {major: "11", status: "current", released_at: "2026-09-23"}]}
+versions: {"scheme":"semver","latest_stable":"11.27.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-12-07"},{"major":"4","status":"eol","released_at":"2018-09-18"},{"major":"5","status":"eol","released_at":"2019-04-01"},{"major":"6","status":"eol","released_at":"2021-01-19"},{"major":"7","status":"unknown","released_at":"2022-05-30"},{"major":"8","status":"unknown","released_at":"2024-05-13"},{"major":"9","status":"unknown","released_at":"2025-02-10"},{"major":"10","status":"unknown","released_at":"2025-07-31"},{"major":"11","status":"current","released_at":"2026-09-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Official Sentry SDK for browsers."
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40sentry%2Fbrowser). npm time: major 0 last published 2018-05-03; major 6 first published 2021-01-19; zero publishes since || npm time: major 4…'
+    source_url: https://registry.npmjs.org/%40sentry%2Fbrowser
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

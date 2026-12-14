@@ -37,23 +37,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2022-11-25"
+      status: eol
+      released_at: '2022-11-25'
     - major: '1'
-      status: unknown
-      released_at: "2023-03-10"
+      status: eol
+      released_at: '2023-03-10'
     - major: '2'
       status: unknown
-      released_at: "2023-08-28"
+      released_at: '2023-08-28'
     - major: '3'
       status: unknown
-      released_at: "2025-03-11"
+      released_at: '2025-03-11'
     - major: '4'
       status: unknown
-      released_at: "2025-10-13"
+      released_at: '2025-10-13'
     - major: '5'
       status: current
-      released_at: "2026-07-17"
+      released_at: '2026-07-17'
 fit:
   use_when:
     - {statement: "Building Svelte applications that want ready-made accessible components styled with Tailwind CSS utilities and themes.", evidence_ids: ["ev-002"]}
@@ -83,6 +83,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40skeletonlabs%2Fskeleton). npm time: major 0 last published 2023-02-21; major 3 first published 2024-05-20; zero publishes since || npm time: m…'
+    source_url: https://registry.npmjs.org/%40skeletonlabs%2Fskeleton
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Skeleton releases."
   - "Skeleton major-version migration specifics between Svelte package variants were not pinned here."

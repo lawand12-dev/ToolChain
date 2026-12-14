@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.11.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.11.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-08-16"}, {major: "1", status: "unknown", released_at: "2020-05-09"}, {major: "2", status: "unknown", released_at: "2020-05-22"}, {major: "3", status: "unknown", released_at: "2020-05-28"}, {major: "4", status: "unknown", released_at: "2022-02-18"}, {major: "5", status: "current", released_at: "2024-12-06"}]}
+versions: {"scheme":"semver","latest_stable":"5.11.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2019-08-16"},{"major":"1","status":"eol","released_at":"2020-05-09"},{"major":"2","status":"eol","released_at":"2020-05-22"},{"major":"3","status":"eol","released_at":"2020-05-28"},{"major":"4","status":"unknown","released_at":"2022-02-18"},{"major":"5","status":"current","released_at":"2024-12-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Safe area insets context provider for React Native screens."
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-native-safe-area-context). npm time: major 0 last published 2020-02-13; major 4 first published 2022-02-18; zero publishes since || npm tim…'
+    source_url: https://registry.npmjs.org/react-native-safe-area-context
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

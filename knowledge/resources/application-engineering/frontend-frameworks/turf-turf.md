@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.5.1", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2016-07-06"}, {major: "4", status: "unknown", released_at: "2017-04-03"}, {major: "5", status: "unknown", released_at: "2017-11-09"}, {major: "6", status: "unknown", released_at: "2021-01-12"}, {major: "7", status: "current", released_at: "2024-06-07"}]}
+versions: {"scheme":"semver","latest_stable":"7.5.1","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2016-07-06"},{"major":"4","status":"eol","released_at":"2017-04-03"},{"major":"5","status":"eol","released_at":"2017-11-09"},{"major":"6","status":"eol","released_at":"2021-01-12"},{"major":"7","status":"current","released_at":"2024-06-07"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Geospatial analysis library using GeoJSON for the web."
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40turf%2Fturf). npm time: major 3 last published 2017-03-26; major 6 first published 2020-03-27; zero publishes since || npm time: major 4 last…'
+    source_url: https://registry.npmjs.org/%40turf%2Fturf
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

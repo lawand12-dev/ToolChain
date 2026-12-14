@@ -42,35 +42,35 @@ versions:
   latest_stable: "9.2.0"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2008-03-21"
+      status: eol
+      released_at: '2008-03-21'
     - major: '1'
-      status: unknown
-      released_at: "2010-07-23"
+      status: eol
+      released_at: '2010-07-23'
     - major: '2'
-      status: unknown
-      released_at: "2019-03-28"
+      status: eol
+      released_at: '2019-03-28'
     - major: '3'
-      status: unknown
-      released_at: "2020-04-05"
+      status: eol
+      released_at: '2020-04-05'
     - major: '4'
-      status: unknown
-      released_at: "2021-05-09"
+      status: eol
+      released_at: '2021-05-09'
     - major: '5'
-      status: unknown
-      released_at: "2022-05-29"
+      status: eol
+      released_at: '2022-05-29'
     - major: '6'
-      status: unknown
-      released_at: "2022-12-29"
+      status: eol
+      released_at: '2022-12-29'
     - major: '7'
       status: unknown
-      released_at: "2023-04-29"
+      released_at: '2023-04-29'
     - major: '8'
       status: unknown
-      released_at: "2024-07-29"
+      released_at: '2024-07-29'
     - major: '9'
       status: current
-      released_at: "2025-11-30"
+      released_at: '2025-11-30'
 fit:
   use_when:
     - {statement: "You document a Python library and want autodoc API pages, cross-references, and intersphinx links to other projects.", evidence_ids: ["ev-002"]}
@@ -167,6 +167,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/Sphinx/json). pypi releases: major 0 last published 2010-06-05; major 2 first published 2019-02-17; zero publishes since || pypi releases: major 1 las…'
+    source_url: https://pypi.org/pypi/Sphinx/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check sphinx-doc.org before citing one."
   - "Third-party extension quality and maintenance vary widely; pin extensions in your docs requirements file."

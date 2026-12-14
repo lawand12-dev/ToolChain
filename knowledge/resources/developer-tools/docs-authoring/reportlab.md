@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.1.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.1.3", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2009-02-04"}, {major: "3", status: "unknown", released_at: "2014-02-14"}, {major: "4", status: "unknown", released_at: "2023-05-04"}, {major: "5", status: "current", released_at: "2026-06-18"}]}
+versions: {"scheme":"semver","latest_stable":"5.1.3","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2009-02-04"},{"major":"3","status":"eol","released_at":"2014-02-14"},{"major":"4","status":"unknown","released_at":"2023-05-04"},{"major":"5","status":"current","released_at":"2026-06-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: The Reportlab Toolkit."
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/reportlab/json). pypi releases: major 2 last published 2013-04-04; major 4 first published 2023-05-04; zero publishes since || pypi releases: major 3…'
+    source_url: https://pypi.org/pypi/reportlab/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

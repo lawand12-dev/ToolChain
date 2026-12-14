@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "11.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-05-20"}, {major: "1", status: "unknown", released_at: "2017-01-10"}, {major: "2", status: "unknown", released_at: "2018-01-08"}, {major: "3", status: "unknown", released_at: "2018-07-20"}, {major: "4", status: "unknown", released_at: "2019-09-16"}, {major: "5", status: "unknown", released_at: "2020-03-03"}, {major: "6", status: "unknown", released_at: "2020-04-07"}, {major: "7", status: "unknown", released_at: "2021-04-13"}, {major: "8", status: "unknown", released_at: "2021-10-02"}, {major: "9", status: "unknown", released_at: "2024-10-03"}, {major: "10", status: "unknown", released_at: "2025-03-23"}, {major: "11", status: "current", released_at: "2026-11-06"}]}
+versions: {"scheme":"semver","latest_stable":"11.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-05-20"},{"major":"1","status":"eol","released_at":"2017-01-10"},{"major":"2","status":"eol","released_at":"2018-01-08"},{"major":"3","status":"eol","released_at":"2018-07-20"},{"major":"4","status":"eol","released_at":"2019-09-16"},{"major":"5","status":"eol","released_at":"2020-03-03"},{"major":"6","status":"eol","released_at":"2020-04-07"},{"major":"7","status":"eol","released_at":"2021-04-13"},{"major":"8","status":"unknown","released_at":"2021-10-02"},{"major":"9","status":"unknown","released_at":"2024-10-03"},{"major":"10","status":"unknown","released_at":"2025-03-23"},{"major":"11","status":"current","released_at":"2026-11-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Secure credential storage for React Native using platform keychains."
@@ -69,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-native-keychain). npm time: major 0 last published 2016-06-20; major 2 first published 2017-07-05; zero publishes since || npm time: major…'
+    source_url: https://registry.npmjs.org/react-native-keychain
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

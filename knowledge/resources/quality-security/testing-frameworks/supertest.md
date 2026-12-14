@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.3.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2012-06-26"}, {major: "1", status: "unknown", released_at: "2015-05-12"}, {major: "2", status: "unknown", released_at: "2016-07-29"}, {major: "3", status: "unknown", released_at: "2017-01-30"}, {major: "4", status: "unknown", released_at: "2019-03-09"}, {major: "5", status: "unknown", released_at: "2020-09-25"}, {major: "6", status: "unknown", released_at: "2020-10-28"}, {major: "7", status: "current", released_at: "2024-04-24"}]}
+versions: {"scheme":"semver","latest_stable":"7.3.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-06-26"},{"major":"1","status":"eol","released_at":"2015-05-12"},{"major":"2","status":"eol","released_at":"2016-07-29"},{"major":"3","status":"eol","released_at":"2017-01-30"},{"major":"4","status":"eol","released_at":"2019-03-09"},{"major":"5","status":"eol","released_at":"2020-09-25"},{"major":"6","status":"unknown","released_at":"2020-10-28"},{"major":"7","status":"current","released_at":"2024-04-24"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: SuperAgent driven library for testing HTTP servers."
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/supertest). npm time: major 0 last published 2014-11-11; major 2 first published 2016-07-29; zero publishes since || npm time: major 1 last publi…'
+    source_url: https://registry.npmjs.org/supertest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

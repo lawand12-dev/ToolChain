@@ -45,17 +45,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2013-12-16"
+      status: eol
+      released_at: '2013-12-16'
     - major: '1'
       status: unknown
-      released_at: "2019-04-06"
+      released_at: '2019-04-06'
     - major: '2'
       status: unknown
-      released_at: "2024-10-28"
+      released_at: '2024-10-28'
     - major: '3'
       status: current
-      released_at: "2026-10-28"
+      released_at: '2026-10-28'
 fit:
   use_when:
     - {statement: "Python applications need simple durable background jobs on Redis without Celery-scale routing or workflow features.", evidence_ids: ["ev-002"]}
@@ -106,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/rq/json). pypi releases: major 0 last published 2018-12-11; major 2 first published 2024-10-28; zero publishes since'
+    source_url: https://pypi.org/pypi/rq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "RQ Redis compatibility and high-availability deployment guidance were not verified in this record."

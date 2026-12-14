@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.6.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.6.5", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2016-01-14"}, {major: "3", status: "unknown", released_at: "2017-09-23"}, {major: "4", status: "unknown", released_at: "2018-02-15"}, {major: "6", status: "current", released_at: "2020-06-24"}]}
+versions: {"scheme":"semver","latest_stable":"6.6.5","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2016-01-14"},{"major":"3","status":"eol","released_at":"2017-09-23"},{"major":"4","status":"eol","released_at":"2018-02-15"},{"major":"6","status":"current","released_at":"2020-06-24"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The Sequelize CLI (Sequelize CLI package)."
@@ -98,6 +98,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/sequelize/cli). README for sequelize/cli describes “The Sequelize CLI (Sequelize CLI package).” (heading: sequelize/cli ![npm version](https); install tokens seen:…'
     source_url: https://github.com/sequelize/cli
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-010
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/sequelize-cli). npm time: major 2 last published 2017-08-04; major 5 first published 2018-10-13; zero publishes since || npm time: major 3 last p…'
+    source_url: https://registry.npmjs.org/sequelize-cli
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 10.3.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.3.4", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-02-23"}, {major: "2", status: "unknown", released_at: "2018-04-10"}, {major: "3", status: "unknown", released_at: "2018-07-23"}, {major: "4", status: "unknown", released_at: "2020-05-24"}, {major: "5", status: "unknown", released_at: "2020-12-12"}, {major: "6", status: "unknown", released_at: "2021-03-17"}, {major: "7", status: "unknown", released_at: "2022-06-21"}, {major: "8", status: "unknown", released_at: "2023-09-20"}, {major: "9", status: "unknown", released_at: "2025-08-04"}, {major: "10", status: "current", released_at: "2026-03-19"}]}
+versions: {"scheme":"semver","latest_stable":"10.3.4","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-02-23"},{"major":"2","status":"eol","released_at":"2018-04-10"},{"major":"3","status":"eol","released_at":"2018-07-23"},{"major":"4","status":"eol","released_at":"2020-05-24"},{"major":"5","status":"eol","released_at":"2020-12-12"},{"major":"6","status":"eol","released_at":"2021-03-17"},{"major":"7","status":"eol","released_at":"2022-06-21"},{"major":"8","status":"unknown","released_at":"2023-09-20"},{"major":"9","status":"unknown","released_at":"2025-08-04"},{"major":"10","status":"current","released_at":"2026-03-19"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: the blessed package to manage your versions by scm tags."
@@ -106,6 +106,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pypa/setuptools-scm). README for pypa/setuptools-scm describes “the blessed package to manage your versions by scm tags.” (heading: setuptools-scm Monorepo); insta…'
     source_url: https://github.com/pypa/setuptools-scm
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-012
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/setuptools-scm/json). pypi releases: major 1 last published 2018-03-20; major 4 first published 2020-05-24; zero publishes since || pypi releases: maj…'
+    source_url: https://pypi.org/pypi/setuptools-scm/json
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

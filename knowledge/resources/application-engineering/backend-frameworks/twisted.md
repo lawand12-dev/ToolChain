@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.10.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.10.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: null}, {major: "2", status: "unknown", released_at: "2005-10-11"}, {major: "8", status: "unknown", released_at: null}, {major: "9", status: "unknown", released_at: "2010-03-05"}, {major: "10", status: "unknown", released_at: "2010-03-05"}, {major: "11", status: "unknown", released_at: "2011-04-03"}, {major: "12", status: "unknown", released_at: "2012-02-11"}, {major: "13", status: "unknown", released_at: "2013-04-03"}, {major: "14", status: "unknown", released_at: "2014-05-12"}, {major: "15", status: "unknown", released_at: "2015-01-30"}, {major: "16", status: "unknown", released_at: "2016-03-15"}, {major: "17", status: "unknown", released_at: "2017-02-11"}, {major: "18", status: "unknown", released_at: "2018-04-29"}, {major: "19", status: "unknown", released_at: "2019-04-10"}, {major: "20", status: "unknown", released_at: "2020-03-20"}, {major: "21", status: "unknown", released_at: "2021-02-28"}, {major: "22", status: "unknown", released_at: "2022-02-07"}, {major: "23", status: "unknown", released_at: "2023-08-28"}, {major: "24", status: "unknown", released_at: "2024-03-01"}, {major: "25", status: "unknown", released_at: "2025-06-07"}, {major: "26", status: "current", released_at: "2026-05-11"}]}
+versions: {"scheme":"semver","latest_stable":"26.10.0","lts":null,"tracked_majors":[{"major":"1","status":"unknown","released_at":null},{"major":"2","status":"eol","released_at":"2005-10-11"},{"major":"8","status":"unknown","released_at":null},{"major":"9","status":"eol","released_at":"2010-03-05"},{"major":"10","status":"eol","released_at":"2010-03-05"},{"major":"11","status":"eol","released_at":"2011-04-03"},{"major":"12","status":"eol","released_at":"2012-02-11"},{"major":"13","status":"eol","released_at":"2013-04-03"},{"major":"14","status":"eol","released_at":"2014-05-12"},{"major":"15","status":"eol","released_at":"2015-01-30"},{"major":"16","status":"eol","released_at":"2016-03-15"},{"major":"17","status":"eol","released_at":"2017-02-11"},{"major":"18","status":"eol","released_at":"2018-04-29"},{"major":"19","status":"eol","released_at":"2019-04-10"},{"major":"20","status":"eol","released_at":"2020-03-20"},{"major":"21","status":"eol","released_at":"2021-02-28"},{"major":"22","status":"eol","released_at":"2022-02-07"},{"major":"23","status":"eol","released_at":"2023-08-28"},{"major":"24","status":"unknown","released_at":"2024-03-01"},{"major":"25","status":"unknown","released_at":"2025-06-07"},{"major":"26","status":"current","released_at":"2026-05-11"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: An asynchronous networking framework written in Python."
@@ -128,6 +128,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/twisted/twisted). README for twisted/twisted describes “An asynchronous networking framework written in Python.”; model/capabilities taken from README feature desc…'
     source_url: https://github.com/twisted/twisted
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-013
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/Twisted/json). pypi releases: major 2 last published 2005-10-11; major 9 first published 2010-03-05; zero publishes since || pypi releases: major 9 la…'
+    source_url: https://pypi.org/pypi/Twisted/json
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

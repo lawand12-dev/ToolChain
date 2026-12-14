@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "8.0.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2020-02-19"}, {major: "2", status: "unknown", released_at: "2023-03-13"}, {major: "3", status: "unknown", released_at: "2024-11-19"}, {major: "4", status: "unknown", released_at: "2025-09-02"}, {major: "5", status: "unknown", released_at: "2025-10-01"}, {major: "6", status: "unknown", released_at: "2026-03-26"}, {major: "7", status: "unknown", released_at: "2026-10-01"}, {major: "8", status: "current", released_at: "2026-12-03"}]}
+versions: {"scheme":"semver","latest_stable":"8.0.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2020-02-19"},{"major":"2","status":"unknown","released_at":"2023-03-13"},{"major":"3","status":"unknown","released_at":"2024-11-19"},{"major":"4","status":"unknown","released_at":"2025-09-02"},{"major":"5","status":"unknown","released_at":"2025-10-01"},{"major":"6","status":"unknown","released_at":"2026-03-26"},{"major":"7","status":"unknown","released_at":"2026-10-01"},{"major":"8","status":"current","released_at":"2026-12-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React Stripe.js components for Payment Element flows."
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40stripe%2Freact-stripe-js). npm time: major 1 last published 2023-02-21; major 3 first published 2024-11-19; zero publishes since'
+    source_url: https://registry.npmjs.org/%40stripe%2Freact-stripe-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

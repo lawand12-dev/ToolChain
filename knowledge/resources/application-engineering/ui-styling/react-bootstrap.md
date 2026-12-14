@@ -37,17 +37,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2014-01-26"
+      status: eol
+      released_at: '2014-01-26'
     - major: '1'
       status: unknown
-      released_at: "2020-03-23"
+      released_at: '2020-03-23'
     - major: '2'
       status: current
-      released_at: "2021-10-21"
+      released_at: '2021-10-21'
     - major: '3'
       status: unknown
-      released_at: "2025-05-24"
+      released_at: '2025-05-24'
 fit:
   use_when:
     - {statement: "You are building a React app and want Bootstrap's grid and components as controlled React components instead of jQuery plugins.", evidence_ids: ["ev-002"]}
@@ -87,6 +87,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-bootstrap). npm time: major 0 last published 2019-11-27; major 2 first published 2021-03-13; zero publishes since'
+    source_url: https://registry.npmjs.org/react-bootstrap
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official React Bootstrap releases."
   - "Bootstrap major-version pairing for each React Bootstrap release was not pinned in this revision."

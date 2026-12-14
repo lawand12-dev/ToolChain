@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 29.4.15 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "29.4.15", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-08-31"}, {major: "17", status: "unknown", released_at: "2016-11-09"}, {major: "18", status: "unknown", released_at: "2016-12-23"}, {major: "19", status: "unknown", released_at: "2017-02-21"}, {major: "20", status: "unknown", released_at: "2017-05-06"}, {major: "21", status: "unknown", released_at: "2017-09-05"}, {major: "22", status: "unknown", released_at: "2017-12-18"}, {major: "23", status: "unknown", released_at: "2018-06-30"}, {major: "24", status: "unknown", released_at: "2019-02-18"}, {major: "25", status: "unknown", released_at: "2020-01-23"}, {major: "26", status: "unknown", released_at: "2020-05-15"}, {major: "27", status: "unknown", released_at: "2021-05-25"}, {major: "28", status: "unknown", released_at: "2022-05-03"}, {major: "29", status: "current", released_at: "2022-09-09"}]}
+versions: {"scheme":"semver","latest_stable":"29.4.15","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-08-31"},{"major":"17","status":"eol","released_at":"2016-11-09"},{"major":"18","status":"eol","released_at":"2016-12-23"},{"major":"19","status":"eol","released_at":"2017-02-21"},{"major":"20","status":"eol","released_at":"2017-05-06"},{"major":"21","status":"eol","released_at":"2017-09-05"},{"major":"22","status":"eol","released_at":"2017-12-18"},{"major":"23","status":"eol","released_at":"2018-06-30"},{"major":"24","status":"eol","released_at":"2019-02-18"},{"major":"25","status":"eol","released_at":"2020-01-23"},{"major":"26","status":"eol","released_at":"2020-05-15"},{"major":"27","status":"unknown","released_at":"2021-05-25"},{"major":"28","status":"unknown","released_at":"2022-05-03"},{"major":"29","status":"current","released_at":"2022-09-09"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A Jest transformer with source map support that lets you use Jest to test projects written in TypeScript."
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ts-jest). npm time: major 0 last published 2016-11-07; major 22 first published 2017-12-18; zero publishes since || npm time: major 17 last publi…'
+    source_url: https://registry.npmjs.org/ts-jest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

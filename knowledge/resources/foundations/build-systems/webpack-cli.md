@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.3.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.3.3", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2018-01-08"}, {major: "3", status: "current", released_at: "2018-06-02"}]}
+versions: {"scheme":"semver","latest_stable":"7.3.3","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2018-01-08"},{"major":"3","status":"current","released_at":"2018-06-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: CLI for webpack & friends."
@@ -78,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/webpack-cli). README for webpack/webpack-cli describes “CLI for webpack & friends.”; install tokens seen: npm, npx, yarn, pnpm.'
     source_url: https://github.com/webpack/webpack-cli
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/webpack-cli). npm time: major 2 last published 2018-06-01; major 5 first published 2022-11-17; zero publishes since'
+    source_url: https://registry.npmjs.org/webpack-cli
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

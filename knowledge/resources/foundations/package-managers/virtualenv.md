@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 21.17.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "21.17.4", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2007-09-14"}, {major: "1", status: "unknown", released_at: "2008-01-08"}, {major: "12", status: "unknown", released_at: "2014-12-22"}, {major: "13", status: "unknown", released_at: "2015-05-22"}, {major: "14", status: "unknown", released_at: "2016-01-20"}, {major: "15", status: "unknown", released_at: "2016-03-06"}, {major: "16", status: "unknown", released_at: "2018-05-16"}, {major: "20", status: "unknown", released_at: "2020-02-10"}, {major: "21", status: "current", released_at: "2026-02-25"}]}
+versions: {"scheme":"semver","latest_stable":"21.17.4","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2007-09-14"},{"major":"1","status":"eol","released_at":"2008-01-08"},{"major":"12","status":"eol","released_at":"2014-12-22"},{"major":"13","status":"eol","released_at":"2015-05-22"},{"major":"14","status":"eol","released_at":"2016-01-20"},{"major":"15","status":"eol","released_at":"2016-03-06"},{"major":"16","status":"eol","released_at":"2018-05-16"},{"major":"20","status":"unknown","released_at":"2020-02-10"},{"major":"21","status":"current","released_at":"2026-02-25"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Virtual Python Environment builder."
@@ -98,6 +98,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pypa/virtualenv). README for pypa/virtualenv describes “Virtual Python Environment builder.” (heading: virtualenv); install tokens seen: pip.'
     source_url: https://github.com/pypa/virtualenv
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-010
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/virtualenv/json). pypi releases: major 0 last published 2007-11-10; major 12 first published 2014-12-22; zero publishes since || pypi releases: major…'
+    source_url: https://pypi.org/pypi/virtualenv/json
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.9.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.9.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-07-15"}, {major: "1", status: "unknown", released_at: "2016-07-20"}, {major: "2", status: "unknown", released_at: "2016-12-29"}, {major: "3", status: "unknown", released_at: "2017-03-21"}, {major: "4", status: "unknown", released_at: "2017-12-10"}, {major: "5", status: "unknown", released_at: "2018-02-19"}, {major: "6", status: "unknown", released_at: "2018-04-17"}, {major: "7", status: "unknown", released_at: "2018-06-22"}, {major: "8", status: "unknown", released_at: "2019-01-22"}, {major: "9", status: "unknown", released_at: "2020-08-21"}, {major: "10", status: "current", released_at: "2021-05-23"}]}
+versions: {"scheme":"semver","latest_stable":"10.9.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-07-15"},{"major":"1","status":"eol","released_at":"2016-07-20"},{"major":"2","status":"eol","released_at":"2016-12-29"},{"major":"3","status":"eol","released_at":"2017-03-21"},{"major":"4","status":"eol","released_at":"2017-12-10"},{"major":"5","status":"eol","released_at":"2018-02-19"},{"major":"6","status":"eol","released_at":"2018-04-17"},{"major":"7","status":"eol","released_at":"2018-06-22"},{"major":"8","status":"eol","released_at":"2019-01-22"},{"major":"9","status":"eol","released_at":"2020-08-21"},{"major":"10","status":"current","released_at":"2021-05-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: TypeScript execution environment and REPL for node.js, with source map support."
@@ -88,6 +88,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/TypeStrong/ts-node). README for TypeStrong/ts-node describes “TypeScript execution environment and REPL for node.js, with source map support.” (heading: ![TypeScri…'
     source_url: https://github.com/TypeStrong/ts-node
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ts-node). npm time: major 0 last published 2016-06-21; major 4 first published 2017-12-10; zero publishes since || npm time: major 1 last publish…'
+    source_url: https://registry.npmjs.org/ts-node
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

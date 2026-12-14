@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2026.9.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-03-22"}, {major: "2021", status: "unknown", released_at: "2021-04-20"}, {major: "2022", status: "unknown", released_at: "2022-01-11"}, {major: "2023", status: "unknown", released_at: "2023-01-20"}, {major: "2024", status: "unknown", released_at: "2024-02-05"}, {major: "2025", status: "unknown", released_at: "2025-02-01"}, {major: "2026", status: "current", released_at: "2026-01-09"}]}
+versions: {"scheme":"semver","latest_stable":"2026.9.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-03-22"},{"major":"2021","status":"eol","released_at":"2021-04-20"},{"major":"2022","status":"eol","released_at":"2022-01-11"},{"major":"2023","status":"eol","released_at":"2023-01-20"},{"major":"2024","status":"unknown","released_at":"2024-02-05"},{"major":"2025","status":"unknown","released_at":"2025-02-01"},{"major":"2026","status":"current","released_at":"2026-01-09"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Convenient Filesystem interface over S3."
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/s3fs/json). pypi releases: major 0 last published 2021-04-05; major 2023 first published 2023-01-20; zero publishes since || pypi releases: major 2021…'
+    source_url: https://pypi.org/pypi/s3fs/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

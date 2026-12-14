@@ -49,17 +49,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2022-04-07"
+      status: eol
+      released_at: '2022-04-07'
     - major: '2'
-      status: unknown
-      released_at: "2022-10-03"
+      status: eol
+      released_at: '2022-10-03'
     - major: '3'
       status: unknown
-      released_at: "2023-10-27"
+      released_at: '2023-10-27'
     - major: '4'
       status: current
-      released_at: "2024-10-09"
+      released_at: '2024-10-09'
 fit:
   use_when:
     - {"statement": "You need to turn Python/ML logic into a data-driven web app or scenario-comparison tool without a separate frontend stack.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -108,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/taipy/json). pypi releases: major 1 last published 2022-06-23; major 3 first published 2023-10-27; zero publishes since || pypi releases: major 2 last…'
+    source_url: https://pypi.org/pypi/taipy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The boundary between the Apache-2.0 open-source packages and Taipy Enterprise features was not pinned here; verify which edition your app needs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

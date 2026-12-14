@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 12.2.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "12.2.3", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2014-10-07"}, {major: "2", status: "unknown", released_at: "2016-04-06"}, {major: "3", status: "unknown", released_at: "2019-08-06"}, {major: "4", status: "unknown", released_at: "2020-03-05"}, {major: "5", status: "unknown", released_at: "2020-07-03"}, {major: "6", status: "unknown", released_at: "2022-05-19"}, {major: "7", status: "unknown", released_at: "2024-11-18"}, {major: "8", status: "unknown", released_at: "2025-12-15"}, {major: "9", status: "unknown", released_at: "2026-03-16"}, {major: "10", status: "unknown", released_at: "2026-03-16"}, {major: "11", status: "unknown", released_at: "2026-09-15"}, {major: "12", status: "current", released_at: "2026-09-15"}]}
+versions: {"scheme":"semver","latest_stable":"12.2.3","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-10-07"},{"major":"2","status":"eol","released_at":"2016-04-06"},{"major":"3","status":"eol","released_at":"2019-08-06"},{"major":"4","status":"eol","released_at":"2020-03-05"},{"major":"5","status":"eol","released_at":"2020-07-03"},{"major":"6","status":"unknown","released_at":"2022-05-19"},{"major":"7","status":"unknown","released_at":"2024-11-18"},{"major":"8","status":"unknown","released_at":"2025-12-15"},{"major":"9","status":"unknown","released_at":"2026-03-16"},{"major":"10","status":"unknown","released_at":"2026-03-16"},{"major":"11","status":"unknown","released_at":"2026-09-15"},{"major":"12","status":"current","released_at":"2026-09-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React Intl internationalization components via FormatJS."
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-intl). npm time: major 1 last published 2015-11-24; major 3 first published 2019-04-30; zero publishes since || npm time: major 2 last publ…'
+    source_url: https://registry.npmjs.org/react-intl
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

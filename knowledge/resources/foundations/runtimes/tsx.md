@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.23.15 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.23.15", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2022-05-10"}, {major: "3", status: "unknown", released_at: "2022-05-17"}, {major: "4", status: "current", released_at: "2023-11-09"}]}
+versions: {"scheme":"semver","latest_stable":"4.23.15","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2022-05-10"},{"major":"3","status":"unknown","released_at":"2022-05-17"},{"major":"4","status":"current","released_at":"2023-11-09"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Node.js TypeScript execution with native ESM and CJS support for running TS files directly."
@@ -67,6 +67,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/privatenumber/tsx). README for privatenumber/tsx describes “Node.js TypeScript execution with native ESM and CJS support for running TS files directly.”; install t…'
     source_url: https://github.com/privatenumber/tsx
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/tsx). npm time: major 2 last published 2022-05-13; major 4 first published 2023-11-09; zero publishes since'
+    source_url: https://registry.npmjs.org/tsx
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

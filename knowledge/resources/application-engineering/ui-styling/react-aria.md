@@ -49,11 +49,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-07-04"
+      status: eol
+      released_at: '2016-07-04'
     - major: '3'
       status: current
-      released_at: "2020-10-01"
+      released_at: '2020-10-01'
 fit:
   use_when:
     - {statement: "You need complex accessible widgets whose keyboard, focus, and ARIA behaviour must be correct by construction.", evidence_ids: ["ev-002"]}
@@ -92,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-aria). npm time: major 0 last published 2018-05-22; major 3 first published 2020-10-01; zero publishes since'
+    source_url: https://registry.npmjs.org/react-aria
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

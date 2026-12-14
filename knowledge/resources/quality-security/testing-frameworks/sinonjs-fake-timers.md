@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.5.0", lts: null, tracked_majors: [{major: "6", status: "unknown", released_at: "2020-02-04"}, {major: "7", status: "unknown", released_at: "2021-01-12"}, {major: "8", status: "unknown", released_at: "2021-09-15"}, {major: "9", status: "unknown", released_at: "2022-01-28"}, {major: "10", status: "unknown", released_at: "2022-11-08"}, {major: "11", status: "unknown", released_at: "2023-06-12"}, {major: "12", status: "unknown", released_at: "2024-08-24"}, {major: "13", status: "unknown", released_at: "2024-08-25"}, {major: "14", status: "unknown", released_at: "2024-12-10"}, {major: "15", status: "current", released_at: "2025-09-18"}]}
+versions: {"scheme":"semver","latest_stable":"15.5.0","lts":null,"tracked_majors":[{"major":"6","status":"eol","released_at":"2020-02-04"},{"major":"7","status":"eol","released_at":"2021-01-12"},{"major":"8","status":"eol","released_at":"2021-09-15"},{"major":"9","status":"eol","released_at":"2022-01-28"},{"major":"10","status":"eol","released_at":"2022-11-08"},{"major":"11","status":"unknown","released_at":"2023-06-12"},{"major":"12","status":"unknown","released_at":"2024-08-24"},{"major":"13","status":"unknown","released_at":"2024-08-25"},{"major":"14","status":"unknown","released_at":"2024-12-10"},{"major":"15","status":"current","released_at":"2025-09-18"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Fake JavaScript timers."
@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40sinonjs%2Ffake-timers). npm time: major 6 last published 2020-03-24; major 8 first published 2021-09-15; zero publishes since || npm time: maj…'
+    source_url: https://registry.npmjs.org/%40sinonjs%2Ffake-timers
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

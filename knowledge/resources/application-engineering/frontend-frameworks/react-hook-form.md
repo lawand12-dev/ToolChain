@@ -27,7 +27,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "React-only library built around uncontrolled components subscribed via refs, with resolvers for external schema validators."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.93.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-03-20"}, {major: "1", status: "unknown", released_at: "2019-03-27"}, {major: "2", status: "unknown", released_at: "2019-03-29"}, {major: "3", status: "unknown", released_at: "2019-04-21"}, {major: "4", status: "unknown", released_at: "2019-12-24"}, {major: "5", status: "unknown", released_at: "2020-03-06"}, {major: "6", status: "unknown", released_at: "2020-07-01"}, {major: "7", status: "current", released_at: "2021-04-02"}, {major: "8", status: "unknown", released_at: "2022-01-31"}]}
+versions: {"scheme":"semver","latest_stable":"7.93.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2019-03-20"},{"major":"1","status":"eol","released_at":"2019-03-27"},{"major":"2","status":"eol","released_at":"2019-03-29"},{"major":"3","status":"eol","released_at":"2019-04-21"},{"major":"4","status":"eol","released_at":"2019-12-24"},{"major":"5","status":"eol","released_at":"2020-03-06"},{"major":"6","status":"unknown","released_at":"2020-07-01"},{"major":"7","status":"current","released_at":"2021-04-02"},{"major":"8","status":"unknown","released_at":"2022-01-31"}]}
 fit:
   use_when:
     - {statement: "React forms (settings, checkout, CRUD) where uncontrolled inputs minimise re-renders on large forms.", evidence_ids: ["ev-002"]}
@@ -56,6 +56,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-hook-form). npm time: major 0 last published 2019-03-27; major 6 first published 2020-05-03; zero publishes since || npm time: major 1 last…'
+    source_url: https://registry.npmjs.org/react-hook-form
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not pinned in this revision; check react-hook-form releases."
   - "Resolver package versions for specific schema libraries (Zod/Yup/etc.) were not pinned in this revision."

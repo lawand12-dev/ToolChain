@@ -1,0 +1,2918 @@
+[
+  {
+    "record_id": "tech:ravendb",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:react-email-components",
+    "reason": "rule-not-met",
+    "detail": "npm @react-email/components: cutoff 2023-12-14; major 0: last=2025-10-17 higher_major=None higher_first=None fails=last-publish 2025-10-17 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-10-17 (b)",
+    "registry": "npm",
+    "package_name": "@react-email/components",
+    "source_url": "https://registry.npmjs.org/%40react-email%2Fcomponents",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2023-02-19",
+        "registry_last_published": "2025-10-17",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-10-17",
+        "fails": [
+          "last-publish 2025-10-17 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-10-17 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:react-google-maps-api",
+    "reason": "rule-not-met",
+    "detail": "npm @react-google-maps/api: cutoff 2023-12-14; major 1: last=2020-10-13 higher_major=None higher_first=None fails=no higher major first published on/after 2021-10-13 (b)",
+    "registry": "npm",
+    "package_name": "@react-google-maps/api",
+    "source_url": "https://registry.npmjs.org/%40react-google-maps%2Fapi",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2019-01-28",
+        "registry_last_published": "2020-10-13",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2021-10-13",
+        "fails": [
+          "no higher major first published on/after 2021-10-13 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:react-native-async-storage-async-storage",
+    "reason": "rule-not-met",
+    "detail": "npm @react-native-async-storage/async-storage: cutoff 2023-12-14; major 1: last=2024-07-12 higher_major=3 higher_first=2025-11-16 fails=last-publish 2024-07-12 after 2023-12-14 cutoff (a/c); major 2: last=2025-06-05 higher_major=None higher_first=None fails=last-publish 2025-06-05 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-06-05 (b)",
+    "registry": "npm",
+    "package_name": "@react-native-async-storage/async-storage",
+    "source_url": "https://registry.npmjs.org/%40react-native-async-storage%2Fasync-storage",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2020-10-21",
+        "registry_last_published": "2024-07-12",
+        "higher_major": "3",
+        "higher_major_first_published": "2025-11-16",
+        "required_higher_first_on_or_after": "2025-07-12",
+        "fails": [
+          "last-publish 2024-07-12 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2024-08-22",
+        "registry_last_published": "2025-06-05",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-06-05",
+        "fails": [
+          "last-publish 2025-06-05 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-06-05 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:react-native-fs",
+    "reason": "rule-not-met",
+    "detail": "npm react-native-fs: cutoff 2023-12-14; major 0: last=2015-10-01 higher_major=None higher_first=None fails=no higher major first published on/after 2016-10-01 (b); major 1: last=2016-06-06 higher_major=None higher_first=None fails=no higher major first published on/after 2017-06-06 (b)",
+    "registry": "npm",
+    "package_name": "react-native-fs",
+    "source_url": "https://registry.npmjs.org/react-native-fs",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2015-05-08",
+        "registry_last_published": "2015-10-01",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2016-10-01",
+        "fails": [
+          "no higher major first published on/after 2016-10-01 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2015-11-02",
+        "registry_last_published": "2016-06-06",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2017-06-06",
+        "fails": [
+          "no higher major first published on/after 2017-06-06 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:react-spring-core",
+    "reason": "rule-not-met",
+    "detail": "npm @react-spring/core: cutoff 2023-12-14; major 9: last=2024-10-07 higher_major=11 higher_first=2026-06-21 fails=last-publish 2024-10-07 after 2023-12-14 cutoff (a/c)",
+    "registry": "npm",
+    "package_name": "@react-spring/core",
+    "source_url": "https://registry.npmjs.org/%40react-spring%2Fcore",
+    "majors": [
+      {
+        "major": "9",
+        "registry_first_published": "2019-06-09",
+        "registry_last_published": "2024-10-07",
+        "higher_major": "11",
+        "higher_major_first_published": "2026-06-21",
+        "required_higher_first_on_or_after": "2025-10-07",
+        "fails": [
+          "last-publish 2024-10-07 after 2023-12-14 cutoff (a/c)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:react-spring-web",
+    "reason": "rule-not-met",
+    "detail": "npm @react-spring/web: cutoff 2023-12-14; major 9: last=2024-10-07 higher_major=11 higher_first=2026-06-21 fails=last-publish 2024-10-07 after 2023-12-14 cutoff (a/c)",
+    "registry": "npm",
+    "package_name": "@react-spring/web",
+    "source_url": "https://registry.npmjs.org/%40react-spring%2Fweb",
+    "majors": [
+      {
+        "major": "9",
+        "registry_first_published": "2019-06-09",
+        "registry_last_published": "2024-10-07",
+        "higher_major": "11",
+        "higher_major_first_published": "2026-06-21",
+        "required_higher_first_on_or_after": "2025-10-07",
+        "fails": [
+          "last-publish 2024-10-07 after 2023-12-14 cutoff (a/c)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:realm",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:redis-insight",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:redwoodjs",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:renpy",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:requests",
+    "reason": "rule-not-met",
+    "detail": "pypi requests: cutoff 2023-12-14; major 0: last=2012-10-27 higher_major=None higher_first=None fails=no higher major first published on/after 2013-10-27 (b); major 1: last=2013-05-25 higher_major=None higher_first=None fails=no higher major first published on/after 2014-05-25 (b)",
+    "registry": "pypi",
+    "package_name": "requests",
+    "source_url": "https://pypi.org/pypi/requests/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2011-02-14",
+        "registry_last_published": "2012-10-27",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2013-10-27",
+        "fails": [
+          "no higher major first published on/after 2013-10-27 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2012-12-17",
+        "registry_last_published": "2013-05-25",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2014-05-25",
+        "fails": [
+          "no higher major first published on/after 2014-05-25 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:requests-toolbelt",
+    "reason": "rule-not-met",
+    "detail": "pypi requests-toolbelt: cutoff 2023-12-14; major 0: last=2022-10-25 higher_major=None higher_first=None fails=no higher major first published on/after 2023-10-25 (b)",
+    "registry": "pypi",
+    "package_name": "requests-toolbelt",
+    "source_url": "https://pypi.org/pypi/requests-toolbelt/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2014-01-18",
+        "registry_last_published": "2022-10-25",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2023-10-25",
+        "fails": [
+          "no higher major first published on/after 2023-10-25 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:rescript",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:rethinkdb",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:retirejs",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:revel",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:rich-click",
+    "reason": "rule-not-met",
+    "detail": "pypi rich-click: cutoff 2023-12-14; major 0: last=2022-02-13 higher_major=None higher_first=None fails=no higher major first published on/after 2023-02-13 (b)",
+    "registry": "pypi",
+    "package_name": "rich-click",
+    "source_url": "https://pypi.org/pypi/rich-click/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2022-02-09",
+        "registry_last_published": "2022-02-13",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2023-02-13",
+        "fails": [
+          "no higher major first published on/after 2023-02-13 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:riot-os",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:risingwave",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:rocksdb",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:rolldown",
+    "reason": "rule-not-met",
+    "detail": "npm rolldown: cutoff 2023-12-14; major 0: last=2024-12-25 higher_major=None higher_first=None fails=last-publish 2024-12-25 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-12-25 (b)",
+    "registry": "npm",
+    "package_name": "rolldown",
+    "source_url": "https://registry.npmjs.org/rolldown",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2017-01-01",
+        "registry_last_published": "2024-12-25",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-12-25",
+        "fails": [
+          "last-publish 2024-12-25 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-12-25 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:rr",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:rspack",
+    "reason": "rule-not-met",
+    "detail": "npm @rspack/core: cutoff 2023-12-14; major 0: last=2024-09-18 higher_major=2 higher_first=2026-01-16 fails=last-publish 2024-09-18 after 2023-12-14 cutoff (a/c); major 1: last=2026-06-17 higher_major=None higher_first=None fails=last-publish 2026-06-17 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-06-17 (b)",
+    "registry": "npm",
+    "package_name": "@rspack/core",
+    "source_url": "https://registry.npmjs.org/%40rspack%2Fcore",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2022-04-06",
+        "registry_last_published": "2024-09-18",
+        "higher_major": "2",
+        "higher_major_first_published": "2026-01-16",
+        "required_higher_first_on_or_after": "2025-09-18",
+        "fails": [
+          "last-publish 2024-09-18 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2024-06-28",
+        "registry_last_published": "2026-06-17",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-06-17",
+        "fails": [
+          "last-publish 2026-06-17 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-06-17 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:rt-thread",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:rubocop",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:rubygems",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:rust",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:salvo",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:sandpack",
+    "reason": "rule-not-met",
+    "detail": "npm @codesandbox/sandpack-react: cutoff 2023-12-14; major 0: last=2022-06-27 higher_major=None higher_first=None fails=no higher major first published on/after 2023-06-27 (b); major 1: last=2023-02-08 higher_major=None higher_first=None fails=no higher major first published on/after 2024-02-08 (b)",
+    "registry": "npm",
+    "package_name": "@codesandbox/sandpack-react",
+    "source_url": "https://registry.npmjs.org/%40codesandbox%2Fsandpack-react",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2021-03-12",
+        "registry_last_published": "2022-06-27",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2023-06-27",
+        "fails": [
+          "no higher major first published on/after 2023-06-27 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2022-01-26",
+        "registry_last_published": "2023-02-08",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2024-02-08",
+        "fails": [
+          "no higher major first published on/after 2024-02-08 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:sanic",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:sax",
+    "reason": "rule-not-met",
+    "detail": "npm sax: cutoff 2023-12-14; major 0: last=2014-10-14 higher_major=None higher_first=None fails=no higher major first published on/after 2015-10-14 (b)",
+    "registry": "npm",
+    "package_name": "sax",
+    "source_url": "https://registry.npmjs.org/sax",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2011-02-09",
+        "registry_last_published": "2014-10-14",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2015-10-14",
+        "fails": [
+          "no higher major first published on/after 2015-10-14 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:scalar-api-reference",
+    "reason": "rule-not-met",
+    "detail": "npm @scalar/api-reference: cutoff 2023-12-14; major 0: last=2023-10-27 higher_major=None higher_first=None fails=no higher major first published on/after 2024-10-27 (b)",
+    "registry": "npm",
+    "package_name": "@scalar/api-reference",
+    "source_url": "https://registry.npmjs.org/%40scalar%2Fapi-reference",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2023-08-16",
+        "registry_last_published": "2023-10-27",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2024-10-27",
+        "fails": [
+          "no higher major first published on/after 2024-10-27 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:scanpy",
+    "reason": "rule-not-met",
+    "detail": "pypi scanpy: cutoff 2023-12-14; major 0: last=2018-02-26 higher_major=None higher_first=None fails=no higher major first published on/after 2019-02-26 (b)",
+    "registry": "pypi",
+    "package_name": "scanpy",
+    "source_url": "https://pypi.org/pypi/scanpy/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2017-07-24",
+        "registry_last_published": "2018-02-26",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2019-02-26",
+        "fails": [
+          "no higher major first published on/after 2019-02-26 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:scramp",
+    "reason": "rule-not-met",
+    "detail": "pypi scramp: cutoff 2023-12-14; major 0: last=2019-02-10 higher_major=None higher_first=None fails=no higher major first published on/after 2020-02-10 (b)",
+    "registry": "pypi",
+    "package_name": "scramp",
+    "source_url": "https://pypi.org/pypi/scramp/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2019-02-10",
+        "registry_last_published": "2019-02-10",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2020-02-10",
+        "fails": [
+          "no higher major first published on/after 2020-02-10 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:seldon",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:selectolax",
+    "reason": "rule-not-met",
+    "detail": "pypi selectolax: cutoff 2023-12-14; major 0: last=2026-09-29 higher_major=None higher_first=None fails=last-publish 2026-09-29 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-09-29 (b)",
+    "registry": "pypi",
+    "package_name": "selectolax",
+    "source_url": "https://pypi.org/pypi/selectolax/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2018-05-14",
+        "registry_last_published": "2026-09-29",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-09-29",
+        "fails": [
+          "last-publish 2026-09-29 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-09-29 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:semantic-release",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:semantic-ui",
+    "reason": "rule-not-met",
+    "detail": "npm semantic-ui: cutoff 2023-12-14; major 0: last=2014-09-15 higher_major=None higher_first=None fails=no higher major first published on/after 2015-09-15 (b); major 1: last=2015-05-20 higher_major=None higher_first=None fails=no higher major first published on/after 2016-05-20 (b)",
+    "registry": "npm",
+    "package_name": "semantic-ui",
+    "source_url": "https://registry.npmjs.org/semantic-ui",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2014-06-25",
+        "registry_last_published": "2014-09-15",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2015-09-15",
+        "fails": [
+          "no higher major first published on/after 2015-09-15 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2014-11-28",
+        "registry_last_published": "2015-05-20",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2016-05-20",
+        "fails": [
+          "no higher major first published on/after 2016-05-20 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:serde",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem='crates.io' package_name='serde' npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:serve-static",
+    "reason": "rule-not-met",
+    "detail": "npm serve-static: cutoff 2023-12-14; major 1: last=2025-12-15 higher_major=None higher_first=None fails=last-publish 2025-12-15 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-12-15 (b)",
+    "registry": "npm",
+    "package_name": "serve-static",
+    "source_url": "https://registry.npmjs.org/serve-static",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2014-03-06",
+        "registry_last_published": "2025-12-15",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-12-15",
+        "fails": [
+          "last-publish 2025-12-15 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-12-15 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:serverless-framework",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:sfml",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem='source' package_name='SFML' npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:shapely",
+    "reason": "rule-not-met",
+    "detail": "pypi shapely: cutoff 2023-12-14; major 1: last=2022-10-12 higher_major=None higher_first=None fails=no higher major first published on/after 2023-10-12 (b)",
+    "registry": "pypi",
+    "package_name": "shapely",
+    "source_url": "https://pypi.org/pypi/shapely/json",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2007-10-23",
+        "registry_last_published": "2022-10-12",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2023-10-12",
+        "fails": [
+          "no higher major first published on/after 2023-10-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:sherpa-onnx",
+    "reason": "rule-not-met",
+    "detail": "pypi sherpa-onnx: cutoff 2023-12-14; major 1: last=2026-09-10 higher_major=None higher_first=None fails=last-publish 2026-09-10 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-09-10 (b)",
+    "registry": "pypi",
+    "package_name": "sherpa-onnx",
+    "source_url": "https://pypi.org/pypi/sherpa-onnx/json",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2023-11-21",
+        "registry_last_published": "2026-09-10",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-09-10",
+        "fails": [
+          "last-publish 2026-09-10 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-09-10 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:shiki",
+    "reason": "rule-not-met",
+    "detail": "npm shiki: cutoff 2023-12-14; major 0: last=2023-12-15 higher_major=2 higher_first=2025-01-20 fails=last-publish 2023-12-15 after 2023-12-14 cutoff (a/c); major 1: last=2025-01-30 higher_major=4 higher_first=2026-02-27 fails=last-publish 2025-01-30 after 2023-12-14 cutoff (a/c); major 2: last=2025-02-18 higher_major=4 higher_first=2026-02-27 fails=last-publish 2025-02-18 after 2023-12-14 cutoff (a/c); major 3: last=2026-02-25 higher_major=None higher_first=None fails=last-publish 2026-02-25 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-02-25 (b)",
+    "registry": "npm",
+    "package_name": "shiki",
+    "source_url": "https://registry.npmjs.org/shiki",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2014-05-07",
+        "registry_last_published": "2023-12-15",
+        "higher_major": "2",
+        "higher_major_first_published": "2025-01-20",
+        "required_higher_first_on_or_after": "2024-12-15",
+        "fails": [
+          "last-publish 2023-12-15 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2024-01-26",
+        "registry_last_published": "2025-01-30",
+        "higher_major": "4",
+        "higher_major_first_published": "2026-02-27",
+        "required_higher_first_on_or_after": "2026-01-30",
+        "fails": [
+          "last-publish 2025-01-30 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2025-01-20",
+        "registry_last_published": "2025-02-18",
+        "higher_major": "4",
+        "higher_major_first_published": "2026-02-27",
+        "required_higher_first_on_or_after": "2026-02-18",
+        "fails": [
+          "last-publish 2025-02-18 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "3",
+        "registry_first_published": "2025-02-18",
+        "registry_last_published": "2026-02-25",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-02-25",
+        "fails": [
+          "last-publish 2026-02-25 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-02-25 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:shopify-flash-list",
+    "reason": "rule-not-met",
+    "detail": "npm @shopify/flash-list: cutoff 2023-12-14; major 1: last=2025-06-17 higher_major=None higher_first=None fails=last-publish 2025-06-17 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-06-17 (b)",
+    "registry": "npm",
+    "package_name": "@shopify/flash-list",
+    "source_url": "https://registry.npmjs.org/%40shopify%2Fflash-list",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2022-06-30",
+        "registry_last_published": "2025-06-17",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-06-17",
+        "fails": [
+          "last-publish 2025-06-17 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-06-17 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:sidekiq",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem='RubyGems' package_name='sidekiq' npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:skaffold",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:skopeo",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:skyvern",
+    "reason": "rule-not-met",
+    "detail": "pypi skyvern: cutoff 2023-12-14; major 0: last=2025-11-11 higher_major=None higher_first=None fails=last-publish 2025-11-11 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-11-11 (b)",
+    "registry": "pypi",
+    "package_name": "skyvern",
+    "source_url": "https://pypi.org/pypi/skyvern/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2025-02-06",
+        "registry_last_published": "2025-11-11",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-11-11",
+        "fails": [
+          "last-publish 2025-11-11 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-11-11 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:slim",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:smol",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:smol-toml",
+    "reason": "rule-not-met",
+    "detail": "npm smol-toml: cutoff 2023-12-14; major 0: last=2023-05-07 higher_major=None higher_first=None fails=no higher major first published on/after 2024-05-07 (b)",
+    "registry": "npm",
+    "package_name": "smol-toml",
+    "source_url": "https://registry.npmjs.org/smol-toml",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2023-05-07",
+        "registry_last_published": "2023-05-07",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2024-05-07",
+        "fails": [
+          "no higher major first published on/after 2024-05-07 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:soketi",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:solidstart",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:sonarqube",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:sortablejs",
+    "reason": "rule-not-met",
+    "detail": "npm sortablejs: cutoff 2023-12-14; major 0: last=2014-12-08 higher_major=None higher_first=None fails=no higher major first published on/after 2015-12-08 (b)",
+    "registry": "npm",
+    "package_name": "sortablejs",
+    "source_url": "https://registry.npmjs.org/sortablejs",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2014-11-25",
+        "registry_last_published": "2014-12-08",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2015-12-08",
+        "fails": [
+          "no higher major first published on/after 2015-12-08 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:spack",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:speakeasy",
+    "reason": "rule-not-met",
+    "detail": "npm speakeasy: cutoff 2023-12-14; major 1: last=2016-01-23 higher_major=None higher_first=None fails=no higher major first published on/after 2017-01-23 (b)",
+    "registry": "npm",
+    "package_name": "speakeasy",
+    "source_url": "https://registry.npmjs.org/speakeasy",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2011-11-03",
+        "registry_last_published": "2016-01-23",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2017-01-23",
+        "fails": [
+          "no higher major first published on/after 2017-01-23 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:spin",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:spring-ai",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:sqlectron",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:sqlfluff",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:srvx",
+    "reason": "rule-not-met",
+    "detail": "npm srvx: cutoff 2023-12-14; major 0: last=2026-09-02 higher_major=None higher_first=None fails=last-publish 2026-09-02 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-09-02 (b)",
+    "registry": "npm",
+    "package_name": "srvx",
+    "source_url": "https://registry.npmjs.org/srvx",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2024-09-16",
+        "registry_last_published": "2026-09-02",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-09-02",
+        "fails": [
+          "last-publish 2026-09-02 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-09-02 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:sst",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:stack",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:stagehand",
+    "reason": "rule-not-met",
+    "detail": "npm @browserbasehq/stagehand: cutoff 2023-12-14; major 1: last=2025-03-16 higher_major=None higher_first=None fails=last-publish 2025-03-16 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-03-16 (b); major 2: last=2026-06-11 higher_major=None higher_first=None fails=last-publish 2026-06-11 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-06-11 (b); major 3: last=2026-12-11 higher_major=None higher_first=None fails=last-publish 2026-12-11 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-12-11 (b)",
+    "registry": "npm",
+    "package_name": "@browserbasehq/stagehand",
+    "source_url": "https://registry.npmjs.org/%40browserbasehq%2Fstagehand",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2024-10-29",
+        "registry_last_published": "2025-03-16",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-03-16",
+        "fails": [
+          "last-publish 2025-03-16 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-03-16 (b)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2025-03-16",
+        "registry_last_published": "2026-06-11",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-06-11",
+        "fails": [
+          "last-publish 2026-06-11 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-06-11 (b)"
+        ]
+      },
+      {
+        "major": "3",
+        "registry_first_published": "2025-10-29",
+        "registry_last_published": "2026-12-11",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-12-11",
+        "fails": [
+          "last-publish 2026-12-11 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-12-11 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:standard-version",
+    "reason": "rule-not-met",
+    "detail": "npm standard-version: cutoff 2023-12-14; major 8: last=2020-07-14 higher_major=None higher_first=None fails=no higher major first published on/after 2021-07-14 (b)",
+    "registry": "npm",
+    "package_name": "standard-version",
+    "source_url": "https://registry.npmjs.org/standard-version",
+    "majors": [
+      {
+        "major": "8",
+        "registry_first_published": "2020-05-06",
+        "registry_last_published": "2020-07-14",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2021-07-14",
+        "fails": [
+          "no higher major first published on/after 2021-07-14 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:starlette",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:starrocks",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:starship",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:statamic",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:staticcheck",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:statsig-js-client",
+    "reason": "rule-not-met",
+    "detail": "npm @statsig/js-client: cutoff 2023-12-14; major 1: last=2024-09-06 higher_major=None higher_first=None fails=last-publish 2024-09-06 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-09-06 (b); major 2: last=2024-09-04 higher_major=None higher_first=None fails=last-publish 2024-09-04 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-09-04 (b)",
+    "registry": "npm",
+    "package_name": "@statsig/js-client",
+    "source_url": "https://registry.npmjs.org/%40statsig%2Fjs-client",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2024-05-24",
+        "registry_last_published": "2024-09-06",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-09-06",
+        "fails": [
+          "last-publish 2024-09-06 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-09-06 (b)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2024-08-23",
+        "registry_last_published": "2024-09-04",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-09-04",
+        "fails": [
+          "last-publish 2024-09-04 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-09-04 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:storm",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:storybook",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:strace",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:strands-agents",
+    "reason": "rule-not-met",
+    "detail": "pypi strands-agents: cutoff 2023-12-14; major 0: last=2025-07-11 higher_major=None higher_first=None fails=last-publish 2025-07-11 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-07-11 (b)",
+    "registry": "pypi",
+    "package_name": "strands-agents",
+    "source_url": "https://pypi.org/pypi/strands-agents/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2025-05-14",
+        "registry_last_published": "2025-07-11",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-07-11",
+        "fails": [
+          "last-publish 2025-07-11 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-07-11 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:strongswan",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:subfinder",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:surrealdb",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:swagger",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:swoole",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:swr",
+    "reason": "rule-not-met",
+    "detail": "npm swr: cutoff 2023-12-14; major 0: last=2021-08-19 higher_major=None higher_first=None fails=no higher major first published on/after 2022-08-19 (b); major 1: last=2022-04-10 higher_major=None higher_first=None fails=no higher major first published on/after 2023-04-10 (b)",
+    "registry": "npm",
+    "package_name": "swr",
+    "source_url": "https://registry.npmjs.org/swr",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2018-04-06",
+        "registry_last_published": "2021-08-19",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2022-08-19",
+        "fails": [
+          "no higher major first published on/after 2022-08-19 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2021-03-28",
+        "registry_last_published": "2022-04-10",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2023-04-10",
+        "fails": [
+          "no higher major first published on/after 2023-04-10 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:sympy",
+    "reason": "rule-not-met",
+    "detail": "pypi sympy: cutoff 2023-12-14; major 0: last=2015-09-03 higher_major=None higher_first=None fails=no higher major first published on/after 2016-09-03 (b)",
+    "registry": "pypi",
+    "package_name": "sympy",
+    "source_url": "https://pypi.org/pypi/sympy/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2008-04-26",
+        "registry_last_published": "2015-09-03",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2016-09-03",
+        "fails": [
+          "no higher major first published on/after 2016-09-03 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tables",
+    "reason": "rule-not-met",
+    "detail": "pypi tables: cutoff 2023-12-14; major 2: last=2012-07-20 higher_major=None higher_first=None fails=no higher major first published on/after 2013-07-20 (b)",
+    "registry": "pypi",
+    "package_name": "tables",
+    "source_url": "https://pypi.org/pypi/tables/json",
+    "majors": [
+      {
+        "major": "2",
+        "registry_first_published": "2011-09-22",
+        "registry_last_published": "2012-07-20",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2013-07-20",
+        "fails": [
+          "no higher major first published on/after 2013-07-20 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:taiko",
+    "reason": "rule-not-met",
+    "detail": "npm taiko: cutoff 2023-12-14; major 0: last=2019-06-18 higher_major=None higher_first=None fails=no higher major first published on/after 2020-06-18 (b)",
+    "registry": "npm",
+    "package_name": "taiko",
+    "source_url": "https://registry.npmjs.org/taiko",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2017-10-27",
+        "registry_last_published": "2019-06-18",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2020-06-18",
+        "fails": [
+          "no higher major first published on/after 2020-06-18 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:talos",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:tanstack-form",
+    "reason": "rule-not-met",
+    "detail": "npm @tanstack/react-form: cutoff 2023-12-14; major 0: last=2025-03-02 higher_major=2 higher_first=2026-08-10 fails=last-publish 2025-03-02 after 2023-12-14 cutoff (a/c)",
+    "registry": "npm",
+    "package_name": "@tanstack/react-form",
+    "source_url": "https://registry.npmjs.org/%40tanstack%2Freact-form",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2023-04-25",
+        "registry_last_published": "2025-03-02",
+        "higher_major": "2",
+        "higher_major_first_published": "2026-08-10",
+        "required_higher_first_on_or_after": "2026-03-02",
+        "fails": [
+          "last-publish 2025-03-02 after 2023-12-14 cutoff (a/c)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tapable",
+    "reason": "rule-not-met",
+    "detail": "npm tapable: cutoff 2023-12-14; major 0: last=2018-11-27 higher_major=None higher_first=None fails=no higher major first published on/after 2019-11-27 (b); major 1: last=2019-04-12 higher_major=None higher_first=None fails=no higher major first published on/after 2020-04-12 (b)",
+    "registry": "npm",
+    "package_name": "tapable",
+    "source_url": "https://registry.npmjs.org/tapable",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2013-01-21",
+        "registry_last_published": "2018-11-27",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2019-11-27",
+        "fails": [
+          "no higher major first published on/after 2019-11-27 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2017-10-16",
+        "registry_last_published": "2019-04-12",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2020-04-12",
+        "fails": [
+          "no higher major first published on/after 2020-04-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tarantool",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:taskfile",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:tekton",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:tempo",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:temporal",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:temporalio-client",
+    "reason": "rule-not-met",
+    "detail": "npm @temporalio/client: cutoff 2023-12-14; major 0: last=2022-05-12 higher_major=None higher_first=None fails=no higher major first published on/after 2023-05-12 (b)",
+    "registry": "npm",
+    "package_name": "@temporalio/client",
+    "source_url": "https://registry.npmjs.org/%40temporalio%2Fclient",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2021-03-02",
+        "registry_last_published": "2022-05-12",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2023-05-12",
+        "fails": [
+          "no higher major first published on/after 2023-05-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:temporalio-worker",
+    "reason": "rule-not-met",
+    "detail": "npm @temporalio/worker: cutoff 2023-12-14; major 0: last=2022-05-17 higher_major=None higher_first=None fails=no higher major first published on/after 2023-05-17 (b)",
+    "registry": "npm",
+    "package_name": "@temporalio/worker",
+    "source_url": "https://registry.npmjs.org/%40temporalio%2Fworker",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2021-03-02",
+        "registry_last_published": "2022-05-17",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2023-05-17",
+        "fails": [
+          "no higher major first published on/after 2023-05-17 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tensorrt-llm",
+    "reason": "rule-not-met",
+    "detail": "pypi tensorrt-llm: cutoff 2023-12-14; major 0: last=2025-08-04 higher_major=None higher_first=None fails=last-publish 2025-08-04 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-08-04 (b)",
+    "registry": "pypi",
+    "package_name": "tensorrt-llm",
+    "source_url": "https://pypi.org/pypi/tensorrt-llm/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2023-10-20",
+        "registry_last_published": "2025-08-04",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-08-04",
+        "fails": [
+          "last-publish 2025-08-04 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-08-04 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:terminusdb",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:terragrunt",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:terser-webpack-plugin",
+    "reason": "rule-not-met",
+    "detail": "npm terser-webpack-plugin: cutoff 2023-12-14; major 1: last=2024-07-23 higher_major=None higher_first=None fails=last-publish 2024-07-23 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-07-23 (b); major 2: last=2020-08-12 higher_major=None higher_first=None fails=no higher major first published on/after 2021-08-12 (b); major 3: last=2020-08-03 higher_major=None higher_first=None fails=no higher major first published on/after 2021-08-03 (b); major 4: last=2020-10-07 higher_major=None higher_first=None fails=no higher major first published on/after 2021-10-07 (b)",
+    "registry": "npm",
+    "package_name": "terser-webpack-plugin",
+    "source_url": "https://registry.npmjs.org/terser-webpack-plugin",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2018-08-02",
+        "registry_last_published": "2024-07-23",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-07-23",
+        "fails": [
+          "last-publish 2024-07-23 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-07-23 (b)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2019-09-05",
+        "registry_last_published": "2020-08-12",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2021-08-12",
+        "fails": [
+          "no higher major first published on/after 2021-08-12 (b)"
+        ]
+      },
+      {
+        "major": "3",
+        "registry_first_published": "2020-05-01",
+        "registry_last_published": "2020-08-03",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2021-08-03",
+        "fails": [
+          "no higher major first published on/after 2021-08-03 (b)"
+        ]
+      },
+      {
+        "major": "4",
+        "registry_first_published": "2020-08-04",
+        "registry_last_published": "2020-10-07",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2021-10-07",
+        "fails": [
+          "no higher major first published on/after 2021-10-07 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:testcafe",
+    "reason": "single-major",
+    "detail": "tracked_majors count 1: ['1']"
+  },
+  {
+    "record_id": "tech:testcontainers-postgresql",
+    "reason": "rule-not-met",
+    "detail": "npm @testcontainers/postgresql: cutoff 2023-12-14; major 2: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 3: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 4: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 5: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 6: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 7: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 8: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 9: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 10: last=2025-05-23 higher_major=None higher_first=None fails=last-publ",
+    "registry": "npm",
+    "package_name": "@testcontainers/postgresql",
+    "source_url": "https://registry.npmjs.org/%40testcontainers%2Fpostgresql",
+    "majors": [
+      {
+        "major": "2",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "3",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "4",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "5",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "6",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "7",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "8",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "9",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "10",
+        "registry_first_published": "2023-07-27",
+        "registry_last_published": "2025-05-23",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-05-23",
+        "fails": [
+          "last-publish 2025-05-23 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-05-23 (b)"
+        ]
+      },
+      {
+        "major": "11",
+        "registry_first_published": "2025-05-27",
+        "registry_last_published": "2026-04-08",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-04-08",
+        "fails": [
+          "last-publish 2026-04-08 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-04-08 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:textual",
+    "reason": "rule-not-met",
+    "detail": "pypi textual: cutoff 2023-12-14; major 0: last=2024-12-05 higher_major=7 higher_first=2026-01-03 fails=last-publish 2024-12-05 after 2023-12-14 cutoff (a/c); major 1: last=2024-12-12 higher_major=7 higher_first=2026-01-03 fails=last-publish 2024-12-12 after 2023-12-14 cutoff (a/c); major 2: last=2025-02-26 higher_major=None higher_first=None fails=last-publish 2025-02-26 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-02-26 (b); major 3: last=2025-07-09 higher_major=None higher_first=None fails=last-publish 2025-07-09 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-07-09 (b); major 4: last=2025-07-25 higher_major=None higher_first=None fails=last-publish 2025-07-25 after 2023-12-14 cutoff (a/c),no higher major first published on/after",
+    "registry": "pypi",
+    "package_name": "textual",
+    "source_url": "https://pypi.org/pypi/textual/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2021-06-03",
+        "registry_last_published": "2024-12-05",
+        "higher_major": "7",
+        "higher_major_first_published": "2026-01-03",
+        "required_higher_first_on_or_after": "2025-12-05",
+        "fails": [
+          "last-publish 2024-12-05 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2024-12-12",
+        "registry_last_published": "2024-12-12",
+        "higher_major": "7",
+        "higher_major_first_published": "2026-01-03",
+        "required_higher_first_on_or_after": "2025-12-12",
+        "fails": [
+          "last-publish 2024-12-12 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2025-02-16",
+        "registry_last_published": "2025-02-26",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-02-26",
+        "fails": [
+          "last-publish 2025-02-26 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-02-26 (b)"
+        ]
+      },
+      {
+        "major": "3",
+        "registry_first_published": "2025-03-27",
+        "registry_last_published": "2025-07-09",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-07-09",
+        "fails": [
+          "last-publish 2025-07-09 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-07-09 (b)"
+        ]
+      },
+      {
+        "major": "4",
+        "registry_first_published": "2025-07-12",
+        "registry_last_published": "2025-07-25",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-07-25",
+        "fails": [
+          "last-publish 2025-07-25 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-07-25 (b)"
+        ]
+      },
+      {
+        "major": "5",
+        "registry_first_published": "2025-07-25",
+        "registry_last_published": "2025-08-07",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-08-07",
+        "fails": [
+          "last-publish 2025-08-07 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-08-07 (b)"
+        ]
+      },
+      {
+        "major": "6",
+        "registry_first_published": "2025-08-31",
+        "registry_last_published": "2026-01-02",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-01-02",
+        "fails": [
+          "last-publish 2026-01-02 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-01-02 (b)"
+        ]
+      },
+      {
+        "major": "7",
+        "registry_first_published": "2026-01-03",
+        "registry_last_published": "2026-01-30",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-01-30",
+        "fails": [
+          "last-publish 2026-01-30 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-01-30 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tfx",
+    "reason": "rule-not-met",
+    "detail": "pypi tfx: cutoff 2023-12-14; major 0: last=2021-07-09 higher_major=None higher_first=None fails=no higher major first published on/after 2022-07-09 (b)",
+    "registry": "pypi",
+    "package_name": "tfx",
+    "source_url": "https://pypi.org/pypi/tfx/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2019-03-02",
+        "registry_last_published": "2021-07-09",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2022-07-09",
+        "fails": [
+          "no higher major first published on/after 2022-07-09 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:theia",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:three-stdlib",
+    "reason": "rule-not-met",
+    "detail": "npm three-stdlib: cutoff 2023-12-14; major 0: last=2021-03-08 higher_major=None higher_first=None fails=no higher major first published on/after 2022-03-08 (b); major 1: last=2021-04-22 higher_major=None higher_first=None fails=no higher major first published on/after 2022-04-22 (b)",
+    "registry": "npm",
+    "package_name": "three-stdlib",
+    "source_url": "https://registry.npmjs.org/three-stdlib",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2021-02-24",
+        "registry_last_published": "2021-03-08",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2022-03-08",
+        "fails": [
+          "no higher major first published on/after 2022-03-08 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2021-03-08",
+        "registry_last_published": "2021-04-22",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2022-04-22",
+        "fails": [
+          "no higher major first published on/after 2022-04-22 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tilix",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:timescaledb",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:tinycolor2",
+    "reason": "rule-not-met",
+    "detail": "npm tinycolor2: cutoff 2023-12-14; major 0: last=2014-04-30 higher_major=None higher_first=None fails=no higher major first published on/after 2015-04-30 (b)",
+    "registry": "npm",
+    "package_name": "tinycolor2",
+    "source_url": "https://registry.npmjs.org/tinycolor2",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2012-09-12",
+        "registry_last_published": "2014-04-30",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2015-04-30",
+        "fails": [
+          "no higher major first published on/after 2015-04-30 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tiptap",
+    "reason": "rule-not-met",
+    "detail": "npm @tiptap/core: cutoff 2023-12-14; major 2: last=2026-09-04 higher_major=None higher_first=None fails=last-publish 2026-09-04 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-09-04 (b)",
+    "registry": "npm",
+    "package_name": "@tiptap/core",
+    "source_url": "https://registry.npmjs.org/%40tiptap%2Fcore",
+    "majors": [
+      {
+        "major": "2",
+        "registry_first_published": "2020-11-16",
+        "registry_last_published": "2026-09-04",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-09-04",
+        "fails": [
+          "last-publish 2026-09-04 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-09-04 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:together",
+    "reason": "rule-not-met",
+    "detail": "pypi together: cutoff 2023-12-14; major 0: last=2024-01-20 higher_major=2 higher_first=2025-11-25 fails=last-publish 2024-01-20 after 2023-12-14 cutoff (a/c); major 1: last=2026-10-22 higher_major=None higher_first=None fails=last-publish 2026-10-22 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-10-22 (b); major 2: last=2026-10-18 higher_major=None higher_first=None fails=last-publish 2026-10-18 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-10-18 (b)",
+    "registry": "pypi",
+    "package_name": "together",
+    "source_url": "https://pypi.org/pypi/together/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2023-04-05",
+        "registry_last_published": "2024-01-20",
+        "higher_major": "2",
+        "higher_major_first_published": "2025-11-25",
+        "required_higher_first_on_or_after": "2025-01-20",
+        "fails": [
+          "last-publish 2024-01-20 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2024-04-05",
+        "registry_last_published": "2026-10-22",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-10-22",
+        "fails": [
+          "last-publish 2026-10-22 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-10-22 (b)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2025-11-25",
+        "registry_last_published": "2026-10-18",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-10-18",
+        "fails": [
+          "last-publish 2026-10-18 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-10-18 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tomli",
+    "reason": "rule-not-met",
+    "detail": "pypi tomli: cutoff 2023-12-14; major 0: last=2021-06-06 higher_major=None higher_first=None fails=no higher major first published on/after 2022-06-06 (b); major 1: last=2021-12-13 higher_major=None higher_first=None fails=no higher major first published on/after 2022-12-13 (b)",
+    "registry": "pypi",
+    "package_name": "tomli",
+    "source_url": "https://pypi.org/pypi/tomli/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2021-05-27",
+        "registry_last_published": "2021-06-06",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2022-06-06",
+        "fails": [
+          "no higher major first published on/after 2022-06-06 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2021-06-08",
+        "registry_last_published": "2021-12-13",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2022-12-13",
+        "fails": [
+          "no higher major first published on/after 2022-12-13 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tomli-w",
+    "reason": "rule-not-met",
+    "detail": "pypi tomli-w: cutoff 2023-12-14; major 0: last=2021-10-19 higher_major=None higher_first=None fails=no higher major first published on/after 2022-10-19 (b)",
+    "registry": "pypi",
+    "package_name": "tomli-w",
+    "source_url": "https://pypi.org/pypi/tomli-w/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2021-06-30",
+        "registry_last_published": "2021-10-19",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2022-10-19",
+        "fails": [
+          "no higher major first published on/after 2022-10-19 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:toolz",
+    "reason": "rule-not-met",
+    "detail": "pypi toolz: cutoff 2023-12-14; major 0: last=2024-01-24 higher_major=None higher_first=None fails=last-publish 2024-01-24 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-01-24 (b)",
+    "registry": "pypi",
+    "package_name": "toolz",
+    "source_url": "https://pypi.org/pypi/toolz/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2013-09-11",
+        "registry_last_published": "2024-01-24",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-01-24",
+        "fails": [
+          "last-publish 2024-01-24 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-01-24 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:torchaudio",
+    "reason": "rule-not-met",
+    "detail": "pypi torchaudio: cutoff 2023-12-14; major 0: last=2022-12-15 higher_major=None higher_first=None fails=no higher major first published on/after 2023-12-15 (b)",
+    "registry": "pypi",
+    "package_name": "torchaudio",
+    "source_url": "https://pypi.org/pypi/torchaudio/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2019-08-08",
+        "registry_last_published": "2022-12-15",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2023-12-15",
+        "fails": [
+          "no higher major first published on/after 2023-12-15 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tortoise-orm",
+    "reason": "rule-not-met",
+    "detail": "pypi tortoise-orm: cutoff 2023-12-14; major 0: last=2026-02-02 higher_major=None higher_first=None fails=last-publish 2026-02-02 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-02-02 (b)",
+    "registry": "pypi",
+    "package_name": "tortoise-orm",
+    "source_url": "https://pypi.org/pypi/tortoise-orm/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2018-03-29",
+        "registry_last_published": "2026-02-02",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-02-02",
+        "fails": [
+          "last-publish 2026-02-02 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-02-02 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:toxiproxy",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:traceroot",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:tree-kill",
+    "reason": "rule-not-met",
+    "detail": "npm tree-kill: cutoff 2023-12-14; major 0: last=2015-05-15 higher_major=None higher_first=None fails=no higher major first published on/after 2016-05-15 (b)",
+    "registry": "npm",
+    "package_name": "tree-kill",
+    "source_url": "https://registry.npmjs.org/tree-kill",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2013-04-11",
+        "registry_last_published": "2015-05-15",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2016-05-15",
+        "fails": [
+          "no higher major first published on/after 2016-05-15 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:trigger-dev-sdk",
+    "reason": "rule-not-met",
+    "detail": "npm @trigger.dev/sdk: cutoff 2023-12-14; major 0: last=2026-12-11 higher_major=None higher_first=None fails=last-publish 2026-12-11 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-12-11 (b); major 2: last=2024-05-24 higher_major=None higher_first=None fails=last-publish 2024-05-24 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-05-24 (b); major 3: last=2025-03-04 higher_major=None higher_first=None fails=last-publish 2025-03-04 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-03-04 (b)",
+    "registry": "npm",
+    "package_name": "@trigger.dev/sdk",
+    "source_url": "https://registry.npmjs.org/%40trigger.dev%2Fsdk",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2023-01-13",
+        "registry_last_published": "2026-12-11",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-12-11",
+        "fails": [
+          "last-publish 2026-12-11 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-12-11 (b)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2023-06-09",
+        "registry_last_published": "2024-05-24",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-05-24",
+        "fails": [
+          "last-publish 2024-05-24 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-05-24 (b)"
+        ]
+      },
+      {
+        "major": "3",
+        "registry_first_published": "2024-03-27",
+        "registry_last_published": "2025-03-04",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-03-04",
+        "fails": [
+          "last-publish 2025-03-04 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-03-04 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:trino",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:triton",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:tsed",
+    "reason": "rule-not-met",
+    "detail": "npm @tsed/core: cutoff 2023-12-14; major 6: last=2024-12-10 higher_major=None higher_first=None fails=last-publish 2024-12-10 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-12-10 (b); major 7: last=2025-12-02 higher_major=None higher_first=None fails=last-publish 2025-12-02 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-12-02 (b)",
+    "registry": "npm",
+    "package_name": "@tsed/core",
+    "source_url": "https://registry.npmjs.org/%40tsed%2Fcore",
+    "majors": [
+      {
+        "major": "6",
+        "registry_first_published": "2020-08-17",
+        "registry_last_published": "2024-12-10",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-12-10",
+        "fails": [
+          "last-publish 2024-12-10 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-12-10 (b)"
+        ]
+      },
+      {
+        "major": "7",
+        "registry_first_published": "2021-09-26",
+        "registry_last_published": "2025-12-02",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-12-02",
+        "fails": [
+          "last-publish 2025-12-02 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-12-02 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tslib",
+    "reason": "rule-not-met",
+    "detail": "npm tslib: cutoff 2023-12-14; major 1: last=2020-10-09 higher_major=None higher_first=None fails=no higher major first published on/after 2021-10-09 (b)",
+    "registry": "npm",
+    "package_name": "tslib",
+    "source_url": "https://registry.npmjs.org/tslib",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2016-06-28",
+        "registry_last_published": "2020-10-09",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2021-10-09",
+        "fails": [
+          "no higher major first published on/after 2021-10-09 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:tweetnacl",
+    "reason": "rule-not-met",
+    "detail": "npm tweetnacl: cutoff 2023-12-14; major 0: last=2016-12-13 higher_major=None higher_first=None fails=no higher major first published on/after 2017-12-13 (b)",
+    "registry": "npm",
+    "package_name": "tweetnacl",
+    "source_url": "https://registry.npmjs.org/tweetnacl",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2014-07-08",
+        "registry_last_published": "2016-12-13",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2017-12-13",
+        "fails": [
+          "no higher major first published on/after 2017-12-13 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:ty",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:typedb",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:typedoc",
+    "reason": "rule-not-met",
+    "detail": "npm typedoc: no non-maximum unknown+released_at major candidates",
+    "registry": "npm",
+    "package_name": "typedoc",
+    "source_url": "https://registry.npmjs.org/typedoc",
+    "majors": []
+  },
+  {
+    "record_id": "tech:typeorm",
+    "reason": "rule-not-met",
+    "detail": "npm typeorm: cutoff 2023-12-14; major 0: last=2026-07-13 higher_major=None higher_first=None fails=last-publish 2026-07-13 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-07-13 (b)",
+    "registry": "npm",
+    "package_name": "typeorm",
+    "source_url": "https://registry.npmjs.org/typeorm",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2016-04-19",
+        "registry_last_published": "2026-07-13",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-07-13",
+        "fails": [
+          "last-publish 2026-07-13 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-07-13 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:typescript-eslint",
+    "reason": "rule-not-met",
+    "detail": "npm typescript-eslint: cutoff 2023-12-14; major 4: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 5: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 6: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 7: last=2024-07-31 higher_major=None higher_first=None fails=last-publish 2024-07-31 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-07-31 (b)",
+    "registry": "npm",
+    "package_name": "typescript-eslint",
+    "source_url": "https://registry.npmjs.org/typescript-eslint",
+    "majors": [
+      {
+        "major": "4",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "5",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "6",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "7",
+        "registry_first_published": "2024-02-12",
+        "registry_last_published": "2024-07-31",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-07-31",
+        "fails": [
+          "last-publish 2024-07-31 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-07-31 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:typesense",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:uikit",
+    "reason": "rule-not-met",
+    "detail": "npm uikit: cutoff 2023-12-14; major 2: last=2017-05-31 higher_major=None higher_first=None fails=no higher major first published on/after 2018-05-31 (b)",
+    "registry": "npm",
+    "package_name": "uikit",
+    "source_url": "https://registry.npmjs.org/uikit",
+    "majors": [
+      {
+        "major": "2",
+        "registry_first_published": "2015-03-31",
+        "registry_last_published": "2017-05-31",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2018-05-31",
+        "fails": [
+          "no higher major first published on/after 2018-05-31 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:unbuild",
+    "reason": "rule-not-met",
+    "detail": "npm unbuild: cutoff 2023-12-14; major 1: last=2023-04-13 higher_major=None higher_first=None fails=no higher major first published on/after 2024-04-13 (b); major 2: last=2023-08-22 higher_major=None higher_first=None fails=no higher major first published on/after 2024-08-22 (b)",
+    "registry": "npm",
+    "package_name": "unbuild",
+    "source_url": "https://registry.npmjs.org/unbuild",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2015-11-08",
+        "registry_last_published": "2023-04-13",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2024-04-13",
+        "fails": [
+          "no higher major first published on/after 2024-04-13 (b)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2023-07-18",
+        "registry_last_published": "2023-08-22",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2024-08-22",
+        "fails": [
+          "no higher major first published on/after 2024-08-22 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:undetected-chromedriver",
+    "reason": "rule-not-met",
+    "detail": "pypi undetected-chromedriver: cutoff 2023-12-14; major 1: last=2020-12-19 higher_major=None higher_first=None fails=no higher major first published on/after 2021-12-19 (b); major 2: last=2021-05-01 higher_major=None higher_first=None fails=no higher major first published on/after 2022-05-01 (b)",
+    "registry": "pypi",
+    "package_name": "undetected-chromedriver",
+    "source_url": "https://pypi.org/pypi/undetected-chromedriver/json",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2020-09-03",
+        "registry_last_published": "2020-12-19",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2021-12-19",
+        "fails": [
+          "no higher major first published on/after 2021-12-19 (b)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2021-01-17",
+        "registry_last_published": "2021-05-01",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2022-05-01",
+        "fails": [
+          "no higher major first published on/after 2022-05-01 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:unleash",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:unplugin",
+    "reason": "rule-not-met",
+    "detail": "npm unplugin: cutoff 2023-12-14; major 2: last=2025-11-22 higher_major=None higher_first=None fails=last-publish 2025-11-22 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-11-22 (b)",
+    "registry": "npm",
+    "package_name": "unplugin",
+    "source_url": "https://registry.npmjs.org/unplugin",
+    "majors": [
+      {
+        "major": "2",
+        "registry_first_published": "2024-11-28",
+        "registry_last_published": "2025-11-22",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-11-22",
+        "fails": [
+          "last-publish 2025-11-22 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-11-22 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:upstash-redis",
+    "reason": "rule-not-met",
+    "detail": "npm @upstash/redis: cutoff 2023-12-14; major 0: last=2026-12-13 higher_major=None higher_first=None fails=last-publish 2026-12-13 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-12-13 (b)",
+    "registry": "npm",
+    "package_name": "@upstash/redis",
+    "source_url": "https://registry.npmjs.org/%40upstash%2Fredis",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2021-10-22",
+        "registry_last_published": "2026-12-13",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-12-13",
+        "fails": [
+          "last-publish 2026-12-13 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-12-13 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:uptrace",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:vaadin",
+    "reason": "rule-not-met",
+    "detail": "npm @vaadin/react-components: no non-maximum unknown+released_at major candidates",
+    "registry": "npm",
+    "package_name": "@vaadin/react-components",
+    "source_url": "https://registry.npmjs.org/%40vaadin%2Freact-components",
+    "majors": []
+  },
+  {
+    "record_id": "tech:vald",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:valibot",
+    "reason": "rule-not-met",
+    "detail": "npm valibot: cutoff 2023-12-14; major 0: last=2024-09-20 higher_major=None higher_first=None fails=last-publish 2024-09-20 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-09-20 (b)",
+    "registry": "npm",
+    "package_name": "valibot",
+    "source_url": "https://registry.npmjs.org/valibot",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2023-07-12",
+        "registry_last_published": "2024-09-20",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-09-20",
+        "fails": [
+          "last-publish 2024-09-20 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-09-20 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:vcpkg",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:vespa",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:viem",
+    "reason": "rule-not-met",
+    "detail": "npm viem: cutoff 2023-12-14; major 0: last=2026-12-14 higher_major=None higher_first=None fails=last-publish 2026-12-14 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-12-14 (b); major 1: last=2024-01-02 higher_major=3 higher_first=2026-07-28 fails=last-publish 2024-01-02 after 2023-12-14 cutoff (a/c)",
+    "registry": "npm",
+    "package_name": "viem",
+    "source_url": "https://registry.npmjs.org/viem",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2022-06-11",
+        "registry_last_published": "2026-12-14",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-12-14",
+        "fails": [
+          "last-publish 2026-12-14 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-12-14 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2023-06-06",
+        "registry_last_published": "2024-01-02",
+        "higher_major": "3",
+        "higher_major_first_published": "2026-07-28",
+        "required_higher_first_on_or_after": "2025-01-02",
+        "fails": [
+          "last-publish 2024-01-02 after 2023-12-14 cutoff (a/c)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:vite-plugin-pwa",
+    "reason": "rule-not-met",
+    "detail": "npm vite-plugin-pwa: cutoff 2023-12-14; major 0: last=2025-03-21 higher_major=2 higher_first=2026-10-03 fails=last-publish 2025-03-21 after 2023-12-14 cutoff (a/c); major 1: last=2026-05-05 higher_major=None higher_first=None fails=last-publish 2026-05-05 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-05-05 (b)",
+    "registry": "npm",
+    "package_name": "vite-plugin-pwa",
+    "source_url": "https://registry.npmjs.org/vite-plugin-pwa",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2020-08-20",
+        "registry_last_published": "2025-03-21",
+        "higher_major": "2",
+        "higher_major_first_published": "2026-10-03",
+        "required_higher_first_on_or_after": "2026-03-21",
+        "fails": [
+          "last-publish 2025-03-21 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2025-03-29",
+        "registry_last_published": "2026-05-05",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-05-05",
+        "fails": [
+          "last-publish 2026-05-05 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-05-05 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:vitess",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:vscode-vsce",
+    "reason": "rule-not-met",
+    "detail": "npm @vscode/vsce: cutoff 2023-12-14; major 1: last=None higher_major=None higher_first=None fails=major-not-in-registry; major 2: last=2024-08-15 higher_major=4 higher_first=2026-09-14 fails=last-publish 2024-08-15 after 2023-12-14 cutoff (a/c); major 3: last=2026-09-08 higher_major=None higher_first=None fails=last-publish 2026-09-08 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-09-08 (b)",
+    "registry": "npm",
+    "package_name": "@vscode/vsce",
+    "source_url": "https://registry.npmjs.org/%40vscode%2Fvsce",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": null,
+        "registry_last_published": null,
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": null,
+        "fails": [
+          "major-not-in-registry"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2022-12-02",
+        "registry_last_published": "2024-08-15",
+        "higher_major": "4",
+        "higher_major_first_published": "2026-09-14",
+        "required_higher_first_on_or_after": "2025-08-15",
+        "fails": [
+          "last-publish 2024-08-15 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "3",
+        "registry_first_published": "2024-08-16",
+        "registry_last_published": "2026-09-08",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-09-08",
+        "fails": [
+          "last-publish 2026-09-08 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-09-08 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:wafw00f",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:wagmi",
+    "reason": "rule-not-met",
+    "detail": "npm wagmi: cutoff 2023-12-14; major 0: last=2026-05-26 higher_major=None higher_first=None fails=last-publish 2026-05-26 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-05-26 (b); major 1: last=2024-01-03 higher_major=3 higher_first=2025-11-19 fails=last-publish 2024-01-03 after 2023-12-14 cutoff (a/c); major 2: last=2025-11-19 higher_major=None higher_first=None fails=last-publish 2025-11-19 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-11-19 (b)",
+    "registry": "npm",
+    "package_name": "wagmi",
+    "source_url": "https://registry.npmjs.org/wagmi",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2021-11-04",
+        "registry_last_published": "2026-05-26",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-05-26",
+        "fails": [
+          "last-publish 2026-05-26 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-05-26 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2023-04-26",
+        "registry_last_published": "2024-01-03",
+        "higher_major": "3",
+        "higher_major_first_published": "2025-11-19",
+        "required_higher_first_on_or_after": "2025-01-03",
+        "fails": [
+          "last-publish 2024-01-03 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2023-09-12",
+        "registry_last_published": "2025-11-19",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-11-19",
+        "fails": [
+          "last-publish 2025-11-19 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-11-19 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:wagmi-core",
+    "reason": "rule-not-met",
+    "detail": "npm @wagmi/core: cutoff 2023-12-14; major 0: last=2026-05-26 higher_major=None higher_first=None fails=last-publish 2026-05-26 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-05-26 (b); major 1: last=2024-01-03 higher_major=3 higher_first=2025-11-19 fails=last-publish 2024-01-03 after 2023-12-14 cutoff (a/c); major 2: last=2025-10-14 higher_major=None higher_first=None fails=last-publish 2025-10-14 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-10-14 (b)",
+    "registry": "npm",
+    "package_name": "@wagmi/core",
+    "source_url": "https://registry.npmjs.org/%40wagmi%2Fcore",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2022-03-23",
+        "registry_last_published": "2026-05-26",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-05-26",
+        "fails": [
+          "last-publish 2026-05-26 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-05-26 (b)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2023-04-26",
+        "registry_last_published": "2024-01-03",
+        "higher_major": "3",
+        "higher_major_first_published": "2025-11-19",
+        "required_higher_first_on_or_after": "2025-01-03",
+        "fails": [
+          "last-publish 2024-01-03 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2023-09-12",
+        "registry_last_published": "2025-10-14",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-10-14",
+        "fails": [
+          "last-publish 2025-10-14 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-10-14 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:wasmer",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:watchfiles",
+    "reason": "rule-not-met",
+    "detail": "pypi watchfiles: cutoff 2023-12-14; major 0: last=2024-08-28 higher_major=None higher_first=None fails=last-publish 2024-08-28 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-08-28 (b)",
+    "registry": "pypi",
+    "package_name": "watchfiles",
+    "source_url": "https://pypi.org/pypi/watchfiles/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2022-03-15",
+        "registry_last_published": "2024-08-28",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-08-28",
+        "fails": [
+          "last-publish 2024-08-28 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-08-28 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:watchpack",
+    "reason": "rule-not-met",
+    "detail": "npm watchpack: cutoff 2023-12-14; major 1: last=2020-11-10 higher_major=None higher_first=None fails=no higher major first published on/after 2021-11-10 (b)",
+    "registry": "npm",
+    "package_name": "watchpack",
+    "source_url": "https://registry.npmjs.org/watchpack",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2016-02-09",
+        "registry_last_published": "2020-11-10",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2021-11-10",
+        "fails": [
+          "no higher major first published on/after 2021-11-10 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:web2py",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:websocket-client",
+    "reason": "rule-not-met",
+    "detail": "pypi websocket-client: cutoff 2023-12-14; major 0: last=2021-05-05 higher_major=None higher_first=None fails=no higher major first published on/after 2022-05-05 (b)",
+    "registry": "pypi",
+    "package_name": "websocket-client",
+    "source_url": "https://pypi.org/pypi/websocket-client/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2011-01-04",
+        "registry_last_published": "2021-05-05",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2022-05-05",
+        "fails": [
+          "no higher major first published on/after 2022-05-05 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:why-is-node-running",
+    "reason": "rule-not-met",
+    "detail": "npm why-is-node-running: cutoff 2023-12-14; major 2: last=2024-07-08 higher_major=None higher_first=None fails=last-publish 2024-07-08 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2025-07-08 (b)",
+    "registry": "npm",
+    "package_name": "why-is-node-running",
+    "source_url": "https://registry.npmjs.org/why-is-node-running",
+    "majors": [
+      {
+        "major": "2",
+        "registry_first_published": "2018-02-14",
+        "registry_last_published": "2024-07-08",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2025-07-08",
+        "fails": [
+          "last-publish 2024-07-08 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2025-07-08 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:whylogs",
+    "reason": "rule-not-met",
+    "detail": "pypi whylogs: cutoff 2023-12-14; major 0: last=2022-09-06 higher_major=None higher_first=None fails=no higher major first published on/after 2023-09-06 (b)",
+    "registry": "pypi",
+    "package_name": "whylogs",
+    "source_url": "https://pypi.org/pypi/whylogs/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2020-09-11",
+        "registry_last_published": "2022-09-06",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2023-09-06",
+        "fails": [
+          "no higher major first published on/after 2023-09-06 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:wikijs",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:windows-terminal",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:wiremock",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:woocommerce",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:wxwidgets",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:xenova-transformers",
+    "reason": "rule-not-met",
+    "detail": "npm @xenova/transformers: cutoff 2023-12-14; major 1: last=2023-04-22 higher_major=None higher_first=None fails=no higher major first published on/after 2024-04-22 (b)",
+    "registry": "npm",
+    "package_name": "@xenova/transformers",
+    "source_url": "https://registry.npmjs.org/%40xenova%2Ftransformers",
+    "majors": [
+      {
+        "major": "1",
+        "registry_first_published": "2023-03-03",
+        "registry_last_published": "2023-04-22",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2024-04-22",
+        "fails": [
+          "no higher major first published on/after 2024-04-22 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:xinference",
+    "reason": "rule-not-met",
+    "detail": "pypi xinference: cutoff 2023-12-14; major 0: last=2024-11-08 higher_major=2 higher_first=2026-01-31 fails=last-publish 2024-11-08 after 2023-12-14 cutoff (a/c); major 1: last=2026-01-13 higher_major=None higher_first=None fails=last-publish 2026-01-13 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-01-13 (b); major 2: last=2026-07-04 higher_major=None higher_first=None fails=last-publish 2026-07-04 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-07-04 (b); major 3: last=2026-09-25 higher_major=None higher_first=None fails=last-publish 2026-09-25 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-09-25 (b); major 4: last=2026-11-26 higher_major=None higher_first=None fails=last-publish 2026-11-26 after 2023-12-",
+    "registry": "pypi",
+    "package_name": "xinference",
+    "source_url": "https://pypi.org/pypi/xinference/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2023-07-07",
+        "registry_last_published": "2024-11-08",
+        "higher_major": "2",
+        "higher_major_first_published": "2026-01-31",
+        "required_higher_first_on_or_after": "2025-11-08",
+        "fails": [
+          "last-publish 2024-11-08 after 2023-12-14 cutoff (a/c)"
+        ]
+      },
+      {
+        "major": "1",
+        "registry_first_published": "2024-11-15",
+        "registry_last_published": "2026-01-13",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-01-13",
+        "fails": [
+          "last-publish 2026-01-13 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-01-13 (b)"
+        ]
+      },
+      {
+        "major": "2",
+        "registry_first_published": "2026-01-31",
+        "registry_last_published": "2026-07-04",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-07-04",
+        "fails": [
+          "last-publish 2026-07-04 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-07-04 (b)"
+        ]
+      },
+      {
+        "major": "3",
+        "registry_first_published": "2026-07-18",
+        "registry_last_published": "2026-09-25",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-09-25",
+        "fails": [
+          "last-publish 2026-09-25 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-09-25 (b)"
+        ]
+      },
+      {
+        "major": "4",
+        "registry_first_published": "2026-10-09",
+        "registry_last_published": "2026-11-26",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-11-26",
+        "fails": [
+          "last-publish 2026-11-26 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-11-26 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:xmltodict",
+    "reason": "rule-not-met",
+    "detail": "pypi xmltodict: cutoff 2023-12-14; major 0: last=2025-09-08 higher_major=None higher_first=None fails=last-publish 2025-09-08 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-09-08 (b)",
+    "registry": "pypi",
+    "package_name": "xmltodict",
+    "source_url": "https://pypi.org/pypi/xmltodict/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2012-08-28",
+        "registry_last_published": "2025-09-08",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-09-08",
+        "fails": [
+          "last-publish 2025-09-08 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-09-08 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:xtdb",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:xyflow-react",
+    "reason": "rule-not-met",
+    "detail": "npm @xyflow/react: cutoff 2023-12-14; major 12: last=2026-11-02 higher_major=None higher_first=None fails=last-publish 2026-11-02 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2027-11-02 (b)",
+    "registry": "npm",
+    "package_name": "@xyflow/react",
+    "source_url": "https://registry.npmjs.org/%40xyflow%2Freact",
+    "majors": [
+      {
+        "major": "12",
+        "registry_first_published": "2024-01-03",
+        "registry_last_published": "2026-11-02",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2027-11-02",
+        "fails": [
+          "last-publish 2026-11-02 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2027-11-02 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:yaak",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:yazi",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:yfinance",
+    "reason": "rule-not-met",
+    "detail": "pypi yfinance: cutoff 2023-12-14; major 0: last=2025-09-17 higher_major=None higher_first=None fails=last-publish 2025-09-17 after 2023-12-14 cutoff (a/c),no higher major first published on/after 2026-09-17 (b)",
+    "registry": "pypi",
+    "package_name": "yfinance",
+    "source_url": "https://pypi.org/pypi/yfinance/json",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2019-05-26",
+        "registry_last_published": "2025-09-17",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2026-09-17",
+        "fails": [
+          "last-publish 2025-09-17 after 2023-12-14 cutoff (a/c)",
+          "no higher major first published on/after 2026-09-17 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:yugabytedb",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:yup",
+    "reason": "rule-not-met",
+    "detail": "npm yup: cutoff 2023-12-14; major 0: last=2021-10-12 higher_major=None higher_first=None fails=no higher major first published on/after 2022-10-12 (b)",
+    "registry": "npm",
+    "package_name": "yup",
+    "source_url": "https://registry.npmjs.org/yup",
+    "majors": [
+      {
+        "major": "0",
+        "registry_first_published": "2014-10-18",
+        "registry_last_published": "2021-10-12",
+        "higher_major": null,
+        "higher_major_first_published": null,
+        "required_higher_first_on_or_after": "2022-10-12",
+        "fails": [
+          "no higher major first published on/after 2022-10-12 (b)"
+        ]
+      }
+    ]
+  },
+  {
+    "record_id": "tech:zephyr",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:zipkin",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:zitadel",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  },
+  {
+    "record_id": "tech:zrok",
+    "reason": "no-registry-identity",
+    "detail": "package_ecosystem=None package_name=None npm_package=None pypi_package=None"
+  }
+]

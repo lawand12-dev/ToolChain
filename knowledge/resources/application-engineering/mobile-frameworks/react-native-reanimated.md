@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.8.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.8.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2019-04-04"}, {major: "2", status: "unknown", released_at: "2021-03-04"}, {major: "3", status: "unknown", released_at: "2023-02-28"}, {major: "4", status: "current", released_at: "2025-07-23"}]}
+versions: {"scheme":"semver","latest_stable":"4.8.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-04-04"},{"major":"2","status":"eol","released_at":"2021-03-04"},{"major":"3","status":"unknown","released_at":"2023-02-28"},{"major":"4","status":"current","released_at":"2025-07-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Animations library for React Native built on worklets for 60fps motion."
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-native-reanimated). npm time: major 1 last published 2022-02-14; major 4 first published 2025-01-21; zero publishes since || npm time: majo…'
+    source_url: https://registry.npmjs.org/react-native-reanimated
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -37,26 +37,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2010-05-18"
+      status: eol
+      released_at: '2010-05-18'
     - major: '1'
-      status: unknown
-      released_at: "2010-07-23"
+      status: eol
+      released_at: '2010-07-23'
     - major: '2'
-      status: unknown
-      released_at: "2012-06-01"
+      status: eol
+      released_at: '2012-06-01'
     - major: '3'
-      status: unknown
-      released_at: "2013-03-29"
+      status: eol
+      released_at: '2013-03-29'
     - major: '4'
       status: unknown
-      released_at: "2014-07-15"
+      released_at: '2014-07-15'
     - major: '5'
       status: unknown
-      released_at: "2018-03-05"
+      released_at: '2018-03-05'
     - major: '6'
       status: current
-      released_at: "2019-03-01"
+      released_at: '2019-03-01'
 fit:
   use_when:
     - {statement: "You build Python network services that must hold many concurrent connections, streams, or WebSockets.", evidence_ids: ["ev-002"]}
@@ -85,6 +85,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/tornado/json). pypi releases: major 0 last published 2010-05-18; major 2 first published 2012-06-01; zero publishes since || pypi releases: major 1 la…'
+    source_url: https://pypi.org/pypi/tornado/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Tornado releases."
   - "Supported Python versions per Tornado release were not pinned in this revision."

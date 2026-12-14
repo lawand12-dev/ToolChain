@@ -47,68 +47,68 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2011-10-05"
+      status: eol
+      released_at: '2011-10-05'
     - major: '1'
-      status: unknown
-      released_at: "2015-05-07"
+      status: eol
+      released_at: '2015-05-07'
     - major: '2'
-      status: unknown
-      released_at: "2015-09-27"
+      status: eol
+      released_at: '2015-09-27'
     - major: '3'
-      status: unknown
-      released_at: "2015-12-30"
+      status: eol
+      released_at: '2015-12-30'
     - major: '4'
-      status: unknown
-      released_at: "2015-12-31"
+      status: eol
+      released_at: '2015-12-31'
     - major: '5'
-      status: unknown
-      released_at: "2016-01-04"
+      status: eol
+      released_at: '2016-01-04'
     - major: '6'
-      status: unknown
-      released_at: "2016-07-01"
+      status: eol
+      released_at: '2016-07-01'
     - major: '7'
-      status: unknown
-      released_at: "2016-08-27"
+      status: eol
+      released_at: '2016-08-27'
     - major: '8'
-      status: unknown
-      released_at: "2016-10-25"
+      status: eol
+      released_at: '2016-10-25'
     - major: '9'
-      status: unknown
-      released_at: "2017-01-08"
+      status: eol
+      released_at: '2017-01-08'
     - major: '10'
-      status: unknown
-      released_at: "2017-01-28"
+      status: eol
+      released_at: '2017-01-28'
     - major: '11'
-      status: unknown
-      released_at: "2017-11-26"
+      status: eol
+      released_at: '2017-11-26'
     - major: '12'
-      status: unknown
-      released_at: "2018-05-17"
+      status: eol
+      released_at: '2018-05-17'
     - major: '13'
-      status: unknown
-      released_at: "2019-04-26"
+      status: eol
+      released_at: '2019-04-26'
     - major: '14'
-      status: unknown
-      released_at: "2019-05-18"
+      status: eol
+      released_at: '2019-05-18'
     - major: '15'
-      status: unknown
-      released_at: "2021-03-31"
+      status: eol
+      released_at: '2021-03-31'
     - major: '16'
       status: unknown
-      released_at: "2022-03-05"
+      released_at: '2022-03-05'
     - major: '18'
       status: unknown
-      released_at: "2023-09-15"
+      released_at: '2023-09-15'
     - major: '19'
       status: unknown
-      released_at: "2024-05-21"
+      released_at: '2024-05-21'
     - major: '20'
       status: unknown
-      released_at: "2024-06-24"
+      released_at: '2024-06-24'
     - major: '21'
       status: current
-      released_at: "2024-07-08"
+      released_at: '2024-07-08'
 fit:
   use_when:
     - statement: "A Node.js project wants a TAP-producing runner with subtests, coverage, snapshots, and mocking in one dependency."
@@ -165,6 +165,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/tap). npm time: major 0 last published 2015-02-27; major 6 first published 2016-07-01; zero publishes since || npm time: major 1 last published 2…'
+    source_url: https://registry.npmjs.org/tap
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable tap version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Coverage provider details (v8 vs babel/istanbul hooks) vary by major; verify the pinned major's docs."

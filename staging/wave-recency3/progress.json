@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-12-14",
+  "population_records": 400,
+  "population_unknown_released_entries": 2062,
+  "processed_records": 400,
+  "drafted_records": 221,
+  "drafted_entries": 1151,
+  "residual_records": 179,
+  "residual_by_reason": {
+    "no-registry-identity": 93,
+    "rule-not-met": 85,
+    "single-major": 1
+  },
+  "fetches_used": 306,
+  "fetches_cap": 600,
+  "next_ur_index": 400,
+  "next_unprocessed_record_id": null,
+  "stop_reason": "population-exhausted"
+}

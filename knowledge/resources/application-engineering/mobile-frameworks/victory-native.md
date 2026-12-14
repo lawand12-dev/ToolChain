@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 44.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "44.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-07-28"}, {major: "30", status: "unknown", released_at: "2018-07-23"}, {major: "31", status: "unknown", released_at: "2018-11-11"}, {major: "32", status: "unknown", released_at: "2019-03-15"}, {major: "33", status: "unknown", released_at: "2019-08-22"}, {major: "34", status: "unknown", released_at: "2019-12-24"}, {major: "35", status: "unknown", released_at: "2020-06-28"}, {major: "36", status: "unknown", released_at: "2021-11-03"}, {major: "37", status: "unknown", released_at: "2024-03-18"}, {major: "40", status: "unknown", released_at: "2023-10-02"}, {major: "41", status: "unknown", released_at: "2024-06-03"}, {major: "42", status: "unknown", released_at: "2026-08-25"}, {major: "43", status: "unknown", released_at: "2026-10-20"}, {major: "44", status: "current", released_at: "2026-12-01"}]}
+versions: {"scheme":"semver","latest_stable":"44.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-07-28"},{"major":"30","status":"eol","released_at":"2018-07-23"},{"major":"31","status":"eol","released_at":"2018-11-11"},{"major":"32","status":"eol","released_at":"2019-03-15"},{"major":"33","status":"eol","released_at":"2019-08-22"},{"major":"34","status":"eol","released_at":"2019-12-24"},{"major":"35","status":"eol","released_at":"2020-06-28"},{"major":"36","status":"unknown","released_at":"2021-11-03"},{"major":"37","status":"unknown","released_at":"2024-03-18"},{"major":"40","status":"unknown","released_at":"2023-10-02"},{"major":"41","status":"unknown","released_at":"2024-06-03"},{"major":"42","status":"unknown","released_at":"2026-08-25"},{"major":"43","status":"unknown","released_at":"2026-10-20"},{"major":"44","status":"current","released_at":"2026-12-01"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Victory charting components for React Native."
@@ -99,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/victory-native). npm time: major 0 last published 2018-06-23; major 33 first published 2019-08-22; zero publishes since || npm time: major 30 las…'
+    source_url: https://registry.npmjs.org/victory-native
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -27,7 +27,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "Headless counterpart to rendered grids: TanStack/table is distinct from TanStack/query; you own markup and styling."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.3.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-01-19"}, {major: "8", status: "unknown", released_at: "2022-06-27"}, {major: "9", status: "current", released_at: "2026-08-04"}]}
+versions: {"scheme":"semver","latest_stable":"9.3.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2022-01-19"},{"major":"8","status":"unknown","released_at":"2022-06-27"},{"major":"9","status":"current","released_at":"2026-08-04"}]}
 fit:
   use_when:
     - {statement: "Data tables/grids where you need full control of markup/styles with headless sorting, filtering, grouping, and pagination logic.", evidence_ids: ["ev-002"]}
@@ -56,6 +56,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40tanstack%2Freact-table). npm time: major 0 last published 2022-01-24; major 9 first published 2024-05-21; zero publishes since'
+    source_url: https://registry.npmjs.org/%40tanstack%2Freact-table
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Optimal virtualization approach per framework adapter was not pinned in this revision."
   - "Exact latest stable patch version was not pinned; check TanStack/table releases."
