@@ -46,6 +46,8 @@ versions:
     - major: '11'
       status: eol
       released_at: '2024-03-13'
+      snapshot_path: "knowledge/versions/tech-laravel/11.md"
+      migration_url: "https://endoflife.date/api/v1/products/laravel/releases/10"
       eol_at: '2026-03-12'
     - major: '12'
       status: current

@@ -45,6 +45,8 @@ versions:
     - major: '3'
       status: eol
       released_at: '2016-03-11'
+      snapshot_path: "knowledge/versions/tech-marko/3.md"
+      migration_url: "https://registry.npmjs.org/marko"
     - major: '4'
       status: unknown
       released_at: '2017-03-02'

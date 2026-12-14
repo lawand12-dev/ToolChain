@@ -50,24 +50,38 @@ versions:
     - major: '2'
       status: eol
       released_at: '2006-06-11'
+      snapshot_path: "knowledge/versions/tech-lucene/2.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json"
     - major: '3'
       status: eol
       released_at: '2009-11-25'
+      snapshot_path: "knowledge/versions/tech-lucene/3.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json"
     - major: '4'
       status: eol
       released_at: '2012-10-11'
+      snapshot_path: "knowledge/versions/tech-lucene/4.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json"
     - major: '5'
       status: eol
       released_at: '2015-02-19'
+      snapshot_path: "knowledge/versions/tech-lucene/5.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json"
     - major: '6'
       status: eol
       released_at: '2016-04-07'
+      snapshot_path: "knowledge/versions/tech-lucene/6.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json"
     - major: '7'
       status: eol
       released_at: '2017-09-19'
+      snapshot_path: "knowledge/versions/tech-lucene/7.md"
+      migration_url: "https://endoflife.date/api/v1/products/apache-lucene/releases/7"
     - major: '8'
       status: eol
       released_at: '2019-03-13'
+      snapshot_path: "knowledge/versions/tech-lucene/8.md"
+      migration_url: "https://endoflife.date/api/v1/products/apache-lucene/releases/7"
       eol_at: '2024-10-14'
     - major: '9'
       status: supported

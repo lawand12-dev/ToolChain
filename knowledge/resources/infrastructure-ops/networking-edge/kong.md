@@ -52,9 +52,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2018-12-19'
+      snapshot_path: "knowledge/versions/tech-kong/1.md"
+      migration_url: "https://api.github.com/repos/Kong/kong/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2020-02-27'
+      snapshot_path: "knowledge/versions/tech-kong/2.md"
+      migration_url: "https://endoflife.date/api/v1/products/kong-gateway/releases/2.8"
       eol_at: '2024-06-24'
     - major: '3'
       status: current

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.22.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.22.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-12-09"},{"major":"1","status":"eol","released_at":"2021-03-24"},{"major":"2","status":"eol","released_at":"2022-01-13"},{"major":"3","status":"eol","released_at":"2023-05-23"},{"major":"4","status":"unknown","released_at":"2024-02-01"},{"major":"5","status":"unknown","released_at":"2024-12-31"},{"major":"6","status":"current","released_at":"2026-07-22"}]}
+versions: {"scheme":"semver","latest_stable":"6.22.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-12-09"},{"major":"1","status":"eol","released_at":"2021-03-24","snapshot_path":"knowledge/versions/tech-maplibre-gl/1.md","migration_url":"https://registry.npmjs.org/maplibre-gl"},{"major":"2","status":"eol","released_at":"2022-01-13","snapshot_path":"knowledge/versions/tech-maplibre-gl/2.md","migration_url":"https://registry.npmjs.org/maplibre-gl"},{"major":"3","status":"eol","released_at":"2023-05-23","snapshot_path":"knowledge/versions/tech-maplibre-gl/3.md","migration_url":"https://registry.npmjs.org/maplibre-gl"},{"major":"4","status":"unknown","released_at":"2024-02-01"},{"major":"5","status":"unknown","released_at":"2024-12-31"},{"major":"6","status":"current","released_at":"2026-07-22"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: MapLibre GL JS vector map library forked from Mapbox GL."

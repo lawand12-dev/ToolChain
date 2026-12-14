@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"2.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-06-25"},{"major":"1","status":"eol","released_at":"2016-04-05"},{"major":"2","status":"current","released_at":"2026-10-04"}]}
+versions: {"scheme":"semver","latest_stable":"2.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-06-25"},{"major":"1","status":"eol","released_at":"2016-04-05","snapshot_path":"knowledge/versions/tech-he/1.md","migration_url":"https://registry.npmjs.org/he"},{"major":"2","status":"current","released_at":"2026-10-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A robust HTML entities encoder/decoder with full Unicode support."

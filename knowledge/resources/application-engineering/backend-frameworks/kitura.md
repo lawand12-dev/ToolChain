@@ -42,9 +42,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-09-22'
+      snapshot_path: "knowledge/versions/tech-kitura/1.md"
+      migration_url: "https://api.github.com/repos/Kitura/Kitura/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2017-10-27'
+      snapshot_path: "knowledge/versions/tech-kitura/2.md"
+      migration_url: "https://api.github.com/repos/Kitura/Kitura/releases?per_page=100&page=1"
     - major: '3'
       status: current
       released_at: '2022-09-18'

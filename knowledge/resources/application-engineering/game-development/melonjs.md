@@ -42,48 +42,78 @@ versions:
     - major: '1'
       status: eol
       released_at: '2014-05-29'
+      snapshot_path: "knowledge/versions/tech-melonjs/1.md"
+      migration_url: "https://api.github.com/repos/melonjs/melonJS/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2014-11-18'
+      snapshot_path: "knowledge/versions/tech-melonjs/2.md"
+      migration_url: "https://api.github.com/repos/melonjs/melonJS/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2015-11-03'
+      snapshot_path: "knowledge/versions/tech-melonjs/3.md"
+      migration_url: "https://api.github.com/repos/melonjs/melonJS/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2016-11-29'
+      snapshot_path: "knowledge/versions/tech-melonjs/4.md"
+      migration_url: "https://registry.npmjs.org/melonjs"
     - major: '5'
       status: eol
       released_at: '2017-12-01'
+      snapshot_path: "knowledge/versions/tech-melonjs/5.md"
+      migration_url: "https://api.github.com/repos/melonjs/melonJS/releases?per_page=100&page=1"
     - major: '6'
       status: eol
       released_at: '2018-08-13'
+      snapshot_path: "knowledge/versions/tech-melonjs/6.md"
+      migration_url: "https://api.github.com/repos/melonjs/melonJS/releases?per_page=100&page=1"
     - major: '7'
       status: eol
       released_at: '2019-03-26'
+      snapshot_path: "knowledge/versions/tech-melonjs/7.md"
+      migration_url: "https://registry.npmjs.org/melonjs"
     - major: '8'
       status: eol
       released_at: '2020-08-12'
+      snapshot_path: "knowledge/versions/tech-melonjs/8.md"
+      migration_url: "https://registry.npmjs.org/melonjs"
     - major: '9'
       status: eol
       released_at: '2021-09-24'
+      snapshot_path: "knowledge/versions/tech-melonjs/9.md"
+      migration_url: "https://registry.npmjs.org/melonjs"
     - major: '10'
       status: eol
       released_at: '2021-10-25'
+      snapshot_path: "knowledge/versions/tech-melonjs/10.md"
+      migration_url: "https://registry.npmjs.org/melonjs"
     - major: '11'
       status: eol
       released_at: '2022-06-23'
+      snapshot_path: "knowledge/versions/tech-melonjs/11.md"
+      migration_url: "https://registry.npmjs.org/melonjs"
     - major: '12'
       status: eol
       released_at: '2022-06-27'
+      snapshot_path: "knowledge/versions/tech-melonjs/12.md"
+      migration_url: "https://registry.npmjs.org/melonjs"
     - major: '13'
       status: eol
       released_at: '2022-07-18'
+      snapshot_path: "knowledge/versions/tech-melonjs/13.md"
+      migration_url: "https://registry.npmjs.org/melonjs"
     - major: '14'
       status: eol
       released_at: '2022-10-11'
+      snapshot_path: "knowledge/versions/tech-melonjs/14.md"
+      migration_url: "https://registry.npmjs.org/melonjs"
     - major: '15'
       status: eol
       released_at: '2023-03-18'
+      snapshot_path: "knowledge/versions/tech-melonjs/15.md"
+      migration_url: "https://registry.npmjs.org/melonjs"
     - major: '16'
       status: unknown
       released_at: '2024-02-03'

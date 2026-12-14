@@ -52,6 +52,8 @@ versions:
     - major: '3'
       status: eol
       released_at: '2018-02-06'
+      snapshot_path: "knowledge/versions/tech-jasmine/3.md"
+      migration_url: "https://registry.npmjs.org/jasmine-core"
     - major: '4'
       status: unknown
       released_at: '2022-01-01'

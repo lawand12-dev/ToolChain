@@ -42,15 +42,23 @@ versions:
     - major: '1'
       status: eol
       released_at: '2018-01-05'
+      snapshot_path: "knowledge/versions/tech-graphql-yoga/1.md"
+      migration_url: "https://registry.npmjs.org/graphql-yoga"
     - major: '2'
       status: eol
       released_at: '2022-03-28'
+      snapshot_path: "knowledge/versions/tech-graphql-yoga/2.md"
+      migration_url: "https://registry.npmjs.org/graphql-yoga"
     - major: '3'
       status: eol
       released_at: '2022-11-15'
+      snapshot_path: "knowledge/versions/tech-graphql-yoga/3.md"
+      migration_url: "https://registry.npmjs.org/graphql-yoga"
     - major: '4'
       status: eol
       released_at: '2023-06-05'
+      snapshot_path: "knowledge/versions/tech-graphql-yoga/4.md"
+      migration_url: "https://registry.npmjs.org/graphql-yoga"
     - major: '5'
       status: unknown
       released_at: '2023-10-16'

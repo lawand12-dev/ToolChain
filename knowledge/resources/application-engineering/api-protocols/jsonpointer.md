@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.12 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.12","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-08-02"},{"major":"1","status":"eol","released_at":"2013-04-03"},{"major":"2","status":"unknown","released_at":"2018-01-16"},{"major":"3","status":"current","released_at":"2024-06-10"}]}
+versions: {"scheme":"semver","latest_stable":"3.12","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-08-02"},{"major":"1","status":"eol","released_at":"2013-04-03","snapshot_path":"knowledge/versions/tech-jsonpointer/1.md","migration_url":"https://pypi.org/pypi/jsonpointer/json"},{"major":"2","status":"unknown","released_at":"2018-01-16"},{"major":"3","status":"current","released_at":"2024-06-10"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Identify specific nodes in a JSON document (RFC 6901)."

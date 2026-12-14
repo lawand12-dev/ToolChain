@@ -51,6 +51,8 @@ versions:
     - major: '6'
       status: eol
       released_at: '2023-10-05'
+      snapshot_path: "knowledge/versions/tech-hibernate/6.md"
+      migration_url: "https://endoflife.date/api/v1/products/hibernate-orm/releases/5.6"
       eol_at: '2026-06-09'
     - major: '7'
       status: current

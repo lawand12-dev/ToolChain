@@ -46,9 +46,13 @@ versions:
     - major: '2'
       status: eol
       released_at: '2015-07-01'
+      snapshot_path: "knowledge/versions/tech-magit/2.md"
+      migration_url: "https://api.github.com/repos/magit/magit/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2021-05-25'
+      snapshot_path: "knowledge/versions/tech-magit/3.md"
+      migration_url: "https://api.github.com/repos/magit/magit/releases?per_page=100&page=1"
     - major: '4'
       status: current
       released_at: '2024-08-09'

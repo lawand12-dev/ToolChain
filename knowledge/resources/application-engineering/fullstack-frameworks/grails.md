@@ -42,26 +42,38 @@ versions:
     - major: '1'
       status: eol
       released_at: '2015-01-16'
+      snapshot_path: "knowledge/versions/tech-grails/1.md"
+      migration_url: "https://endoflife.date/api/v1/products/grails/releases/1"
       eol_at: '2012-05-01'
     - major: '2'
       status: eol
       released_at: '2015-01-16'
+      snapshot_path: "knowledge/versions/tech-grails/2.md"
+      migration_url: "https://endoflife.date/api/v1/products/grails/releases/1"
       eol_at: '2021-06-30'
     - major: '3'
       status: eol
       released_at: '2015-03-31'
+      snapshot_path: "knowledge/versions/tech-grails/3.md"
+      migration_url: "https://endoflife.date/api/v1/products/grails/releases/1"
       eol_at: '2021-09-30'
     - major: '4'
       status: eol
       released_at: '2019-07-11'
+      snapshot_path: "knowledge/versions/tech-grails/4.md"
+      migration_url: "https://endoflife.date/api/v1/products/grails/releases/1"
       eol_at: '2023-03-31'
     - major: '5'
       status: eol
       released_at: '2021-10-12'
+      snapshot_path: "knowledge/versions/tech-grails/5.md"
+      migration_url: "https://endoflife.date/api/v1/products/grails/releases/1"
       eol_at: '2025-01-09'
     - major: '6'
       status: eol
       released_at: '2023-07-24'
+      snapshot_path: "knowledge/versions/tech-grails/6.md"
+      migration_url: "https://endoflife.date/api/v1/products/grails/releases/1"
       eol_at: '2025-10-19'
     - major: '7'
       status: supported

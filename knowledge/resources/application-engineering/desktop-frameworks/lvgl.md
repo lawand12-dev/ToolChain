@@ -42,15 +42,23 @@ versions:
     - major: '4'
       status: eol
       released_at: '2017-05-19'
+      snapshot_path: "knowledge/versions/tech-lvgl/4.md"
+      migration_url: "https://api.github.com/repos/lvgl/lvgl/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2017-12-21'
+      snapshot_path: "knowledge/versions/tech-lvgl/5.md"
+      migration_url: "https://api.github.com/repos/lvgl/lvgl/releases?per_page=100&page=1"
     - major: '6'
       status: eol
       released_at: '2019-06-30'
+      snapshot_path: "knowledge/versions/tech-lvgl/6.md"
+      migration_url: "https://api.github.com/repos/lvgl/lvgl/releases?per_page=100&page=1"
     - major: '7'
       status: eol
       released_at: '2020-05-19'
+      snapshot_path: "knowledge/versions/tech-lvgl/7.md"
+      migration_url: "https://api.github.com/repos/lvgl/lvgl/releases?per_page=100&page=1"
     - major: '8'
       status: unknown
       released_at: '2021-06-01'

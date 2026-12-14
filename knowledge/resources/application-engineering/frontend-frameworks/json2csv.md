@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.0.0-alpha.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.0.0-alpha.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-05-11"},{"major":"1","status":"eol","released_at":"2012-10-24"},{"major":"2","status":"eol","released_at":"2013-03-04"},{"major":"3","status":"eol","released_at":"2015-10-22"},{"major":"4","status":"eol","released_at":"2018-02-27"},{"major":"5","status":"unknown","released_at":"2020-03-15"}]}
+versions: {"scheme":"semver","latest_stable":"6.0.0-alpha.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-05-11"},{"major":"1","status":"eol","released_at":"2012-10-24","snapshot_path":"knowledge/versions/tech-json2csv/1.md","migration_url":"https://registry.npmjs.org/json2csv"},{"major":"2","status":"eol","released_at":"2013-03-04","snapshot_path":"knowledge/versions/tech-json2csv/2.md","migration_url":"https://registry.npmjs.org/json2csv"},{"major":"3","status":"eol","released_at":"2015-10-22","snapshot_path":"knowledge/versions/tech-json2csv/3.md","migration_url":"https://registry.npmjs.org/json2csv"},{"major":"4","status":"eol","released_at":"2018-02-27","snapshot_path":"knowledge/versions/tech-json2csv/4.md","migration_url":"https://registry.npmjs.org/json2csv"},{"major":"5","status":"unknown","released_at":"2020-03-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: JSON to CSV converter for JavaScript objects."

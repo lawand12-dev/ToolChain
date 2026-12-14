@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.3.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-11-17"},{"major":"1","status":"eol","released_at":"2016-09-26"},{"major":"2","status":"unknown","released_at":"2017-10-25"},{"major":"3","status":"current","released_at":"2019-11-30"}]}
+versions: {"scheme":"semver","latest_stable":"3.3.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-11-17"},{"major":"1","status":"eol","released_at":"2016-09-26","snapshot_path":"knowledge/versions/tech-graphql-core/1.md","migration_url":"https://pypi.org/pypi/graphql-core/json"},{"major":"2","status":"unknown","released_at":"2017-10-25"},{"major":"3","status":"current","released_at":"2019-11-30"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: GraphQL-core is a Python port of GraphQL.js, the JavaScript reference implementation for GraphQL."

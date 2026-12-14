@@ -52,6 +52,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2020-01-14'
+      snapshot_path: "knowledge/versions/tech-litmuschaos/1.md"
+      migration_url: "https://api.github.com/repos/litmuschaos/litmus/releases?per_page=100&page=1"
     - major: '2'
       status: unknown
       released_at: '2021-08-11'

@@ -55,6 +55,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-04-11'
+      snapshot_path: "knowledge/versions/tech-keras/1.md"
+      migration_url: "https://pypi.org/pypi/keras/json"
     - major: '2'
       status: unknown
       released_at: '2017-03-14'

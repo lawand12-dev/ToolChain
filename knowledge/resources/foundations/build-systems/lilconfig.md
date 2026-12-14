@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.1.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.1.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-02-09"},{"major":"1","status":"eol","released_at":"2020-07-26"},{"major":"2","status":"unknown","released_at":"2020-09-20"},{"major":"3","status":"current","released_at":"2023-11-18"}]}
+versions: {"scheme":"semver","latest_stable":"3.1.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-02-09"},{"major":"1","status":"eol","released_at":"2020-07-26","snapshot_path":"knowledge/versions/tech-lilconfig/1.md","migration_url":"https://registry.npmjs.org/lilconfig"},{"major":"2","status":"unknown","released_at":"2020-09-20"},{"major":"3","status":"current","released_at":"2023-11-18"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A zero-dependency alternative to cosmiconfig."

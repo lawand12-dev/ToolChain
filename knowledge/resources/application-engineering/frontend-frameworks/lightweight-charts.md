@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.4.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-07-08"},{"major":"2","status":"eol","released_at":"2020-02-25"},{"major":"3","status":"eol","released_at":"2020-06-11"},{"major":"4","status":"unknown","released_at":"2023-02-08"},{"major":"5","status":"current","released_at":"2025-01-02"}]}
+versions: {"scheme":"semver","latest_stable":"5.4.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-07-08"},{"major":"2","status":"eol","released_at":"2020-02-25","snapshot_path":"knowledge/versions/tech-lightweight-charts/2.md","migration_url":"https://registry.npmjs.org/lightweight-charts"},{"major":"3","status":"eol","released_at":"2020-06-11","snapshot_path":"knowledge/versions/tech-lightweight-charts/3.md","migration_url":"https://registry.npmjs.org/lightweight-charts"},{"major":"4","status":"unknown","released_at":"2023-02-08"},{"major":"5","status":"current","released_at":"2025-01-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: TradingView lightweight financial charting library for the web."

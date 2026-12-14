@@ -46,6 +46,8 @@ versions:
     - major: '10'
       status: eol
       released_at: '2019-01-23'
+      snapshot_path: "knowledge/versions/tech-heidisql/10.md"
+      migration_url: "https://api.github.com/repos/HeidiSQL/HeidiSQL/releases?per_page=100&page=1"
     - major: '11'
       status: unknown
       released_at: '2020-03-17'

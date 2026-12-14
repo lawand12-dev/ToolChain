@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2017-07-03'
+      snapshot_path: "knowledge/versions/tech-grape/1.md"
+      migration_url: "https://rubygems.org/api/v1/versions/grape.json"
     - major: '2'
       status: unknown
       released_at: '2023-11-11'

@@ -52,6 +52,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2016-11-17'
+      snapshot_path: "knowledge/versions/tech-helm/2.md"
+      migration_url: "https://api.github.com/repos/helm/helm/releases?per_page=100&page=1"
     - major: '3'
       status: current
       released_at: '2019-11-13'

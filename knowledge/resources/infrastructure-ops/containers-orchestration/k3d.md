@@ -51,6 +51,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2019-04-27'
+      snapshot_path: "knowledge/versions/tech-k3d/1.md"
+      migration_url: "https://api.github.com/repos/k3d-io/k3d/releases?per_page=100&page=1"
     - major: '3'
       status: unknown
       released_at: '2020-07-17'

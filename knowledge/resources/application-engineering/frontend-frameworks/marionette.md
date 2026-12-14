@@ -42,6 +42,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2014-06-18'
+      snapshot_path: "knowledge/versions/tech-marionette/2.md"
+      migration_url: "https://registry.npmjs.org/backbone.marionette"
     - major: '3'
       status: unknown
       released_at: '2016-08-23'

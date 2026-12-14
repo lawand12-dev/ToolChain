@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.26.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.26.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-01-16"},{"major":"1","status":"eol","released_at":"2013-02-25"},{"major":"2","status":"eol","released_at":"2013-05-21"},{"major":"3","status":"eol","released_at":"2019-02-24"},{"major":"4","status":"current","released_at":"2021-09-29"}]}
+versions: {"scheme":"semver","latest_stable":"4.26.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-01-16"},{"major":"1","status":"eol","released_at":"2013-02-25","snapshot_path":"knowledge/versions/tech-jsonschema/1.md","migration_url":"https://pypi.org/pypi/jsonschema/json"},{"major":"2","status":"eol","released_at":"2013-05-21","snapshot_path":"knowledge/versions/tech-jsonschema/2.md","migration_url":"https://pypi.org/pypi/jsonschema/json"},{"major":"3","status":"eol","released_at":"2019-02-24","snapshot_path":"knowledge/versions/tech-jsonschema/3.md","migration_url":"https://pypi.org/pypi/jsonschema/json"},{"major":"4","status":"current","released_at":"2021-09-29"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: An implementation of JSON Schema validation for Python."

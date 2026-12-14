@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.2.12 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.2.12","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2011-07-20"},{"major":"2","status":"eol","released_at":"2013-07-11"},{"major":"3","status":"unknown","released_at":"2014-06-02"},{"major":"4","status":"current","released_at":"2015-06-27"}]}
+versions: {"scheme":"semver","latest_stable":"4.2.12","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2011-07-20"},{"major":"2","status":"eol","released_at":"2013-07-11","snapshot_path":"knowledge/versions/tech-graceful-fs/2.md","migration_url":"https://registry.npmjs.org/graceful-fs"},{"major":"3","status":"unknown","released_at":"2014-06-02"},{"major":"4","status":"current","released_at":"2015-06-27"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A drop-in replacement for fs, making various improvements."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.2.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-04-13"},{"major":"2","status":"eol","released_at":"2015-10-12"},{"major":"3","status":"eol","released_at":"2017-03-29"},{"major":"4","status":"current","released_at":"2020-08-30"}]}
+versions: {"scheme":"semver","latest_stable":"4.2.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-04-13"},{"major":"2","status":"eol","released_at":"2015-10-12","snapshot_path":"knowledge/versions/tech-hpack/2.md","migration_url":"https://pypi.org/pypi/hpack/json"},{"major":"3","status":"eol","released_at":"2017-03-29","snapshot_path":"knowledge/versions/tech-hpack/3.md","migration_url":"https://pypi.org/pypi/hpack/json"},{"major":"4","status":"current","released_at":"2020-08-30"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Pure-Python HPACK header encoding."

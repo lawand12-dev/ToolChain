@@ -49,12 +49,18 @@ versions:
     - major: '3'
       status: eol
       released_at: '2019-05-09'
+      snapshot_path: "knowledge/versions/tech-manticoresearch/3.md"
+      migration_url: "https://api.github.com/repos/manticoresoftware/manticoresearch/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2021-09-21'
+      snapshot_path: "knowledge/versions/tech-manticoresearch/4.md"
+      migration_url: "https://api.github.com/repos/manticoresoftware/manticoresearch/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2022-05-18'
+      snapshot_path: "knowledge/versions/tech-manticoresearch/5.md"
+      migration_url: "https://api.github.com/repos/manticoresoftware/manticoresearch/releases?per_page=100&page=1"
     - major: '6'
       status: unknown
       released_at: '2023-02-08'

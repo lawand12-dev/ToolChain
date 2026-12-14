@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.11.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.11.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2006-01-09"},{"major":"1","status":"eol","released_at":"2011-08-15"},{"major":"2","status":"unknown","released_at":"2017-01-17"},{"major":"3","status":"current","released_at":"2018-09-18"}]}
+versions: {"scheme":"semver","latest_stable":"3.11.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2006-01-09"},{"major":"1","status":"eol","released_at":"2011-08-15","snapshot_path":"knowledge/versions/tech-matplotlib/1.md","migration_url":"https://pypi.org/pypi/matplotlib/json"},{"major":"2","status":"unknown","released_at":"2017-01-17"},{"major":"3","status":"current","released_at":"2018-09-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Comprehensive 2D plotting library and foundational Python visualization toolkit."

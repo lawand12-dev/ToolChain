@@ -42,15 +42,23 @@ versions:
     - major: '1'
       status: eol
       released_at: '2013-09-05'
+      snapshot_path: "knowledge/versions/tech-isort/1.md"
+      migration_url: "https://api.github.com/repos/PyCQA/isort/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2014-12-22'
+      snapshot_path: "knowledge/versions/tech-isort/3.md"
+      migration_url: "https://api.github.com/repos/PyCQA/isort/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2015-09-21'
+      snapshot_path: "knowledge/versions/tech-isort/4.md"
+      migration_url: "https://api.github.com/repos/PyCQA/isort/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2020-07-04'
+      snapshot_path: "knowledge/versions/tech-isort/5.md"
+      migration_url: "https://api.github.com/repos/PyCQA/isort/releases?per_page=100&page=1"
     - major: '6'
       status: unknown
       released_at: '2025-01-27'

@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2017-04-21'
+      snapshot_path: "knowledge/versions/tech-mediasoup/1.md"
+      migration_url: "https://registry.npmjs.org/mediasoup"
     - major: '2'
       status: unknown
       released_at: '2017-11-06'

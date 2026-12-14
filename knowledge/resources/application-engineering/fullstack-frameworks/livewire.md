@@ -42,10 +42,14 @@ versions:
     - major: '1'
       status: eol
       released_at: '2020-02-26'
+      snapshot_path: "knowledge/versions/tech-livewire/1.md"
+      migration_url: "https://endoflife.date/api/v1/products/livewire/releases/1"
       eol_at: '2020-09-08'
     - major: '2'
       status: eol
       released_at: '2020-09-07'
+      snapshot_path: "knowledge/versions/tech-livewire/2.md"
+      migration_url: "https://endoflife.date/api/v1/products/livewire/releases/1"
       eol_at: '2023-08-20'
     - major: '3'
       status: supported

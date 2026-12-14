@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.12.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"11.12.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2011-07-15"},{"major":"7","status":"eol","released_at":"2012-06-04"},{"major":"8","status":"eol","released_at":"2014-01-09"},{"major":"9","status":"unknown","released_at":"2015-12-02"},{"major":"10","status":"unknown","released_at":"2020-04-21"},{"major":"11","status":"current","released_at":"2021-05-30"}]}
+versions: {"scheme":"semver","latest_stable":"11.12.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2011-07-15"},{"major":"7","status":"eol","released_at":"2012-06-04","snapshot_path":"knowledge/versions/tech-highlight-js/7.md","migration_url":"https://registry.npmjs.org/highlight.js"},{"major":"8","status":"eol","released_at":"2014-01-09","snapshot_path":"knowledge/versions/tech-highlight-js/8.md","migration_url":"https://registry.npmjs.org/highlight.js"},{"major":"9","status":"unknown","released_at":"2015-12-02"},{"major":"10","status":"unknown","released_at":"2020-04-21"},{"major":"11","status":"current","released_at":"2021-05-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Syntax highlighting with language autodetection."

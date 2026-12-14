@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"2.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-06-24"},{"major":"1","status":"eol","released_at":"2018-10-27"},{"major":"2","status":"current","released_at":"2021-05-11"}]}
+versions: {"scheme":"semver","latest_stable":"2.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-06-24"},{"major":"1","status":"eol","released_at":"2018-10-27","snapshot_path":"knowledge/versions/tech-itsdangerous/1.md","migration_url":"https://pypi.org/pypi/itsdangerous/json"},{"major":"2","status":"current","released_at":"2021-05-11"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Safely pass data to untrusted environments and back."

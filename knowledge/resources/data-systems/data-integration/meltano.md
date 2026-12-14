@@ -48,6 +48,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2022-06-08'
+      snapshot_path: "knowledge/versions/tech-meltano/2.md"
+      migration_url: "https://api.github.com/repos/meltano/meltano/releases?per_page=100&page=1"
     - major: '3'
       status: unknown
       released_at: '2023-09-05'

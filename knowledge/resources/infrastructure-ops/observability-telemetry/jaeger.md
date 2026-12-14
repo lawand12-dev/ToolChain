@@ -52,6 +52,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2017-12-06'
+      snapshot_path: "knowledge/versions/tech-jaeger/1.md"
+      migration_url: "https://endoflife.date/api/v1/products/jaeger/releases/1"
       eol_at: '2025-12-31'
     - major: '2'
       status: current

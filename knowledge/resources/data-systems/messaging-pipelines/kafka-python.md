@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.0.13 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.0.13","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-03-26"},{"major":"1","status":"eol","released_at":"2016-02-16"},{"major":"2","status":"unknown","released_at":"2020-02-11"},{"major":"3","status":"current","released_at":"2026-06-11"}]}
+versions: {"scheme":"semver","latest_stable":"3.0.13","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-03-26"},{"major":"1","status":"eol","released_at":"2016-02-16","snapshot_path":"knowledge/versions/tech-kafka-python/1.md","migration_url":"https://pypi.org/pypi/kafka-python/json"},{"major":"2","status":"unknown","released_at":"2020-02-11"},{"major":"3","status":"current","released_at":"2026-06-11"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Pure Python client for Apache Kafka."

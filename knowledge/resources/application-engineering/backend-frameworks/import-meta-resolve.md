@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-09-01"},{"major":"1","status":"eol","released_at":"2021-05-14"},{"major":"2","status":"unknown","released_at":"2022-05-22"},{"major":"3","status":"unknown","released_at":"2023-04-24"},{"major":"4","status":"current","released_at":"2023-11-02"}]}
+versions: {"scheme":"semver","latest_stable":"4.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-09-01"},{"major":"1","status":"eol","released_at":"2021-05-14","snapshot_path":"knowledge/versions/tech-import-meta-resolve/1.md","migration_url":"https://registry.npmjs.org/import-meta-resolve"},{"major":"2","status":"unknown","released_at":"2022-05-22"},{"major":"3","status":"unknown","released_at":"2023-04-24"},{"major":"4","status":"current","released_at":"2023-11-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Resolve things like Node.js — ponyfill for import.meta.resolve."

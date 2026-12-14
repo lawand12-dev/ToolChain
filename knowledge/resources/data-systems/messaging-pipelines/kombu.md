@@ -49,12 +49,18 @@ versions:
     - major: '1'
       status: eol
       released_at: '2011-01-27'
+      snapshot_path: "knowledge/versions/tech-kombu/1.md"
+      migration_url: "https://pypi.org/pypi/kombu/json"
     - major: '2'
       status: eol
       released_at: '2012-01-15'
+      snapshot_path: "knowledge/versions/tech-kombu/2.md"
+      migration_url: "https://pypi.org/pypi/kombu/json"
     - major: '3'
       status: eol
       released_at: '2013-10-14'
+      snapshot_path: "knowledge/versions/tech-kombu/3.md"
+      migration_url: "https://pypi.org/pypi/kombu/json"
     - major: '4'
       status: unknown
       released_at: '2016-10-28'

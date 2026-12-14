@@ -53,10 +53,14 @@ versions:
     - major: '10'
       status: eol
       released_at: '2023-08-31'
+      snapshot_path: "knowledge/versions/tech-grafana/10.md"
+      migration_url: "https://endoflife.date/api/v1/products/grafana/releases/9.5"
       eol_at: '2025-06-05'
     - major: '11'
       status: eol
       released_at: '2024-05-14'
+      snapshot_path: "knowledge/versions/tech-grafana/11.md"
+      migration_url: "https://endoflife.date/api/v1/products/grafana/releases/9.5"
       eol_at: '2026-06-25'
     - major: '12'
       status: maintenance

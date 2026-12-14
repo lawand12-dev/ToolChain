@@ -52,10 +52,14 @@ versions:
     - major: '1'
       status: eol
       released_at: '2019-11-20'
+      snapshot_path: "knowledge/versions/tech-loki/1.md"
+      migration_url: "https://endoflife.date/api/v1/products/grafana-loki/releases/1.6"
       eol_at: '2020-10-26'
     - major: '2'
       status: eol
       released_at: '2020-10-26'
+      snapshot_path: "knowledge/versions/tech-loki/2.md"
+      migration_url: "https://endoflife.date/api/v1/products/grafana-loki/releases/1.6"
       eol_at: '2025-11-07'
     - major: '3'
       status: current

@@ -42,27 +42,41 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-12-30'
+      snapshot_path: "knowledge/versions/tech-inferno/1.md"
+      migration_url: "https://registry.npmjs.org/inferno"
     - major: '2'
       status: eol
       released_at: '2017-04-10'
+      snapshot_path: "knowledge/versions/tech-inferno/2.md"
+      migration_url: "https://registry.npmjs.org/inferno"
     - major: '3'
       status: eol
       released_at: '2017-04-10'
+      snapshot_path: "knowledge/versions/tech-inferno/3.md"
+      migration_url: "https://registry.npmjs.org/inferno"
     - major: '4'
       status: eol
       released_at: '2018-02-11'
+      snapshot_path: "knowledge/versions/tech-inferno/4.md"
+      migration_url: "https://registry.npmjs.org/inferno"
     - major: '5'
       status: unknown
       released_at: '2018-03-17'
     - major: '6'
       status: eol
       released_at: '2018-10-13'
+      snapshot_path: "knowledge/versions/tech-inferno/6.md"
+      migration_url: "https://registry.npmjs.org/inferno"
     - major: '7'
       status: eol
       released_at: '2018-11-29'
+      snapshot_path: "knowledge/versions/tech-inferno/7.md"
+      migration_url: "https://registry.npmjs.org/inferno"
     - major: '8'
       status: eol
       released_at: '2022-06-17'
+      snapshot_path: "knowledge/versions/tech-inferno/8.md"
+      migration_url: "https://registry.npmjs.org/inferno"
     - major: '9'
       status: unknown
       released_at: '2025-01-24'

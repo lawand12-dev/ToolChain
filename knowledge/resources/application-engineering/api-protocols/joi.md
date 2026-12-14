@@ -42,45 +42,71 @@ versions:
     - major: '1'
       status: eol
       released_at: '2013-08-16'
+      snapshot_path: "knowledge/versions/tech-joi/1.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '2'
       status: eol
       released_at: '2013-11-06'
+      snapshot_path: "knowledge/versions/tech-joi/2.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '3'
       status: eol
       released_at: '2014-04-08'
+      snapshot_path: "knowledge/versions/tech-joi/3.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '4'
       status: eol
       released_at: '2014-04-23'
+      snapshot_path: "knowledge/versions/tech-joi/4.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '5'
       status: eol
       released_at: '2014-11-30'
+      snapshot_path: "knowledge/versions/tech-joi/5.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '6'
       status: eol
       released_at: '2015-03-02'
+      snapshot_path: "knowledge/versions/tech-joi/6.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '7'
       status: eol
       released_at: '2015-11-01'
+      snapshot_path: "knowledge/versions/tech-joi/7.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '8'
       status: eol
       released_at: '2016-02-14'
+      snapshot_path: "knowledge/versions/tech-joi/8.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '9'
       status: eol
       released_at: '2016-07-09'
+      snapshot_path: "knowledge/versions/tech-joi/9.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '10'
       status: eol
       released_at: '2016-11-17'
+      snapshot_path: "knowledge/versions/tech-joi/10.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '11'
       status: eol
       released_at: '2017-09-14'
+      snapshot_path: "knowledge/versions/tech-joi/11.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '12'
       status: unknown
       released_at: '2017-10-14'
     - major: '13'
       status: eol
       released_at: '2017-10-14'
+      snapshot_path: "knowledge/versions/tech-joi/13.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '14'
       status: eol
       released_at: '2018-10-14'
+      snapshot_path: "knowledge/versions/tech-joi/14.md"
+      migration_url: "https://registry.npmjs.org/joi"
     - major: '17'
       status: unknown
       released_at: '2020-07-16'

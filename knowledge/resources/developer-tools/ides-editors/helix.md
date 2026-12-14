@@ -47,9 +47,13 @@ versions:
     - major: '22'
       status: eol
       released_at: '2022-03-29'
+      snapshot_path: "knowledge/versions/tech-helix/22.md"
+      migration_url: "https://api.github.com/repos/helix-editor/helix/releases?per_page=100&page=1"
     - major: '23'
       status: eol
       released_at: '2023-03-31'
+      snapshot_path: "knowledge/versions/tech-helix/23.md"
+      migration_url: "https://api.github.com/repos/helix-editor/helix/releases?per_page=100&page=1"
     - major: '24'
       status: unknown
       released_at: '2024-03-30'

@@ -60,6 +60,8 @@ versions:
     - major: '7'
       status: eol
       released_at: '2019-06-25'
+      snapshot_path: "knowledge/versions/tech-kibana/7.md"
+      migration_url: "https://endoflife.date/api/v1/products/kibana/releases/6"
       eol_at: '2026-01-15'
     - major: '8'
       status: unknown

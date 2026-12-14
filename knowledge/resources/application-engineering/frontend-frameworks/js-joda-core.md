@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.3.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-06-26"},{"major":"2","status":"eol","released_at":"2019-12-26"},{"major":"3","status":"eol","released_at":"2020-07-06"},{"major":"4","status":"eol","released_at":"2021-09-02"},{"major":"5","status":"unknown","released_at":"2021-12-29"},{"major":"6","status":"current","released_at":"2026-03-27"}]}
+versions: {"scheme":"semver","latest_stable":"6.3.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-06-26"},{"major":"2","status":"eol","released_at":"2019-12-26","snapshot_path":"knowledge/versions/tech-js-joda-core/2.md","migration_url":"https://registry.npmjs.org/%40js-joda%2Fcore"},{"major":"3","status":"eol","released_at":"2020-07-06","snapshot_path":"knowledge/versions/tech-js-joda-core/3.md","migration_url":"https://registry.npmjs.org/%40js-joda%2Fcore"},{"major":"4","status":"eol","released_at":"2021-09-02","snapshot_path":"knowledge/versions/tech-js-joda-core/4.md","migration_url":"https://registry.npmjs.org/%40js-joda%2Fcore"},{"major":"5","status":"unknown","released_at":"2021-12-29"},{"major":"6","status":"current","released_at":"2026-03-27"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: JS-Joda date and time library inspired by Java java.time."

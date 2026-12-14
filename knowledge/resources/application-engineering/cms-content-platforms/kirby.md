@@ -49,6 +49,8 @@ versions:
     - major: '4'
       status: eol
       released_at: '2023-11-28'
+      snapshot_path: "knowledge/versions/tech-kirby/4.md"
+      migration_url: "https://endoflife.date/api/v1/products/kirby/releases/4"
       eol_at: '2026-11-28'
     - major: '5'
       status: supported

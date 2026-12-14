@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.9.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.9.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-01-16"},{"major":"1","status":"eol","released_at":"2016-11-03"},{"major":"2","status":"eol","released_at":"2017-07-08"},{"major":"3","status":"eol","released_at":"2018-07-15"},{"major":"4","status":"unknown","released_at":"2019-01-24"},{"major":"5","status":"unknown","released_at":"2019-08-11"},{"major":"6","status":"current","released_at":"2019-11-12"}]}
+versions: {"scheme":"semver","latest_stable":"6.9.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-01-16"},{"major":"1","status":"eol","released_at":"2016-11-03","snapshot_path":"knowledge/versions/tech-log4js/1.md","migration_url":"https://registry.npmjs.org/log4js"},{"major":"2","status":"eol","released_at":"2017-07-08","snapshot_path":"knowledge/versions/tech-log4js/2.md","migration_url":"https://registry.npmjs.org/log4js"},{"major":"3","status":"eol","released_at":"2018-07-15","snapshot_path":"knowledge/versions/tech-log4js/3.md","migration_url":"https://registry.npmjs.org/log4js"},{"major":"4","status":"unknown","released_at":"2019-01-24"},{"major":"5","status":"unknown","released_at":"2019-08-11"},{"major":"6","status":"current","released_at":"2019-11-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Port of Log4js to work with node."

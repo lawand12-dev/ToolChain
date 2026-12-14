@@ -48,9 +48,13 @@ versions:
     - major: '6'
       status: eol
       released_at: '2016-05-29'
+      snapshot_path: "knowledge/versions/tech-mermaid/6.md"
+      migration_url: "https://registry.npmjs.org/mermaid"
     - major: '7'
       status: eol
       released_at: '2017-01-29'
+      snapshot_path: "knowledge/versions/tech-mermaid/7.md"
+      migration_url: "https://registry.npmjs.org/mermaid"
     - major: '8'
       status: eol
       released_at: '2018-12-18'

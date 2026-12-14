@@ -52,15 +52,23 @@ versions:
     - major: '1'
       status: eol
       released_at: '2015-03-27'
+      snapshot_path: "knowledge/versions/tech-hypothesis/1.md"
+      migration_url: "https://pypi.org/pypi/hypothesis/json"
     - major: '2'
       status: eol
       released_at: '2016-01-10'
+      snapshot_path: "knowledge/versions/tech-hypothesis/2.md"
+      migration_url: "https://pypi.org/pypi/hypothesis/json"
     - major: '3'
       status: eol
       released_at: '2016-02-17'
+      snapshot_path: "knowledge/versions/tech-hypothesis/3.md"
+      migration_url: "https://pypi.org/pypi/hypothesis/json"
     - major: '4'
       status: eol
       released_at: '2019-01-14'
+      snapshot_path: "knowledge/versions/tech-hypothesis/4.md"
+      migration_url: "https://pypi.org/pypi/hypothesis/json"
     - major: '5'
       status: unknown
       released_at: '2020-01-01'

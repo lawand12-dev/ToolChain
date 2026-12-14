@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2019-02-14'
+      snapshot_path: "knowledge/versions/tech-helidon/1.md"
+      migration_url: "https://api.github.com/repos/oracle/helidon/releases?per_page=100&page=1"
     - major: '2'
       status: unknown
       released_at: '2020-06-25'

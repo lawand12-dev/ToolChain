@@ -42,39 +42,63 @@ versions:
     - major: '11'
       status: eol
       released_at: '2011-12-18'
+      snapshot_path: "knowledge/versions/tech-guava/11.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '12'
       status: eol
       released_at: '2012-04-30'
+      snapshot_path: "knowledge/versions/tech-guava/12.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '13'
       status: eol
       released_at: '2012-08-02'
+      snapshot_path: "knowledge/versions/tech-guava/13.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '14'
       status: eol
       released_at: '2013-02-25'
+      snapshot_path: "knowledge/versions/tech-guava/14.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '15'
       status: eol
       released_at: '2013-09-06'
+      snapshot_path: "knowledge/versions/tech-guava/15.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '16'
       status: eol
       released_at: '2014-01-17'
+      snapshot_path: "knowledge/versions/tech-guava/16.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '17'
       status: eol
       released_at: '2014-04-22'
+      snapshot_path: "knowledge/versions/tech-guava/17.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '18'
       status: eol
       released_at: '2014-08-25'
+      snapshot_path: "knowledge/versions/tech-guava/18.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '19'
       status: eol
       released_at: '2015-12-09'
+      snapshot_path: "knowledge/versions/tech-guava/19.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '20'
       status: eol
       released_at: '2016-10-28'
+      snapshot_path: "knowledge/versions/tech-guava/20.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '21'
       status: eol
       released_at: '2017-01-12'
+      snapshot_path: "knowledge/versions/tech-guava/21.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '22'
       status: eol
       released_at: '2017-05-22'
+      snapshot_path: "knowledge/versions/tech-guava/22.md"
+      migration_url: "https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json"
     - major: '23'
       status: current
       released_at: '2017-08-04'

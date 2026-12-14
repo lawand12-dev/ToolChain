@@ -52,30 +52,48 @@ versions:
     - major: '2'
       status: eol
       released_at: '2017-06-30'
+      snapshot_path: "knowledge/versions/tech-lighthouse/2.md"
+      migration_url: "https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2018-07-11'
+      snapshot_path: "knowledge/versions/tech-lighthouse/3.md"
+      migration_url: "https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2019-01-16'
+      snapshot_path: "knowledge/versions/tech-lighthouse/4.md"
+      migration_url: "https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2019-05-08'
+      snapshot_path: "knowledge/versions/tech-lighthouse/5.md"
+      migration_url: "https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1"
     - major: '6'
       status: eol
       released_at: '2020-05-19'
+      snapshot_path: "knowledge/versions/tech-lighthouse/6.md"
+      migration_url: "https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1"
     - major: '7'
       status: eol
       released_at: '2020-12-18'
+      snapshot_path: "knowledge/versions/tech-lighthouse/7.md"
+      migration_url: "https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1"
     - major: '8'
       status: eol
       released_at: '2021-06-02'
+      snapshot_path: "knowledge/versions/tech-lighthouse/8.md"
+      migration_url: "https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1"
     - major: '9'
       status: eol
       released_at: '2021-11-16'
+      snapshot_path: "knowledge/versions/tech-lighthouse/9.md"
+      migration_url: "https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1"
     - major: '10'
       status: eol
       released_at: '2023-02-09'
+      snapshot_path: "knowledge/versions/tech-lighthouse/10.md"
+      migration_url: "https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1"
     - major: '11'
       status: unknown
       released_at: '2023-08-03'

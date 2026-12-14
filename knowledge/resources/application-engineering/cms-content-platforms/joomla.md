@@ -43,6 +43,8 @@ versions:
     - major: '4'
       status: eol
       released_at: '2021-08-17'
+      snapshot_path: "knowledge/versions/tech-joomla/4.md"
+      migration_url: "https://endoflife.date/api/v1/products/joomla/releases/3"
       eol_at: '2025-10-14'
     - major: '5'
       status: maintenance

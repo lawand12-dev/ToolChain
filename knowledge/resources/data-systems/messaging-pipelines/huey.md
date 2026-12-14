@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.5.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.5.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-01-04"},{"major":"1","status":"eol","released_at":"2016-01-06"},{"major":"2","status":"unknown","released_at":"2019-04-01"},{"major":"3","status":"current","released_at":"2026-04-14"}]}
+versions: {"scheme":"semver","latest_stable":"3.5.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-01-04"},{"major":"1","status":"eol","released_at":"2016-01-06","snapshot_path":"knowledge/versions/tech-huey/1.md","migration_url":"https://pypi.org/pypi/huey/json"},{"major":"2","status":"unknown","released_at":"2019-04-01"},{"major":"3","status":"current","released_at":"2026-04-14"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A little task queue."

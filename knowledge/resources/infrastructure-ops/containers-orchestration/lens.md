@@ -70,6 +70,8 @@ versions:
     - major: '4'
       status: eol
       released_at: '2020-12-07'
+      snapshot_path: "knowledge/versions/tech-lens/4.md"
+      migration_url: "https://api.github.com/repos/lensapp/lens/releases?per_page=100&page=1"
     - major: '5'
       status: unknown
       released_at: '2021-06-29'

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.4.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.4.4","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-08-04"},{"major":"1","status":"eol","released_at":"2016-06-23"},{"major":"2","status":"eol","released_at":"2017-12-21"},{"major":"3","status":"eol","released_at":"2018-08-09"},{"major":"4","status":"eol","released_at":"2019-01-23"},{"major":"5","status":"unknown","released_at":"2020-04-09"},{"major":"6","status":"current","released_at":"2021-01-13"}]}
+versions: {"scheme":"semver","latest_stable":"6.4.4","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-08-04"},{"major":"1","status":"eol","released_at":"2016-06-23","snapshot_path":"knowledge/versions/tech-karma/1.md","migration_url":"https://registry.npmjs.org/karma"},{"major":"2","status":"eol","released_at":"2017-12-21","snapshot_path":"knowledge/versions/tech-karma/2.md","migration_url":"https://registry.npmjs.org/karma"},{"major":"3","status":"eol","released_at":"2018-08-09","snapshot_path":"knowledge/versions/tech-karma/3.md","migration_url":"https://registry.npmjs.org/karma"},{"major":"4","status":"eol","released_at":"2019-01-23","snapshot_path":"knowledge/versions/tech-karma/4.md","migration_url":"https://registry.npmjs.org/karma"},{"major":"5","status":"unknown","released_at":"2020-04-09"},{"major":"6","status":"current","released_at":"2021-01-13"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Spectacular Test Runner for JavaScript."

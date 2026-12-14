@@ -53,24 +53,38 @@ versions:
     - major: '2'
       status: eol
       released_at: '2018-02-13'
+      snapshot_path: "knowledge/versions/tech-jest-axe/2.md"
+      migration_url: "https://registry.npmjs.org/jest-axe"
     - major: '3'
       status: eol
       released_at: '2018-05-28'
+      snapshot_path: "knowledge/versions/tech-jest-axe/3.md"
+      migration_url: "https://registry.npmjs.org/jest-axe"
     - major: '4'
       status: eol
       released_at: '2020-09-02'
+      snapshot_path: "knowledge/versions/tech-jest-axe/4.md"
+      migration_url: "https://registry.npmjs.org/jest-axe"
     - major: '5'
       status: eol
       released_at: '2021-06-02'
+      snapshot_path: "knowledge/versions/tech-jest-axe/5.md"
+      migration_url: "https://registry.npmjs.org/jest-axe"
     - major: '6'
       status: eol
       released_at: '2022-03-07'
+      snapshot_path: "knowledge/versions/tech-jest-axe/6.md"
+      migration_url: "https://registry.npmjs.org/jest-axe"
     - major: '7'
       status: eol
       released_at: '2022-11-02'
+      snapshot_path: "knowledge/versions/tech-jest-axe/7.md"
+      migration_url: "https://registry.npmjs.org/jest-axe"
     - major: '8'
       status: eol
       released_at: '2023-07-10'
+      snapshot_path: "knowledge/versions/tech-jest-axe/8.md"
+      migration_url: "https://registry.npmjs.org/jest-axe"
     - major: '9'
       status: unknown
       released_at: '2024-06-07'
