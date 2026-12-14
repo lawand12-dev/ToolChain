@@ -47,11 +47,12 @@ versions:
   lts: null
   tracked_majors:
     - major: '44'
-      status: unknown
-      released_at: "2026-11-01"
+      status: eol
+      released_at: '2026-11-01'
+      eol_at: '2026-11-26'
     - major: '45'
       status: current
-      released_at: "2026-11-26"
+      released_at: '2026-11-26'
 fit:
   use_when:
     - statement: "A team on any Git forge (or air-gapped constraints) wants configurable dependency/container/IaC update PRs they operate themselves."
@@ -108,6 +109,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/renovate/releases/44). endoflife.date product ''renovate'' (https://endoflife.date/api/v1/products/renovate), latest cycle ''45'', observ…'
+    source_url: https://endoflife.date/api/v1/products/renovate/releases/44
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Renovate version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Hosted Mend Renovate terms differ from the open-source self-hosted tool; confirm separately."

@@ -46,34 +46,35 @@ versions:
   tracked_majors:
     - major: '1'
       status: unknown
-      released_at: "2006-06-11"
+      released_at: '2006-06-11'
     - major: '2'
       status: unknown
-      released_at: "2006-06-11"
+      released_at: '2006-06-11'
     - major: '3'
       status: unknown
-      released_at: "2009-11-25"
+      released_at: '2009-11-25'
     - major: '4'
       status: unknown
-      released_at: "2012-10-11"
+      released_at: '2012-10-11'
     - major: '5'
       status: unknown
-      released_at: "2015-02-19"
+      released_at: '2015-02-19'
     - major: '6'
       status: unknown
-      released_at: "2016-04-07"
+      released_at: '2016-04-07'
     - major: '7'
-      status: unknown
-      released_at: "2017-09-19"
+      status: eol
+      released_at: '2017-09-19'
     - major: '8'
-      status: unknown
-      released_at: "2019-03-13"
+      status: eol
+      released_at: '2019-03-13'
+      eol_at: '2024-10-14'
     - major: '9'
-      status: unknown
-      released_at: "2021-12-07"
+      status: supported
+      released_at: '2021-12-07'
     - major: '10'
       status: current
-      released_at: "2024-10-14"
+      released_at: '2024-10-14'
 fit:
   use_when:
     - {statement: "A Java application needs embedded full-text search with analyzers, relevance scoring, and near-real-time indexing.", evidence_ids: ["ev-002"]}
@@ -105,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/apache-lucene/releases/7). endoflife.date product ''apache-lucene'' (https://endoflife.date/api/v1/products/apache-lucene), latest cycl…'
+    source_url: https://endoflife.date/api/v1/products/apache-lucene/releases/7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Lucene version compatibility across distributions such as Elasticsearch and Solr was not verified in this record."

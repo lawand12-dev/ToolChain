@@ -47,11 +47,12 @@ versions:
   lts: null
   tracked_majors:
     - major: '4'
-      status: unknown
-      released_at: "2022-11-30"
+      status: eol
+      released_at: '2022-11-30'
+      eol_at: '2026-06-09'
     - major: '5'
       status: current
-      released_at: "2024-09-18"
+      released_at: '2024-09-18'
 fit:
   use_when:
     - {statement: "You want a self-hosted headless CMS with an admin panel and REST/GraphQL APIs for any frontend.", evidence_ids: ["ev-002"]}
@@ -86,6 +87,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/strapi/releases/4). endoflife.date product ''strapi'' (https://endoflife.date/api/v1/products/strapi), latest cycle ''5'', observed 2026-…'
+    source_url: https://endoflife.date/api/v1/products/strapi/releases/4
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version and v5 migration specifics were not verified in this revision; check the official Strapi releases."
   - "Strapi Cloud and Enterprise plan pricing and feature boundaries were not verified in this revision."

@@ -45,13 +45,14 @@ versions:
   tracked_majors:
     - major: '1'
       status: unknown
-      released_at: "2015-08-18"
+      released_at: '2015-08-18'
     - major: '2'
-      status: unknown
-      released_at: "2020-12-18"
+      status: eol
+      released_at: '2020-12-18'
+      eol_at: '2026-04-22'
     - major: '3'
       status: current
-      released_at: "2025-04-22"
+      released_at: '2025-04-22'
 fit:
   use_when:
     - {statement: "Batch data pipelines need scheduled, retryable, observable DAG runs defined in Python.", evidence_ids: ["ev-002"]}
@@ -82,6 +83,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/apache-airflow/releases/2). endoflife.date product ''apache-airflow'' (https://endoflife.date/api/v1/products/apache-airflow), latest c…'
+    source_url: https://endoflife.date/api/v1/products/apache-airflow/releases/2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed Airflow pricing and supported hosting options were not verified in this record."

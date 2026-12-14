@@ -47,17 +47,19 @@ versions:
   lts: null
   tracked_majors:
     - major: '6'
-      status: unknown
-      released_at: "2019-06-20"
+      status: eol
+      released_at: '2019-06-20'
+      eol_at: '2022-02-10'
     - major: '7'
-      status: unknown
-      released_at: "2019-06-25"
+      status: eol
+      released_at: '2019-06-25'
+      eol_at: '2026-01-15'
     - major: '8'
       status: unknown
-      released_at: "2022-02-10"
+      released_at: '2022-02-10'
     - major: '9'
       status: current
-      released_at: "2025-04-15"
+      released_at: '2025-04-15'
 fit:
   use_when:
     - statement: "You store observability/search data in Elasticsearch and want Kibana Discover, dashboards, alerting UIs, APM/logs/metrics views, and stack management in one browser interface."
@@ -120,6 +122,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/kibana/releases/6). endoflife.date product ''kibana'' (https://endoflife.date/api/v1/products/kibana), latest cycle ''9.6'', observed 202…'
+    source_url: https://endoflife.date/api/v1/products/kibana/releases/6
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact licence/plan boundary per Kibana feature and artifact, latest stable release, and Elasticsearch version compatibility are not pinned here; check official Elastic licensing/docs."
 spec:

@@ -43,17 +43,19 @@ versions:
   lts: null
   tracked_majors:
     - major: '6'
-      status: unknown
-      released_at: "2019-06-20"
+      status: eol
+      released_at: '2019-06-20'
+      eol_at: '2022-02-10'
     - major: '7'
-      status: unknown
-      released_at: "2019-06-25"
+      status: eol
+      released_at: '2019-06-25'
+      eol_at: '2026-01-15'
     - major: '8'
       status: unknown
-      released_at: "2022-02-10"
+      released_at: '2022-02-10'
     - major: '9'
       status: current
-      released_at: "2025-04-15"
+      released_at: '2025-04-15'
 fit:
   use_when:
     - {statement: "You need distributed full-text search and analytics over large document volumes with shard replication.", evidence_ids: ["ev-002"]}
@@ -96,6 +98,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/elasticsearch/releases/6). endoflife.date product ''elasticsearch'' (https://endoflife.date/api/v1/products/elasticsearch), latest cycl…'
+    source_url: https://endoflife.date/api/v1/products/elasticsearch/releases/6
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact license terms for the Elasticsearch edition and components being deployed were not verified in this record."

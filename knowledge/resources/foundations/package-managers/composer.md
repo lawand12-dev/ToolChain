@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Resolves from Packagist by default; installs into vendor/ with PSR-4 autoloading."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.11.4", "lts": null, "tracked_majors": [{major: "1", status: "unknown", released_at: "2016-04-05"}, {major: "2", status: "current", released_at: "2020-10-24"}]}
+versions: {"scheme":"semver","latest_stable":"2.11.4","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-04-05","eol_at":"2026-05-30"},{"major":"2","status":"current","released_at":"2020-10-24"}]}
 fit:
   use_when:
     - statement: "You build PHP applications or libraries and need Packagist dependency resolution, autoloading, and a committed composer.lock."
@@ -80,6 +80,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/composer/releases/1). endoflife.date product ''composer'' (https://endoflife.date/api/v1/products/composer), latest cycle ''2.11'', obser…'
+    source_url: https://endoflife.date/api/v1/products/composer/releases/1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Composer minor release was not recorded; check getcomposer.org/download before pinning."
 spec:

@@ -1,0 +1,746 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:airflow",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/apache-airflow/releases/2",
+      "evidence_note": "endoflife.date product 'apache-airflow' (https://endoflife.date/api/v1/products/apache-airflow), latest cycle '3.4', observed 2026-12-14. major '2' -> cycle '2' via exact cycle name (https://endoflife.date/api/v1/products/apache-airflow/releases/2): isEol=True eolFrom=2026-04-22 eoasFrom=2025-10-22 isMaintained=False => 'eol' eol_at=2026-04-22.",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2015-08-18"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2020-12-18",
+          "eol_at": "2026-04-22"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2025-04-22"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:cakephp",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/cakephp/releases/5.4",
+      "evidence_note": "endoflife.date product 'cakephp' (https://endoflife.date/api/v1/products/cakephp), latest cycle '5.4', observed 2026-12-14. major '5' -> cycle '5.4' via latest_stable major.minor prefix (https://endoflife.date/api/v1/products/cakephp/releases/5.4): isEol=False eolFrom=None eoasFrom=None isMaintained=True => 'current'",
+      "after_tracked_majors": [
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2017-03-01"
+        },
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2017-03-10"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2019-12-16"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2023-09-10"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:composer",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/composer/releases/1",
+      "evidence_note": "endoflife.date product 'composer' (https://endoflife.date/api/v1/products/composer), latest cycle '2.11', observed 2026-12-14. major '1' -> cycle '1' via exact cycle name (https://endoflife.date/api/v1/products/composer/releases/1): isEol=True eolFrom=2026-05-30 eoasFrom=absent isMaintained=False => 'eol' eol_at=2026-05-30.",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2016-04-05",
+          "eol_at": "2026-05-30"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2020-10-24"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:craft",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/craft-cms/releases/3",
+      "evidence_note": "endoflife.date product 'craft-cms' (https://endoflife.date/api/v1/products/craft-cms), latest cycle '5', observed 2026-12-14. major '3' -> cycle '3' via exact cycle name (https://endoflife.date/api/v1/products/craft-cms/releases/3): isEol=True eolFrom=2024-04-30 eoasFrom=2023-04-30 isMaintained=False => 'eol' eol_at=2024-04-30. major '4' -> cycle '4' via exact cycle name (https://endoflife.date/api/v1/products/craft-cms/releases/4): isEol=True eolFrom=2026-04-30 eoasFrom=2025-04-30 isMaintained=False => 'eol' eol_at=2026-04-30.",
+      "after_tracked_majors": [
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2024-12-19",
+          "eol_at": "2024-04-30"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2024-08-13",
+          "eol_at": "2026-04-30"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2024-08-13"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:elasticsearch",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/elasticsearch/releases/6",
+      "evidence_note": "endoflife.date product 'elasticsearch' (https://endoflife.date/api/v1/products/elasticsearch), latest cycle '9.6', observed 2026-12-14. major '6' -> cycle '6' via exact cycle name (https://endoflife.date/api/v1/products/elasticsearch/releases/6): isEol=True eolFrom=2022-02-10 eoasFrom=absent isMaintained=False => 'eol' eol_at=2022-02-10. major '7' -> cycle '7' via exact cycle name (https://endoflife.date/api/v1/products/elasticsearch/releases/7): isEol=True eolFrom=2026-01-15 eoasFrom=absent isMaintained=False => 'eol' eol_at=2026-01-15.",
+      "after_tracked_majors": [
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-06-20",
+          "eol_at": "2022-02-10"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2019-06-25",
+          "eol_at": "2026-01-15"
+        },
+        {
+          "major": "8",
+          "status": "unknown",
+          "released_at": "2022-02-10"
+        },
+        {
+          "major": "9",
+          "status": "current",
+          "released_at": "2025-04-15"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:gradle",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/gradle/releases/4",
+      "evidence_note": "endoflife.date product 'gradle' (https://endoflife.date/api/v1/products/gradle), latest cycle '9', observed 2026-12-14. major '4' -> cycle '4' via exact cycle name (https://endoflife.date/api/v1/products/gradle/releases/4): isEol=True eolFrom=2018-11-26 eoasFrom=2018-11-26 isMaintained=False => 'eol' eol_at=2018-11-26. major '5' -> cycle '5' via exact cycle name (https://endoflife.date/api/v1/products/gradle/releases/5): isEol=True eolFrom=2019-11-08 eoasFrom=2019-11-08 isMaintained=False => 'eol' eol_at=2019-11-08. major '6' -> cycle '6' via exact cycle name (https://endoflife.date/api/v1/products/gradle/releases/6): isEol=True eolFrom=2023-02-10 eoasFrom=2021-04-09 isMaintained=False => 'eol' eol_at=2023-02-10. major '7' -> cycle '7' via exact cycle name (https://endoflife.date/api/v1/products/gradle/releases/7): isEol=True eolFrom=2025-07-31 eoasFrom=2023-02-10 isMaintained=False => 'eol' eol_at=2025-07-31. major '9' -> cycle '9' via exact cycle name (https://endoflife.date/api/v1/products/gradle/releases/9): isEol=False eolFrom=None eoasFrom=None isMaintained=True => 'current'",
+      "after_tracked_majors": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2017-12-06",
+          "eol_at": "2018-11-26"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2018-11-26",
+          "eol_at": "2019-11-08"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-11-08",
+          "eol_at": "2023-02-10"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2021-04-09",
+          "eol_at": "2025-07-31"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2023-02-13"
+        },
+        {
+          "major": "9",
+          "status": "current",
+          "released_at": "2025-07-31"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:grails",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/grails/releases/1",
+      "evidence_note": "endoflife.date product 'grails' (https://endoflife.date/api/v1/products/grails), latest cycle '8.0', observed 2026-12-14. major '1' -> cycle '1' via exact cycle name (https://endoflife.date/api/v1/products/grails/releases/1): isEol=True eolFrom=2012-05-01 eoasFrom=None isMaintained=False => 'eol' eol_at=2012-05-01. major '2' -> cycle '2' via exact cycle name (https://endoflife.date/api/v1/products/grails/releases/2): isEol=True eolFrom=2021-06-30 eoasFrom=None isMaintained=False => 'eol' eol_at=2021-06-30. major '3' -> cycle '3' via exact cycle name (https://endoflife.date/api/v1/products/grails/releases/3): isEol=True eolFrom=2021-09-30 eoasFrom=None isMaintained=False => 'eol' eol_at=2021-09-30. major '4' -> cycle '4' via exact cycle name (https://endoflife.date/api/v1/products/grails/releases/4): isEol=True eolFrom=2023-03-31 eoasFrom=None isMaintained=False => 'eol' eol_at=2023-03-31. major '5' -> cycle '5' via exact cycle name (https://endoflife.date/api/v1/products/grails/releases/5): isEol=True eolFrom=2025-01-09 eoasFrom=2023-07-24 isMaintained=False => 'eol' eol_at=2025-01-09. major '6' -> cycle '6' via exact cycle name (https://endoflife.date/api/v1/products/grails/releases/6): isEol=True eolFrom=2025-10-19 eoasFrom=2025-01-03 isMaintained=False => 'eol' eol_at=2025-10-19. major '7' -> cycle '7' via exact cycle name (https://endoflife.date/api/v1/products/grails/releases/7): isEol=False eolFrom=None eoasFrom=None isMaintained=True => 'supported'",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2018-07-02"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2015-01-16",
+          "eol_at": "2012-05-01"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2015-01-16",
+          "eol_at": "2021-06-30"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2015-03-31",
+          "eol_at": "2021-09-30"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2019-07-11",
+          "eol_at": "2023-03-31"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2021-10-12",
+          "eol_at": "2025-01-09"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2023-07-24",
+          "eol_at": "2025-10-19"
+        },
+        {
+          "major": "7",
+          "status": "supported",
+          "released_at": "2025-10-15"
+        },
+        {
+          "major": "8",
+          "status": "current",
+          "released_at": "2026-10-04"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:influxdb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/influxdb/releases/1",
+      "evidence_note": "endoflife.date product 'influxdb' (https://endoflife.date/api/v1/products/influxdb), latest cycle '3.12', observed 2026-12-14. major '1' -> cycle '1' via exact cycle name (https://endoflife.date/api/v1/products/influxdb/releases/1): isEol=False eolFrom=None eoasFrom=absent isMaintained=True => 'supported' major '3' -> cycle '3.12' via latest_stable major.minor prefix (https://endoflife.date/api/v1/products/influxdb/releases/3.12): isEol=False eolFrom=None eoasFrom=absent isMaintained=True => 'current'",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2014-01-31"
+        },
+        {
+          "major": "1",
+          "status": "supported",
+          "released_at": "2016-11-21"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2020-11-10"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2025-04-16"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:jaeger",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/jaeger/releases/1",
+      "evidence_note": "endoflife.date product 'jaeger' (https://endoflife.date/api/v1/products/jaeger), latest cycle '2', observed 2026-12-14. major '1' -> cycle '1' via exact cycle name (https://endoflife.date/api/v1/products/jaeger/releases/1): isEol=True eolFrom=2025-12-31 eoasFrom=absent isMaintained=False => 'eol' eol_at=2025-12-31.",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2017-07-01"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2017-12-06",
+          "eol_at": "2025-12-31"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2026-01-02"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:joomla",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/joomla/releases/3",
+      "evidence_note": "endoflife.date product 'joomla' (https://endoflife.date/api/v1/products/joomla), latest cycle '6', observed 2026-12-14. major '3' -> cycle '3' via exact cycle name (https://endoflife.date/api/v1/products/joomla/releases/3): isEol=True eolFrom=2023-08-17 eoasFrom=2021-08-17 isMaintained=False => 'eol' eol_at=2023-08-17. major '4' -> cycle '4' via exact cycle name (https://endoflife.date/api/v1/products/joomla/releases/4): isEol=True eolFrom=2025-10-14 eoasFrom=2024-10-15 isMaintained=False => 'eol' eol_at=2025-10-14. major '5' -> cycle '5' via exact cycle name (https://endoflife.date/api/v1/products/joomla/releases/5): isEol=False eolFrom=2027-10-12 eoasFrom=2026-10-13 isMaintained=True => 'maintenance'",
+      "after_tracked_majors": [
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2021-08-17",
+          "eol_at": "2023-08-17"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2021-08-17",
+          "eol_at": "2025-10-14"
+        },
+        {
+          "major": "5",
+          "status": "maintenance",
+          "released_at": "2023-10-17"
+        },
+        {
+          "major": "6",
+          "status": "current",
+          "released_at": "2025-10-14"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:kibana",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/kibana/releases/6",
+      "evidence_note": "endoflife.date product 'kibana' (https://endoflife.date/api/v1/products/kibana), latest cycle '9.6', observed 2026-12-14. major '6' -> cycle '6' via exact cycle name (https://endoflife.date/api/v1/products/kibana/releases/6): isEol=True eolFrom=2022-02-10 eoasFrom=absent isMaintained=False => 'eol' eol_at=2022-02-10. major '7' -> cycle '7' via exact cycle name (https://endoflife.date/api/v1/products/kibana/releases/7): isEol=True eolFrom=2026-01-15 eoasFrom=absent isMaintained=False => 'eol' eol_at=2026-01-15.",
+      "after_tracked_majors": [
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-06-20",
+          "eol_at": "2022-02-10"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2019-06-25",
+          "eol_at": "2026-01-15"
+        },
+        {
+          "major": "8",
+          "status": "unknown",
+          "released_at": "2022-02-10"
+        },
+        {
+          "major": "9",
+          "status": "current",
+          "released_at": "2025-04-15"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:kirby",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/kirby/releases/4",
+      "evidence_note": "endoflife.date product 'kirby' (https://endoflife.date/api/v1/products/kirby), latest cycle '6', observed 2026-12-14. major '4' -> cycle '4' via exact cycle name (https://endoflife.date/api/v1/products/kirby/releases/4): isEol=True eolFrom=2026-11-28 eoasFrom=absent isMaintained=False => 'eol' eol_at=2026-11-28. major '5' -> cycle '5' via exact cycle name (https://endoflife.date/api/v1/products/kirby/releases/5): isEol=False eolFrom=2028-06-24 eoasFrom=absent isMaintained=True => 'supported'",
+      "after_tracked_majors": [
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2019-02-05"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2023-11-28",
+          "eol_at": "2026-11-28"
+        },
+        {
+          "major": "5",
+          "status": "supported",
+          "released_at": "2025-06-24"
+        },
+        {
+          "major": "6",
+          "status": "current",
+          "released_at": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:laravel",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/laravel/releases/10",
+      "evidence_note": "endoflife.date product 'laravel' (https://endoflife.date/api/v1/products/laravel), latest cycle '13', observed 2026-12-14. major '10' -> cycle '10' via exact cycle name (https://endoflife.date/api/v1/products/laravel/releases/10): isEol=True eolFrom=2025-02-04 eoasFrom=2024-08-06 isMaintained=False => 'eol' eol_at=2025-02-04. major '11' -> cycle '11' via exact cycle name (https://endoflife.date/api/v1/products/laravel/releases/11): isEol=True eolFrom=2026-03-12 eoasFrom=2025-09-03 isMaintained=False => 'eol' eol_at=2026-03-12. major '13' -> cycle '13' via exact cycle name (https://endoflife.date/api/v1/products/laravel/releases/13): isEol=False eolFrom=2028-03-17 eoasFrom=2027-09-30 isMaintained=True => 'current'",
+      "after_tracked_majors": [
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2024-03-15",
+          "eol_at": "2025-02-04"
+        },
+        {
+          "major": "11",
+          "status": "eol",
+          "released_at": "2024-03-13",
+          "eol_at": "2026-03-12"
+        },
+        {
+          "major": "12",
+          "status": "current",
+          "released_at": "2025-02-24"
+        },
+        {
+          "major": "13",
+          "status": "current",
+          "released_at": "2026-03-17"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:livewire",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/livewire/releases/1",
+      "evidence_note": "endoflife.date product 'livewire' (https://endoflife.date/api/v1/products/livewire), latest cycle '4', observed 2026-12-14. major '1' -> cycle '1' via exact cycle name (https://endoflife.date/api/v1/products/livewire/releases/1): isEol=True eolFrom=2020-09-08 eoasFrom=absent isMaintained=False => 'eol' eol_at=2020-09-08. major '2' -> cycle '2' via exact cycle name (https://endoflife.date/api/v1/products/livewire/releases/2): isEol=True eolFrom=2023-08-20 eoasFrom=absent isMaintained=False => 'eol' eol_at=2023-08-20. major '3' -> cycle '3' via exact cycle name (https://endoflife.date/api/v1/products/livewire/releases/3): isEol=False eolFrom=None eoasFrom=absent isMaintained=True => 'supported'",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2019-04-15"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2020-02-26",
+          "eol_at": "2020-09-08"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2020-09-07",
+          "eol_at": "2023-08-20"
+        },
+        {
+          "major": "3",
+          "status": "supported",
+          "released_at": "2023-08-24"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2026-01-14"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:logstash",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/logstash/releases/6",
+      "evidence_note": "endoflife.date product 'logstash' (https://endoflife.date/api/v1/products/logstash), latest cycle '9.6', observed 2026-12-14. major '6' -> cycle '6' via exact cycle name (https://endoflife.date/api/v1/products/logstash/releases/6): isEol=True eolFrom=2022-02-10 eoasFrom=absent isMaintained=False => 'eol' eol_at=2022-02-10. major '7' -> cycle '7' via exact cycle name (https://endoflife.date/api/v1/products/logstash/releases/7): isEol=True eolFrom=2026-01-15 eoasFrom=absent isMaintained=False => 'eol' eol_at=2026-01-15.",
+      "after_tracked_majors": [
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-06-20",
+          "eol_at": "2022-02-10"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2019-06-25",
+          "eol_at": "2026-01-15"
+        },
+        {
+          "major": "8",
+          "status": "unknown",
+          "released_at": "2022-02-10"
+        },
+        {
+          "major": "9",
+          "status": "current",
+          "released_at": "2025-04-15"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:lucene",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/apache-lucene/releases/7",
+      "evidence_note": "endoflife.date product 'apache-lucene' (https://endoflife.date/api/v1/products/apache-lucene), latest cycle '10', observed 2026-12-14. major '7' -> cycle '7' via exact cycle name (https://endoflife.date/api/v1/products/apache-lucene/releases/7): isEol=True eolFrom=None eoasFrom=absent isMaintained=False => 'eol' eolFrom=null in API, no eol_at filled. major '8' -> cycle '8' via exact cycle name (https://endoflife.date/api/v1/products/apache-lucene/releases/8): isEol=True eolFrom=2024-10-14 eoasFrom=absent isMaintained=False => 'eol' eol_at=2024-10-14. major '9' -> cycle '9' via exact cycle name (https://endoflife.date/api/v1/products/apache-lucene/releases/9): isEol=False eolFrom=None eoasFrom=absent isMaintained=True => 'supported'",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2006-06-11"
+        },
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2006-06-11"
+        },
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2009-11-25"
+        },
+        {
+          "major": "4",
+          "status": "unknown",
+          "released_at": "2012-10-11"
+        },
+        {
+          "major": "5",
+          "status": "unknown",
+          "released_at": "2015-02-19"
+        },
+        {
+          "major": "6",
+          "status": "unknown",
+          "released_at": "2016-04-07"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2017-09-19"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2019-03-13",
+          "eol_at": "2024-10-14"
+        },
+        {
+          "major": "9",
+          "status": "supported",
+          "released_at": "2021-12-07"
+        },
+        {
+          "major": "10",
+          "status": "current",
+          "released_at": "2024-10-14"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:renovate",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/renovate/releases/44",
+      "evidence_note": "endoflife.date product 'renovate' (https://endoflife.date/api/v1/products/renovate), latest cycle '45', observed 2026-12-14. major '44' -> cycle '44' via exact cycle name (https://endoflife.date/api/v1/products/renovate/releases/44): isEol=True eolFrom=2026-11-26 eoasFrom=absent isMaintained=False => 'eol' eol_at=2026-11-26.",
+      "after_tracked_majors": [
+        {
+          "major": "44",
+          "status": "eol",
+          "released_at": "2026-11-01",
+          "eol_at": "2026-11-26"
+        },
+        {
+          "major": "45",
+          "status": "current",
+          "released_at": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:statamic",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/statamic/releases/4",
+      "evidence_note": "endoflife.date product 'statamic' (https://endoflife.date/api/v1/products/statamic), latest cycle '6', observed 2026-12-14. major '4' -> cycle '4' via exact cycle name (https://endoflife.date/api/v1/products/statamic/releases/4): isEol=True eolFrom=2024-09-30 eoasFrom=2024-05-31 isMaintained=False => 'eol' eol_at=2024-09-30. major '5' -> cycle '5' via exact cycle name (https://endoflife.date/api/v1/products/statamic/releases/5): isEol=False eolFrom=2026-12-31 eoasFrom=2026-03-31 isMaintained=True => 'maintenance'",
+      "after_tracked_majors": [
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2023-10-24"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2023-08-30",
+          "eol_at": "2024-09-30"
+        },
+        {
+          "major": "5",
+          "status": "maintenance",
+          "released_at": "2024-05-09"
+        },
+        {
+          "major": "6",
+          "status": "current",
+          "released_at": "2026-01-28"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:strapi",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/strapi/releases/4",
+      "evidence_note": "endoflife.date product 'strapi' (https://endoflife.date/api/v1/products/strapi), latest cycle '5', observed 2026-12-14. major '4' -> cycle '4' via exact cycle name (https://endoflife.date/api/v1/products/strapi/releases/4): isEol=True eolFrom=2026-06-09 eoasFrom=2025-10-01 isMaintained=False => 'eol' eol_at=2026-06-09.",
+      "after_tracked_majors": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2022-11-30",
+          "eol_at": "2026-06-09"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2024-09-18"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tarantool",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/tarantool/releases/3.9",
+      "evidence_note": "endoflife.date product 'tarantool' (https://endoflife.date/api/v1/products/tarantool), latest cycle '3.9', observed 2026-12-14. major '3' -> cycle '3.9' via latest_stable major.minor prefix (https://endoflife.date/api/v1/products/tarantool/releases/3.9): isEol=False eolFrom=None eoasFrom=absent isMaintained=True => 'current'",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2015-04-26"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2018-02-15"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2023-12-26"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vitess",
+      "observed_at": "2026-12-14",
+      "source_url": "https://endoflife.date/api/v1/products/vitess/releases/13",
+      "evidence_note": "endoflife.date product 'vitess' (https://endoflife.date/api/v1/products/vitess), latest cycle '24', observed 2026-12-14. major '13' -> cycle '13' via exact cycle name (https://endoflife.date/api/v1/products/vitess/releases/13): isEol=True eolFrom=2023-02-22 eoasFrom=absent isMaintained=False => 'eol' eol_at=2023-02-22. major '14' -> cycle '14' via exact cycle name (https://endoflife.date/api/v1/products/vitess/releases/14): isEol=True eolFrom=2023-06-28 eoasFrom=absent isMaintained=False => 'eol' eol_at=2023-06-28. major '15' -> cycle '15' via exact cycle name (https://endoflife.date/api/v1/products/vitess/releases/15): isEol=True eolFrom=2023-10-25 eoasFrom=absent isMaintained=False => 'eol' eol_at=2023-10-25. major '16' -> cycle '16' via exact cycle name (https://endoflife.date/api/v1/products/vitess/releases/16): isEol=True eolFrom=2024-02-28 eoasFrom=absent isMaintained=False => 'eol' eol_at=2024-02-28. major '17' -> cycle '17' via exact cycle name (https://endoflife.date/api/v1/products/vitess/releases/17): isEol=True eolFrom=2024-06-27 eoasFrom=absent isMaintained=False => 'eol' eol_at=2024-06-27. major '18' -> cycle '18' via exact cycle name (https://endoflife.date/api/v1/products/vitess/releases/18): isEol=True eolFrom=2024-11-07 eoasFrom=absent isMaintained=False => 'eol' eol_at=2024-11-07. major '19' -> cycle '19' via exact cycle name (https://endoflife.date/api/v1/products/vitess/releases/19): isEol=True eolFrom=2025-03-06 eoasFrom=absent isMaintained=False => 'eol' eol_at=2025-03-06. major '20' -> cycle '20' via exact cycle name (https://endoflife.date/api/v1/products/vitess/releases/20): isEol=True eolFrom=2025-06-27 eoasFrom=absent isMaintained=False => 'eol' eol_at=2025-06-27. major '21' -> cycle '21' via exact cycle name (https://endoflife.date/api/v1/products/vitess/releases/21): isEol=True eolFrom=2025-10-29 eoasFrom=absent isMaintained=False => 'eol' eol_at=2025-10-29. major '22' -> cycle '22' via exact cycle name (https://endoflife.date/api/v1/products/vitess/releases/22): isEol=True eolFrom=2026-04-29 eoasFrom=absent isMaintained=False => 'eol' eol_at=2026-04-29. major '23' -> cycle '23' via exact cycle name (https://endoflife.date/api/v1/products/vitess/releases/23): isEol=True eolFrom=2026-11-04 eoasFrom=absent isMaintained=False => 'eol' eol_at=2026-11-04.",
+      "after_tracked_majors": [
+        {
+          "major": "2",
+          "status": "unknown",
+          "released_at": "2016-07-12"
+        },
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2018-12-10"
+        },
+        {
+          "major": "4",
+          "status": "unknown",
+          "released_at": "2019-11-05"
+        },
+        {
+          "major": "5",
+          "status": "unknown",
+          "released_at": "2020-01-13"
+        },
+        {
+          "major": "7",
+          "status": "unknown",
+          "released_at": "2020-07-28"
+        },
+        {
+          "major": "8",
+          "status": "unknown",
+          "released_at": "2020-10-27"
+        },
+        {
+          "major": "9",
+          "status": "unknown",
+          "released_at": "2021-01-26"
+        },
+        {
+          "major": "10",
+          "status": "unknown",
+          "released_at": "2021-04-27"
+        },
+        {
+          "major": "11",
+          "status": "unknown",
+          "released_at": "2021-07-27"
+        },
+        {
+          "major": "12",
+          "status": "unknown",
+          "released_at": "2021-10-26"
+        },
+        {
+          "major": "13",
+          "status": "eol",
+          "released_at": "2022-02-22",
+          "eol_at": "2023-02-22"
+        },
+        {
+          "major": "14",
+          "status": "eol",
+          "released_at": "2022-06-28",
+          "eol_at": "2023-06-28"
+        },
+        {
+          "major": "15",
+          "status": "eol",
+          "released_at": "2022-10-25",
+          "eol_at": "2023-10-25"
+        },
+        {
+          "major": "16",
+          "status": "eol",
+          "released_at": "2023-02-28",
+          "eol_at": "2024-02-28"
+        },
+        {
+          "major": "17",
+          "status": "eol",
+          "released_at": "2023-06-27",
+          "eol_at": "2024-06-27"
+        },
+        {
+          "major": "18",
+          "status": "eol",
+          "released_at": "2023-11-06",
+          "eol_at": "2024-11-07"
+        },
+        {
+          "major": "19",
+          "status": "eol",
+          "released_at": "2024-03-06",
+          "eol_at": "2025-03-06"
+        },
+        {
+          "major": "20",
+          "status": "eol",
+          "released_at": "2024-06-27",
+          "eol_at": "2025-06-27"
+        },
+        {
+          "major": "21",
+          "status": "eol",
+          "released_at": "2024-10-29",
+          "eol_at": "2025-10-29"
+        },
+        {
+          "major": "22",
+          "status": "eol",
+          "released_at": "2025-04-29",
+          "eol_at": "2026-04-29"
+        },
+        {
+          "major": "23",
+          "status": "eol",
+          "released_at": "2025-11-04",
+          "eol_at": "2026-11-04"
+        },
+        {
+          "major": "24",
+          "status": "current",
+          "released_at": "2026-04-30"
+        }
+      ]
+    }
+  ]
+}

@@ -40,17 +40,19 @@ versions:
   latest_stable: "13.46.0"
   tracked_majors:
     - major: '10'
-      status: unknown
-      released_at: "2024-03-15"
+      status: eol
+      released_at: '2024-03-15'
+      eol_at: '2025-02-04'
     - major: '11'
-      status: unknown
-      released_at: "2024-03-13"
+      status: eol
+      released_at: '2024-03-13'
+      eol_at: '2026-03-12'
     - major: '12'
       status: current
-      released_at: "2025-02-24"
+      released_at: '2025-02-24'
     - major: '13'
-      status: unknown
-      released_at: "2026-03-17"
+      status: current
+      released_at: '2026-03-17'
 fit:
   use_when:
     - {statement: "You are building a PHP web application that needs routing, Eloquent ORM, Blade views, auth scaffolding, queues, and scheduled tasks together.", evidence_ids: ["ev-002"]}
@@ -94,6 +96,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/laravel/releases/10). endoflife.date product ''laravel'' (https://endoflife.date/api/v1/products/laravel), latest cycle ''13'', observed…'
+    source_url: https://endoflife.date/api/v1/products/laravel/releases/10
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns: []
 spec:
   domain: "fullstack_web"

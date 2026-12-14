@@ -47,17 +47,19 @@ versions:
   lts: null
   tracked_majors:
     - major: '6'
-      status: unknown
-      released_at: "2019-06-20"
+      status: eol
+      released_at: '2019-06-20'
+      eol_at: '2022-02-10'
     - major: '7'
-      status: unknown
-      released_at: "2019-06-25"
+      status: eol
+      released_at: '2019-06-25'
+      eol_at: '2026-01-15'
     - major: '8'
       status: unknown
-      released_at: "2022-02-10"
+      released_at: '2022-02-10'
     - major: '9'
       status: current
-      released_at: "2025-04-15"
+      released_at: '2025-04-15'
 fit:
   use_when:
     - statement: "You run an Elastic/OpenSearch log stack and need a mature aggregator pipeline (Beats/file inputs, grok/JSON/DNS filters, enrichment) shipping to Elasticsearch at scale."
@@ -114,6 +116,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/logstash/releases/6). endoflife.date product ''logstash'' (https://endoflife.date/api/v1/products/logstash), latest cycle ''9.6'', observ…'
+    source_url: https://endoflife.date/api/v1/products/logstash/releases/6
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact Apache-2.0 vs Elastic-License boundary per artifact/x-pack feature, latest stable Logstash release, and plugin compatibility are not pinned here; check official Elastic licensing/docs."
 spec:

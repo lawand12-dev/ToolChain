@@ -38,16 +38,17 @@ versions:
   tracked_majors:
     - major: '3'
       status: unknown
-      released_at: "2019-02-05"
+      released_at: '2019-02-05'
     - major: '4'
-      status: unknown
-      released_at: "2023-11-28"
+      status: eol
+      released_at: '2023-11-28'
+      eol_at: '2026-11-28'
     - major: '5'
-      status: unknown
-      released_at: "2025-06-24"
+      status: supported
+      released_at: '2025-06-24'
     - major: '6'
       status: current
-      released_at: "2026-11-24"
+      released_at: '2026-11-24'
 fit:
   use_when:
     - {statement: "You want a file-based PHP CMS with no database, an editorial Panel, and blueprint-defined content.", evidence_ids: ["ev-002"]}
@@ -82,6 +83,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/kirby/releases/4). endoflife.date product ''kirby'' (https://endoflife.date/api/v1/products/kirby), latest cycle ''6'', observed 2026-12-…'
+    source_url: https://endoflife.date/api/v1/products/kirby/releases/4
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Kirby releases."
   - "Current Kirby license pricing and terms were not verified beyond the LICENSE.md requirement to purchase one."

@@ -38,19 +38,21 @@ versions:
   tracked_majors:
     - major: '0'
       status: unknown
-      released_at: "2019-04-15"
+      released_at: '2019-04-15'
     - major: '1'
-      status: unknown
-      released_at: "2020-02-26"
+      status: eol
+      released_at: '2020-02-26'
+      eol_at: '2020-09-08'
     - major: '2'
-      status: unknown
-      released_at: "2020-09-07"
+      status: eol
+      released_at: '2020-09-07'
+      eol_at: '2023-08-20'
     - major: '3'
-      status: unknown
-      released_at: "2023-08-24"
+      status: supported
+      released_at: '2023-08-24'
     - major: '4'
       status: current
-      released_at: "2026-01-14"
+      released_at: '2026-01-14'
 fit:
   use_when:
     - {statement: "Your Laravel app needs reactive, searchable, or paginated interfaces driven from PHP components without a separate JavaScript build.", evidence_ids: ["ev-002"]}
@@ -79,6 +81,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/livewire/releases/1). endoflife.date product ''livewire'' (https://endoflife.date/api/v1/products/livewire), latest cycle ''4'', observed…'
+    source_url: https://endoflife.date/api/v1/products/livewire/releases/1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Livewire major and patch were not verified in this revision; check the official Livewire releases."
   - "Alpine.js integration specifics and version compatibility were not pinned in this revision."

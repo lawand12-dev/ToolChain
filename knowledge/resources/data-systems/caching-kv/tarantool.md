@@ -45,13 +45,13 @@ versions:
   tracked_majors:
     - major: '1'
       status: unknown
-      released_at: "2015-04-26"
+      released_at: '2015-04-26'
     - major: '2'
       status: current
-      released_at: "2018-02-15"
+      released_at: '2018-02-15'
     - major: '3'
-      status: unknown
-      released_at: "2023-12-26"
+      status: current
+      released_at: '2023-12-26'
 fit:
   use_when:
     - {statement: "Applications need in-memory key-value and document access with Lua stored procedures and transactional updates.", evidence_ids: ["ev-002"]}
@@ -83,6 +83,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/tarantool/releases/3.9). endoflife.date product ''tarantool'' (https://endoflife.date/api/v1/products/tarantool), latest cycle ''3.9'', o…'
+    source_url: https://endoflife.date/api/v1/products/tarantool/releases/3.9
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Tarantool enterprise edition feature boundaries were not verified in this record."

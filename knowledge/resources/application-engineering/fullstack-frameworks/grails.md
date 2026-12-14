@@ -38,31 +38,37 @@ versions:
   tracked_majors:
     - major: '0'
       status: unknown
-      released_at: "2018-07-02"
+      released_at: '2018-07-02'
     - major: '1'
-      status: unknown
-      released_at: "2015-01-16"
+      status: eol
+      released_at: '2015-01-16'
+      eol_at: '2012-05-01'
     - major: '2'
-      status: unknown
-      released_at: "2015-01-16"
+      status: eol
+      released_at: '2015-01-16'
+      eol_at: '2021-06-30'
     - major: '3'
-      status: unknown
-      released_at: "2015-03-31"
+      status: eol
+      released_at: '2015-03-31'
+      eol_at: '2021-09-30'
     - major: '4'
-      status: unknown
-      released_at: "2019-07-11"
+      status: eol
+      released_at: '2019-07-11'
+      eol_at: '2023-03-31'
     - major: '5'
-      status: unknown
-      released_at: "2021-10-12"
+      status: eol
+      released_at: '2021-10-12'
+      eol_at: '2025-01-09'
     - major: '6'
-      status: unknown
-      released_at: "2023-07-24"
+      status: eol
+      released_at: '2023-07-24'
+      eol_at: '2025-10-19'
     - major: '7'
-      status: unknown
-      released_at: "2025-10-15"
+      status: supported
+      released_at: '2025-10-15'
     - major: '8'
       status: current
-      released_at: "2026-10-04"
+      released_at: '2026-10-04'
 fit:
   use_when:
     - {statement: "You maintain an existing Grails application built on GORM conventions, controllers, and views.", evidence_ids: ["ev-002"]}
@@ -92,6 +98,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/grails/releases/1). endoflife.date product ''grails'' (https://endoflife.date/api/v1/products/grails), latest cycle ''8.0'', observed 202…'
+    source_url: https://endoflife.date/api/v1/products/grails/releases/1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Grails releases."
   - "The support horizon for current Grails majors under Apache governance was not pinned in this revision."

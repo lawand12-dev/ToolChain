@@ -48,16 +48,17 @@ versions:
   tracked_majors:
     - major: '3'
       status: unknown
-      released_at: "2023-10-24"
+      released_at: '2023-10-24'
     - major: '4'
-      status: unknown
-      released_at: "2023-08-30"
+      status: eol
+      released_at: '2023-08-30'
+      eol_at: '2024-09-30'
     - major: '5'
-      status: unknown
-      released_at: "2024-05-09"
+      status: maintenance
+      released_at: '2024-05-09'
     - major: '6'
       status: current
-      released_at: "2026-01-28"
+      released_at: '2026-01-28'
 fit:
   use_when:
     - {statement: "You want a Laravel CMS with flat-file or database storage, a control panel, and Antlers templates.", evidence_ids: ["ev-002"]}
@@ -100,6 +101,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/statamic/releases/4). endoflife.date product ''statamic'' (https://endoflife.date/api/v1/products/statamic), latest cycle ''6'', observed…'
+    source_url: https://endoflife.date/api/v1/products/statamic/releases/4
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Statamic releases."
   - "Current Statamic production licensing tiers were not verified in this revision."

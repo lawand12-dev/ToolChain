@@ -38,16 +38,16 @@ versions:
   tracked_majors:
     - major: '2'
       status: unknown
-      released_at: "2017-03-01"
+      released_at: '2017-03-01'
     - major: '3'
       status: unknown
-      released_at: "2017-03-10"
+      released_at: '2017-03-10'
     - major: '4'
       status: current
-      released_at: "2019-12-16"
+      released_at: '2019-12-16'
     - major: '5'
-      status: unknown
-      released_at: "2023-09-10"
+      status: current
+      released_at: '2023-09-10'
 fit:
   use_when:
     - {statement: "You need a conventional PHP web app with routing, an ORM, views, migrations, and Bake-generated CRUD scaffolding.", evidence_ids: ["ev-002"]}
@@ -77,6 +77,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/cakephp/releases/5.4). endoflife.date product ''cakephp'' (https://endoflife.date/api/v1/products/cakephp), latest cycle ''5.4'', observe…'
+    source_url: https://endoflife.date/api/v1/products/cakephp/releases/5.4
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable CakePHP major and patch were not verified in this revision; check the official CakePHP releases."
   - "Exact PHP version floor for the adopted CakePHP release was not pinned in this revision."

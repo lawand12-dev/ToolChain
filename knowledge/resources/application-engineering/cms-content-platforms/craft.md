@@ -50,14 +50,16 @@ versions:
   lts: null
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2024-12-19"
+      status: eol
+      released_at: '2024-12-19'
+      eol_at: '2024-04-30'
     - major: '4'
-      status: unknown
-      released_at: "2024-08-13"
+      status: eol
+      released_at: '2024-08-13'
+      eol_at: '2026-04-30'
     - major: '5'
       status: current
-      released_at: "2024-08-13"
+      released_at: '2024-08-13'
 fit:
   use_when:
     - {statement: "You want a developer-led PHP CMS with a polished control panel, Twig templates, and structured element content.", evidence_ids: ["ev-002"]}
@@ -98,6 +100,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/craft-cms/releases/3). endoflife.date product ''craft-cms'' (https://endoflife.date/api/v1/products/craft-cms), latest cycle ''5'', obser…'
+    source_url: https://endoflife.date/api/v1/products/craft-cms/releases/3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Craft CMS releases."
   - "Current Craft CMS licence pricing and edition boundaries were not verified in this revision."

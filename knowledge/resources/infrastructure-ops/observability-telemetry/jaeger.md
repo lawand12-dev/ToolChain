@@ -48,13 +48,14 @@ versions:
   tracked_majors:
     - major: '0'
       status: unknown
-      released_at: "2017-07-01"
+      released_at: '2017-07-01'
     - major: '1'
-      status: unknown
-      released_at: "2017-12-06"
+      status: eol
+      released_at: '2017-12-06'
+      eol_at: '2025-12-31'
     - major: '2'
       status: current
-      released_at: "2026-01-02"
+      released_at: '2026-01-02'
 fit:
   use_when:
     - statement: "You instrument services with OpenTelemetry and need span storage, trace search, and latency/dependency visualisation."
@@ -104,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/jaeger/releases/1). endoflife.date product ''jaeger'' (https://endoflife.date/api/v1/products/jaeger), latest cycle ''2'', observed 2026-…'
+    source_url: https://endoflife.date/api/v1/products/jaeger/releases/1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Jaeger release number (including the v1-to-v2 transition state) is not pinned in this entry; check jaegertracing/jaeger releases."
 spec:

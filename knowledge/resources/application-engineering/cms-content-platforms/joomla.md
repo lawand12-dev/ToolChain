@@ -37,17 +37,19 @@ versions:
   lts: null
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2021-08-17"
+      status: eol
+      released_at: '2021-08-17'
+      eol_at: '2023-08-17'
     - major: '4'
-      status: unknown
-      released_at: "2021-08-17"
+      status: eol
+      released_at: '2021-08-17'
+      eol_at: '2025-10-14'
     - major: '5'
-      status: unknown
-      released_at: "2023-10-17"
+      status: maintenance
+      released_at: '2023-10-17'
     - major: '6'
       status: current
-      released_at: "2025-10-14"
+      released_at: '2025-10-14'
 fit:
   use_when:
     - {statement: "You want a GPL PHP CMS platform with administration, extensions, templates, and user management for websites or intranets.", evidence_ids: ["ev-002"]}
@@ -76,6 +78,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/joomla/releases/3). endoflife.date product ''joomla'' (https://endoflife.date/api/v1/products/joomla), latest cycle ''6'', observed 2026-…'
+    source_url: https://endoflife.date/api/v1/products/joomla/releases/3
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Joomla releases."
   - "Joomla extension ecosystem maintenance per extension was not pinned here."
