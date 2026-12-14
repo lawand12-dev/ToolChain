@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "wave-unversioned5 Context.dev web-scrape evidence (record changelog links, documentation version pages, official release-notes pages)",
+  "drafts": [
+    {
+      "record_id": "tech:nessus",
+      "observed_at": "2026-12-14",
+      "source_url": "https://docs.tenable.com/release-notes/Content/nessus/2026.htm",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "10.12.7",
+          "evidence_note": "Tenable official 'Tenable Nessus 2026 Release Notes' (fetched): index lists '(Early Access) Tenable Nessus 11.0.0 (2026-12-10)' above 'Tenable Nessus 10.12.7 (2026-11-17)', 'Tenable Nessus 10.12.6 (2026-10-22)', 'Tenable Nessus 10.12.5 (2026-10-01)'. 11.0.0 is explicitly marked Early Access, so the newest GA/stable heading is 10.12.7. Channel: official release-notes page (the record's documentation link docs.tenable.com/nessus/latest/Content/Home.htm returns HTTP 404 verbatim: 'The page returned HTTP 404.')."
+        }
+      }
+    },
+    {
+      "record_id": "tech:postman",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.postman.com/release-notes/postman-app/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "12.41.0",
+          "evidence_note": "Postman official release-notes index (https://www.postman.com/release-notes/, fetched) links 'Latest release notes for Postman app →' to /release-notes/postman-app/; that page's newest heading is 'Postman 12.41.0' dated December 14, 2026, followed by 'Postman 12.40.0' dated December 7, 2026. Channel: official release-notes page, newest dated release heading carries the numeric version."
+        }
+      }
+    }
+  ]
+}

@@ -48,7 +48,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 12.41.0
   tracked_majors: []
 fit:
   use_when:
@@ -80,6 +80,12 @@ evidence:
     claim: 'Staging draft evidence: context draft applied to tech:postman: pricing.tiers (source: https://www.postman.com/pricing/).'
     source_url: https://www.postman.com/pricing/
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:postman: versions.latest_stable (source: https://www.postman.com/release-notes/postman-app/).'
+    source_url: https://www.postman.com/release-notes/postman-app/
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -48,7 +48,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 10.12.7
   lts: null
   tracked_majors: []
 fit:
@@ -105,6 +105,12 @@ evidence:
     claim: 'Staging draft evidence: context draft applied to tech:nessus: pricing.tiers (source: https://www.tenable.com/products/tenable-one/pricing).'
     source_url: https://www.tenable.com/products/tenable-one/pricing
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:nessus: versions.latest_stable (source: https://docs.tenable.com/release-notes/Content/nessus/2026.htm).'
+    source_url: https://docs.tenable.com/release-notes/Content/nessus/2026.htm
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T16:44:49.000Z",
+  "generated_at": "2026-12-14T16:53:23.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -36766,7 +36766,7 @@
         "cross-platform"
       ],
       "summary": "Nessus by Tenable is a vulnerability-assessment scanner that audits hosts, networks, and cloud workloads for vulnerabilities, misconfigurations, and compliance issues.",
-      "latest_stable": null,
+      "latest_stable": "10.12.7",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -43225,7 +43225,7 @@
         "desktop"
       ],
       "summary": "Proprietary API platform with desktop and web clients for building, sending, and documenting HTTP/GraphQL requests, plus collections and Newman CLI runs.",
-      "latest_stable": null,
+      "latest_stable": "12.41.0",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
