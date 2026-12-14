@@ -31,6 +31,10 @@ pricing:
   summary: "Proprietary cloud billed by usage per service and region; current prices belong on official Azure pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: AI Flex Plan
+      price_usd_month: null
+      summary: One commitment across eligible Microsoft AI services; choose a 1- or 3-year term and pay monthly or upfront. Fixed monthly price not shown.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -88,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:azure: pricing.tiers (source: https://azure.microsoft.com/en-us/pricing).'
+    source_url: https://azure.microsoft.com/en-us/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current prices, commitments, and regional availability differ per service and change over time; check official Azure pricing before budgeting."
 spec:

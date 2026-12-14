@@ -29,6 +29,10 @@ pricing:
   summary: "Per-second/per-hour billing for on-demand GPU pods; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Pods billed per second by GPU/hour (on-demand, no commitment): e.g., B300 $9.29/hr on Secure Cloud; hourly pod rates range roughly $0.27-$9.29 by GPU.'
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:

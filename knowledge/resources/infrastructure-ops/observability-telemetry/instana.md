@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary SaaS subscriptions by hosts/tracing volume and plan; current prices belong on official Instana pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: PayPerUse
+      price_usd_month: null
+      summary: Usage-based pricing; shown starting rate is $0.04 per MVS hour per month, not a fixed monthly price. Pay only for what you consume; infrastructure-only monitoring or full observability; no time commitment; no add-ons.
+    - name: SaaS
+      price_usd_month: null
+      summary: Shown starting rate is $23.10 per MVS per month, not a fixed monthly price. Flexible Essentials or Standard bundling; unlimited users and no limits on hosts or scale; flexible billing options.
+    - name: Self-Hosted
+      price_usd_month: null
+      summary: Shown starting rate is $385.20 per MVS per year, not a fixed monthly price. Annual subscription with monthly updates, self-managed deployment and control over data and upgrade cadence; logs in context included.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"

@@ -1,0 +1,282 @@
+[
+  {
+    "record_id": "mcp:databricks-mcp",
+    "reason": "pass-2 deeper search found Databricks platform DBU pricing only (community article/calculator), no MCP-server-specific pricing page or tiers"
+  },
+  {
+    "record_id": "mcp:oracle-mcp",
+    "reason": "pass-2 scrape of official Autonomous Database pricing: unit-price tables show units (ECPU/hour, GB/month) but no numeric prices in fetched excerpts"
+  },
+  {
+    "record_id": "plugin:tabnine",
+    "reason": "pass-2 docs/search excerpts show Enterprise contact-sales only; no numeric unit prices fetched"
+  },
+  {
+    "record_id": "tech:amazon-ec2",
+    "reason": "pass-2 scrape of EC2 pricing page: excerpts describe on-demand hourly model but contain no numeric instance prices"
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "pass-2 deeper search found official pricing page (aquasec.com/pricing): pricing based on repositories/workloads with no numeric rates in excerpts (TEI figures are case-study costs, not list pricing)"
+  },
+  {
+    "record_id": "tech:arangodb",
+    "reason": "pass-2: catalog-style pricing URL redirects to arango.ai marketing homepage; no unit prices in fetched excerpts"
+  },
+  {
+    "record_id": "tech:aws",
+    "reason": "pass-2 scrape of generic AWS pricing page: excerpts describe pay-as-you-go model with no numeric unit prices"
+  },
+  {
+    "record_id": "tech:berkeley-db",
+    "reason": "pass-2: only a stale Oracle price-list PDF (2017 filename) with per-processor license prices found; no current usage pricing page"
+  },
+  {
+    "record_id": "tech:braintree",
+    "reason": "pass-2 scrape of Braintree product/pricing page: excerpts contain volume stats only, no fee unit prices"
+  },
+  {
+    "record_id": "tech:bytewax",
+    "reason": "pass-2 fetch failures x2: TypeError: The called value is not a function (bytewax.io search); no pricing evidence fetched this session"
+  },
+  {
+    "record_id": "tech:chronosphere",
+    "reason": "pass-2: search excerpts describe retained-data/throughput model with no Chronosphere numeric rates ($2-$5/GB figure is generic logging commentary); pricing-page scrape failed x2 with TypeError: The called value is not a function"
+  },
+  {
+    "record_id": "tech:cirrusci",
+    "reason": "pass-2: catalog pricing-URL scrape failed (TypeError: The called value is not a function); domain search returned zero results"
+  },
+  {
+    "record_id": "tech:cloudant",
+    "reason": "pass-2 IBM Cloudant docs excerpts mention plans/free tier but no numeric unit prices fetched"
+  },
+  {
+    "record_id": "tech:codesandbox-sdk",
+    "reason": "pass-2 searches returned sandbox preview pages; no SDK-specific unit prices fetched (workspace/hour pricing drafted under tech:codesandbox)"
+  },
+  {
+    "record_id": "tech:daily",
+    "reason": "pass-2: current pricing page excerpts show 10,000 free minutes/month and usage-based Pipecat with no numeric rates; older blog rates not relied on because current page structure differs"
+  },
+  {
+    "record_id": "tech:dbeaver",
+    "reason": "pass-2: Community edition confirmed free (ASL); PRO commercial pages returned no numeric prices in fetched excerpts"
+  },
+  {
+    "record_id": "tech:devto",
+    "reason": "pass-2 deeper search on dev.to returned a user blog post about third-party dev-tool pricing; no official DEV pricing page/unit prices found"
+  },
+  {
+    "record_id": "tech:dgraph",
+    "reason": "pass-2 fetch failures x2: TypeError: The called value is not a function (dgraph.io search)"
+  },
+  {
+    "record_id": "tech:equinix-metal",
+    "reason": "pass-2: official pricing page is now an end-of-life notice (final day of service Jun 30, 2026); no prices"
+  },
+  {
+    "record_id": "tech:galileo",
+    "reason": "wrong-scope retry via Splunk Agent Observability docs this session: no Galileo named tiers/prices found (docs cover configuring model prices); galileo.ai pricing redirects to Splunk -> residual"
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "reason": "pass-2 deeper search returned Huawei support docs (GaussDB DWS billing items); no numeric unit prices for GaussDB fetched"
+  },
+  {
+    "record_id": "tech:gcp",
+    "reason": "pass-2 scrape of umbrella Google Cloud pricing page: excerpts describe pay-as-you-go/CUD savings with no numeric unit prices"
+  },
+  {
+    "record_id": "tech:grav",
+    "reason": "pass-2: Grav core is free; fetched pricing covers premium plugins/themes bundles, not CMS tiers/unit pricing"
+  },
+  {
+    "record_id": "tech:groq",
+    "reason": "pass-2: pricing-docs scrape failed x2 (TypeError: The called value is not a function); search surfaced only Sep-2024 launch-blog token prices for retired models, not relied on"
+  },
+  {
+    "record_id": "tech:hashicorp-vault",
+    "reason": "pass-2 pricing excerpts show PAYG $500 credit and Flex preferred pricing with no per-unit rates (linked pricing table not in excerpts)"
+  },
+  {
+    "record_id": "tech:hazelcast",
+    "reason": "pass-2 deeper search found official pricing page: annual subscription / PAYG credits via 'discuss your requirements' with no numeric rates fetched"
+  },
+  {
+    "record_id": "tech:highcharts",
+    "reason": "pass-2: pricing-page scrape failed (TypeError); search returned license-agreement page with no prices"
+  },
+  {
+    "record_id": "tech:highlight",
+    "reason": "pass-2 pricing-page scrapes x2 returned marketing excerpts only; no session/error unit prices fetched"
+  },
+  {
+    "record_id": "tech:iar",
+    "reason": "pass-2 fetched docs name editions (Cortex-M/BaseLine/Kickstart/Evaluation/Limited) with no prices"
+  },
+  {
+    "record_id": "tech:informix",
+    "reason": "pass-2 fetched pages mention no-cost Innovator-C edition; no numeric unit prices"
+  },
+  {
+    "record_id": "tech:keeper",
+    "reason": "pass-2: Secrets Manager is a per-user/per-year add-on with detailed pricing via sales; no Secrets Manager $ rate in fetched excerpts (rates found were for Password Manager products)"
+  },
+  {
+    "record_id": "tech:lepton",
+    "reason": "pass-2 deeper search/scrape returned blog and grafana-subdomain pages; no pricing page with unit prices found"
+  },
+  {
+    "record_id": "tech:marqo",
+    "reason": "pass-2 pricing-page scrape returned marketing copy only; no numeric prices"
+  },
+  {
+    "record_id": "tech:multion",
+    "reason": "pass-2: search returned newsletter page ('half price' with no base rates); pricing-page scrape failed with TypeError: The called value is not a function"
+  },
+  {
+    "record_id": "tech:mysql",
+    "reason": "pass-2: Community edition page confirms free GPL download; no unit prices in fetched excerpts (Enterprise pricing not captured)"
+  },
+  {
+    "record_id": "tech:oceanbase",
+    "reason": "pass-2 docs excerpts give hourly billing formulas and an example total but no numeric unit rates in fetched excerpts"
+  },
+  {
+    "record_id": "tech:oci",
+    "reason": "pass-2 scrape of umbrella OCI pricing page: excerpts describe Universal Credits with no numeric unit prices fetched"
+  },
+  {
+    "record_id": "tech:oracle",
+    "reason": "pass-2 Base Database pricing excerpts show empty unit-price columns (ECPU/OCPU per hour, GB/month); no numeric rates fetched"
+  },
+  {
+    "record_id": "tech:orca-security",
+    "reason": "pass-2: pricing described as based on number of cloud workloads (single all-inclusive SKU); no numeric rates in fetched excerpts"
+  },
+  {
+    "record_id": "tech:pachyderm",
+    "reason": "pass-2 fetch failures x2: TypeError: The called value is not a function (pachyderm.com search/scrape)"
+  },
+  {
+    "record_id": "tech:patronus",
+    "reason": "pass-2: official docs show retired notice (SDK retired, new users cannot sign up); no pricing page"
+  },
+  {
+    "record_id": "tech:paypal",
+    "reason": "pass-2 fetched fee table is partner-specific (Blackbaud platform custom fees: 2.80% + $0.26 fixed), not general PayPal SDK unit pricing"
+  },
+  {
+    "record_id": "tech:picovoice",
+    "reason": "pass-2: catalog pricing URL redirects to contact-sales page; no prices fetched"
+  },
+  {
+    "record_id": "tech:prisma-cloud",
+    "reason": "pass-2 KB/pricing excerpts describe billable resources/credits with no numeric unit prices"
+  },
+  {
+    "record_id": "tech:pymupdf",
+    "reason": "pass-2 fetched readthedocs API pages contain no pricing; commercial licensing terms not on fetched pages"
+  },
+  {
+    "record_id": "tech:qmake",
+    "reason": "pass-2: official Qt pricing excerpts are FAQ-only with no prices; search returned 2021 forum posts, not relied on"
+  },
+  {
+    "record_id": "tech:qt",
+    "reason": "pass-2: pricing-page scrape excerpts are FAQ/license-management only with no numeric prices fetched"
+  },
+  {
+    "record_id": "tech:quickwit",
+    "reason": "pass-2 pricing-page scrape failed x2: TypeError: The called value is not a function; no pricing evidence fetched"
+  },
+  {
+    "record_id": "tech:s3-vectors",
+    "reason": "pass-2 fetched announcement excerpts mention query-charge reduction with no numeric unit prices (directs to S3 pricing page)"
+  },
+  {
+    "record_id": "tech:scaleway",
+    "reason": "pass-2 pricing-page excerpts contain no numeric unit prices (JS tables/calculator not captured)"
+  },
+  {
+    "record_id": "tech:sendgrid",
+    "reason": "pass-2 pricing page now serves Twilio marketing excerpts; no numeric unit prices fetched"
+  },
+  {
+    "record_id": "tech:sinch",
+    "reason": "pass-2 deeper search found official pricing page: pay-as-you-go rates are by-country tables not captured in excerpts (no numeric rates fetched)"
+  },
+  {
+    "record_id": "tech:soapui",
+    "reason": "pass-2 fetched docs describe open-source free + Pro paid versions with no prices"
+  },
+  {
+    "record_id": "tech:sora",
+    "reason": "wrong-scope retry via OpenAI pages this session: official pages state Sora included with ChatGPT plans, no Sora-specific named tiers/fixed prices fetched (forum posts are not official) -> residual"
+  },
+  {
+    "record_id": "tech:starrocks",
+    "reason": "pass-2: open-source downloads free; cloud BYOC forever-free developer tier mentioned, no numeric unit prices fetched"
+  },
+  {
+    "record_id": "tech:sublime-text",
+    "reason": "pass-2 official buy-page scrape describes personal/business licenses with no $ amounts in excerpts (search returned forum posts, not relied on)"
+  },
+  {
+    "record_id": "tech:superglue",
+    "reason": "pass-2: pricing negotiated per firm by seats/expected usage under annual license quote; no numeric unit prices on pricing page"
+  },
+  {
+    "record_id": "tech:tencent",
+    "reason": "pass-2 generic pricing page excerpts describe pay-as-used/tiered model with no numeric unit prices"
+  },
+  {
+    "record_id": "tech:teradata",
+    "reason": "pass-2 deeper search found pricing calculator / Teradata Unit consumption model with no numeric rates in fetched excerpts"
+  },
+  {
+    "record_id": "tech:terminusdb",
+    "reason": "pass-2: Enterprise edition via 'contact Gettier', OSS core free; no numeric prices fetched"
+  },
+  {
+    "record_id": "tech:traefik",
+    "reason": "pass-2 pricing page shows GET PRICING (quote-based) for commercial products and OSS Proxy; no numeric prices"
+  },
+  {
+    "record_id": "tech:trino",
+    "reason": "pass-2: Apache-2.0 open-source project; no pricing page/unit prices found"
+  },
+  {
+    "record_id": "tech:typesense",
+    "reason": "pass-2: cloud pricing is calculator/cluster-configuration based; excerpts show migration offers with no fixed tier prices fetched"
+  },
+  {
+    "record_id": "tech:ultralight",
+    "reason": "pass-2 deeper search on ultralightjs.com returned zero results; no pricing page found"
+  },
+  {
+    "record_id": "tech:unsloth",
+    "reason": "pass-2 pricing-page scrape failed x2: TypeError: The called value is not a function"
+  },
+  {
+    "record_id": "tech:amazon-s3",
+    "reason": "pass-2 re-fetch: pass-1 tier names 'free plan'/'paid plan' are placeholders not confirmed on official S3 pricing page (page lists storage classes); generic/invented names -> residual per workstream C"
+  },
+  {
+    "record_id": "tech:blacksmith",
+    "reason": "pass-2 re-fetch (search + pricing-page scrape): 'Pay-as-you-go'/'Enterprise' tier names not confirmed in fetched excerpts (page shows per-minute pricing); unconfirmed names -> residual"
+  },
+  {
+    "record_id": "tech:ovh",
+    "reason": "pass-2 re-fetch: pass-1 35 product/size tiers not confirmed this session (Gateway now Small/Medium/Large); unconfirmed names -> residual"
+  },
+  {
+    "record_id": "tech:segment",
+    "reason": "pass-2 scrape of Twilio Segment customer-data pricing: page names Customer Data Pipeline and Customer Data Platform priced per MTU, but pass-1 composite names ('Customer Data Pipeline (Business)', 'free trial') are not named tiers as drafted -> residual"
+  },
+  {
+    "record_id": "tech:wiz",
+    "reason": "pass-2 re-fetch (localized search + EN pricing-page scrape): Wiz One/Wiz Go names not confirmed; page now describes unified/a-la-carte licensing with quote-based pricing -> residual"
+  }
+]

@@ -20,6 +20,16 @@ pricing:
   summary: "Proprietary engine under Epic licence terms with royalty and subscription components for commercial releases; current terms were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Grátis
+      price_usd_month: null
+      summary: Grátis; no fixed monthly price. For game developers (royalties apply from US$1 million in product gross revenue), linear products, educators, and educational institutions.
+    - name: Baseado em royalties
+      price_usd_month: null
+      summary: 'Usage-based royalty: 5% of lifetime gross revenue directly attributable to the UE product above US$1 million; Epic Games Store sales are royalty-free. No seat purchase required.'
+    - name: Baseado em assentos
+      price_usd_month: null
+      summary: US$1,850 annually per seat; no fixed monthly price shown. Applies to qualifying commercial use with revenue over US$10 million in the last 12 months; Epic Pro Support is an additional purchase for licensees with at least 10 seats.
 platforms: ["linux", "macos", "windows", "ios", "android"]
 languages: ["C++", "Blueprint"]
 software_status:
@@ -66,6 +76,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:unreal: versions.latest_stable (source: https://www.unrealengine.com/news/unreal-engine-5-7-is-now-available).'
     source_url: https://www.unrealengine.com/news/unreal-engine-5-7-is-now-available
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:unreal: pricing.tiers (source: https://www.unrealengine.com/license?lang=pt-BR).'
+    source_url: https://www.unrealengine.com/license?lang=pt-BR
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

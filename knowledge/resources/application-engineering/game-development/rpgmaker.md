@@ -20,6 +20,10 @@ pricing:
   summary: "Commercial licences are sold per RPG Maker version; confirm exact edition and runtime terms before distribution."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'One-time product licenses: RPG Maker MZ and MV $79.99 each, VX Ace $69.99, VX $59.99; sale pricing varies by promotion.'
 platforms: ["windows", "macos", "linux"]
 languages: ["JavaScript"]
 software_status:
@@ -66,6 +70,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:rpgmaker: versions.latest_stable (source: https://store.steampowered.com/news/app/1096900/view/512956388211687435).'
     source_url: https://store.steampowered.com/news/app/1096900/view/512956388211687435
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:rpgmaker: pricing.tiers (source: https://www.rpgmakerweb.com/products).'
+    source_url: https://www.rpgmakerweb.com/products
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -29,6 +29,22 @@ pricing:
   summary: "Proprietary cloud billed hourly/monthly by server plan, location, and add-ons; current prices belong on official Latitude.sh pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: g4.b300.large
+      price_usd_month: null
+      summary: Metal GPU server; hourly or monthly, with listed starting rates of $64/hour and $46,720/month; 8 NVIDIA HGX B300 GPUs, 2,304 GB VRAM, 2 x 960 GB and 4 x 7.6 TB NVME storage.
+    - name: g4.rtx6kpro.large
+      price_usd_month: null
+      summary: Metal GPU server; hourly or monthly, with listed starting rates of $24/hour and $17,520/month; 8 NVIDIA RTX PRO 6000 GPUs, 768 GB VRAM, 4 x 3.8 TB NVME storage.
+    - name: g3.h100.small
+      price_usd_month: null
+      summary: Metal GPU server; hourly or monthly, with listed starting rates of $1.68/hour and $1,230/month; 1 NVIDIA H100 80GB GPU, 80 GB VRAM, 2 x 3.8 TB NVME storage.
+    - name: rs4.metal.xlarge
+      price_usd_month: null
+      summary: Metal server; hourly or monthly, with listed starting rates of $5.44/hour and $3,971/month; 64 CPU cores, 1,536 GB RAM, 2 x 480 GB and 4 x 8 TB NVME storage.
+    - name: m4.metal.xlarge
+      price_usd_month: null
+      summary: Metal server; hourly or monthly, with listed starting rates of $4.76/hour and $3,475/month; 48 CPU cores, 768 GB RAM, 2 x 480 GB and 2 x 3.8 TB NVME storage.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"

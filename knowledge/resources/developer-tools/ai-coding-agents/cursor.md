@@ -37,6 +37,25 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0; limited included usage.
+    - name: Plus
+      price_usd_month: 8
+      summary: $8/mo monthly ($80/yr annual); base included usage.
+    - name: Premium
+      price_usd_month: 30
+      summary: $30/mo monthly ($300/yr annual); 4x Plus included usage.
+    - name: Super
+      price_usd_month: 100
+      summary: $100/mo monthly ($1,000/yr annual); 15x Plus included usage.
+    - name: Ultra
+      price_usd_month: 200
+      summary: $200/mo monthly ($2,000/yr annual); 50x Plus included usage.
+    - name: Teams
+      price_usd_month: null
+      summary: $30, $100, or $200 per seat/mo matching the seat's tier (Premium/Super/Ultra); included usage matches seat tier.
 platforms:
 - linux
 - macos

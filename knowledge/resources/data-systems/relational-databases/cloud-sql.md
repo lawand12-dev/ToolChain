@@ -26,6 +26,10 @@ pricing:
   summary: "Cloud SQL is a proprietary Google Cloud service billed by instance size, storage, and usage; pricing tiers were not verified here."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Enterprise Plus edition (C4A example): vCPUs $0.0537/hr on-demand ($0.025776/hr with 3-year CUD), memory $0.0091/GiB-hour; rates vary by edition and machine series.'
 platforms: ["cloud"]
 languages: ["SQL"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:cloud-sql: license.spdx (source: https://cloud.google.com/sql).'
     source_url: https://cloud.google.com/sql
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:cloud-sql: pricing.tiers (source: https://cloud.google.com/sql/pricing).'
+    source_url: https://cloud.google.com/sql/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -24,6 +24,16 @@ pricing:
   model: "paid"
   summary: "Proprietary per-user licence with a free trial/limited mode; exact current pricing tiers were not verified for this record."
   status: "unknown"
+  tiers:
+    - name: Basic
+      price_usd_month: null
+      summary: $99 per license, one-time purchase; 1 device/seat, 1 year of updates and support.
+    - name: Standard
+      price_usd_month: null
+      summary: $129 per license (shown reduced from $198), one-time purchase; 2 devices/seats, 1 year of updates and support.
+    - name: Team
+      price_usd_month: null
+      summary: $79 per seat, one-time purchase, starting with 3 seats; 1 device per seat and 1 year of updates and support.
 platforms: ["linux", "macos", "windows"]
 software_status:
   state: "active"
@@ -61,6 +71,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:tableplus: license.spdx (source: https://tableplus.com/).'
     source_url: https://tableplus.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:tableplus: pricing.tiers (source: https://tableplus.com/pricing).'
+    source_url: https://tableplus.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

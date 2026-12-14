@@ -28,6 +28,13 @@ pricing:
   model: "freemium"
   summary: "Open-source core is free; Mockoon Pro adds commercial features on top of the free tool."
   status: "verified"
+  tiers:
+    - name: Team plan
+      price_usd_month: null
+      summary: €10/license/month, billed annually at €120/license/year; annual billing, minimum 5 licenses. Each license is assignable to one user seat or one mock instance.
+    - name: Enterprise plan
+      price_usd_month: null
+      summary: Custom/contact-sales pricing; includes Team plan features, with optional managed cloud deployment and custom bandwidth, hosting, regions, and SLA.
 platforms: ["linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -94,6 +101,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:mockoon: pricing.tiers (source: https://mockoon.com/pricing/).'
+    source_url: https://mockoon.com/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Free versus Pro feature boundaries change over time; verify current terms before standardising on Pro features."

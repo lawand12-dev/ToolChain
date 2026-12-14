@@ -29,6 +29,16 @@ pricing:
   summary: "Usage/commitment-based billing for GPU cloud capacity; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Hot
+      price_usd_month: null
+      summary: CoreWeave AI Object Storage; usage-based at $0.06/GB/month.
+    - name: Warm
+      price_usd_month: null
+      summary: CoreWeave AI Object Storage; usage-based at $0.03/GB/month.
+    - name: Cold
+      price_usd_month: null
+      summary: CoreWeave AI Object Storage; usage-based at $0.015/GB/month.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +79,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:coreweave: license.spdx (source: https://www.coreweave.com/pricing).'
     source_url: https://www.coreweave.com/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:coreweave: pricing.tiers (source: https://www.coreweave.com/blog/slash-storage-costs-up-to-75-with-automated-usage-based-billing-levels).'
+    source_url: https://www.coreweave.com/blog/slash-storage-costs-up-to-75-with-automated-usage-based-billing-levels
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

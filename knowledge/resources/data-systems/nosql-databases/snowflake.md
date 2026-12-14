@@ -26,6 +26,19 @@ pricing:
   summary: "Snowflake is a proprietary cloud service billed by credit-based usage; edition pricing and credit rates were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Standard
+      price_usd_month: null
+      summary: Consumption-based; $2.00 per credit (USD), not a fixed monthly price. Entry-level introductory offering with access to core functionality.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Consumption-based; $3.00 per credit (USD), not a fixed monthly price. For high-growth, large-scale customers; includes Standard features plus listed additional capabilities.
+    - name: Business Critical
+      price_usd_month: null
+      summary: Consumption-based; $4.00 per credit (USD), not a fixed monthly price. For highly regulated industries handling sensitive data; includes Enterprise features plus listed additional capabilities.
+    - name: Virtual Private Snowflake
+      price_usd_month: null
+      summary: No fixed monthly price shown; contact sales. Includes Business Critical Edition features in a separate Snowflake environment isolated from other accounts.
 platforms: ["cloud"]
 languages: ["SQL", "Snowpark APIs"]
 software_status:

@@ -29,6 +29,10 @@ pricing:
   summary: "Usage-based hosted platform pricing; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Veo 3.1 video+audio $0.40 per count (720p/1080p), $0.60 at 4k; Veo 3.1 Fast video+audio $0.10 per count at 720p; Veo 3.1 Lite video+audio $0.05 at 720p.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:veo: license.spdx (source: https://cloud.google.com).'
     source_url: https://cloud.google.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:veo: pricing.tiers (source: https://cloud.google.com/model-garden/pricing).'
+    source_url: https://cloud.google.com/model-garden/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

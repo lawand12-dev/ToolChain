@@ -28,6 +28,10 @@ pricing:
   model: "freemium"
   summary: "Public community roadmaps website/repository; exact licence expression was not pinned for this record."
   status: "unknown"
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Roadmap Pro for teams: $10/seat/month billed annually ($120/seat/year, minimum 3 seats) with 7-day free trial; individual Pro pricing shown on the premium page.'
 platforms: ["browser", "cross-platform"]
 software_status:
   state: "active"
@@ -63,6 +67,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to resource:roadmapsh: license.spdx (source: https://raw.githubusercontent.com/nilbuild/developer-roadmap/master/license).'
     source_url: https://raw.githubusercontent.com/nilbuild/developer-roadmap/master/license
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to resource:roadmapsh: pricing.tiers (source: https://roadmap.sh/teams).'
+    source_url: https://roadmap.sh/teams
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -29,6 +29,16 @@ pricing:
   summary: "Azure usage-based per-token/per-request billing under the Azure subscription; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Standard (On-Demand)
+      price_usd_month: null
+      summary: Pay-as-you-go for input and output tokens; usage-based, with prices per token shown by model.
+    - name: Provisioned (PTUs)
+      price_usd_month: null
+      summary: Reserve throughput for predictable capacity; charged per PTU hour regardless of usage, with monthly and annual reservations available. Minimums and reservation rates vary by model.
+    - name: Batch API
+      price_usd_month: null
+      summary: Usage-based language model pricing; completions are returned within 24 hours at a 50% discount on Global Standard Pricing.
 platforms: ["cloud"]
 languages: ["Python", "TypeScript", "HTTP/JSON"]
 software_status:
@@ -69,6 +79,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:azure-openai: license.spdx (source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/).'
     source_url: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:azure-openai: pricing.tiers (source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/).'
+    source_url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

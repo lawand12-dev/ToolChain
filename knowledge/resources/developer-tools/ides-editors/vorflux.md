@@ -29,6 +29,10 @@ pricing:
   summary: "Pay only for machine hours plus model tokens from prepaid credits (BYO keys, Vorflux tokens at cost, or your Claude/Codex plan): machines $0.2117-$3.3868/hr by size (Large 8 vCPU/32 GiB $0.8468/hr); starts with $70 free credits."
   status: "verified"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Pay only for what you use: model tokens at cost with no platform fee (launch offer), plus per-session machine active-hours pricing ($60.97/month example); starts with $70 free credits.'
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: []
 software_status:

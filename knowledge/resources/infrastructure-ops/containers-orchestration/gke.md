@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary cloud service billed per cluster mode: cluster management fees plus underlying compute, storage, networking, and ingress per official GKE pricing."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free tier
+      price_usd_month: null
+      summary: Provides $74.40 in monthly credits per billing account, equivalent to one free Autopilot or zonal Standard cluster per month; credits apply only to zonal and Autopilot clusters and unused credits do not roll over.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"

@@ -21,6 +21,13 @@ pricing:
   summary: "Kirby requires a purchased license for production use per its license agreement; confirm current Kirby pricing."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Kirby Basic
+      price_usd_month: null
+      summary: 'One-time license for a single site; $109 (discounted price shown: $85 per site). For individuals and small teams with total annual revenue/funding below €1 million (~$1.1M); includes 3 years of feature updates.'
+    - name: Kirby Enterprise
+      price_usd_month: null
+      summary: 'One-time license for a single site; $385 (discounted price shown: $308 per site). For companies and organizations of any size, with no revenue limit; includes 3 years of feature updates.'
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["PHP"]
 software_status:
@@ -89,6 +96,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:kirby: pricing.tiers (source: https://getkirby.com/buy).'
+    source_url: https://getkirby.com/buy
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Kirby releases."
   - "Current Kirby license pricing and terms were not verified beyond the LICENSE.md requirement to purchase one."

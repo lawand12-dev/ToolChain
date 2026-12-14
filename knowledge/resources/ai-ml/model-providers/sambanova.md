@@ -29,6 +29,10 @@ pricing:
   summary: "Usage-based billing for SambaNova Cloud inference/services; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Per 1M tokens by model: gpt-oss-120b input 0.22 USD/output 0.59 USD; gemma-4-31B-it 0.38/1.15 USD; GLM-5.3 2.80/8.80 USD.'
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:sambanova: license.spdx (source: https://sambanova.ai).'
     source_url: https://sambanova.ai
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:sambanova: pricing.tiers (source: https://cloud.sambanova.ai/plans/pricing).'
+    source_url: https://cloud.sambanova.ai/plans/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

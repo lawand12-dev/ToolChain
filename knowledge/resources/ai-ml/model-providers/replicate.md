@@ -29,6 +29,10 @@ pricing:
   summary: "Pay-per-run or per-second GPU pricing depending on model and hardware; exact rates are on the official pricing page."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Public models billed per second by hardware: CPU $0.000100/sec ($0.36/hr), 1x A100 80GB $0.001400/sec ($5.04/hr), 1x H100 $0.001525/sec ($5.49/hr); pay only for processing time.'
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python", "TypeScript"]
 software_status:

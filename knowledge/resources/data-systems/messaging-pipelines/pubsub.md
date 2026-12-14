@@ -26,6 +26,10 @@ pricing:
   summary: "Google Cloud Pub/Sub is a proprietary managed service billed by usage; pricing tiers and quotas were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Message delivery throughput $40 per TiB after first 10 GiB/month free per billing account; BigQuery and Cloud Storage subscriptions $50 per TiB; Lite storage $0.04/GiB-month-zone.
 platforms: ["cloud"]
 languages: ["gRPC", "REST", "Python", "Go"]
 software_status:
@@ -68,6 +72,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:pubsub: license.spdx (source: https://cloud.google.com/pubsub).'
     source_url: https://cloud.google.com/pubsub
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:pubsub: pricing.tiers (source: https://cloud.google.com/pubsub/pricing?hl=es-419).'
+    source_url: https://cloud.google.com/pubsub/pricing?hl=es-419
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

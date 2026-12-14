@@ -20,6 +20,10 @@ pricing:
   summary: "Usage-based cloud communications pricing; confirm channel and usage rates for your traffic before launch."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: WhatsApp flat fee 0.005 per message or minute (inbound and outbound; Meta fees billed separately); US short code numbers require $500 minimum monthly spend.
 platforms: ["cloud"]
 languages: []
 software_status:
@@ -68,6 +72,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:signalwire: pricing.tiers (source: https://signalwire.com/pricing/rates).'
+    source_url: https://signalwire.com/pricing/rates
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact SignalWire pricing per product was not pinned in this revision."
   - "Exact API authentication scopes per SignalWire product were not pinned here."

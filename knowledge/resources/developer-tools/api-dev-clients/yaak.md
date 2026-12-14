@@ -26,6 +26,13 @@ pricing:
   model: "freemium"
   summary: "Desktop client with free and paid tiers under Yaak's licence terms; exact current plan boundaries were not verified for this record."
   status: "unknown"
+  tiers:
+    - name: Individual
+      price_usd_month: null
+      summary: For one person using Yaak professionally; $79/year or $349 one time for a lifetime license. Single, non-transferable license.
+    - name: Business
+      price_usd_month: null
+      summary: For teams and organizations; $149 per user/year. Transferable licenses, with SSO and user provisioning.
 platforms: ["linux", "macos", "windows"]
 languages: ["TypeScript", "Rust"]
 software_status:
@@ -78,6 +85,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:yaak: pricing.tiers (source: https://yaak.app/blog/postman-free-plan-one-user).'
+    source_url: https://yaak.app/blog/postman-free-plan-one-user
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check yaak.app downloads before citing one."
   - "Current free versus paid plan boundaries and licence terms were not verified as a pinned record on 2026-12-11."

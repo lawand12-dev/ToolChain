@@ -29,6 +29,22 @@ pricing:
   summary: "Proprietary SaaS subscriptions by plan/vault/team usage; current prices belong on official 1Password pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Unified Access Platform
+      price_usd_month: null
+      summary: Pricing is tailored to your organization’s needs and the capabilities you require; contact sales for a quote.
+    - name: Enterprise Password Manager
+      price_usd_month: null
+      summary: Request a quote; fixed monthly price and billing basis are not shown.
+    - name: SaaS Manager
+      price_usd_month: null
+      summary: Request a quote; fixed monthly price and billing basis are not shown.
+    - name: Privileged Access
+      price_usd_month: null
+      summary: Request a quote; fixed monthly price and billing basis are not shown.
+    - name: Device Trust
+      price_usd_month: null
+      summary: Request a quote; fixed monthly price and billing basis are not shown.
 platforms: ["linux", "macos", "windows", "browser", "ios", "android", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +107,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:1password: license.spdx (source: https://1password.com/pricing).'
     source_url: https://1password.com/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:1password: pricing.tiers (source: https://1password.com/pricing/enterprise).'
+    source_url: https://1password.com/pricing/enterprise
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

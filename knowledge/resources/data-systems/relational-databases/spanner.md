@@ -26,6 +26,16 @@ pricing:
   summary: "Google Cloud Spanner is a proprietary managed service billed by usage; edition prices were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Standard
+      price_usd_month: null
+      summary: Pay-as-you-use compute is billed per node hour; regional default rate shown is $0.90 per hour (CUD rates are also shown).
+    - name: Enterprise
+      price_usd_month: null
+      summary: Pay-as-you-use compute is billed per node hour; regional default rate shown is $1.23 per hour (CUD rates are also shown).
+    - name: Enterprise Plus
+      price_usd_month: null
+      summary: Pay-as-you-use compute is billed per node hour; regional default rate shown is $1.71 per hour (CUD rates are also shown); also offered for dual-region and multi-region configurations.
 platforms: ["cloud"]
 languages: ["SQL", "GoogleSQL"]
 software_status:
@@ -68,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:spanner: license.spdx (source: https://cloud.google.com/spanner).'
     source_url: https://cloud.google.com/spanner
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:spanner: pricing.tiers (source: https://cloud.google.com/spanner/pricing).'
+    source_url: https://cloud.google.com/spanner/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -26,6 +26,13 @@ pricing:
   summary: "Amazon DocumentDB is a proprietary AWS managed service billed by usage; instance and I/O pricing were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Amazon DocumentDB Standard (pay-per-use I/O configuration)
+      price_usd_month: null
+      summary: Usage-based; billed for on-demand instances, database I/O, database storage, and backup storage. Designed for low to moderate I/O consumption.
+    - name: Amazon DocumentDB I/O-Optimized (I/O included configuration)
+      price_usd_month: null
+      summary: Usage-based; billed for on-demand instances, database storage, and backup storage, with database I/O operations included. Designed for I/O-intensive applications or price predictability.
 platforms: ["cloud"]
 languages: ["MongoDB wire protocol", "Python"]
 software_status:
@@ -68,6 +75,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:documentdb: license.spdx (source: https://aws.amazon.com/documentdb/).'
     source_url: https://aws.amazon.com/documentdb/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:documentdb: pricing.tiers (source: https://aws.amazon.com/documentdb/pricing/).'
+    source_url: https://aws.amazon.com/documentdb/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

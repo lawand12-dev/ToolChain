@@ -29,6 +29,19 @@ pricing:
   summary: "AWS usage-based billing per model invocation under the AWS account's pricing."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Standard
+      price_usd_month: null
+      summary: Usage-based pricing; token rates vary by model, modality, provider, and region.
+    - name: Flex
+      price_usd_month: null
+      summary: Usage-based inference tier; priced at a 50% discount to Standard for applicable models.
+    - name: Priority
+      price_usd_month: null
+      summary: Usage-based inference tier; priced at a 75% premium to Standard for applicable models.
+    - name: Reserved
+      price_usd_month: null
+      summary: Reserved Tier Pricing is referenced for select models; contact your account team for Provisioned Throughput pricing.
 platforms: ["cloud"]
 languages: ["Python", "TypeScript", "Java"]
 software_status:
@@ -69,6 +82,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:amazon-bedrock: license.spdx (source: https://aws.amazon.com/bedrock/pricing/).'
     source_url: https://aws.amazon.com/bedrock/pricing/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:amazon-bedrock: pricing.tiers (source: https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html).'
+    source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns: ["Which foundation models are available varies by AWS Region and account enablement; verify per Region at adoption.", "Guardrails, provisioned-throughput pricing, and per-model rates were not pinned in this entry."]

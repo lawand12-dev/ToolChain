@@ -26,6 +26,13 @@ pricing:
   summary: "Azure Cosmos DB is a proprietary Azure managed service billed by usage; pricing tiers and request-unit rates were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: General Purpose
+      price_usd_month: null
+      summary: Service tier for the majority of workloads; autoscale pricing is $5.84/month per 100 RU/s, billed by usage (100 RU/s × 1.5 per region); high-availability SLA up to 99.995% for reads and writes, with dynamic scalability.
+    - name: Business Critical
+      price_usd_month: null
+      summary: Service tier for mission-critical workloads; autoscale pricing is $11.68/month per 100 RU/s per region, billed by usage; high-availability SLA up to 99.999% for reads and writes, with dynamic scalability.
 platforms: ["cloud"]
 languages: ["SQL", "JavaScript", "Python", "Java"]
 software_status:
@@ -68,6 +75,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:cosmosdb: license.spdx (source: https://azure.microsoft.com/en-us/products/cosmos-db).'
     source_url: https://azure.microsoft.com/en-us/products/cosmos-db
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:cosmosdb: pricing.tiers (source: https://azure.microsoft.com/en-us/pricing/details/cosmos-db/autoscale-provisioned/).'
+    source_url: https://azure.microsoft.com/en-us/pricing/details/cosmos-db/autoscale-provisioned/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

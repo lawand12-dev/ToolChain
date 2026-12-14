@@ -29,6 +29,10 @@ pricing:
   summary: "Token-based, no minimums or seat fees: Interfaze 1 is $1.50/MTok input and $3.50/MTok output; 1.1 Lite is $0.85/$1.50 per MTok."
   status: "verified"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom plans for teams running at scale or with compliance requirements; volume discounts, unlimited rate limiting, SLAs available, self-hosted/VPC deployment available, and priority 24×7×365 support.
 platforms: ["cloud", "browser", "linux"]
 languages: ["TypeScript", "Python"]
 software_status:

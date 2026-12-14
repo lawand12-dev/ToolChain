@@ -29,6 +29,10 @@ pricing:
   summary: "Usage-based per-token billing on the Moonshot Open Platform; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Pay-as-you-go per-token pricing: K3 listed at $0.30/MTok and K3.1 Pro at $0.20/MTok on the official Moonshot platform; flexible usage-based billing with tiered rate-limit benefits.'
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:moonshot: license.spdx (source: https://platform.moonshot.ai).'
     source_url: https://platform.moonshot.ai
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:moonshot: pricing.tiers (source: https://platform.moonshot.ai/api-keys).'
+    source_url: https://platform.moonshot.ai/api-keys
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

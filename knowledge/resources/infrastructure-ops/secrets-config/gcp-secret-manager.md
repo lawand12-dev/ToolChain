@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary Google Cloud service billed per secret version/access operation; current prices belong on official Google Cloud pricing/docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Active secret versions free for first 6/account, then $0.000082192/hour per version (about $0.06/month); access operations free to 10,000/month, then $0.03 per 10,000.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +95,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:gcp-secret-manager: license.spdx (source: https://cloud.google.com/secret-manager).'
     source_url: https://cloud.google.com/secret-manager
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:gcp-secret-manager: pricing.tiers (source: https://cloud.google.com/secret-manager/pricing).'
+    source_url: https://cloud.google.com/secret-manager/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

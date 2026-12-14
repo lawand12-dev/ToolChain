@@ -29,6 +29,13 @@ pricing:
   summary: "Proprietary commercial product with a limited Nessus Essentials free tier; exact licence/size terms are Tenable's."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Tenable One Foundation
+      price_usd_month: null
+      summary: Request a quote; no fixed monthly price, billing basis, or limits shown. Unified visibility across the attack surface.
+    - name: Tenable One Advanced
+      price_usd_month: null
+      summary: Request a quote; no fixed monthly price, billing basis, or limits shown. Builds on unified visibility with business context and attack path analysis.
 platforms: ["linux", "macos", "windows"]
 languages: []
 software_status:
@@ -92,6 +99,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:nessus: license.spdx (source: https://www.tenable.com/products/nessus).'
     source_url: https://www.tenable.com/products/nessus
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:nessus: pricing.tiers (source: https://www.tenable.com/products/tenable-one/pricing).'
+    source_url: https://www.tenable.com/products/tenable-one/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

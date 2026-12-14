@@ -31,6 +31,19 @@ pricing:
   summary: "BSD-3-Clause open-source agent/server free to self-host; NetBird Cloud managed tiers are separate commercial offerings."
   status: "verified"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: null
+      summary: €0 per user/month; up to 5 users and 100 machines.
+    - name: Team
+      price_usd_month: null
+      summary: €6 per user/month; unlimited users, 100 machines plus 10 per user.
+    - name: Business
+      price_usd_month: null
+      summary: €12 per user/month; unlimited users, 100 machines plus 10 per user.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; unlimited users and machines, with custom invoicing.
 platforms: ["linux", "macos", "windows", "ios", "android"]
 languages: ["Go"]
 software_status:
@@ -105,6 +118,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:netbird: pricing.tiers (source: https://netbird.io/pricing).'
+    source_url: https://netbird.io/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable NetBird release number is not pinned here; check netbirdio/netbird releases before pinning agents/servers."
 spec:

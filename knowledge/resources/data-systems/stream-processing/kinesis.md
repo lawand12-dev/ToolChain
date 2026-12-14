@@ -26,6 +26,13 @@ pricing:
   summary: "Amazon Kinesis is a paid AWS service billed by stream usage; pricing tiers and quotas were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: On-demand Standard
+      price_usd_month: null
+      summary: Pay per GB of data written and read, plus an hourly charge per stream; optional charges apply for extended and long-term retention and Enhanced Fan-Out. Data-In records are rounded up to the nearest 1 KB; default retention is 24 hours.
+    - name: On-demand Advantage
+      price_usd_month: null
+      summary: Pay per GB of data written and read, with an account-level minimum of 25 MB/s ingested and 25 MB/s retrieved across on-demand streams; no stream-hour charge. Extended retention is an additional charge; Enhanced Fan-Out has no additional cha
 platforms: ["cloud"]
 languages: ["Python", "Java", "REST API"]
 software_status:
@@ -69,6 +76,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:kinesis: license.spdx (source: https://aws.amazon.com/kinesis/).'
     source_url: https://aws.amazon.com/kinesis/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:kinesis: pricing.tiers (source: https://aws.amazon.com/kinesis/data-streams/pricing/).'
+    source_url: https://aws.amazon.com/kinesis/data-streams/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -21,6 +21,19 @@ pricing:
   summary: "Dual-licensed: GPLv2 for evaluation, prototypes, and open-source products; commercial license for closed-source firmware. SPDX left null because a single identifier does not cover both tiers."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: One Product
+      price_usd_month: null
+      summary: Permanent, royalty-free, one-off license covering a single SKU; maintenance is optional. Pricing is bespoke.
+    - name: Product Family
+      price_usd_month: null
+      summary: Permanent, royalty-free, one-off license covering multiple related SKUs; maintenance is optional. Pricing is bespoke.
+    - name: Custom Field
+      price_usd_month: null
+      summary: Custom license with coverage and terms tailored to the project. Pricing is bespoke.
+    - name: Company-Wide
+      price_usd_month: null
+      summary: Permanent, royalty-free, one-off license covering all products; maintenance is mandatory. Unlimited products within the same legal entity and unlimited production volume. Pricing is bespoke.
 platforms: ["linux", "macos", "windows"]
 languages: ["C", "C++"]
 software_status:
@@ -78,6 +91,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:mongoose-c: pricing.tiers (source: https://mongoose.ws/licensing/).'
+    source_url: https://mongoose.ws/licensing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "SPDX is null: Mongoose is dual-licensed GPLv2/commercial per ev-001, so no single SPDX identifier is claimed; confirm the tier for your use."
   - "Name collision: this C library is not the JavaScript Mongoose MongoDB ODM, and no record for that ODM is linked here."

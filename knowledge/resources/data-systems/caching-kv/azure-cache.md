@@ -26,6 +26,19 @@ pricing:
   summary: "Azure Cache for Redis is a proprietary Azure managed service billed by usage; tier pricing was not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Basic
+      price_usd_month: null
+      summary: Pay-as-you-go per cache/month; 250 MB–53 GB. Listed C0–C6 configurations are priced from $16.06 to $613.20/month.
+    - name: Standard
+      price_usd_month: null
+      summary: Pay-as-you-go per two-node cache/month; 250 MB–53 GB. Listed C0–C6 configurations are priced from $40.15 to $1,533/month.
+    - name: Premium
+      price_usd_month: null
+      summary: Pay as you go per shard (two nodes), with separate pricing for additional nodes; 6–120 GB. Listed P1–P5 configurations are priced from $404.42 to $7,329.20/month per shard; 1- and 3-year reservations are also shown.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Pay as you go per two data nodes, with infrastructure and software IP costs; 1–400 GB. Listed E1–E400 total prices range from $81.176 to $35,631.30/month; reserved pricing requires contacting sales.
 platforms: ["cloud"]
 languages: ["Redis protocol", "Python"]
 software_status:
@@ -68,6 +81,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:azure-cache: license.spdx (source: https://azure.microsoft.com/en-us/products/cache/).'
     source_url: https://azure.microsoft.com/en-us/products/cache/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:azure-cache: pricing.tiers (source: https://azure.microsoft.com/en-us/pricing/details/cache/).'
+    source_url: https://azure.microsoft.com/en-us/pricing/details/cache/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

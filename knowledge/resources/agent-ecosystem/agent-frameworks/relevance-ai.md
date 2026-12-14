@@ -29,6 +29,10 @@ pricing:
   model: "enterprise"
   summary: "Official pricing page lists an Enterprise plan (unlimited agents & tools, unlimited users & projects, SSO/RBAC) and FAQ directs visitors to talk to sales; no amounts in highlights."
   status: verified
+  tiers:
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales. Includes unlimited agents, tools, users, projects, and workforces, plus 2,000+ integrations.
 platforms: [cloud]
 languages: []
 software_status:

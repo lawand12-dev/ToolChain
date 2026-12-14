@@ -29,6 +29,13 @@ pricing:
   summary: "Enterprise platform sold via demo/sales engagement; no public pricing tiers were published on the official pages checked."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Enterprise Flex Seats
+      price_usd_month: null
+      summary: Licensed per user per month; includes a pooled FlexCredits allowance and up to 100 Basic and Standard Assistant queries per user per week.
+    - name: Glean Developer Tools
+      price_usd_month: null
+      summary: Licensed on a usage basis; Client API usage consumes FlexCredits, while Platform & Admin APIs and Data Indexing & Tools APIs are unlimited.
 platforms: ["cloud", "browser"]
 software_status:
   state: "active"
@@ -94,6 +101,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:glean: license.spdx (source: https://www.glean.com).'
     source_url: https://www.glean.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:glean: pricing.tiers (source: https://docs.glean.com/glean-enterprise-flex-pricing).'
+    source_url: https://docs.glean.com/glean-enterprise-flex-pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

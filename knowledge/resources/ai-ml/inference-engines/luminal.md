@@ -31,6 +31,10 @@ pricing:
   summary: "Pay-as-you-go per token, no subscription or minimum commitment; e.g. DeepSeek Fast $0.4275/M input, $1.71/M output. Minimum top-up $50, credit does not expire."
   status: "verified"
   evidence_ids: ["ev-003"]
+  tiers:
+    - name: Pay as you go
+      price_usd_month: null
+      summary: 'Usage-based: text is billed per million tokens and images per returned image; no subscription or minimum commitment. Default limits: 80 text requests/minute, no default token-per-minute cap, 10 requests/second burst; images: 60 requests/min'
 platforms: ["cloud", "linux", "macos", "browser"]
 languages: ["Rust"]
 software_status:
@@ -101,6 +105,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:luminal: versions.latest_stable (source: https://github.com/luminal-ai/luminal/releases/tag/0.2).'
     source_url: https://github.com/luminal-ai/luminal/releases/tag/0.2
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:luminal: pricing.tiers (source: https://www.luminal.com/pricing).'
+    source_url: https://www.luminal.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

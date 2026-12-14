@@ -29,6 +29,16 @@ pricing:
   summary: "Usage-based per-minute pricing by model/feature tier; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Pay as you go
+      price_usd_month: null
+      summary: Usage-based billing against credits, with no minimums or commitment; includes $200 free credit. Rates are charged per second of audio, per 1,000 characters, or per minute of connection time.
+    - name: Growth
+      price_usd_month: null
+      summary: Starts at $4,000+ per year in prepaid credits, redeemed against actual usage; offers savings of up to 20%. Usage-based rates apply.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing for businesses with large volumes, data or deployment requirements, or support needs.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON", "WebSocket"]
 software_status:

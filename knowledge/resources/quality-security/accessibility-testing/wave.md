@@ -29,6 +29,10 @@ pricing:
   summary: "WebAIM WAVE online evaluation/extension offering; exact current limits/licence terms were not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: WAVE AIM assessment report $500 for up to 20,000 pages, plus $100 per additional 20,000 pages (page tiers rise to $900 at 100,000 pages).
 platforms: ["browser", "linux", "macos", "windows"]
 languages: []
 software_status:
@@ -105,6 +109,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:wave: versions.latest_stable (source: https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh).'
     source_url: https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:wave: pricing.tiers (source: https://wave.webaim.org/aimscore).'
+    source_url: https://wave.webaim.org/aimscore
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

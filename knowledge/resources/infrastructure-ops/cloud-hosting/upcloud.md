@@ -31,6 +31,16 @@ pricing:
   summary: "Proprietary cloud service billed per server size, storage, and add-ons; the upcloud-cli client is open source but current service prices are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Starter
+      price_usd_month: null
+      summary: Cloud Server plan, billed by the starting hour (maximum 28 days/month); 1–16 GB memory, 1–4 CPU cores, 10–50 GB standard storage.
+    - name: Premium
+      price_usd_month: null
+      summary: Cloud Server plan, billed by the starting hour (maximum 28 days/month); 1–512 GB memory, 1–80 CPU cores, 25–500 GB MaxIOPS storage.
+    - name: Cloud Native
+      price_usd_month: null
+      summary: Cloud Server plan, billed by the starting hour (maximum 28 days/month); 4–512 GB memory, 1–80 CPU cores; compute and storage priced separately.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -99,6 +109,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:upcloud: versions.latest_stable (source: https://github.com/UpCloudLtd/upcloud-cli/releases/tag/v3.37.0).'
     source_url: https://github.com/UpCloudLtd/upcloud-cli/releases/tag/v3.37.0
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:upcloud: pricing.tiers (source: https://upcloud.com/pricing/).'
+    source_url: https://upcloud.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

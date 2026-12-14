@@ -27,6 +27,16 @@ pricing:
   summary: "The Vespa engine is Apache-2.0 open source; Vespa Cloud and enterprise support are commercial offerings."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Basic
+      price_usd_month: null
+      summary: 'Resource-based, per-hour pricing for Cloud and Enclave: Cloud vCPU $0.10, memory GB $0.01, disk GB $0.0004; Enclave vCPU $0.08, memory GB $0.008, disk GB $0.0003. Non-critical production workloads; next-business-day response and CI validati'
+    - name: Professional
+      price_usd_month: null
+      summary: 'Resource-based, per-hour pricing for Cloud and Enclave: Cloud vCPU $0.145, memory GB $0.0145, disk GB $0.0005; Enclave vCPU $0.12, memory GB $0.012, disk GB $0.0004. Customer-facing production workloads; 24/7 support, one-hour response for '
+    - name: Premium
+      price_usd_month: null
+      summary: Custom pricing, with a $20,000/month minimum. Critical workloads; 24/7 support, 15-minute response for production issues, backups and DR, and named experts.
 platforms: ["linux", "cloud"]
 languages: ["Java", "C++"]
 software_status:
@@ -78,6 +88,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:vespa: pricing.tiers (source: https://vespa.ai/pricing/).'
+    source_url: https://vespa.ai/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Vespa Cloud pricing and enterprise support terms were not verified in this record."

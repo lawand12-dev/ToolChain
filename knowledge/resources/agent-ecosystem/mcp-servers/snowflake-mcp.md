@@ -29,6 +29,19 @@ pricing:
   model: "usage_based"
   summary: "Managed MCP runs on Snowflake consumption-based pricing: pay only for storage/compute used, with Optimized Storage list price $23.00/TB/month, per official Snowflake pricing page."
   status: verified
+  tiers:
+    - name: Standard
+      price_usd_month: null
+      summary: $2.00 per credit (USD); entry-level offering providing access to core functionality.
+    - name: Enterprise
+      price_usd_month: null
+      summary: $3.00 per credit (USD); for high-growth, large-scale customers.
+    - name: Business Critical
+      price_usd_month: null
+      summary: $4.00 per credit (USD); functionality for highly regulated industries handling sensitive data.
+    - name: Virtual Private Snowflake
+      price_usd_month: null
+      summary: Contact sales; includes Business Critical Edition features in a separate, isolated Snowflake environment.
 platforms: [cloud]
 languages: ["SQL"]
 software_status:

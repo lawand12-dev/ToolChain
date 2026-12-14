@@ -29,6 +29,13 @@ pricing:
   summary: "Google Cloud usage-based billing per model invocation under the project's pricing and quota terms."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Gemini Enterprise Flexible Savings Plan - 1 Year
+      price_usd_month: null
+      summary: Usage-based discounted pricing; rates vary by operation and are billed hourly or per unit, with a 1-year commitment.
+    - name: Gemini Enterprise Flexible Savings Plan - 3 Year
+      price_usd_month: null
+      summary: Usage-based discounted pricing; rates vary by operation and are billed hourly or per unit, with a 3-year commitment.
 platforms: ["cloud"]
 languages: ["Python", "TypeScript", "Java", "Go"]
 software_status:
@@ -69,6 +76,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:vertex-ai: license.spdx (source: https://cloud.google.com/vertex-ai/generative-ai/pricing).'
     source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:vertex-ai: pricing.tiers (source: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing).'
+    source_url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns: ["Per-model availability, context limits, and token prices vary across the Model Garden catalog and by Region; verify at adoption.", "Partner-model licensing inside Model Garden follows each model's own terms, not Google's."]

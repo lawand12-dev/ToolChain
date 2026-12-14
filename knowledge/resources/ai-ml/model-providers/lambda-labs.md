@@ -29,6 +29,22 @@ pricing:
   summary: "Usage-based billing for rented cloud GPUs and reserved capacity; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: NVIDIA HGX B200
+      price_usd_month: null
+      summary: '1-Click Cluster; priced per GPU per hour. 2 weeks–1 year: 16 GPUs at $9.86, 64 at $9.36, or 256+ at $8.87; 1 year+ available for 16+ GPUs with no listed price.'
+    - name: NVIDIA H100
+      price_usd_month: null
+      summary: '1-Click Cluster; priced per GPU per hour. 2 weeks–1 year: 16 GPUs at $6.16, 64 at $5.85, or 256 at $5.54; 1 year+ available for 16+ GPUs with no listed price.'
+    - name: NVIDIA HGX H100
+      price_usd_month: null
+      summary: Instance, priced per GPU per hour at $4.59; 8 GPUs, 80 GB VRAM/GPU, 208 vCPUs, 1800 GiB RAM, 22 TiB SSD.
+    - name: NVIDIA HGX A100
+      price_usd_month: null
+      summary: 'Instance, priced per GPU per hour: 80 GB VRAM/GPU at $3.19 (8 GPUs, 240 vCPUs, 1800 GiB RAM, 19.5 TiB SSD) or 40 GB at $1.99 (8 GPUs, 124 vCPUs, 1800 GiB RAM, 5.8 TiB SSD).'
+    - name: NVIDIA Tesla V100
+      price_usd_month: null
+      summary: Instance, priced per GPU per hour at $0.79; 8 GPUs, 16 GB VRAM/GPU, 88 vCPUs, 448 GiB RAM, 5.8 TiB SSD.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +85,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:lambda-labs: license.spdx (source: https://lambda.ai/pricing).'
     source_url: https://lambda.ai/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:lambda-labs: pricing.tiers (source: https://lambda.com/pricing).'
+    source_url: https://lambda.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -29,6 +29,10 @@ pricing:
   summary: "Hosted access described as free for a limited time; OpenRouter dedicated 1M-context endpoint $0.10 input / $0.20 output / $0.01 cache-read per 1M tokens. Poolside-hosted per-token prices not pinned."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-003"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Paid API endpoints priced at $0.10 / $0.20 / $0.05 per 1M input / output / cache-read tokens (Laguna XS.2-matched pricing stated for XS 2.1).
 platforms: ["cloud"]
 software_status:
   state: "active"
@@ -94,6 +98,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:poolside: license.spdx (source: https://poolside.ai/legal).'
     source_url: https://poolside.ai/legal
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:poolside: pricing.tiers (source: https://poolside.ai/blog/introducing-laguna-xs-2-1).'
+    source_url: https://poolside.ai/blog/introducing-laguna-xs-2-1
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

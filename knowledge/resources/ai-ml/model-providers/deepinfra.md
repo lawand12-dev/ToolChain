@@ -29,6 +29,16 @@ pricing:
   summary: "Pay-per-use pricing for hosted inference; exact per-model rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Standard
+      price_usd_month: null
+      summary: Per-inference-request service tier; 1x base price. Default for production traffic.
+    - name: Priority
+      price_usd_month: null
+      summary: Per-inference-request service tier; 1.5x base price. Scheduled ahead of Standard for faster time-to-first-token.
+    - name: Flex
+      price_usd_month: null
+      summary: Per-inference-request service tier; 0.8x base price. For batch and async jobs that can wait; requests can queue or fail when a model is busy.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:
@@ -69,6 +79,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:deepinfra: license.spdx (source: https://deepinfra.com).'
     source_url: https://deepinfra.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:deepinfra: pricing.tiers (source: https://deepinfra.com/pricing).'
+    source_url: https://deepinfra.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

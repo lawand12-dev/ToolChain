@@ -29,6 +29,13 @@ pricing:
   summary: "Proprietary cloud billed by instance, storage, and network usage; current prices belong on official Exoscale pricing pages and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Hobbyist
+      price_usd_month: null
+      summary: 'Managed PostgreSQL, MySQL, OpenSearch, and Valkey tier; billed hourly by selected configuration, with daily backups. Limits and resources vary by configuration; PostgreSQL/MySQL include a 2 GB option, OpenSearch a 1-node option, and Valkey '
+    - name: Premium
+      price_usd_month: null
+      summary: Managed PostgreSQL, MySQL, Kafka, ClickHouse, OpenSearch, and Valkey tier; billed hourly by selected configuration, with daily backups. Limits and resources vary by service and configuration; Premium PostgreSQL/MySQL use 2 replicas, and Kaf
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"

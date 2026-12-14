@@ -28,6 +28,13 @@ pricing:
   model: "freemium"
   summary: "Proprietary JetBrains product with free and paid editions; exact current tier terms were not verified for this record."
   status: "unknown"
+  tiers:
+    - name: IntelliJ IDEA Ultimate
+      price_usd_month: null
+      summary: '$719.00 per user, per year; annual commercial subscription for individuals or organizations. New pricing from Feb 1, 2027: $785.00 per user, per year.'
+    - name: All Products Pack
+      price_usd_month: null
+      summary: '$979.00 per user, per year; annual subscription for individuals or organizations. New pricing from Feb 1, 2027: $1,069.00 per user, per year; includes 16 tools.'
 platforms: ["linux", "macos", "windows"]
 languages: ["Java", "Kotlin"]
 software_status:
@@ -66,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:intellij-idea: license.spdx (source: https://raw.githubusercontent.com/JetBrains/intellij-community/HEAD/LICENSE.txt).'
     source_url: https://raw.githubusercontent.com/JetBrains/intellij-community/HEAD/LICENSE.txt
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:intellij-idea: pricing.tiers (source: https://www.jetbrains.com/idea/buy/?section=commercial&billing=yearly&special-offers=discounts).'
+    source_url: https://www.jetbrains.com/idea/buy/?section=commercial&billing=yearly&special-offers=discounts
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

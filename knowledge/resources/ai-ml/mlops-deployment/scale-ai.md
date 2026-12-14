@@ -29,6 +29,19 @@ pricing:
   summary: "Enterprise platform accessed via demo/intro call; no public pricing tiers were published on the official pages checked."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-004"]
+  tiers:
+    - name: Free Tier
+      price_usd_month: null
+      summary: Designed for academia and individuals who want to try out Nucleus with no commitments; no billing basis or limits stated.
+    - name: Team Tier
+      price_usd_month: null
+      summary: Designed for small ML teams who want to start optimizing their labeling spend; no billing basis or limits stated.
+    - name: Pro Tier
+      price_usd_month: null
+      summary: Designed for mid-sized ML teams who want to scale up their data curation; no billing basis or limits stated.
+    - name: Enterprise Tier
+      price_usd_month: null
+      summary: Designed for large ML teams to work with unlimited data; no billing basis or limits stated.
 platforms: ["cloud"]
 software_status:
   state: "active"
@@ -100,6 +113,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:scale-ai: license.spdx (source: https://scale.com/).'
     source_url: https://scale.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:scale-ai: pricing.tiers (source: https://api-reference.scale.com/docs/nucleus/pricing-tiers).'
+    source_url: https://api-reference.scale.com/docs/nucleus/pricing-tiers
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

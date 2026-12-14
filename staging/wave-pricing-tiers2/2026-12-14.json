@@ -1,0 +1,2960 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "mcp:salesforce-mcp",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://www.salesforce.com/news/stories/agents-pricing-packaging-update/",
+      "context_request_id": "57b4580f-bf0e-4a3a-b175-eadabadcbd9a",
+      "evidence_note": "Pass-2 re-fetch confirmed grouped edition names (Max/Agentforce 1, Core/Advanced, Enterprise/Unlimited, Starter/Pro Suite) on official Salesforce pages this session; tiers retain null fixed monthly prices as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Max and Agentforce 1 Editions",
+          "price_usd_month": null,
+          "summary": "Included agent actions: 12,500 per user per month; allowance pooled across licensed users and resets monthly."
+        },
+        {
+          "name": "Core and Advanced",
+          "price_usd_month": null,
+          "summary": "Included agent actions: 5,000 per user per month; allowance pooled across licensed users and resets monthly."
+        },
+        {
+          "name": "Enterprise and Unlimited",
+          "price_usd_month": null,
+          "summary": "Included agent actions: 500 per user per month; allowance pooled across licensed users and resets monthly."
+        },
+        {
+          "name": "Starter and Pro Suite",
+          "price_usd_month": null,
+          "summary": "Included agent actions: 200 per user per month; allowance pooled across licensed users and resets monthly."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed grouped edition names (Max/Agentforce 1, Core/Advanced, Enterprise/Unlimited, Starter/Pro Suite) on official Salesforce pages this session; tiers retain null fixed monthly prices as in pass 1."
+    },
+    {
+      "record_id": "mcp:snowflake-mcp",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.snowflake.com/en/pricing-options/",
+      "context_request_id": "60db0098-8189-423b-a050-e885d2e947de",
+      "evidence_note": "Pass-2 re-fetch confirmed Standard, Enterprise, Business Critical and Virtual Private Snowflake editions on official Snowflake pricing page this session ($2/$3/$4 per credit); On-Demand Storage name not confirmed this session, dropped. Prices remain null (per-credit, not fixed monthly).",
+      "tiers_draft": [
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "$2.00 per credit (USD); entry-level offering providing access to core functionality."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "$3.00 per credit (USD); for high-growth, large-scale customers."
+        },
+        {
+          "name": "Business Critical",
+          "price_usd_month": null,
+          "summary": "$4.00 per credit (USD); functionality for highly regulated industries handling sensitive data."
+        },
+        {
+          "name": "Virtual Private Snowflake",
+          "price_usd_month": null,
+          "summary": "Contact sales; includes Business Critical Edition features in a separate, isolated Snowflake environment."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Standard, Enterprise, Business Critical and Virtual Private Snowflake editions on official Snowflake pricing page this session ($2/$3/$4 per credit); On-Demand Storage name not confirmed this session, dropped. Prices remain null (per-credit, not fixed monthly)."
+    },
+    {
+      "record_id": "mcp:stripe",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://stripe.com/pricing",
+      "context_request_id": "940afa21-4627-4f0a-b94a-12d8f63835a7",
+      "evidence_note": "Pass-2 re-fetch confirmed Standard pricing and Custom pricing on official Stripe pricing page this session; no fixed monthly price, tiers retain null prices.",
+      "tiers_draft": [
+        {
+          "name": "Standard pricing",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go pricing or subscription plans; per-product pricing, with no setup or hidden fees."
+        },
+        {
+          "name": "Custom pricing",
+          "price_usd_month": null,
+          "summary": "Custom package for businesses with large volume or unique business models; contact sales for pricing, with IC+ pricing and volume and multi-product discounts."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Standard pricing and Custom pricing on official Stripe pricing page this session; no fixed monthly price, tiers retain null prices."
+    },
+    {
+      "record_id": "tech:1password",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://1password.com/pricing/enterprise",
+      "context_request_id": "67faa38e-e78a-4fee-b956-101c18586726",
+      "evidence_note": "Pass-2 re-fetch confirmed Unified Access Platform and its four named products (Enterprise Password Manager, SaaS Manager, Privileged Access, Device Trust) on official 1Password enterprise pricing page this session; quote-only, prices null.",
+      "tiers_draft": [
+        {
+          "name": "Unified Access Platform",
+          "price_usd_month": null,
+          "summary": "Pricing is tailored to your organization\u2019s needs and the capabilities you require; contact sales for a quote."
+        },
+        {
+          "name": "Enterprise Password Manager",
+          "price_usd_month": null,
+          "summary": "Request a quote; fixed monthly price and billing basis are not shown."
+        },
+        {
+          "name": "SaaS Manager",
+          "price_usd_month": null,
+          "summary": "Request a quote; fixed monthly price and billing basis are not shown."
+        },
+        {
+          "name": "Privileged Access",
+          "price_usd_month": null,
+          "summary": "Request a quote; fixed monthly price and billing basis are not shown."
+        },
+        {
+          "name": "Device Trust",
+          "price_usd_month": null,
+          "summary": "Request a quote; fixed monthly price and billing basis are not shown."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Unified Access Platform and its four named products (Enterprise Password Manager, SaaS Manager, Privileged Access, Device Trust) on official 1Password enterprise pricing page this session; quote-only, prices null."
+    },
+    {
+      "record_id": "tech:adobe-commerce",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://business.adobe.com/products/commerce/pricing.html",
+      "context_request_id": "412a4949-c027-46cf-8f11-686d3cebb8c5",
+      "evidence_note": "Pass-2 re-fetch confirmed the three Adobe Commerce package names on official Adobe pricing page this session; custom pricing, prices null.",
+      "tiers_draft": [
+        {
+          "name": "Adobe Commerce as a Cloud Service (SaaS)",
+          "price_usd_month": null,
+          "summary": "Custom pricing; multi-tenant cloud service with automatic feature and security updates."
+        },
+        {
+          "name": "Adobe Commerce on Cloud (PaaS)",
+          "price_usd_month": null,
+          "summary": "Custom pricing; single-tenant, dedicated cloud infrastructure."
+        },
+        {
+          "name": "Adobe Commerce Optimizer",
+          "price_usd_month": null,
+          "summary": "Custom pricing; multi-tenant cloud service for shop front, catalogue and merchandising, paired with an existing ecommerce transaction engine."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed the three Adobe Commerce package names on official Adobe pricing page this session; custom pricing, prices null."
+    },
+    {
+      "record_id": "tech:agentweb",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.agentweb.us/pricing",
+      "context_request_id": "8a10f10f-0cc9-400b-89de-1d4fff94e98f",
+      "evidence_note": "Pass-2 re-fetch confirmed single Custom pricing plan on official AgentWeb pricing page this session ('no published per-action or monthly price'); price null.",
+      "tiers_draft": [
+        {
+          "name": "Custom pricing",
+          "price_usd_month": null,
+          "summary": "Custom plan scoped to workload, volume and terms; no fixed monthly or per-action price is published. May include a performance SLA, custom action maps, advanced usage insights, dedicated support and migration."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed single Custom pricing plan on official AgentWeb pricing page this session ('no published per-action or monthly price'); price null."
+    },
+    {
+      "record_id": "tech:amazon-bedrock",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html",
+      "context_request_id": "26a6ed58-2147-4011-aaa2-2f16145c097b",
+      "evidence_note": "Pass-2 re-fetch confirmed Flex, Standard, Priority and Reserved service tiers in official Amazon Bedrock docs this session; usage-based per-token pricing, fixed monthly prices stay null.",
+      "tiers_draft": [
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing; token rates vary by model, modality, provider, and region."
+        },
+        {
+          "name": "Flex",
+          "price_usd_month": null,
+          "summary": "Usage-based inference tier; priced at a 50% discount to Standard for applicable models."
+        },
+        {
+          "name": "Priority",
+          "price_usd_month": null,
+          "summary": "Usage-based inference tier; priced at a 75% premium to Standard for applicable models."
+        },
+        {
+          "name": "Reserved",
+          "price_usd_month": null,
+          "summary": "Reserved Tier Pricing is referenced for select models; contact your account team for Provisioned Throughput pricing."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Flex, Standard, Priority and Reserved service tiers in official Amazon Bedrock docs this session; usage-based per-token pricing, fixed monthly prices stay null."
+    },
+    {
+      "record_id": "tech:amazon-eks",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/eks/pricing/",
+      "context_request_id": "4838a245-3520-4a68-85c5-31e685cf975e",
+      "evidence_note": "Pass-2 re-fetch confirmed Standard and Extended Kubernetes version support on official Amazon EKS pricing this session ($0.10/$0.60 per cluster per hour); XL/2XL/4XL/8XL names not confirmed this session, dropped.",
+      "tiers_draft": [
+        {
+          "name": "Standard Kubernetes version support",
+          "price_usd_month": null,
+          "summary": "$0.10 per cluster per hour."
+        },
+        {
+          "name": "Extended Kubernetes version support",
+          "price_usd_month": null,
+          "summary": "$0.60 per cluster per hour ($0.10 standard support plus $0.50); applies after standard support ends."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Standard and Extended Kubernetes version support on official Amazon EKS pricing this session ($0.10/$0.60 per cluster per hour); XL/2XL/4XL/8XL names not confirmed this session, dropped."
+    },
+    {
+      "record_id": "tech:anyscale",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.anyscale.com/pricing",
+      "context_request_id": "5d1ab435-5899-4981-8e35-8728b815fb56",
+      "evidence_note": "Pass-2 re-fetch confirmed Pay as you go and Committed contracts on official Anyscale pricing page this session; usage-based, prices null.",
+      "tiers_draft": [
+        {
+          "name": "Pay as you go",
+          "price_usd_month": null,
+          "summary": "Pay as you go for compute used on demand; no monthly fixed fees."
+        },
+        {
+          "name": "Committed contracts",
+          "price_usd_month": null,
+          "summary": "Committed usage with volume discounts and other benefits that scale with usage; contact sales."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Pay as you go and Committed contracts on official Anyscale pricing page this session; usage-based, prices null."
+    },
+    {
+      "record_id": "tech:aurora",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/rds/aurora/pricing/",
+      "context_request_id": "b06b3c56-a0e6-4051-8b6b-d170bca781d3",
+      "evidence_note": "Pass-2 re-fetch confirmed 'Free plan' and 'Paid plan' labels on official Amazon Aurora pricing page this session (AWS Free Tier credits; Paid plan per instance-hour pricing); fixed monthly prices stay null.",
+      "tiers_draft": [
+        {
+          "name": "Free plan",
+          "price_usd_month": null,
+          "summary": "No cost; usage-based access to Aurora PostgreSQL serverless instances, up to 4 ACUs and 1 GiB of storage per cluster."
+        },
+        {
+          "name": "Paid plan",
+          "price_usd_month": null,
+          "summary": "Usage-based; capacity can increase up to 384 ACUs and storage automatically scales up to 256 TiB."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed 'Free plan' and 'Paid plan' labels on official Amazon Aurora pricing page this session (AWS Free Tier credits; Paid plan per instance-hour pricing); fixed monthly prices stay null."
+    },
+    {
+      "record_id": "tech:azure",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://azure.microsoft.com/en-us/pricing",
+      "context_request_id": "6bab45fb-1f87-405b-858d-0ef381a7350d",
+      "evidence_note": "Pass-2 re-fetch confirmed AI Flex Plan on official Azure pricing page this session (1 or 3 year commitment, pay monthly or upfront); no fixed monthly USD price, price null.",
+      "tiers_draft": [
+        {
+          "name": "AI Flex Plan",
+          "price_usd_month": null,
+          "summary": "One commitment across eligible Microsoft AI services; choose a 1- or 3-year term and pay monthly or upfront. Fixed monthly price not shown."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed AI Flex Plan on official Azure pricing page this session (1 or 3 year commitment, pay monthly or upfront); no fixed monthly USD price, price null."
+    },
+    {
+      "record_id": "tech:azure-cache",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://azure.microsoft.com/en-us/pricing/details/cache/",
+      "context_request_id": "3725c8cc-7566-4ca3-a64d-d543be3ec246",
+      "evidence_note": "Pass-2 re-fetch confirmed Basic, Standard, Premium and Enterprise tiers on official Azure Cache for Redis pricing page this session; Enterprise Flash not confirmed this session, dropped. Usage/size-based prices stay null.",
+      "tiers_draft": [
+        {
+          "name": "Basic",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go per cache/month; 250 MB\u201353 GB. Listed C0\u2013C6 configurations are priced from $16.06 to $613.20/month."
+        },
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go per two-node cache/month; 250 MB\u201353 GB. Listed C0\u2013C6 configurations are priced from $40.15 to $1,533/month."
+        },
+        {
+          "name": "Premium",
+          "price_usd_month": null,
+          "summary": "Pay as you go per shard (two nodes), with separate pricing for additional nodes; 6\u2013120 GB. Listed P1\u2013P5 configurations are priced from $404.42 to $7,329.20/month per shard; 1- and 3-year reservations are also shown."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Pay as you go per two data nodes, with infrastructure and software IP costs; 1\u2013400 GB. Listed E1\u2013E400 total prices range from $81.176 to $35,631.30/month; reserved pricing requires contacting sales."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Basic, Standard, Premium and Enterprise tiers on official Azure Cache for Redis pricing page this session; Enterprise Flash not confirmed this session, dropped. Usage/size-based prices stay null."
+    },
+    {
+      "record_id": "tech:azure-keyvault",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://azure.microsoft.com/en-us/pricing/details/key-vault/",
+      "context_request_id": "9d33eafa-ff21-4441-86ba-44981383d3f9",
+      "evidence_note": "Pass-2 re-fetch confirmed 'two service tiers\u2014standard and premium' on official Azure Key Vault pricing page this session; Standard B1 not confirmed, dropped. Per-operation pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing; operations and key-rotation rates are charged per transaction or scheduled rotation. Standard HSM-protected keys are unavailable (N/A)."
+        },
+        {
+          "name": "Premium",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing; operations and key rotation are charged per transaction or scheduled rotation. HSM-protected keys cost $1 per RSA 2,048-bit key per month or tiered per-key monthly rates for advanced key types; managed HSM pools are $3."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed 'two service tiers\u2014standard and premium' on official Azure Key Vault pricing page this session; Standard B1 not confirmed, dropped. Per-operation pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:azure-openai",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+      "context_request_id": "3a0ddcc3-3dc9-44c1-b2ca-eeda9fcf57dc",
+      "evidence_note": "Pass-2 re-fetch confirmed Standard (On-Demand), Provisioned (PTUs) and Batch API on official Azure OpenAI pricing page this session; per-token/per-PTU pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Standard (On-Demand)",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go for input and output tokens; usage-based, with prices per token shown by model."
+        },
+        {
+          "name": "Provisioned (PTUs)",
+          "price_usd_month": null,
+          "summary": "Reserve throughput for predictable capacity; charged per PTU hour regardless of usage, with monthly and annual reservations available. Minimums and reservation rates vary by model."
+        },
+        {
+          "name": "Batch API",
+          "price_usd_month": null,
+          "summary": "Usage-based language model pricing; completions are returned within 24 hours at a 50% discount on Global Standard Pricing."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Standard (On-Demand), Provisioned (PTUs) and Batch API on official Azure OpenAI pricing page this session; per-token/per-PTU pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:bamboo",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://www.atlassian.com/software/bamboo/pricing",
+      "context_request_id": "ab6cadab-8a67-4fc8-b00b-a0c0b7cfba4b",
+      "evidence_note": "Pass-2 re-fetch confirmed Data Center, Small teams and Growing teams on official Atlassian Bamboo pricing page this session; prices remain null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Data Center",
+          "price_usd_month": null,
+          "summary": "Annual term license + maintenance; unlimited jobs. Pricing is based on agents rather than users."
+        },
+        {
+          "name": "Small teams",
+          "price_usd_month": null,
+          "summary": "Up to 10 jobs; unlimited local agents and no remote agents. Pricing is based on agents rather than users."
+        },
+        {
+          "name": "Growing teams",
+          "price_usd_month": null,
+          "summary": "Unlimited jobs and unlimited local agents. Pricing is based on agents rather than users."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Data Center, Small teams and Growing teams on official Atlassian Bamboo pricing page this session; prices remain null as in pass 1."
+    },
+    {
+      "record_id": "tech:baseten",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.baseten.co/pricing/",
+      "context_request_id": "8c829993-b862-428d-adf4-2d3badc2fe0e",
+      "evidence_note": "Pass-2 re-fetch confirmed Pay as you go on official Baseten pricing page this session (per-minute compute rates shown); 'Production scale' name not confirmed as a tier this session, dropped.",
+      "tiers_draft": [
+        {
+          "name": "Pay as you go",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing; no contracts or capacity planning, with access across Baseten platform products."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Pay as you go on official Baseten pricing page this session (per-minute compute rates shown); 'Production scale' name not confirmed as a tier this session, dropped."
+    },
+    {
+      "record_id": "tech:bigquery",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.google.com/bigquery/pricing",
+      "context_request_id": "2b9d59a5-d8fb-4eac-950b-202bd0e89458",
+      "evidence_note": "Pass-2 re-fetch confirmed Standard, Enterprise and Enterprise Plus pricing tiers on official Google BigQuery pages this session; on-demand/usage pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Standard edition",
+          "price_usd_month": null,
+          "summary": "Slot-based compute; billed hourly at $0.04 per slot-hour by default, with 1-year and 3-year commitment rates of $0.036 and $0.032 per slot-hour. No commitment; billed per second with a 1-minute minimum (Fluid scaling can provide per-second "
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "BigQuery edition available for compute-capacity reservations and BigQuery ML; no fixed monthly price is shown."
+        },
+        {
+          "name": "Enterprise Plus",
+          "price_usd_month": null,
+          "summary": "BigQuery edition available for compute-capacity reservations and BigQuery ML; no fixed monthly price is shown."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Standard, Enterprise and Enterprise Plus pricing tiers on official Google BigQuery pages this session; on-demand/usage pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:blaxel",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://blaxel.ai/pricing",
+      "context_request_id": "90ed30a2-c440-44b8-9e04-d441b696e813",
+      "evidence_note": "Pass-2 re-fetch confirmed Pay as-you-go, Custom and Tier 0/1/2/9 quota tiers on official Blaxel pricing page this session; usage-based, prices null.",
+      "tiers_draft": [
+        {
+          "name": "Pay as-you-go",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing; $0.00+ usage. Up to $200 in free credits, access to all Blaxel products, tier-based limits up to 100,000+ sandboxes, full observability, and community support on Discord."
+        },
+        {
+          "name": "Custom",
+          "price_usd_month": null,
+          "summary": "Custom/contact-sales pricing for dedicated and custom deployments; includes all Pay-as-you-go features, up to 256 GB RAM per sandbox or job, private network connectivity, bring your own compute, custom SLAs, and custom hardware options."
+        },
+        {
+          "name": "Tier 0",
+          "price_usd_month": null,
+          "summary": "Free minimum top-up required; sandbox limit of 10."
+        },
+        {
+          "name": "Tier 1",
+          "price_usd_month": null,
+          "summary": "$20/month minimum top-up required; sandbox limit of 50."
+        },
+        {
+          "name": "Tier 2",
+          "price_usd_month": null,
+          "summary": "$50/month minimum top-up required; sandbox limit of 200."
+        },
+        {
+          "name": "Tier 9",
+          "price_usd_month": null,
+          "summary": "Contact us for minimum top-up; sandbox limit of 100,000+."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Pay as-you-go, Custom and Tier 0/1/2/9 quota tiers on official Blaxel pricing page this session; usage-based, prices null."
+    },
+    {
+      "record_id": "tech:cerebras",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.cerebras.ai/pricing",
+      "context_request_id": "2001ee21-e62d-41ca-9dfc-177b91f3885e",
+      "evidence_note": "Pass-2 re-fetch confirmed Developer* and Enterprise product tiers on official Cerebras pricing page this session (Developer self-serve pay-as-you-go, Enterprise contact sales); prices null.",
+      "tiers_draft": [
+        {
+          "name": "Developer*",
+          "price_usd_month": null,
+          "summary": "Self-serve pay-as-you-go (usage-based), with a one-time $5 promotional credit to start; for development, evaluation, and experimentation, not production. Listed model rates are per million tokens."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Contact for a quote; production workloads, with production-ready capacity, higher rate limits, enhanced latency options, and a dedicated account team."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Developer* and Enterprise product tiers on official Cerebras pricing page this session (Developer self-serve pay-as-you-go, Enterprise contact sales); prices null."
+    },
+    {
+      "record_id": "tech:charles",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://www.charlesproxy.com/buy/purchase-charles-licenses/",
+      "context_request_id": "1459d9f7-5fb0-4d40-a069-83e68ea7ef0c",
+      "evidence_note": "Pass-2 re-fetch confirmed 1-4/5+/10+ User Licenses, Site License and Multi-Site License on official Charles Proxy purchase page this session; one-time per-license pricing, monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "1-4 User Licenses",
+          "price_usd_month": null,
+          "summary": "USD $50 per license; one-time license purchase."
+        },
+        {
+          "name": "5+ User Licenses",
+          "price_usd_month": null,
+          "summary": "USD $40 per license (20% discount); one-time license purchase."
+        },
+        {
+          "name": "10+ User Licenses",
+          "price_usd_month": null,
+          "summary": "USD $30 per license (40% discount); one-time license purchase."
+        },
+        {
+          "name": "Site License",
+          "price_usd_month": null,
+          "summary": "USD $400; one-time license purchase for use by members of an organisation at one site."
+        },
+        {
+          "name": "Multi-Site License",
+          "price_usd_month": null,
+          "summary": "USD $700; one-time license purchase for use at multiple sites."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed 1-4/5+/10+ User Licenses, Site License and Multi-Site License on official Charles Proxy purchase page this session; one-time per-license pricing, monthly prices null."
+    },
+    {
+      "record_id": "tech:cockroachdb",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.cockroachlabs.com/pricing/",
+      "context_request_id": "d1b3ddda-90c9-420c-8e33-b964bc278098",
+      "evidence_note": "Pass-2 re-fetch confirmed Standard and Mission Critical tiers on official CockroachDB pricing page this session (from $0.057/$0.162 per vCPU-hr); usage-based, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing, billed per vCPU-hour ($0.092 per vCPU-hour shown; about $203/month based on 2 vCPUs and 100 GB). Shared infrastructure, usage-based storage, 99.99% availability SLA, AWS and GCP, and 1-hour P1 support response."
+        },
+        {
+          "name": "Mission Critical",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing, billed per vCPU-hour ($0.162 per vCPU-hour shown; about $1,528/month based on 12 vCPUs and 100 GB). Dedicated infrastructure, 99.999% availability SLA with multi-region, AWS/GCP/Azure, provisioned storage or usage-based"
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Standard and Mission Critical tiers on official CockroachDB pricing page this session (from $0.057/$0.162 per vCPU-hr); usage-based, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:cohere-api",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cohere.com/pricing",
+      "context_request_id": "87d32cae-857e-4a8a-bc5a-5bc5d22434c4",
+      "evidence_note": "Pass-2 re-fetch confirmed Fixed and Flex pricing on official Cohere pricing/docs pages this session; per-token usage pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Fixed",
+          "price_usd_month": null,
+          "summary": "Model Vault pricing is based on the GPUs your model runs on and the number of replicas; monthly or annual commit pricing is available."
+        },
+        {
+          "name": "Flex",
+          "price_usd_month": null,
+          "summary": "Model Vault pricing is based on the GPUs your model runs on and the number of replicas; monthly or annual commit pricing is available."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Fixed and Flex pricing on official Cohere pricing/docs pages this session; per-token usage pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:coreweave",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.coreweave.com/blog/slash-storage-costs-up-to-75-with-automated-usage-based-billing-levels",
+      "context_request_id": "fb39cd27-863f-4618-b796-665bc69f541a",
+      "evidence_note": "Pass-2 re-fetch confirmed Hot ($0.06/GB/mo), Warm ($0.03/GB/mo) and Cold ($0.015/GB/mo) storage pricing levels on official CoreWeave pages this session; Archive tier name not confirmed, dropped.",
+      "tiers_draft": [
+        {
+          "name": "Hot",
+          "price_usd_month": null,
+          "summary": "CoreWeave AI Object Storage; usage-based at $0.06/GB/month."
+        },
+        {
+          "name": "Warm",
+          "price_usd_month": null,
+          "summary": "CoreWeave AI Object Storage; usage-based at $0.03/GB/month."
+        },
+        {
+          "name": "Cold",
+          "price_usd_month": null,
+          "summary": "CoreWeave AI Object Storage; usage-based at $0.015/GB/month."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Hot ($0.06/GB/mo), Warm ($0.03/GB/mo) and Cold ($0.015/GB/mo) storage pricing levels on official CoreWeave pages this session; Archive tier name not confirmed, dropped."
+    },
+    {
+      "record_id": "tech:deepgram",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://deepgram.com/pricing",
+      "context_request_id": "991912a7-7964-4c9b-99e4-9619d3c2dd20",
+      "evidence_note": "Pass-2 re-fetch confirmed Pay as you go, Growth and Enterprise columns on official Deepgram pricing page this session; per-minute/per-character usage pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Pay as you go",
+          "price_usd_month": null,
+          "summary": "Usage-based billing against credits, with no minimums or commitment; includes $200 free credit. Rates are charged per second of audio, per 1,000 characters, or per minute of connection time."
+        },
+        {
+          "name": "Growth",
+          "price_usd_month": null,
+          "summary": "Starts at $4,000+ per year in prepaid credits, redeemed against actual usage; offers savings of up to 20%. Usage-based rates apply."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing for businesses with large volumes, data or deployment requirements, or support needs."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Pay as you go, Growth and Enterprise columns on official Deepgram pricing page this session; per-minute/per-character usage pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:deepinfra",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://deepinfra.com/pricing",
+      "context_request_id": "339aaee5-7d73-4a92-8df0-53dac78cc567",
+      "evidence_note": "Pass-2 re-fetch confirmed Standard, Priority and Flex service tiers on official DeepInfra pricing page this session (1x/1.5x/0.8x base price); per-token usage pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "Per-inference-request service tier; 1x base price. Default for production traffic."
+        },
+        {
+          "name": "Priority",
+          "price_usd_month": null,
+          "summary": "Per-inference-request service tier; 1.5x base price. Scheduled ahead of Standard for faster time-to-first-token."
+        },
+        {
+          "name": "Flex",
+          "price_usd_month": null,
+          "summary": "Per-inference-request service tier; 0.8x base price. For batch and async jobs that can wait; requests can queue or fail when a model is busy."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Standard, Priority and Flex service tiers on official DeepInfra pricing page this session (1x/1.5x/0.8x base price); per-token usage pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:documentdb",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/documentdb/pricing/",
+      "context_request_id": "076f815d-166b-4de3-ae78-f849a72108f8",
+      "evidence_note": "Pass-2 re-fetch confirmed Amazon DocumentDB Standard (pay-per-use I/O) and I/O-Optimized (I/O included) configurations on official Amazon DocumentDB pricing page this session; usage-based, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Amazon DocumentDB Standard (pay-per-use I/O configuration)",
+          "price_usd_month": null,
+          "summary": "Usage-based; billed for on-demand instances, database I/O, database storage, and backup storage. Designed for low to moderate I/O consumption."
+        },
+        {
+          "name": "Amazon DocumentDB I/O-Optimized (I/O included configuration)",
+          "price_usd_month": null,
+          "summary": "Usage-based; billed for on-demand instances, database storage, and backup storage, with database I/O operations included. Designed for I/O-intensive applications or price predictability."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Amazon DocumentDB Standard (pay-per-use I/O) and I/O-Optimized (I/O included) configurations on official Amazon DocumentDB pricing page this session; usage-based, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:elasticsearch",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.elastic.co/pricing/self-managed",
+      "context_request_id": "3ee648f9-fd76-40b1-9539-ec19a0cf5b8b",
+      "evidence_note": "Pass-2 re-fetch confirmed Platinum and Enterprise subscription tiers on official Elastic self-managed pricing this session; resource/usage-based pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Platinum",
+          "price_usd_month": null,
+          "summary": "Subscription tier; 99.95% Monthly Uptime SLA for Hosted and Serverless, and identical support SLA to Enterprise for self-managed."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Subscription tier; 99.95% Monthly Uptime SLA for Hosted and Serverless, and identical support SLA to Platinum for self-managed."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Platinum and Enterprise subscription tiers on official Elastic self-managed pricing this session; resource/usage-based pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:extjs",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://jp.sencha.com/product-packages-and-pricing/",
+      "context_request_id": "9ce8cc84-c9ed-4747-9924-84a9b532c6c3",
+      "evidence_note": "Pass-2 re-fetch confirmed Pro and Enterprise packages on official Sencha Ext JS pricing page this session; per-developer yearly pricing, monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Pro",
+          "price_usd_month": null,
+          "summary": "\u00a5282,000 per user for a 1-year subscription (tax excluded); includes Ext JS, ReExt, Cmd, Stencils, 1-year maintenance support, plugins, Architect, and Themer."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "\u00a5353,000 per user for a 1-year subscription (tax excluded); includes the Pro features plus Rapid Ext JS, Inspector, D3 Adapter, Pivot Grid, Calendar, Exporter, and Sencha Test."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Pro and Enterprise packages on official Sencha Ext JS pricing page this session; per-developer yearly pricing, monthly prices null."
+    },
+    {
+      "record_id": "tech:firebase",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://firebase.google.com/docs/projects/billing/firebase-pricing-plans",
+      "context_request_id": "33766704-f7e6-4f23-a405-3e1b5d72523e",
+      "evidence_note": "Pass-2 re-fetch confirmed no-cost Spark pricing plan and pay-as-you-go Blaze pricing plan on official Firebase billing pages this session; usage-based beyond free allowances, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "No-cost (Spark plan)",
+          "price_usd_month": null,
+          "summary": "No-cost plan with generous no-cost usage limits; no payment method needed. Service-specific quotas apply, including Firestore and Realtime Database limits shown on the page."
+        },
+        {
+          "name": "Pay as you go (Blaze plan)",
+          "price_usd_month": null,
+          "summary": "Usage-based billing; no-cost usage from the Spark plan is included, and eligible users may get $300 in free credit. Charges vary by service and usage."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed no-cost Spark pricing plan and pay-as-you-go Blaze pricing plan on official Firebase billing pages this session; usage-based beyond free allowances, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:gke",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.google.com/kubernetes-engine/pricing",
+      "context_request_id": "364b7437-644c-44e7-8387-f1c9e04531ee",
+      "evidence_note": "Pass-2 re-fetch confirmed GKE free tier ($74.40 monthly credits per billing account) on official Google Kubernetes Engine pricing page this session; other charges usage-based, fixed monthly price for free tier remains 0/null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Free tier",
+          "price_usd_month": null,
+          "summary": "Provides $74.40 in monthly credits per billing account, equivalent to one free Autopilot or zonal Standard cluster per month; credits apply only to zonal and Autopilot clusters and unused credits do not roll over."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed GKE free tier ($74.40 monthly credits per billing account) on official Google Kubernetes Engine pricing page this session; other charges usage-based, fixed monthly price for free tier remains 0/null as in pass 1."
+    },
+    {
+      "record_id": "tech:glean",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://docs.glean.com/glean-enterprise-flex-pricing",
+      "context_request_id": "7f900a1f-f310-47de-9102-e772ee3d9386",
+      "evidence_note": "Pass-2 re-fetch confirmed Enterprise Flex Seats and Developer Tools sections on official Glean Enterprise Flex pricing docs this session; per-user plus FlexCredit usage pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Enterprise Flex Seats",
+          "price_usd_month": null,
+          "summary": "Licensed per user per month; includes a pooled FlexCredits allowance and up to 100 Basic and Standard Assistant queries per user per week."
+        },
+        {
+          "name": "Glean Developer Tools",
+          "price_usd_month": null,
+          "summary": "Licensed on a usage basis; Client API usage consumes FlexCredits, while Platform & Admin APIs and Data Indexing & Tools APIs are unlimited."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Enterprise Flex Seats and Developer Tools sections on official Glean Enterprise Flex pricing docs this session; per-user plus FlexCredit usage pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:gremlin",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://www.gremlin.com/pricing",
+      "context_request_id": "c86658b2-3fd6-4808-a4bd-b0addc8d99d8",
+      "evidence_note": "Pass-2 re-fetch confirmed Gremlin Platform (priced per service) and Gremlin Foresight AI (priced per team) on official Gremlin pricing page this session; Gremlin Professional Services not confirmed, dropped.",
+      "tiers_draft": [
+        {
+          "name": "Gremlin Platform",
+          "price_usd_month": null,
+          "summary": "Custom quote; priced per service. Agents, targets, and test volume are sized with you as part of the platform license."
+        },
+        {
+          "name": "Gremlin Foresight AI",
+          "price_usd_month": null,
+          "summary": "Custom quote; priced per team, with unlimited team members and an AI token allowance included. Adds to a new or existing platform license."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Gremlin Platform (priced per service) and Gremlin Foresight AI (priced per team) on official Gremlin pricing page this session; Gremlin Professional Services not confirmed, dropped."
+    },
+    {
+      "record_id": "tech:hasura",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://hasura.io/docs/3.0/reference/pricing/",
+      "context_request_id": "4385cdf1-d306-4369-8e3a-0c902dd5b5c2",
+      "evidence_note": "Pass-2 re-fetch confirmed DDN Base on official Hasura DDN pricing docs this session; DDN Advanced exact name not confirmed this session, dropped.",
+      "tiers_draft": [
+        {
+          "name": "DDN Base",
+          "price_usd_month": null,
+          "summary": "Starting at $5 per active model/month (usage-based, not a fixed monthly price); for a single team building a business-critical supergraph. Unlimited supergraph developers; API requests and concurrent API users have no limit; observability r"
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed DDN Base on official Hasura DDN pricing docs this session; DDN Advanced exact name not confirmed this session, dropped."
+    },
+    {
+      "record_id": "tech:hedra",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.hedra.com/pricing",
+      "context_request_id": "971810d3-f0e0-43dc-a2a0-9adac2c3169c",
+      "evidence_note": "Pass-2 re-fetch confirmed Model Factory (custom pricing per engagement) on official Hedra pricing page this session; price null.",
+      "tiers_draft": [
+        {
+          "name": "Model Factory",
+          "price_usd_month": null,
+          "summary": "Custom pricing per engagement; build or improve a model with forward deployed researchers."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Model Factory (custom pricing per engagement) on official Hedra pricing page this session; price null."
+    },
+    {
+      "record_id": "tech:hetzner",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.hetzner.com/news/new-cloud-plans/",
+      "context_request_id": "08a772c8-c605-4c11-bad5-5d647a1c7f6a",
+      "evidence_note": "Pass-2 re-fetch confirmed Cost-Optimized, Regular Performance and General Purpose server types on official Hetzner pages this session; per-instance monthly prices vary by size, pass-1 null prices retained.",
+      "tiers_draft": [
+        {
+          "name": "Cost-Optimized",
+          "price_usd_month": null,
+          "summary": "Shared resources; extremely cost-effective, low CPU usage, medium-traffic applications. Starting from max/mo. \u20ac5.99 per month, excl. VAT."
+        },
+        {
+          "name": "Regular Performance",
+          "price_usd_month": null,
+          "summary": "Shared resources; inexpensive due to shared resources, low to medium CPU usage, medium-traffic applications. Starting from max/mo. \u20ac5.49 per month, excl. VAT."
+        },
+        {
+          "name": "General Purpose",
+          "price_usd_month": null,
+          "summary": "Dedicated resources and vCPUs; optimized for business applications, constantly high CPU usage, high-traffic applications. Starting from max/mo. \u20ac36.99 per month, excl. VAT."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Cost-Optimized, Regular Performance and General Purpose server types on official Hetzner pages this session; per-instance monthly prices vary by size, pass-1 null prices retained."
+    },
+    {
+      "record_id": "tech:ibm-cloud",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.ibm.com/products/cloud/pricing",
+      "context_request_id": "3b2f7701-e1f4-44d3-80e9-0275825e75f4",
+      "evidence_note": "Pass-2 re-fetch confirmed Pay-As-You-Go, Enterprise Savings Plan, Lite plans and Free plans on official IBM Cloud pricing pages this session; IBM Cloud Reservations and Subscriptions/commitments exact names not confirmed, dropped.",
+      "tiers_draft": [
+        {
+          "name": "Pay-As-You-Go",
+          "price_usd_month": null,
+          "summary": "Pay monthly for billable services and usage; access the full IBM Cloud catalog, including Free and Lite plans, with no long-term commitments."
+        },
+        {
+          "name": "Enterprise Savings Plan",
+          "price_usd_month": null,
+          "summary": "Commit to spend a certain amount on IBM Cloud; billed monthly based on usage, with discounts across the platform that continue after reaching the committed amount."
+        },
+        {
+          "name": "Lite plans",
+          "price_usd_month": null,
+          "summary": "No-cost service plans, available at no cost ever."
+        },
+        {
+          "name": "Free plans",
+          "price_usd_month": null,
+          "summary": "Services offer monthly free allowances; free service plans are available alongside billable services."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Pay-As-You-Go, Enterprise Savings Plan, Lite plans and Free plans on official IBM Cloud pricing pages this session; IBM Cloud Reservations and Subscriptions/commitments exact names not confirmed, dropped."
+    },
+    {
+      "record_id": "tech:influxdb",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.influxdata.com/influxdb-pricing/",
+      "context_request_id": "f684537d-9a0c-4ec7-8e92-d9823338cddf",
+      "evidence_note": "Pass-2 re-fetch confirmed InfluxDB 3 Enterprise, InfluxDB 3 Core and InfluxDB Cloud Serverless names on official InfluxData pricing pages this session; other pass-1 names not confirmed exactly, dropped.",
+      "tiers_draft": [
+        {
+          "name": "InfluxDB 3 Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing based on CPU configuration; self-managed, deploy anywhere, unlimited scale with no service quotas, and a 30-day free trial."
+        },
+        {
+          "name": "InfluxDB 3 Core",
+          "price_usd_month": null,
+          "summary": "Open source and self-managed for local development, exploration, and prototyping; community supported."
+        },
+        {
+          "name": "InfluxDB Cloud Serverless",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go usage pricing with no minimum commitment: $0.0025 per MB written, $0.012 per 100 query executions, $0.002 per GB-hour stored, and $0.09 per GB transferred out; $250 starting credit."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed InfluxDB 3 Enterprise, InfluxDB 3 Core and InfluxDB Cloud Serverless names on official InfluxData pricing pages this session; other pass-1 names not confirmed exactly, dropped."
+    },
+    {
+      "record_id": "tech:instana",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://www.ibm.com/products/instana/pricing",
+      "context_request_id": "f86bbe0e-0954-456b-8e38-2ec12ff412b3",
+      "evidence_note": "Pass-2 re-fetch confirmed PayPerUse, SaaS and Self-Hosted plan names on official IBM Instana pricing page this session (starting per-MVS rates shown); fixed monthly prices stay null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "PayPerUse",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing; shown starting rate is $0.04 per MVS hour per month, not a fixed monthly price. Pay only for what you consume; infrastructure-only monitoring or full observability; no time commitment; no add-ons."
+        },
+        {
+          "name": "SaaS",
+          "price_usd_month": null,
+          "summary": "Shown starting rate is $23.10 per MVS per month, not a fixed monthly price. Flexible Essentials or Standard bundling; unlimited users and no limits on hosts or scale; flexible billing options."
+        },
+        {
+          "name": "Self-Hosted",
+          "price_usd_month": null,
+          "summary": "Shown starting rate is $385.20 per MVS per year, not a fixed monthly price. Annual subscription with monthly updates, self-managed deployment and control over data and upgrade cadence; logs in context included."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed PayPerUse, SaaS and Self-Hosted plan names on official IBM Instana pricing page this session (starting per-MVS rates shown); fixed monthly prices stay null as in pass 1."
+    },
+    {
+      "record_id": "tech:interfaze",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://interfaze.ai/pricing",
+      "context_request_id": "e4c3d39a-359a-4cff-a60e-3f509751564e",
+      "evidence_note": "Pass-2 re-fetch confirmed Enterprise and custom plans on official Interfaze pricing page this session; price null.",
+      "tiers_draft": [
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom plans for teams running at scale or with compliance requirements; volume discounts, unlimited rate limiting, SLAs available, self-hosted/VPC deployment available, and priority 24\u00d77\u00d7365 support."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Enterprise and custom plans on official Interfaze pricing page this session; price null."
+    },
+    {
+      "record_id": "tech:kibana",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.elastic.co/subscriptions",
+      "context_request_id": "a7d3b69a-5ec5-4712-86f3-cb183eaee3d3",
+      "evidence_note": "Pass-2 re-fetch confirmed Platinum (existing customers only) and Enterprise tiers covering Kibana on official Elastic subscriptions page this session; usage/resource-based pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Platinum",
+          "price_usd_month": null,
+          "summary": "Subscription tier; no fixed monthly price shown. Provides the same support SLA as Enterprise, with a 99.95% Monthly Uptime SLA for Hosted and Serverless."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Subscription tier; no fixed monthly price shown. Provides the same support SLA as Platinum, with a 99.95% Monthly Uptime SLA for Hosted and Serverless."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Platinum (existing customers only) and Enterprise tiers covering Kibana on official Elastic subscriptions page this session; usage/resource-based pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:kinesis",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/kinesis/data-streams/pricing/",
+      "context_request_id": "0ef1fb1f-9eff-465b-82d6-41137329f9b9",
+      "evidence_note": "Pass-2 re-fetch confirmed On-demand Standard and On-demand Advantage modes on official Amazon Kinesis Data Streams pages this session (Advantage ingest $0.032/GB); Provisioned Mode exact phrase not confirmed, dropped.",
+      "tiers_draft": [
+        {
+          "name": "On-demand Standard",
+          "price_usd_month": null,
+          "summary": "Pay per GB of data written and read, plus an hourly charge per stream; optional charges apply for extended and long-term retention and Enhanced Fan-Out. Data-In records are rounded up to the nearest 1 KB; default retention is 24 hours."
+        },
+        {
+          "name": "On-demand Advantage",
+          "price_usd_month": null,
+          "summary": "Pay per GB of data written and read, with an account-level minimum of 25 MB/s ingested and 25 MB/s retrieved across on-demand streams; no stream-hour charge. Extended retention is an additional charge; Enhanced Fan-Out has no additional cha"
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed On-demand Standard and On-demand Advantage modes on official Amazon Kinesis Data Streams pages this session (Advantage ingest $0.032/GB); Provisioned Mode exact phrase not confirmed, dropped."
+    },
+    {
+      "record_id": "tech:kirby",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://getkirby.com/buy",
+      "context_request_id": "bdb01d0b-868f-4494-9869-4c3d3a9261fa",
+      "evidence_note": "Pass-2 re-fetch confirmed Kirby Basic ($109 per site) and Kirby Enterprise on official Kirby buy page this session; one-time/Free? per-site licensing, monthly prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Kirby Basic",
+          "price_usd_month": null,
+          "summary": "One-time license for a single site; $109 (discounted price shown: $85 per site). For individuals and small teams with total annual revenue/funding below \u20ac1 million (~$1.1M); includes 3 years of feature updates."
+        },
+        {
+          "name": "Kirby Enterprise",
+          "price_usd_month": null,
+          "summary": "One-time license for a single site; $385 (discounted price shown: $308 per site). For companies and organizations of any size, with no revenue limit; includes 3 years of feature updates."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Kirby Basic ($109 per site) and Kirby Enterprise on official Kirby buy page this session; one-time/Free? per-site licensing, monthly prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:lambda-labs",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://lambda.com/pricing",
+      "context_request_id": "44b1d49c-96b2-42bd-84b3-5757aca575aa",
+      "evidence_note": "Pass-2 re-fetch confirmed NVIDIA HGX B200, NVIDIA H100, NVIDIA HGX H100, NVIDIA HGX A100 and NVIDIA Tesla V100 instance rows on official Lambda pricing page this session (per-GPU-hour prices); other pass-1 instance names not confirmed, dropped.",
+      "tiers_draft": [
+        {
+          "name": "NVIDIA HGX B200",
+          "price_usd_month": null,
+          "summary": "1-Click Cluster; priced per GPU per hour. 2 weeks\u20131 year: 16 GPUs at $9.86, 64 at $9.36, or 256+ at $8.87; 1 year+ available for 16+ GPUs with no listed price."
+        },
+        {
+          "name": "NVIDIA H100",
+          "price_usd_month": null,
+          "summary": "1-Click Cluster; priced per GPU per hour. 2 weeks\u20131 year: 16 GPUs at $6.16, 64 at $5.85, or 256 at $5.54; 1 year+ available for 16+ GPUs with no listed price."
+        },
+        {
+          "name": "NVIDIA HGX H100",
+          "price_usd_month": null,
+          "summary": "Instance, priced per GPU per hour at $4.59; 8 GPUs, 80 GB VRAM/GPU, 208 vCPUs, 1800 GiB RAM, 22 TiB SSD."
+        },
+        {
+          "name": "NVIDIA HGX A100",
+          "price_usd_month": null,
+          "summary": "Instance, priced per GPU per hour: 80 GB VRAM/GPU at $3.19 (8 GPUs, 240 vCPUs, 1800 GiB RAM, 19.5 TiB SSD) or 40 GB at $1.99 (8 GPUs, 124 vCPUs, 1800 GiB RAM, 5.8 TiB SSD)."
+        },
+        {
+          "name": "NVIDIA Tesla V100",
+          "price_usd_month": null,
+          "summary": "Instance, priced per GPU per hour at $0.79; 8 GPUs, 16 GB VRAM/GPU, 88 vCPUs, 448 GiB RAM, 5.8 TiB SSD."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed NVIDIA HGX B200, NVIDIA H100, NVIDIA HGX H100, NVIDIA HGX A100 and NVIDIA Tesla V100 instance rows on official Lambda pricing page this session (per-GPU-hour prices); other pass-1 instance names not confirmed, dropped."
+    },
+    {
+      "record_id": "tech:luminal",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.luminal.com/pricing",
+      "context_request_id": "17e47546-5f06-41f2-948e-4a71c22971ce",
+      "evidence_note": "Pass-2 re-fetch confirmed Pay as you go (per token/per image, no subscription) on official Luminal pricing page this session; price null.",
+      "tiers_draft": [
+        {
+          "name": "Pay as you go",
+          "price_usd_month": null,
+          "summary": "Usage-based: text is billed per million tokens and images per returned image; no subscription or minimum commitment. Default limits: 80 text requests/minute, no default token-per-minute cap, 10 requests/second burst; images: 60 requests/min"
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Pay as you go (per token/per image, no subscription) on official Luminal pricing page this session; price null."
+    },
+    {
+      "record_id": "tech:matlab",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://www.mathworks.com/pricing-licensing.html",
+      "context_request_id": "41f40961-5f2f-486a-ab9b-77e57da307e8",
+      "evidence_note": "Pass-2 re-fetch confirmed Standard, Startups, Academic, Student and Home license options on official MathWorks pricing and licensing page this session; prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "For use at a commercial, government, or other organization; annual or perpetual license options."
+        },
+        {
+          "name": "Startups",
+          "price_usd_month": null,
+          "summary": "For use at approved early-stage companies; includes MATLAB, Simulink, and 90+ add-on products. Annual license option."
+        },
+        {
+          "name": "Academic",
+          "price_usd_month": null,
+          "summary": "For teaching and academic research at a degree-granting institute; annual license option."
+        },
+        {
+          "name": "Student",
+          "price_usd_month": null,
+          "summary": "For use in conjunction with courses at a degree-granting institution; annual license option."
+        },
+        {
+          "name": "Home",
+          "price_usd_month": null,
+          "summary": "For personal use only; annual or perpetual license options."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Standard, Startups, Academic, Student and Home license options on official MathWorks pricing and licensing page this session; prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:mockoon",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://mockoon.com/pricing/",
+      "context_request_id": "ed80f30d-f9c7-4341-8ad4-825bbcdf66bc",
+      "evidence_note": "Pass-2 re-fetch confirmed Team plan and Enterprise plan (compare-plans table) on official Mockoon pricing page this session; prices remain null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Team plan",
+          "price_usd_month": null,
+          "summary": "\u20ac10/license/month, billed annually at \u20ac120/license/year; annual billing, minimum 5 licenses. Each license is assignable to one user seat or one mock instance."
+        },
+        {
+          "name": "Enterprise plan",
+          "price_usd_month": null,
+          "summary": "Custom/contact-sales pricing; includes Team plan features, with optional managed cloud deployment and custom bandwidth, hosting, regions, and SLA."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Team plan and Enterprise plan (compare-plans table) on official Mockoon pricing page this session; prices remain null as in pass 1."
+    },
+    {
+      "record_id": "tech:mongoose-c",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://mongoose.ws/licensing/",
+      "context_request_id": "340e8b81-801f-4b90-8ad4-6e112fc39867",
+      "evidence_note": "Pass-2 re-fetch confirmed One Product, Product Family, Custom Field and Company-Wide license types (table) on official Mongoose licensing page this session; quote-based, prices null.",
+      "tiers_draft": [
+        {
+          "name": "One Product",
+          "price_usd_month": null,
+          "summary": "Permanent, royalty-free, one-off license covering a single SKU; maintenance is optional. Pricing is bespoke."
+        },
+        {
+          "name": "Product Family",
+          "price_usd_month": null,
+          "summary": "Permanent, royalty-free, one-off license covering multiple related SKUs; maintenance is optional. Pricing is bespoke."
+        },
+        {
+          "name": "Custom Field",
+          "price_usd_month": null,
+          "summary": "Custom license with coverage and terms tailored to the project. Pricing is bespoke."
+        },
+        {
+          "name": "Company-Wide",
+          "price_usd_month": null,
+          "summary": "Permanent, royalty-free, one-off license covering all products; maintenance is mandatory. Unlimited products within the same legal entity and unlimited production volume. Pricing is bespoke."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed One Product, Product Family, Custom Field and Company-Wide license types (table) on official Mongoose licensing page this session; quote-based, prices null."
+    },
+    {
+      "record_id": "tech:neptune",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/neptune/pricing/",
+      "context_request_id": "66c52c2d-7a8f-486c-a463-5da6ebf37e9a",
+      "evidence_note": "Pass-2 re-fetch confirmed on-demand, serverless and Database Savings Plans on official Amazon Neptune pricing pages this session; usage-based, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "on-demand",
+          "price_usd_month": null,
+          "summary": "Pay by the hour for database instances, with no long-term commitments or upfront fees; usage-based charges also apply for storage and I/O."
+        },
+        {
+          "name": "serverless",
+          "price_usd_month": null,
+          "summary": "Neptune Database capacity is billed per second in Neptune Capacity Units (NCUs); pay for active database capacity and storage consumed."
+        },
+        {
+          "name": "Database Savings Plans",
+          "price_usd_month": null,
+          "summary": "Commit to a specific amount of usage measured in $/hour over a 1-year term in exchange for savings."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed on-demand, serverless and Database Savings Plans on official Amazon Neptune pricing pages this session; usage-based, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:nessus",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://www.tenable.com/products/tenable-one/pricing",
+      "context_request_id": "95d6797a-0151-4b13-ae28-0c03d0949158",
+      "evidence_note": "Pass-2 re-fetch confirmed Tenable One Foundation and Tenable One Advanced on official Tenable licensing/pricing pages this session; asset-based licensing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Tenable One Foundation",
+          "price_usd_month": null,
+          "summary": "Request a quote; no fixed monthly price, billing basis, or limits shown. Unified visibility across the attack surface."
+        },
+        {
+          "name": "Tenable One Advanced",
+          "price_usd_month": null,
+          "summary": "Request a quote; no fixed monthly price, billing basis, or limits shown. Builds on unified visibility with business context and attack path analysis."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Tenable One Foundation and Tenable One Advanced on official Tenable licensing/pricing pages this session; asset-based licensing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:netbird",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://netbird.io/pricing",
+      "context_request_id": "b7e85956-c09e-4a8c-8dbf-25d19110b4b1",
+      "evidence_note": "Pass-2 re-fetch confirmed Free, Team, Business and Enterprise plans on official NetBird pricing page this session; per-user/machine pricing, fixed monthly USD prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": null,
+          "summary": "\u20ac0 per user/month; up to 5 users and 100 machines."
+        },
+        {
+          "name": "Team",
+          "price_usd_month": null,
+          "summary": "\u20ac6 per user/month; unlimited users, 100 machines plus 10 per user."
+        },
+        {
+          "name": "Business",
+          "price_usd_month": null,
+          "summary": "\u20ac12 per user/month; unlimited users, 100 machines plus 10 per user."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing; unlimited users and machines, with custom invoicing."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Free, Team, Business and Enterprise plans on official NetBird pricing page this session; per-user/machine pricing, fixed monthly USD prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:openshift",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://www.redhat.com/en/technologies/cloud-computing/openshift/pricing",
+      "context_request_id": "e7a5a8c4-01b3-48de-bde7-b051e71a28ff",
+      "evidence_note": "Pass-2 re-fetch confirmed ROSA, Azure Red Hat OpenShift, OpenShift Dedicated, OpenShift on IBM Cloud and Platform Plus in official Red Hat OpenShift pricing table this session; other pass-1 engine names not confirmed this session, dropped.",
+      "tiers_draft": [
+        {
+          "name": "Red Hat OpenShift Service on AWS",
+          "price_usd_month": null,
+          "summary": "Cloud-hosted on AWS; billed by AWS and managed and supported by Red Hat and AWS. No fixed monthly price shown."
+        },
+        {
+          "name": "Microsoft Azure Red Hat OpenShift",
+          "price_usd_month": null,
+          "summary": "Cloud-hosted on Azure; billed by Azure and managed and supported by Red Hat and Microsoft. No fixed monthly price shown."
+        },
+        {
+          "name": "Red Hat OpenShift Dedicated",
+          "price_usd_month": null,
+          "summary": "Cloud-hosted on Google Cloud; Red Hat bills for OpenShift and Google Cloud bills for infrastructure used. Managed and supported by Red Hat; no fixed monthly price shown."
+        },
+        {
+          "name": "Red Hat OpenShift on IBM Cloud",
+          "price_usd_month": null,
+          "summary": "Cloud-hosted on IBM Cloud; billed by and managed by IBM, supported by Red Hat and IBM. No fixed monthly price shown."
+        },
+        {
+          "name": "Red Hat OpenShift Platform Plus",
+          "price_usd_month": null,
+          "summary": "Self-managed edition; pricing varies based on sizing and subscription choices. Includes OpenShift Container Platform plus Advanced Cluster Management, Advanced Cluster Security, OpenShift Data Foundation Essentials, and Quay."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed ROSA, Azure Red Hat OpenShift, OpenShift Dedicated, OpenShift on IBM Cloud and Platform Plus in official Red Hat OpenShift pricing table this session; other pass-1 engine names not confirmed this session, dropped."
+    },
+    {
+      "record_id": "tech:paddle",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.paddle.com/pricing",
+      "context_request_id": "6cd86c73-11b8-41c2-8168-65de246c9909",
+      "evidence_note": "Pass-2 re-fetch confirmed Pay-as-you-go (5% + 50c per checkout transaction) and Custom pricing on official Paddle pricing page this session; fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Pay-as-you-go",
+          "price_usd_month": null,
+          "summary": "5% + 50\u00a2 per Checkout transaction; no monthly fees. Includes payments, checkout, billing, global tax and regulatory compliance, fraud protection, chargebacks, and buyer support."
+        },
+        {
+          "name": "Custom pricing",
+          "price_usd_month": null,
+          "summary": "Custom pricing for high-volume businesses or more complex needs; pricing for high-volume, low-value transactions and flexible options, with dedicated customer success and premium services."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Pay-as-you-go (5% + 50c per checkout transaction) and Custom pricing on official Paddle pricing page this session; fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:planetscale",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://planetscale.com/pricing",
+      "context_request_id": "c0d4ab3f-6cb1-47be-8496-327abcf64651",
+      "evidence_note": "Pass-2 re-fetch confirmed Base Plan and Enterprise plan on official PlanetScale pricing pages this session; resource-based pricing, fixed monthly prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Base Plan",
+          "price_usd_month": null,
+          "summary": "Resource-based, pay month to month; price depends on compute, topology, storage, usage, and add-ons."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing; includes upgraded support and additional deployment options, with PlanetScale Managed fees based on a percentage of cloud infrastructure costs."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Base Plan and Enterprise plan on official PlanetScale pricing pages this session; resource-based pricing, fixed monthly prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:proxmox",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.proxmox.com/en/products/proxmox-virtual-environment/pricing",
+      "context_request_id": "10b293e1-08c9-48d4-acfe-4c2826788a65",
+      "evidence_note": "Pass-2 re-fetch confirmed PREMIUM, STANDARD, BASIC and COMMUNITY subscription levels on official Proxmox VE pricing page this session (EUR per socket/year shown); USD monthly prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "PREMIUM",
+          "price_usd_month": null,
+          "summary": "\u20ac1,100/year per socket; unlimited support tickets, 2-hour response time, and 24/7 support (available from October 19, 2026)."
+        },
+        {
+          "name": "STANDARD",
+          "price_usd_month": null,
+          "summary": "\u20ac550/year per socket; 10 support tickets per year, 4-hour response time, and 24/7 support (available by the end of 2026)."
+        },
+        {
+          "name": "BASIC",
+          "price_usd_month": null,
+          "summary": "\u20ac370/year per socket; 3 support tickets per year and 1-business-day response time."
+        },
+        {
+          "name": "COMMUNITY",
+          "price_usd_month": null,
+          "summary": "\u20ac120/year per CPU socket; access to the stable Enterprise Repository, without enterprise technical support entitlement."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed PREMIUM, STANDARD, BASIC and COMMUNITY subscription levels on official Proxmox VE pricing page this session (EUR per socket/year shown); USD monthly prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:questdb",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://questdb.com/enterprise/",
+      "context_request_id": "ba2bc49f-4bd7-4a38-9479-4c7765a77e1f",
+      "evidence_note": "Pass-2 re-fetch confirmed QuestDB Enterprise on official QuestDB enterprise page this session; contact/trial-based, price null.",
+      "tiers_draft": [
+        {
+          "name": "QuestDB Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing; contact sales. No fixed monthly price or per-seat/usage billing basis shown. Includes enterprise features such as replicas and tiered object storage, high availability, security, and SLA-backed support."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed QuestDB Enterprise on official QuestDB enterprise page this session; contact/trial-based, price null."
+    },
+    {
+      "record_id": "tech:ravendb",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://docs.ravendb.net/cloud/cloud-pricing-payment-billing",
+      "context_request_id": "89190248-16ac-439a-8972-e24f24061680",
+      "evidence_note": "Pass-2 re-fetch confirmed On-Demand Payment, Yearly with no upfront payment and Yearly with an upfront payment models on official RavenDB cloud pricing docs this session; prices null.",
+      "tiers_draft": [
+        {
+          "name": "On-Demand Payment",
+          "price_usd_month": null,
+          "summary": "Pay per minute of instance runtime, with minute granularity and a one-hour minimum; no commitment."
+        },
+        {
+          "name": "Yearly with NO upfront payment",
+          "price_usd_month": null,
+          "summary": "One-year commitment, paid monthly; 5% discount off the running cost. Production products only."
+        },
+        {
+          "name": "Yearly WITH an Upfront payment",
+          "price_usd_month": null,
+          "summary": "One-year commitment, paid in advance; 10% discount off the running cost. Production products only."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed On-Demand Payment, Yearly with no upfront payment and Yearly with an upfront payment models on official RavenDB cloud pricing docs this session; prices null."
+    },
+    {
+      "record_id": "tech:reducto",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://reducto.ai/pricing",
+      "context_request_id": "34e9dc5c-9c99-43d9-bb61-b3f81b160ac4",
+      "evidence_note": "Pass-2 re-fetch confirmed Standard, Growth and Enterprise tiers on official Reducto pricing page this session; per-page usage pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go per-product pricing; includes $150 in free usage credits, up to 5 Studio seats, and no page limits."
+        },
+        {
+          "name": "Growth",
+          "price_usd_month": null,
+          "summary": "Custom per-product pricing with volume discounts; unlimited Studio seats, plus security, compliance, and priority support features."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing for enterprise needs, including VPC and on-prem deployments, custom rate limits and throughput, and dedicated support."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Standard, Growth and Enterprise tiers on official Reducto pricing page this session; per-page usage pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:relevance-ai",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://relevanceai.com/pricing",
+      "context_request_id": "4cc93dbb-e49b-4640-831f-8458409aab13",
+      "evidence_note": "Pass-2 re-fetch confirmed Enterprise plan on official Relevance AI pricing page this session; custom/credit-based pricing, price null.",
+      "tiers_draft": [
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing; contact sales. Includes unlimited agents, tools, users, projects, and workforces, plus 2,000+ integrations."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Enterprise plan on official Relevance AI pricing page this session; custom/credit-based pricing, price null."
+    },
+    {
+      "record_id": "tech:risingwave",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://risingwave.com/pricing/",
+      "context_request_id": "865890df-2c3a-4456-938c-fac08896ac95",
+      "evidence_note": "Pass-2 re-fetch confirmed Basic, Pro and Self-managed plans on official RisingWave pricing page this session; prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Basic",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go at $0.227/RWU/hour; fully hosted (AWS, GCP, Azure), up to 64 cores, core features, standard support, and a 7-day free trial."
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go or annual contract; fully hosted, BYOC, or BYOK8s; no core limits; premium features; premium 24x7 support available for purchase."
+        },
+        {
+          "name": "Self-managed",
+          "price_usd_month": null,
+          "summary": "Annual contract; on-prem/K8s deployment with no core limits, premium features, and premium support & SLA plus quarterly success review."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Basic, Pro and Self-managed plans on official RisingWave pricing page this session; prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:rstudio",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://posit.co/pricing",
+      "context_request_id": "60e420c4-e6d9-4e61-930b-30e114f8c54a",
+      "evidence_note": "Pass-2 re-fetch confirmed Basic, Enhanced and Advanced product tiers on official Posit pricing pages this session; prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Basic",
+          "price_usd_month": null,
+          "summary": "Fixed monthly price and billing basis not shown; for individuals and small teams, supports up to 10 developers and 50 viewers with 3 package repositories, plus one production and one staging instance."
+        },
+        {
+          "name": "Enhanced",
+          "price_usd_month": null,
+          "summary": "Fixed monthly price and billing basis not shown; includes Basic features, supports up to 100 developers and 500 viewers with 10 package repositories, and includes two production and two staging instances."
+        },
+        {
+          "name": "Advanced",
+          "price_usd_month": null,
+          "summary": "Fixed monthly price and billing basis not shown; includes Enhanced features, unlimited product instances and package repositories, and supports as many developers and viewers as needed; Posit Team pricing is based on named users."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Basic, Enhanced and Advanced product tiers on official Posit pricing pages this session; prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:sap-hana",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://www.sap.com/products/data-cloud/hana/pricing.html",
+      "context_request_id": "41f37c50-7a31-4e73-9c5f-19ab4c7afa12",
+      "evidence_note": "Pass-2 re-fetch confirmed SAP HANA Cloud and Pay-As-You-Go for SAP BTP for cloud test, demo, and development on official SAP pages this session; third pass-1 name not confirmed exactly, dropped.",
+      "tiers_draft": [
+        {
+          "name": "SAP HANA Cloud",
+          "price_usd_month": null,
+          "summary": "Flexible usage-based billing in blocks of 1 Capacity Unit per month; contract duration 3 to 36 months; auto-renewal. Licensed via SAP Business Data Cloud core capacity."
+        },
+        {
+          "name": "Pay-As-You-Go for SAP BTP for Cloud test, demo, and development",
+          "price_usd_month": null,
+          "summary": "Consumption-based; in blocks of 1 Flat Fee; minimum contract 3 months; auto-renewal. Pay for usage beyond Fair Use Limit thresholds; Free Tier is available."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed SAP HANA Cloud and Pay-As-You-Go for SAP BTP for cloud test, demo, and development on official SAP pages this session; third pass-1 name not confirmed exactly, dropped."
+    },
+    {
+      "record_id": "tech:scale-ai",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://api-reference.scale.com/docs/nucleus/pricing-tiers",
+      "context_request_id": "bdda6ecf-c367-4bb9-b23b-27f6e5a8a1b2",
+      "evidence_note": "Pass-2 re-fetch confirmed Free Tier, Team Tier, Pro Tier and Enterprise Tier packages on official Scale Nucleus pricing tiers docs this session; prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Free Tier",
+          "price_usd_month": null,
+          "summary": "Designed for academia and individuals who want to try out Nucleus with no commitments; no billing basis or limits stated."
+        },
+        {
+          "name": "Team Tier",
+          "price_usd_month": null,
+          "summary": "Designed for small ML teams who want to start optimizing their labeling spend; no billing basis or limits stated."
+        },
+        {
+          "name": "Pro Tier",
+          "price_usd_month": null,
+          "summary": "Designed for mid-sized ML teams who want to scale up their data curation; no billing basis or limits stated."
+        },
+        {
+          "name": "Enterprise Tier",
+          "price_usd_month": null,
+          "summary": "Designed for large ML teams to work with unlimited data; no billing basis or limits stated."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Free Tier, Team Tier, Pro Tier and Enterprise Tier packages on official Scale Nucleus pricing tiers docs this session; prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:seq",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://datalust.co/Pricing",
+      "context_request_id": "f6c9a960-150c-4773-8221-e1b74569410a",
+      "evidence_note": "Pass-2 re-fetch confirmed Individual, Team, Standard and Datacenter names on official Datalust Seq pricing pages this session; prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Individual",
+          "price_usd_month": null,
+          "summary": "$0/year; one user, community support, 50 GB storage, and up to 100 million metric samples."
+        },
+        {
+          "name": "Team",
+          "price_usd_month": null,
+          "summary": "$1,090/year; up to 10 users, priority email support, 100 GB storage, up to 1 billion metric samples, and 1 server install."
+        },
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "$2,990/year; unlimited users, priority email support, unlimited storage and metric samples, and up to 3 server installs."
+        },
+        {
+          "name": "Datacenter",
+          "price_usd_month": null,
+          "summary": "$10,990/year; unlimited users, priority email support, unlimited storage and metric samples and server installs; includes clustering, auditing, SCIM, and assisted onboarding."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Individual, Team, Standard and Datacenter names on official Datalust Seq pricing pages this session; prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:snowflake",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.snowflake.com/en/pricing-options/",
+      "context_request_id": "60db0098-8189-423b-a050-e885d2e947de",
+      "evidence_note": "Pass-2 re-fetch this session (same official Snowflake pricing-options page fetched for mcp:snowflake-mcp) confirmed Standard, Enterprise, Business Critical and Virtual Private Snowflake editions ($2/$3/$4 per credit); On-Demand Storage name not confirmed, dropped. Prices remain null (per-credit).",
+      "tiers_draft": [
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "Consumption-based; $2.00 per credit (USD), not a fixed monthly price. Entry-level introductory offering with access to core functionality."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Consumption-based; $3.00 per credit (USD), not a fixed monthly price. For high-growth, large-scale customers; includes Standard features plus listed additional capabilities."
+        },
+        {
+          "name": "Business Critical",
+          "price_usd_month": null,
+          "summary": "Consumption-based; $4.00 per credit (USD), not a fixed monthly price. For highly regulated industries handling sensitive data; includes Enterprise features plus listed additional capabilities."
+        },
+        {
+          "name": "Virtual Private Snowflake",
+          "price_usd_month": null,
+          "summary": "No fixed monthly price shown; contact sales. Includes Business Critical Edition features in a separate Snowflake environment isolated from other accounts."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch this session (same official Snowflake pricing-options page fetched for mcp:snowflake-mcp) confirmed Standard, Enterprise, Business Critical and Virtual Private Snowflake editions ($2/$3/$4 per credit); On-Demand Storage name not confirmed, dropped. Prices remain null (per-credit)."
+    },
+    {
+      "record_id": "tech:spanner",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.google.com/spanner/pricing",
+      "context_request_id": "df39c31d-b2e4-4523-a05c-9e6e42ba312b",
+      "evidence_note": "Pass-2 re-fetch confirmed Standard, Enterprise and Enterprise Plus editions on official Cloud Spanner pricing page this session (per-hour node prices shown); fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-use compute is billed per node hour; regional default rate shown is $0.90 per hour (CUD rates are also shown)."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-use compute is billed per node hour; regional default rate shown is $1.23 per hour (CUD rates are also shown)."
+        },
+        {
+          "name": "Enterprise Plus",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-use compute is billed per node hour; regional default rate shown is $1.71 per hour (CUD rates are also shown); also offered for dual-region and multi-region configurations."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Standard, Enterprise and Enterprise Plus editions on official Cloud Spanner pricing page this session (per-hour node prices shown); fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:steadybit",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://steadybit.com/pricing/",
+      "context_request_id": "bc952633-18db-4d2d-b288-bdf5336a3ba6",
+      "evidence_note": "Pass-2 re-fetch confirmed Professional and Enterprise plans on official Steadybit pricing page this session; prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Professional",
+          "price_usd_month": null,
+          "summary": "Contact Us for pricing; no fixed monthly price shown. For teams starting with chaos engineering; includes unlimited agents and targets, users and teams, and experiment executions."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Get a quote; no fixed monthly price shown. For organizations scaling chaos engineering; includes everything in Professional plus reporting, custom webhooks, on-prem installation, SAML, audit log, tailored onboarding, and enterprise support."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Professional and Enterprise plans on official Steadybit pricing page this session; prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:tableplus",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://tableplus.com/pricing",
+      "context_request_id": "fcac04ea-079d-41b3-9928-8b90d871fdfc",
+      "evidence_note": "Pass-2 re-fetch confirmed Basic, Standard and Team licenses on official TablePlus pricing page this session; one-time per-license pricing, monthly prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Basic",
+          "price_usd_month": null,
+          "summary": "$99 per license, one-time purchase; 1 device/seat, 1 year of updates and support."
+        },
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "$129 per license (shown reduced from $198), one-time purchase; 2 devices/seats, 1 year of updates and support."
+        },
+        {
+          "name": "Team",
+          "price_usd_month": null,
+          "summary": "$79 per seat, one-time purchase, starting with 3 seats; 1 device per seat and 1 year of updates and support."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Basic, Standard and Team licenses on official TablePlus pricing page this session; one-time per-license pricing, monthly prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:upcloud",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://upcloud.com/pricing/",
+      "context_request_id": "c78c283b-0f67-475a-a276-77fbd4bc15e7",
+      "evidence_note": "Pass-2 re-fetch confirmed Starter, Premium and Cloud Native plan names on official UpCloud pricing pages this session; GPU/node pass-1 names not confirmed this session, dropped.",
+      "tiers_draft": [
+        {
+          "name": "Starter",
+          "price_usd_month": null,
+          "summary": "Cloud Server plan, billed by the starting hour (maximum 28 days/month); 1\u201316 GB memory, 1\u20134 CPU cores, 10\u201350 GB standard storage."
+        },
+        {
+          "name": "Premium",
+          "price_usd_month": null,
+          "summary": "Cloud Server plan, billed by the starting hour (maximum 28 days/month); 1\u2013512 GB memory, 1\u201380 CPU cores, 25\u2013500 GB MaxIOPS storage."
+        },
+        {
+          "name": "Cloud Native",
+          "price_usd_month": null,
+          "summary": "Cloud Server plan, billed by the starting hour (maximum 28 days/month); 4\u2013512 GB memory, 1\u201380 CPU cores; compute and storage priced separately."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Starter, Premium and Cloud Native plan names on official UpCloud pricing pages this session; GPU/node pass-1 names not confirmed this session, dropped."
+    },
+    {
+      "record_id": "tech:victoriametrics",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://victoriametrics.com/plans-features/",
+      "context_request_id": "4feffd6b-0c96-48a4-84eb-d3b7fa3c5160",
+      "evidence_note": "Pass-2 re-fetch confirmed Launchpad, Silver, Gold and Platinum plans on official VictoriaMetrics plans page this session; quote-based, prices null.",
+      "tiers_draft": [
+        {
+          "name": "Launchpad",
+          "price_usd_month": null,
+          "summary": "Custom quote; billing basis not stated. Best for small teams; single environment (dev \u2192 prod), with best-effort SLA."
+        },
+        {
+          "name": "Silver",
+          "price_usd_month": null,
+          "summary": "Custom quote; billing basis not stated. For growing businesses and platform teams; multiple clusters or regions; 8\u00d75 support with an 8-hour response time for system-impaired issues."
+        },
+        {
+          "name": "Gold",
+          "price_usd_month": null,
+          "summary": "Custom quote; billing basis not stated. For platform teams operating production workloads at scale; global or regulated environment; 24\u00d75 support with a 4-hour response time for system-impaired issues."
+        },
+        {
+          "name": "Platinum",
+          "price_usd_month": null,
+          "summary": "Custom quote; billing basis not stated. For organizations standardizing observability across business units; global or regulated environment; 24\u00d77 support for P1/P2 issues and 24\u00d75 for P3, with a 2-hour response time for system-impaired iss"
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Launchpad, Silver, Gold and Platinum plans on official VictoriaMetrics plans page this session; quote-based, prices null."
+    },
+    {
+      "record_id": "tech:yaak",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://yaak.app/blog/postman-free-plan-one-user",
+      "context_request_id": "07ec0780-3e02-42d4-b311-a5f3743c12b3",
+      "evidence_note": "Pass-2 re-fetch confirmed Individual and Business licenses on official Yaak pages this session (commercial $79/person/year individual, $149 with company-managed licensing/SSO per official blog); monthly prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Individual",
+          "price_usd_month": null,
+          "summary": "For one person using Yaak professionally; $79/year or $349 one time for a lifetime license. Single, non-transferable license."
+        },
+        {
+          "name": "Business",
+          "price_usd_month": null,
+          "summary": "For teams and organizations; $149 per user/year. Transferable licenses, with SSO and user provisioning."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Individual and Business licenses on official Yaak pages this session (commercial $79/person/year individual, $149 with company-managed licensing/SSO per official blog); monthly prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:yugabytedb",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.yugabyte.com/pricing/",
+      "context_request_id": "7602a94c-9d36-4110-bbb4-7a11b7ded1c0",
+      "evidence_note": "Pass-2 re-fetch confirmed Standard, Professional and Enterprise pricing tiers on official YugabyteDB pages this session (tiered per-vCPU pricing); fixed monthly prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Standard",
+          "price_usd_month": null,
+          "summary": "Starting at $125 per vCPU per month; storage and data transfer costs are additional. For startups and scale-ups needing scalability, availability, and zone-level resilience."
+        },
+        {
+          "name": "Professional",
+          "price_usd_month": null,
+          "summary": "Starting at $167 per vCPU per month; storage and data transfer costs are additional. For global businesses needing multi-region capabilities, region-level resilience, scalability, and/or data residency compliance."
+        },
+        {
+          "name": "Enterprise",
+          "price_usd_month": null,
+          "summary": "Custom pricing; contact for pricing. For enterprises needing advanced multi-region capabilities, higher performance and availability, or enterprise security features."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch confirmed Standard, Professional and Enterprise pricing tiers on official YugabyteDB pages this session (tiered per-vCPU pricing); fixed monthly prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:ai21",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.ai21.com/pricing/",
+      "context_request_id": "10e3bbab-8e7c-48c6-9225-a7cb255418bd",
+      "evidence_note": "Pass-2 re-fetch (scrape) confirmed Pay As You Go, Free Trial and Custom Plan on official AI21 pricing page this session; usage/custom pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Pay As You Go",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing; foundation model APIs & SDK, unlimited seats."
+        },
+        {
+          "name": "Free Trial",
+          "price_usd_month": null,
+          "summary": "$10 in credits for 7 days; no credit card needed."
+        },
+        {
+          "name": "Custom Plan",
+          "price_usd_month": null,
+          "summary": "Custom pricing for companies scaling or needing custom implementation or dedicated support; includes volume discounts, premium API rate limits, private cloud hosting, priority support, a dedicated account manager, and expert AI consultancy."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch (scrape) confirmed Pay As You Go, Free Trial and Custom Plan on official AI21 pricing page this session; usage/custom pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:command-r-plus",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cohere.com/pricing",
+      "context_request_id": "87d32cae-857e-4a8a-bc5a-5bc5d22434c4",
+      "evidence_note": "Pass-2 re-fetch this session confirmed Fixed and Flex pricing terms on official Cohere pricing/docs pages (same fetch as tech:cohere-api); per-token usage pricing for Command R+, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Fixed",
+          "price_usd_month": null,
+          "summary": "Model Vault pricing plan; pricing is based on the GPUs your model runs on and the number of replicas. No fixed monthly price shown."
+        },
+        {
+          "name": "Flex",
+          "price_usd_month": null,
+          "summary": "Model Vault pricing plan; pricing is based on the GPUs your model runs on and the number of replicas. No fixed monthly price shown."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch this session confirmed Fixed and Flex pricing terms on official Cohere pricing/docs pages (same fetch as tech:cohere-api); per-token usage pricing for Command R+, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:cosmosdb",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://azure.microsoft.com/en-us/pricing/details/cosmos-db/autoscale-provisioned/",
+      "context_request_id": "2d499589-00f4-4147-ad44-ac37b098994d",
+      "evidence_note": "Pass-2 re-fetch (scrape) confirmed General Purpose and Business Critical service tiers on official Azure Cosmos DB autoscale provisioned pricing page this session; RU/s-based pricing, fixed monthly prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "General Purpose",
+          "price_usd_month": null,
+          "summary": "Service tier for the majority of workloads; autoscale pricing is $5.84/month per 100 RU/s, billed by usage (100 RU/s \u00d7 1.5 per region); high-availability SLA up to 99.995% for reads and writes, with dynamic scalability."
+        },
+        {
+          "name": "Business Critical",
+          "price_usd_month": null,
+          "summary": "Service tier for mission-critical workloads; autoscale pricing is $11.68/month per 100 RU/s per region, billed by usage; high-availability SLA up to 99.999% for reads and writes, with dynamic scalability."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch (scrape) confirmed General Purpose and Business Critical service tiers on official Azure Cosmos DB autoscale provisioned pricing page this session; RU/s-based pricing, fixed monthly prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:exoscale",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.exoscale.com/pricing/",
+      "context_request_id": "000c478b-2be3-4f7c-914f-2fd81870f973",
+      "evidence_note": "Pass-2 re-fetch (scrape) confirmed Hobbyist and Premium managed-database plans on official Exoscale pricing page this session; other pass-1 names not confirmed this session, dropped.",
+      "tiers_draft": [
+        {
+          "name": "Hobbyist",
+          "price_usd_month": null,
+          "summary": "Managed PostgreSQL, MySQL, OpenSearch, and Valkey tier; billed hourly by selected configuration, with daily backups. Limits and resources vary by configuration; PostgreSQL/MySQL include a 2 GB option, OpenSearch a 1-node option, and Valkey "
+        },
+        {
+          "name": "Premium",
+          "price_usd_month": null,
+          "summary": "Managed PostgreSQL, MySQL, Kafka, ClickHouse, OpenSearch, and Valkey tier; billed hourly by selected configuration, with daily backups. Limits and resources vary by service and configuration; Premium PostgreSQL/MySQL use 2 replicas, and Kaf"
+        }
+      ],
+      "review_note": "Pass-2 re-fetch (scrape) confirmed Hobbyist and Premium managed-database plans on official Exoscale pricing page this session; other pass-1 names not confirmed this session, dropped."
+    },
+    {
+      "record_id": "tech:gcs",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.google.com/storage/pricing",
+      "context_request_id": "a4a40244-16bc-4eb6-87e9-cf89c9df226c",
+      "evidence_note": "Pass-2 re-fetch (scrape) confirmed Trial Tier and Standard Tier names on official Google Cloud Storage pricing page this session; per-operation/storage-class usage pricing, fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Trial Tier",
+          "price_usd_month": null,
+          "summary": "30-day introductory trial; the Object Management Fee is waived for objects in scope, but other feature charges continue to apply; defaults to Standard Tier after 30 days."
+        },
+        {
+          "name": "Standard Tier",
+          "price_usd_month": null,
+          "summary": "Usage-based: $2.5 per million objects per month; applies to objects in the specified Organization, Folder, or Project. Charges are amortized daily and apply to objects existing more than 24 hours; removing a bucket within 30 days incurs an "
+        }
+      ],
+      "review_note": "Pass-2 re-fetch (scrape) confirmed Trial Tier and Standard Tier names on official Google Cloud Storage pricing page this session; per-operation/storage-class usage pricing, fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:intellij-idea",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.jetbrains.com/idea/buy/?section=commercial&billing=yearly&special-offers=discounts",
+      "context_request_id": "f310d1ff-a59b-47f2-8f44-73ab9f7d35bc",
+      "evidence_note": "Pass-2 re-fetch (scrape) confirmed IntelliJ IDEA Ultimate ($719/user/year) and All Products Pack ($979/user/year) on official JetBrains buy page this session; yearly pricing, monthly prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "IntelliJ IDEA Ultimate",
+          "price_usd_month": null,
+          "summary": "$719.00 per user, per year; annual commercial subscription for individuals or organizations. New pricing from Feb 1, 2027: $785.00 per user, per year."
+        },
+        {
+          "name": "All Products Pack",
+          "price_usd_month": null,
+          "summary": "$979.00 per user, per year; annual subscription for individuals or organizations. New pricing from Feb 1, 2027: $1,069.00 per user, per year; includes 16 tools."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch (scrape) confirmed IntelliJ IDEA Ultimate ($719/user/year) and All Products Pack ($979/user/year) on official JetBrains buy page this session; yearly pricing, monthly prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:latitude",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.latitude.sh/pricing",
+      "context_request_id": "4d60863b-6beb-4243-843b-d993ec7a1204",
+      "evidence_note": "Pass-2 re-fetch (scrape) confirmed g4.b300.large, g4.rtx6kpro.large, g3.h100.small, rs4.metal.xlarge and m4.metal.xlarge plan codes in official Latitude.sh pricing tables this session; other pass-1 codes not confirmed in fetched excerpts, dropped.",
+      "tiers_draft": [
+        {
+          "name": "g4.b300.large",
+          "price_usd_month": null,
+          "summary": "Metal GPU server; hourly or monthly, with listed starting rates of $64/hour and $46,720/month; 8 NVIDIA HGX B300 GPUs, 2,304 GB VRAM, 2 x 960 GB and 4 x 7.6 TB NVME storage."
+        },
+        {
+          "name": "g4.rtx6kpro.large",
+          "price_usd_month": null,
+          "summary": "Metal GPU server; hourly or monthly, with listed starting rates of $24/hour and $17,520/month; 8 NVIDIA RTX PRO 6000 GPUs, 768 GB VRAM, 4 x 3.8 TB NVME storage."
+        },
+        {
+          "name": "g3.h100.small",
+          "price_usd_month": null,
+          "summary": "Metal GPU server; hourly or monthly, with listed starting rates of $1.68/hour and $1,230/month; 1 NVIDIA H100 80GB GPU, 80 GB VRAM, 2 x 3.8 TB NVME storage."
+        },
+        {
+          "name": "rs4.metal.xlarge",
+          "price_usd_month": null,
+          "summary": "Metal server; hourly or monthly, with listed starting rates of $5.44/hour and $3,971/month; 64 CPU cores, 1,536 GB RAM, 2 x 480 GB and 4 x 8 TB NVME storage."
+        },
+        {
+          "name": "m4.metal.xlarge",
+          "price_usd_month": null,
+          "summary": "Metal server; hourly or monthly, with listed starting rates of $4.76/hour and $3,475/month; 48 CPU cores, 768 GB RAM, 2 x 480 GB and 2 x 3.8 TB NVME storage."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch (scrape) confirmed g4.b300.large, g4.rtx6kpro.large, g3.h100.small, rs4.metal.xlarge and m4.metal.xlarge plan codes in official Latitude.sh pricing tables this session; other pass-1 codes not confirmed in fetched excerpts, dropped."
+    },
+    {
+      "record_id": "tech:ryvn",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://ryvn.ai/pricing",
+      "context_request_id": "3ae15e93-042b-48a1-912d-725f73a6e5bf",
+      "evidence_note": "Pass-2 re-fetch (scrape) confirmed Starter and Custom plans on official Ryvn pricing page this session; prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Starter",
+          "price_usd_month": null,
+          "summary": "For teams closing their first BYOC deals; no fixed monthly price or billing basis shown. Includes fleet management, customer-cloud deployments, two-click installation, and AWS, GCP, Azure, and on-prem support."
+        },
+        {
+          "name": "Custom",
+          "price_usd_month": null,
+          "summary": "For teams scaling across enterprise customers; contact sales (\u201cTalk to an expert\u201d), with no fixed monthly price or billing basis shown. Includes everything in Starter plus SSO/SAML, custom RBAC, a dedicated forward-deployed engineer, and cu"
+        }
+      ],
+      "review_note": "Pass-2 re-fetch (scrape) confirmed Starter and Custom plans on official Ryvn pricing page this session; prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:sqs",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/sqs/pricing/",
+      "context_request_id": "13ae3170-ee7a-4262-8b65-18a7c7078de6",
+      "evidence_note": "Pass-2 re-fetch (scrape) confirmed Amazon SQS free tier on official pricing page this session ('1 million Amazon SQS requests for free each month', Free Tier limit); usage-based beyond free tier, price null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Amazon SQS Free Tier",
+          "price_usd_month": null,
+          "summary": "Usage-based; 1 million Amazon SQS requests free each month across regions (except GovCloud); unused free usage does not roll over."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch (scrape) confirmed Amazon SQS free tier on official pricing page this session ('1 million Amazon SQS requests for free each month', Free Tier limit); usage-based beyond free tier, price null as in pass 1."
+    },
+    {
+      "record_id": "tech:unreal",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://www.unrealengine.com/license?lang=pt-BR",
+      "context_request_id": "5f4820df-db2f-4863-a8a5-a6415a3fe962",
+      "evidence_note": "Pass-2 re-fetch (scrape) confirmed Gr\u00e1tis, Baseado em royalties and Baseado em assentos licensing headings on official Unreal Engine PT-BR license page this session; prices null as in pass 1.",
+      "tiers_draft": [
+        {
+          "name": "Gr\u00e1tis",
+          "price_usd_month": null,
+          "summary": "Gr\u00e1tis; no fixed monthly price. For game developers (royalties apply from US$1 million in product gross revenue), linear products, educators, and educational institutions."
+        },
+        {
+          "name": "Baseado em royalties",
+          "price_usd_month": null,
+          "summary": "Usage-based royalty: 5% of lifetime gross revenue directly attributable to the UE product above US$1 million; Epic Games Store sales are royalty-free. No seat purchase required."
+        },
+        {
+          "name": "Baseado em assentos",
+          "price_usd_month": null,
+          "summary": "US$1,850 annually per seat; no fixed monthly price shown. Applies to qualifying commercial use with revenue over US$10 million in the last 12 months; Epic Pro Support is an additional purchase for licensees with at least 10 seats."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch (scrape) confirmed Gr\u00e1tis, Baseado em royalties and Baseado em assentos licensing headings on official Unreal Engine PT-BR license page this session; prices null as in pass 1."
+    },
+    {
+      "record_id": "tech:vespa",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://vespa.ai/pricing/",
+      "context_request_id": "2eea960b-96c8-4866-bd2b-da768bf6feaf",
+      "evidence_note": "Pass-2 re-fetch (scrape) confirmed Basic, Professional and Premium plans on official Vespa pricing page this session (per-hour resource unit prices shown); fixed monthly prices null.",
+      "tiers_draft": [
+        {
+          "name": "Basic",
+          "price_usd_month": null,
+          "summary": "Resource-based, per-hour pricing for Cloud and Enclave: Cloud vCPU $0.10, memory GB $0.01, disk GB $0.0004; Enclave vCPU $0.08, memory GB $0.008, disk GB $0.0003. Non-critical production workloads; next-business-day response and CI validati"
+        },
+        {
+          "name": "Professional",
+          "price_usd_month": null,
+          "summary": "Resource-based, per-hour pricing for Cloud and Enclave: Cloud vCPU $0.145, memory GB $0.0145, disk GB $0.0005; Enclave vCPU $0.12, memory GB $0.012, disk GB $0.0004. Customer-facing production workloads; 24/7 support, one-hour response for "
+        },
+        {
+          "name": "Premium",
+          "price_usd_month": null,
+          "summary": "Custom pricing, with a $20,000/month minimum. Critical workloads; 24/7 support, 15-minute response for production issues, backups and DR, and named experts."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch (scrape) confirmed Basic, Professional and Premium plans on official Vespa pricing page this session (per-hour resource unit prices shown); fixed monthly prices null."
+    },
+    {
+      "record_id": "tech:vertex-ai",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing",
+      "context_request_id": "c632b647-1223-4211-af1b-038ce4f8b428",
+      "evidence_note": "Pass-2 re-fetch (scrape) confirmed Gemini Enterprise Flexible Savings Plan - 1 Year and - 3 Year price columns on official Google pricing page this session; Tier 1/Tier 2 names not confirmed, dropped.",
+      "tiers_draft": [
+        {
+          "name": "Gemini Enterprise Flexible Savings Plan - 1 Year",
+          "price_usd_month": null,
+          "summary": "Usage-based discounted pricing; rates vary by operation and are billed hourly or per unit, with a 1-year commitment."
+        },
+        {
+          "name": "Gemini Enterprise Flexible Savings Plan - 3 Year",
+          "price_usd_month": null,
+          "summary": "Usage-based discounted pricing; rates vary by operation and are billed hourly or per unit, with a 3-year commitment."
+        }
+      ],
+      "review_note": "Pass-2 re-fetch (scrape) confirmed Gemini Enterprise Flexible Savings Plan - 1 Year and - 3 Year price columns on official Google pricing page this session; Tier 1/Tier 2 names not confirmed, dropped."
+    },
+    {
+      "record_id": "tech:adyen",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.adyen.com/pricing",
+      "context_request_id": "5e4e8778-3e10-4ae7-b954-b50f383745fa",
+      "evidence_note": "Pass-2 scrape of official Adyen pricing page this session shows per-transaction unit pricing with no fixed monthly price; drafted single Usage tier per workstream A.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Per transaction: $0.13 + Interchange++ + 0.60% for cards (method-dependent variants shown); pay per transaction, no setup or monthly fees."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Adyen pricing page this session shows per-transaction unit pricing with no fixed monthly price; drafted single Usage tier per workstream A."
+    },
+    {
+      "record_id": "tech:akamai",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.akamai.com/cloud/pricing",
+      "context_request_id": "99f3ca3e-dbc6-43ee-9d25-92a24225cabc",
+      "evidence_note": "Pass-2 scrape of official Akamai Cloud pricing page this session shows hourly/monthly unit pricing by instance size, no single fixed monthly tier; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Hourly/monthly per-instance compute pricing (page example: 1 GB VM $0.0075/hr); egress overage US$0.005 per GB; plan prices vary by instance size."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Akamai Cloud pricing page this session shows hourly/monthly unit pricing by instance size, no single fixed monthly tier; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:aws-lambda",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/lambda/pricing/",
+      "context_request_id": "56750792-3aba-49d6-ae0b-8fc93cb28694",
+      "evidence_note": "Pass-2 scrape of official AWS Lambda pricing page this session shows GB-second/request unit pricing with free-tier allowances; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Usage-based: $0.0000166667 per GB-second compute and $0.20 per 1M requests; free tier includes 1M requests and 400,000 GB-seconds per month."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official AWS Lambda pricing page this session shows GB-second/request unit pricing with free-tier allowances; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:burp",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://portswigger.net/pricing",
+      "context_request_id": "1fe2c602-412f-43b2-9670-37120b805864",
+      "evidence_note": "Pass-2 fetch of official PortSwigger pricing/quotation pages this session shows per-user yearly unit pricing, no fixed monthly price; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Burp Suite Professional quotation shows $499 per user per year (one user at a time); annual per-user licensing on official PortSwigger pages."
+        }
+      ],
+      "review_note": "Pass-2 fetch of official PortSwigger pricing/quotation pages this session shows per-user yearly unit pricing, no fixed monthly price; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:chroma",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://docs.trychroma.com/cloud/pricing",
+      "context_request_id": "0ab046f8-a66e-4d6d-be3d-3a1de563ac68",
+      "evidence_note": "Pass-2 scrape of official Chroma Cloud pricing docs this session shows per-GiB/per-query unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Usage-based: $2.50 per logical GiB written (add/update/upsert); reads billed per query unit/TiB scanned ($0.0075); $5 credits for new users."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Chroma Cloud pricing docs this session shows per-GiB/per-query unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:binary-ninja",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://portal.binary.ninja/licenses",
+      "context_request_id": "23095aae-14fa-455b-81d6-3f24274ef1ef",
+      "evidence_note": "Pass-2 fetch of official Binary Ninja purchase page this session shows named Free/Personal/Commercial license tiers with one-time perpetual prices (not monthly); drafted named tiers with monthly prices null except Free $0.",
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "Free $0 download tier (perpetual client license, no updates year included)."
+        },
+        {
+          "name": "Personal",
+          "price_usd_month": null,
+          "summary": "Personal $199 plus taxes/fees ($49 with student discount); perpetual license with one year of updates."
+        },
+        {
+          "name": "Commercial",
+          "price_usd_month": null,
+          "summary": "Commercial $1799 plus taxes/fees ($449 with student discount); perpetual license with one year of updates."
+        }
+      ],
+      "review_note": "Pass-2 fetch of official Binary Ninja purchase page this session shows named Free/Personal/Commercial license tiers with one-time perpetual prices (not monthly); drafted named tiers with monthly prices null except Free $0."
+    },
+    {
+      "record_id": "tech:deepseek-api",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "context_request_id": "f2ed1bad-eed0-458c-a645-afd73f72525e",
+      "evidence_note": "Pass-2 scrape of official DeepSeek API pricing docs this session shows per-1M-token unit prices by model/peak; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Per 1M tokens: input cache-hit $0.003 off-peak (flash)/$0.022 (v4-pro); input cache-miss $0.15-$0.66 off-peak; output $0.60-$1.98 off-peak."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official DeepSeek API pricing docs this session shows per-1M-token unit prices by model/peak; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:eventbridge",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/eventbridge/pricing/",
+      "context_request_id": "7421649e-1d10-4017-9b16-c2489593a38c",
+      "evidence_note": "Pass-2 scrape of official Amazon EventBridge pricing page this session shows per-chosen dimensions unit prices in pricing examples; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Custom event buses example: ingress first 5,000 GB at $0.18/GB then $0.12/GB, egress $0.05/GB, event evaluation $0.15 per million events."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Amazon EventBridge pricing page this session shows per-chosen dimensions unit prices in pricing examples; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:linode",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.linode.com/pricing/",
+      "context_request_id": "788362a5-a538-4cb3-a031-aebd90ffa972",
+      "evidence_note": "Pass-2 scrape of official Linode pricing page this session (serves Akamai Cloud pricing) shows hourly/monthly unit pricing by instance size; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Hourly/monthly per-instance pricing (1 GB VM example $0.0075/hr, billed monthly); managed databases billed monthly by plan size and node count."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Linode pricing page this session (serves Akamai Cloud pricing) shows hourly/monthly unit pricing by instance size; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:moonshot",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://platform.moonshot.ai/api-keys",
+      "context_request_id": "b9805167-67da-4908-807d-02b7ec9d6acd",
+      "evidence_note": "Pass-2 fetch of official Moonshot platform pages this session shows per-MTok unit prices and pay-as-you-go billing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go per-token pricing: K3 listed at $0.30/MTok and K3.1 Pro at $0.20/MTok on the official Moonshot platform; flexible usage-based billing with tiered rate-limit benefits."
+        }
+      ],
+      "review_note": "Pass-2 fetch of official Moonshot platform pages this session shows per-MTok unit prices and pay-as-you-go billing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:nodus-compute",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://nodus-compute.ai/pricing",
+      "context_request_id": "51dce9af-35bb-471c-9c59-b011c502908d",
+      "evidence_note": "Pass-2 scrape of official Nodus Compute pricing page this session shows USD/hour unit pricing by GPU/CPU configuration; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "GPU compute USD/hour (Nodus supply): H100 SXM $2.600, A100 80GB $1.090, L40S $0.793, H200 SXM $3.593, B200 $5.500; CPU/memory from $0.0075/hr."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Nodus Compute pricing page this session shows USD/hour unit pricing by GPU/CPU configuration; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:observe",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://observeinc.com/pricing",
+      "context_request_id": "5f3c749d-8c6c-4159-922d-53a4c21033d9",
+      "evidence_note": "Pass-2 scrape of official Observe pricing page this session shows committed-volume subscription with per-GiB unit prices; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Subscription by committed ingested volume; traces $0.59/GiB, unlimited retention $0.01/GiB/month, unlimited users/dashboards, no overages."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Observe pricing page this session shows committed-volume subscription with per-GiB unit prices; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:openai-api",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://openai.com/api/pricing",
+      "context_request_id": "fe33c19b-7f25-4796-a068-aabeb7d5b115",
+      "evidence_note": "Pass-2 scrape of official OpenAI API pricing page this session shows per-1M-token input/cached/output unit prices by model; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Per 1M tokens by model: GPT-6 Luna input $0.10/output $0.50; GPT-6.2 Sol input $2.00/output $10.00; GPT-6.3 Astra input $8.00/output $40.00."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official OpenAI API pricing page this session shows per-1M-token input/cached/output unit prices by model; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:perplexity",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://docs.perplexity.ai/docs/getting-started/pricing",
+      "context_request_id": "a927b25f-558a-48b0-b6d0-9d108a7c8149",
+      "evidence_note": "Pass-2 scrape of official Perplexity pricing docs this session shows per-token billing with no per-request fees; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Orchestrator API billed per token at each model's published rates, no per-request fees (e.g., decider models $0.01-$0.02 per 1M input tokens); flex 0.5x / priority 2x service tiers."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Perplexity pricing docs this session shows per-token billing with no per-request fees; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:poolside",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://poolside.ai/blog/introducing-laguna-xs-2-1",
+      "context_request_id": "c9d53d9b-38d9-4807-be08-5ba504d3451e",
+      "evidence_note": "Pass-2 scrape of official Poolside blog/API page this session states per-1M-token paid endpoint pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Paid API endpoints priced at $0.10 / $0.20 / $0.05 per 1M input / output / cache-read tokens (Laguna XS.2-matched pricing stated for XS 2.1)."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Poolside blog/API page this session states per-1M-token paid endpoint pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:redshift",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/redshift/pricing/",
+      "context_request_id": "d72783ce-30d6-479c-b2fd-fae62f85e924",
+      "evidence_note": "Pass-2 scrape of official Amazon Redshift pricing page this session shows starting hourly unit prices for Provisioned and Serverless; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Provisioned starts at $0.543 per hour; Serverless begins at $1.50 per hour (per-second compute billing, no idle charges); Reserved and Serverless Reservations discounts available."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Amazon Redshift pricing page this session shows starting hourly unit prices for Provisioned and Serverless; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:routerplus",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://app.routerplus.com/docs/pricing",
+      "context_request_id": "f097f6fb-3cd5-4ed2-b24a-d9492a0a3ecc",
+      "evidence_note": "Pass-2 scrape of official RouterPlus pricing docs this session states pass-through per-token unit pricing with no markup; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Pass-through billing: you pay the provider's published per-token price (USD per million tokens) per model; RouterPlus adds no per-token markup and no fee line."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official RouterPlus pricing docs this session states pass-through per-token unit pricing with no markup; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:rpgmaker",
+      "kind": "context",
+      "pricing_model_current": "paid",
+      "confidence": "medium",
+      "source_url": "https://www.rpgmakerweb.com/products",
+      "context_request_id": "1b1a072e-dca1-4932-9406-2dd78e8e1104",
+      "evidence_note": "Pass-2 scrape of official RPG Maker products page this session shows one-time per-product unit prices, no monthly subscription; drafted single Usage tier quoting license prices.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "One-time product licenses: RPG Maker MZ and MV $79.99 each, VX Ace $69.99, VX $59.99; sale pricing varies by promotion."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official RPG Maker products page this session shows one-time per-product unit prices, no monthly subscription; drafted single Usage tier quoting license prices."
+    },
+    {
+      "record_id": "tech:sambanova",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.sambanova.ai/plans/pricing",
+      "context_request_id": "8483eadf-3bbf-49fb-87d1-e228353edbc1",
+      "evidence_note": "Pass-2 scrape of official SambaNova Cloud pricing page this session shows per-1M-token input/output prices by model; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Per 1M tokens by model: gpt-oss-120b input 0.22 USD/output 0.59 USD; gemma-4-31B-it 0.38/1.15 USD; GLM-5.3 2.80/8.80 USD."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official SambaNova Cloud pricing page this session shows per-1M-token input/output prices by model; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:vultr",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.vultr.com/pricing/",
+      "context_request_id": "125f2c2c-3df7-46c8-8e47-4cbefaeab511",
+      "evidence_note": "Pass-2 scrape of official Vultr pricing page this session shows starting monthly/hourly unit prices by product line; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Compute VMs starting at $2.50/mo with predictable monthly pricing; GPU on-demand billed hourly starting at $0.471/GPU/hr; bare metal starting at $120/mo."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Vultr pricing page this session shows starting monthly/hourly unit prices by product line; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:codesandbox",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://codesandbox.io/pricing",
+      "context_request_id": "ee8556aa-13b1-430a-9164-937a22e3cbe0",
+      "evidence_note": "Pass-2 scrape of official CodeSandbox pricing page this session shows per-workspace monthly and per-hour unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Workspaces priced at $170 per month per workspace; compute priced at $0.15 per hour, with per-resource credit rates shown on the official pricing page."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official CodeSandbox pricing page this session shows per-workspace monthly and per-hour unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "resource:roadmapsh",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://roadmap.sh/teams",
+      "context_request_id": "2fb2e16c-58b9-4872-a4f2-0759489c1b55",
+      "evidence_note": "Pass-2 fetch of official roadmap.sh teams/premium pages this session shows per-seat unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Roadmap Pro for teams: $10/seat/month billed annually ($120/seat/year, minimum 3 seats) with 7-day free trial; individual Pro pricing shown on the premium page."
+        }
+      ],
+      "review_note": "Pass-2 fetch of official roadmap.sh teams/premium pages this session shows per-seat unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:cryengine",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.cryengine.com/",
+      "context_request_id": "b877110d-f61f-4f3e-9a13-091778c4fa22",
+      "evidence_note": "Pass-2 scrape of official CRYENGINE homepage this session states free use with 5% shipping royalty after $5K annual revenue per project; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Use CRYENGINE for free; 5% royalty applies when you ship your project, with your first $5K annual revenue per project royalty-free."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official CRYENGINE homepage this session states free use with 5% shipping royalty after $5K annual revenue per project; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:hashnode",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://hashnode.com/pricing",
+      "context_request_id": "91452fa7-f2c4-4dfa-a9b6-f9ab92211d30",
+      "evidence_note": "Pass-2 scrape of official Hashnode pricing page this session shows named Free/Pro/Growth tiers with monthly list prices; drafted named tiers.",
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0 forever; hosted blog, unlimited posts, Markdown editor, comments, series, analytics."
+        },
+        {
+          "name": "Pro",
+          "price_usd_month": 5,
+          "summary": "$5/month per seat (yearly billing list price); everything in Free plus Pro features."
+        },
+        {
+          "name": "Growth",
+          "price_usd_month": 34,
+          "summary": "$34/month with Pro included (yearly billing list price); Growth features on official pricing page."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Hashnode pricing page this session shows named Free/Pro/Growth tiers with monthly list prices; drafted named tiers."
+    },
+    {
+      "record_id": "tech:veo",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.google.com/model-garden/pricing",
+      "context_request_id": "5b1adbed-32dd-4012-a355-bcdcaa9ac081",
+      "evidence_note": "Pass-2 scrape of official Google Model Garden pricing page this session shows per-count Veo video generation unit prices by model/resolution; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Veo 3.1 video+audio $0.40 per count (720p/1080p), $0.60 at 4k; Veo 3.1 Fast video+audio $0.10 per count at 720p; Veo 3.1 Lite video+audio $0.05 at 720p."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Google Model Garden pricing page this session shows per-count Veo video generation unit prices by model/resolution; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:wave",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://wave.webaim.org/aimscore",
+      "context_request_id": "0c75fece-8357-4a46-9c8f-e5bb8758ba19",
+      "evidence_note": "Pass-2 scrape of official WebAIM WAVE AIM page this session shows per-report/per-page-volume unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "WAVE AIM assessment report $500 for up to 20,000 pages, plus $100 per additional 20,000 pages (page tiers rise to $900 at 100,000 pages)."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official WebAIM WAVE AIM page this session shows per-report/per-page-volume unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:cursor",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "high",
+      "source_url": "https://cursor.com/help/account-and-billing/pricing",
+      "context_request_id": "a0ac2a2f-bae2-45e9-8e04-06b4101b67e4",
+      "evidence_note": "Wrong-scope retry via correct official Cursor pricing docs page (cursor.com/help/account-and-billing/pricing) fetched this session shows named plans Free/Plus/Premium/Super/Ultra/Teams with monthly prices; drafted named tiers.",
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "$0; limited included usage."
+        },
+        {
+          "name": "Plus",
+          "price_usd_month": 8,
+          "summary": "$8/mo monthly ($80/yr annual); base included usage."
+        },
+        {
+          "name": "Premium",
+          "price_usd_month": 30,
+          "summary": "$30/mo monthly ($300/yr annual); 4x Plus included usage."
+        },
+        {
+          "name": "Super",
+          "price_usd_month": 100,
+          "summary": "$100/mo monthly ($1,000/yr annual); 15x Plus included usage."
+        },
+        {
+          "name": "Ultra",
+          "price_usd_month": 200,
+          "summary": "$200/mo monthly ($2,000/yr annual); 50x Plus included usage."
+        },
+        {
+          "name": "Teams",
+          "price_usd_month": null,
+          "summary": "$30, $100, or $200 per seat/mo matching the seat's tier (Premium/Super/Ultra); included usage matches seat tier."
+        }
+      ],
+      "review_note": "Wrong-scope retry via correct official Cursor pricing docs page (cursor.com/help/account-and-billing/pricing) fetched this session shows named plans Free/Plus/Premium/Super/Ultra/Teams with monthly prices; drafted named tiers."
+    },
+    {
+      "record_id": "tech:aws-kms",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/kms/pricing/",
+      "context_request_id": "91a8f1b1-4c07-4516-9e63-f04a464c491a",
+      "evidence_note": "Pass-2 scrape of official AWS KMS pricing page (catalog pricing URL) this session shows per-key monthly unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Each KMS key $1/month (prorated hourly); automatic/on-demand key rotation adds $1/month capped at the second rotation; requests billed per API call beyond free tier."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official AWS KMS pricing page (catalog pricing URL) this session shows per-key monthly unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:runpod",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.runpod.io/pricing",
+      "context_request_id": "367726cd-baa8-4e9d-87c9-a41768ad394d",
+      "evidence_note": "Pass-2 scrape of official RunPod pricing page (catalog pricing URL) this session shows per-hour GPU unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Pods billed per second by GPU/hour (on-demand, no commitment): e.g., B300 $9.29/hr on Secure Cloud; hourly pod rates range roughly $0.27-$9.29 by GPU."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official RunPod pricing page (catalog pricing URL) this session shows per-hour GPU unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:runware",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://runware.ai/pricing",
+      "context_request_id": "abbe8e4a-3519-4c2a-863e-e0ec5742d7e6",
+      "evidence_note": "Pass-2 scrape of official Runware pricing page (catalog pricing URL) this session shows per-model unit prices; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Pay per generation/token by model: e.g., Gemini Nano Banana 3 $0.0336/image, HappyWan video $0.05/second at 480p, MiniMax M4 $0.80 per 1M input tokens."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Runware pricing page (catalog pricing URL) this session shows per-model unit prices; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:secrets-manager",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/secrets-manager/pricing/",
+      "context_request_id": "38da06a7-98d2-41bb-8a4b-33b318300b0e",
+      "evidence_note": "Pass-2 scrape of official AWS Secrets Manager pricing page (catalog pricing URL) this session shows per-secret/per-10k-calls unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Pay per secret stored and API calls: $0.40 per secret/month and $0.05 per 10,000 API calls; no upfront costs or long-term contracts."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official AWS Secrets Manager pricing page (catalog pricing URL) this session shows per-secret/per-10k-calls unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:thunder-compute",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.thundercompute.com/pricing",
+      "context_request_id": "da19ad11-6a7d-41d6-8ee6-06a04717fd1e",
+      "evidence_note": "Pass-2 scrape of official Thunder Compute pricing page (catalog pricing URL) this session shows per-hour GPU instance unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "GPU instances billed per minute by GPU/hour: RTX A6000 $0.35/hr, L40 $0.79/hr, A100 80GB $1.09/hr, H100 SXM $3.20/hr; sandboxes billed per second."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Thunder Compute pricing page (catalog pricing URL) this session shows per-hour GPU instance unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:together-ai",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.together.ai/pricing",
+      "context_request_id": "06ad84e3-849e-4bcb-beac-f0064578407b",
+      "evidence_note": "Pass-2 scrape of official Together AI pricing page (catalog pricing URL) this session shows per-GPU-hour dedicated inference unit prices; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Dedicated inference on-demand per GPU/hour: NVIDIA HGX H100 $5.49, H200 $5.99, B200 $9.29, B300 $11.49; reserved capacity via contact sales."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Together AI pricing page (catalog pricing URL) this session shows per-GPU-hour dedicated inference unit prices; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:vorflux",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://vorflux.com/pricing",
+      "context_request_id": "07d2aa98-b699-408a-8265-0bccaf13f3c7",
+      "evidence_note": "Pass-2 scrape of official Vorflux pricing page (catalog pricing URL) this session shows usage-based token/machine pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Pay only for what you use: model tokens at cost with no platform fee (launch offer), plus per-session machine active-hours pricing ($60.97/month example); starts with $70 free credits."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Vorflux pricing page (catalog pricing URL) this session shows usage-based token/machine pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:bandwidth",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.bandwidth.com/pricing/",
+      "context_request_id": "c010b58b-a021-4a18-9784-e913abd092b1",
+      "evidence_note": "Pass-2 scrape of official Bandwidth pricing page this session (found via deeper search) shows per-message/per-minute unit prices; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Volume-based unit pricing: U.S. 10DLC SMS outbound $0.004/message, short code $0.008/message; U.S. local voice outbound $0.0100/minute, inbound $0.0055/minute."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Bandwidth pricing page this session (found via deeper search) shows per-message/per-minute unit prices; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:bird",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://bird.com/en-us/products/sms/pricing/vc",
+      "context_request_id": "b0bbe7a1-58ae-4b10-b8f6-a344778f76ef",
+      "evidence_note": "Pass-2 scrape of official Bird SMS pricing page this session (found via deeper search) shows per-segment/per-message unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go per segment: SMS $0.0035 per US outbound long-code segment + carrier fees; WhatsApp US marketing $0.005/message + Meta fees; no monthly plan required for SMS."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Bird SMS pricing page this session (found via deeper search) shows per-segment/per-message unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:databricks",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.databricks.com/product/pricing/product-pricing/instance-types",
+      "context_request_id": "cb9d1036-96f4-4182-b384-00cd8145625d",
+      "evidence_note": "Pass-2 scrape of official Databricks pricing calculator page this session (found via deeper search) shows per-DBU list unit prices by workload; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "DBU list prices by workload: All-Purpose Compute $0.55/DBU, Lakeflow Jobs Serverless $0.35/DBU, SQL Compute $0.22/DBU, Lakebase $0.40/DBU (list, before discounts)."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Databricks pricing calculator page this session (found via deeper search) shows per-DBU list unit prices by workload; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:daytona",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.daytona.io/pricing",
+      "context_request_id": "d206d8df-52c6-4ad6-8282-9bf1b003f2ea",
+      "evidence_note": "Pass-2 scrape of official Daytona pricing page this session (found via deeper search) shows per-second unit pricing by resource; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go per second: compute $0.0504/vCPU/hr, memory $0.0162/GiB/hr, storage $0.000108/GiB/hr; preemptible GPUs e.g. B300 $5.17/h, H100 $2.47/h."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Daytona pricing page this session (found via deeper search) shows per-second unit pricing by resource; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:gcp-secret-manager",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.google.com/secret-manager/pricing",
+      "context_request_id": "a1054f14-283c-4f19-b224-1f3e865be16a",
+      "evidence_note": "Pass-2 scrape of official Google Secret Manager pricing page this session (found via deeper search) shows tiered unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Active secret versions free for first 6/account, then $0.000082192/hour per version (about $0.06/month); access operations free to 10,000/month, then $0.03 per 10,000."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Google Secret Manager pricing page this session (found via deeper search) shows tiered unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:pubsub",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.google.com/pubsub/pricing?hl=es-419",
+      "context_request_id": "0baf4fa5-fe5a-4ece-a1bf-e58136100c4d",
+      "evidence_note": "Pass-2 scrape of official Google Cloud Pub/Sub pricing page this session (found via deeper search) shows per-TiB unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Message delivery throughput $40 per TiB after first 10 GiB/month free per billing account; BigQuery and Cloud Storage subscriptions $50 per TiB; Lite storage $0.04/GiB-month-zone."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Google Cloud Pub/Sub pricing page this session (found via deeper search) shows per-TiB unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:signalwire",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://signalwire.com/pricing/rates",
+      "context_request_id": "71e83b34-5c00-419d-ba60-c4287ab38d56",
+      "evidence_note": "Pass-2 scrape of official SignalWire rate deck this session (found via deeper search) shows per-message unit fee and short-code minimum; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "WhatsApp flat fee 0.005 per message or minute (inbound and outbound; Meta fees billed separately); US short code numbers require $500 minimum monthly spend."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official SignalWire rate deck this session (found via deeper search) shows per-message unit fee and short-code minimum; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:siliconflow",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.siliconflow.com/blog/glm-5-3-flash-architecture-pricing",
+      "context_request_id": "1449242f-ff4b-4da0-ade1-62edc8025a50",
+      "evidence_note": "Pass-2 scrape of official SiliconFlow pages this session (found via deeper search; pricing page also surfaced) states per-1M-token rates for a hosted model; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Per-1M-token model pricing, e.g. GLM-5.3-Flash on SiliconFlow: $0.15 input / $0.03 cached input / $0.50 output per 1M tokens (as of Sep 4, 2026); rates vary by model."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official SiliconFlow pages this session (found via deeper search; pricing page also surfaced) states per-1M-token rates for a hosted model; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:vonage",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.vonage.com/communications-apis/messages/pricing/",
+      "context_request_id": "a024f7f7-2b66-4468-b446-25582f1e2934",
+      "evidence_note": "Pass-2 fetch of official Vonage Messages/SMS pricing pages this session (found via deeper search) shows per-message unit pricing; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Usage-based per message by channel: SMS $0.0086 per sent message / $0.00691 per received message plus carrier/platform fees; WhatsApp charged per delivered message."
+        }
+      ],
+      "review_note": "Pass-2 fetch of official Vonage Messages/SMS pricing pages this session (found via deeper search) shows per-message unit pricing; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:replicate",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://replicate.com/pricing",
+      "context_request_id": "f00705c6-cbd5-432f-84c9-9f3c1dec90bc",
+      "evidence_note": "Pass-2 scrape of official Replicate pricing page (catalog pricing URL) this session shows per-second hardware unit prices; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Public models billed per second by hardware: CPU $0.000100/sec ($0.36/hr), 1x A100 80GB $0.001400/sec ($5.04/hr), 1x H100 $0.001525/sec ($5.49/hr); pay only for processing time."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Replicate pricing page (catalog pricing URL) this session shows per-second hardware unit prices; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:cloud-sql",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.google.com/sql/pricing",
+      "context_request_id": "f844b795-c2a2-4c48-a672-c14c4ae84794",
+      "evidence_note": "Pass-2 scrape of official Cloud SQL pricing page this session (found via deeper search after a transient fetch error) shows per-hour vCPU/memory unit prices; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Enterprise Plus edition (C4A example): vCPUs $0.0537/hr on-demand ($0.025776/hr with 3-year CUD), memory $0.0091/GiB-hour; rates vary by edition and machine series."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Cloud SQL pricing page this session (found via deeper search after a transient fetch error) shows per-hour vCPU/memory unit prices; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:novita",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://novita.ai/pricing",
+      "context_request_id": "94a0c3c4-bfc8-4001-8a79-7ef8fdf2c824",
+      "evidence_note": "Pass-2 scrape of official Novita AI pricing page this session (found via deeper search) shows per-1M-token input/cache/output rates by model; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Per-1M-token model pricing, e.g. Kimi K3.1 Pro input $2/output $10, Kimi K2.6 $0.8/$3.4, Hy4 Flash $0.07/$0.281 per 1M tokens; rates vary by model."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Novita AI pricing page this session (found via deeper search) shows per-1M-token input/cache/output rates by model; drafted single Usage tier."
+    },
+    {
+      "record_id": "tech:twilio",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.twilio.com/en-us/pricing",
+      "context_request_id": "e3d086da-9890-4dc6-83e5-10b147ce24ec",
+      "evidence_note": "Pass-2 scrape of official Twilio pricing page this session (found via deeper search) shows starting per-message/per-minute unit prices; drafted single Usage tier.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go starting rates: messaging from $0.0083 per message sent/received, WhatsApp from $0.005/message, voice from $0.014/min to make a call (prices vary by use case)."
+        }
+      ],
+      "review_note": "Pass-2 scrape of official Twilio pricing page this session (found via deeper search) shows starting per-message/per-minute unit prices; drafted single Usage tier."
+    }
+  ]
+}

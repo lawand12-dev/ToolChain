@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary cloud billed by compute/storage/network usage and edge/security products; current prices belong on official Akamai pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Hourly/monthly per-instance compute pricing (page example: 1 GB VM $0.0075/hr); egress overage US$0.005 per GB; plan prices vary by instance size.'
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +95,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:akamai: license.spdx (source: https://www.akamai.com/).'
     source_url: https://www.akamai.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:akamai: pricing.tiers (source: https://www.akamai.com/cloud/pricing).'
+    source_url: https://www.akamai.com/cloud/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

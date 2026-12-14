@@ -29,6 +29,10 @@ pricing:
   summary: "Custom scoped pricing with one shared workspace balance: 1 credit per completed action (reads free up to 20/hr/account), failed actions refunded, no published per-action/monthly price; signing up is free."
   status: "verified"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Custom pricing
+      price_usd_month: null
+      summary: Custom plan scoped to workload, volume and terms; no fixed monthly or per-action price is published. May include a performance SLA, custom action maps, advanced usage insights, dedicated support and migration.
 platforms: ["cloud"]
 languages: []
 software_status:
@@ -124,6 +128,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:agentweb: license.spdx (source: https://agentweb.us/pricing).'
     source_url: https://agentweb.us/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: context draft applied to tech:agentweb: pricing.tiers (source: https://www.agentweb.us/pricing).'
+    source_url: https://www.agentweb.us/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

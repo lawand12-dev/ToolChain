@@ -29,6 +29,10 @@ pricing:
   summary: "Per-minute GPU instances: RTX A6000 $0.35/hr, L40 $0.79/hr, A100 80GB $1.09/hr, H100 SXM $3.20/hr. Sandboxes billed per second; no egress fees."
   status: "verified"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'GPU instances billed per minute by GPU/hour: RTX A6000 $0.35/hr, L40 $0.79/hr, A100 80GB $1.09/hr, H100 SXM $3.20/hr; sandboxes billed per second.'
 platforms: ["cloud", "linux", "macos", "windows"]
 languages: []
 software_status:

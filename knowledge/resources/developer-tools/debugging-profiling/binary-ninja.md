@@ -26,6 +26,16 @@ pricing:
   model: "paid"
   summary: "Commercial licences with a free personal edition; exact tier terms were not pinned here."
   status: "unknown"
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free $0 download tier (perpetual client license, no updates year included).
+    - name: Personal
+      price_usd_month: null
+      summary: Personal $199 plus taxes/fees ($49 with student discount); perpetual license with one year of updates.
+    - name: Commercial
+      price_usd_month: null
+      summary: Commercial $1799 plus taxes/fees ($449 with student discount); perpetual license with one year of updates.
 platforms: ["linux", "macos", "windows"]
 languages: ["Python"]
 software_status:
@@ -63,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:binary-ninja: license.spdx (source: https://docs.binary.ninja/about/license/commercial.html).'
     source_url: https://docs.binary.ninja/about/license/commercial.html
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:binary-ninja: pricing.tiers (source: https://portal.binary.ninja/licenses).'
+    source_url: https://portal.binary.ninja/licenses
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

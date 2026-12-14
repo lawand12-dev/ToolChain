@@ -29,6 +29,10 @@ pricing:
   summary: "Usage-based per-token billing on the DeepSeek API; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Per 1M tokens: input cache-hit $0.003 off-peak (flash)/$0.022 (v4-pro); input cache-miss $0.15-$0.66 off-peak; output $0.60-$1.98 off-peak.'
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:

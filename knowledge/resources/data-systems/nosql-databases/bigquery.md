@@ -26,6 +26,16 @@ pricing:
   summary: "Google BigQuery is a proprietary Google Cloud service billed by query and storage usage; pricing tiers were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Standard edition
+      price_usd_month: null
+      summary: 'Slot-based compute; billed hourly at $0.04 per slot-hour by default, with 1-year and 3-year commitment rates of $0.036 and $0.032 per slot-hour. No commitment; billed per second with a 1-minute minimum (Fluid scaling can provide per-second '
+    - name: Enterprise
+      price_usd_month: null
+      summary: BigQuery edition available for compute-capacity reservations and BigQuery ML; no fixed monthly price is shown.
+    - name: Enterprise Plus
+      price_usd_month: null
+      summary: BigQuery edition available for compute-capacity reservations and BigQuery ML; no fixed monthly price is shown.
 platforms: ["cloud"]
 languages: ["SQL", "Google Cloud APIs"]
 software_status:
@@ -68,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:bigquery: license.spdx (source: https://cloud.google.com/bigquery).'
     source_url: https://cloud.google.com/bigquery
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:bigquery: pricing.tiers (source: https://cloud.google.com/bigquery/pricing).'
+    source_url: https://cloud.google.com/bigquery/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

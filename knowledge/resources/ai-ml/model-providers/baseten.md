@@ -29,6 +29,10 @@ pricing:
   summary: "Usage-based billing for deployed model inference; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Pay as you go
+      price_usd_month: null
+      summary: Usage-based pricing; no contracts or capacity planning, with access across Baseten platform products.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:baseten: license.spdx (source: https://www.baseten.co).'
     source_url: https://www.baseten.co
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:baseten: pricing.tiers (source: https://www.baseten.co/pricing/).'
+    source_url: https://www.baseten.co/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

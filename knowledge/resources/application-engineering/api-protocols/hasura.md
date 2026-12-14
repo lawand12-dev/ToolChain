@@ -21,6 +21,10 @@ pricing:
   summary: "Open-source engine can be self-hosted; Hasura Cloud/DDN plans are commercial and were not verified in this revision."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: DDN Base
+      price_usd_month: null
+      summary: Starting at $5 per active model/month (usage-based, not a fixed monthly price); for a single team building a business-critical supergraph. Unlimited supergraph developers; API requests and concurrent API users have no limit; observability r
 platforms: ["linux", "macos", "windows", "cloud"]
 software_status:
   state: "active"
@@ -69,6 +73,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:hasura: pricing.tiers (source: https://hasura.io/docs/3.0/reference/pricing/).'
+    source_url: https://hasura.io/docs/3.0/reference/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable V2 patch was not verified in this revision; check official Hasura releases."
   - "Current Hasura Cloud/DDN pricing, limits, and V2-versus-DDN licensing for new deployments were not verified here."

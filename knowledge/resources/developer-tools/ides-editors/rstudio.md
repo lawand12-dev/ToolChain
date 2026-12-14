@@ -27,6 +27,16 @@ pricing:
   model: "freemium"
   summary: "Open-source core plus commercial Posit editions; exact licence terms were not pinned as one SPDX record here."
   status: "unknown"
+  tiers:
+    - name: Basic
+      price_usd_month: null
+      summary: Fixed monthly price and billing basis not shown; for individuals and small teams, supports up to 10 developers and 50 viewers with 3 package repositories, plus one production and one staging instance.
+    - name: Enhanced
+      price_usd_month: null
+      summary: Fixed monthly price and billing basis not shown; includes Basic features, supports up to 100 developers and 500 viewers with 10 package repositories, and includes two production and two staging instances.
+    - name: Advanced
+      price_usd_month: null
+      summary: Fixed monthly price and billing basis not shown; includes Enhanced features, unlimited product instances and package repositories, and supports as many developers and viewers as needed; Posit Team pricing is based on named users.
 platforms: ["linux", "macos", "windows"]
 languages: ["R", "C++", "Python"]
 software_status:
@@ -65,6 +75,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:rstudio: license.spdx (source: https://raw.githubusercontent.com/rstudio/rstudio/HEAD/COPYING).'
     source_url: https://raw.githubusercontent.com/rstudio/rstudio/HEAD/COPYING
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:rstudio: pricing.tiers (source: https://posit.co/pricing).'
+    source_url: https://posit.co/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

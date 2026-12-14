@@ -29,6 +29,10 @@ pricing:
   summary: "Pay-as-you-go per generation/token on one endpoint (same auth/billing for every model); serverless GPUs from $1.99/GPU-hour (RTX PRO 6000, by the second, as low as $0.63/hr reserved), bare-metal clusters custom."
   status: "verified"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Pay per generation/token by model: e.g., Gemini Nano Banana 3 $0.0336/image, HappyWan video $0.05/second at 480p, MiniMax M4 $0.80 per 1M input tokens.'
 platforms: ["cloud"]
 languages: []
 software_status:

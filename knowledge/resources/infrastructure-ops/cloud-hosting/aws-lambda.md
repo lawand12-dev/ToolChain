@@ -21,6 +21,10 @@ pricing:
   summary: "Pay-per-request plus per-duration pricing varies by Region, architecture and memory; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Usage-based: $0.0000166667 per GB-second compute and $0.20 per 1M requests; free tier includes 1M requests and 400,000 GB-seconds per month.'
 platforms: ["cloud"]
 languages: ["Python", "JavaScript", "Java", "Go", "Rust"]
 software_status:

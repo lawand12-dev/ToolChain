@@ -29,6 +29,10 @@ pricing:
   summary: "Usage-based per-token pricing for Sonar models; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Orchestrator API billed per token at each model's published rates, no per-request fees (e.g., decider models $0.01-$0.02 per 1M input tokens); flex 0.5x / priority 2x service tiers.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:perplexity: license.spdx (source: https://www.perplexity.ai/hub/pricing).'
     source_url: https://www.perplexity.ai/hub/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:perplexity: pricing.tiers (source: https://docs.perplexity.ai/docs/getting-started/pricing).'
+    source_url: https://docs.perplexity.ai/docs/getting-started/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

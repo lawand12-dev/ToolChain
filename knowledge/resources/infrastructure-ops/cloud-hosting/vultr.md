@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary cloud billed per instance plan, storage, and add-ons; current prices belong on official Vultr pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Compute VMs starting at $2.50/mo with predictable monthly pricing; GPU on-demand billed hourly starting at $0.471/GPU/hr; bare metal starting at $120/mo.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"

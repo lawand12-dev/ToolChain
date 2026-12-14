@@ -26,6 +26,10 @@ pricing:
   summary: "Databricks is a proprietary managed platform billed by usage; workspace and DBUs pricing were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'DBU list prices by workload: All-Purpose Compute $0.55/DBU, Lakeflow Jobs Serverless $0.35/DBU, SQL Compute $0.22/DBU, Lakebase $0.40/DBU (list, before discounts).'
 platforms: ["cloud"]
 languages: ["SQL", "Python", "Scala"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:databricks: license.spdx (source: https://www.databricks.com/product/data-lakehouse).'
     source_url: https://www.databricks.com/product/data-lakehouse
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:databricks: pricing.tiers (source: https://www.databricks.com/product/pricing/product-pricing/instance-types).'
+    source_url: https://www.databricks.com/product/pricing/product-pricing/instance-types
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

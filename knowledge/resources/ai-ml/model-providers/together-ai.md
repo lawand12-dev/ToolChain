@@ -29,6 +29,10 @@ pricing:
   summary: "Pay-as-you-go pricing across serverless inference, dedicated endpoints, and fine-tuning, per official pricing page."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Dedicated inference on-demand per GPU/hour: NVIDIA HGX H100 $5.49, H200 $5.99, B200 $9.29, B300 $11.49; reserved capacity via contact sales.'
 platforms: ["cloud"]
 languages: ["Python", "TypeScript", "HTTP/JSON"]
 software_status:

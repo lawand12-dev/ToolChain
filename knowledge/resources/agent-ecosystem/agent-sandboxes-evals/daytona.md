@@ -36,6 +36,10 @@ pricing:
   model: "usage_based"
   summary: "Build for free, pay as you scale: compute from $0.0504/vCPU/h and memory $0.0162/GiB/h on official pricing page, with first 5 GiB storage free per page note."
   status: verified
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Pay-as-you-go per second: compute $0.0504/vCPU/hr, memory $0.0162/GiB/hr, storage $0.000108/GiB/hr; preemptible GPUs e.g. B300 $5.17/h, H100 $2.47/h.'
 platforms:
 - cloud
 languages:

@@ -26,6 +26,22 @@ pricing:
   model: "paid"
   summary: "Commercial licence with a trial period; exact current pricing was not pinned here."
   status: "unknown"
+  tiers:
+    - name: 1-4 User Licenses
+      price_usd_month: null
+      summary: USD $50 per license; one-time license purchase.
+    - name: 5+ User Licenses
+      price_usd_month: null
+      summary: USD $40 per license (20% discount); one-time license purchase.
+    - name: 10+ User Licenses
+      price_usd_month: null
+      summary: USD $30 per license (40% discount); one-time license purchase.
+    - name: Site License
+      price_usd_month: null
+      summary: USD $400; one-time license purchase for use by members of an organisation at one site.
+    - name: Multi-Site License
+      price_usd_month: null
+      summary: USD $700; one-time license purchase for use at multiple sites.
 platforms: ["linux", "macos", "windows"]
 languages: ["Java"]
 software_status:

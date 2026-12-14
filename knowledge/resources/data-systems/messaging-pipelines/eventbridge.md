@@ -26,6 +26,10 @@ pricing:
   summary: "Amazon EventBridge is a proprietary AWS managed service billed by usage; pricing tiers and quotas were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Custom event buses example: ingress first 5,000 GB at $0.18/GB then $0.12/GB, egress $0.05/GB, event evaluation $0.15 per million events.'
 platforms: ["cloud"]
 languages: ["AWS SDKs"]
 software_status:
@@ -68,6 +72,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:eventbridge: license.spdx (source: https://aws.amazon.com/eventbridge/).'
     source_url: https://aws.amazon.com/eventbridge/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:eventbridge: pricing.tiers (source: https://aws.amazon.com/eventbridge/pricing/).'
+    source_url: https://aws.amazon.com/eventbridge/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

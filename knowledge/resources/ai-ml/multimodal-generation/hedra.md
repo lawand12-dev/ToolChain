@@ -29,6 +29,10 @@ pricing:
   summary: "Credit-based hosted pricing by generation and output length; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Model Factory
+      price_usd_month: null
+      summary: Custom pricing per engagement; build or improve a model with forward deployed researchers.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:

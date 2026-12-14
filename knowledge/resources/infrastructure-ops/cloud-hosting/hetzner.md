@@ -31,6 +31,16 @@ pricing:
   summary: "Proprietary cloud billed per resource and hour/month; current server and add-on prices belong on official Hetzner pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Cost-Optimized
+      price_usd_month: null
+      summary: Shared resources; extremely cost-effective, low CPU usage, medium-traffic applications. Starting from max/mo. €5.99 per month, excl. VAT.
+    - name: Regular Performance
+      price_usd_month: null
+      summary: Shared resources; inexpensive due to shared resources, low to medium CPU usage, medium-traffic applications. Starting from max/mo. €5.49 per month, excl. VAT.
+    - name: General Purpose
+      price_usd_month: null
+      summary: Dedicated resources and vCPUs; optimized for business applications, constantly high CPU usage, high-traffic applications. Starting from max/mo. €36.99 per month, excl. VAT.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -99,6 +109,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:hetzner: versions.latest_stable (source: https://github.com/hetznercloud/cli/releases/tag/v1.72.1).'
     source_url: https://github.com/hetznercloud/cli/releases/tag/v1.72.1
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:hetzner: pricing.tiers (source: https://www.hetzner.com/news/new-cloud-plans/).'
+    source_url: https://www.hetzner.com/news/new-cloud-plans/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

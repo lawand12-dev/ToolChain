@@ -29,6 +29,13 @@ pricing:
   summary: "Pricing page lists Starter and Custom tiers with no public prices; both start via Book Demo / Talk to an expert, so pricing is sales-gated and no tiers are pinned here."
   status: "verified"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Starter
+      price_usd_month: null
+      summary: For teams closing their first BYOC deals; no fixed monthly price or billing basis shown. Includes fleet management, customer-cloud deployments, two-click installation, and AWS, GCP, Azure, and on-prem support.
+    - name: Custom
+      price_usd_month: null
+      summary: For teams scaling across enterprise customers; contact sales (“Talk to an expert”), with no fixed monthly price or billing basis shown. Includes everything in Starter plus SSO/SAML, custom RBAC, a dedicated forward-deployed engineer, and cu
 platforms: ["linux", "macos", "windows", "cloud"]
 software_status:
   state: "active"

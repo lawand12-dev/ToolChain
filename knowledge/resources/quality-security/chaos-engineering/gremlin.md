@@ -29,6 +29,13 @@ pricing:
   summary: "Commercial platform priced per service with a 30-day trial; Private Edition self-hosted deployment is offered, exact terms are Gremlin's and not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Gremlin Platform
+      price_usd_month: null
+      summary: Custom quote; priced per service. Agents, targets, and test volume are sized with you as part of the platform license.
+    - name: Gremlin Foresight AI
+      price_usd_month: null
+      summary: Custom quote; priced per team, with unlimited team members and an AI token allowance included. Adds to a new or existing platform license.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Go"]
 software_status:

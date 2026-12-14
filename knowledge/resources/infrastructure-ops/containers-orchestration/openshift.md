@@ -29,6 +29,22 @@ pricing:
   summary: "Proprietary subscription platform (self-managed or managed cloud offerings) priced by subscription terms; current prices belong on official Red Hat docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Red Hat OpenShift Service on AWS
+      price_usd_month: null
+      summary: Cloud-hosted on AWS; billed by AWS and managed and supported by Red Hat and AWS. No fixed monthly price shown.
+    - name: Microsoft Azure Red Hat OpenShift
+      price_usd_month: null
+      summary: Cloud-hosted on Azure; billed by Azure and managed and supported by Red Hat and Microsoft. No fixed monthly price shown.
+    - name: Red Hat OpenShift Dedicated
+      price_usd_month: null
+      summary: Cloud-hosted on Google Cloud; Red Hat bills for OpenShift and Google Cloud bills for infrastructure used. Managed and supported by Red Hat; no fixed monthly price shown.
+    - name: Red Hat OpenShift on IBM Cloud
+      price_usd_month: null
+      summary: Cloud-hosted on IBM Cloud; billed by and managed by IBM, supported by Red Hat and IBM. No fixed monthly price shown.
+    - name: Red Hat OpenShift Platform Plus
+      price_usd_month: null
+      summary: Self-managed edition; pricing varies based on sizing and subscription choices. Includes OpenShift Container Platform plus Advanced Cluster Management, Advanced Cluster Security, OpenShift Data Foundation Essentials, and Quay.
 platforms: ["linux", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +107,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:openshift: license.spdx (source: https://www.openshift.com).'
     source_url: https://www.openshift.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:openshift: pricing.tiers (source: https://www.redhat.com/en/technologies/cloud-computing/openshift/pricing).'
+    source_url: https://www.redhat.com/en/technologies/cloud-computing/openshift/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

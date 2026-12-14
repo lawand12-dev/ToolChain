@@ -31,6 +31,13 @@ pricing:
   summary: "Core Kibana under Elastic's mixed source-available licences with paid Elastic subscriptions for advanced features; exact licence/plan boundary is not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Platinum
+      price_usd_month: null
+      summary: Subscription tier; no fixed monthly price shown. Provides the same support SLA as Enterprise, with a 99.95% Monthly Uptime SLA for Hosted and Serverless.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Subscription tier; no fixed monthly price shown. Provides the same support SLA as Platinum, with a 99.95% Monthly Uptime SLA for Hosted and Serverless.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -128,6 +135,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:kibana: pricing.tiers (source: https://www.elastic.co/subscriptions).'
+    source_url: https://www.elastic.co/subscriptions
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence/plan boundary per Kibana feature and artifact, latest stable release, and Elasticsearch version compatibility are not pinned here; check official Elastic licensing/docs."
 spec:

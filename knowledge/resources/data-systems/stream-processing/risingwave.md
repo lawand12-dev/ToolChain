@@ -28,6 +28,16 @@ pricing:
   summary: "RisingWave open-source engine is Apache-2.0; RisingWave Cloud hosted offerings are billed by the provider."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Basic
+      price_usd_month: null
+      summary: Pay-as-you-go at $0.227/RWU/hour; fully hosted (AWS, GCP, Azure), up to 64 cores, core features, standard support, and a 7-day free trial.
+    - name: Pro
+      price_usd_month: null
+      summary: Pay-as-you-go or annual contract; fully hosted, BYOC, or BYOK8s; no core limits; premium features; premium 24x7 support available for purchase.
+    - name: Self-managed
+      price_usd_month: null
+      summary: Annual contract; on-prem/K8s deployment with no core limits, premium features, and premium support & SLA plus quarterly success review.
 platforms: ["linux", "macos", "cloud"]
 languages: ["SQL", "Rust"]
 software_status:
@@ -85,6 +95,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:risingwave: pricing.tiers (source: https://risingwave.com/pricing/).'
+    source_url: https://risingwave.com/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "RisingWave Cloud pricing, region availability, and connector support matrix were not verified in this record."

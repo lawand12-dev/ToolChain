@@ -26,6 +26,10 @@ pricing:
   summary: "Amazon Redshift is a proprietary AWS managed service billed by usage; pricing tiers and quotas were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Provisioned starts at $0.543 per hour; Serverless begins at $1.50 per hour (per-second compute billing, no idle charges); Reserved and Serverless Reservations discounts available.
 platforms: ["cloud"]
 languages: ["SQL", "AWS SDKs"]
 software_status:
@@ -68,6 +72,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:redshift: license.spdx (source: https://aws.amazon.com/redshift/).'
     source_url: https://aws.amazon.com/redshift/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:redshift: pricing.tiers (source: https://aws.amazon.com/redshift/pricing/).'
+    source_url: https://aws.amazon.com/redshift/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

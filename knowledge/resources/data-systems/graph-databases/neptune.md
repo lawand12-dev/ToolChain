@@ -26,6 +26,16 @@ pricing:
   summary: "Amazon Neptune is a proprietary AWS managed service billed by usage; pricing tiers and limits were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: on-demand
+      price_usd_month: null
+      summary: Pay by the hour for database instances, with no long-term commitments or upfront fees; usage-based charges also apply for storage and I/O.
+    - name: serverless
+      price_usd_month: null
+      summary: Neptune Database capacity is billed per second in Neptune Capacity Units (NCUs); pay for active database capacity and storage consumed.
+    - name: Database Savings Plans
+      price_usd_month: null
+      summary: Commit to a specific amount of usage measured in $/hour over a 1-year term in exchange for savings.
 platforms: ["cloud"]
 languages: ["Gremlin", "Cypher", "SPARQL"]
 software_status:
@@ -68,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:neptune: license.spdx (source: https://aws.amazon.com/neptune/).'
     source_url: https://aws.amazon.com/neptune/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:neptune: pricing.tiers (source: https://aws.amazon.com/neptune/pricing/).'
+    source_url: https://aws.amazon.com/neptune/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -41,6 +41,10 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Usage-based: $2.50 per logical GiB written (add/update/upsert); reads billed per query unit/TiB scanned ($0.0075); $5 credits for new users.'
 platforms:
 - linux
 - macos

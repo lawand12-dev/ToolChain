@@ -29,6 +29,10 @@ pricing:
   summary: "Usage-based per-token and per-request API billing; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Per-1M-token model pricing, e.g. Kimi K3.1 Pro input $2/output $10, Kimi K2.6 $0.8/$3.4, Hy4 Flash $0.07/$0.281 per 1M tokens; rates vary by model.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:novita: license.spdx (source: https://novita.ai).'
     source_url: https://novita.ai
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:novita: pricing.tiers (source: https://novita.ai/pricing).'
+    source_url: https://novita.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

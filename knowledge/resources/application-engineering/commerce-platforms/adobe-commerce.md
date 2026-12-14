@@ -20,6 +20,16 @@ pricing:
   summary: "Adobe Commerce is a paid enterprise product with licence and hosting costs by agreement; confirm current Adobe pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Adobe Commerce as a Cloud Service (SaaS)
+      price_usd_month: null
+      summary: Custom pricing; multi-tenant cloud service with automatic feature and security updates.
+    - name: Adobe Commerce on Cloud (PaaS)
+      price_usd_month: null
+      summary: Custom pricing; single-tenant, dedicated cloud infrastructure.
+    - name: Adobe Commerce Optimizer
+      price_usd_month: null
+      summary: Custom pricing; multi-tenant cloud service for shop front, catalogue and merchandising, paired with an existing ecommerce transaction engine.
 platforms: ["linux", "cloud"]
 languages: ["PHP", "JavaScript"]
 software_status:

@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary AWS service billed per customer-managed key and KMS request; current prices belong on official AWS KMS pricing/docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Each KMS key $1/month (prorated hourly); automatic/on-demand key rotation adds $1/month capped at the second rotation; requests billed per API call beyond free tier.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"

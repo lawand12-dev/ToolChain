@@ -37,6 +37,13 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  tiers:
+    - name: Standard pricing
+      price_usd_month: null
+      summary: Pay-as-you-go pricing or subscription plans; per-product pricing, with no setup or hidden fees.
+    - name: Custom pricing
+      price_usd_month: null
+      summary: Custom package for businesses with large volume or unique business models; contact sales for pricing, with IC+ pricing and volume and multi-product discounts.
 platforms:
 - cloud
 languages: []

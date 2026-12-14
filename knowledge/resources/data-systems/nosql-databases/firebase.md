@@ -25,6 +25,13 @@ pricing:
   summary: "Firebase is a proprietary Google hosted platform; plan limits were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: No-cost (Spark plan)
+      price_usd_month: null
+      summary: No-cost plan with generous no-cost usage limits; no payment method needed. Service-specific quotas apply, including Firestore and Realtime Database limits shown on the page.
+    - name: Pay as you go (Blaze plan)
+      price_usd_month: null
+      summary: Usage-based billing; no-cost usage from the Spark plan is included, and eligible users may get $300 in free credit. Charges vary by service and usage.
 platforms: ["cloud", "browser", "ios", "android"]
 languages: ["JavaScript", "TypeScript"]
 software_status:
@@ -66,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:firebase: license.spdx (source: https://firebase.google.com).'
     source_url: https://firebase.google.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:firebase: pricing.tiers (source: https://firebase.google.com/docs/projects/billing/firebase-pricing-plans).'
+    source_url: https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

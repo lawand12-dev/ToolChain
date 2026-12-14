@@ -29,6 +29,10 @@ pricing:
   summary: "Usage-based per-token and per-request API billing; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Per-1M-token model pricing, e.g. GLM-5.3-Flash on SiliconFlow: $0.15 input / $0.03 cached input / $0.50 output per 1M tokens (as of Sep 4, 2026); rates vary by model.'
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:siliconflow: license.spdx (source: https://www.siliconflow.com).'
     source_url: https://www.siliconflow.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:siliconflow: pricing.tiers (source: https://www.siliconflow.com/blog/glm-5-3-flash-architecture-pricing).'
+    source_url: https://www.siliconflow.com/blog/glm-5-3-flash-architecture-pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

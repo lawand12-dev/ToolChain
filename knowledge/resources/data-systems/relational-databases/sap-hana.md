@@ -26,6 +26,13 @@ pricing:
   summary: "SAP HANA is proprietary commercial software; license and subscription terms were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: SAP HANA Cloud
+      price_usd_month: null
+      summary: Flexible usage-based billing in blocks of 1 Capacity Unit per month; contract duration 3 to 36 months; auto-renewal. Licensed via SAP Business Data Cloud core capacity.
+    - name: Pay-As-You-Go for SAP BTP for Cloud test, demo, and development
+      price_usd_month: null
+      summary: Consumption-based; in blocks of 1 Flat Fee; minimum contract 3 months; auto-renewal. Pay for usage beyond Fair Use Limit thresholds; Free Tier is available.
 platforms: ["linux", "cloud"]
 languages: ["SQL", "SQLScript"]
 software_status:
@@ -70,6 +77,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:sap-hana: pricing.tiers (source: https://www.sap.com/products/data-cloud/hana/pricing.html).'
+    source_url: https://www.sap.com/products/data-cloud/hana/pricing.html
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact SAP HANA license metrics, edition boundaries, and supported release versions were not verified in this record."

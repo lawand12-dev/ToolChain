@@ -20,6 +20,13 @@ pricing:
   summary: "Ext JS requires a commercial Sencha licence; current pricing and edition terms were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Pro
+      price_usd_month: null
+      summary: ¥282,000 per user for a 1-year subscription (tax excluded); includes Ext JS, ReExt, Cmd, Stencils, 1-year maintenance support, plugins, Architect, and Themer.
+    - name: Enterprise
+      price_usd_month: null
+      summary: ¥353,000 per user for a 1-year subscription (tax excluded); includes the Pro features plus Rapid Ext JS, Inspector, D3 Adapter, Pivot Grid, Calendar, Exporter, and Sencha Test.
 platforms: ["browser"]
 languages: ["JavaScript"]
 software_status:
@@ -60,6 +67,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:extjs: license.spdx (source: https://www.sencha.com/products/extjs/).'
     source_url: https://www.sencha.com/products/extjs/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:extjs: pricing.tiers (source: https://jp.sencha.com/product-packages-and-pricing/).'
+    source_url: https://jp.sencha.com/product-packages-and-pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

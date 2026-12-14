@@ -29,6 +29,19 @@ pricing:
   summary: "Proprietary cloud billed by consumed infrastructure and services; current prices belong on official IBM Cloud pricing/docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Pay-As-You-Go
+      price_usd_month: null
+      summary: Pay monthly for billable services and usage; access the full IBM Cloud catalog, including Free and Lite plans, with no long-term commitments.
+    - name: Enterprise Savings Plan
+      price_usd_month: null
+      summary: Commit to spend a certain amount on IBM Cloud; billed monthly based on usage, with discounts across the platform that continue after reaching the committed amount.
+    - name: Lite plans
+      price_usd_month: null
+      summary: No-cost service plans, available at no cost ever.
+    - name: Free plans
+      price_usd_month: null
+      summary: Services offer monthly free allowances; free service plans are available alongside billable services.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +104,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:ibm-cloud: license.spdx (source: https://www.ibm.com/cloud).'
     source_url: https://www.ibm.com/cloud
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:ibm-cloud: pricing.tiers (source: https://www.ibm.com/products/cloud/pricing).'
+    source_url: https://www.ibm.com/products/cloud/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

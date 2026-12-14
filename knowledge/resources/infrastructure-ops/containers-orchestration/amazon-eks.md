@@ -21,6 +21,13 @@ pricing:
   summary: "Managed control-plane hourly charge plus worker-node and supporting AWS costs; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Standard Kubernetes version support
+      price_usd_month: null
+      summary: $0.10 per cluster per hour.
+    - name: Extended Kubernetes version support
+      price_usd_month: null
+      summary: $0.60 per cluster per hour ($0.10 standard support plus $0.50); applies after standard support ends.
 platforms: ["cloud"]
 languages: []
 software_status:

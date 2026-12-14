@@ -39,6 +39,13 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  tiers:
+    - name: Fixed
+      price_usd_month: null
+      summary: Model Vault pricing plan; pricing is based on the GPUs your model runs on and the number of replicas. No fixed monthly price shown.
+    - name: Flex
+      price_usd_month: null
+      summary: Model Vault pricing plan; pricing is based on the GPUs your model runs on and the number of replicas. No fixed monthly price shown.
 platforms:
 - linux
 - cloud

@@ -21,6 +21,13 @@ pricing:
   summary: "Pay-per-use storage, request and egress pricing varies by class and region; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Trial Tier
+      price_usd_month: null
+      summary: 30-day introductory trial; the Object Management Fee is waived for objects in scope, but other feature charges continue to apply; defaults to Standard Tier after 30 days.
+    - name: Standard Tier
+      price_usd_month: null
+      summary: 'Usage-based: $2.5 per million objects per month; applies to objects in the specified Organization, Folder, or Project. Charges are amortized daily and apply to objects existing more than 24 hours; removing a bucket within 30 days incurs an '
 platforms: ["cloud"]
 languages: []
 software_status:

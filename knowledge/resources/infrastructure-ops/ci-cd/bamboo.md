@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary commercial server licence (per-user/agent, Server/Data Center models) sold by Atlassian; current prices belong on official Atlassian pages."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Data Center
+      price_usd_month: null
+      summary: Annual term license + maintenance; unlimited jobs. Pricing is based on agents rather than users.
+    - name: Small teams
+      price_usd_month: null
+      summary: Up to 10 jobs; unlimited local agents and no remote agents. Pricing is based on agents rather than users.
+    - name: Growing teams
+      price_usd_month: null
+      summary: Unlimited jobs and unlimited local agents. Pricing is based on agents rather than users.
 platforms: ["linux", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -97,6 +107,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:bamboo: license.spdx (source: https://www.atlassian.com/software/bamboo).'
     source_url: https://www.atlassian.com/software/bamboo
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:bamboo: pricing.tiers (source: https://www.atlassian.com/software/bamboo/pricing).'
+    source_url: https://www.atlassian.com/software/bamboo/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -29,6 +29,10 @@ pricing:
   summary: "Prepaid credits (purchases start at $10) billed at each provider's listed per-token/per-unit price with no RouterPlus markup; signup grants no free credit, and the first $100 of purchases is matched."
   status: "verified"
   evidence_ids: ["ev-003"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Pass-through billing: you pay the provider''s published per-token price (USD per million tokens) per model; RouterPlus adds no per-token markup and no fee line.'
 platforms: ["cloud"]
 languages: ["Python"]
 software_status:

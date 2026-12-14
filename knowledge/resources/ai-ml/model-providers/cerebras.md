@@ -29,6 +29,13 @@ pricing:
   summary: "Usage-based per-token pricing for hosted inference; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Developer*
+      price_usd_month: null
+      summary: Self-serve pay-as-you-go (usage-based), with a one-time $5 promotional credit to start; for development, evaluation, and experimentation, not production. Listed model rates are per million tokens.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Contact for a quote; production workloads, with production-ready capacity, higher rate limits, enhanced latency options, and a dedicated account team.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:
@@ -69,6 +76,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:cerebras: license.spdx (source: https://www.cerebras.ai).'
     source_url: https://www.cerebras.ai
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:cerebras: pricing.tiers (source: https://www.cerebras.ai/pricing).'
+    source_url: https://www.cerebras.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

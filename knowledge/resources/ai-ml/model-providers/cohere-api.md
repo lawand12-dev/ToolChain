@@ -42,6 +42,13 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  tiers:
+    - name: Fixed
+      price_usd_month: null
+      summary: Model Vault pricing is based on the GPUs your model runs on and the number of replicas; monthly or annual commit pricing is available.
+    - name: Flex
+      price_usd_month: null
+      summary: Model Vault pricing is based on the GPUs your model runs on and the number of replicas; monthly or annual commit pricing is available.
 platforms:
 - cloud
 languages:

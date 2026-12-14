@@ -35,6 +35,19 @@ pricing:
   model: "paid"
   summary: "Hosted MCP requires a Salesforce org; most Salesforce subscriptions are paid annually in advance, Starter may be monthly or annual after a free trial, per official pricing page."
   status: verified
+  tiers:
+    - name: Max and Agentforce 1 Editions
+      price_usd_month: null
+      summary: 'Included agent actions: 12,500 per user per month; allowance pooled across licensed users and resets monthly.'
+    - name: Core and Advanced
+      price_usd_month: null
+      summary: 'Included agent actions: 5,000 per user per month; allowance pooled across licensed users and resets monthly.'
+    - name: Enterprise and Unlimited
+      price_usd_month: null
+      summary: 'Included agent actions: 500 per user per month; allowance pooled across licensed users and resets monthly.'
+    - name: Starter and Pro Suite
+      price_usd_month: null
+      summary: 'Included agent actions: 200 per user per month; allowance pooled across licensed users and resets monthly.'
 platforms:
 - cloud
 languages: []

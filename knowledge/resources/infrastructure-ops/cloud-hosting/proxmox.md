@@ -29,6 +29,19 @@ pricing:
   summary: "AGPL-3.0 open-source platform free to run; optional paid subscriptions buy enterprise repository access and support, priced by Proxmox."
   status: "verified"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: PREMIUM
+      price_usd_month: null
+      summary: €1,100/year per socket; unlimited support tickets, 2-hour response time, and 24/7 support (available from October 19, 2026).
+    - name: STANDARD
+      price_usd_month: null
+      summary: €550/year per socket; 10 support tickets per year, 4-hour response time, and 24/7 support (available by the end of 2026).
+    - name: BASIC
+      price_usd_month: null
+      summary: €370/year per socket; 3 support tickets per year and 1-business-day response time.
+    - name: COMMUNITY
+      price_usd_month: null
+      summary: €120/year per CPU socket; access to the stable Enterprise Repository, without enterprise technical support entitlement.
 platforms: ["linux", "browser"]
 software_status:
   state: "active"
@@ -93,6 +106,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "9.3"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:proxmox: pricing.tiers (source: https://www.proxmox.com/en/products/proxmox-virtual-environment/pricing).'
+    source_url: https://www.proxmox.com/en/products/proxmox-virtual-environment/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable Proxmox VE release number and subscription prices are not pinned here; check proxmox.com before pinning."
 spec:

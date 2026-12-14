@@ -18,7 +18,7 @@ links:
   pricing: "https://www.mathworks.com/pricing-licensing.html"
   security_advisories: null
 license: {spdx: "Proprietary", status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "paid", summary: "Proprietary MathWorks licence; seat and term pricing varies by use and was not recorded beyond the official pricing page.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {model: "paid", summary: "Proprietary MathWorks licence; seat and term pricing varies by use and was not recorded beyond the official pricing page.", status: "unknown", evidence_ids: ["ev-001"], "tiers": [{name: "Standard", price_usd_month: null, summary: "For use at a commercial, government, or other organization; annual or perpetual license options."}, {name: "Startups", price_usd_month: null, summary: "For use at approved early-stage companies; includes MATLAB, Simulink, and 90+ add-on products. Annual license option."}, {name: "Academic", price_usd_month: null, summary: "For teaching and academic research at a degree-granting institute; annual license option."}, {name: "Student", price_usd_month: null, summary: "For use in conjunction with courses at a degree-granting institution; annual license option."}, {name: "Home", price_usd_month: null, summary: "For personal use only; annual or perpetual license options."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["MATLAB"]
 software_status:

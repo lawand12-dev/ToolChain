@@ -29,6 +29,13 @@ pricing:
   summary: "Proprietary Azure service billed per vault/key/secret operation and tier; current prices belong on official Azure pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Standard
+      price_usd_month: null
+      summary: Usage-based pricing; operations and key-rotation rates are charged per transaction or scheduled rotation. Standard HSM-protected keys are unavailable (N/A).
+    - name: Premium
+      price_usd_month: null
+      summary: Usage-based pricing; operations and key rotation are charged per transaction or scheduled rotation. HSM-protected keys cost $1 per RSA 2,048-bit key per month or tiered per-key monthly rates for advanced key types; managed HSM pools are $3.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +98,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:azure-keyvault: license.spdx (source: https://azure.microsoft.com/en-us/products/key-vault).'
     source_url: https://azure.microsoft.com/en-us/products/key-vault
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:azure-keyvault: pricing.tiers (source: https://azure.microsoft.com/en-us/pricing/details/key-vault/).'
+    source_url: https://azure.microsoft.com/en-us/pricing/details/key-vault/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

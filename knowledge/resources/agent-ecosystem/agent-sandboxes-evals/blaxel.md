@@ -35,6 +35,25 @@ pricing:
   model: "usage_based"
   summary: "Pay-as-you-go pricing for active compute ($0 on standby); page states up to $200 in free credits and tier minimum top-ups including Tier 1 $20/month and Tier 2 $50/month."
   status: verified
+  tiers:
+    - name: Pay as-you-go
+      price_usd_month: null
+      summary: Usage-based pricing; $0.00+ usage. Up to $200 in free credits, access to all Blaxel products, tier-based limits up to 100,000+ sandboxes, full observability, and community support on Discord.
+    - name: Custom
+      price_usd_month: null
+      summary: Custom/contact-sales pricing for dedicated and custom deployments; includes all Pay-as-you-go features, up to 256 GB RAM per sandbox or job, private network connectivity, bring your own compute, custom SLAs, and custom hardware options.
+    - name: Tier 0
+      price_usd_month: null
+      summary: Free minimum top-up required; sandbox limit of 10.
+    - name: Tier 1
+      price_usd_month: null
+      summary: $20/month minimum top-up required; sandbox limit of 50.
+    - name: Tier 2
+      price_usd_month: null
+      summary: $50/month minimum top-up required; sandbox limit of 200.
+    - name: Tier 9
+      price_usd_month: null
+      summary: Contact us for minimum top-up; sandbox limit of 100,000+.
 platforms:
 - cloud
 languages:

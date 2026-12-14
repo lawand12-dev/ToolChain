@@ -27,6 +27,16 @@ pricing:
   summary: "YugabyteDB core is Apache-2.0 open source; YugabyteDB Aeon and enterprise offerings are commercial (exact terms unverified)."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Standard
+      price_usd_month: null
+      summary: Starting at $125 per vCPU per month; storage and data transfer costs are additional. For startups and scale-ups needing scalability, availability, and zone-level resilience.
+    - name: Professional
+      price_usd_month: null
+      summary: Starting at $167 per vCPU per month; storage and data transfer costs are additional. For global businesses needing multi-region capabilities, region-level resilience, scalability, and/or data residency compliance.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact for pricing. For enterprises needing advanced multi-region capabilities, higher performance and availability, or enterprise security features.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["SQL", "C++"]
 software_status:
@@ -90,6 +100,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:yugabytedb: pricing.tiers (source: https://www.yugabyte.com/pricing/).'
+    source_url: https://www.yugabyte.com/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "YugabyteDB Aeon pricing and enterprise feature terms were not verified in this record."

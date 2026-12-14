@@ -45,6 +45,10 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Per 1M tokens by model: GPT-6 Luna input $0.10/output $0.50; GPT-6.2 Sol input $2.00/output $10.00; GPT-6.3 Astra input $8.00/output $40.00.'
 platforms:
   - cloud
   - edge
@@ -241,6 +245,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: context draft applied to tech:openai-api: pricing.tiers (source: https://openai.com/api/pricing).'
+    source_url: https://openai.com/api/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - Specific model token prices, context limits, and deprecation schedules change frequently and must be checked per model snapshot.
 spec:

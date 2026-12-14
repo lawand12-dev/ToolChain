@@ -28,6 +28,16 @@ pricing:
   summary: "RavenDB is offered under commercial license-key editions with a community tier; edition terms were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: On-Demand Payment
+      price_usd_month: null
+      summary: Pay per minute of instance runtime, with minute granularity and a one-hour minimum; no commitment.
+    - name: Yearly with NO upfront payment
+      price_usd_month: null
+      summary: One-year commitment, paid monthly; 5% discount off the running cost. Production products only.
+    - name: Yearly WITH an Upfront payment
+      price_usd_month: null
+      summary: One-year commitment, paid in advance; 10% discount off the running cost. Production products only.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["C#", "JavaScript"]
 software_status:
@@ -84,6 +94,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:ravendb: pricing.tiers (source: https://docs.ravendb.net/cloud/cloud-pricing-payment-billing).'
+    source_url: https://docs.ravendb.net/cloud/cloud-pricing-payment-billing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "RavenDB license-key edition boundaries, per-component license terms, and pricing were not verified in this record."

@@ -20,6 +20,10 @@ pricing:
   summary: "Usage-based cloud communications pricing; confirm channel and country rates for your traffic before launch."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Pay-as-you-go per segment: SMS $0.0035 per US outbound long-code segment + carrier fees; WhatsApp US marketing $0.005/message + Meta fees; no monthly plan required for SMS.'
 platforms: ["cloud"]
 languages: []
 software_status:
@@ -67,6 +71,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:bird: pricing.tiers (source: https://bird.com/en-us/products/sms/pricing/vc).'
+    source_url: https://bird.com/en-us/products/sms/pricing/vc
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact Bird channel pricing and allowances were not pinned in this revision."
   - "Exact current API endpoints under the Bird brand were not pinned here."

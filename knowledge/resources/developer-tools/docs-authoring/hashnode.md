@@ -27,6 +27,16 @@ pricing:
   summary: "Proprietary hosted service with free and paid tiers; current plan limits are not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 forever; hosted blog, unlimited posts, Markdown editor, comments, series, analytics.
+    - name: Pro
+      price_usd_month: 5
+      summary: $5/month per seat (yearly billing list price); everything in Free plus Pro features.
+    - name: Growth
+      price_usd_month: 34
+      summary: $34/month with Pro included (yearly billing list price); Growth features on official pricing page.
 platforms: ["browser", "cloud"]
 software_status:
   state: "active"
@@ -63,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:hashnode: license.spdx (source: https://hashnode.com).'
     source_url: https://hashnode.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:hashnode: pricing.tiers (source: https://hashnode.com/pricing).'
+    source_url: https://hashnode.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

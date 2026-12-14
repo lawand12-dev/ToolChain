@@ -28,6 +28,13 @@ pricing:
   summary: "Source-available engine can be self-hosted; enterprise features and CockroachDB cloud offerings are commercially licensed (exact terms unverified)."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Standard
+      price_usd_month: null
+      summary: Usage-based pricing, billed per vCPU-hour ($0.092 per vCPU-hour shown; about $203/month based on 2 vCPUs and 100 GB). Shared infrastructure, usage-based storage, 99.99% availability SLA, AWS and GCP, and 1-hour P1 support response.
+    - name: Mission Critical
+      price_usd_month: null
+      summary: Usage-based pricing, billed per vCPU-hour ($0.162 per vCPU-hour shown; about $1,528/month based on 12 vCPUs and 100 GB). Dedicated infrastructure, 99.999% availability SLA with multi-region, AWS/GCP/Azure, provisioned storage or usage-based
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["SQL", "Go"]
 software_status:
@@ -71,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:cockroachdb: license.spdx (source: https://raw.githubusercontent.com/cockroachdb/cockroach/HEAD/LICENSE).'
     source_url: https://raw.githubusercontent.com/cockroachdb/cockroach/HEAD/LICENSE
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:cockroachdb: pricing.tiers (source: https://www.cockroachlabs.com/pricing/).'
+    source_url: https://www.cockroachlabs.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

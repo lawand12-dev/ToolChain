@@ -26,6 +26,13 @@ pricing:
   summary: "Amazon Aurora is a proprietary AWS managed service billed by usage; pricing tiers and limits were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free plan
+      price_usd_month: null
+      summary: No cost; usage-based access to Aurora PostgreSQL serverless instances, up to 4 ACUs and 1 GiB of storage per cluster.
+    - name: Paid plan
+      price_usd_month: null
+      summary: Usage-based; capacity can increase up to 384 ACUs and storage automatically scales up to 256 TiB.
 platforms: ["cloud"]
 languages: ["SQL"]
 software_status:
@@ -68,6 +75,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:aurora: license.spdx (source: https://aws.amazon.com/aurora/).'
     source_url: https://aws.amazon.com/aurora/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:aurora: pricing.tiers (source: https://aws.amazon.com/rds/aurora/pricing/).'
+    source_url: https://aws.amazon.com/rds/aurora/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

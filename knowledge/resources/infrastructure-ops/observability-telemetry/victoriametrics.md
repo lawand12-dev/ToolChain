@@ -31,6 +31,19 @@ pricing:
   summary: "Open single-server lineage plus commercial/enterprise cluster tiers and managed offerings; exact license boundary and prices are not pinned here — check official VictoriaMetrics docs/pricing."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Launchpad
+      price_usd_month: null
+      summary: Custom quote; billing basis not stated. Best for small teams; single environment (dev → prod), with best-effort SLA.
+    - name: Silver
+      price_usd_month: null
+      summary: Custom quote; billing basis not stated. For growing businesses and platform teams; multiple clusters or regions; 8×5 support with an 8-hour response time for system-impaired issues.
+    - name: Gold
+      price_usd_month: null
+      summary: Custom quote; billing basis not stated. For platform teams operating production workloads at scale; global or regulated environment; 24×5 support with a 4-hour response time for system-impaired issues.
+    - name: Platinum
+      price_usd_month: null
+      summary: Custom quote; billing basis not stated. For organizations standardizing observability across business units; global or regulated environment; 24×7 support for P1/P2 issues and 24×5 for P3, with a 2-hour response time for system-impaired iss
 platforms: ["linux", "macos", "windows"]
 languages: ["Go"]
 software_status:
@@ -105,6 +118,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:victoriametrics: pricing.tiers (source: https://victoriametrics.com/plans-features/).'
+    source_url: https://victoriametrics.com/plans-features/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact per-component licensing (single-server vs cluster/enterprise) and current commercial pricing are not pinned here; check official LICENSE/pricing before redistribution or budgeting."
 spec:

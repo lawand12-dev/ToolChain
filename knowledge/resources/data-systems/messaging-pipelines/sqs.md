@@ -26,6 +26,10 @@ pricing:
   summary: "Amazon SQS is a proprietary AWS managed service billed by usage; pricing tiers and quotas were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Amazon SQS Free Tier
+      price_usd_month: null
+      summary: Usage-based; 1 million Amazon SQS requests free each month across regions (except GovCloud); unused free usage does not roll over.
 platforms: ["cloud"]
 languages: ["AWS SDKs"]
 software_status:
@@ -68,6 +72,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:sqs: license.spdx (source: https://aws.amazon.com/sqs/).'
     source_url: https://aws.amazon.com/sqs/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:sqs: pricing.tiers (source: https://aws.amazon.com/sqs/pricing/).'
+    source_url: https://aws.amazon.com/sqs/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

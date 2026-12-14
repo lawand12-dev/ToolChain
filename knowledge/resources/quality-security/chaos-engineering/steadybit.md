@@ -18,7 +18,7 @@ links:
   pricing: "https://www.steadybit.com/pricing"
   security_advisories: null
 license: {"spdx": "Proprietary", "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "freemium", "summary": "Commercial platform with trial access; exact plan terms are Steadybit's and not pinned here.", "status": "unknown", "evidence_ids": ["ev-001", "ev-002"]}
+pricing: {"model": "freemium", "summary": "Commercial platform with trial access; exact plan terms are Steadybit's and not pinned here.", "status": "unknown", "evidence_ids": ["ev-001", "ev-002"], "tiers": [{name: "Professional", price_usd_month: null, summary: "Contact Us for pricing; no fixed monthly price shown. For teams starting with chaos engineering; includes unlimited agents and targets, users and teams, and experiment executions."}, {name: "Enterprise", price_usd_month: null, summary: "Get a quote; no fixed monthly price shown. For organizations scaling chaos engineering; includes everything in Professional plus reporting, custom webhooks, on-prem installation, SAML, audit log, tailored onboarding, and enterprise support."}]}
 platforms: ["cloud", "linux", "macos", "windows"]
 software_status:
   state: "active"
@@ -66,6 +66,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:steadybit: versions.latest_stable (source: https://changelog.steadybit.com/).'
     source_url: https://changelog.steadybit.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:steadybit: pricing.tiers (source: https://steadybit.com/pricing/).'
+    source_url: https://steadybit.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

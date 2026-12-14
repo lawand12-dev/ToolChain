@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary AWS service billed per secret stored and per API request, plus KMS usage; current prices belong on official AWS Secrets Manager pricing docs."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Pay per secret stored and API calls: $0.40 per secret/month and $0.05 per 10,000 API calls; no upfront costs or long-term contracts.'
 platforms: ["cloud", "linux", "macos", "windows"]
 software_status:
   state: "active"

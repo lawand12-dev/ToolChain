@@ -29,6 +29,10 @@ pricing:
   model: "freemium"
   summary: "Free tier to learn and experiment; paid workspace/VM credit pricing shown on official CodeSandbox pricing page (VM units priced per hour in highlights)."
   status: verified
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Workspaces priced at $170 per month per workspace; compute priced at $0.15 per hour, with per-resource credit rates shown on the official pricing page.
 platforms: [cloud, browser]
 languages: [JavaScript, TypeScript]
 software_status:

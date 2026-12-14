@@ -20,6 +20,10 @@ pricing:
   summary: "Bandwidth APIs are usage based; current per-product rates, number costs, and plan limits were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Volume-based unit pricing: U.S. 10DLC SMS outbound $0.004/message, short code $0.008/message; U.S. local voice outbound $0.0100/minute, inbound $0.0055/minute.'
 platforms: ["cloud"]
 software_status:
   state: "active"
@@ -58,6 +62,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:bandwidth: license.spdx (source: https://www.bandwidth.com).'
     source_url: https://www.bandwidth.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:bandwidth: pricing.tiers (source: https://www.bandwidth.com/pricing/).'
+    source_url: https://www.bandwidth.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

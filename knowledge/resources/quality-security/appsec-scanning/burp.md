@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary commercial product (Professional/Enterprise) with a limited free Community edition; exact licence terms are PortSwigger's."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Burp Suite Professional quotation shows $499 per user per year (one user at a time); annual per-user licensing on official PortSwigger pages.
 platforms: ["linux", "macos", "windows"]
 languages: ["Java"]
 software_status:
@@ -98,6 +102,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:burp: license.spdx (source: https://portswigger.net/burp).'
     source_url: https://portswigger.net/burp
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:burp: pricing.tiers (source: https://portswigger.net/pricing).'
+    source_url: https://portswigger.net/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

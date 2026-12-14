@@ -29,6 +29,13 @@ pricing:
   summary: "Usage-based billing for managed Ray compute on Anyscale; exact rates were not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Pay as you go
+      price_usd_month: null
+      summary: Pay as you go for compute used on demand; no monthly fixed fees.
+    - name: Committed contracts
+      price_usd_month: null
+      summary: Committed usage with volume discounts and other benefits that scale with usage; contact sales.
 platforms: ["cloud"]
 languages: ["Python"]
 software_status:
@@ -69,6 +76,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:anyscale: license.spdx (source: https://www.anyscale.com).'
     source_url: https://www.anyscale.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:anyscale: pricing.tiers (source: https://www.anyscale.com/pricing).'
+    source_url: https://www.anyscale.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -20,6 +20,10 @@ pricing:
   summary: "CRYENGINE source is available under the CRYENGINE license agreement from Crytek; exact current commercial/revenue terms were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Use CRYENGINE for free; 5% royalty applies when you ship your project, with your first $5K annual revenue per project royalty-free.
 platforms: ["windows", "linux", "macos"]
 languages: ["C++"]
 software_status:
@@ -61,6 +65,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:cryengine: license.spdx (source: https://www.cryengine.com).'
     source_url: https://www.cryengine.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:cryengine: pricing.tiers (source: https://www.cryengine.com/).'
+    source_url: https://www.cryengine.com/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

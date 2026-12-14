@@ -29,6 +29,19 @@ pricing:
   summary: "Self-hosted commercial product; exact pricing/free-tier limits are not pinned here — check official Datalust pricing and licence agreement."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Individual
+      price_usd_month: null
+      summary: $0/year; one user, community support, 50 GB storage, and up to 100 million metric samples.
+    - name: Team
+      price_usd_month: null
+      summary: $1,090/year; up to 10 users, priority email support, 100 GB storage, up to 1 billion metric samples, and 1 server install.
+    - name: Standard
+      price_usd_month: null
+      summary: $2,990/year; unlimited users, priority email support, unlimited storage and metric samples, and up to 3 server installs.
+    - name: Datacenter
+      price_usd_month: null
+      summary: $10,990/year; unlimited users, priority email support, unlimited storage and metric samples and server installs; includes clustering, auditing, SCIM, and assisted onboarding.
 platforms: ["linux", "macos", "windows"]
 software_status:
   state: "active"
@@ -103,6 +116,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:seq: license.spdx (source: https://datalust.com/seq).'
     source_url: https://datalust.com/seq
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:seq: pricing.tiers (source: https://datalust.co/Pricing).'
+    source_url: https://datalust.co/Pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

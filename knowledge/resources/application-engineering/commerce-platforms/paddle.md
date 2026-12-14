@@ -29,6 +29,13 @@ pricing:
   summary: "Pay-as-you-go at 5% + 50c per Checkout transaction with no monthly, migration or hidden fees; custom pricing for high-volume businesses is available via demo."
   status: "verified"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Pay-as-you-go
+      price_usd_month: null
+      summary: 5% + 50¢ per Checkout transaction; no monthly fees. Includes payments, checkout, billing, global tax and regulatory compliance, fraud protection, chargebacks, and buyer support.
+    - name: Custom pricing
+      price_usd_month: null
+      summary: Custom pricing for high-volume businesses or more complex needs; pricing for high-volume, low-value transactions and flexible options, with dedicated customer success and premium services.
 platforms: ["linux", "macos", "windows", "browser", "ios", "android", "cloud"]
 software_status:
   state: "active"

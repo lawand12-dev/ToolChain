@@ -20,6 +20,10 @@ pricing:
   summary: "Hosted communications pricing is usage-based per channel, country, and number; current rates and limits were not verified here."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Pay-as-you-go starting rates: messaging from $0.0083 per message sent/received, WhatsApp from $0.005/message, voice from $0.014/min to make a call (prices vary by use case).'
 platforms: ["cloud", "browser", "ios", "android"]
 software_status:
   state: "active"
@@ -59,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:twilio: license.spdx (source: https://www.twilio.com).'
     source_url: https://www.twilio.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:twilio: pricing.tiers (source: https://www.twilio.com/en-us/pricing).'
+    source_url: https://www.twilio.com/en-us/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

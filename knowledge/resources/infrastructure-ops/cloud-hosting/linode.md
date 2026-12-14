@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary cloud billed per VM plan, storage, and add-ons; current prices belong on official Linode pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Hourly/monthly per-instance pricing (1 GB VM example $0.0075/hr, billed monthly); managed databases billed monthly by plan size and node count.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"

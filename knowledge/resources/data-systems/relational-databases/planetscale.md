@@ -26,6 +26,13 @@ pricing:
   summary: "PlanetScale is a proprietary managed database service billed by plan and cluster size; exact rates were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Base Plan
+      price_usd_month: null
+      summary: Resource-based, pay month to month; price depends on compute, topology, storage, usage, and add-ons.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; includes upgraded support and additional deployment options, with PlanetScale Managed fees based on a percentage of cloud infrastructure costs.
 platforms: ["cloud"]
 languages: ["SQL"]
 software_status:
@@ -68,6 +75,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:planetscale: license.spdx (source: https://planetscale.com/).'
     source_url: https://planetscale.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:planetscale: pricing.tiers (source: https://planetscale.com/pricing).'
+    source_url: https://planetscale.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

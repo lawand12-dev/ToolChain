@@ -20,6 +20,10 @@ pricing:
   summary: "Vonage communications APIs are usage based; current per-product rates, limits, and number costs were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Usage-based per message by channel: SMS $0.0086 per sent message / $0.00691 per received message plus carrier/platform fees; WhatsApp charged per delivered message.'
 platforms: ["cloud"]
 software_status:
   state: "active"
@@ -58,6 +62,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:vonage: license.spdx (source: https://www.vonage.com/pricing/).'
     source_url: https://www.vonage.com/pricing/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:vonage: pricing.tiers (source: https://www.vonage.com/communications-apis/messages/pricing/).'
+    source_url: https://www.vonage.com/communications-apis/messages/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

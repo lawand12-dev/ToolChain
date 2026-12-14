@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary SaaS billed by ingested/hosted data volume; current prices belong on official Observe pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Subscription by committed ingested volume; traces $0.59/GiB, unlimited retention $0.01/GiB/month, unlimited users/dashboards, no overages.
 platforms: ["browser", "cloud", "linux", "macos", "windows"]
 software_status:
   state: "active"
@@ -91,6 +95,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:observe: license.spdx (source: https://www.observeinc.com/legal).'
     source_url: https://www.observeinc.com/legal
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:observe: pricing.tiers (source: https://observeinc.com/pricing).'
+    source_url: https://observeinc.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

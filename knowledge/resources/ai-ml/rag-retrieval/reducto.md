@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary API priced on usage, with entry pricing from $150/month on the official pricing page; overage rates are not pinned here."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Standard
+      price_usd_month: null
+      summary: Pay-as-you-go per-product pricing; includes $150 in free usage credits, up to 5 Studio seats, and no page limits.
+    - name: Growth
+      price_usd_month: null
+      summary: Custom per-product pricing with volume discounts; unlimited Studio seats, plus security, compliance, and priority support features.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing for enterprise needs, including VPC and on-prem deployments, custom rate limits and throughput, and dedicated support.
 platforms: ["cloud"]
 software_status:
   state: "active"

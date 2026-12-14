@@ -29,6 +29,10 @@ pricing:
   summary: "Hourly pay-as-you-go by configuration: official pricing page lists CPU+RAM supply from $0.0075/hr (1 vCPU/1 GiB) up; GPU rates are listed per configuration on the same page (loaded dynamically). Reserved compute is quoted via the site."
   status: "verified"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'GPU compute USD/hour (Nodus supply): H100 SXM $2.600, A100 80GB $1.090, L40S $0.793, H200 SXM $3.593, B200 $5.500; CPU/memory from $0.0075/hr.'
 platforms: ["cloud", "linux"]
 languages: []
 software_status:
