@@ -15,7 +15,7 @@ maintainer: {name: "PayPal", type: "company", url: "https://developer.paypal.com
 external_ids: {github_repo: "paypal/CheckoutNodeJs", npm_package: "@paypal/checkout-server-sdk"}
 links: {official_site: "https://developer.paypal.com", documentation: "https://developer.paypal.com/docs/api/checkout/", repository: "https://github.com/paypal/CheckoutNodeJs", changelog: null, pricing: "https://developer.paypal.com/home", security_advisories: null}
 license:
-  spdx: null
+  spdx: LicenseRef-PayPal-SDK-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -56,6 +56,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:paypal: license.spdx (source: https://raw.githubusercontent.com/paypal/PayPal-TypeScript-Server-SDK/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/paypal/PayPal-TypeScript-Server-SDK/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact SDK repository licence text was not pinned in this revision; the hosted PayPal service terms govern processing."
   - "Country-specific merchant fee schedules were not pinned; verify on official PayPal business pricing."

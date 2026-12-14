@@ -1,0 +1,47 @@
+[
+  {
+    "record_id": "tech:balena",
+    "field": "license.spdx",
+    "reason": "Recorded balena-os/balenaos returns 404 via GitHub MCP this session ('GET https://api.github.com/repos/balena-os/balenaos: 404 Not Found'). Successors found do not match the platform record: balena-os/balena-os README fetched via GitHub MCP states '[Deprecated] balenaOS Website & Documentation ... contents have been migrated to https://github.com/balena-io/resin-site/' (website/documentation repo, not the platform) and balena-os/meta-balena is 'A collection of Yocto layers used to build balenaOS images'. Official balena.io Terms of Service fetched via Context.dev this session govern the balenaCloud service, while the record spans open-source components, balenaCloud and device images with differing terms; no successor license confidently applies to the whole record — final residual."
+  },
+  {
+    "record_id": "tech:gluon",
+    "field": "license.spdx",
+    "reason": "Official https://gluonhq.com/products/mobile/ page fetched via Context.dev this session states no license. Official Gluon docs fetched via Context.dev search require a commercial license: 'in order to include your license, you need to add a file called gluonmobile.license ... paste your valid license key' with a buy page for 'obtaining a license' (docs.gluonhq.com/mobile), but no license grant text was fetched. The gluonhq/mobile repository LICENSE fetched via GitHub MCP is GPLv2-with-Classpath-exception text, yet that repo's README is OpenJDK 'Welcome to the JDK!' text, so its identity does not match the Gluon Mobile product record and its license was not substituted — no single confidently applicable license, final residual."
+  },
+  {
+    "record_id": "tech:gcloud",
+    "field": "license.spdx",
+    "reason": "No official product license text fetched this session: https://cloud.google.com/terms/cloud-sdk returned 404 via Context.dev ('404 error. The requested URL /terms/cloud-sdk was not found'), and the Google Cloud Terms fetched via Context.dev state in section 1.5 'If Google makes Software available to Customer ... Customer's use of any Software is subject to the applicable provisions in the Service Specific Terms', deferring software licensing elsewhere. The sentence 'The Google Cloud CLI and its source code are licensed under Apache License v. 2.0, unless otherwise specified by an alternate license file' was located this session only in unofficial mirrors/forums (twistedpair/google-cloud-sdk, Homebrew discussion), not on an official Google property, so it was not drafted per the official-properties rule; GoogleCloudPlatform/cloud-sdk-docker LICENSE (Apache-2.0, fetched via GitHub MCP) covers the Docker packaging repo, not the gcloud CLI itself — final residual."
+  },
+  {
+    "record_id": "tech:lepton",
+    "field": "license.spdx",
+    "reason": "Official hostname does not exist this session: Context.dev scrape of https://www.lepton.ai/terms returned error_code 'WEBSITE_NOT_FOUND' with message \"The URL's hostname does not exist\", and Context.dev searches found no official Lepton AI terms/license page. github.com/leptonai/leptonai found via search is a Python client framework ('A Pythonic framework to simplify...') and does not match the managed GPU cloud service record. No official license/terms text fetched — final residual."
+  },
+  {
+    "record_id": "resource:teach-yourself-cs",
+    "field": "license.spdx",
+    "reason": "Official teachyourselfcs.com page fetched via Context.dev this session (full markdown plus license-query highlights) contains no license statement for the guide. GitHub MCP search this session surfaced only translations/forks (TeachYourselfCS-CN/PT/KR/RU/AR), none established as the official source. No license text to draft — final residual."
+  },
+  {
+    "record_id": "resource:javascript30",
+    "field": "license.spdx",
+    "reason": "wesbos/JavaScript30 LICENSE fetched via GitHub MCP this session: 'Error: Failed to get file contents. The path does not point to a file or directory, or the file does not exist in the repository.' No license text found in the repo or on the official javascript30.com site this session; dead tutorial repo with no license anywhere — final residual."
+  },
+  {
+    "record_id": "skill:composio-awesome-claude-skills",
+    "field": "license.spdx",
+    "reason": "ComposioHQ/awesome-claude-skills LICENSE fetched via GitHub MCP this session returns 'Error: Failed to get file contents. The path does not point to a file or directory, or the file does not exist in the repository.' (prior wave: GitHub license endpoint 404). The README contains only an Apache-2.0 badge image (alt 'License: Apache-2.0', href https://www.apache.org/licenses/LICENSE-2.0) with no license text or License section and no root LICENSE file, so no explicit license text was fetched to draft — final residual."
+  },
+  {
+    "record_id": "skill:travisvn-awesome-claude-skills",
+    "field": "license.spdx",
+    "reason": "travisvn/awesome-claude-skills LICENSE fetched via GitHub MCP this session returns 'Error: Failed to get file contents. The path does not point to a file or directory, or the file does not exist in the repository.' GitHub code search for 'licen' in the repo this session found only CONTRIBUTING.md asking for 'License information (if applicable)' for listed skills; no license is stated for the repo itself — final residual."
+  },
+  {
+    "record_id": "tech:openbmc",
+    "field": "license.spdx",
+    "reason": "LICENSE in openbmc/openbmc fetched via GitHub MCP this session (following the symlink, target 'upstream-layers/openembedded-core/LICENSE') dereferences to: 'Different components of OpenEmbedded are under different licenses (a mix of MIT and GPLv2). See LICENSE.GPL-2.0-only and LICENSE.MIT for further details... All metadata is MIT licensed unless otherwise stated... defaults to GPL version 2 only.' Mixed per-component licensing with no single repo-wide SPDX identifier — final residual. (openbmc/openembedded-core is not a GitHub repo: 'GET https://api.github.com/repos/openbmc/openembedded-core: 404 Not Found'.)"
+  }
+]

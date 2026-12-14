@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: LicenseRef-CreativeML-Open-RAIL++-M
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -67,6 +67,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Hugging Face Diffusers documentation states the CLIP text encoders truncate prompts to the 77-token limit.", "source_url": "https://huggingface.co/docs/diffusers/api/pipelines/stable_diffusion/stable_diffusion_3", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Stability-AI/stablediffusion repository publishes Stable Diffusion code from Stability AI.", "source_url": "https://github.com/Stability-AI/stablediffusion", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:stable-diffusion: license.spdx (source: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/raw/main/LICENSE.md).'
+    source_url: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/raw/main/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "context_window_tokens=77 encodes ONLY the CLIP text-encoder limit (prompts truncate at 77 tokens per chunk); it is not an LLM context window."
   - "max_output_tokens=1 encodes one generated image per call; batch size, count, and resolution are pipeline settings, not token output."

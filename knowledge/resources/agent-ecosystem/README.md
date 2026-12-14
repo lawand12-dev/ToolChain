@@ -94,7 +94,7 @@ MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and 
 | [Scientific Agent Skills (K-Dense AI)](./agent-skills/claude-scientific-skills.md) | `skill:claude-scientific-skills` | `agent_skill` | `2.72.0` | `MIT` | active (verified) | K-Dense AI's scientific agent skills library: 177 validated skills turning coding agents into research assistants across databases and analysis tools. |
 | [Superpowers](./agent-skills/obra-superpowers.md) | `skill:obra-superpowers` | `agent_skill` | `7.0.2` | `MIT` | active (verified) | Agentic skills framework of composable development workflows (brainstorming, planning, subagent execution, TDD, debugging) for many coding harnesses. |
 | [ToolChain Catalog Research Skill](./agent-skills/toolchain-catalog-research.md) | `skill:toolchain-catalog-research` | `agent_skill` | `2.0.0` | `MIT` | active (verified) | Portable SKILL.md instruction pack teaching coding agents to query the ToolChain MCP server progressively while honoring evidence and unknowns. |
-| [Vercel Agent Skills](./agent-skills/vercel-agent-skills.md) | `skill:vercel-agent-skills` | `agent_skill` | `unknown` | `unknown` | active (verified) | Vercel's official collection of agentskills.io-format skills for coding agents, covering React/Next.js best practices, deployment optimisation, and web design reviews. |
+| [Vercel Agent Skills](./agent-skills/vercel-agent-skills.md) | `skill:vercel-agent-skills` | `agent_skill` | `unknown` | `MIT` | active (verified) | Vercel's official collection of agentskills.io-format skills for coding agents, covering React/Next.js best practices, deployment optimisation, and web design reviews. |
 
 ## Agent Plugins & Extensions (`agent-plugins/`)
 

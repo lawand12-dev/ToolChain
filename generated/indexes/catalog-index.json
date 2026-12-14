@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T13:55:23.000Z",
+  "generated_at": "2026-12-14T13:56:30.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -1625,7 +1625,7 @@
       ],
       "summary": "Hosted coding-practice platform where developers solve community-authored kata challenges ranked by difficulty across 55+ programming languages.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -4112,7 +4112,7 @@
       ],
       "summary": "Vercel's official collection of agentskills.io-format skills for coding agents, covering React/Next.js best practices, deployment optimisation, and web design reviews.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -16839,7 +16839,7 @@
       ],
       "summary": "Deps.dev is Google's free Open Source Insights service and API that shows dependency graphs, advisories, licences, and risk signals for packages across major ecosystems.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -17021,7 +17021,7 @@
       ],
       "summary": "Hosted developer publishing community at dev.to where authors publish technical articles discoverable by a built-in developer audience.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -32632,7 +32632,7 @@
       ],
       "summary": "Command-line tracer for dynamically linked library calls on Linux that logs printf, malloc, and other PLT calls to diagnose linkage and library behaviour.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "GPL-2.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -41351,7 +41351,7 @@
       ],
       "summary": "PayPal server SDK library for creating and capturing PayPal Checkout orders, managing payments, subscriptions hooks, and webhooks from Node.js backends.",
       "latest_stable": "1.0.3",
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-PayPal-SDK-License",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -52851,7 +52851,7 @@
       ],
       "summary": "Circuit simulation language and simulator family for analysing analogue electronic circuits across DC, AC, and transient operating conditions.",
       "latest_stable": "47",
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -53486,7 +53486,7 @@
       ],
       "summary": "Stability AI text-to-image latent diffusion family conditioned by a CLIP text encoder truncated at 77 tokens per prompt chunk.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-CreativeML-Open-RAIL++-M",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -61330,7 +61330,7 @@
       ],
       "summary": "WAVE (WebAIM) is a web accessibility evaluation tool offered as an online service and browser extensions that visualises WCAG errors, alerts, and structural cues on live pages.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"

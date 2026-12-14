@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "BSD-3-Clause", "status": "unknown", "evidence_ids": ["ev-001"]}
 pricing: {"model": "open_source_free", "summary": "SPICE is a simulator family; licensing varies between implementations such as ngspice and commercial simulators.", "status": "verified", "evidence_ids": ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["SPICE netlist"]
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-002", "claim": "The ngspice documentation page provides the ngspice user manual describing circuit simulation commands and analyses.", "source_url": "https://ngspice.sourceforge.io/docs.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official site calls ngspice 'the open source Spice circuit simulator'; no price or license name in highlights. (accessed 2026-12-12).", "source_url": "https://ngspice.sourceforge.io/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 47 confirmed via Official ngspice download page: 'ngspice-47: this is the folder with the latest stable release'. (accessed 2026-12-12).", "source_url": "https://ngspice.sourceforge.io/download.html", "source_tier": "tier1_official_primary", "version_scope": "47", "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:spice: license.spdx (source: https://raw.githubusercontent.com/imr/ngspice/master/COPYING).'
+    source_url: https://raw.githubusercontent.com/imr/ngspice/master/COPYING
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX identifier was recorded: SPICE licensing varies between implementations such as ngspice and commercial simulators."
   - "Which SPICE implementation and device model libraries your circuits require was not recorded."

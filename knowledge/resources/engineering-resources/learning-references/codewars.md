@@ -22,7 +22,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -78,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: context draft applied to resource:codewars: pricing.tiers (source: https://www.codewars.com/subscription).'
     source_url: https://www.codewars.com/subscription
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:codewars: license.spdx (source: https://www.codewars.com/about/terms-of-service).'
+    source_url: https://www.codewars.com/about/terms-of-service
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

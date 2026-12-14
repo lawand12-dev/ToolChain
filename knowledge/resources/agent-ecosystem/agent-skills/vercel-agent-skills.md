@@ -29,7 +29,7 @@ links:
   changelog: https://github.com/vercel-labs/agent-skills/releases
   security_advisories: null
 license:
-  spdx: null
+  spdx: MIT
   status: unknown
   evidence_ids:
   - ev-001

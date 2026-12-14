@@ -19,7 +19,7 @@ links:
   repository: null
   pricing: null
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -59,6 +59,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official DEV Community site at dev.to presents a hosted community where developers publish and discuss technical articles.", source_url: "https://dev.to", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Forem API documentation describes the REST API used to list and manage DEV articles with API-key authentication.", source_url: "https://developers.forem.com/api", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:devto: license.spdx (source: https://dev.to/terms).'
+    source_url: https://dev.to/terms
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Current API rate limits, article capabilities, and any commercial terms were not pinned for this record on 2026-12-11; check dev.to and the Forem API docs before relying on them."
   - "DEV is an unversioned hosted service; no stable release number applies to this record."

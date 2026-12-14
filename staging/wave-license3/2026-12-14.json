@@ -1,0 +1,114 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "Final license pass on wave-license2 residuals subset (no license file / repo gone / successor unestablished): official terms/license pages via Context.dev and GitHub MCP successor repos, all fetched 2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:devto",
+      "observed_at": "2026-12-14",
+      "source_url": "https://dev.to/terms",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "Official DEV Community terms fetched via Context.dev this session (Web Site Terms and Conditions of Use, section 2 Use License): 'Permission is granted to temporarily download one copy of the materials (information or software) on DEV Community's web site for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not: modify or copy the materials; use the materials for any commercial purpose, or for any public display (commercial or non-commercial); attempt to decompile or reverse engineer any software contained on DEV Community's web site; remove any copyright or other proprietary notations from the materials.' Hosted service under proprietary terms, so Proprietary."
+        }
+      }
+    },
+    {
+      "record_id": "resource:codewars",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.codewars.com/about/terms-of-service",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "Official Codewars Terms of Use fetched via Context.dev this session: 'The online service Codewars and our website(s), services and applications (the \"Services\") are owned and operated by Andela Inc. ... These Terms of Use are a binding contract between you and the Company and govern all use of the Services.' Hosted commercial SaaS under its terms of use, so Proprietary."
+        }
+      }
+    },
+    {
+      "record_id": "tech:wave",
+      "observed_at": "2026-12-14",
+      "source_url": "https://wave.webaim.org/terms",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "Official WAVE Terms of Use fetched via Context.dev this session: 'You must first obtain WebAIM's permission if you want to sell or redistribute WAVE reports or data ... or if you want to modify, copy, license, or create derivative works from WAVE' and 'WebAIM or third parties own all right, title, and interest in and to the WAVE service and browser extensions ... You agree not to modify, adapt, translate, prepare derivative works from, decompile, reverse engineer, disassemble, or otherwise attempt to derive source code from WAVE.' Proprietary hosted-service terms, so Proprietary."
+        }
+      }
+    },
+    {
+      "record_id": "tech:deps-dev",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/google/deps.dev/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Apache-2.0",
+          "evidence_note": "Official google/deps.dev repository, linked from the deps.dev homepage fetched via Context.dev this session ('code examples https://github.com/google/deps.dev'). Its README fetched via GitHub MCP states '[deps.dev](https://deps.dev/) is a service developed and hosted by Google ... This repository contains the service definition for the gRPC API, along with example applications for both APIs.' Its LICENSE fetched via GitHub MCP this session is the full 'Apache License Version 2.0, January 2004' text."
+        }
+      }
+    },
+    {
+      "record_id": "tech:ltrace",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/ice799/ltrace/master/README",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "GPL-2.0-or-later",
+          "evidence_note": "ice799/ltrace, whose GitHub description matches the record ('ltrace intercepts and records dynamic library calls which are called by an executed process'), README section 6 License fetched via GitHub MCP this session states: 'This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.' The repo COPYING fetched this session is the corresponding GPLv2 text. This resolves the prior wave's only/or-later uncertainty."
+        }
+      }
+    },
+    {
+      "record_id": "tech:spice",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/imr/ngspice/master/COPYING",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "BSD-3-Clause",
+          "evidence_note": "imr/ngspice is described on GitHub as 'mirror of ngspice repo at git://git.code.sf.net/p/ngspice/ngspice' and its README fetched via GitHub MCP states 'The home page is https://ngspice.sourceforge.io', matching the record official site. COPYING fetched via GitHub MCP this session states: 'The ngspice license is the `Modified BSD' license. This is adopted for all of its source code, test and example files except for the files listed below', followed by the three BSD redistribution conditions (retain copyright notice/conditions/disclaimer; binary distributions reproduce notice; no endorsement by copyright holder/contributors names) = BSD-3-Clause for the main codebase, with listed exceptions (LGPLv2, MPLv2.0, public-domain and other parts)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:paypal",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/paypal/PayPal-TypeScript-Server-SDK/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-PayPal-SDK-License",
+          "evidence_note": "Recorded paypal/CheckoutNodeJs returns 404 via GitHub MCP this session. Successor chain verified this session: paypal/Checkout-PHP-SDK homepage is https://github.com/paypal/PayPal-Server-SDKs, whose README lists the TypeScript Server SDK at paypal/PayPal-TypeScript-Server-SDK ('The PayPal Server SDK provides integration access to the PayPal REST APIs', incl. Orders Controller). Its LICENSE fetched via GitHub MCP states: 'The PayPal Server SDK is released under the following license: Copyright (c) 2024 PAYPAL, INC. SDK LICENSE' and grants a non-exclusive, worldwide, royalty-free license to use, reproduce, prepare derivative works from, publicly display, publicly perform, distribute and sublicense the Software subject to that PayPal SDK License agreement."
+        }
+      }
+    },
+    {
+      "record_id": "tech:stable-diffusion",
+      "observed_at": "2026-12-14",
+      "source_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/raw/main/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-CreativeML-Open-RAIL++-M",
+          "evidence_note": "Official stabilityai/stable-diffusion-xl-base-1.0 LICENSE.md fetched via Context.dev this session: 'Copyright (c) 2023 Stability AI CreativeML Open RAIL++-M License dated July 26, 2023 ... This CreativeML Open RAIL++-M License governs the use of the model (and its derivatives) and is informed by the model card associated with the model.' The record maintainer is Stability AI and the record is the Stable Diffusion model family; the recorded Stability-AI/stablediffusion repo itself returns 404 and was not substituted with CompVis."
+        }
+      }
+    },
+    {
+      "record_id": "skill:vercel-agent-skills",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/README.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "MIT",
+          "evidence_note": "Official vercel-labs/agent-skills README fetched via GitHub MCP/search this session contains a '## License' section stating 'MIT', and individual SKILL.md frontmatter likewise states 'license: MIT'. No root LICENSE file exists in the repo (GitHub MCP LICENSE path error this session); the license is stated in the official README text."
+        }
+      }
+    }
+  ]
+}

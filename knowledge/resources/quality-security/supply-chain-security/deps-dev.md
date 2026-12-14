@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "Apache-2.0", "status": "unknown", "evidence_ids": ["ev-001"]}
 pricing: {"model": "free", "summary": "Free public Open Source Insights service/API from Google; exact terms are Google's and not pinned here.", "status": "unknown", "evidence_ids": ["ev-001", "ev-002"]}
 platforms: ["cloud"]
 software_status:
@@ -55,6 +55,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Deps.dev is Google's Open Source Insights service/API for package dependency and advisory data; no SPDX licence is pinned here.", "source_url": "https://deps.dev", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official deps.dev API documentation describes API versions and endpoints for package/version queries.", "source_url": "https://docs.deps.dev/api/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:deps-dev: license.spdx (source: https://raw.githubusercontent.com/google/deps.dev/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/google/deps.dev/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact API authentication, rate limits, and terms for the pinned API version were not pinned here; check deps.dev API docs."
   - "Index freshness by ecosystem/version varies; verify a package/version is indexed before relying on absence of advisories."
