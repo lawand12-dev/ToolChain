@@ -1,0 +1,53 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "mcp:databricks-mcp",
+      "observed_at": "2026-12-14",
+      "kind": "context",
+      "source_url": "https://www.databricks.com/product/pricing",
+      "confidence": "medium",
+      "pricing_model_current": "usage_based",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing quoted on official page: $ 0.15 / DBU Orchestrate data processin"
+        }
+      ],
+      "evidence_note": "Official page fetched by curl; only unit pricing present: $ 0.15 / DBU Orchestrate data processin"
+    },
+    {
+      "record_id": "tech:amazon-s3",
+      "observed_at": "2026-12-14",
+      "kind": "context",
+      "source_url": "https://aws.amazon.com/s3/pricing/",
+      "confidence": "medium",
+      "pricing_model_current": "usage_based",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing quoted on official page: $0.0265 per GB for the first "
+        }
+      ],
+      "evidence_note": "Official page fetched by curl; only unit pricing present: $0.0265 per GB for the first "
+    },
+    {
+      "record_id": "tech:blacksmith",
+      "observed_at": "2026-12-14",
+      "kind": "context",
+      "source_url": "https://www.blacksmith.sh/pricing",
+      "confidence": "medium",
+      "pricing_model_current": "usage_based",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Usage-based pricing quoted on official page: $0.004 /min "
+        }
+      ],
+      "evidence_note": "Official page fetched by curl; only unit pricing present: $0.004 /min "
+    }
+  ]
+}

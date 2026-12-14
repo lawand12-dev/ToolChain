@@ -1,0 +1,431 @@
+[
+  {
+    "record_id": "resource:chatbot-arena",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:cifar-10",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:claude-md",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:continue-rules",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:copilot-instructions",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:cursor-rules",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:exercism",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:glue",
+    "repository": "https://github.com/nyu-mll/glue-baselines",
+    "slug": "nyu-mll/glue-baselines",
+    "license_api_spdx": null,
+    "license_name": null,
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "resource:imagenet",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:javascript30",
+    "repository": "https://github.com/wesbos/JavaScript30",
+    "slug": "wesbos/JavaScript30",
+    "license_api_spdx": null,
+    "license_name": null,
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "resource:kiro-steering",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:mnist",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:oauth-2-specification",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:openid-connect-specification",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:roo-rules",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:teach-yourself-cs",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:trae-rules",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:webassembly-specification",
+    "repository": "https://github.com/WebAssembly/spec",
+    "slug": "WebAssembly/spec",
+    "license_api_spdx": "NOASSERTION",
+    "license_name": "Other",
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "resource:wikitext",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:windsurf-rules",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "resource:wmt",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "skill:composio-awesome-claude-skills",
+    "repository": "https://github.com/ComposioHQ/awesome-claude-skills",
+    "slug": "ComposioHQ/awesome-claude-skills",
+    "license_api_spdx": null,
+    "license_name": null,
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "skill:travisvn-awesome-claude-skills",
+    "repository": "https://github.com/travisvn/awesome-claude-skills",
+    "slug": "travisvn/awesome-claude-skills",
+    "license_api_spdx": null,
+    "license_name": null,
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "tech:apl",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:arm-gnu",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:assembly",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:awk",
+    "repository": "https://github.com/onetrueawk/awk",
+    "slug": "onetrueawk/awk",
+    "license_api_spdx": "NOASSERTION",
+    "license_name": "Other",
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "tech:balena",
+    "repository": "https://github.com/balena-os/balenaos",
+    "slug": "balena-os/balenaos",
+    "license_api_spdx": null,
+    "license_name": null,
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "tech:c",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:cobol",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:cpp",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:dtrace",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:editorconfig",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:forth",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:fortran",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:gcloud",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:gluon",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:hack",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:internlm2",
+    "repository": "https://huggingface.co/internlm/internlm2-chat-7b",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:isabelle",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:j",
+    "repository": "https://github.com/jsoftware/jsource",
+    "slug": "jsoftware/jsource",
+    "license_api_spdx": "NOASSERTION",
+    "license_name": "Other",
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "tech:javascriptcore",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:jsonrpc",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:kate",
+    "repository": "https://github.com/KDE/kate",
+    "slug": "KDE/kate",
+    "license_api_spdx": null,
+    "license_name": null,
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "tech:lepton",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:lisp",
+    "repository": "https://github.com/sbcl/sbcl",
+    "slug": "sbcl/sbcl",
+    "license_api_spdx": "NOASSERTION",
+    "license_name": "Other",
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "tech:mqtt",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:objective-c",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:odata",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:openbmc",
+    "repository": "https://github.com/openbmc/openbmc",
+    "slug": "openbmc/openbmc",
+    "license_api_spdx": "NOASSERTION",
+    "license_name": "Other",
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "tech:openssh",
+    "repository": "https://github.com/openssh/openssh-portable",
+    "slug": "openssh/openssh-portable",
+    "license_api_spdx": "NOASSERTION",
+    "license_name": "Other",
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "tech:pascal",
+    "repository": "https://gitlab.com/freepascal.org/fpc/source",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:prolog",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:qt",
+    "repository": "https://github.com/qt/qtbase",
+    "slug": "qt/qtbase",
+    "license_api_spdx": null,
+    "license_name": null,
+    "license_text_head": "",
+    "reason": "no-repo-license-api"
+  },
+  {
+    "record_id": "tech:raku",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:raml",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:rexx",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:sbcl",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:scheme",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:slsa",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:soap",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:sql",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:verilog",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:vhdl",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  },
+  {
+    "record_id": "tech:visual-basic",
+    "repository": "",
+    "slug": null,
+    "reason": "no-github-repo"
+  }
+]

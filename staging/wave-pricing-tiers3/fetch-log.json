@@ -1,0 +1,1430 @@
+[
+  {
+    "record_id": "mcp:databricks-mcp",
+    "url": "https://www.databricks.com/pricing",
+    "effective": "https://www.databricks.com/product/pricing",
+    "code": "200",
+    "len": 832218
+  },
+  {
+    "record_id": "mcp:oracle-mcp",
+    "url": "https://www.oracle.com/autonomous-database/pricing",
+    "effective": "https://www.oracle.com/autonomous-database/pricing/",
+    "code": "200",
+    "len": 55618
+  },
+  {
+    "record_id": "plugin:tabnine",
+    "url": "https://www.tabnine.com/pricing",
+    "effective": "https://www.tricentis.com/contact-us?utm_source=www.tabnine.com&utm_medium=referral&utm_campaign=redirect",
+    "code": "200",
+    "len": 233939
+  },
+  {
+    "record_id": "plugin:tabnine",
+    "url": "https://www.tabnine.com/plans",
+    "effective": "https://www.tabnine.com/plans",
+    "code": "502",
+    "len": 0
+  },
+  {
+    "record_id": "plugin:tabnine",
+    "url": "https://www.tabnine.com/pricing-plans",
+    "effective": "https://www.tabnine.com/pricing-plans",
+    "code": "502",
+    "len": 0
+  },
+  {
+    "record_id": "tech:amazon-ec2",
+    "url": "https://aws.amazon.com/ec2/pricing/",
+    "effective": "https://aws.amazon.com/ec2/pricing/",
+    "code": "200",
+    "len": 373383
+  },
+  {
+    "record_id": "tech:amazon-ec2",
+    "url": "https://aws.amazon.com/ec2/pricing",
+    "effective": "https://aws.amazon.com/ec2/pricing/",
+    "code": "200",
+    "len": 373383
+  },
+  {
+    "record_id": "tech:amazon-ec2",
+    "url": "https://aws.amazon.com/ec2/plans",
+    "effective": "https://aws.amazon.com/ec2/plans/",
+    "code": "404",
+    "len": 304877
+  },
+  {
+    "record_id": "tech:amazon-ec2",
+    "url": "https://aws.amazon.com/ec2/pricing-plans",
+    "effective": "https://aws.amazon.com/ec2/pricing-plans/",
+    "code": "404",
+    "len": 304877
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "url": "https://www.aquasec.com/pricing",
+    "effective": "https://www.aquasec.com/pricing/",
+    "code": "200",
+    "len": 277688
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "url": "https://www.aquasec.com/plans",
+    "effective": "https://www.aquasec.com/plans",
+    "code": "404",
+    "len": 228416
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "url": "https://www.aquasec.com/pricing-plans",
+    "effective": "https://www.aquasec.com/pricing-plans",
+    "code": "404",
+    "len": 228416
+  },
+  {
+    "record_id": "tech:arangodb",
+    "url": "https://www.arangodb.com/pricing",
+    "effective": "https://arango.ai/",
+    "code": "200",
+    "len": 449432
+  },
+  {
+    "record_id": "tech:arangodb",
+    "url": "https://www.arangodb.com/plans",
+    "effective": "https://arango.ai/",
+    "code": "200",
+    "len": 449432
+  },
+  {
+    "record_id": "tech:arangodb",
+    "url": "https://www.arangodb.com/pricing-plans",
+    "effective": "https://arango.ai/",
+    "code": "200",
+    "len": 449432
+  },
+  {
+    "record_id": "tech:aws",
+    "url": "https://aws.amazon.com/pricing/",
+    "effective": "https://aws.amazon.com/pricing/",
+    "code": "200",
+    "len": 363952
+  },
+  {
+    "record_id": "tech:aws",
+    "url": "https://aws.amazon.com/pricing",
+    "effective": "https://aws.amazon.com/pricing/",
+    "code": "200",
+    "len": 363952
+  },
+  {
+    "record_id": "tech:aws",
+    "url": "https://aws.amazon.com/plans",
+    "effective": "https://aws.amazon.com/plans/",
+    "code": "404",
+    "len": 304877
+  },
+  {
+    "record_id": "tech:aws",
+    "url": "https://aws.amazon.com/pricing-plans",
+    "effective": "https://aws.amazon.com/pricing-plans/",
+    "code": "404",
+    "len": 304877
+  },
+  {
+    "record_id": "tech:berkeley-db",
+    "url": "https://docs.oracle.com/database/bdb181/html/index.html/pricing",
+    "effective": "https://docs.oracle.com/database/bdb181/html/index.html/pricing/",
+    "code": "404",
+    "len": 15118
+  },
+  {
+    "record_id": "tech:berkeley-db",
+    "url": "https://docs.oracle.com/database/bdb181/html/index.html/plans",
+    "effective": "https://docs.oracle.com/database/bdb181/html/index.html/plans/",
+    "code": "404",
+    "len": 15118
+  },
+  {
+    "record_id": "tech:berkeley-db",
+    "url": "https://docs.oracle.com/database/bdb181/html/index.html/pricing-plans",
+    "effective": "https://docs.oracle.com/database/bdb181/html/index.html/pricing-plans/",
+    "code": "404",
+    "len": 15118
+  },
+  {
+    "record_id": "tech:braintree",
+    "url": "https://www.braintreepayments.com/products-and-features",
+    "effective": "https://www.paypal.com/us/braintree?utm_campaign=Braintree_Migration&utm_medium=Website&utm_source=Braintree",
+    "code": "403",
+    "len": 4903
+  },
+  {
+    "record_id": "tech:braintree",
+    "url": "https://developer.paypal.com/braintree/pricing",
+    "effective": "https://developer.paypal.com/braintree/pricing",
+    "code": "404",
+    "len": 578
+  },
+  {
+    "record_id": "tech:braintree",
+    "url": "https://developer.paypal.com/braintree/plans",
+    "effective": "https://developer.paypal.com/braintree/plans",
+    "code": "404",
+    "len": 578
+  },
+  {
+    "record_id": "tech:braintree",
+    "url": "https://developer.paypal.com/braintree/pricing-plans",
+    "effective": "https://developer.paypal.com/braintree/pricing-plans",
+    "code": "404",
+    "len": 578
+  },
+  {
+    "record_id": "tech:bytewax",
+    "url": "https://www.bytewax.io/pricing",
+    "effective": "https://www.bytewax.io/pricing",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:bytewax",
+    "url": "https://www.bytewax.io/plans",
+    "effective": "https://www.bytewax.io/plans",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:bytewax",
+    "url": "https://www.bytewax.io/pricing-plans",
+    "effective": "https://www.bytewax.io/pricing-plans",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:chronosphere",
+    "url": "https://chronosphere.io/pricing",
+    "effective": "https://chronosphere.io/pricing",
+    "code": "404",
+    "len": 102005
+  },
+  {
+    "record_id": "tech:chronosphere",
+    "url": "https://chronosphere.io/plans",
+    "effective": "https://chronosphere.io/plans",
+    "code": "404",
+    "len": 102005
+  },
+  {
+    "record_id": "tech:chronosphere",
+    "url": "https://chronosphere.io/pricing-plans",
+    "effective": "https://chronosphere.io/pricing-plans",
+    "code": "404",
+    "len": 102005
+  },
+  {
+    "record_id": "tech:cirrusci",
+    "url": "https://cirrus-ci.org/pricing/",
+    "effective": "https://cirrus-ci.org/pricing/",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:cirrusci",
+    "url": "https://cirrus-ci.org/pricing",
+    "effective": "https://cirrus-ci.org/pricing",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:cirrusci",
+    "url": "https://cirrus-ci.org/plans",
+    "effective": "https://cirrus-ci.org/plans",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:cirrusci",
+    "url": "https://cirrus-ci.org/pricing-plans",
+    "effective": "https://cirrus-ci.org/pricing-plans",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:cloudant",
+    "url": "https://www.ibm.com/products/cloudant/pricing",
+    "effective": "https://www.ibm.com/products/cloudant",
+    "code": "200",
+    "len": 304690
+  },
+  {
+    "record_id": "tech:cloudant",
+    "url": "https://www.ibm.com/products/cloudant/plans",
+    "effective": "https://www.ibm.com/products",
+    "code": "200",
+    "len": 264503
+  },
+  {
+    "record_id": "tech:cloudant",
+    "url": "https://www.ibm.com/products/cloudant/pricing-plans",
+    "effective": "https://www.ibm.com/products",
+    "code": "200",
+    "len": 264503
+  },
+  {
+    "record_id": "tech:codesandbox-sdk",
+    "url": "https://codesandbox.io/pricing",
+    "effective": "https://codesandbox.io/pricing",
+    "code": "403",
+    "len": 5088
+  },
+  {
+    "record_id": "tech:codesandbox-sdk",
+    "url": "https://codesandbox.io/plans",
+    "effective": "https://codesandbox.io/plans",
+    "code": "403",
+    "len": 5081
+  },
+  {
+    "record_id": "tech:codesandbox-sdk",
+    "url": "https://codesandbox.io/pricing-plans",
+    "effective": "https://codesandbox.io/pricing-plans",
+    "code": "403",
+    "len": 5120
+  },
+  {
+    "record_id": "tech:daily",
+    "url": "https://www.daily.co/pricing",
+    "effective": "https://www.daily.co/pricing/",
+    "code": "200",
+    "len": 80325
+  },
+  {
+    "record_id": "tech:dbeaver",
+    "url": "https://dbeaver.io/pricing",
+    "effective": "https://dbeaver.io/pricing",
+    "code": "404",
+    "len": 40578
+  },
+  {
+    "record_id": "tech:dbeaver",
+    "url": "https://dbeaver.io/plans",
+    "effective": "https://dbeaver.io/plans",
+    "code": "404",
+    "len": 40578
+  },
+  {
+    "record_id": "tech:dbeaver",
+    "url": "https://dbeaver.io/pricing-plans",
+    "effective": "https://dbeaver.io/pricing-plans",
+    "code": "404",
+    "len": 40578
+  },
+  {
+    "record_id": "tech:devto",
+    "url": "https://dev.to/pricing",
+    "effective": "https://dev.to/pricing",
+    "code": "200",
+    "len": 48624
+  },
+  {
+    "record_id": "tech:devto",
+    "url": "https://dev.to/plans",
+    "effective": "https://dev.to/plans",
+    "code": "404",
+    "len": 5069
+  },
+  {
+    "record_id": "tech:devto",
+    "url": "https://dev.to/pricing-plans",
+    "effective": "https://dev.to/pricing-plans",
+    "code": "404",
+    "len": 5069
+  },
+  {
+    "record_id": "tech:dgraph",
+    "url": "https://dgraph.io/pricing",
+    "effective": "https://docs.dgraph.io/",
+    "code": "200",
+    "len": 15743
+  },
+  {
+    "record_id": "tech:dgraph",
+    "url": "https://dgraph.io/plans",
+    "effective": "https://docs.dgraph.io/",
+    "code": "200",
+    "len": 15743
+  },
+  {
+    "record_id": "tech:dgraph",
+    "url": "https://dgraph.io/pricing-plans",
+    "effective": "https://docs.dgraph.io/",
+    "code": "200",
+    "len": 15743
+  },
+  {
+    "record_id": "tech:equinix-metal",
+    "url": "https://metal.equinix.com/pricing/",
+    "effective": "https://metal.equinix.com/pricing/",
+    "code": "403",
+    "len": 383
+  },
+  {
+    "record_id": "tech:equinix-metal",
+    "url": "https://metal.equinix.com/pricing",
+    "effective": "https://metal.equinix.com/pricing",
+    "code": "403",
+    "len": 378
+  },
+  {
+    "record_id": "tech:equinix-metal",
+    "url": "https://metal.equinix.com/plans",
+    "effective": "https://metal.equinix.com/plans",
+    "code": "403",
+    "len": 376
+  },
+  {
+    "record_id": "tech:equinix-metal",
+    "url": "https://metal.equinix.com/pricing-plans",
+    "effective": "https://metal.equinix.com/pricing-plans",
+    "code": "403",
+    "len": 388
+  },
+  {
+    "record_id": "tech:galileo",
+    "url": "https://www.galileo.ai/pricing",
+    "effective": "https://www.splunk.com/en_us/products/pricing.html#agent-observability",
+    "code": "403",
+    "len": 411
+  },
+  {
+    "record_id": "tech:galileo",
+    "url": "https://www.galileo.ai/plans",
+    "effective": "https://www.splunk.com/en_us/products/agent-observability.html",
+    "code": "403",
+    "len": 427
+  },
+  {
+    "record_id": "tech:galileo",
+    "url": "https://www.galileo.ai/pricing-plans",
+    "effective": "https://www.splunk.com/en_us/products/agent-observability.html",
+    "code": "200",
+    "len": 361861
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "url": "https://www.huawei.com/en/products/database/gaussdb/pricing",
+    "effective": "https://www.huawei.com/en/products/database/gaussdb/pricing",
+    "code": "404",
+    "len": 87812
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "url": "https://www.huawei.com/en/products/database/gaussdb/plans",
+    "effective": "https://www.huawei.com/en/products/database/gaussdb/plans",
+    "code": "404",
+    "len": 87812
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "url": "https://www.huawei.com/en/products/database/gaussdb/pricing-plans",
+    "effective": "https://www.huawei.com/en/products/database/gaussdb/pricing-plans",
+    "code": "404",
+    "len": 87812
+  },
+  {
+    "record_id": "tech:gcp",
+    "url": "https://cloud.google.com/pricing",
+    "effective": "https://cloud.google.com/pricing",
+    "code": "200",
+    "len": 1932887
+  },
+  {
+    "record_id": "tech:grav",
+    "url": "https://getgrav.org/pricing",
+    "effective": "https://getgrav.org/pricing",
+    "code": "404",
+    "len": 45946
+  },
+  {
+    "record_id": "tech:grav",
+    "url": "https://getgrav.org/plans",
+    "effective": "https://getgrav.org/plans",
+    "code": "404",
+    "len": 45944
+  },
+  {
+    "record_id": "tech:grav",
+    "url": "https://getgrav.org/pricing-plans",
+    "effective": "https://getgrav.org/pricing-plans",
+    "code": "404",
+    "len": 45952
+  },
+  {
+    "record_id": "tech:groq",
+    "url": "https://console.groq.com/docs/pricing",
+    "effective": "https://console.groq.com/docs/pricing",
+    "code": "404",
+    "len": 31128
+  },
+  {
+    "record_id": "tech:groq",
+    "url": "https://groq.com/pricing",
+    "effective": "https://groq.com/",
+    "code": "200",
+    "len": 66365
+  },
+  {
+    "record_id": "tech:hashicorp-vault",
+    "url": "https://www.hashicorp.com/products/vault/pricing",
+    "effective": "https://www.hashicorp.com/products/vault/pricing",
+    "code": "429",
+    "len": 21237
+  },
+  {
+    "record_id": "tech:hashicorp-vault",
+    "url": "https://www.vaultproject.io/pricing",
+    "effective": "https://developer.hashicorp.com/vault",
+    "code": "200",
+    "len": 118062
+  },
+  {
+    "record_id": "tech:hashicorp-vault",
+    "url": "https://www.vaultproject.io/plans",
+    "effective": "https://developer.hashicorp.com/vault",
+    "code": "200",
+    "len": 118062
+  },
+  {
+    "record_id": "tech:hashicorp-vault",
+    "url": "https://www.vaultproject.io/pricing-plans",
+    "effective": "https://developer.hashicorp.com/vault",
+    "code": "200",
+    "len": 118062
+  },
+  {
+    "record_id": "tech:hazelcast",
+    "url": "https://www.hazelcast.com/pricing",
+    "effective": "https://hazelcast.com/pricing/",
+    "code": "200",
+    "len": 1344630
+  },
+  {
+    "record_id": "tech:hazelcast",
+    "url": "https://www.hazelcast.com/plans",
+    "effective": "https://hazelcast.com/plans",
+    "code": "404",
+    "len": 182301
+  },
+  {
+    "record_id": "tech:hazelcast",
+    "url": "https://www.hazelcast.com/pricing-plans",
+    "effective": "https://hazelcast.com/pricing-plans",
+    "code": "404",
+    "len": 182301
+  },
+  {
+    "record_id": "tech:highcharts",
+    "url": "https://www.highcharts.com/pricing/",
+    "effective": "https://www.highcharts.com/pricing/",
+    "code": "404",
+    "len": 168698
+  },
+  {
+    "record_id": "tech:highcharts",
+    "url": "https://www.highcharts.com/pricing",
+    "effective": "https://www.highcharts.com/pricing",
+    "code": "404",
+    "len": 168698
+  },
+  {
+    "record_id": "tech:highcharts",
+    "url": "https://www.highcharts.com/plans",
+    "effective": "https://www.highcharts.com/plans/",
+    "code": "200",
+    "len": 246926
+  },
+  {
+    "record_id": "tech:highcharts",
+    "url": "https://www.highcharts.com/pricing-plans",
+    "effective": "https://www.highcharts.com/pricing-plans",
+    "code": "404",
+    "len": 168698
+  },
+  {
+    "record_id": "tech:highlight",
+    "url": "https://highlight.io/pricing",
+    "effective": "https://launchdarkly.com/",
+    "code": "200",
+    "len": 338340
+  },
+  {
+    "record_id": "tech:iar",
+    "url": "https://www.iar.com/pricing",
+    "effective": "https://www.iar.com/pricing",
+    "code": "404",
+    "len": 44428
+  },
+  {
+    "record_id": "tech:iar",
+    "url": "https://www.iar.com/plans",
+    "effective": "https://www.iar.com/plans",
+    "code": "404",
+    "len": 44428
+  },
+  {
+    "record_id": "tech:iar",
+    "url": "https://www.iar.com/pricing-plans",
+    "effective": "https://www.iar.com/pricing-plans",
+    "code": "404",
+    "len": 44428
+  },
+  {
+    "record_id": "tech:informix",
+    "url": "https://www.ibm.com/products/informix/pricing",
+    "effective": "https://www.ibm.com/products/informix",
+    "code": "200",
+    "len": 306539
+  },
+  {
+    "record_id": "tech:informix",
+    "url": "https://www.ibm.com/products/informix/plans",
+    "effective": "https://www.ibm.com/products",
+    "code": "200",
+    "len": 264503
+  },
+  {
+    "record_id": "tech:informix",
+    "url": "https://www.ibm.com/products/informix/pricing-plans",
+    "effective": "https://www.ibm.com/products",
+    "code": "200",
+    "len": 264503
+  },
+  {
+    "record_id": "tech:keeper",
+    "url": "https://www.keepersecurity.com/keeper-secrets-manager/pricing",
+    "effective": "https://www.keepersecurity.com/keeper-secrets-manager/pricing",
+    "code": "404",
+    "len": 58600
+  },
+  {
+    "record_id": "tech:keeper",
+    "url": "https://www.keepersecurity.com/keeper-secrets-manager/plans",
+    "effective": "https://www.keepersecurity.com/keeper-secrets-manager/plans",
+    "code": "404",
+    "len": 58600
+  },
+  {
+    "record_id": "tech:keeper",
+    "url": "https://www.keepersecurity.com/keeper-secrets-manager/pricing-plans",
+    "effective": "https://www.keepersecurity.com/keeper-secrets-manager/pricing-plans",
+    "code": "404",
+    "len": 58600
+  },
+  {
+    "record_id": "tech:lepton",
+    "url": "https://www.lepton.ai/pricing",
+    "effective": "https://www.lepton.ai/pricing",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:lepton",
+    "url": "https://www.lepton.ai/plans",
+    "effective": "https://www.lepton.ai/plans",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:lepton",
+    "url": "https://www.lepton.ai/pricing-plans",
+    "effective": "https://www.lepton.ai/pricing-plans",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:marqo",
+    "url": "https://www.marqo.ai/pricing",
+    "effective": "https://www.marqo.ai/book-demo",
+    "code": "200",
+    "len": 24717
+  },
+  {
+    "record_id": "tech:marqo",
+    "url": "https://www.marqo.ai/plans",
+    "effective": "https://www.marqo.ai/plans",
+    "code": "404",
+    "len": 51722
+  },
+  {
+    "record_id": "tech:marqo",
+    "url": "https://www.marqo.ai/pricing-plans",
+    "effective": "https://www.marqo.ai/pricing-plans",
+    "code": "404",
+    "len": 51722
+  },
+  {
+    "record_id": "tech:multion",
+    "url": "https://www.multion.ai/pricing",
+    "effective": "https://theagi.company/pricing",
+    "code": "404",
+    "len": 211879
+  },
+  {
+    "record_id": "tech:multion",
+    "url": "https://www.multion.ai/plans",
+    "effective": "https://theagi.company/plans",
+    "code": "404",
+    "len": 211879
+  },
+  {
+    "record_id": "tech:multion",
+    "url": "https://www.multion.ai/pricing-plans",
+    "effective": "https://theagi.company/pricing-plans",
+    "code": "404",
+    "len": 211879
+  },
+  {
+    "record_id": "tech:mysql",
+    "url": "https://www.mysql.com/products/community/",
+    "effective": "https://www.mysql.com/products/community/",
+    "code": "403",
+    "len": 3988
+  },
+  {
+    "record_id": "tech:mysql",
+    "url": "https://www.mysql.com/pricing",
+    "effective": "https://www.mysql.com/pricing",
+    "code": "403",
+    "len": 3988
+  },
+  {
+    "record_id": "tech:mysql",
+    "url": "https://www.mysql.com/plans",
+    "effective": "https://www.mysql.com/plans",
+    "code": "403",
+    "len": 3988
+  },
+  {
+    "record_id": "tech:mysql",
+    "url": "https://www.mysql.com/pricing-plans",
+    "effective": "https://www.mysql.com/pricing-plans",
+    "code": "403",
+    "len": 3988
+  },
+  {
+    "record_id": "tech:oceanbase",
+    "url": "https://www.oceanbase.com/pricing",
+    "effective": "https://www.oceanbase.com/pricing",
+    "code": "200",
+    "len": 156992
+  },
+  {
+    "record_id": "tech:oceanbase",
+    "url": "https://www.oceanbase.com/plans",
+    "effective": "https://www.oceanbase.com/plans",
+    "code": "200",
+    "len": 156986
+  },
+  {
+    "record_id": "tech:oceanbase",
+    "url": "https://www.oceanbase.com/pricing-plans",
+    "effective": "https://www.oceanbase.com/pricing-plans",
+    "code": "200",
+    "len": 157010
+  },
+  {
+    "record_id": "tech:oci",
+    "url": "https://www.oracle.com/cloud/pricing/",
+    "effective": "https://www.oracle.com/cloud/pricing/",
+    "code": "200",
+    "len": 63636
+  },
+  {
+    "record_id": "tech:oracle",
+    "url": "https://www.oracle.com/database/pricing",
+    "effective": "https://www.oracle.com/database/pricing/",
+    "code": "404",
+    "len": 2768
+  },
+  {
+    "record_id": "tech:oracle",
+    "url": "https://www.oracle.com/database/plans",
+    "effective": "https://www.oracle.com/database/plans/",
+    "code": "404",
+    "len": 2768
+  },
+  {
+    "record_id": "tech:oracle",
+    "url": "https://www.oracle.com/database/pricing-plans",
+    "effective": "https://www.oracle.com/database/pricing-plans/",
+    "code": "404",
+    "len": 2768
+  },
+  {
+    "record_id": "tech:orca-security",
+    "url": "https://orca.security/pricing",
+    "effective": "https://orca.security/pricing",
+    "code": "302",
+    "len": 0
+  },
+  {
+    "record_id": "tech:orca-security",
+    "url": "https://orca.security/plans",
+    "effective": "https://orca.security/plans",
+    "code": "302",
+    "len": 0
+  },
+  {
+    "record_id": "tech:orca-security",
+    "url": "https://orca.security/pricing-plans",
+    "effective": "https://orca.security/pricing-plans",
+    "code": "302",
+    "len": 0
+  },
+  {
+    "record_id": "tech:pachyderm",
+    "url": "https://www.pachyderm.com/pricing",
+    "effective": "https://www.pachyderm.com/pricing",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:pachyderm",
+    "url": "https://www.pachyderm.com/plans",
+    "effective": "https://www.pachyderm.com/plans",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:pachyderm",
+    "url": "https://www.pachyderm.com/pricing-plans",
+    "effective": "https://www.pachyderm.com/pricing-plans",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:patronus",
+    "url": "https://www.patronus.ai/pricing",
+    "effective": "https://www.patronus.ai/contact",
+    "code": "200",
+    "len": 94773
+  },
+  {
+    "record_id": "tech:patronus",
+    "url": "https://www.patronus.ai/plans",
+    "effective": "https://www.patronus.ai/plans",
+    "code": "404",
+    "len": 113378
+  },
+  {
+    "record_id": "tech:patronus",
+    "url": "https://www.patronus.ai/pricing-plans",
+    "effective": "https://www.patronus.ai/pricing-plans",
+    "code": "404",
+    "len": 113378
+  },
+  {
+    "record_id": "tech:paypal",
+    "url": "https://developer.paypal.com/home",
+    "effective": "https://developer.paypal.com/",
+    "code": "200",
+    "len": 116622
+  },
+  {
+    "record_id": "tech:paypal",
+    "url": "https://developer.paypal.com/pricing",
+    "effective": "https://developer.paypal.com/pricing",
+    "code": "404",
+    "len": 47104
+  },
+  {
+    "record_id": "tech:paypal",
+    "url": "https://developer.paypal.com/plans",
+    "effective": "https://developer.paypal.com/plans",
+    "code": "404",
+    "len": 47098
+  },
+  {
+    "record_id": "tech:paypal",
+    "url": "https://developer.paypal.com/pricing-plans",
+    "effective": "https://developer.paypal.com/pricing-plans",
+    "code": "404",
+    "len": 47122
+  },
+  {
+    "record_id": "tech:picovoice",
+    "url": "https://picovoice.ai/pricing",
+    "effective": "https://picovoice.ai/pricing/",
+    "code": "200",
+    "len": 1352
+  },
+  {
+    "record_id": "tech:picovoice",
+    "url": "https://picovoice.ai/plans",
+    "effective": "https://picovoice.ai/plans",
+    "code": "404",
+    "len": 825320
+  },
+  {
+    "record_id": "tech:picovoice",
+    "url": "https://picovoice.ai/pricing-plans",
+    "effective": "https://picovoice.ai/pricing-plans",
+    "code": "404",
+    "len": 825320
+  },
+  {
+    "record_id": "tech:prisma-cloud",
+    "url": "https://www.paloaltonetworks.com/prisma/cloud/pricing",
+    "effective": "https://www.paloaltonetworks.com/prisma/cloud/pricing",
+    "code": "404",
+    "len": 252589
+  },
+  {
+    "record_id": "tech:prisma-cloud",
+    "url": "https://www.paloaltonetworks.com/prisma/cloud/plans",
+    "effective": "https://www.paloaltonetworks.com/prisma/cloud/plans",
+    "code": "404",
+    "len": 252589
+  },
+  {
+    "record_id": "tech:prisma-cloud",
+    "url": "https://www.paloaltonetworks.com/prisma/cloud/pricing-plans",
+    "effective": "https://www.paloaltonetworks.com/prisma/cloud/pricing-plans",
+    "code": "404",
+    "len": 252589
+  },
+  {
+    "record_id": "tech:pymupdf",
+    "url": "https://pymupdf.readthedocs.io/pricing",
+    "effective": "https://pymupdf.readthedocs.io/pricing",
+    "code": "404",
+    "len": 32708
+  },
+  {
+    "record_id": "tech:pymupdf",
+    "url": "https://pymupdf.readthedocs.io/plans",
+    "effective": "https://pymupdf.readthedocs.io/plans",
+    "code": "404",
+    "len": 32708
+  },
+  {
+    "record_id": "tech:pymupdf",
+    "url": "https://pymupdf.readthedocs.io/pricing-plans",
+    "effective": "https://pymupdf.readthedocs.io/pricing-plans",
+    "code": "404",
+    "len": 32708
+  },
+  {
+    "record_id": "tech:qmake",
+    "url": "https://www.qt.io/pricing",
+    "effective": "https://www.qt.io/pricing",
+    "code": "200",
+    "len": 115367
+  },
+  {
+    "record_id": "tech:qmake",
+    "url": "https://www.qt.io/plans",
+    "effective": "https://www.qt.io/plans",
+    "code": "404",
+    "len": 95777
+  },
+  {
+    "record_id": "tech:qmake",
+    "url": "https://www.qt.io/pricing-plans",
+    "effective": "https://www.qt.io/pricing-plans",
+    "code": "404",
+    "len": 95777
+  },
+  {
+    "record_id": "tech:qt",
+    "url": "https://www.qt.io/pricing",
+    "effective": "https://www.qt.io/pricing",
+    "code": "200",
+    "len": 115367
+  },
+  {
+    "record_id": "tech:qt",
+    "url": "https://www.qt.io/plans",
+    "effective": "https://www.qt.io/plans",
+    "code": "404",
+    "len": 95777
+  },
+  {
+    "record_id": "tech:qt",
+    "url": "https://www.qt.io/pricing-plans",
+    "effective": "https://www.qt.io/pricing-plans",
+    "code": "404",
+    "len": 95777
+  },
+  {
+    "record_id": "tech:quickwit",
+    "url": "https://quickwit.io/pricing",
+    "effective": "https://quickwit.io/pricing",
+    "code": "404",
+    "len": 12667
+  },
+  {
+    "record_id": "tech:quickwit",
+    "url": "https://quickwit.io/plans",
+    "effective": "https://quickwit.io/plans",
+    "code": "404",
+    "len": 12667
+  },
+  {
+    "record_id": "tech:quickwit",
+    "url": "https://quickwit.io/pricing-plans",
+    "effective": "https://quickwit.io/pricing-plans",
+    "code": "404",
+    "len": 12667
+  },
+  {
+    "record_id": "tech:s3-vectors",
+    "url": "https://aws.amazon.com/s3/features/vectors/pricing",
+    "effective": "https://aws.amazon.com/s3/features/vectors/pricing/",
+    "code": "404",
+    "len": 304877
+  },
+  {
+    "record_id": "tech:s3-vectors",
+    "url": "https://aws.amazon.com/s3/features/vectors/plans",
+    "effective": "https://aws.amazon.com/s3/features/vectors/plans/",
+    "code": "404",
+    "len": 304877
+  },
+  {
+    "record_id": "tech:s3-vectors",
+    "url": "https://aws.amazon.com/s3/features/vectors/pricing-plans",
+    "effective": "https://aws.amazon.com/s3/features/vectors/pricing-plans/",
+    "code": "404",
+    "len": 304877
+  },
+  {
+    "record_id": "tech:scaleway",
+    "url": "https://www.scaleway.com/en/pricing/",
+    "effective": "https://www.scaleway.com/en/pricing/",
+    "code": "403",
+    "len": 2183
+  },
+  {
+    "record_id": "tech:scaleway",
+    "url": "https://www.scaleway.com/pricing",
+    "effective": "https://www.scaleway.com/pricing",
+    "code": "403",
+    "len": 2183
+  },
+  {
+    "record_id": "tech:scaleway",
+    "url": "https://www.scaleway.com/plans",
+    "effective": "https://www.scaleway.com/plans",
+    "code": "403",
+    "len": 2183
+  },
+  {
+    "record_id": "tech:scaleway",
+    "url": "https://www.scaleway.com/pricing-plans",
+    "effective": "https://www.scaleway.com/pricing-plans",
+    "code": "403",
+    "len": 2183
+  },
+  {
+    "record_id": "tech:sendgrid",
+    "url": "https://sendgrid.com/en/pricing",
+    "effective": "https://www.twilio.com/en-us/sendgrid",
+    "code": "200",
+    "len": 631629
+  },
+  {
+    "record_id": "tech:sendgrid",
+    "url": "https://sendgrid.com/pricing",
+    "effective": "https://www.twilio.com/en-us/sendgrid",
+    "code": "200",
+    "len": 631629
+  },
+  {
+    "record_id": "tech:sendgrid",
+    "url": "https://sendgrid.com/plans",
+    "effective": "https://www.twilio.com/en-us/sendgrid",
+    "code": "200",
+    "len": 631629
+  },
+  {
+    "record_id": "tech:sendgrid",
+    "url": "https://sendgrid.com/pricing-plans",
+    "effective": "https://www.twilio.com/en-us/sendgrid",
+    "code": "200",
+    "len": 631629
+  },
+  {
+    "record_id": "tech:sinch",
+    "url": "https://sinch.com/pricing",
+    "effective": "https://sinch.com/pricing/",
+    "code": "200",
+    "len": 311906
+  },
+  {
+    "record_id": "tech:sinch",
+    "url": "https://sinch.com/plans",
+    "effective": "https://sinch.com/plans/",
+    "code": "404",
+    "len": 263596
+  },
+  {
+    "record_id": "tech:sinch",
+    "url": "https://sinch.com/pricing-plans",
+    "effective": "https://sinch.com/pricing-plans/",
+    "code": "404",
+    "len": 263596
+  },
+  {
+    "record_id": "tech:soapui",
+    "url": "https://www.soapui.org/pricing",
+    "effective": "https://www.soapui.org/pricing",
+    "code": "404",
+    "len": 76708
+  },
+  {
+    "record_id": "tech:soapui",
+    "url": "https://www.soapui.org/plans",
+    "effective": "https://www.soapui.org/plans",
+    "code": "404",
+    "len": 76708
+  },
+  {
+    "record_id": "tech:soapui",
+    "url": "https://www.soapui.org/pricing-plans",
+    "effective": "https://www.soapui.org/pricing-plans",
+    "code": "404",
+    "len": 76708
+  },
+  {
+    "record_id": "tech:sora",
+    "url": "https://openai.com/sora/pricing",
+    "effective": "https://openai.com/sora/pricing/",
+    "code": "404",
+    "len": 144151
+  },
+  {
+    "record_id": "tech:sora",
+    "url": "https://openai.com/sora/plans",
+    "effective": "https://openai.com/sora/plans/",
+    "code": "404",
+    "len": 144140
+  },
+  {
+    "record_id": "tech:sora",
+    "url": "https://openai.com/sora/pricing-plans",
+    "effective": "https://openai.com/sora/pricing-plans/",
+    "code": "404",
+    "len": 144172
+  },
+  {
+    "record_id": "tech:starrocks",
+    "url": "https://www.starrocks.io/pricing",
+    "effective": "https://www.starrocks.io/pricing/",
+    "code": "404",
+    "len": 79
+  },
+  {
+    "record_id": "tech:starrocks",
+    "url": "https://www.starrocks.io/plans",
+    "effective": "https://www.starrocks.io/plans/",
+    "code": "404",
+    "len": 79
+  },
+  {
+    "record_id": "tech:starrocks",
+    "url": "https://www.starrocks.io/pricing-plans",
+    "effective": "https://www.starrocks.io/pricing-plans/",
+    "code": "404",
+    "len": 79
+  },
+  {
+    "record_id": "tech:sublime-text",
+    "url": "https://www.sublimetext.com/pricing",
+    "effective": "https://www.sublimetext.com/pricing",
+    "code": "404",
+    "len": 1208
+  },
+  {
+    "record_id": "tech:sublime-text",
+    "url": "https://www.sublimetext.com/plans",
+    "effective": "https://www.sublimetext.com/plans",
+    "code": "404",
+    "len": 1208
+  },
+  {
+    "record_id": "tech:sublime-text",
+    "url": "https://www.sublimetext.com/pricing-plans",
+    "effective": "https://www.sublimetext.com/pricing-plans",
+    "code": "404",
+    "len": 1208
+  },
+  {
+    "record_id": "tech:superglue",
+    "url": "https://superglue.ai/pricing",
+    "effective": "https://superglue.ai/pricing/",
+    "code": "200",
+    "len": 170165
+  },
+  {
+    "record_id": "tech:superglue",
+    "url": "https://superglue.ai/plans",
+    "effective": "https://superglue.ai/404.html",
+    "code": "200",
+    "len": 157735
+  },
+  {
+    "record_id": "tech:superglue",
+    "url": "https://superglue.ai/pricing-plans",
+    "effective": "https://superglue.ai/404.html",
+    "code": "200",
+    "len": 157735
+  },
+  {
+    "record_id": "tech:tencent",
+    "url": "https://www.tencentcloud.com/pricing",
+    "effective": "https://www.tencentcloud.com/pricing",
+    "code": "200",
+    "len": 24565
+  },
+  {
+    "record_id": "tech:tencent",
+    "url": "https://www.tencentcloud.com/plans",
+    "effective": "https://www.tencentcloud.com/plans",
+    "code": "200",
+    "len": 25234
+  },
+  {
+    "record_id": "tech:tencent",
+    "url": "https://www.tencentcloud.com/pricing-plans",
+    "effective": "https://www.tencentcloud.com/pricing-plans",
+    "code": "200",
+    "len": 25108
+  },
+  {
+    "record_id": "tech:teradata",
+    "url": "https://www.teradata.com/pricing",
+    "effective": "https://www.teradata.com/pricing",
+    "code": "200",
+    "len": 97737
+  },
+  {
+    "record_id": "tech:teradata",
+    "url": "https://www.teradata.com/plans",
+    "effective": "https://www.teradata.com/plans",
+    "code": "404",
+    "len": 52151
+  },
+  {
+    "record_id": "tech:teradata",
+    "url": "https://www.teradata.com/pricing-plans",
+    "effective": "https://www.teradata.com/pricing-plans",
+    "code": "404",
+    "len": 52151
+  },
+  {
+    "record_id": "tech:terminusdb",
+    "url": "https://terminusdb.com/pricing",
+    "effective": "https://terminusdb.com/pricing/",
+    "code": "200",
+    "len": 65219
+  },
+  {
+    "record_id": "tech:terminusdb",
+    "url": "https://terminusdb.com/plans",
+    "effective": "https://terminusdb.com/plans",
+    "code": "404",
+    "len": 44038
+  },
+  {
+    "record_id": "tech:terminusdb",
+    "url": "https://terminusdb.com/pricing-plans",
+    "effective": "https://terminusdb.com/pricing-plans",
+    "code": "404",
+    "len": 44038
+  },
+  {
+    "record_id": "tech:traefik",
+    "url": "https://traefik.io/pricing",
+    "effective": "https://traefik.io/pricing",
+    "code": "200",
+    "len": 130593
+  },
+  {
+    "record_id": "tech:traefik",
+    "url": "https://traefik.io/plans",
+    "effective": "https://traefik.io/plans",
+    "code": "404",
+    "len": 74620
+  },
+  {
+    "record_id": "tech:traefik",
+    "url": "https://traefik.io/pricing-plans",
+    "effective": "https://traefik.io/pricing-plans",
+    "code": "404",
+    "len": 74620
+  },
+  {
+    "record_id": "tech:trino",
+    "url": "https://trino.io/pricing",
+    "effective": "https://trino.io/pricing",
+    "code": "404",
+    "len": 10205
+  },
+  {
+    "record_id": "tech:trino",
+    "url": "https://trino.io/plans",
+    "effective": "https://trino.io/plans",
+    "code": "404",
+    "len": 10205
+  },
+  {
+    "record_id": "tech:trino",
+    "url": "https://trino.io/pricing-plans",
+    "effective": "https://trino.io/pricing-plans",
+    "code": "404",
+    "len": 10205
+  },
+  {
+    "record_id": "tech:typesense",
+    "url": "https://cloud.typesense.org/pricing",
+    "effective": "https://cloud.typesense.org/pricing/calculator",
+    "code": "200",
+    "len": 61198
+  },
+  {
+    "record_id": "tech:ultralight",
+    "url": "https://ultralightjs.com/pricing",
+    "effective": "https://ultralightjs.com/pricing",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:ultralight",
+    "url": "https://ultralightjs.com/plans",
+    "effective": "https://ultralightjs.com/plans",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:ultralight",
+    "url": "https://ultralightjs.com/pricing-plans",
+    "effective": "https://ultralightjs.com/pricing-plans",
+    "code": "000",
+    "len": 0
+  },
+  {
+    "record_id": "tech:unsloth",
+    "url": "https://unsloth.ai/pricing",
+    "effective": "https://unsloth.ai/pricing",
+    "code": "404",
+    "len": 566
+  },
+  {
+    "record_id": "tech:unsloth",
+    "url": "https://unsloth.ai/plans",
+    "effective": "https://unsloth.ai/plans",
+    "code": "404",
+    "len": 566
+  },
+  {
+    "record_id": "tech:unsloth",
+    "url": "https://unsloth.ai/pricing-plans",
+    "effective": "https://unsloth.ai/pricing-plans",
+    "code": "404",
+    "len": 566
+  },
+  {
+    "record_id": "tech:amazon-s3",
+    "url": "https://aws.amazon.com/s3/pricing/",
+    "effective": "https://aws.amazon.com/s3/pricing/",
+    "code": "200",
+    "len": 531964
+  },
+  {
+    "record_id": "tech:blacksmith",
+    "url": "https://blacksmith.sh/pricing",
+    "effective": "https://www.blacksmith.sh/pricing",
+    "code": "200",
+    "len": 148792
+  },
+  {
+    "record_id": "tech:ovh",
+    "url": "https://www.ovhcloud.com/en/pricing/",
+    "effective": "https://www.ovhcloud.com/en/pricing/",
+    "code": "404",
+    "len": 1031315
+  },
+  {
+    "record_id": "tech:ovh",
+    "url": "https://www.ovhcloud.com/pricing",
+    "effective": "https://www.ovhcloud.com/pricing",
+    "code": "404",
+    "len": 1031315
+  },
+  {
+    "record_id": "tech:ovh",
+    "url": "https://www.ovhcloud.com/plans",
+    "effective": "https://www.ovhcloud.com/plans",
+    "code": "404",
+    "len": 1031315
+  },
+  {
+    "record_id": "tech:ovh",
+    "url": "https://www.ovhcloud.com/pricing-plans",
+    "effective": "https://www.ovhcloud.com/pricing-plans",
+    "code": "404",
+    "len": 1031315
+  },
+  {
+    "record_id": "tech:segment",
+    "url": "https://segment.com/pricing/",
+    "effective": "https://www.twilio.com/en-us/pricing/customer-data",
+    "code": "200",
+    "len": 852449
+  },
+  {
+    "record_id": "tech:segment",
+    "url": "https://segment.com/pricing",
+    "effective": "https://www.twilio.com/en-us/pricing/customer-data",
+    "code": "200",
+    "len": 852449
+  },
+  {
+    "record_id": "tech:segment",
+    "url": "https://segment.com/plans",
+    "effective": "https://www.twilio.com/en-us/pricing/customer-data",
+    "code": "200",
+    "len": 852449
+  },
+  {
+    "record_id": "tech:segment",
+    "url": "https://segment.com/pricing-plans",
+    "effective": "https://www.twilio.com/en-us/pricing/customer-data",
+    "code": "200",
+    "len": 852449
+  },
+  {
+    "record_id": "tech:wiz",
+    "url": "https://www.wiz.io/pricing",
+    "effective": "https://www.wiz.io/pricing",
+    "code": "200",
+    "len": 346388
+  },
+  {
+    "record_id": "tech:wiz",
+    "url": "https://www.wiz.io/plans",
+    "effective": "https://www.wiz.io/plans",
+    "code": "404",
+    "len": 78925
+  },
+  {
+    "record_id": "tech:wiz",
+    "url": "https://www.wiz.io/pricing-plans",
+    "effective": "https://www.wiz.io/pricing-plans",
+    "code": "404",
+    "len": 78925
+  }
+]

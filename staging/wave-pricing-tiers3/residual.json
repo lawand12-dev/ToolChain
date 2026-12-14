@@ -1,0 +1,558 @@
+[
+  {
+    "record_id": "mcp:oracle-mcp",
+    "reason": "page has $ but no tier/price pattern",
+    "url": "https://www.oracle.com/autonomous-database/pricing/"
+  },
+  {
+    "record_id": "plugin:tabnine",
+    "reason": "contact-sales only (fetched page has no numbers)",
+    "url": "https://www.tricentis.com/contact-us?utm_source=www.tabnine.com&utm_medium=referral&utm_campaign=redirect"
+  },
+  {
+    "record_id": "tech:amazon-ec2",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://aws.amazon.com/ec2/pricing/",
+      "https://aws.amazon.com/ec2/pricing",
+      "https://aws.amazon.com/ec2/plans",
+      "https://aws.amazon.com/ec2/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.aquasec.com/plans",
+      "https://www.aquasec.com/pricing-plans",
+      "https://www.aquasec.com/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:arangodb",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.arangodb.com/plans",
+      "https://www.arangodb.com/pricing-plans",
+      "https://www.arangodb.com/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:aws",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://aws.amazon.com/pricing/",
+      "https://aws.amazon.com/pricing",
+      "https://aws.amazon.com/pricing-plans",
+      "https://aws.amazon.com/plans"
+    ]
+  },
+  {
+    "record_id": "tech:berkeley-db",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://docs.oracle.com/database/bdb181/html/index.html/pricing",
+      "https://docs.oracle.com/database/bdb181/html/index.html/pricing-plans",
+      "https://docs.oracle.com/database/bdb181/html/index.html/plans"
+    ]
+  },
+  {
+    "record_id": "tech:braintree",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://developer.paypal.com/braintree/pricing",
+      "https://www.braintreepayments.com/products-and-features",
+      "https://developer.paypal.com/braintree/plans",
+      "https://developer.paypal.com/braintree/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:bytewax",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.bytewax.io/pricing",
+      "https://www.bytewax.io/plans",
+      "https://www.bytewax.io/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:chronosphere",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://chronosphere.io/pricing-plans",
+      "https://chronosphere.io/plans",
+      "https://chronosphere.io/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:cirrusci",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://cirrus-ci.org/plans",
+      "https://cirrus-ci.org/pricing",
+      "https://cirrus-ci.org/pricing-plans",
+      "https://cirrus-ci.org/pricing/"
+    ]
+  },
+  {
+    "record_id": "tech:cloudant",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.ibm.com/products/cloudant/plans",
+      "https://www.ibm.com/products/cloudant/pricing-plans",
+      "https://www.ibm.com/products/cloudant/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:codesandbox-sdk",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://codesandbox.io/pricing-plans",
+      "https://codesandbox.io/plans",
+      "https://codesandbox.io/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:daily",
+    "reason": "page has $ but no tier/price pattern",
+    "url": "https://www.daily.co/pricing/"
+  },
+  {
+    "record_id": "tech:dbeaver",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://dbeaver.io/pricing-plans",
+      "https://dbeaver.io/plans",
+      "https://dbeaver.io/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:devto",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://dev.to/pricing",
+      "https://dev.to/plans",
+      "https://dev.to/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:dgraph",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://dgraph.io/pricing-plans",
+      "https://dgraph.io/plans",
+      "https://dgraph.io/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:equinix-metal",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://metal.equinix.com/pricing/",
+      "https://metal.equinix.com/pricing-plans",
+      "https://metal.equinix.com/pricing",
+      "https://metal.equinix.com/plans"
+    ]
+  },
+  {
+    "record_id": "tech:galileo",
+    "reason": "contact-sales only (fetched page has no numbers)",
+    "url": "https://www.splunk.com/en_us/products/agent-observability.html"
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.huawei.com/en/products/database/gaussdb/pricing",
+      "https://www.huawei.com/en/products/database/gaussdb/plans",
+      "https://www.huawei.com/en/products/database/gaussdb/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:gcp",
+    "reason": "page has $ but no tier/price pattern",
+    "url": "https://cloud.google.com/pricing"
+  },
+  {
+    "record_id": "tech:grav",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://getgrav.org/pricing-plans",
+      "https://getgrav.org/pricing",
+      "https://getgrav.org/plans"
+    ]
+  },
+  {
+    "record_id": "tech:groq",
+    "reason": "page has $ but no tier/price pattern",
+    "url": "https://groq.com/"
+  },
+  {
+    "record_id": "tech:hashicorp-vault",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.vaultproject.io/pricing",
+      "https://www.hashicorp.com/products/vault/pricing",
+      "https://www.vaultproject.io/plans",
+      "https://www.vaultproject.io/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:hazelcast",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.hazelcast.com/pricing",
+      "https://www.hazelcast.com/pricing-plans",
+      "https://www.hazelcast.com/plans"
+    ]
+  },
+  {
+    "record_id": "tech:highcharts",
+    "reason": "contact-sales only (fetched page has no numbers)",
+    "url": "https://www.highcharts.com/plans/"
+  },
+  {
+    "record_id": "tech:highlight",
+    "reason": "page has $ but no tier/price pattern",
+    "url": "https://launchdarkly.com/"
+  },
+  {
+    "record_id": "tech:iar",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.iar.com/pricing-plans",
+      "https://www.iar.com/plans",
+      "https://www.iar.com/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:informix",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.ibm.com/products/informix/pricing",
+      "https://www.ibm.com/products/informix/plans",
+      "https://www.ibm.com/products/informix/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:keeper",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.keepersecurity.com/keeper-secrets-manager/pricing-plans",
+      "https://www.keepersecurity.com/keeper-secrets-manager/pricing",
+      "https://www.keepersecurity.com/keeper-secrets-manager/plans"
+    ]
+  },
+  {
+    "record_id": "tech:lepton",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.lepton.ai/pricing-plans",
+      "https://www.lepton.ai/pricing",
+      "https://www.lepton.ai/plans"
+    ]
+  },
+  {
+    "record_id": "tech:marqo",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.marqo.ai/pricing-plans",
+      "https://www.marqo.ai/plans",
+      "https://www.marqo.ai/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:multion",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.multion.ai/pricing",
+      "https://www.multion.ai/pricing-plans",
+      "https://www.multion.ai/plans"
+    ]
+  },
+  {
+    "record_id": "tech:mysql",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.mysql.com/pricing",
+      "https://www.mysql.com/pricing-plans",
+      "https://www.mysql.com/products/community/",
+      "https://www.mysql.com/plans"
+    ]
+  },
+  {
+    "record_id": "tech:oceanbase",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.oceanbase.com/pricing",
+      "https://www.oceanbase.com/pricing-plans",
+      "https://www.oceanbase.com/plans"
+    ]
+  },
+  {
+    "record_id": "tech:oci",
+    "reason": "page has $ but no tier/price pattern",
+    "url": "https://www.oracle.com/cloud/pricing/"
+  },
+  {
+    "record_id": "tech:oracle",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.oracle.com/database/plans",
+      "https://www.oracle.com/database/pricing-plans",
+      "https://www.oracle.com/database/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:orca-security",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://orca.security/pricing-plans",
+      "https://orca.security/pricing",
+      "https://orca.security/plans"
+    ]
+  },
+  {
+    "record_id": "tech:pachyderm",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.pachyderm.com/plans",
+      "https://www.pachyderm.com/pricing",
+      "https://www.pachyderm.com/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:patronus",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.patronus.ai/plans",
+      "https://www.patronus.ai/pricing",
+      "https://www.patronus.ai/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:paypal",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://developer.paypal.com/pricing",
+      "https://developer.paypal.com/plans",
+      "https://developer.paypal.com/home",
+      "https://developer.paypal.com/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:picovoice",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://picovoice.ai/pricing",
+      "https://picovoice.ai/pricing-plans",
+      "https://picovoice.ai/plans"
+    ]
+  },
+  {
+    "record_id": "tech:prisma-cloud",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.paloaltonetworks.com/prisma/cloud/pricing",
+      "https://www.paloaltonetworks.com/prisma/cloud/plans",
+      "https://www.paloaltonetworks.com/prisma/cloud/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:pymupdf",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://pymupdf.readthedocs.io/pricing",
+      "https://pymupdf.readthedocs.io/plans",
+      "https://pymupdf.readthedocs.io/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:qmake",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.qt.io/pricing-plans",
+      "https://www.qt.io/pricing",
+      "https://www.qt.io/plans"
+    ]
+  },
+  {
+    "record_id": "tech:qt",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.qt.io/pricing-plans",
+      "https://www.qt.io/pricing",
+      "https://www.qt.io/plans"
+    ]
+  },
+  {
+    "record_id": "tech:quickwit",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://quickwit.io/plans",
+      "https://quickwit.io/pricing-plans",
+      "https://quickwit.io/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:s3-vectors",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://aws.amazon.com/s3/features/vectors/plans",
+      "https://aws.amazon.com/s3/features/vectors/pricing",
+      "https://aws.amazon.com/s3/features/vectors/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:scaleway",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.scaleway.com/pricing",
+      "https://www.scaleway.com/plans",
+      "https://www.scaleway.com/pricing-plans",
+      "https://www.scaleway.com/en/pricing/"
+    ]
+  },
+  {
+    "record_id": "tech:sendgrid",
+    "reason": "contact-sales only (fetched page has no numbers)",
+    "url": "https://www.twilio.com/en-us/sendgrid"
+  },
+  {
+    "record_id": "tech:sinch",
+    "reason": "contact-sales only (fetched page has no numbers)",
+    "url": "https://sinch.com/pricing/"
+  },
+  {
+    "record_id": "tech:soapui",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.soapui.org/pricing-plans",
+      "https://www.soapui.org/pricing",
+      "https://www.soapui.org/plans"
+    ]
+  },
+  {
+    "record_id": "tech:sora",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://openai.com/sora/pricing-plans",
+      "https://openai.com/sora/pricing",
+      "https://openai.com/sora/plans"
+    ]
+  },
+  {
+    "record_id": "tech:starrocks",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.starrocks.io/plans",
+      "https://www.starrocks.io/pricing",
+      "https://www.starrocks.io/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:sublime-text",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.sublimetext.com/pricing-plans",
+      "https://www.sublimetext.com/plans",
+      "https://www.sublimetext.com/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:superglue",
+    "reason": "contact-sales only (fetched page has no numbers)",
+    "url": "https://superglue.ai/404.html"
+  },
+  {
+    "record_id": "tech:tencent",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.tencentcloud.com/plans",
+      "https://www.tencentcloud.com/pricing",
+      "https://www.tencentcloud.com/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:teradata",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.teradata.com/pricing-plans",
+      "https://www.teradata.com/plans",
+      "https://www.teradata.com/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:terminusdb",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://terminusdb.com/pricing",
+      "https://terminusdb.com/plans",
+      "https://terminusdb.com/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:traefik",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://traefik.io/pricing",
+      "https://traefik.io/pricing-plans",
+      "https://traefik.io/plans"
+    ]
+  },
+  {
+    "record_id": "tech:trino",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://trino.io/pricing",
+      "https://trino.io/pricing-plans",
+      "https://trino.io/plans"
+    ]
+  },
+  {
+    "record_id": "tech:ultralight",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://ultralightjs.com/plans",
+      "https://ultralightjs.com/pricing",
+      "https://ultralightjs.com/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:unsloth",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://unsloth.ai/pricing-plans",
+      "https://unsloth.ai/plans",
+      "https://unsloth.ai/pricing"
+    ]
+  },
+  {
+    "record_id": "tech:ovh",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.ovhcloud.com/pricing-plans",
+      "https://www.ovhcloud.com/pricing",
+      "https://www.ovhcloud.com/plans",
+      "https://www.ovhcloud.com/en/pricing/"
+    ]
+  },
+  {
+    "record_id": "tech:segment",
+    "reason": "contact-sales only (fetched page has no numbers)",
+    "url": "https://www.twilio.com/en-us/pricing/customer-data"
+  },
+  {
+    "record_id": "tech:wiz",
+    "reason": "no pricing page with prices fetched",
+    "tried": [
+      "https://www.wiz.io/pricing",
+      "https://www.wiz.io/plans",
+      "https://www.wiz.io/pricing-plans"
+    ]
+  },
+  {
+    "record_id": "tech:typesense",
+    "reason": "curl regex matched testimonial text; no named tiers extracted — needs manual page read"
+  }
+]

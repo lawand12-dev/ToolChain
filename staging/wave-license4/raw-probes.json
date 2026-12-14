@@ -1,0 +1,80 @@
+[
+  {
+    "record_id": "resource:glue",
+    "slug": "nyu-mll/glue-baselines",
+    "file": null,
+    "head": ""
+  },
+  {
+    "record_id": "resource:javascript30",
+    "slug": "wesbos/JavaScript30",
+    "file": null,
+    "head": ""
+  },
+  {
+    "record_id": "resource:webassembly-specification",
+    "slug": "WebAssembly/spec",
+    "file": "LICENSE",
+    "head": "Please see the LICENSE file in each top-level directory for the terms applicable to that directory and its relative sub-directories.  The relevant directories and licenses are:  document/       - W3C Software and Document Notice and License specification/  - W3C Software and Document Notice and License spectec/        - Apache License 2.0 interpreter/    - Apache License 2.0 test/           - Apac"
+  },
+  {
+    "record_id": "skill:composio-awesome-claude-skills",
+    "slug": "ComposioHQ/awesome-claude-skills",
+    "file": null,
+    "head": ""
+  },
+  {
+    "record_id": "skill:travisvn-awesome-claude-skills",
+    "slug": "travisvn/awesome-claude-skills",
+    "file": null,
+    "head": ""
+  },
+  {
+    "record_id": "tech:awk",
+    "slug": "onetrueawk/awk",
+    "file": "LICENSE",
+    "head": "/**************************************************************** Copyright (C) Lucent Technologies 1997 All Rights Reserved  Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appear in all copies and that both that the copyright notice and this permission notice and warran"
+  },
+  {
+    "record_id": "tech:balena",
+    "slug": "balena-os/balenaos",
+    "file": null,
+    "head": ""
+  },
+  {
+    "record_id": "tech:j",
+    "slug": "jsoftware/jsource",
+    "file": null,
+    "head": ""
+  },
+  {
+    "record_id": "tech:kate",
+    "slug": "KDE/kate",
+    "file": null,
+    "head": ""
+  },
+  {
+    "record_id": "tech:lisp",
+    "slug": "sbcl/sbcl",
+    "file": "COPYING",
+    "head": "Steel Bank Common Lisp (SBCL) is free software, and comes with absolutely no warranty.  SBCL is derived from CMUCL, which was released into the public domain, subject only to the BSD-style \"free, but credit must be given and copyright notices must be retained\" licenses in the LOOP macro (from MIT and Symbolics) and in the PCL implementation of CLOS (from Xerox).  After CMUCL was released into the "
+  },
+  {
+    "record_id": "tech:openbmc",
+    "slug": "openbmc/openbmc",
+    "file": null,
+    "head": ""
+  },
+  {
+    "record_id": "tech:openssh",
+    "slug": "openssh/openssh-portable",
+    "file": null,
+    "head": ""
+  },
+  {
+    "record_id": "tech:qt",
+    "slug": "qt/qtbase",
+    "file": null,
+    "head": ""
+  }
+]

@@ -21,6 +21,10 @@ pricing:
   summary: "Pay-per-use storage, request and data-transfer pricing varies by class and region; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Usage-based pricing quoted on official page: $0.0265 per GB for the first '
 platforms: ["cloud"]
 languages: []
 software_status:

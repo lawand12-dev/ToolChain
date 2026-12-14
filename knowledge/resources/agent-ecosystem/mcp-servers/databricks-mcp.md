@@ -29,6 +29,10 @@ pricing:
   model: "usage_based"
   summary: "Managed MCP runs on Databricks usage-based pricing (pricing based on compute usage; e.g. Data Warehousing starting at $0.22/DBU), per official Databricks pricing page."
   status: verified
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Usage-based pricing quoted on official page: $ 0.15 / DBU Orchestrate data processin'
 platforms: [cloud]
 languages: []
 software_status:

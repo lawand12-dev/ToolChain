@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary SaaS billed per minute of runner usage per the official pricing page; exact per-minute rates are not pinned in this entry."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Usage-based pricing quoted on official page: $0.004 /min '
 platforms: ["linux", "cloud"]
 software_status:
   state: "active"
@@ -93,6 +97,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:blacksmith: license.spdx (source: https://blacksmith.sh/pricing).'
     source_url: https://blacksmith.sh/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:blacksmith: pricing.tiers (source: https://www.blacksmith.sh/pricing).'
+    source_url: https://www.blacksmith.sh/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:
