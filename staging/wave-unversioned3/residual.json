@@ -1,0 +1,174 @@
+[
+  {
+    "record_id": "mcp:slack-mcp",
+    "reason": "Hosted remote MCP endpoint (spec.remote_url https://mcp.slack.com/mcp); the record declares no package name or registry identity. npm @slack/mcp-server returned HTTP 404 this session. No product package version to draft."
+  },
+  {
+    "record_id": "resource:clickbench",
+    "reason": "Benchmark harness repository (github_repo ClickHouse/ClickBench); GitHub releases list returned 0 items this session and no npm/PyPI/crates package identity exists. Not a versioned product."
+  },
+  {
+    "record_id": "resource:eshoponweb",
+    "reason": ".NET reference application; GitHub repo archived=true this session and releases/latest returned 404. No package registry identity (sample app, not a published product)."
+  },
+  {
+    "record_id": "resource:spiffe-specification",
+    "reason": "Specification repository (spiffe/spiffe); releases/latest returned 404 and no package identity is declared. SPIRE implementation releases belong to a different product."
+  },
+  {
+    "record_id": "resource:spring-petclinic",
+    "reason": "Reference sample application; releases/latest returned 404 and no npm/PyPI/crates package identity exists. No product release version."
+  },
+  {
+    "record_id": "resource:swe-smith",
+    "reason": "Record github_repo SWE-smith/SWE-smith returned HTTP 404 this session and PyPI swe-smith returned HTTP 404. A canonical repo SWE-bench/SWE-smith exists, but it is not the record's links.repository, so package identity is ambiguous and no draft is made."
+  },
+  {
+    "record_id": "tech:amazon-s3",
+    "reason": "Rolling cloud service; no package identity in the record (AWS SDKs are separate products). No latest_stable."
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "SaaS platform with no package name or registry identity in the record. No latest_stable."
+  },
+  {
+    "record_id": "tech:artichoke",
+    "reason": "crates.io artichoke is version 0.0.0, described as 'Empty crate, used only to reserve the name'; PyPI artichoke 0.4.3 is an unrelated WSGI framework. GitHub repo is archived=true and its releases list has 0 items. Artichoke's real crates are separately versioned monorepo sub-packages, so no single product version."
+  },
+  {
+    "record_id": "tech:augment-code",
+    "reason": "Multi-component product: npm @augmentcode/auggie 1.2.3 covers only the CLI, while the IDE extension ships on a separate version line (prior pass: 0.904.1). No single product latest_stable."
+  },
+  {
+    "record_id": "tech:composio",
+    "reason": "Monorepo with per-package releases; releases/latest this session is '@composio/cli@0.6.7', a CLI sub-package, not a single Composio product version."
+  },
+  {
+    "record_id": "tech:confluence",
+    "reason": "SaaS with Cloud/Data Center ambiguity and no package identity in the record. No latest_stable."
+  },
+  {
+    "record_id": "tech:cursor",
+    "reason": "Rolling SaaS/desktop application; no package identity in the record. No latest_stable."
+  },
+  {
+    "record_id": "tech:datomic",
+    "reason": "Commercial database distributed outside the enumerated npm/PyPI/crates/GitHub registries (private Maven/artifacts); no package identity in the record. No latest_stable."
+  },
+  {
+    "record_id": "tech:ecos",
+    "reason": "Bare-metal RTOS distributed via sourceware git; no npm/PyPI/crates package identity. PyPI 'ecos' is the unrelated ECOS solver. No product version."
+  },
+  {
+    "record_id": "tech:electric",
+    "reason": "Monorepo; the repository now redirects to neondatabase/electric and publishes per-package releases such as @electric-sql/*. No single product version (sub-packages excluded by rule)."
+  },
+  {
+    "record_id": "tech:electrode",
+    "reason": "Monorepo of separately versioned @xarc/electrode packages; releases/latest returned 404 this session. No single framework latest_stable."
+  },
+  {
+    "record_id": "tech:fusionjs",
+    "reason": "Releases are date/codename monorepo tags; releases/latest this session is 'releases/2022-10-25/194430/autumn-hill' (2022-10-26) covering many sub-packages. No single framework version."
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "reason": "Huawei database offered across multiple concurrent version lines and deployment modes; no package identity. No single latest_stable."
+  },
+  {
+    "record_id": "tech:github-copilot",
+    "reason": "Rolling SaaS/editor feature; no package identity in the record. No latest_stable."
+  },
+  {
+    "record_id": "tech:gluon",
+    "reason": "Gluon Mobile ships as Maven artifacts with the com.gluonhq GluonFX plugin, outside the enumerated npm/PyPI/crates/GitHub registries; multi-artifact, no single product version."
+  },
+  {
+    "record_id": "tech:go-fuzz",
+    "reason": "GitHub releases list returned 0 items this session; installed as a Go module only, with no npm/PyPI/crates package identity. No tagged stable release."
+  },
+  {
+    "record_id": "tech:iar",
+    "reason": "Commercial IDE with per-architecture product variants (Arm/RH850/RISC-V/RL78/RX); no registry package identity. No single latest_stable."
+  },
+  {
+    "record_id": "tech:informix",
+    "reason": "Commercial IBM database with multiple active version lines; no package identity in the record. No single latest_stable."
+  },
+  {
+    "record_id": "tech:jetpack-compose",
+    "reason": "AndroidX/Maven artifacts versioned per artifact and via the Compose BOM, outside the enumerated registries; no single Compose version."
+  },
+  {
+    "record_id": "tech:keystone",
+    "reason": "Monorepo date-tag release (latest tag '2026-11-26') updating multiple @keystone-6 packages at different versions (core, auth, fields-document, create-keystone-app). No single product version."
+  },
+  {
+    "record_id": "tech:laminas",
+    "reason": "Federation of separately versioned Composer components; releases/latest returned 404 this session and Packagist is outside the enumerated registries. No single framework latest_stable."
+  },
+  {
+    "record_id": "tech:lldb",
+    "reason": "Released as part of the LLVM monorepo/release train with no own package; PyPI lldb returned HTTP 404 this session. No LLDB-specific latest_stable."
+  },
+  {
+    "record_id": "tech:metasploit",
+    "reason": "GitHub releases list returned 0 items this session; no npm/PyPI/crates package identity in the record. No stable release version."
+  },
+  {
+    "record_id": "tech:nessus",
+    "reason": "Commercial scanner distributed as a binary; no registry package identity in the record. No latest_stable."
+  },
+  {
+    "record_id": "tech:ngrok",
+    "reason": "No official package identity for the ngrok agent; npm 'ngrok' is a third-party wrapper (repository bubenshchykov/ngrok) and its latest dist-tag 5.0.0-beta.2 is a prerelease. No draft."
+  },
+  {
+    "record_id": "tech:notion",
+    "reason": "SaaS product; npm 'notion' 0.0.1 is an unrelated login/auth package (repository dodekeract/notion). No product package identity."
+  },
+  {
+    "record_id": "tech:openai-swarm",
+    "reason": "GitHub releases list returned 0 items this session. PyPI openai-swarm 0.1.1 lists author 'OpenAI Solutions' and no project URLs, so it cannot be tied to openai/swarm; the official install is git-only. Unverified identity, no draft."
+  },
+  {
+    "record_id": "tech:polardb",
+    "reason": "Releases/latest returned 404 this session and Alibaba Cloud documents multiple PolarDB products with separate engines; no package identity. No single latest_stable."
+  },
+  {
+    "record_id": "tech:postman",
+    "reason": "SaaS/desktop application; npm 'postman' 0.2.0 is unrelated ('The Postman will help deliver messages around your application'). No product package identity."
+  },
+  {
+    "record_id": "tech:pub",
+    "reason": "Bundled with the Dart SDK and has no own package; GitHub releases/latest is the 2018 SDK dev tag 'SDK-2.0.0-dev.41.0'. No numeric pub version."
+  },
+  {
+    "record_id": "tech:sap-hana",
+    "reason": "Commercial database with no product-level package identity (client drivers such as hdbcli are separate); documentation page unavailable in prior pass. No latest_stable."
+  },
+  {
+    "record_id": "tech:sciter",
+    "reason": "GitHub repo archived=true this session and releases/latest returned 404; the SDK is distributed as downloads with no npm/PyPI/crates package identity. No single latest_stable."
+  },
+  {
+    "record_id": "tech:sinch",
+    "reason": "Multi-product SaaS API platform with per-API versions; no single product package identity. No latest_stable."
+  },
+  {
+    "record_id": "tech:sonarcloud",
+    "reason": "Fully managed SaaS with no version string or package identity in the record. No latest_stable."
+  },
+  {
+    "record_id": "tech:turbopack",
+    "reason": "npm 'turbopack' 0.0.1 has no description or repository metadata and is not the Vercel bundler; Turbopack ships inside Next.js and follows Next.js versions. No standalone latest_stable."
+  },
+  {
+    "record_id": "tech:wiz",
+    "reason": "SaaS platform with no package identity in the record. No latest_stable."
+  },
+  {
+    "record_id": "tech:javascriptcore",
+    "reason": "Rolls with WebKit trunk/Safari and has no standalone package or version; no package identity in the record. No latest_stable."
+  }
+]

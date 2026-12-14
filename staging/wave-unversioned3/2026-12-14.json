@@ -1,0 +1,42 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "wave-unversioned3 registry API evidence (npm, PyPI, crates, GitHub)",
+  "drafts": [
+    {
+      "record_id": "resource:commit0",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pypi.org/pypi/commit0/json",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.1.8",
+          "evidence_note": "PyPI commit0: info.version='0.1.8' (uploaded 2024-11-22T04:34:01Z), summary 'A development and evaluation framework for using language models to generate libraries.', project_urls Repository=https://github.com/commit-0/commit0, Homepage=https://commit-0.github.io/. Name and description match the Commit0 benchmark record."
+        }
+      }
+    },
+    {
+      "record_id": "tech:babyagi",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pypi.org/pypi/babyagi/json",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.1.4",
+          "evidence_note": "PyPI babyagi: info.version='0.1.4' (uploaded 2024-10-11T07:24:30Z), author 'Yohei Nakajima', Homepage=https://github.com/yoheinakajima/babyagi. Name and author match the BabyAGI product; the record's github_repo handle yoheikikuta is not the canonical repository."
+        }
+      }
+    },
+    {
+      "record_id": "tech:convex",
+      "observed_at": "2026-12-14",
+      "source_url": "https://registry.npmjs.org/convex",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.51.2",
+          "evidence_note": "npm convex: dist-tags.latest='1.51.2' (published 2026-12-09T19:53:00Z), description 'Client for the Convex Cloud', homepage https://convex.dev, repository https://github.com/convex/convex-backend."
+        }
+      }
+    }
+  ]
+}

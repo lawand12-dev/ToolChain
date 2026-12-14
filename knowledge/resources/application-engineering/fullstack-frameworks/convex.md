@@ -42,7 +42,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.51.2
   lts: null
   tracked_majors: []
 fit:
@@ -72,6 +72,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:convex: versions.latest_stable (source: https://registry.npmjs.org/convex).'
+    source_url: https://registry.npmjs.org/convex
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact client/library latest patch version was not verified in this revision; check official Convex releases."
   - "Convex pricing per plan, usage limits, regions, and compliance certifications were not verified here."

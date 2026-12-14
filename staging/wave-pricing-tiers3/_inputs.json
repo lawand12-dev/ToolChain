@@ -1,0 +1,1066 @@
+[
+ {
+  "record_id": "mcp:databricks-mcp",
+  "name": "Databricks MCP Server",
+  "site": "https://www.databricks.com",
+  "pricing_url": null,
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Managed MCP runs on Databricks usage-based pricing (pricing based on compute usage; e.g. Data Warehousing starting at $0.22/DBU), per official Databricks pricing page.",
+   "status": "verified"
+  },
+  "kind": "mcp_server"
+ },
+ {
+  "record_id": "mcp:oracle-mcp",
+  "name": "Oracle MCP Server",
+  "site": "https://www.oracle.com/autonomous-database/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Managed MCP accesses Oracle Autonomous AI Database priced hourly per ECPU/instance plus storage per GB-month on official pricing page (amounts not in scraped highlights).",
+   "status": "verified"
+  },
+  "kind": "mcp_server"
+ },
+ {
+  "record_id": "plugin:tabnine",
+  "name": "Tabnine",
+  "site": "https://www.tabnine.com",
+  "pricing_url": null,
+  "pricing": {
+   "model": "enterprise",
+   "summary": "Official pricing URL redirects to a Tricentis contact-us page; no public Tabnine plan prices were shown in the scraped highlights.",
+   "status": "verified"
+  },
+  "kind": "plugin_extension"
+ },
+ {
+  "record_id": "tech:amazon-ec2",
+  "name": "Amazon EC2",
+  "site": "https://aws.amazon.com/ec2/",
+  "pricing_url": "https://aws.amazon.com/ec2/pricing/",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Pay-per-use instance, storage and network pricing varies by type and Region; exact rates were not pinned in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:aqua-security",
+  "name": "Aqua Security",
+  "site": "https://www.aquasec.com/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "paid",
+   "summary": "Commercial CNAPP subscription priced by monitored workloads/clusters; exact terms are Aqua Security's and not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:arangodb",
+  "name": "ArangoDB",
+  "site": "https://www.arangodb.com",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "ArangoDB Community Edition is Apache-2.0; enterprise edition and managed service are commercial.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:aws",
+  "name": "Amazon Web Services",
+  "site": "https://aws.amazon.com",
+  "pricing_url": "https://aws.amazon.com/pricing/",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Proprietary cloud billed by usage across hundreds of services; current prices belong on official AWS pricing docs and are not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:berkeley-db",
+  "name": "Berkeley DB",
+  "site": "https://docs.oracle.com/database/bdb181/html/index.html",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Licensing varies by package source and release: from 18.1, Oracle Technology Network packages are AGPL v3 while Oracle Software Data Cloud packages use the Oracle Master Agreement. SPDX left null.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:braintree",
+  "name": "Braintree",
+  "site": "https://developer.paypal.com/braintree",
+  "pricing_url": "https://www.braintreepayments.com/products-and-features",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "SDK use is free; Braintree charges per-transaction processing fees. Verify current interchange-plus rates on the official product page.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "library"
+ },
+ {
+  "record_id": "tech:bytewax",
+  "name": "Bytewax",
+  "site": "https://www.bytewax.io/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Bytewax open-source library is Apache-2.0; Bytewax Cloud hosted deployments are billed by the provider.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "library"
+ },
+ {
+  "record_id": "tech:chronosphere",
+  "name": "Chronosphere",
+  "site": "https://chronosphere.io",
+  "pricing_url": "https://chronosphere.io/pricing",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Proprietary SaaS billed by ingested/hosted observability volume and related usage; current prices belong on official Chronosphere pricing docs and are not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:cirrusci",
+  "name": "Cirrus CI",
+  "site": "https://cirrus-ci.org",
+  "pricing_url": "https://cirrus-ci.org/pricing/",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Proprietary SaaS billed by compute/plan (with free tiers for open source); current prices belong on official Cirrus CI pricing docs and are not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "developer_tool"
+ },
+ {
+  "record_id": "tech:cloudant",
+  "name": "IBM Cloudant",
+  "site": "https://www.ibm.com/products/cloudant",
+  "pricing_url": null,
+  "pricing": {
+   "model": "usage_based",
+   "summary": "IBM Cloudant is a proprietary IBM Cloud managed service billed by usage; pricing tiers were not verified in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:codesandbox-sdk",
+  "name": "CodeSandbox SDK",
+  "site": "https://codesandbox.io",
+  "pricing_url": null,
+  "pricing": {
+   "model": "usage_based",
+   "summary": "MIT SDK in record programs CodeSandbox sandboxes; underlying cloud sandboxes are billed via CodeSandbox paid workspace/VM unit pricing on official pricing page (SDK code vs sandbox usage ambiguity).",
+   "status": "verified"
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:daily",
+  "name": "Daily.co",
+  "site": "https://www.daily.co",
+  "pricing_url": null,
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Hosted Daily pricing is usage based with free tiers; current rates and limits were not verified in this revision.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:dbeaver",
+  "name": "DBeaver",
+  "site": "https://dbeaver.io/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Community Edition is Apache-2.0 free and open source; PRO/Enterprise editions add commercial features.",
+   "status": "verified"
+  },
+  "kind": "developer_tool"
+ },
+ {
+  "record_id": "tech:devto",
+  "name": "DEV Community (dev.to)",
+  "site": "https://dev.to",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Hosted community publishing is free to use; commercial offerings are not pinned in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:dgraph",
+  "name": "Dgraph",
+  "site": "https://dgraph.io",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Apache-2.0 open-source core for self-hosting; Dgraph Cloud and enterprise support are separate paid offerings.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:equinix-metal",
+  "name": "Equinix Metal",
+  "site": "https://metal.equinix.com/",
+  "pricing_url": "https://metal.equinix.com/pricing/",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Proprietary bare-metal cloud billed per server per hour/month plus add-ons; current prices belong on official Equinix Metal pricing docs and are not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:galileo",
+  "name": "Galileo AI",
+  "site": "https://www.galileo.ai",
+  "pricing_url": null,
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Hosted usage/pricing tiers were not pinned in this record; verify current plans at adoption.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:gaussdb",
+  "name": "GaussDB",
+  "site": "https://www.huawei.com/en/products/database/gaussdb",
+  "pricing_url": null,
+  "pricing": {
+   "model": "enterprise",
+   "summary": "GaussDB is a proprietary Huawei offering; license and commercial terms were not verified in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:gcp",
+  "name": "Google Cloud Platform",
+  "site": "https://cloud.google.com",
+  "pricing_url": "https://cloud.google.com/pricing",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Proprietary cloud billed by usage per service; current prices belong on official Google Cloud pricing docs and are not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:grav",
+  "name": "Grav CMS",
+  "site": "https://getgrav.org",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "MIT-licensed open-source core; optional Grav Premium themes and plugins are paid separately, with current pricing not verified here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "framework"
+ },
+ {
+  "record_id": "tech:groq",
+  "name": "Groq",
+  "site": "https://groq.com",
+  "pricing_url": "https://console.groq.com/docs/pricing",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Usage-based per-token billing for hosted inference; free developer-tier usage is documented in the console docs.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:hashicorp-vault",
+  "name": "HashiCorp Vault",
+  "site": "https://www.vaultproject.io",
+  "pricing_url": "https://www.hashicorp.com/products/vault/pricing",
+  "pricing": {
+   "model": "freemium",
+   "summary": "Community binary is source-available under BSL-1.1; Vault Enterprise (namespaces, HSM, disaster recovery replication) and HCP Vault Dedicated are commercial.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-002"
+   ]
+  },
+  "kind": "developer_tool"
+ },
+ {
+  "record_id": "tech:hazelcast",
+  "name": "Hazelcast",
+  "site": "https://www.hazelcast.com",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Hazelcast core is Apache-2.0 open source; enterprise features require a commercial license (exact boundaries unverified).",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:highcharts",
+  "name": "Highcharts",
+  "site": "https://www.highcharts.com",
+  "pricing_url": "https://www.highcharts.com/pricing/",
+  "pricing": {
+   "model": "paid",
+   "summary": "Commercial proprietary licence with paid plans (personal/commercial/enterprise); free evaluation terms apply. Verify current tiers on highcharts.com/pricing.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "library"
+ },
+ {
+  "record_id": "tech:highlight",
+  "name": "Highlight.io",
+  "site": "https://highlight.io/",
+  "pricing_url": "https://highlight.io/pricing",
+  "pricing": {
+   "model": "freemium",
+   "summary": "Hosted Highlight is a proprietary SaaS with free/usage plans; self-hosting the open-core stack is free apart from your infrastructure.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:iar",
+  "name": "IAR Embedded Workbench",
+  "site": "https://www.iar.com/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "paid",
+   "summary": "Proprietary IAR licence sold by architecture/edition under IAR terms; exact pricing was not recorded.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "developer_tool"
+ },
+ {
+  "record_id": "tech:informix",
+  "name": "IBM Informix",
+  "site": "https://www.ibm.com/products/informix",
+  "pricing_url": null,
+  "pricing": {
+   "model": "enterprise",
+   "summary": "IBM Informix is proprietary commercial software under IBM program licence terms; edition pricing and licence metrics were not verified in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:keeper",
+  "name": "Keeper Secrets Manager",
+  "site": "https://www.keepersecurity.com/keeper-secrets-manager/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "paid",
+   "summary": "Proprietary SaaS subscriptions by users/plan; current prices belong on official Keeper Security pricing docs and are not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:lepton",
+  "name": "Lepton AI",
+  "site": "https://www.lepton.ai",
+  "pricing_url": null,
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Usage-based billing for leased GPU capacity/endpoints; exact rates were not pinned in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:marqo",
+  "name": "Marqo",
+  "site": "https://www.marqo.ai/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Marqo open-source engine is Apache-2.0; hosted Marqo Cloud offerings are billed by the provider.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:multion",
+  "name": "MultiOn",
+  "site": "https://www.multion.ai",
+  "pricing_url": null,
+  "pricing": {
+   "model": "enterprise",
+   "summary": "Official site now redirects to The AGI Company platform page (enterprise proofs of value); its pricing URL returns 404 and no public prices were shown in highlights.",
+   "status": "verified"
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:mysql",
+  "name": "MySQL",
+  "site": "https://www.mysql.com",
+  "pricing_url": "https://www.mysql.com/products/community/",
+  "pricing": {
+   "model": "freemium",
+   "summary": "MySQL Community Server is GPL-2.0 licensed and free; Oracle commercial editions and HeatWave services are paid.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:oceanbase",
+  "name": "OceanBase",
+  "site": "https://www.oceanbase.com/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "OceanBase community edition is Apache-2.0 open source; commercial cloud and enterprise offerings are billed by their providers.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:oci",
+  "name": "Oracle Cloud Infrastructure",
+  "site": "https://www.oracle.com/cloud/",
+  "pricing_url": "https://www.oracle.com/cloud/pricing/",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Proprietary cloud billed per resource and consumption, with negotiated enterprise pricing common; current rates belong on official Oracle pricing docs.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:oracle",
+  "name": "Oracle Database",
+  "site": "https://www.oracle.com/database/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "enterprise",
+   "summary": "Oracle Database is proprietary commercial software; processor licensing and edition pricing were not verified in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:orca-security",
+  "name": "Orca Security",
+  "site": "https://orca.security/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "paid",
+   "summary": "Commercial CNAPP subscription priced by monitored cloud accounts/workloads; exact terms are Orca Security's and not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:pachyderm",
+  "name": "Pachyderm",
+  "site": "https://www.pachyderm.com",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Open-core Pachyderm with enterprise features; exact licence and tier terms were not pinned in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "developer_tool"
+ },
+ {
+  "record_id": "tech:patronus",
+  "name": "Patronus AI",
+  "site": "https://www.patronus.ai",
+  "pricing_url": null,
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Hosted usage/pricing tiers were not pinned in this record; verify current plans at adoption.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:paypal",
+  "name": "PayPal SDK",
+  "site": "https://developer.paypal.com",
+  "pricing_url": "https://developer.paypal.com/home",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "SDK use is free; PayPal charges merchant processing fees per transaction (rates vary by country/product). Verify on paypal.com business pricing.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "library"
+ },
+ {
+  "record_id": "tech:picovoice",
+  "name": "Picovoice",
+  "site": "https://picovoice.ai",
+  "pricing_url": "https://picovoice.ai/pricing",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Tiered console/pricing plans by devices, usage, and support; exact rates were not pinned in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:prisma-cloud",
+  "name": "Prisma Cloud (Palo Alto Networks)",
+  "site": "https://www.paloaltonetworks.com/prisma/cloud",
+  "pricing_url": null,
+  "pricing": {
+   "model": "paid",
+   "summary": "Commercial CNAPP subscription priced by monitored cloud accounts/workloads; exact terms are Palo Alto Networks' and not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:pymupdf",
+  "name": "pymupdf",
+  "site": "https://pymupdf.readthedocs.io/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Licensing section: open source GNU AGPL v3 free for open-source projects, and separate commercial licences available for proprietary applications; no amount stated.",
+   "status": "verified"
+  },
+  "kind": "library"
+ },
+ {
+  "record_id": "tech:qmake",
+  "name": "qmake",
+  "site": "https://www.qt.io",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": null,
+   "status": "verified",
+   "evidence_ids": [
+    "ev-002"
+   ]
+  },
+  "kind": "runtime_toolchain"
+ },
+ {
+  "record_id": "tech:qt",
+  "name": "Qt",
+  "site": "https://www.qt.io",
+  "pricing_url": "https://www.qt.io/pricing",
+  "pricing": {
+   "model": "freemium",
+   "summary": "Qt offers open-source (GPL/LGPL) licensing for modules under those terms and separate commercial licensing; terms vary by module and use.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "framework"
+ },
+ {
+  "record_id": "tech:quickwit",
+  "name": "Quickwit",
+  "site": "https://quickwit.io/",
+  "pricing_url": "https://quickwit.io/pricing",
+  "pricing": {
+   "model": "freemium",
+   "summary": "Apache-2.0 open-source engine free to self-host; Quickwit Cloud/commercial tiers are separate offerings with their own pricing.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:s3-vectors",
+  "name": "Amazon S3 Vectors",
+  "site": "https://aws.amazon.com/s3/features/vectors/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Amazon S3 Vectors is a paid AWS service billed by usage; pricing tiers and quotas were not verified in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:scaleway",
+  "name": "Scaleway",
+  "site": "https://www.scaleway.com/",
+  "pricing_url": "https://www.scaleway.com/en/pricing/",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Proprietary cloud billed per instance, storage, and requests; the scaleway-cli client is open source but current service prices are not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:sendgrid",
+  "name": "SendGrid",
+  "site": "https://sendgrid.com",
+  "pricing_url": "https://sendgrid.com/en/pricing",
+  "pricing": {
+   "model": "freemium",
+   "summary": "Hosted email API with a free daily send tier and paid volume/marketing plans; verify current quotas on the official pricing page.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:sinch",
+  "name": "Sinch",
+  "site": "https://sinch.com",
+  "pricing_url": null,
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Usage-based cloud communications pricing; confirm channel and country rates for your traffic before launch.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:soapui",
+  "name": "SoapUI",
+  "site": "https://www.soapui.org/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Commercial product with free downloads and paid editions; exact licence and tier terms were not pinned as one SPDX record here.",
+   "status": "unknown"
+  },
+  "kind": "developer_tool"
+ },
+ {
+  "record_id": "tech:sora",
+  "name": "OpenAI Sora",
+  "site": "https://openai.com/sora",
+  "pricing_url": null,
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Usage-based hosted API pricing; exact rates were not pinned in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:starrocks",
+  "name": "StarRocks",
+  "site": "https://www.starrocks.io",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "StarRocks core is Apache-2.0 open source; StarRocks managed cloud offerings are commercial.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:sublime-text",
+  "name": "Sublime Text",
+  "site": "https://www.sublimetext.com/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "paid",
+   "summary": "Proprietary editor sold under a personal licence with an indefinite free evaluation; exact current terms were not verified for this record.",
+   "status": "unknown"
+  },
+  "kind": "developer_tool"
+ },
+ {
+  "record_id": "tech:superglue",
+  "name": "superglue",
+  "site": "https://superglue.ai",
+  "pricing_url": "https://superglue.ai/pricing",
+  "pricing": {
+   "model": "enterprise",
+   "summary": "No public prices on the official pricing page (fetched 2026-12-12): project-based pricing agreed per firm/implementation; talk to sales to start a project.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-003"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:tencent",
+  "name": "Tencent Cloud",
+  "site": "https://www.tencentcloud.com/",
+  "pricing_url": "https://www.tencentcloud.com/pricing",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Proprietary hyperscale cloud billed by product usage, region, and plan; current prices belong on official Tencent Cloud pricing/docs and are not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:teradata",
+  "name": "Teradata",
+  "site": "https://www.teradata.com/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "enterprise",
+   "summary": "Teradata Vantage is proprietary commercial software; licensing and cloud pricing terms were not verified in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:terminusdb",
+  "name": "TerminusDB",
+  "site": "https://terminusdb.com/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "TerminusDB edition and licensing terms were not verified in this record; confirm terms before production adoption.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:traefik",
+  "name": "Traefik Proxy",
+  "site": "https://traefik.io",
+  "pricing_url": "https://traefik.io/pricing",
+  "pricing": {
+   "model": "freemium",
+   "summary": "Traefik Proxy is MIT-licensed open source; Traefik Hub API management and enterprise governance are commercial offerings.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-002"
+   ]
+  },
+  "kind": "developer_tool"
+ },
+ {
+  "record_id": "tech:trino",
+  "name": "Trino",
+  "site": "https://trino.io/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Trino is Apache-2.0 open source; managed Trino offerings are billed by their providers.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:typesense",
+  "name": "Typesense",
+  "site": "https://typesense.org",
+  "pricing_url": "https://cloud.typesense.org/pricing",
+  "pricing": {
+   "model": "freemium",
+   "summary": "Self-hosted Typesense server is GPL-3.0-only open source; Typesense Cloud provides managed clusters with usage-based pricing.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-002"
+   ]
+  },
+  "kind": "database_engine"
+ },
+ {
+  "record_id": "tech:ultralight",
+  "name": "Ultralight",
+  "site": "https://ultralightjs.com",
+  "pricing_url": null,
+  "pricing": {
+   "model": "freemium",
+   "summary": "Commercial SDK licensing applies; confirm current Ultralight pricing before budgeting.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "framework"
+ },
+ {
+  "record_id": "tech:unsloth",
+  "name": "Unsloth",
+  "site": "https://unsloth.ai",
+  "pricing_url": "https://unsloth.ai/pricing",
+  "pricing": {
+   "model": "freemium",
+   "summary": "Core single-GPU Python library is Apache-2.0; multi-GPU enterprise acceleration and managed training features are commercial.",
+   "status": "verified",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "library"
+ },
+ {
+  "record_id": "tech:amazon-s3",
+  "name": "Amazon S3",
+  "site": "https://aws.amazon.com/s3/",
+  "pricing_url": "https://aws.amazon.com/s3/pricing/",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Pay-per-use storage, request and data-transfer pricing varies by class and region; exact rates were not pinned in this record.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:blacksmith",
+  "name": "Blacksmith",
+  "site": "https://blacksmith.sh",
+  "pricing_url": "https://blacksmith.sh/pricing",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Proprietary SaaS billed per minute of runner usage per the official pricing page; exact per-minute rates are not pinned in this entry.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:ovh",
+  "name": "OVHcloud",
+  "site": "https://www.ovhcloud.com/",
+  "pricing_url": "https://www.ovhcloud.com/en/pricing/",
+  "pricing": {
+   "model": "usage_based",
+   "summary": "Proprietary cloud billed per VM, server, storage, and add-on; current prices belong on official OVHcloud pricing docs and are not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:segment",
+  "name": "Segment (Twilio Segment)",
+  "site": "https://segment.com",
+  "pricing_url": "https://segment.com/pricing/",
+  "pricing": {
+   "model": "freemium",
+   "summary": "Hosted CDP billed by tracked users/events with entry tiers; verify current MTU/event pricing on the official pricing page.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ },
+ {
+  "record_id": "tech:wiz",
+  "name": "Wiz",
+  "site": "https://www.wiz.io/",
+  "pricing_url": null,
+  "pricing": {
+   "model": "paid",
+   "summary": "Commercial CNAPP subscription priced by monitored cloud accounts/resources; exact terms are Wiz's and not pinned here.",
+   "status": "unknown",
+   "evidence_ids": [
+    "ev-001",
+    "ev-002"
+   ]
+  },
+  "kind": "cloud_service"
+ }
+]

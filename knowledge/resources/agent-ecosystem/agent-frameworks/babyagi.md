@@ -51,7 +51,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 0.1.4
   lts: null
   tracked_majors: []
 fit:

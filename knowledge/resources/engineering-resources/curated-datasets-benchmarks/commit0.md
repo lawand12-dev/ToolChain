@@ -44,7 +44,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 0.1.8
   tracked_majors: []
 fit:
   use_when:
@@ -69,6 +69,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to resource:commit0: license.spdx (source: https://raw.githubusercontent.com/commit-0/commit0/HEAD/LICENSE).'
     source_url: https://raw.githubusercontent.com/commit-0/commit0/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:commit0: versions.latest_stable (source: https://pypi.org/pypi/commit0/json).'
+    source_url: https://pypi.org/pypi/commit0/json
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
