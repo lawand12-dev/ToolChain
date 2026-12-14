@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.3.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.3.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-08-20"},{"major":"2","status":"eol","released_at":"2020-05-07"},{"major":"3","status":"eol","released_at":"2022-08-03"},{"major":"4","status":"current","released_at":"2023-12-08"}]}
+versions: {"scheme":"semver","latest_stable":"4.3.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-08-20"},{"major":"2","status":"eol","released_at":"2020-05-07","snapshot_path":"knowledge/versions/tech-tus-js-client/2.md","migration_url":"https://registry.npmjs.org/tus-js-client"},{"major":"3","status":"eol","released_at":"2022-08-03","snapshot_path":"knowledge/versions/tech-tus-js-client/3.md","migration_url":"https://registry.npmjs.org/tus-js-client"},{"major":"4","status":"current","released_at":"2023-12-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Tus resumable upload client for JavaScript."

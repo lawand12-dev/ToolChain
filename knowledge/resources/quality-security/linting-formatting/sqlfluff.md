@@ -52,9 +52,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2022-06-17'
+      snapshot_path: "knowledge/versions/tech-sqlfluff/1.md"
+      migration_url: "https://api.github.com/repos/sqlfluff/sqlfluff/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2023-03-14'
+      snapshot_path: "knowledge/versions/tech-sqlfluff/2.md"
+      migration_url: "https://api.github.com/repos/sqlfluff/sqlfluff/releases?per_page=100&page=1"
     - major: '3'
       status: unknown
       released_at: '2024-03-12'

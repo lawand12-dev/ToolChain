@@ -52,6 +52,8 @@ versions:
     - major: '4'
       status: eol
       released_at: '2023-08-30'
+      snapshot_path: "knowledge/versions/tech-statamic/4.md"
+      migration_url: "https://endoflife.date/api/v1/products/statamic/releases/4"
       eol_at: '2024-09-30'
     - major: '5'
       status: maintenance

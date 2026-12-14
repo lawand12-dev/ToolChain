@@ -42,9 +42,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2011-05-28'
+      snapshot_path: "knowledge/versions/tech-tox/1.md"
+      migration_url: "https://pypi.org/pypi/tox/json"
     - major: '2'
       status: eol
       released_at: '2015-05-12'
+      snapshot_path: "knowledge/versions/tech-tox/2.md"
+      migration_url: "https://pypi.org/pypi/tox/json"
     - major: '3'
       status: unknown
       released_at: '2018-04-02'

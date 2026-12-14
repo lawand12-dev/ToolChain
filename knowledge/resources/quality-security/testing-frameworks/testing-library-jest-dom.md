@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"8.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2019-07-08"},{"major":"4","status":"eol","released_at":"2019-07-08"},{"major":"5","status":"eol","released_at":"2020-01-17"},{"major":"6","status":"unknown","released_at":"2023-08-13"},{"major":"7","status":"unknown","released_at":"2026-07-20"},{"major":"8","status":"current","released_at":"2026-11-19"}]}
+versions: {"scheme":"semver","latest_stable":"8.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2019-07-08"},{"major":"4","status":"eol","released_at":"2019-07-08","snapshot_path":"knowledge/versions/tech-testing-library-jest-dom/4.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Fjest-dom"},{"major":"5","status":"eol","released_at":"2020-01-17","snapshot_path":"knowledge/versions/tech-testing-library-jest-dom/5.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Fjest-dom"},{"major":"6","status":"unknown","released_at":"2023-08-13"},{"major":"7","status":"unknown","released_at":"2026-07-20"},{"major":"8","status":"current","released_at":"2026-11-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Custom jest matchers to test the state of the DOM."

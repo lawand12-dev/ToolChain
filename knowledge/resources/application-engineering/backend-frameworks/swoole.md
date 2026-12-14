@@ -42,9 +42,13 @@ versions:
     - major: '2'
       status: eol
       released_at: '2016-12-02'
+      snapshot_path: "knowledge/versions/tech-swoole/2.md"
+      migration_url: "https://api.github.com/repos/swoole/swoole-src/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2018-06-14'
+      snapshot_path: "knowledge/versions/tech-swoole/4.md"
+      migration_url: "https://api.github.com/repos/swoole/swoole-src/releases?per_page=100&page=1"
     - major: '5'
       status: unknown
       released_at: '2022-08-01'

@@ -53,48 +53,78 @@ versions:
     - major: '1'
       status: eol
       released_at: '2015-09-05'
+      snapshot_path: "knowledge/versions/tech-stylelint/1.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '2'
       status: eol
       released_at: '2015-10-16'
+      snapshot_path: "knowledge/versions/tech-stylelint/2.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '3'
       status: eol
       released_at: '2015-12-11'
+      snapshot_path: "knowledge/versions/tech-stylelint/3.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '4'
       status: eol
       released_at: '2016-01-20'
+      snapshot_path: "knowledge/versions/tech-stylelint/4.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '5'
       status: eol
       released_at: '2016-03-11'
+      snapshot_path: "knowledge/versions/tech-stylelint/5.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '6'
       status: eol
       released_at: '2016-04-19'
+      snapshot_path: "knowledge/versions/tech-stylelint/6.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '7'
       status: eol
       released_at: '2016-07-13'
+      snapshot_path: "knowledge/versions/tech-stylelint/7.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '8'
       status: eol
       released_at: '2017-07-16'
+      snapshot_path: "knowledge/versions/tech-stylelint/8.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '9'
       status: eol
       released_at: '2018-02-18'
+      snapshot_path: "knowledge/versions/tech-stylelint/9.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '10'
       status: eol
       released_at: '2019-04-13'
+      snapshot_path: "knowledge/versions/tech-stylelint/10.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '11'
       status: eol
       released_at: '2019-09-15'
+      snapshot_path: "knowledge/versions/tech-stylelint/11.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '12'
       status: eol
       released_at: '2019-11-16'
+      snapshot_path: "knowledge/versions/tech-stylelint/12.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '13'
       status: eol
       released_at: '2020-01-12'
+      snapshot_path: "knowledge/versions/tech-stylelint/13.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '14'
       status: eol
       released_at: '2021-10-21'
+      snapshot_path: "knowledge/versions/tech-stylelint/14.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '15'
       status: eol
       released_at: '2023-02-09'
+      snapshot_path: "knowledge/versions/tech-stylelint/15.md"
+      migration_url: "https://registry.npmjs.org/stylelint"
     - major: '16'
       status: unknown
       released_at: '2023-12-08'

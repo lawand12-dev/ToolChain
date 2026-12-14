@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.4.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-08-31"},{"major":"2","status":"eol","released_at":"2019-09-30"},{"major":"3","status":"unknown","released_at":"2023-01-27"},{"major":"4","status":"unknown","released_at":"2025-10-09"},{"major":"5","status":"current","released_at":"2026-10-15"}]}
+versions: {"scheme":"semver","latest_stable":"5.4.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-08-31"},{"major":"2","status":"eol","released_at":"2019-09-30","snapshot_path":"knowledge/versions/tech-snowflake-connector-python/2.md","migration_url":"https://pypi.org/pypi/snowflake-connector-python/json"},{"major":"3","status":"unknown","released_at":"2023-01-27"},{"major":"4","status":"unknown","released_at":"2025-10-09"},{"major":"5","status":"current","released_at":"2026-10-15"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Snowflake DB driver for Python."

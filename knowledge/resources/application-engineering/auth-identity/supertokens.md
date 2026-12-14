@@ -44,45 +44,73 @@ versions:
     - major: '1'
       status: eol
       released_at: '2020-02-24'
+      snapshot_path: "knowledge/versions/tech-supertokens/1.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '2'
       status: eol
       released_at: '2020-05-04'
+      snapshot_path: "knowledge/versions/tech-supertokens/2.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '3'
       status: eol
       released_at: '2020-11-20'
+      snapshot_path: "knowledge/versions/tech-supertokens/3.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '4'
       status: eol
       released_at: '2021-02-18'
+      snapshot_path: "knowledge/versions/tech-supertokens/4.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '5'
       status: eol
       released_at: '2021-05-03'
+      snapshot_path: "knowledge/versions/tech-supertokens/5.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '6'
       status: eol
       released_at: '2021-06-17'
+      snapshot_path: "knowledge/versions/tech-supertokens/6.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '7'
       status: eol
       released_at: '2021-09-08'
+      snapshot_path: "knowledge/versions/tech-supertokens/7.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '8'
       status: eol
       released_at: '2021-10-22'
+      snapshot_path: "knowledge/versions/tech-supertokens/8.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '9'
       status: eol
       released_at: '2022-02-22'
+      snapshot_path: "knowledge/versions/tech-supertokens/9.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '10'
       status: eol
       released_at: '2022-06-25'
+      snapshot_path: "knowledge/versions/tech-supertokens/10.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '11'
       status: eol
       released_at: '2022-07-05'
+      snapshot_path: "knowledge/versions/tech-supertokens/11.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '12'
       status: eol
       released_at: '2022-09-20'
+      snapshot_path: "knowledge/versions/tech-supertokens/12.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '13'
       status: eol
       released_at: '2023-02-07'
+      snapshot_path: "knowledge/versions/tech-supertokens/13.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '14'
       status: eol
       released_at: '2023-05-09'
+      snapshot_path: "knowledge/versions/tech-supertokens/14.md"
+      migration_url: "https://registry.npmjs.org/supertokens-node"
     - major: '15'
       status: unknown
       released_at: '2023-07-21'

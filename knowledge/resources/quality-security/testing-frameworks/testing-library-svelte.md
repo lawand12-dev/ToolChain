@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.4.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.4.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-05-03"},{"major":"3","status":"eol","released_at":"2020-03-13"},{"major":"4","status":"unknown","released_at":"2023-06-24"},{"major":"5","status":"current","released_at":"2024-04-18"}]}
+versions: {"scheme":"semver","latest_stable":"5.4.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-05-03"},{"major":"3","status":"eol","released_at":"2020-03-13","snapshot_path":"knowledge/versions/tech-testing-library-svelte/3.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Fsvelte"},{"major":"4","status":"unknown","released_at":"2023-06-24"},{"major":"5","status":"current","released_at":"2024-04-18"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Simple and complete Svelte testing utilities that encourage good testing practices."

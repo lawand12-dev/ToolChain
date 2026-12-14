@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.75.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"8.75.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2021-04-12"},{"major":"5","status":"eol","released_at":"2021-10-11"},{"major":"6","status":"unknown","released_at":"2023-07-10"},{"major":"7","status":"unknown","released_at":"2024-02-12"},{"major":"8","status":"current","released_at":"2024-07-31"}]}
+versions: {"scheme":"semver","latest_stable":"8.75.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2021-04-12"},{"major":"5","status":"eol","released_at":"2021-10-11","snapshot_path":"knowledge/versions/tech-typescript-eslint/5.md","migration_url":"https://api.github.com/repos/typescript-eslint/typescript-eslint/releases?per_page=100&page=1"},{"major":"6","status":"unknown","released_at":"2023-07-10"},{"major":"7","status":"unknown","released_at":"2024-02-12"},{"major":"8","status":"current","released_at":"2024-07-31"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Tooling which enables you to use TypeScript with ESLint."

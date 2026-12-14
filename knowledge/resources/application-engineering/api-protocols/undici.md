@@ -42,15 +42,23 @@ versions:
     - major: '1'
       status: eol
       released_at: '2020-06-04'
+      snapshot_path: "knowledge/versions/tech-undici/1.md"
+      migration_url: "https://registry.npmjs.org/undici"
     - major: '2'
       status: eol
       released_at: '2020-09-05'
+      snapshot_path: "knowledge/versions/tech-undici/2.md"
+      migration_url: "https://registry.npmjs.org/undici"
     - major: '3'
       status: eol
       released_at: '2020-12-17'
+      snapshot_path: "knowledge/versions/tech-undici/3.md"
+      migration_url: "https://registry.npmjs.org/undici"
     - major: '4'
       status: eol
       released_at: '2021-06-16'
+      snapshot_path: "knowledge/versions/tech-undici/4.md"
+      migration_url: "https://registry.npmjs.org/undici"
     - major: '5'
       status: unknown
       released_at: '2022-03-29'

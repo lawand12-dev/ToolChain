@@ -42,18 +42,28 @@ versions:
     - major: '2017'
       status: eol
       released_at: '2017-11-20'
+      snapshot_path: "knowledge/versions/tech-staticcheck/2017.md"
+      migration_url: "https://api.github.com/repos/dominikh/go-tools/releases?per_page=100&page=1"
     - major: '2019'
       status: eol
       released_at: '2019-01-02'
+      snapshot_path: "knowledge/versions/tech-staticcheck/2019.md"
+      migration_url: "https://api.github.com/repos/dominikh/go-tools/releases?per_page=100&page=1"
     - major: '2020'
       status: eol
       released_at: '2020-02-21'
+      snapshot_path: "knowledge/versions/tech-staticcheck/2020.md"
+      migration_url: "https://api.github.com/repos/dominikh/go-tools/releases?per_page=100&page=1"
     - major: '2021'
       status: eol
       released_at: '2021-05-25'
+      snapshot_path: "knowledge/versions/tech-staticcheck/2021.md"
+      migration_url: "https://api.github.com/repos/dominikh/go-tools/releases?per_page=100&page=1"
     - major: '2022'
       status: eol
       released_at: '2022-03-30'
+      snapshot_path: "knowledge/versions/tech-staticcheck/2022.md"
+      migration_url: "https://api.github.com/repos/dominikh/go-tools/releases?per_page=100&page=1"
     - major: '2023'
       status: unknown
       released_at: '2023-02-03'

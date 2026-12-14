@@ -54,6 +54,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2022-10-03'
+      snapshot_path: "knowledge/versions/tech-taipy/2.md"
+      migration_url: "https://pypi.org/pypi/taipy/json"
     - major: '3'
       status: unknown
       released_at: '2023-10-27'

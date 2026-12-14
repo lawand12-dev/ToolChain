@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.0.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-08-01"},{"major":"1","status":"eol","released_at":"2017-09-09"},{"major":"2","status":"unknown","released_at":"2017-10-25"},{"major":"3","status":"current","released_at":"2025-03-24"}]}
+versions: {"scheme":"semver","latest_stable":"3.0.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-08-01"},{"major":"1","status":"eol","released_at":"2017-09-09","snapshot_path":"knowledge/versions/tech-ulid/1.md","migration_url":"https://registry.npmjs.org/ulid"},{"major":"2","status":"unknown","released_at":"2017-10-25"},{"major":"3","status":"current","released_at":"2025-03-24"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: ULID universally unique lexicographically sortable identifiers."

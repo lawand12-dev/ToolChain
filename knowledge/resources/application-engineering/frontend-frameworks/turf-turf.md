@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"7.5.1","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2016-07-06"},{"major":"4","status":"eol","released_at":"2017-04-03"},{"major":"5","status":"eol","released_at":"2017-11-09"},{"major":"6","status":"eol","released_at":"2021-01-12"},{"major":"7","status":"current","released_at":"2024-06-07"}]}
+versions: {"scheme":"semver","latest_stable":"7.5.1","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2016-07-06"},{"major":"4","status":"eol","released_at":"2017-04-03","snapshot_path":"knowledge/versions/tech-turf-turf/4.md","migration_url":"https://registry.npmjs.org/%40turf%2Fturf"},{"major":"5","status":"eol","released_at":"2017-11-09","snapshot_path":"knowledge/versions/tech-turf-turf/5.md","migration_url":"https://registry.npmjs.org/%40turf%2Fturf"},{"major":"6","status":"eol","released_at":"2021-01-12","snapshot_path":"knowledge/versions/tech-turf-turf/6.md","migration_url":"https://registry.npmjs.org/%40turf%2Fturf"},{"major":"7","status":"current","released_at":"2024-06-07"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Geospatial analysis library using GeoJSON for the web."

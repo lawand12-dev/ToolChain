@@ -42,12 +42,18 @@ versions:
     - major: '1'
       status: eol
       released_at: '2010-07-23'
+      snapshot_path: "knowledge/versions/tech-tornado/1.md"
+      migration_url: "https://pypi.org/pypi/tornado/json"
     - major: '2'
       status: eol
       released_at: '2012-06-01'
+      snapshot_path: "knowledge/versions/tech-tornado/2.md"
+      migration_url: "https://pypi.org/pypi/tornado/json"
     - major: '3'
       status: eol
       released_at: '2013-03-29'
+      snapshot_path: "knowledge/versions/tech-tornado/3.md"
+      migration_url: "https://pypi.org/pypi/tornado/json"
     - major: '4'
       status: unknown
       released_at: '2014-07-15'

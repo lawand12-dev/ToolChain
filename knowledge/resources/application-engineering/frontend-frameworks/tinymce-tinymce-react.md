@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.3.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.3.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-11-07"},{"major":"2","status":"eol","released_at":"2017-11-08"},{"major":"3","status":"eol","released_at":"2019-02-11"},{"major":"4","status":"unknown","released_at":"2022-04-08"},{"major":"5","status":"unknown","released_at":"2024-03-27"},{"major":"6","status":"current","released_at":"2025-02-21"}]}
+versions: {"scheme":"semver","latest_stable":"6.3.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-11-07"},{"major":"2","status":"eol","released_at":"2017-11-08","snapshot_path":"knowledge/versions/tech-tinymce-tinymce-react/2.md","migration_url":"https://registry.npmjs.org/%40tinymce%2Ftinymce-react"},{"major":"3","status":"eol","released_at":"2019-02-11","snapshot_path":"knowledge/versions/tech-tinymce-tinymce-react/3.md","migration_url":"https://registry.npmjs.org/%40tinymce%2Ftinymce-react"},{"major":"4","status":"unknown","released_at":"2022-04-08"},{"major":"5","status":"unknown","released_at":"2024-03-27"},{"major":"6","status":"current","released_at":"2025-02-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React wrapper for the TinyMCE rich text editor."

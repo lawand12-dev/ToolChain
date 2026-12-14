@@ -52,6 +52,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2021-06-08'
+      snapshot_path: "knowledge/versions/tech-tempo/1.md"
+      migration_url: "https://api.github.com/repos/grafana/tempo/releases?per_page=100&page=1"
     - major: '2'
       status: unknown
       released_at: '2023-01-31'

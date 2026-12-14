@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.6.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.6.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2023-03-31"},{"major":"2","status":"eol","released_at":"2023-08-22"},{"major":"3","status":"current","released_at":"2024-12-13"}]}
+versions: {"scheme":"semver","latest_stable":"3.6.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2023-03-31"},{"major":"2","status":"eol","released_at":"2023-08-22","snapshot_path":"knowledge/versions/tech-unbuild/2.md","migration_url":"https://api.github.com/repos/unjs/unbuild/releases?per_page=100&page=1"},{"major":"3","status":"current","released_at":"2024-12-13"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A unified JavaScript build system."

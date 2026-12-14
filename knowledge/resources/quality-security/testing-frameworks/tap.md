@@ -52,48 +52,78 @@ versions:
     - major: '1'
       status: eol
       released_at: '2015-05-07'
+      snapshot_path: "knowledge/versions/tech-tap/1.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '2'
       status: eol
       released_at: '2015-09-27'
+      snapshot_path: "knowledge/versions/tech-tap/2.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '3'
       status: eol
       released_at: '2015-12-30'
+      snapshot_path: "knowledge/versions/tech-tap/3.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '4'
       status: eol
       released_at: '2015-12-31'
+      snapshot_path: "knowledge/versions/tech-tap/4.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '5'
       status: eol
       released_at: '2016-01-04'
+      snapshot_path: "knowledge/versions/tech-tap/5.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '6'
       status: eol
       released_at: '2016-07-01'
+      snapshot_path: "knowledge/versions/tech-tap/6.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '7'
       status: eol
       released_at: '2016-08-27'
+      snapshot_path: "knowledge/versions/tech-tap/7.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '8'
       status: eol
       released_at: '2016-10-25'
+      snapshot_path: "knowledge/versions/tech-tap/8.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '9'
       status: eol
       released_at: '2017-01-08'
+      snapshot_path: "knowledge/versions/tech-tap/9.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '10'
       status: eol
       released_at: '2017-01-28'
+      snapshot_path: "knowledge/versions/tech-tap/10.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '11'
       status: eol
       released_at: '2017-11-26'
+      snapshot_path: "knowledge/versions/tech-tap/11.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '12'
       status: eol
       released_at: '2018-05-17'
+      snapshot_path: "knowledge/versions/tech-tap/12.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '13'
       status: eol
       released_at: '2019-04-26'
+      snapshot_path: "knowledge/versions/tech-tap/13.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '14'
       status: eol
       released_at: '2019-05-18'
+      snapshot_path: "knowledge/versions/tech-tap/14.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '15'
       status: eol
       released_at: '2021-03-31'
+      snapshot_path: "knowledge/versions/tech-tap/15.md"
+      migration_url: "https://registry.npmjs.org/tap"
     - major: '16'
       status: unknown
       released_at: '2022-03-05'

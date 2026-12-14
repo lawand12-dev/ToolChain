@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.0.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.0.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-01-17"},{"major":"1","status":"eol","released_at":"2019-02-15"},{"major":"2","status":"eol","released_at":"2021-02-10"},{"major":"3","status":"eol","released_at":"2022-08-19"},{"major":"4","status":"unknown","released_at":"2023-03-31"},{"major":"5","status":"current","released_at":"2025-08-09"}]}
+versions: {"scheme":"semver","latest_stable":"5.0.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-01-17"},{"major":"1","status":"eol","released_at":"2019-02-15","snapshot_path":"knowledge/versions/tech-urql/1.md","migration_url":"https://registry.npmjs.org/urql"},{"major":"2","status":"eol","released_at":"2021-02-10","snapshot_path":"knowledge/versions/tech-urql/2.md","migration_url":"https://registry.npmjs.org/urql"},{"major":"3","status":"eol","released_at":"2022-08-19","snapshot_path":"knowledge/versions/tech-urql/3.md","migration_url":"https://registry.npmjs.org/urql"},{"major":"4","status":"unknown","released_at":"2023-03-31"},{"major":"5","status":"current","released_at":"2025-08-09"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Highly customizable GraphQL client for React and other frameworks."

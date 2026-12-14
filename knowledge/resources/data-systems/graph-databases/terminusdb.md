@@ -56,15 +56,23 @@ versions:
     - major: '2'
       status: eol
       released_at: '2020-07-08'
+      snapshot_path: "knowledge/versions/tech-terminusdb/2.md"
+      migration_url: "https://api.github.com/repos/terminusdb/terminusdb/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2020-09-09'
+      snapshot_path: "knowledge/versions/tech-terminusdb/3.md"
+      migration_url: "https://api.github.com/repos/terminusdb/terminusdb/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2020-12-04'
+      snapshot_path: "knowledge/versions/tech-terminusdb/4.md"
+      migration_url: "https://api.github.com/repos/terminusdb/terminusdb/releases?per_page=100&page=1"
     - major: '10'
       status: eol
       released_at: '2021-09-10'
+      snapshot_path: "knowledge/versions/tech-terminusdb/10.md"
+      migration_url: "https://api.github.com/repos/terminusdb/terminusdb/releases?per_page=100&page=1"
     - major: '11'
       status: unknown
       released_at: '2023-01-30'

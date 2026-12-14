@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 16.1.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"16.1.4","lts":null,"tracked_majors":[{"major":"12","status":"eol","released_at":"2021-05-24"},{"major":"13","status":"eol","released_at":"2023-01-27"},{"major":"14","status":"unknown","released_at":"2024-02-03"},{"major":"15","status":"unknown","released_at":"2025-06-22"},{"major":"16","status":"current","released_at":"2026-11-15"}]}
+versions: {"scheme":"semver","latest_stable":"16.1.4","lts":null,"tracked_majors":[{"major":"12","status":"eol","released_at":"2021-05-24"},{"major":"13","status":"eol","released_at":"2023-01-27","snapshot_path":"knowledge/versions/tech-textlint/13.md","migration_url":"https://api.github.com/repos/textlint/textlint/releases?per_page=100&page=1"},{"major":"14","status":"unknown","released_at":"2024-02-03"},{"major":"15","status":"unknown","released_at":"2025-06-22"},{"major":"16","status":"current","released_at":"2026-11-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The pluggable linting tool for natural language."

@@ -42,12 +42,18 @@ versions:
     - major: '1'
       status: eol
       released_at: '2019-06-01'
+      snapshot_path: "knowledge/versions/tech-stencil/1.md"
+      migration_url: "https://registry.npmjs.org/%40stencil%2Fcore"
     - major: '2'
       status: eol
       released_at: '2020-08-31'
+      snapshot_path: "knowledge/versions/tech-stencil/2.md"
+      migration_url: "https://registry.npmjs.org/%40stencil%2Fcore"
     - major: '3'
       status: eol
       released_at: '2023-01-25'
+      snapshot_path: "knowledge/versions/tech-stencil/3.md"
+      migration_url: "https://registry.npmjs.org/%40stencil%2Fcore"
     - major: '4'
       status: current
       released_at: '2023-06-26'

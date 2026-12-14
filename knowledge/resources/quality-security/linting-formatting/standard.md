@@ -42,45 +42,73 @@ versions:
     - major: '2'
       status: eol
       released_at: '2015-01-29'
+      snapshot_path: "knowledge/versions/tech-standard/2.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '3'
       status: eol
       released_at: '2015-03-17'
+      snapshot_path: "knowledge/versions/tech-standard/3.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '4'
       status: eol
       released_at: '2015-05-30'
+      snapshot_path: "knowledge/versions/tech-standard/4.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '5'
       status: eol
       released_at: '2015-08-03'
+      snapshot_path: "knowledge/versions/tech-standard/5.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '6'
       status: eol
       released_at: '2016-02-06'
+      snapshot_path: "knowledge/versions/tech-standard/6.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '7'
       status: eol
       released_at: '2016-05-02'
+      snapshot_path: "knowledge/versions/tech-standard/7.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '8'
       status: eol
       released_at: '2016-08-24'
+      snapshot_path: "knowledge/versions/tech-standard/8.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '9'
       status: eol
       released_at: '2017-02-28'
+      snapshot_path: "knowledge/versions/tech-standard/9.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '10'
       status: eol
       released_at: '2017-04-05'
+      snapshot_path: "knowledge/versions/tech-standard/10.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '11'
       status: eol
       released_at: '2018-02-18'
+      snapshot_path: "knowledge/versions/tech-standard/11.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '12'
       status: eol
       released_at: '2018-08-29'
+      snapshot_path: "knowledge/versions/tech-standard/12.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '13'
       status: eol
       released_at: '2019-07-10'
+      snapshot_path: "knowledge/versions/tech-standard/13.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '14'
       status: eol
       released_at: '2019-08-19'
+      snapshot_path: "knowledge/versions/tech-standard/14.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '15'
       status: eol
       released_at: '2020-10-22'
+      snapshot_path: "knowledge/versions/tech-standard/15.md"
+      migration_url: "https://registry.npmjs.org/standard"
     - major: '16'
       status: unknown
       released_at: '2020-10-29'

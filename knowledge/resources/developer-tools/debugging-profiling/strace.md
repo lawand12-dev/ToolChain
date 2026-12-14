@@ -46,6 +46,8 @@ versions:
     - major: '5'
       status: eol
       released_at: '2019-03-19'
+      snapshot_path: "knowledge/versions/tech-strace/5.md"
+      migration_url: "https://api.github.com/repos/strace/strace/releases?per_page=100&page=1"
     - major: '6'
       status: unknown
       released_at: '2022-10-29'

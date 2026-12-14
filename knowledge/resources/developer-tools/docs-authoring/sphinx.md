@@ -47,21 +47,33 @@ versions:
     - major: '1'
       status: eol
       released_at: '2010-07-23'
+      snapshot_path: "knowledge/versions/tech-sphinx/1.md"
+      migration_url: "https://pypi.org/pypi/Sphinx/json"
     - major: '2'
       status: eol
       released_at: '2019-03-28'
+      snapshot_path: "knowledge/versions/tech-sphinx/2.md"
+      migration_url: "https://pypi.org/pypi/Sphinx/json"
     - major: '3'
       status: eol
       released_at: '2020-04-05'
+      snapshot_path: "knowledge/versions/tech-sphinx/3.md"
+      migration_url: "https://pypi.org/pypi/Sphinx/json"
     - major: '4'
       status: eol
       released_at: '2021-05-09'
+      snapshot_path: "knowledge/versions/tech-sphinx/4.md"
+      migration_url: "https://pypi.org/pypi/Sphinx/json"
     - major: '5'
       status: eol
       released_at: '2022-05-29'
+      snapshot_path: "knowledge/versions/tech-sphinx/5.md"
+      migration_url: "https://pypi.org/pypi/Sphinx/json"
     - major: '6'
       status: eol
       released_at: '2022-12-29'
+      snapshot_path: "knowledge/versions/tech-sphinx/6.md"
+      migration_url: "https://pypi.org/pypi/Sphinx/json"
     - major: '7'
       status: unknown
       released_at: '2023-04-29'

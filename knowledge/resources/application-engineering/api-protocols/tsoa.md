@@ -42,18 +42,28 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-10-26'
+      snapshot_path: "knowledge/versions/tech-tsoa/1.md"
+      migration_url: "https://registry.npmjs.org/tsoa"
     - major: '2'
       status: eol
       released_at: '2017-10-22'
+      snapshot_path: "knowledge/versions/tech-tsoa/2.md"
+      migration_url: "https://registry.npmjs.org/tsoa"
     - major: '3'
       status: eol
       released_at: '2020-01-08'
+      snapshot_path: "knowledge/versions/tech-tsoa/3.md"
+      migration_url: "https://registry.npmjs.org/tsoa"
     - major: '4'
       status: eol
       released_at: '2022-04-29'
+      snapshot_path: "knowledge/versions/tech-tsoa/4.md"
+      migration_url: "https://registry.npmjs.org/tsoa"
     - major: '5'
       status: eol
       released_at: '2023-01-05'
+      snapshot_path: "knowledge/versions/tech-tsoa/5.md"
+      migration_url: "https://registry.npmjs.org/tsoa"
     - major: '6'
       status: unknown
       released_at: '2023-12-28'

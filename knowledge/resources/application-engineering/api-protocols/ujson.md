@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 6.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.1.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2011-06-16"},{"major":"2","status":"eol","released_at":"2020-03-07"},{"major":"3","status":"eol","released_at":"2020-06-03"},{"major":"4","status":"eol","released_at":"2020-10-07"},{"major":"5","status":"unknown","released_at":"2021-12-16"},{"major":"6","status":"current","released_at":"2026-09-04"}]}
+versions: {"scheme":"semver","latest_stable":"6.1.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2011-06-16"},{"major":"2","status":"eol","released_at":"2020-03-07","snapshot_path":"knowledge/versions/tech-ujson/2.md","migration_url":"https://pypi.org/pypi/ujson/json"},{"major":"3","status":"eol","released_at":"2020-06-03","snapshot_path":"knowledge/versions/tech-ujson/3.md","migration_url":"https://pypi.org/pypi/ujson/json"},{"major":"4","status":"eol","released_at":"2020-10-07","snapshot_path":"knowledge/versions/tech-ujson/4.md","migration_url":"https://pypi.org/pypi/ujson/json"},{"major":"5","status":"unknown","released_at":"2021-12-16"},{"major":"6","status":"current","released_at":"2026-09-04"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Ultra fast JSON encoder and decoder for Python."

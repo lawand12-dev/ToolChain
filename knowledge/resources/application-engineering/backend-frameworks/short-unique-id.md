@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.3.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-05-14"},{"major":"2","status":"eol","released_at":"2020-03-04"},{"major":"3","status":"eol","released_at":"2020-05-14"},{"major":"4","status":"eol","released_at":"2021-05-04"},{"major":"5","status":"current","released_at":"2023-09-04"}]}
+versions: {"scheme":"semver","latest_stable":"5.3.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-05-14"},{"major":"2","status":"eol","released_at":"2020-03-04","snapshot_path":"knowledge/versions/tech-short-unique-id/2.md","migration_url":"https://registry.npmjs.org/short-unique-id"},{"major":"3","status":"eol","released_at":"2020-05-14","snapshot_path":"knowledge/versions/tech-short-unique-id/3.md","migration_url":"https://registry.npmjs.org/short-unique-id"},{"major":"4","status":"eol","released_at":"2021-05-04","snapshot_path":"knowledge/versions/tech-short-unique-id/4.md","migration_url":"https://registry.npmjs.org/short-unique-id"},{"major":"5","status":"current","released_at":"2023-09-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Short-unique-id flexible unique identifier generator."

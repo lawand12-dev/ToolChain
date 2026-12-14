@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Built on Wasmtime; SDKs for Rust, Go, JavaScript/TypeScript, Python, and managed Fermyon Cloud hosting."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme":"semver","latest_stable":"4.3.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2022-03-31"},{"major":"1","status":"eol","released_at":"2023-03-21"},{"major":"2","status":"unknown","released_at":"2023-11-03"},{"major":"3","status":"unknown","released_at":"2024-11-08"},{"major":"4","status":"current","released_at":"2026-04-20"}]}
+versions: {"scheme":"semver","latest_stable":"4.3.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2022-03-31"},{"major":"1","status":"eol","released_at":"2023-03-21","snapshot_path":"knowledge/versions/tech-spin/1.md","migration_url":"https://api.github.com/repos/fermyon/spin/releases?per_page=100&page=1"},{"major":"2","status":"unknown","released_at":"2023-11-03"},{"major":"3","status":"unknown","released_at":"2024-11-08"},{"major":"4","status":"current","released_at":"2026-04-20"}]}
 fit:
   use_when:
     - statement: "You build small HTTP/event-driven microservices as WebAssembly components and want instant scaling, strong isolation, and local `spin up` parity with cloud."

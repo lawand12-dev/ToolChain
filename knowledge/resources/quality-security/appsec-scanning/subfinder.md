@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2018-06-26'
+      snapshot_path: "knowledge/versions/tech-subfinder/1.md"
+      migration_url: "https://api.github.com/repos/projectdiscovery/subfinder/releases?per_page=100&page=1"
     - major: '2'
       status: current
       released_at: '2019-12-05'

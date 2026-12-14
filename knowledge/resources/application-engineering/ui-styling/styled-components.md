@@ -54,18 +54,28 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-10-13'
+      snapshot_path: "knowledge/versions/tech-styled-components/1.md"
+      migration_url: "https://registry.npmjs.org/styled-components"
     - major: '2'
       status: eol
       released_at: '2017-05-25'
+      snapshot_path: "knowledge/versions/tech-styled-components/2.md"
+      migration_url: "https://registry.npmjs.org/styled-components"
     - major: '3'
       status: eol
       released_at: '2018-01-22'
+      snapshot_path: "knowledge/versions/tech-styled-components/3.md"
+      migration_url: "https://registry.npmjs.org/styled-components"
     - major: '4'
       status: eol
       released_at: '2018-10-15'
+      snapshot_path: "knowledge/versions/tech-styled-components/4.md"
+      migration_url: "https://registry.npmjs.org/styled-components"
     - major: '5'
       status: eol
       released_at: '2020-01-13'
+      snapshot_path: "knowledge/versions/tech-styled-components/5.md"
+      migration_url: "https://registry.npmjs.org/styled-components"
     - major: '6'
       status: current
       released_at: '2023-06-28'

@@ -49,21 +49,33 @@ versions:
     - major: '1'
       status: eol
       released_at: '2012-04-10'
+      snapshot_path: "knowledge/versions/tech-sidekiq/1.md"
+      migration_url: "https://rubygems.org/api/v1/versions/sidekiq.json"
     - major: '2'
       status: eol
       released_at: '2012-06-01'
+      snapshot_path: "knowledge/versions/tech-sidekiq/2.md"
+      migration_url: "https://rubygems.org/api/v1/versions/sidekiq.json"
     - major: '3'
       status: eol
       released_at: '2014-03-28'
+      snapshot_path: "knowledge/versions/tech-sidekiq/3.md"
+      migration_url: "https://rubygems.org/api/v1/versions/sidekiq.json"
     - major: '4'
       status: eol
       released_at: '2015-11-16'
+      snapshot_path: "knowledge/versions/tech-sidekiq/4.md"
+      migration_url: "https://rubygems.org/api/v1/versions/sidekiq.json"
     - major: '5'
       status: eol
       released_at: '2017-04-25'
+      snapshot_path: "knowledge/versions/tech-sidekiq/5.md"
+      migration_url: "https://rubygems.org/api/v1/versions/sidekiq.json"
     - major: '6'
       status: eol
       released_at: '2019-08-30'
+      snapshot_path: "knowledge/versions/tech-sidekiq/6.md"
+      migration_url: "https://rubygems.org/api/v1/versions/sidekiq.json"
     - major: '7'
       status: unknown
       released_at: '2022-10-27'

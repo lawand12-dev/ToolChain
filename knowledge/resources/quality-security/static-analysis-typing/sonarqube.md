@@ -68,6 +68,8 @@ versions:
     - major: '8'
       status: eol
       released_at: '2020-04-29'
+      snapshot_path: "knowledge/versions/tech-sonarqube/8.md"
+      migration_url: "https://api.github.com/repos/SonarSource/sonarqube/releases?per_page=100&page=1"
     - major: '9'
       status: unknown
       released_at: '2021-07-05'

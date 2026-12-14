@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2023-03-10'
+      snapshot_path: "knowledge/versions/tech-skeleton/1.md"
+      migration_url: "https://registry.npmjs.org/%40skeletonlabs%2Fskeleton"
     - major: '2'
       status: unknown
       released_at: '2023-08-28'

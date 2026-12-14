@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-05-11"},{"major":"2","status":"eol","released_at":"2016-08-30"},{"major":"3","status":"eol","released_at":"2016-08-30"},{"major":"4","status":"current","released_at":"2021-10-10"}]}
+versions: {"scheme":"semver","latest_stable":"4.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-05-11"},{"major":"2","status":"eol","released_at":"2016-08-30","snapshot_path":"knowledge/versions/tech-uritemplate/2.md","migration_url":"https://pypi.org/pypi/uritemplate/json"},{"major":"3","status":"eol","released_at":"2016-08-30","snapshot_path":"knowledge/versions/tech-uritemplate/3.md","migration_url":"https://pypi.org/pypi/uritemplate/json"},{"major":"4","status":"current","released_at":"2021-10-10"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Implementation of RFC 6570 URI Templates."
